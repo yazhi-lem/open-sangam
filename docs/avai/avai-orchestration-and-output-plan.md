@@ -64,11 +64,13 @@ workflow→pulavar map into `agents/avai/routing.py`. `api/app.py` imports from 
 Acceptance: the existing `ROUTING_CASES` in `tests/test_routing.py` pass unchanged.
 
 **A2. Replace the 5×4 mesh with hub-and-spoke.** நக்கீரர் keeps one handoff tool per
-specialist; specialists do not hand off to each other. Removes 12 of 20 tools and
-the loops they allow. `health.py` reports `topology: hub_and_spoke`.
+specialist; specialists do not hand off to each other. Handoff edges drop 20 → 4
+and the loops they allow disappear. `health.py` reports `topology: hub_and_spoke`.
 
-**A3. Keep the mesh as opt-in.** `pulavar="swarm"` stays for demos; it is not the
-default door.
+**A3. Keep the mesh as opt-in.** The mesh is a process-start decision, not a
+per-request one: `SANGAM_AVAI_TOPOLOGY=mesh` wires `wire_mesh()` instead of the
+hub. `pulavar="swarm"` stays for demos; it is not the default door.
+`active_topology()` reports what is actually wired.
 
 **A4. Enforce the contract on the ADK path too.** Add an `after_agent` callback that
 runs the §7 harness, so `adk web` cannot bypass the gate.

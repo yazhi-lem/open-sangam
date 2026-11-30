@@ -9,7 +9,7 @@ import pytest
 
 from avai import health
 from avai.api.app import _PULAVAR_AGENTS, _PULAVAR_TO_DEFAULT_WORKFLOW, _WORKFLOW_TO_PULAVAR
-from avai.swarm import poets
+from avai.swarm import active_topology, poets
 
 AGENT_IDS = {"nakkirar", "avvaiyar", "kapilar", "tholkappiyar", "paranar"}
 
@@ -99,3 +99,14 @@ def test_capability_catalogue_matches_runtime_agents():
     assert capabilities["workflows"] == _WORKFLOW_TO_PULAVAR
     assert capabilities["swarm"]["enabled"] is True
     assert capabilities["swarm"]["topology"] == "hub_and_spoke"
+    assert capabilities["swarm"]["topology"] == active_topology()
+
+
+def test_default_topology_is_hub_and_spoke():
+    """The mesh is opt-in via SANGAM_AVAI_TOPOLOGY=mesh, never the default."""
+    assert active_topology() == "hub_and_spoke"
+    convener_tools = _tool_names(_PULAVAR_AGENTS["nakkirar"])
+    assert AGENT_IDS - {"nakkirar"} <= convener_tools
+    for agent_id in AGENT_IDS - {"nakkirar"}:
+        leaked = (AGENT_IDS - {agent_id}) & _tool_names(_PULAVAR_AGENTS[agent_id])
+        assert not leaked, f"{agent_id} still hands off to: {sorted(leaked)}"

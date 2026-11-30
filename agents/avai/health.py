@@ -199,6 +199,7 @@ def capabilities(*, limiter=None) -> dict:
     from .poets.nakkirar import nakkirar_agent
     from .poets.paranar import paranar_agent
     from .poets.tholkappiyar import tholkappiyar_agent
+    from .swarm import active_topology
 
     agents = {
         "nakkirar": nakkirar_agent,
@@ -249,7 +250,7 @@ def capabilities(*, limiter=None) -> dict:
         "swarm": {
             "enabled": True,
             "entry_point": "nakkirar",
-            "topology": "hub_and_spoke",
+            "topology": active_topology(),
             "handoffs": {p["id"]: p["handoffs"] for p in poets},
         },
         "session_persistence": persistence.describe(),

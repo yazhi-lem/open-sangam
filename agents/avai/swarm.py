@@ -4,9 +4,14 @@ Default topology is hub-and-spoke: நக்கீரர் (Nakkirar) is the co
 a handoff tool for every specialist; specialists do not hand off to each other.
 The full peer mesh is kept as an opt-in for demos via ``wire_mesh()``.
 
+The mesh is selected at process start with ``SANGAM_AVAI_TOPOLOGY=mesh``; it is
+never a per-request routing outcome. ``active_topology()`` reports what is wired.
+
 Both doors share one router: ``select_agent`` and ``POST /avai/ask`` both use
 ``avai.routing`` so the ADK door and the REST door cannot disagree.
 """
+
+import os
 
 from google.adk.tools.agent_tool import AgentTool
 
@@ -61,7 +66,20 @@ def wire_mesh() -> None:
                 _add_peer_tool(poet, peer)
 
 
-wire_hub()
+# Topology is a process-start decision, not a per-request one. Anything other
+# than "mesh" keeps the hub-and-spoke default.
+_TOPOLOGY = os.getenv("SANGAM_AVAI_TOPOLOGY", "hub").strip().lower()
+
+
+def active_topology() -> str:
+    """Return the topology actually wired in this process."""
+    return "peer_mesh" if _TOPOLOGY == "mesh" else "hub_and_spoke"
+
+
+if _TOPOLOGY == "mesh":
+    wire_mesh()
+else:
+    wire_hub()
 
 _AGENTS_BY_ID = {agent.name: agent for agent in poets}
 
