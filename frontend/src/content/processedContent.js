@@ -23,14 +23,12 @@ export const REQUIRED_FIELDS = ['id', 'poem', 'sangamTamil', 'lines', 'source', 
 
 export const TEXT_LAYER_IDS = [
   'original',
-  'transliteration',
   'urai',
   'english',
   'glossary',
   'notes',
   'poetics',
   'context',
-  'voice',
 ]
 
 export const VERB_STATUS = {
@@ -84,6 +82,8 @@ export function normaliseVerse(raw, index = 0) {
 
     // Text fields (flat-first, then nested layers)
     sangamTamil: pick('original', raw.sangamTamil, raw.original),
+    // transliteration is no longer a reader layer; the field is still carried
+    // through so no imported data is dropped.
     transliteration: pick('transliteration', raw.transliteration),
     urai: pick('urai', raw.urai),
     yazhi_urai: raw.yazhi_urai ?? '',

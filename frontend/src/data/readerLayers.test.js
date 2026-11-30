@@ -18,7 +18,7 @@ test('legacy "both" maps to "all"; unknown ids fall back to "all"', () => {
 })
 
 test('each toggle shows exactly its layer', () => {
-  assert.deepEqual(visibleLayers('original'), { original: true, transliteration: false, urai: false, english: false, glossary: false, notes: false, poetics: false, context: false, voice: false })
+  assert.deepEqual(visibleLayers('original'), { original: true, urai: false, english: false, glossary: false, notes: false, poetics: false, context: false })
   assert.equal(visibleLayers('urai').urai, true)
   assert.equal(visibleLayers('urai').original, false)
   assert.equal(visibleLayers('english').english, true)

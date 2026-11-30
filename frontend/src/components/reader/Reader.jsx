@@ -12,8 +12,6 @@ import Card from '../ui/Card'
 import Toast from '../ui/Toast'
 import LoadingSpinner from '../ui/LoadingSpinner'
 import WordGlossary from './WordGlossary'
-import AudioPlayer from './AudioPlayer'
-import VoiceLayer from './VoiceLayer'
 import ClickableVerse from './ClickableVerse'
 import DraftBadge from './DraftBadge'
 import LayerToggle from './LayerToggle'
@@ -278,36 +276,37 @@ export default function Reader({ poem, sectionId }) {
       </aside>
 
       <main ref={contentRef} className="flex-1 overflow-y-auto bg-page flex flex-col">
-        <div className="sticky top-0 z-10 border-b border-line bg-page/90 backdrop-blur-md px-3 sm:px-6 py-2 sm:py-3 shrink-0">
-          <div className="w-full flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1 sm:gap-2">
+        <div className="sticky top-0 z-10 border-b border-line bg-page/90 backdrop-blur-md px-2 sm:px-4 py-1.5 sm:py-2 shrink-0">
+          <div className="flex w-full flex-wrap items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
               <Button
                 size="sm"
                 variant="ghost"
                 onClick={() => setSidebar((o) => !o)}
                 title="Toggle sidebar"
                 aria-label="Toggle section sidebar"
+                className="whitespace-nowrap"
               >
                 {sidebarOpen ? L('← மறை', '← Hide') : L('☰ பகுதிகள்', '☰ Sections')}
               </Button>
-              <div className="flex items-center bg-surface-alt/60 border border-line rounded-xl px-1 text-xs">
+              <div className="flex items-center bg-surface-alt/60 border border-line rounded-lg px-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setActive((a) => Math.max(0, a - 1))}
                   disabled={active === 0}
-                  className="flex h-11 w-11 items-center justify-center hover:text-accent disabled:opacity-30 transition-colors"
+                  className="flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-md hover:text-accent disabled:opacity-30 transition-colors"
                   title="Previous verse (←)"
                 >
                   <ChevronLeft size={14} />
                 </button>
-                <span className="font-mono text-xs font-medium px-1 text-primary">
+                <span className="font-mono text-[11px] font-medium px-0.5 text-primary tabular-nums whitespace-nowrap">
                   {active + 1} / {sections.length}
                 </span>
                 <button
                   type="button"
                   onClick={() => setActive((a) => Math.min(sections.length - 1, a + 1))}
                   disabled={active === sections.length - 1}
-                  className="flex h-11 w-11 items-center justify-center hover:text-accent disabled:opacity-30 transition-colors"
+                  className="flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-md hover:text-accent disabled:opacity-30 transition-colors"
                   title="Next verse (→)"
                 >
                   <ChevronRight size={14} />
@@ -317,19 +316,19 @@ export default function Reader({ poem, sectionId }) {
                 type="button"
                 onClick={() => setFontSize((f) => (f === 'sm' ? 'md' : f === 'md' ? 'lg' : 'sm'))}
                 aria-label={`Text size: ${fontSize === 'sm' ? 'small' : fontSize === 'md' ? 'medium' : 'large'}`}
-                className="sm:hidden flex h-11 min-w-[44px] items-center justify-center rounded-xl border border-line bg-surface-alt/60 px-2 text-sm font-semibold text-primary focus-ring"
+                className="sm:hidden flex h-9 min-w-9 items-center justify-center rounded-lg border border-line bg-surface-alt/60 px-1.5 text-xs font-semibold text-primary focus-ring"
               >
                 Aa
               </button>
             </div>
 
-            <div className="flex w-full sm:w-auto items-center gap-2 sm:gap-3 flex-wrap">
-              <div className="hidden lg:flex items-center gap-1 border-r border-line pr-3">
-                <span className="text-[11px] text-faint mr-1 font-semibold hidden md:inline">{L('அமைப்பு', 'Layout')}:</span>
+            <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 sm:gap-2">
+              <div className="hidden shrink-0 lg:flex items-center gap-0.5 border-r border-line pr-2">
+                <span className="text-[10px] text-faint mr-1 font-semibold hidden md:inline">{L('அமைப்பு', 'Layout')}:</span>
                 <button
                   type="button"
                   onClick={() => handleSetLayout('h')}
-                  className={`min-h-[44px] min-w-[44px] justify-center p-1.5 rounded-lg flex items-center gap-1 text-xs font-medium transition-all ${
+                  className={`h-8 w-8 justify-center rounded-md flex items-center gap-1 text-xs font-medium transition-all ${
                     layoutMode === 'h'
                       ? 'bg-accent text-on-accent font-bold shadow-xs'
                       : 'text-muted hover:text-primary hover:bg-surface-alt'
@@ -342,7 +341,7 @@ export default function Reader({ poem, sectionId }) {
                 <button
                   type="button"
                   onClick={() => handleSetLayout('v')}
-                  className={`min-h-[44px] min-w-[44px] justify-center p-1.5 rounded-lg flex items-center gap-1 text-xs font-medium transition-all ${
+                  className={`h-8 w-8 justify-center rounded-md flex items-center gap-1 text-xs font-medium transition-all ${
                     layoutMode === 'v'
                       ? 'bg-accent text-on-accent font-bold shadow-xs'
                       : 'text-muted hover:text-primary hover:bg-surface-alt'
@@ -354,8 +353,8 @@ export default function Reader({ poem, sectionId }) {
                 </button>
               </div>
 
-              <div className="hidden sm:flex items-center gap-1 border-r border-line pr-3">
-                <span className="text-[11px] text-faint mr-1 font-medium hidden sm:inline">{L('எழுத்து', 'Text')}:</span>
+              <div className="hidden shrink-0 sm:flex items-center gap-0.5 border-r border-line pr-2">
+                <span className="text-[10px] text-faint mr-1 font-medium hidden sm:inline">{L('எழுத்து', 'Text')}:</span>
                 {[
                   { id: 'sm', label: 'A-' },
                   { id: 'md', label: 'A' },
@@ -364,7 +363,7 @@ export default function Reader({ poem, sectionId }) {
                   <button
                     key={f.id}
                     onClick={() => setFontSize(f.id)}
-                    className={`min-h-[44px] min-w-[44px] px-2 text-xs font-medium rounded-md transition-colors focus-ring ${
+                    className={`h-8 w-8 text-xs font-medium rounded-md transition-colors focus-ring ${
                       fontSize === f.id ? 'bg-primary text-page font-bold' : 'text-muted hover:text-primary'
                     }`}
                   >
@@ -373,7 +372,9 @@ export default function Reader({ poem, sectionId }) {
                 ))}
               </div>
 
-              <LayerToggle layer={layer} onChange={setLayer} />
+              <div className="min-w-0 flex-1">
+                <LayerToggle layer={layer} onChange={setLayer} />
+              </div>
             </div>
           </div>
         </div>
@@ -406,25 +407,6 @@ export default function Reader({ poem, sectionId }) {
                     <InlineVoiceButton text={sec.sangamTamil} />
                   </div>
                   <ClickableVerse text={sec.sangamTamil} onWordClick={handleWordClick} fontSize={fontSize} />
-                </Card>
-              )}
-
-              {show.transliteration && (
-                <Card variant="default" className="space-y-2 p-4 sm:p-6">
-                  <p className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('ஒலிபெயர்ப்பு', 'Transliteration')}</p>
-                  {sec.transliteration ? (
-                    <p className="whitespace-pre-wrap text-base leading-relaxed text-primary">{sec.transliteration}</p>
-                  ) : (
-                    <p className="text-sm text-faint italic">{L('இந்தப் பாடலுக்கு ஒலிபெயர்ப்பு இன்னும் இல்லை.', 'Transliteration is not yet available for this verse.')}</p>
-                  )}
-                </Card>
-              )}
-
-              {show.voice && (
-                <Card variant="default" className="space-y-2 p-4 sm:p-6">
-                  <p className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('ஒலிவாசிப்பு', 'Voice')}</p>
-                  <VoiceLayer text={sec.sangamTamil} />
-                  {sec.audioUrl && <AudioPlayer audioUrl={sec.audioUrl} label="Scholar recording" />}
                 </Card>
               )}
 

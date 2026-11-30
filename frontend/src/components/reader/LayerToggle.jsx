@@ -8,7 +8,7 @@ export default function LayerToggle({ layer, onChange }) {
     <div
       role="group"
       aria-label="Reader layers"
-      className="flex w-full gap-1 overflow-x-auto pb-1"
+      className="flex w-full gap-1 overflow-x-auto"
     >
       {LAYER_CHIPS.map((l) => {
         const parts = splitLabel(l.label)
@@ -21,7 +21,7 @@ export default function LayerToggle({ layer, onChange }) {
             onClick={() => onChange(l.id)}
             title={l.label}
             aria-pressed={selected}
-            className={`min-h-[32px] shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-ring ${
+            className={`min-h-[28px] shrink-0 rounded-full border px-2 py-0.5 text-[10px] sm:text-[11px] font-medium leading-tight transition-colors focus-ring ${
               selected
                 ? 'border-primary bg-primary text-page'
                 : 'border-line-strong text-muted hover:border-primary hover:text-primary'
