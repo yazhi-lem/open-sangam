@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_011",
+  "poem": "inna-narpathu",
+  "number": 11,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:11:18+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:19+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 612,
+      "completionTokens": 64,
+      "latencyMs": 1250,
+      "value": {
+        "urai": "ஒருவர் தன் மனைவியிடம் கூறுகிறார். 'உடல் நலமில்லாத எனக்கு, நீ என் அருகில் இல்லாதபோது நான் மிகவும் சிறியவனாக, தனிமையாக உணர்கிறேன். உன்னுடன் இல்லாதபோது நான் யாருக்கும் சொந்தமில்லாதவன் போலவும், கடன்பட்டவன் போலவும் உணர்கிறேன்.'"
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:20+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 607,
+      "completionTokens": 43,
+      "latencyMs": 1156,
+      "value": {
+        "english": "Without a body, a wife, what is she? Without a home, a small one. Without companions, without connections, who is she indebted to? I wish to see her."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:27+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 670,
+      "completionTokens": 605,
+      "latencyMs": 7077,
+      "value": {
+        "words": [
+          {
+            "form": "உடம்பா",
+            "root": "உடல்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "உடம்பு"
+          },
+          {
+            "form": "டில்லாத",
+            "root": "திலாதல்",
+            "urichol": "வினை எச்சம்",
+            "etymology": "",
+            "gloss": "இல்லாத"
+          },
+          {
+            "form": "மனைவிதோ",
+            "root": "மனைவி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மனைவி"
+          },
+          {
+            "form": "ளின்னா",
+            "root": "என்னுள்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "இடனில்",
+            "root": "இடம்",
+            "urichol": "இடைச்சொல்",
+            "etymology": "",
+            "gloss": "இடத்தில்"
+          },
+          {
+            "form": "சிறியரோ",
+            "root": "சிறியர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "சிறியவர்"
+          },
+          {
+            "form": "டியர்த்த",
+            "root": "ஏர்த்தல்",
+            "urichol": "வினை எச்சம்",
+            "etymology": "",
+            "gloss": "ஏர்த்த"
+          },
+          {
+            "form": "நண்பின்னா",
+            "root": "நண்பன்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "நண்பன்"
+          },
+          {
+            "form": "இடங்கழி",
+            "root": "இடங்கல்",
+            "urichol": "வினை எச்சம்",
+            "etymology": "",
+            "gloss": "இடங்கழிதல்"
+          },
+          {
+            "form": "யாளர்",
+            "root": "யாள்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "ஒருவர்"
+          },
+          {
+            "form": "தொடர்பின்னா",
+            "root": "தொடர்பு",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "தொடர்பு"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வினை",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "வினை"
+          },
+          {
+            "form": "கடனுடையார்",
+            "root": "கடனை",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "கடனாளர்"
+          },
+          {
+            "form": "காணப்",
+            "root": "காண்ப",
+            "urichol": "வினை எச்சம்",
+            "etymology": "",
+            "gloss": "காண்பதற்கு"
+          },
+          {
+            "form": "புகல்",
+            "root": "புகல்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "பயிற்சி"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:29+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 633,
+      "completionTokens": 84,
+      "latencyMs": 1656,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "மனைவி",
+            "description": "மனைவி உடம்பில் இல்லாதது குறித்துக் கவலை கொண்டவர், அவர் தன் நண்பரிடம் தன் நிலையை விவரிக்கிறார்."
+          },
+          {
+            "title": "கடன்பட்டவர்",
+            "description": "கடன்பட்டவர் காணப் புகல் என்பது, கடன் கொடுத்தவரிடம் சென்று கடனைத் திருப்பிச் செலுத்த வேண்டும் என்ற நிலையைக் குறிக்கிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:31+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 90,
+      "latencyMs": 1702,
+      "value": {
+        "poetics": "பாடலில் ஏழு அடி உள்ளன. முதல் இரண்டு அடிகளில் சீர் அமைப்புத் தெரியவில்லை. மூன்றாம் அடியில் ‘இடனில் சிறியரோ டியர்த்தநண்பின்னா’ என்ற தொடரில், ‘இடனில்’ என்ற ஒரு சொல்லுக்குப் பின் சீர் அமைப்புத் தொடங்குகிறது. நான்காம் அடியிலும் சீர் அமைப்புத் தெரிகிறது. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

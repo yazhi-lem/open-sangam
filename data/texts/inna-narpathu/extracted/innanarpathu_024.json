@@ -1,0 +1,177 @@
+{
+  "id": "innanarpathu_024",
+  "poem": "inna-narpathu",
+  "number": 24,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:14:12+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:13+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 621,
+      "completionTokens": 63,
+      "latencyMs": 1593,
+      "value": {
+        "urai": "ஒருவர், ஏமமில் மூதூர் என்னும் இடத்தில் வாழ்ந்த, தீமை உடையவரோடு நட்பு கொள்ள வேண்டாம் என்று கூறுகிறார். ஏனெனில், அவர் காம இச்சை மிகுந்தவர், உயிரைப் பறிக்கும் தன்மை உடையவர். இத்தகையவருடன் நட்பு கொள்ளுதல் கூடாது என்பதே இதன் பொருள்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:14+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 52,
+      "latencyMs": 1266,
+      "value": {
+        "english": "From the land of Aymmal, a noble and aged man, what harm could he do? I ask you, what evil could he inflict? With such a man, I shall form a friendship, with affection and respect."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:21+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 679,
+      "completionTokens": 569,
+      "latencyMs": 7046,
+      "value": {
+        "words": [
+          {
+            "form": "ஏமமில்",
+            "root": "ஏமம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பாண்டிநாட்டு வணிகர்"
+          },
+          {
+            "form": "மூதூ",
+            "root": "மூது",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மூதுரை"
+          },
+          {
+            "form": "ரிருத்தன்",
+            "root": "இருத்தல்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "இருந்த"
+          },
+          {
+            "form": "மிகவின்னா",
+            "root": "மிகவுள்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "மிகவும்"
+          },
+          {
+            "form": "தீமை",
+            "root": "தீம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தீமை"
+          },
+          {
+            "form": "உடையா",
+            "root": "உடை",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "உடைய"
+          },
+          {
+            "form": "ரயிலிருந்த",
+            "root": "ஏறு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "ஏறி இருந்த"
+          },
+          {
+            "form": "னன்கின்னா",
+            "root": "நன்மை",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "நன்மை"
+          },
+          {
+            "form": "காமமுதிரி",
+            "root": "காமம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "காமம்"
+          },
+          {
+            "form": "னுயிர்க்கின்னா",
+            "root": "உயிர்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "உயிர்க்கு"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "வாங்க"
+          },
+          {
+            "form": "யாமென்",
+            "root": "நாம்",
+            "urichol": "சுட்டுப்பெயர்",
+            "etymology": "",
+            "gloss": "நாங்கள்"
+          },
+          {
+            "form": "பவரொடு",
+            "root": "பவர்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "சக்தியோடு"
+          },
+          {
+            "form": "நட்பு",
+            "root": "நட்பு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நட்பு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:24+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 642,
+      "completionTokens": 94,
+      "latencyMs": 2437,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "ஏமம்",
+            "description": "ஏமம் என்பது அரசரின் பாதுகாப்பிலும், தங்குமிடத்திலும் வழங்கப்படும் ஒரு கௌரவமாகும். இது விருந்தினரை உபசரிக்கும் முறையையும் குறிக்கிறது."
+          },
+          {
+            "title": "காமமுதிரி",
+            "description": "காமமுதிரி என்பது ஒருவரது உயிர் மற்றும் உடலை குறிக்கும் சொல். இது ஒருவரின் வாழ்வின் முக்கியத்துவத்தை உணர்த்துகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:25+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 625,
+      "completionTokens": 29,
+      "latencyMs": 952,
+      "value": {
+        "poetics": "அடி: 4, திணை: தெரியவில்லை, கருப்பொருள்: நட்பு, அணி: எதுகை"
+      }
+    }
+  }
+}

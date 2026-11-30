@@ -1,0 +1,193 @@
+{
+  "id": "innanarpathu_007",
+  "poem": "inna-narpathu",
+  "number": 7,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:10:25+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:27+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 612,
+      "completionTokens": 58,
+      "latencyMs": 1562,
+      "value": {
+        "urai": "ஒருவர், தான் வலிமை இல்லாதவனாக இருந்தாலும், வீரத்தின் அழகையும், மலரின் அழகையும், பணிவின் அழகையும், மாறுதலுக்கு உட்படாத தன்மையையும் கொண்டிருப்பதாகக் கூறுகிறார். தன்னுடைய இந்த குணங்களை மற்றவர்களுக்கு எடுத்துரைக்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:28+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 607,
+      "completionTokens": 57,
+      "latencyMs": 1312,
+      "value": {
+        "english": "He who is not skilled in warfare, what is the beauty of his army? He who is not skilled in flowers, what is the beauty of his garland? He who is not skilled in modesty, what is the beauty of his restraint? Tell me."
+      }
+    },
+    "glossary": {
+      "status": "invalid",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:36+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 670,
+      "completionTokens": 549,
+      "latencyMs": 8500,
+      "error": "glossary entry 'பிடித்த' has no gloss",
+      "value": {
+        "words": [
+          {
+            "form": "ஆற்ற",
+            "root": "ஆற்ற",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "வலிமை"
+          },
+          {
+            "form": "எ",
+            "root": "",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "எதிர்மறைக்குறிப்பு"
+          },
+          {
+            "form": "லாது",
+            "root": "",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "எதிர்மறைக்குறிப்பு"
+          },
+          {
+            "form": "தான்",
+            "root": "",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "சுட்டுப்பெயர்"
+          },
+          {
+            "form": "பிடித்த",
+            "root": "பிடி",
+            "urichol": "வினை"
+          },
+          {
+            "form": "படையின்னா",
+            "root": "படை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "படையின்"
+          },
+          {
+            "form": "நாற்ற",
+            "root": "நாற்ற",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "சுவை"
+          },
+          {
+            "form": "மிலாத",
+            "root": "",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "எதிர்மறைக்குறிப்பு"
+          },
+          {
+            "form": "மலரி",
+            "root": "மலர்",
+            "urichol": "பெயர்"
+          },
+          {
+            "form": "ன",
+            "root": "",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "உருபு"
+          },
+          {
+            "form": "அழகின்னா",
+            "root": "அழகு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "அழகின்"
+          },
+          {
+            "form": "தேற்ற",
+            "root": "தேர்",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "விதி"
+          },
+          {
+            "form": "மிலாதான்",
+            "root": "",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "எதிர்மறைக்குறிப்பு"
+          },
+          {
+            "form": "றுணிவின்னா",
+            "root": "றுணிவு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "குறை"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாள்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வாளின்"
+          },
+          {
+            "form": "மாற்ற",
+            "root": "மாற்றம்",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "மாறுதல்"
+          },
+          {
+            "form": "மறியா",
+            "root": "மறி",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "மறு"
+          },
+          {
+            "form": "னுரை",
+            "root": "நிறு",
+            "urichol": "வினை"
+          },
+          {}
+        ]
+      }
+    },
+    "notes": {
+      "status": "invalid",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:37+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 633,
+      "completionTokens": 6,
+      "latencyMs": 828,
+      "error": "culturalNotes is empty",
+      "value": {
+        "culturalNotes": []
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:38+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 42,
+      "latencyMs": 1296,
+      "value": {
+        "poetics": "இது ஆசிரியப்பா. நான்கு வரிகள் உள்ளன. ஒவ்வொரு வரியிலும் 18 சீர்கள் உள்ளன. திணை தெரியவில்லை. கருப்பொருள் தெரியவில்லை. அணி தெரியவில்லை."
+      }
+    }
+  }
+}

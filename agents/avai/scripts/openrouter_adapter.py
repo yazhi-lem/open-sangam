@@ -23,6 +23,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from pathlib import Path
 
 DEFAULT_API_BASE = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "google/gemini-2.5-flash"
@@ -37,6 +38,30 @@ _FENCE_RE = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$", re.IGNORECASE)
 
 class OpenRouterError(RuntimeError):
     """Any failure talking to OpenRouter, or parsing what it returned."""
+
+
+def load_env(path: Path | None = None) -> None:
+    """Load `agents/avai/.env` so a script works without importing `avai.agent`.
+
+    `avai/config.py` does this for the service; scripts that only import the
+    adapter would otherwise see no key at all. Existing env vars win.
+    """
+    env_path = path or (Path(__file__).resolve().parents[1] / ".env")
+    if not env_path.is_file():
+        return
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(env_path, override=False)
+        return
+    except ImportError:
+        pass
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
 @dataclass(frozen=True)

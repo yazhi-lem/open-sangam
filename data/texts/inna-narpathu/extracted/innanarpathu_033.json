@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_033",
+  "poem": "inna-narpathu",
+  "number": 33,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:16:13+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:14+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 60,
+      "latencyMs": 1264,
+      "value": {
+        "urai": "கள்ளுண்பவர் ஒருவரது செயலைப் பற்றி வினவும்போது, அவர் முள்ளுடைக் காட்டி, அது வெள்ளம் படுக்கும் கொலையென்று வாங்குகிறார். எனவே, கள்ளுண்பவர்களுடன் தொடர்பு கொள்வது சரியல்ல என்று கூறப்படுகிறது."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:16+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 614,
+      "completionTokens": 61,
+      "latencyMs": 1421,
+      "value": {
+        "english": "He who drinks liquor speaks of matters of consequence; with thorny appearance, he conducts himself as if he were a fool; when a flood comes, he acquires the violence of a torrent; if he obtains it, the connection of the deceitful is (that of) liquor."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:23+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 677,
+      "completionTokens": 570,
+      "latencyMs": 7657,
+      "value": {
+        "words": [
+          {
+            "form": "கள்ளுண்பான்",
+            "root": "கள்ளுண்ப",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கள்ளுண்பவர்"
+          },
+          {
+            "form": "கூறுங்",
+            "root": "கூறு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "சொல்லுகிற"
+          },
+          {
+            "form": "கருமப்",
+            "root": "கருமம்",
+            "urichol": "பெயரெதி",
+            "etymology": "",
+            "gloss": "தீய"
+          },
+          {
+            "form": "பொருளின்னா",
+            "root": "பொருள்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பொருளை"
+          },
+          {
+            "form": "முள்ளுடைக்",
+            "root": "முள்ளுடை",
+            "urichol": "பெயரெதி",
+            "etymology": "",
+            "gloss": "முள்ளுடைய"
+          },
+          {
+            "form": "காட்டி",
+            "root": "காட்டு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "காண்பித்து"
+          },
+          {
+            "form": "னடத்த",
+            "root": "நட",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "நடத்த"
+          },
+          {
+            "form": "னனியின்னா",
+            "root": "நனி",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "மிகவும்"
+          },
+          {
+            "form": "வெள்ளம்",
+            "root": "வெள்ளு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வெள்ளம்"
+          },
+          {
+            "form": "படுமாக்",
+            "root": "படு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "படும்படி"
+          },
+          {
+            "form": "கொலையின்னா",
+            "root": "கொலை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கொலையை"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "வாங்கும்படி"
+          },
+          {
+            "form": "கள்ள",
+            "root": "கள்ளு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கள்ள"
+          },
+          {
+            "form": "மனத்தார்",
+            "root": "மனம்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மனமுடையோர்"
+          },
+          {
+            "form": "தொடர்பு",
+            "root": "தொடர்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "தொடர்பு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:25+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 640,
+      "completionTokens": 92,
+      "latencyMs": 2250,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "கள்ளுண்பான்",
+            "description": "கள்ளுண்பவர் ஒருவர் கூறும் கூற்று இது. அக்கால சமூகத்தில் கள் அருந்துபவர்கள் கூற்றுகளுக்கு முக்கியத்துவம் இருந்திருக்கலாம்."
+          },
+          {
+            "title": "கொலை",
+            "description": "வெள்ளம் படுக்கும்போது கொலை செய்வது தவறான செயல் என்று பாடல் குறிப்பிடுகிறது. இது அக்காலத்திய நீதி நெறிமுறைகளை உணர்த்துகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:27+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 623,
+      "completionTokens": 45,
+      "latencyMs": 1327,
+      "value": {
+        "poetics": "பாடலில் ஒரு வரியே உள்ளது. வரியின் அடி எண்ணிக்கை தெரியவில்லை. சீர்/தளை அமைப்பு தெரியவில்லை. திணை, கருப்பொருள், அணி ஆகியவையும் தெரியவில்லை."
+      }
+    }
+  }
+}

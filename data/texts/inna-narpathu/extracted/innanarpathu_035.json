@@ -1,0 +1,191 @@
+{
+  "id": "innanarpathu_035",
+  "poem": "inna-narpathu",
+  "number": 35,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:16:41+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:43+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 623,
+      "completionTokens": 54,
+      "latencyMs": 1437,
+      "value": {
+        "urai": "அழகுடையானே, நீ எழில்களோடு நீங்கி, நீண்ட நாட்களாகக் குழவியுடன் இனிமையாக வாழ்ந்த மரத்தடியில் குழவிகளால் ஏற்பட்ட நோயினால் என்ன செய்வது? நீ பேதை என்று சொல்லலாமா?"
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:44+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 618,
+      "completionTokens": 56,
+      "latencyMs": 1265,
+      "value": {
+        "english": "When the clouds depart, and you are long-haired, when the sweet sound of the flute is heard, and the fragrance of the forest is felt, when you have young children afflicted with illness, when you are called a foolish, beautiful maiden."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:52+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 681,
+      "completionTokens": 605,
+      "latencyMs": 8093,
+      "value": {
+        "words": [
+          {
+            "form": "எழிலி",
+            "root": "எழில்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "அழகு"
+          },
+          {
+            "form": "உறைநீங்கி",
+            "root": "உறை",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "தங்கி"
+          },
+          {
+            "form": "நீண்டையார்க்",
+            "root": "நீண்டாய்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நீண்டாயர்"
+          },
+          {
+            "form": "கின்னா",
+            "root": "கின்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "என்று"
+          },
+          {
+            "form": "குழலி",
+            "root": "குழலி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "குழலி"
+          },
+          {
+            "form": "னினிய",
+            "root": "நினை",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "நினைந்த"
+          },
+          {
+            "form": "மரத்",
+            "root": "மரம்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மரம்"
+          },
+          {
+            "form": "தோசைநன்",
+            "root": "தோசை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "தோசை"
+          },
+          {
+            "form": "கின்னா",
+            "root": "கின்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "என்று"
+          },
+          {
+            "form": "குழவிக",
+            "root": "குழவி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "குழவிகள்"
+          },
+          {
+            "form": "ளுற்ற",
+            "root": "உற்று",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "உற்ற"
+          },
+          {
+            "form": "பிணியின்னா",
+            "root": "பிணி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பிணி"
+          },
+          {
+            "form": "வின்னா",
+            "root": "விண்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "என்று"
+          },
+          {
+            "form": "அழகுடையான்",
+            "root": "அழகு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "அழகுடைய"
+          },
+          {
+            "form": "பேதை",
+            "root": "பேதை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பேதை"
+          },
+          {
+            "form": "யெனல்",
+            "root": "என்று",
+            "urichol": "உருபு",
+            "etymology": "",
+            "gloss": "என்று"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:54+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 644,
+      "completionTokens": 91,
+      "latencyMs": 1687,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "குழலி",
+            "description": "குழலி என்பது ஒருவித யாழ் அல்லது இசைக்கருவியைக் குறிக்கிறது. இதன் மூலம் பாடலின் சூழல் இசை மற்றும் கலை சார்ந்ததாக உள்ளது."
+          },
+          {
+            "title": "மரத் தோசை",
+            "description": "மரத் தோசை என்பது மரத்தின் பழம் அல்லது காய்களைக் குறிக்கும். இது அக்கால மக்களின் உணவுப் பழக்க வழக்கங்களை வெளிப்படுத்துகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:55+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 627,
+      "completionTokens": 45,
+      "latencyMs": 1375,
+      "value": {
+        "poetics": "அடி: 20, திணை: கையுறை, கருப்பொருள்: தலைவியின் அழகு, அணி: உவமை. பாடலில் சீர் அமைப்புத் தெரியவில்லை."
+      }
+    }
+  }
+}

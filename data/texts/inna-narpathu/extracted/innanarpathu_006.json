@@ -1,0 +1,121 @@
+{
+  "id": "innanarpathu_006",
+  "poem": "inna-narpathu",
+  "number": 6,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:10:10+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:12+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 621,
+      "completionTokens": 110,
+      "latencyMs": 2156,
+      "value": {
+        "urai": "அறம் உள்ளத்தினர் கூறும் கடுமையான சொற்கள், மறம் [வீரம்] உள்ளத்தினர் போர்க்களத்தில் மடிந்து செல்பது, துன்பம் உடையவர் கொடையைப் பெறுவது, கொடிய பாடல் உடையவர் வாய்ச்சொல் ஆகிய இவை எல்லாம் ஒன்றோடொன்று தொடர்புடையவை என்று இப்பாடல் கூறுகிறது. அதாவது, அறம், வீரம், துன்பம், கொடை, பாடல் ஆகிய இவை ஒருவருடைய வாழ்க்கையில் பின்னிப்பிணைந்து இருக்கின்றன என்பதைப் poeta உணர்த்துகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:14+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 57,
+      "latencyMs": 1703,
+      "value": {
+        "english": "Those who speak harsh words, as the generous Arumanattar say, are those whose hearts are subdued by the loss of their chieftain, those who are afflicted by suffering, those who are cruel in giving, those whose words are cruel from their mouths."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:22+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 679,
+      "completionTokens": 662,
+      "latencyMs": 7952,
+      "value": {
+        "words": [
+          {
+            "form": "கொடையின்னா",
+            "root": "கொடை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கொடை"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வெல்லுதல்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "வென்ற"
+          },
+          {
+            "form": "கொடும்பாடு",
+            "root": "கொடுபாடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கடுமையான துன்பம்"
+          },
+          {
+            "form": "உடையார்",
+            "root": "உடைமை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உடைய"
+          },
+          {
+            "form": "வாய்ச்",
+            "root": "வாய்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வாய்"
+          },
+          {
+            "form": "சொல்",
+            "root": "சொல்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "சொல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:24+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 642,
+      "completionTokens": 96,
+      "latencyMs": 1610,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "அறம்",
+            "description": "அறம் என்பது அறநெறி சார்ந்த நற்பண்புகளைக் குறிக்கிறது. அறம் சார்ந்த சொற்கள் உயர்ந்த ஒழுக்கத்தையும், நேர்மையையும் வலியுறுத்துகின்றன."
+          },
+          {
+            "title": "கொடை",
+            "description": "கொடை என்பது தாராளமாக வழங்குதல் அல்லது தானம் செய்தல் ஆகியவற்றை உள்ளடக்கியது. கொடை வழங்குபவர்கள் உயர்ந்த இடத்தில் கருதப்படுகிறார்கள்."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:25+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 625,
+      "completionTokens": 69,
+      "latencyMs": 1312,
+      "value": {
+        "poetics": "பாடலில் நான்கு வரிகள் உள்ளன. முதல் வரியில் 18 அசைகள் உள்ளன. இரண்டாவது வரியில் 21 அசைகள் உள்ளன. மூன்றாவது வரியில் 21 அசைகள் உள்ளன. நான்காவது வரியில் 18 அசைகள் உள்ளன. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

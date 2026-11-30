@@ -1,0 +1,170 @@
+{
+  "id": "innanarpathu_029",
+  "poem": "inna-narpathu",
+  "number": 29,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:15:17+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:18+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 620,
+      "completionTokens": 70,
+      "latencyMs": 1327,
+      "value": {
+        "urai": "ஒருவர், தம் குலத்தின் சிறப்பை மற்றவர்களிடம் விவரிக்கிறார். தம் குலத்தினர் மாடுகளைப் பராமரிப்பதில் சிறந்தவர்கள் என்றும், நீர்நிலைகளைத் தடுத்து நிறுத்துவதில் வல்லவர்கள் என்றும் கூறுகிறார். மேலும், அவர்கள் அறிவில்லாதவர்களைக் கேட்பதில்லை என்று குறிப்பிடுகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:19+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 46,
+      "latencyMs": 1282,
+      "value": {
+        "english": "He who does not know the signs, having yoked the noble horse, does not know the rushing waters; he who does not know wisdom, does not know the secret that the wise man heard."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:26+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 678,
+      "completionTokens": 491,
+      "latencyMs": 6467,
+      "value": {
+        "words": [
+          {
+            "form": "குறியறியான்",
+            "root": "குறியறி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "தெரியாத"
+          },
+          {
+            "form": "மாநாக",
+            "root": "மா+நாக",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "சிறந்த பாம்பு"
+          },
+          {
+            "form": "மாட்டுவித்த",
+            "root": "மாட்டு+வி",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "தந்துவிட்ட"
+          },
+          {
+            "form": "லின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "தறியறியா",
+            "root": "தரி+அறி",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "தெரிந்து அறியாத"
+          },
+          {
+            "form": "னீரின்",
+            "root": "நீர்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நீர்"
+          },
+          {
+            "form": "பாய்ந்தாட",
+            "root": "பாய்+ஆடு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பாய்ந்து ஆடி"
+          },
+          {
+            "form": "மக்கட்",
+            "root": "மக்கள்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மக்களின்"
+          },
+          {
+            "form": "பெறலின்னா",
+            "root": "பெறு+என்ன",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பெற்று என்ன"
+          },
+          {
+            "form": "வின்னா",
+            "root": "என்று",
+            "urichol": "இடைச்சொல்",
+            "etymology": "",
+            "gloss": "என்று"
+          },
+          {
+            "form": "செறிவிலான்",
+            "root": "செறிவு+இலா",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "அறிவு இல்லாத"
+          },
+          {
+            "form": "கேட்ட",
+            "root": "கேள்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கேட்ட"
+          },
+          {
+            "form": "மறை",
+            "root": "மறை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மறை"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:27+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 641,
+      "completionTokens": 77,
+      "latencyMs": 1266,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "மாநாகன்",
+            "description": "மாநாகன் என்பது ஒரு பெயர். இது ஒரு மனிதரைக் குறிக்கிறது."
+          },
+          {
+            "title": "மக்கட்பெறுதல்",
+            "description": "மக்கட்பெறுதல் என்பது மக்கள் பெற்றுக்கொள்ளுதலைக் குறிக்கும் ஒரு செயல். இது ஒரு முக்கியமான சமூக வழக்கமாக இருந்திருக்கலாம்."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:28+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 624,
+      "completionTokens": 47,
+      "latencyMs": 1062,
+      "value": {
+        "poetics": "பாடலில் ஒரு வரியே உள்ளது. அது நான்கு அடிகளைக் கொண்டது. ஒவ்வொரு அடியிலும் நான்கு சீர்கள் உள்ளன. இது ஆசிரியப்பா யாப்பின் கீழ் வரும். திணை மற்றும் கருப்பொருள் தெரியவில்லை."
+      }
+    }
+  }
+}

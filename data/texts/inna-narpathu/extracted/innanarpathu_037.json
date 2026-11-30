@@ -1,0 +1,173 @@
+{
+  "id": "innanarpathu_037",
+  "poem": "inna-narpathu",
+  "number": 37,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:17:09+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:11+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 626,
+      "completionTokens": 70,
+      "latencyMs": 1640,
+      "value": {
+        "urai": "சிறியவர்களைக் குறித்துக் கோபம் கொள்ளக் கூடாது. கோபம் கொண்டால், நறிய மலரைப் போலப் பெரிய மனமும் நாற்றம் இல்லாதது போல் துறையறியாத ஒருவரின் மனமும், நீர் இழிந்து போவது போல் அறிவும், வினாபடுவதற்குத் தகுதியற்றது போல் இருக்கும்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:13+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 621,
+      "completionTokens": 56,
+      "latencyMs": 1500,
+      "value": {
+        "english": "The fragrant flower is great, but why does it not smell? If one does not know the fragrance, one grieves and goes. If one does not know, one is questioned, what is that? To be angry with the small is bad."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:20+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 684,
+      "completionTokens": 581,
+      "latencyMs": 7203,
+      "value": {
+        "words": [
+          {
+            "form": "நறிய",
+            "root": "நறிய",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "நறுமணமுள்ள"
+          },
+          {
+            "form": "மலர்பெரிது",
+            "root": "மலர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பூ பெரியது"
+          },
+          {
+            "form": "நாறாமை",
+            "root": "நறவு",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "நறுமணம் இல்லாமை"
+          },
+          {
+            "form": "யின்னா",
+            "root": "யன்மை",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "துறையறியா",
+            "root": "துறை",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "விதி தெரியா"
+          },
+          {
+            "form": "னீரிழிந்து",
+            "root": "நீர்",
+            "urichol": "வினைமுற்று",
+            "etymology": "",
+            "gloss": "கரைந்து"
+          },
+          {
+            "form": "போகுதல்",
+            "root": "போதல்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "போதல்"
+          },
+          {
+            "form": "அறியாண்",
+            "root": "அரிதல்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "தெரியாத"
+          },
+          {
+            "form": "வினாப்படுதல்",
+            "root": "வினா",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "கேள்வி கேட்கப்படுதல்"
+          },
+          {
+            "form": "இன்னாவாங்",
+            "root": "இன்னான்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இப்படி"
+          },
+          {
+            "form": "கின்னா",
+            "root": "கினை",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்றால்"
+          },
+          {
+            "form": "சிறியார்மேற்",
+            "root": "சிறியர்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "சிறுவர்க்கு"
+          },
+          {
+            "form": "செற்றங்",
+            "root": "செற்றம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கோபம்"
+          },
+          {
+            "form": "கொளல்",
+            "root": "கொள",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "எடுத்தல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:21+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 647,
+      "completionTokens": 62,
+      "latencyMs": 1296,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "செற்றம்",
+            "description": "சிறியார்மேற் செற்றங் கொளல் என்பது, சிறியவர்களைக் கோபமூட்டுவது அல்லது அவர்களுக்குத் தீங்கு விளைவிப்பது போன்ற செயல்களைக் குறிக்கிறது. இது ஒரு விரும்பத்தகாத நடத்தையாகக் கருதப்படுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:22+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 630,
+      "completionTokens": 46,
+      "latencyMs": 1031,
+      "value": {
+        "poetics": "பாடலில் முதல் வரியின் அடிமானம் 4, இரண்டாம் வரியின் அடிமானம் 6. சீர் அமைப்பு தெரியவில்லை. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

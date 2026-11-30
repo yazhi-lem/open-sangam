@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_023",
+  "poem": "inna-narpathu",
+  "number": 23,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:13:58+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:59+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 58,
+      "latencyMs": 1562,
+      "value": {
+        "urai": "சிறையில்லாத மூதூர் [பழமையான ஊர்] வாயில்களைக் காப்பவர் துறையர் [தன்னைத் துறந்தவர்]. அவர், 'தவம் [தன்னுடைய ஒழுக்கம்] கொண்டவருக்கு அளவில் இல்லை' என்று சொல்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:00+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 610,
+      "completionTokens": 40,
+      "latencyMs": 1047,
+      "value": {
+        "english": "Without a gate to guard, without a boundary, what is the use of bathing the mouth of a priest? They say he has no merit, he has no devotion."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:08+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 673,
+      "completionTokens": 609,
+      "latencyMs": 7921,
+      "value": {
+        "words": [
+          {
+            "form": "சிறையில்லாத",
+            "root": "சிறை",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "சிறை இல்லாத"
+          },
+          {
+            "form": "மூதூரின்",
+            "root": "மூது",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மூதுரை"
+          },
+          {
+            "form": "வாயில்காப்",
+            "root": "வாயில்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வாயில் காத்தல்"
+          },
+          {
+            "form": "பின்னா",
+            "root": "பின்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "பின்பு"
+          },
+          {
+            "form": "துறையிருந்",
+            "root": "துறை",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "துறையுள்ள"
+          },
+          {
+            "form": "தாடை",
+            "root": "தாடை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தாடை"
+          },
+          {
+            "form": "கழுவுத",
+            "root": "கழுவு",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "கழுவுதல்"
+          },
+          {
+            "form": "லின்னா",
+            "root": "இல்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "இல்லாத"
+          },
+          {
+            "form": "அறைபறை",
+            "root": "அறைபறை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "அறைபறை"
+          },
+          {
+            "form": "யன்னவர்",
+            "root": "யான்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "யான் போன்றவர்"
+          },
+          {
+            "form": "சொல்லின்னா",
+            "root": "சொல்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "சொல்லுதல்"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வினை",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "வினை"
+          },
+          {
+            "form": "நிறையில்லான்",
+            "root": "நிறை",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "நிறை இல்லாத"
+          },
+          {
+            "form": "கொண்ட",
+            "root": "கொள்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கொண்ட"
+          },
+          {
+            "form": "தவம்",
+            "root": "தவம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தவம்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:10+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 636,
+      "completionTokens": 92,
+      "latencyMs": 2203,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "மூதூரின் வாயில்",
+            "description": "மூதூர் என்பது ஒரு கோட்டையின் வாயிலைக் குறிக்கிறது. இது பாதுகாப்பு அம்சங்களைக் கொண்ட ஒரு முக்கியமான இடமாகும்."
+          },
+          {
+            "title": "துறையிருந் தாடை",
+            "description": "துறையிருந் தாடை என்பது போர் வீரர்கள் ஆயுதத்துடன் காவலில் இருக்கும் இடத்தைக் குறிக்கிறது. இது கோட்டையின் பாதுகாப்பைக் குறிக்கிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:12+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 51,
+      "latencyMs": 1046,
+      "value": {
+        "poetics": "பாடலில் முதல் வரியின் அடிமானம் 8 ஆகவும், இரண்டாவது வரியின் அடிமானம் 7 ஆகவும் உள்ளது. சீர் அமைப்பு தெரியவில்லை. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

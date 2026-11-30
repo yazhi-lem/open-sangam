@@ -86,3 +86,14 @@ def test_lines_prefer_the_structured_field():
 
 def test_prompt_version_is_pinned():
     assert PROMPT_VERSION.count(".") == 1
+
+
+def test_edition_note_is_opt_in_and_explains_the_source_convention():
+    plain_system, _ = build_extraction_prompt("urai", VERSE)
+    noted_system, _ = build_extraction_prompt("urai", VERSE, edition_note=True)
+    assert "SOURCE EDITION NOTE" not in plain_system
+    assert "SOURCE EDITION NOTE" in noted_system
+    # It must name the actual defect the corpus carries, not a generic warning.
+    assert "வனப்பின்னா" in noted_system
+    assert '"abstain": true' in noted_system
+    assert len(noted_system) > len(plain_system)

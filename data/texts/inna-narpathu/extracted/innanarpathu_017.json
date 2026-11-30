@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_017",
+  "poem": "inna-narpathu",
+  "number": 17,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:12:34+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:35+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 622,
+      "completionTokens": 83,
+      "latencyMs": 1344,
+      "value": {
+        "urai": "நல்லொழுக்கம் உடைய அறிஞர்கள் போற்றும் ஒருவரின் அறிவுரையைக் கவனிக்காமல், காலம் தாழ்த்தி ஒரு செயலைச் செய்தால், அது பெரிய இழப்பாகும். அவ்வாறு காலத்தை வீணடித்து வாழாதவர், நோன்பு [வைகை] இருந்தும், பிறரிடம் உதவி வாங்கி, தன் தாயைக்கூட கைவிடும் நிலைக்கு ஆளாக நேரிடும்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:36+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 617,
+      "completionTokens": 60,
+      "latencyMs": 1125,
+      "value": {
+        "english": "The giving of great things in times of prosperity to those who are foolish in the counsel of the wise, those who do not live prosperously, those who do not observe fasts, those who obtain them by begging, abandoning their mothers – this is a great evil."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:43+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 680,
+      "completionTokens": 567,
+      "latencyMs": 6546,
+      "value": {
+        "words": [
+          {
+            "form": "ஆன்றவித்த",
+            "root": "ஆன்ற",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "உயர்ந்த அறிவு"
+          },
+          {
+            "form": "சான்றோருட்",
+            "root": "சான்று",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நல்லோர்"
+          },
+          {
+            "form": "பேதையின்னா",
+            "root": "பேதை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "அறிவில்லாதவர்"
+          },
+          {
+            "form": "புகலின்னா",
+            "root": "புகழ்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "புகழ்ச்சி"
+          },
+          {
+            "form": "மான்றிருண்ட",
+            "root": "மாறு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மாறுபட்ட"
+          },
+          {
+            "form": "போழ்தின்",
+            "root": "போழ்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "காலம்"
+          },
+          {
+            "form": "வழங்கல்",
+            "root": "வழங்கு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கொடுத்தல்"
+          },
+          {
+            "form": "பெரிதின்னா",
+            "root": "பெரிது",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "சிறந்தது"
+          },
+          {
+            "form": "நோன்றவிந்து",
+            "root": "நோன்று",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "உழைத்து"
+          },
+          {
+            "form": "வாழாதார்",
+            "root": "வாழ",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "வாழாதவர்"
+          },
+          {
+            "form": "நோன்பின்னா",
+            "root": "நோன்பு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நோன்பு"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "எடுத்தல்"
+          },
+          {
+            "form": "ஈன்றாளை",
+            "root": "ஈன்று",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பிறப்பித்த தாய்"
+          },
+          {
+            "form": "யோம்பா",
+            "root": "ஏம்ப",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பார்க்காத"
+          },
+          {
+            "form": "விடல்",
+            "root": "விடு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "விலகுதல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:45+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 643,
+      "completionTokens": 78,
+      "latencyMs": 1608,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "சான்றோர்",
+            "description": "சான்றோர் என்பது நல்லொழுக்கம், அறிவு, திறமை ஆகியவற்றை உடையவர்களைக் குறிக்கும்."
+          },
+          {
+            "title": "ஈன்றாள்",
+            "description": "ஈன்றாள் என்பது தாய்மையைக் குறிக்கும் சொல். தாய் ஒருவரின் கருணையையும், அரவணைப்பையும் இது உணர்த்துகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:46+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 626,
+      "completionTokens": 35,
+      "latencyMs": 1047,
+      "value": {
+        "poetics": "அடி: 13, திணை: முதுமை, கருப்பொருள்: பெரியோரை மதித்தல், அணி: எதுகை."
+      }
+    }
+  }
+}

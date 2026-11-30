@@ -1,0 +1,181 @@
+{
+  "id": "innanarpathu_009",
+  "poem": "inna-narpathu",
+  "number": 9,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:10:52+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:54+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 613,
+      "completionTokens": 65,
+      "latencyMs": 1764,
+      "value": {
+        "urai": "வள்ளல்கள் இல்லாத ஊரில், பரிசளிப்பவர்களுக்கு முன்னிலை வகிப்பவர்களைப் பற்றி, வண்மை இல்லாத ஒருவன் கேட்கிறான். 'வனப்பு என்னா?' என்று கேட்கிறான். பண்ணில் புரவி [குதிரை] பரிக்கும்போது, அது ஒரு நல்ல காட்சியாக இருக்கும்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:55+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 608,
+      "completionTokens": 53,
+      "latencyMs": 1532,
+      "value": {
+        "english": "In the ancient town free from strife, among the generous, they are foremost among those who receive gifts; among those of little worth, what is the value of their generosity? If they acquire horses and fine cloth, they are praised."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:03+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 671,
+      "completionTokens": 540,
+      "latencyMs": 7483,
+      "value": {
+        "words": [
+          {
+            "form": "கள்ளில்லா",
+            "root": "கள்ளின்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கள்ளு இல்லாத"
+          },
+          {
+            "form": "மூதூர்",
+            "root": "மூதுர்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மூதூர்"
+          },
+          {
+            "form": "களிகட்கு",
+            "root": "களி",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "களிக்கு"
+          },
+          {
+            "form": "நன்கின்னா",
+            "root": "நன்மை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நன்மை என்னா"
+          },
+          {
+            "form": "வள்ளல்களின்மை",
+            "root": "வள்ளல்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வள்ளல்களின்"
+          },
+          {
+            "form": "பரிசிலர்க்கு",
+            "root": "பரிசில்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பரிசில் உடையவர்களுக்கு"
+          },
+          {
+            "form": "முன்னின்னா",
+            "root": "முன்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "முன்னே என்னா"
+          },
+          {
+            "form": "வண்மை",
+            "root": "வண்மை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வண்மை"
+          },
+          {
+            "form": "யிலாளர்",
+            "root": "ஏவல்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "ஏவல் செய்பவர்"
+          },
+          {
+            "form": "வனப்பின்னா",
+            "root": "வனப்பு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வனப்பு என்னா"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "வாங்கினா"
+          },
+          {
+            "form": "பண்ணில்",
+            "root": "பண்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பண்ணில்"
+          },
+          {
+            "form": "புரவி",
+            "root": "புரவி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "புரவி"
+          },
+          {
+            "form": "பரிப்பு",
+            "root": "பரி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பரிப்பு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:04+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 634,
+      "completionTokens": 119,
+      "latencyMs": 1733,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "மூதூர்",
+            "description": "மூதூர் என்பது பழமையான, புகழ்பெற்ற ஊரைக் குறிக்கிறது. இது கள்ளில்லாத ஊராகவும், களிகட்கு ஏற்ற ஊராகவும் பாடலில் குறிப்பிடப்பட்டுள்ளது."
+          },
+          {
+            "title": "வள்ளல்கள்",
+            "description": "வள்ளல்கள் என்பவர்கள் தாராள மனப்பான்மை கொண்ட, கொடை வழங்கும் தலைவர்களைக் குறிக்கும்."
+          },
+          {
+            "title": "பரிசில்",
+            "description": "பரிசில் என்பது விழாக்களில் அல்லது சிறப்பு நிகழ்ச்சிகளில் வழங்கப்படும் கொடைகளைக் குறிக்கிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:06+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 617,
+      "completionTokens": 85,
+      "latencyMs": 1422,
+      "value": {
+        "poetics": "பாடலில் 4 வரிகள் உள்ளன. ஒவ்வொரு வரியிலும் 4 அடிகள் உள்ளன. முதல் இரண்டு வரிகளில், ஒவ்வொரு அடியிலும் 3 சீர்கள் உள்ளன. மூன்றாவது வரியில், ஒவ்வொரு அடியிலும் 4 சீர்கள் உள்ளன. நான்காவது வரியில், ஒவ்வொரு அடியிலும் 3 சீர்கள் உள்ளன. திணை மற்றும் கருப்பொருள் தெரியவில்லை. அணியின் தன்மை தெரியவில்லை."
+      }
+    }
+  }
+}

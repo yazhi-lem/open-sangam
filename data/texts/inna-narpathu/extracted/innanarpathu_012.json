@@ -1,0 +1,188 @@
+{
+  "id": "innanarpathu_012",
+  "poem": "inna-narpathu",
+  "number": 12,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:11:31+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:32+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 623,
+      "completionTokens": 85,
+      "latencyMs": 1344,
+      "value": {
+        "urai": "தலைவன் தலைவனாக இருக்கிறான். அவனது சுரண்டல் [அன்பு] போல, அவன் வலை சுمدة [வேட்டையாடி] துன்புறுத்தும் பெருமிதம் கொண்டவனாகவும், புலையுள்ளம் [அற்ப மனம்] கொண்டவனாகவும் இருக்கிறான். இதனால், பெண்மை விழைவு [பெண்ணின் காதல் ஆசை] உயிருள்ளவளாக வாழ்கிறது."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:33+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 618,
+      "completionTokens": 64,
+      "latencyMs": 1155,
+      "value": {
+        "english": "The young man, with a head adorned, and a fine garland, asks, 'What is the use of carrying a heavy load, when pride fills his heart?' He asks, 'What is the use of living, when a woman, with soft, unyielding breasts, desires him?'"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:39+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 681,
+      "completionTokens": 590,
+      "latencyMs": 6203,
+      "value": {
+        "words": [
+          {
+            "form": "தலைதண்ட",
+            "root": "தலை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தலை"
+          },
+          {
+            "form": "மாக",
+            "root": "மா",
+            "urichol": "வினை எச்சம்",
+            "etymology": "",
+            "gloss": "பெற்று"
+          },
+          {
+            "form": "சுரம்போத",
+            "root": "சுரம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "சுரணை"
+          },
+          {
+            "form": "லின்னா",
+            "root": "ல்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இல்"
+          },
+          {
+            "form": "வலைசுமந்",
+            "root": "வலை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வலை"
+          },
+          {
+            "form": "துண்பான்",
+            "root": "துண்பு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "தேடுவான்"
+          },
+          {
+            "form": "பெருமித",
+            "root": "பெருமை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பெருமை"
+          },
+          {
+            "form": "மின்னா",
+            "root": "மின்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இன்ன"
+          },
+          {
+            "form": "புலையுள்ளி",
+            "root": "புலை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "புலை"
+          },
+          {
+            "form": "வாழ்த",
+            "root": "வாழு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "வாழுதல்"
+          },
+          {
+            "form": "உயிர்க்கின்னா",
+            "root": "உயிர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உயிர்"
+          },
+          {
+            "form": "வின்னா",
+            "root": "விண்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இன்ன"
+          },
+          {
+            "form": "முலையிள்ளாள்",
+            "root": "முலை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "முலை"
+          },
+          {
+            "form": "பெண்மை",
+            "root": "பெண்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பெண்மை"
+          },
+          {
+            "form": "விழைவு",
+            "root": "விழை",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "விழைவு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:42+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 644,
+      "completionTokens": 107,
+      "latencyMs": 2546,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "தலைதண்டம்",
+            "description": "தலைதண்டம் என்பது தலைவனின் அழகிய தோற்றத்தைக் குறிக்கும்."
+          },
+          {
+            "title": "சுரம்போதல்",
+            "description": "சுரம்போதல் என்பது இசை நிகழ்ச்சியில் ஒருவரின் திறமையை வெளிப்படுத்தும் செயலாகும்."
+          },
+          {
+            "title": "பெண்மை விழைவு",
+            "description": "பெண்மை விழைவு என்பது ஒரு பெண் தனது இயல்பான குணாதிசயங்களையும், விருப்பங்களையும் வெளிப்படுத்துவதைக் குறிக்கிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:43+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 627,
+      "completionTokens": 73,
+      "latencyMs": 1625,
+      "value": {
+        "poetics": "பாடலில் முதல் வரியைப் பார்க்கும்போது, 'தலைதண்ட மாகச் சுரம்போத லின்னா' என்ற பகுதி நான்கு அடிகளைக் கொண்டுள்ளது. ஒவ்வொரு அடியிலும் நான்கு சீர்கள் உள்ளன. இது ஒரு வெண்பா யாப்பின் கீழ் வருகிறது. திணை மற்றும் கருப்பொருள் தெரியவில்லை. அணியின் வகையும் தெரியவில்லை."
+      }
+    }
+  }
+}

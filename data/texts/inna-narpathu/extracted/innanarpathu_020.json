@@ -1,0 +1,195 @@
+{
+  "id": "innanarpathu_020",
+  "poem": "inna-narpathu",
+  "number": 20,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:13:12+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:14+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 621,
+      "completionTokens": 101,
+      "latencyMs": 1733,
+      "value": {
+        "urai": "வீரர்கள் போரில் கடுமையாகப் பேசும்போதும், மாரிநாடில் கூவும் குயிலின் குரலிலும், மாரி வளம் பொய்த்துப் போன ஊர்க்கிலும், வீரர் ஒருவர் தன் துணைவியிடம், 'எனக்கு மூரி [குதிரை] யெருது [உலை] கொண்டு உழவு [வேலை] செய்ய வேண்டும்' என்று கூறுகிறார். அவர் தன் துணையை ஏதோ ஒரு செயல செய்யும்படி கேட்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:15+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 52,
+      "latencyMs": 1125,
+      "value": {
+        "english": "What is the sound of the parrot-like cuckoo calling in the rain? What is the harsh utterance of the valiant heroes? What is the drought of the land? What is it that makes them toil for a little rice?"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:24+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 679,
+      "completionTokens": 663,
+      "latencyMs": 9110,
+      "value": {
+        "words": [
+          {
+            "form": "மாரி",
+            "root": "மாரி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மழை"
+          },
+          {
+            "form": "நாட்",
+            "root": "நாட",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "விளையாடுதல்"
+          },
+          {
+            "form": "கூவுங்",
+            "root": "கூவு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "கூர்மையாக ஒலித்தல்"
+          },
+          {
+            "form": "குயிலின்",
+            "root": "குயில்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "குயிலின்"
+          },
+          {
+            "form": "குரலின்னா",
+            "root": "குரல்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "குரலின்"
+          },
+          {
+            "form": "வீர",
+            "root": "வீர்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "வீரமான"
+          },
+          {
+            "form": "மிலாளர்",
+            "root": "மிலாளன்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வீரர்கள்"
+          },
+          {
+            "form": "கடுமொழிக்",
+            "root": "கடுமொழி",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "கடுமையான சொற்கள்"
+          },
+          {
+            "form": "கூற்றின்னா",
+            "root": "கூற்று",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "கூற்று"
+          },
+          {
+            "form": "மாரி",
+            "root": "மாரி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மழை"
+          },
+          {
+            "form": "வளம்பொய்ப்பி",
+            "root": "வளம்பு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "வளம்புதல்"
+          },
+          {
+            "form": "னூர்க்கின்னா",
+            "root": "ஊர்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "ஊரின்"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாள்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "வாளின்"
+          },
+          {
+            "form": "மூரி",
+            "root": "மூரி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கதிரவன்"
+          },
+          {
+            "form": "யெருத்தா",
+            "root": "எருது",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "எருதினது"
+          },
+          {
+            "form": "லுழவு",
+            "root": "உழவு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "உழுதல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:28+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 642,
+      "completionTokens": 128,
+      "latencyMs": 3171,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "குயில்",
+            "description": "குயிலின் குரல் மாரிநாட்டுக் கூவாகக் குறிப்பிடப்படுவது, குயிலின் ஒலி மழையை அழைப்பது போன்ற நம்பிக்கையைக் காட்டுகிறது."
+          },
+          {
+            "title": "வீர மிலாளர்",
+            "description": "வீர மிலாளர் என்பது வீரத் திறமை கொண்ட போர் வீரர்களைக் குறிக்கிறது. அவர்களின் கூற்றுக்கள் கடுமையானவை."
+          },
+          {
+            "title": "மூரி",
+            "description": "மூரி என்பது ஒரு வகையான தானியத்தைக் குறிக்கிறது. இது உழவு செய்யப் பயன்படும் எருதுகளுக்கு உணவாக வழங்கப்படுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:29+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 625,
+      "completionTokens": 42,
+      "latencyMs": 985,
+      "value": {
+        "poetics": "அடி எண்: 4. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: வீரர் கூற்று. அணி: உவமை."
+      }
+    }
+  }
+}

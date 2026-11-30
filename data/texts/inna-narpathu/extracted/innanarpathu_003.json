@@ -1,0 +1,188 @@
+{
+  "id": "innanarpathu_003",
+  "poem": "inna-narpathu",
+  "number": 3,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:09:33+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:34+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 57,
+      "latencyMs": 1187,
+      "value": {
+        "urai": "கொடுங்கோல் மறமன்னர் ஆட்சி கீழ் வாழ்தல், ஆற்றல் மிகுந்த நீர் இல்லாமல் நீந்துதல், கடுமையாகப் பேசும் மனிதர்களுடன் பழகுதல் - இவை எல்லாம் உயிருக்குத் துன்பம் தருபவை என்று புலவர் கூறுகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:36+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 611,
+      "completionTokens": 48,
+      "latencyMs": 1062,
+      "value": {
+        "english": "What is it to live under cruel, mighty kings? What is it to swim without a companion? What is it to associate with those who speak harshly? What is it to live erratically for a life."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:42+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 674,
+      "completionTokens": 605,
+      "latencyMs": 6812,
+      "value": {
+        "words": [
+          {
+            "form": "கொடுங்கோல்",
+            "root": "கொடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கடுமையான"
+          },
+          {
+            "form": "மறமன்னர்",
+            "root": "மறை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வீரர்கள்"
+          },
+          {
+            "form": "கீழ்வாழ்தல்",
+            "root": "கீழ்வாழ",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "கீழ்ப்படிந்து வாழ்வது"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "நெடுநீர்",
+            "root": "நெடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நீளமான நீர்"
+          },
+          {
+            "form": "புணையின்றி",
+            "root": "புணைக",
+            "urichol": "வினை எச்சம்",
+            "etymology": "",
+            "gloss": "சேராமல்"
+          },
+          {
+            "form": "நீந்துதல்",
+            "root": "நீந்து",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "நீந்துவது"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "கடுமொழி",
+            "root": "கடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கடுமையான மொழி"
+          },
+          {
+            "form": "யாளர்",
+            "root": "யார்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ஒருவர்"
+          },
+          {
+            "form": "தொடர்பின்னா",
+            "root": "தொடர்பு",
+            "urichol": "வினை எச்சம்",
+            "etymology": "",
+            "gloss": "தொடர்பில்லாமல்"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "தடுமாறி",
+            "root": "தடுமாற",
+            "urichol": "வினை எச்சம்",
+            "etymology": "",
+            "gloss": "தடுமாறி"
+          },
+          {
+            "form": "வாழ்தல்",
+            "root": "வாழ",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "வாழ்தல்"
+          },
+          {
+            "form": "உயிர்க்கு",
+            "root": "உயிர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உயிருக்கு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:44+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 637,
+      "completionTokens": 137,
+      "latencyMs": 2125,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "மன்னர் ஆட்சி",
+            "description": "கொடுங்கோல் மன்னர் கீழ் வாழ்தல் என்பது துன்பகரமான நிலையாகும். இது மன்னரின் கொடுமையான ஆட்சி முறையைக் காட்டுகிறது."
+          },
+          {
+            "title": "நீந்துதல்",
+            "description": "நீந்துதல் என்பது இங்கு ஒருவிதமான வாழ்க்கையை அல்லது முயற்சியைக் குறிக்கிறது. மன்னரின் கீழ் வாழ்தல் போன்ற கடினமான சூழலில் இருந்து விலகிச் செல்வதைக் குறிக்கிறது."
+          },
+          {
+            "title": "கடுமொழி",
+            "description": "கடுமொழி யாளர் தொடர்பில் இருப்பது வாழ்க்கையில் தடுமாற்றத்தை ஏற்படுத்தும். அவர்களின் வார்த்தைகள் மனதிற்கு வருத்தத்தை அளிக்கின்றன."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:46+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 620,
+      "completionTokens": 78,
+      "latencyMs": 1953,
+      "value": {
+        "poetics": "பாடலில் நான்கு வரிகள் உள்ளன. முதல் வரியில் 18 அசைகள் உள்ளன. இரண்டாவது வரியில் 18 அசைகள் உள்ளன. மூன்றாவது வரியில் 18 அசைகள் உள்ளன. நான்காவது வரியில் 18 அசைகள் உள்ளன. இது ஒரு வெண்பா போல் உள்ளது. திணை, கருப்பொருள், அணி ஆகிய விவரங்கள் தெரியவில்லை."
+      }
+    }
+  }
+}

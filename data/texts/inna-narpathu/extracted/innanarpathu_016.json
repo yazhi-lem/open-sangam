@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_016",
+  "poem": "inna-narpathu",
+  "number": 16,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:12:22+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:23+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 611,
+      "completionTokens": 67,
+      "latencyMs": 1235,
+      "value": {
+        "urai": "ஒருவர் தன் செல்வத்தை அனுபவிக்காமல் பாதுகாத்து வைக்கும்போது, பகைவர் அவரைத் தாக்க வரவில்லை என்றால், அவர் தனியாகவே வாழ்ந்து, எண்ணற்ற செயல்களைச் செய்து முடிக்கிறார். அதாவது, செல்வம் இல்லாவிட்டாலும், பாதுகாப்பாக இருப்பவர் பல சாதனைகள் புரியலாம் என்பதே இதன் பொருள்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:24+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 606,
+      "completionTokens": 40,
+      "latencyMs": 1031,
+      "value": {
+        "english": "Without eating, great wealth is kept; if you do not obtain the contact of enemies, if a single man keeps watch, it is a number that cannot be counted."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:31+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 669,
+      "completionTokens": 574,
+      "latencyMs": 7141,
+      "value": {
+        "words": [
+          {
+            "form": "உண்ணாது",
+            "root": "உண்ணு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "உண்ணாத"
+          },
+          {
+            "form": "வைக்கும்",
+            "root": "வை",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "வைத்திருக்கும்"
+          },
+          {
+            "form": "பெரும்பொருள்",
+            "root": "பெரிய+பொருள்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பெரிய செல்வம்"
+          },
+          {
+            "form": "வைப்பின்னா",
+            "root": "வை+என்னா",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "வைத்திருந்தால்"
+          },
+          {
+            "form": "நண்ணாப்",
+            "root": "நண",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "அடையாமல்"
+          },
+          {
+            "form": "பகைவர்",
+            "root": "பகை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "எதிரி"
+          },
+          {
+            "form": "புணர்ச்சி",
+            "root": "புணர்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "சேர்தல்"
+          },
+          {
+            "form": "நனியின்னா",
+            "root": "நனி+என்னா",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "உணர்ந்தால்"
+          },
+          {
+            "form": "கண்ணி",
+            "root": "கண்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கண்"
+          },
+          {
+            "form": "லொருவன்",
+            "root": "ஒருவன்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "ஒருவன்"
+          },
+          {
+            "form": "வனப்பின்னா",
+            "root": "வள்+என்னா",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "காத்திருந்தால்"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாள்+என்னா",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "எடுத்தால்"
+          },
+          {
+            "form": "எண்ணிலான்",
+            "root": "எண்ணில்+ஆள்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "எண்ண முடியாத"
+          },
+          {
+            "form": "செய்யுங்",
+            "root": "செய்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "செய்வது"
+          },
+          {
+            "form": "கணக்கு",
+            "root": "கண",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "எண்ணிக்கை"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:33+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 632,
+      "completionTokens": 91,
+      "latencyMs": 1577,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "வைப்பு",
+            "description": "வைப்பு என்பது செல்வத்தைச் சேமித்து வைக்கும் முறையைக் குறிக்கிறது. இது அக்காலத்திய பொருளாதார நடவடிக்கைகளில் ஒரு முக்கிய அம்சமாக இருந்திருக்கலாம்."
+          },
+          {
+            "title": "பகைவர் புணர்ச்சி",
+            "description": "பகைவர் புணர்ச்சி என்பது எதிரிகளுடனான உறவைக் குறிக்கிறது. இது போர்கள் அல்லது அரசியல் போட்டிகளுடன் தொடர்புடையதாக இருக்கலாம்."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:34+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 39,
+      "latencyMs": 1139,
+      "value": {
+        "poetics": "அடி எண்: 8. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: தெரியவில்லை. அணி: தெரியவில்லை."
+      }
+    }
+  }
+}

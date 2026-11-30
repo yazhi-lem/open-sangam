@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_025",
+  "poem": "inna-narpathu",
+  "number": 25,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:14:25+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:26+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 62,
+      "latencyMs": 1203,
+      "value": {
+        "urai": "ஒருவர், மற்றொருவரிடம், ‘இரவில் கண் விழித்திருந்து பார்ப்பது, பகைவனின் பெருமையை பார்ப்பதை விட பெரியதல்ல. கட்டியெழுப்பப்படாத பழைய உறவுகளைப் பேணுவது, நட்டுக் கடனை அடைப்பது போல் ஒரு சூது’ என்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:27+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 614,
+      "completionTokens": 58,
+      "latencyMs": 1405,
+      "value": {
+        "english": "When the eyes perceive the darkness of night, that is one thing; when they perceive the greatness of an enemy, that is another; when one enters a house without a roof, that is another; when one is deceived by a trick, that is another."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:34+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 677,
+      "completionTokens": 593,
+      "latencyMs": 7016,
+      "value": {
+        "words": [
+          {
+            "form": "நட்டா",
+            "root": "நடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நிலம்"
+          },
+          {
+            "form": "ரிடுக்கண்கள்",
+            "root": "ரிடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கண்கள்"
+          },
+          {
+            "form": "காண்டல்",
+            "root": "காண்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "பார்த்தல்"
+          },
+          {
+            "form": "நனியின்னா",
+            "root": "நனி",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "உண்மை"
+          },
+          {
+            "form": "ஒட்டார்",
+            "root": "ஒன்று",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பிறர்"
+          },
+          {
+            "form": "பெருமிதங்",
+            "root": "பெருமை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பெருமை"
+          },
+          {
+            "form": "காண்டல்",
+            "root": "காண்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "பார்த்தல்"
+          },
+          {
+            "form": "பெரிதின்னா",
+            "root": "பெரிது",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "சிறந்தது"
+          },
+          {
+            "form": "கட்டில்லா",
+            "root": "கட்டு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கட்டு இல்லாத"
+          },
+          {
+            "form": "மூதூ",
+            "root": "மூது",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "முதுமை"
+          },
+          {
+            "form": "உறையின்னா",
+            "root": "உறை",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "தங்கும்"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாள்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "பெறுதல்"
+          },
+          {
+            "form": "நட்ட",
+            "root": "நடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "சிறு"
+          },
+          {
+            "form": "கவற்றினாற்",
+            "root": "கவர்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "கவர்ந்த"
+          },
+          {
+            "form": "சூது",
+            "root": "சூடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "விசாரித்தல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:37+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 640,
+      "completionTokens": 82,
+      "latencyMs": 2233,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "நட்டா",
+            "description": "நட்டா என்பது ஒரு ஊரின் பெயராகவோ அல்லது ஒரு குறிப்பிட்ட இடத்தைக் குறிக்கவோ பயன்படுத்தப்பட்டிருக்கலாம்."
+          },
+          {
+            "title": "கவற்றின",
+            "description": "கவற்றின என்பது சூதாட்டத்தைக் குறிக்கிறது. அக்காலகட்டத்தில் சூதாட்டம் ஒரு பொழுதுபோக்காகவும், சில நேரங்களில் வணிகமாகவும் இருந்தது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:38+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 623,
+      "completionTokens": 69,
+      "latencyMs": 1235,
+      "value": {
+        "poetics": "பாடலில் நான்கு வரிகள் உள்ளன. முதல் வரியில் 18 அசைகள் உள்ளன. இரண்டாவது வரியில் 18 அசைகள் உள்ளன. மூன்றாவது வரியில் 18 அசைகள் உள்ளன. நான்காவது வரியில் 18 அசைகள் உள்ளன. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

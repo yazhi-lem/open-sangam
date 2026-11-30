@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_031",
+  "poem": "inna-narpathu",
+  "number": 31,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:15:44+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:46+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 624,
+      "completionTokens": 76,
+      "latencyMs": 1890,
+      "value": {
+        "urai": "ஒருவர், யாழின் இசையில் பாடல் எவ்வளவு பெரியது என்று எண்ணி அறியாத மக்களைப் பார்த்து, ஒழுக்கமான நாட்டைப் பற்றிய கூற்றுகள், பூமியின் அதிர்வை உண்டாக்கும் ஒலிகள், இவை எல்லாவற்றையும் பெற்றுத் தந்து, குளிர்ச்சியான குணங்கள் இல்லாதவர்களைப் போல் பகைவர் இருக்கிறார்கள் என்று சொல்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:47+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 60,
+      "latencyMs": 1797,
+      "value": {
+        "english": "When the song is great beneath the tune of the instrument, what can those who do not know count? When the customs of the clan are spoken, when the sound of the earth’s clod is heard, when it is taken, the cold ones are enemies."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:56+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 682,
+      "completionTokens": 628,
+      "latencyMs": 8031,
+      "value": {
+        "words": [
+          {
+            "form": "பண்ணமையா",
+            "root": "பண்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "பண்ணின் மையமாக"
+          },
+          {
+            "form": "யாழின்கீழப்",
+            "root": "யாழ்",
+            "urichol": "இடைச்சொல்",
+            "etymology": "",
+            "gloss": "யாழின்கீழே"
+          },
+          {
+            "form": "பாடல்",
+            "root": "பாட",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பாடல்"
+          },
+          {
+            "form": "பெரிதின்னா",
+            "root": "பெரிமை",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "பெரியது எவ்வாறு"
+          },
+          {
+            "form": "எண்ணறியா",
+            "root": "எண்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "எண்ண முடியாத"
+          },
+          {
+            "form": "மாந்தர்",
+            "root": "மகன்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மக்கள்"
+          },
+          {
+            "form": "ஒழுக்குநாட்",
+            "root": "ஒழுக்கம்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "ஒழுக்கம் உடைய"
+          },
+          {
+            "form": "கூற்றின்னா",
+            "root": "கூற்று",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "கூற்றது எவ்வாறு"
+          },
+          {
+            "form": "மண்ணின்",
+            "root": "மண்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "மண்ணின்"
+          },
+          {
+            "form": "முழவினை",
+            "root": "முழவு",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "முழவின்"
+          },
+          {
+            "form": "ஒலியின்னா",
+            "root": "ஒலி",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "ஒலி எவ்வாறு"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "வாங்குகிறது எவ்வாறு"
+          },
+          {
+            "form": "தண்மை",
+            "root": "தண்மை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "குளிர்ச்சி"
+          },
+          {
+            "form": "யிலாளர்",
+            "root": "ஏவல்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "ஏவல் செய்பவர்"
+          },
+          {
+            "form": "பகை",
+            "root": "பகை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பகை"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:58+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 645,
+      "completionTokens": 110,
+      "latencyMs": 2343,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "யாழின்மை",
+            "description": "யாழின்கீழப் பாடல் என்பது யாழ் இசைக்கப்படும் இடத்தில் பாடலை வழங்குவதைக் குறிக்கிறது. இது அக்காலத்திய இசை நிகழ்ச்சிகளின் ஒரு பகுதியாக இருந்திருக்கலாம்."
+          },
+          {
+            "title": "மண்ணின் முழவின் ஒலி",
+            "description": "மண்ணின் முழவின் ஒலி என்பது அக்காலத்திய இசைக்கருவிகளில் ஒன்றாக இருக்கலாம். இது பாடல் வரிகளில் குறிப்பிடப்படுவதால், அக்காலத்திய இசை மரபுகளை அறிய உதவுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:59+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 628,
+      "completionTokens": 55,
+      "latencyMs": 1125,
+      "value": {
+        "poetics": "பாடலின் யாப்பு வெண்பா. நான்கு வரிகள் உள்ளன. ஒவ்வொரு வரியிலும் மூன்று அடி வீதம் மொத்தம் பன்னிரண்டு அடிகள் உள்ளன. சீர் வடிவமாக இருக்கலாம். திணை: பகை. கருப்பொருள்: பாடல் பெருமை."
+      }
+    }
+  }
+}

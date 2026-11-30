@@ -1,0 +1,191 @@
+{
+  "id": "innanarpathu_034",
+  "poem": "inna-narpathu",
+  "number": 34,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:16:27+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:28+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 620,
+      "completionTokens": 52,
+      "latencyMs": 1125,
+      "value": {
+        "urai": "ஒழுக்கம் இல்லாதவர்களுக்குக் குறை கூறிப் புகழாதவர்களுக்கும், தாழ்ந்த தொழிலுடையவர்களுடன் பழகுவதற்கும் எந்தப் பயனும் இல்லை. இதனால், ஒருவர் தன் வாழ்வை வீணாக்கிக் கொள்ளக் கூடாது."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:29+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 53,
+      "latencyMs": 1328,
+      "value": {
+        "english": "For those without virtue, she explained the faults; for those who do not appreciate good books, she spoke of the low professions; for those who associate with the wicked, she spoke of the loss of reputation and the decline of status."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:38+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 678,
+      "completionTokens": 641,
+      "latencyMs": 8343,
+      "value": {
+        "words": [
+          {
+            "form": "ஒழுக்க",
+            "root": "ஒழுக்கம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "சரியான நடத்தை"
+          },
+          {
+            "form": "மிலாளர்",
+            "root": "மிலாளர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ஒழுக்கம் இல்லாதவர்கள்"
+          },
+          {
+            "form": "குறவுரைத்தல்",
+            "root": "குறவுரை",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "குறை கூறுதல்"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "விழுத்தகு",
+            "root": "விழுதல்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மரியாதைக்குரிய"
+          },
+          {
+            "form": "நூலும்",
+            "root": "நூல்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "புத்தகம்"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "இழித்த",
+            "root": "இழிவு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தாழ்வான"
+          },
+          {
+            "form": "தொழில்",
+            "root": "தொழில்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வேலை"
+          },
+          {
+            "form": "இலர்",
+            "root": "இலர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "இல்லாத"
+          },
+          {
+            "form": "நட்பின்னா",
+            "root": "நட்பு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நட்பு"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வினை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "செயல்"
+          },
+          {
+            "form": "கழிப்புவாய்",
+            "root": "கழிவு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கழிவான வழி"
+          },
+          {
+            "form": "மண்டிலம்",
+            "root": "மண்டலம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பகுதி"
+          },
+          {
+            "form": "கொட்பு",
+            "root": "கொட்பு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உள்ளுதல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:40+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 641,
+      "completionTokens": 94,
+      "latencyMs": 1906,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "ஒழுக்கம்",
+            "description": "ஒழுக்கம் இல்லாதவர்களுக்குக் குறைகூறும் நூல்கள் பயனளிக்காது. ஒழுக்கம் என்பது சமூகத்தில் மதிக்கப்படும் ஒரு பண்பு."
+          },
+          {
+            "title": "தொழில்",
+            "description": "இழிவான தொழில்களோடு பழகுபவர்களுக்கு இழிவான நிலையே ஏற்படும். தொழில் என்பது ஒருவரின் சமூக அந்தஸ்தை நிர்ணயிக்கும் காரணியாகக் கருதப்படுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:41+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 624,
+      "completionTokens": 60,
+      "latencyMs": 1562,
+      "value": {
+        "poetics": "பாடலில் ஏழு அடி உள்ளன. முதல் இரண்டு அடிகளில் சீர் அமைப்புத் தெரியவில்லை. மூன்றாம் அடியில் ‘கழிப்புவாய் மண்டிலங் கொட்பு’ என்ற இடத்தில் தளை அமைப்பு உள்ளது. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

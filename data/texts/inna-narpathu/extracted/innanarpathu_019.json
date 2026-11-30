@@ -1,0 +1,191 @@
+{
+  "id": "innanarpathu_019",
+  "poem": "inna-narpathu",
+  "number": 19,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:12:58+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:00+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 69,
+      "latencyMs": 1562,
+      "value": {
+        "urai": "குலத்தின் பிறந்தவன் கல்லாமையால் வருந்துகிறாளா? நிலத்தில் நல்ல விளைச்சல் இல்லாமல் நாறாமையால் வருந்துகிறாளா? நல்ல குலப்பண்புகள் இல்லாமல் போனதால் வருந்துகிறாளா? இவை எல்லாவற்றையும் விடுத்துக் கலத்தல் குலத்தின் வழி என்று கூறுகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:01+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 610,
+      "completionTokens": 51,
+      "latencyMs": 1047,
+      "value": {
+        "english": "Born of a clan, not knowing [ignorance]; the land’s good seed not blooming [failure]; those of noble birth not valuing [disregard]; what is it that makes them mingle with the clanless?"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:10+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 673,
+      "completionTokens": 631,
+      "latencyMs": 9233,
+      "value": {
+        "words": [
+          {
+            "form": "குலத்துப்",
+            "root": "குலம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "குலத்தை"
+          },
+          {
+            "form": "பிறந்தவன்",
+            "root": "பிற",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பிறந்த ஆண்"
+          },
+          {
+            "form": "கல்லாமை",
+            "root": "கல்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கற்றல் இல்லாமை"
+          },
+          {
+            "form": "யின்னா",
+            "root": "ஏன்",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "ஏன்"
+          },
+          {
+            "form": "நிலத்திட்ட",
+            "root": "நிலம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நிலப்பரப்பு"
+          },
+          {
+            "form": "நல்வித்து",
+            "root": "நல்ல",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நல்ல விளைச்சல்"
+          },
+          {
+            "form": "நாறாமை",
+            "root": "நார்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வாசனை இல்லாமை"
+          },
+          {
+            "form": "யின்னா",
+            "root": "ஏன்",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "ஏன்"
+          },
+          {
+            "form": "நலத்தகையார்",
+            "root": "நலம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நன்மை உடையவர்"
+          },
+          {
+            "form": "நாணாமை",
+            "root": "நாண்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வெட்கம் இல்லாமை"
+          },
+          {
+            "form": "யின்னா",
+            "root": "ஏன்",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "ஏன்"
+          },
+          {
+            "form": "வாங்",
+            "root": "வாள்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "தங்குதல்"
+          },
+          {
+            "form": "கின்னா",
+            "root": "கின்",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "ஏன்"
+          },
+          {
+            "form": "கலத்தல்",
+            "root": "கல",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "ஒன்று சேர்தல்"
+          },
+          {
+            "form": "குலமில்",
+            "root": "குலம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "குலத்தோடு"
+          },
+          {
+            "form": "வழி",
+            "root": "வழி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "முறை"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:11+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 636,
+      "completionTokens": 82,
+      "latencyMs": 1516,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "குலம்",
+            "description": "குலம் என்பது ஒரு சமூகக் குழு அல்லது வம்சத்தைக் குறிக்கிறது. இது ஒருவரின் அடையாளத்தையும், சமூகப் பின்னணியையும் காட்டுகிறது."
+          },
+          {
+            "title": "நல்வித்து",
+            "description": "நல்வித்து என்பது நல்ல விளைச்சலைக் குறிக்கிறது. இது விவசாயத்தின் முக்கியத்துவத்தையும், வாழ்வாதாரத்தையும் காட்டுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:12+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 42,
+      "latencyMs": 952,
+      "value": {
+        "poetics": "பாடலில் நான்கு வரிகள் உள்ளன. முதல் வரியின் அடிமானம் தெரியவில்லை. சீர் அமைப்பு தெரியவில்லை. திணை, கருப்பொருள், அணி ஆகியவையும் தெரியவில்லை."
+      }
+    }
+  }
+}

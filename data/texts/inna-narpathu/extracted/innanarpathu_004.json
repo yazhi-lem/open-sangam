@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_004",
+  "poem": "inna-narpathu",
+  "number": 4,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:09:46+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:48+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 64,
+      "latencyMs": 1078,
+      "value": {
+        "urai": "ஒருவர், புலவர் அல்லாத ஒருவரிடம், கருவிகள் இல்லாமல் புறம் கொடுத்ததற்காகத் தன் பெருவலியைக் (துன்பத்தை) கேட்பதாகக் கூறுகிறார். இதனால், அவர் யாரை நோக்கிச் செறுகிறார் (கோபப்படுகிறார்) என்று வினவுகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:49+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 611,
+      "completionTokens": 45,
+      "latencyMs": 985,
+      "value": {
+        "english": "For the labourer of the plough, a mountain-goat, the eyes turned away from the implements, was given forth; to whom does this great grief belong, tell me, tell me?"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:55+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 674,
+      "completionTokens": 591,
+      "latencyMs": 6358,
+      "value": {
+        "words": [
+          {
+            "form": "எருதி",
+            "root": "எருதி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "எருமை"
+          },
+          {
+            "form": "லுழவர்க்கு",
+            "root": "லுழ",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "லுழவர்"
+          },
+          {
+            "form": "போகீர",
+            "root": "போகர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "போகர்"
+          },
+          {
+            "form": "மின்னா",
+            "root": "மின்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "மின்ன"
+          },
+          {
+            "form": "கருவிகண்",
+            "root": "கருவி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கருவி"
+          },
+          {
+            "form": "மாறி",
+            "root": "மாறி",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "மாறி"
+          },
+          {
+            "form": "புறங்கொடுத்த",
+            "root": "புறம்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "புறங்கொடுத்த"
+          },
+          {
+            "form": "லின்னா",
+            "root": "லின்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இன்ன"
+          },
+          {
+            "form": "திருவுடை",
+            "root": "திரு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "திருவுடை"
+          },
+          {
+            "form": "யாரைச்",
+            "root": "யார்",
+            "urichol": "எழுவாய்",
+            "etymology": "",
+            "gloss": "யாரைச்"
+          },
+          {
+            "form": "செறலின்னா",
+            "root": "செறி",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "செறி"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வின்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இன்ன"
+          },
+          {
+            "form": "பெருவலியார்க்",
+            "root": "பெரி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பெரிய வலி"
+          },
+          {
+            "form": "கின்னா",
+            "root": "கிண்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இன்ன"
+          },
+          {
+            "form": "செயல்",
+            "root": "செய்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "செய்க"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:56+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 637,
+      "completionTokens": 85,
+      "latencyMs": 1297,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "உழவர்",
+            "description": "எருதி உழவர் என்பது வேளாண்மை செய்யும் ஒருவரை குறிக்கிறது. இது அக்காலத்திய முக்கியமான தொழில் என்பதை அறியலாம்."
+          },
+          {
+            "title": "போகீர்",
+            "description": "போகீர் என்பது ஒருவிதமான இசைக்கருவியைக் குறிக்கிறது. அக்காலத்திய இசைக் கருவிகள் குறித்த ஒரு தகவலை இது வழங்குகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:58+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 620,
+      "completionTokens": 40,
+      "latencyMs": 1750,
+      "value": {
+        "poetics": "பாடலின் யாப்புத் திணை தெரியவில்லை. கருப்பொருள் தெரியவில்லை. அடி எண் 1. சீர் அமைப்பு தெரியவில்லை. அணியின் வகை தெரியவில்லை."
+      }
+    }
+  }
+}

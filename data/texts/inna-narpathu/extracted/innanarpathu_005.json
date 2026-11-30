@@ -1,0 +1,188 @@
+{
+  "id": "innanarpathu_005",
+  "poem": "inna-narpathu",
+  "number": 5,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:09:58+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:59+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 52,
+      "latencyMs": 1280,
+      "value": {
+        "urai": "ஒருவர் சிறையில் இருக்கும்போது, கரும்பினைப் பாதுகாப்பதில் கவனமில்லாமல், ஒழுங்கற்று வாழ்ந்து, சட்டத்திற்குப் புறம்பான செயல்களைச் செய்தால், அது தவறான விளைவுகளை ஏற்படுத்தும் என்று கூறுகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:00+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 611,
+      "completionTokens": 37,
+      "latencyMs": 907,
+      "value": {
+        "english": "In a prison, guarding sugarcane, or residing in an old, joined dwelling, or acting without order, or forgetting the law, what deed is done?"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:07+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 674,
+      "completionTokens": 591,
+      "latencyMs": 7031,
+      "value": {
+        "words": [
+          {
+            "form": "சிறையில்",
+            "root": "சிறை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "சிறை"
+          },
+          {
+            "form": "கரும்பினைக்",
+            "root": "கரும்பு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கரும்பு"
+          },
+          {
+            "form": "காத்தோம்ப",
+            "root": "காத்தல்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "காத்துக்கொள்ளுதல்"
+          },
+          {
+            "form": "லின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "உறைசேர்",
+            "root": "உறை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உறைவிடம்"
+          },
+          {
+            "form": "பழங்கூரை",
+            "root": "பழங்குரை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பழைய கூரை"
+          },
+          {
+            "form": "சேர்ந்தொழுக",
+            "root": "சேர்ந்தொழுக",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "ஒன்றுகூடிச் செல்லுதல்"
+          },
+          {
+            "form": "லின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "முறையின்றி",
+            "root": "முறை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "முறையற்ற"
+          },
+          {
+            "form": "யாளு",
+            "root": "யாள்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "யாள்"
+          },
+          {
+            "form": "மரசின்னா",
+            "root": "மரம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மரம்"
+          },
+          {
+            "form": "வின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "மறையின்றி",
+            "root": "மறை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மறைவான"
+          },
+          {
+            "form": "செய்யும்",
+            "root": "செய்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "புரிதல்"
+          },
+          {
+            "form": "வினை",
+            "root": "வினை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "செயல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:09+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 637,
+      "completionTokens": 88,
+      "latencyMs": 1436,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "சிறை",
+            "description": "சிறை என்பது ஒரு கட்டுப்பாடான இடம்; அங்கு கைதிகள் தங்க வைக்கப்படுகிறார்கள்."
+          },
+          {
+            "title": "கரும்பு",
+            "description": "கரும்பு ஒரு பயிர்; இது பாடல் வரிகளில் குறிப்பிடப்பட்டுள்ளது."
+          },
+          {
+            "title": "மரசை",
+            "description": "மரசை என்பது ஒரு இசைக்கருவி அல்லது இசை வடிவம்; இது பாடலில் குறிப்பிடப்பட்டுள்ளது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:10+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 620,
+      "completionTokens": 37,
+      "latencyMs": 1610,
+      "value": {
+        "poetics": "பாடலில் முதல் வரியின் அடிமானம் 4. சீர் அமைப்பு தெரியவில்லை. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

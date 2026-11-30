@@ -23,7 +23,7 @@ from dataclasses import dataclass
 
 # Bump whenever an instruction below changes meaning; stored on every drafted
 # layer so a reviewer can tell which wording produced a given draft.
-PROMPT_VERSION = "2026-11-30.1"
+PROMPT_VERSION = "2026-11-30.2"
 
 EXTRACTION_CONTRACT = """\
 பொது ஒப்பந்தம் (EXTRACTION CONTRACT):
@@ -122,6 +122,14 @@ POETICS = LayerSpec(
     tamil_output=True,
 )
 
+SOURCE_EDITION_NOTE = """\
+மூல உரை நிலை (SOURCE EDITION NOTE):
+- இந்தப் பதிப்பு சொற்களை ஒட்டி எழுதியுள்ளது: "வனப்பின்னா" என்பது "வனப்பு என்னா" என்பதன் ஒட்டு வடிவம்; "…ன்னா" என்பது "…என்னா" என்ற வினா.
+- சில இடங்களில் சொல் நடுவே இடைவெளி விழுந்துள்ளது (எ.கா. "பந்தமில் லாத" = "பந்தமில்லாத"); பொருள் கொள்ளும்போது சரிசெய்து படிக்க வேண்டும்.
+- "@" மூலப் பதிப்பின் குறியீடு; அதற்குப் பொருள் கற்பிக்கக் கூடாது.
+- சொல் எல்லையோ பொருளோ உறுதியாகத் தெரியாத பகுதி இருந்தால், ஊகிக்காமல் விலக வேண்டும்: {"abstain": true, "reason": "மூல உரையின் சொல் எல்லை தெளிவில்லை"}.
+"""
+
 LAYER_SPECS: dict[str, LayerSpec] = {
     spec.id: spec for spec in (URAI, ENGLISH, GLOSSARY, NOTES, POETICS)
 }
@@ -159,20 +167,28 @@ def verse_lines(verse: dict) -> list[str]:
     return [text] if text else []
 
 
-def build_extraction_prompt(layer_id: str, verse: dict) -> tuple[str, str]:
-    """Return `(system, user)` prompts for extracting `layer_id` from `verse`."""
+def build_extraction_prompt(
+    layer_id: str, verse: dict, *, edition_note: bool = False
+) -> tuple[str, str]:
+    """Return `(system, user)` prompts for extracting `layer_id` from `verse`.
+
+    `edition_note=True` adds `SOURCE_EDITION_NOTE`, which tells the model that
+    the source edition joins and splits words its own way. Without it, models
+    gloss fragments such as "வனப்பின்னா" as if they were single words.
+    """
     spec = get_spec(layer_id)
     lines = verse_lines(verse)
     if not lines:
         raise ValueError(f"verse {verse.get('id')!r} has no source text to extract from")
 
-    system = "\n\n".join(
-        [
-            "நீங்கள் சங்க இலக்கியப் பாடல்களுக்கான ஆய்வுத் தரவு பிரிப்பாளர் (corpus layer extractor).",
-            EXTRACTION_CONTRACT,
-            spec.instruction,
-        ]
-    )
+    parts = [
+        "நீங்கள் சங்க இலக்கியப் பாடல்களுக்கான ஆய்வுத் தரவு பிரிப்பாளர் (corpus layer extractor).",
+        EXTRACTION_CONTRACT,
+    ]
+    if edition_note:
+        parts.append(SOURCE_EDITION_NOTE)
+    parts.append(spec.instruction)
+    system = "\n\n".join(parts)
 
     header = [
         f"பாடல்: {verse.get('poem') or 'தெரியவில்லை'}",

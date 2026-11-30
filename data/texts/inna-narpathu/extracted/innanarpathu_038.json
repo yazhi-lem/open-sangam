@@ -1,0 +1,191 @@
+{
+  "id": "innanarpathu_038",
+  "poem": "inna-narpathu",
+  "number": 38,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:17:22+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:26+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 621,
+      "completionTokens": 76,
+      "latencyMs": 4343,
+      "value": {
+        "urai": "பிறர் மனதிலுள்ள எண்ணங்களை அறியாத, மடங்கான [அறிவற்ற] தலைவனைப் பின்பற்றுவது பேதைமை. அதுபோல, அறம் இல்லாத மன்னர் போரிடுவதும், வெற்றுப் பெருமையோடு வெம்புரவி [ஒருவகை யானை] ஏறுவதும் அறிவில்லாதவர் செய்யும் செயலாகும்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:28+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 61,
+      "latencyMs": 1547,
+      "value": {
+        "english": "Foolishness is that even for the wives of others, one forgets propriety; foolishness is that a king, devoid of righteousness, wields power; foolishness is that one mounts a mere chariot without strength; foolishness is that which a man of no skill does."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:36+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 679,
+      "completionTokens": 643,
+      "latencyMs": 7531,
+      "value": {
+        "words": [
+          {
+            "form": "பிறர்",
+            "root": "பிறர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பிறனுடைய"
+          },
+          {
+            "form": "மனையாள்",
+            "root": "மனம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மனைவி"
+          },
+          {
+            "form": "பின்னோர்க்கும்",
+            "root": "பின்",
+            "urichol": "வினை உரிச்சொல்",
+            "etymology": "",
+            "gloss": "பின்பற்றி"
+          },
+          {
+            "form": "பேதைமை",
+            "root": "பேதைமை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "அறிவில்லாத நிலை"
+          },
+          {
+            "form": "யின்னா",
+            "root": "யன்மை",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "மறமிலா",
+            "root": "மறை",
+            "urichol": "வினை உரிச்சொல்",
+            "etymology": "",
+            "gloss": "மறைந்திருக்காத"
+          },
+          {
+            "form": "மன்னர்",
+            "root": "மன்னர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "இராசன்"
+          },
+          {
+            "form": "செருப்புகுத",
+            "root": "செருகு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "தாக்குதல்"
+          },
+          {
+            "form": "லின்னா",
+            "root": "லின்மை",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "வெறும்புறம்",
+            "root": "வெறும்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வெளிப்படையாக"
+          },
+          {
+            "form": "வெம்புரவி",
+            "root": "வெம்புரவி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ஒரு வகை யானை"
+          },
+          {
+            "form": "ஏற்றின்னா",
+            "root": "ஏற்று",
+            "urichol": "வினை உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வினை",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "திறனிலான்",
+            "root": "திறன்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "திறனற்ற"
+          },
+          {
+            "form": "செய்யும்",
+            "root": "செய்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "புரிதல்"
+          },
+          {
+            "form": "வினை",
+            "root": "வினை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "செயல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:37+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 642,
+      "completionTokens": 86,
+      "latencyMs": 1593,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "மன்னரின் செருப்பு",
+            "description": "மன்னர் செருப்புகுதல் என்பது அரசரின் போர்ச் செயலைக் குறிக்கிறது. இது வீரத்தின் அடையாளமாகக் கருதப்படுகிறது."
+          },
+          {
+            "title": "பேதைமை",
+            "description": "பேதைமை என்பது அறியாமை அல்லது முட்டாள்தனத்தைக் குறிக்கிறது. இது மன்னருக்குக் குறைபாடாகக் காட்டப்படுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:38+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 625,
+      "completionTokens": 44,
+      "latencyMs": 1000,
+      "value": {
+        "poetics": "அடி எண்: 4. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: மன்னனின் செயலால் ஏற்படும் விளைவு. அணி: எதுகை."
+      }
+    }
+  }
+}

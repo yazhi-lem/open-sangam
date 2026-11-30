@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_014",
+  "poem": "inna-narpathu",
+  "number": 14,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:11:56+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:58+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 621,
+      "completionTokens": 75,
+      "latencyMs": 1360,
+      "value": {
+        "urai": "ஒருவர், தான் பிரிந்த காதலியின் துயரத்தை நினைத்து வருந்துகிறார். அவர், காதலியின் பிரிவால் ஏற்பட்ட வேதனையைத் தாங்க முடியாமல், துயரத்தில் ஆழ்ந்து தூங்குகிறார். பிரிவின் வலி தாங்க முடியாததாக இருப்பதால், அதை எப்படிச் சமாளிப்பது என்று தெரியாமல் தவிக்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:59+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 53,
+      "latencyMs": 983,
+      "value": {
+        "english": "When the deer-sounded, fivefold host deceived, in what manner does the sleeper, yielding to the fruit that falls from the mango-tree, grieve for the separated one? Thus do those who know the heart perceive it."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:05+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 679,
+      "completionTokens": 556,
+      "latencyMs": 6578,
+      "value": {
+        "words": [
+          {
+            "form": "வணரொலி",
+            "root": "வணரொலி",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "ஒருவகைப் பறவை"
+          },
+          {
+            "form": "யைம்பாலார்",
+            "root": "ஐம்பாலார்",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "ஐம்பாலர்"
+          },
+          {
+            "form": "வஞ்சித்த",
+            "root": "வஞ்சி",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "துன்புறுத்தல்"
+          },
+          {
+            "form": "லின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "துணர்தூங்கு",
+            "root": "துணர்தூங்கு",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "தஞ்சம் புகுந்து உறங்குதல்"
+          },
+          {
+            "form": "மையின்",
+            "root": "மை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "தந்தை"
+          },
+          {
+            "form": "படுபழ",
+            "root": "படுபழம்",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "கனி"
+          },
+          {
+            "form": "மின்னா",
+            "root": "என்னா",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "புணர்பாவை",
+            "root": "புணர்பாவை",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "மனைவி"
+          },
+          {
+            "form": "யன்னார்",
+            "root": "யான்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "போன்றவர்"
+          },
+          {
+            "form": "பிரிவின்னா",
+            "root": "பிரிவுஎன்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "பிரிவு என்ன"
+          },
+          {
+            "form": "வின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "உணர்வா",
+            "root": "உணர்வு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "உணர்வு"
+          },
+          {
+            "form": "ருணராக்",
+            "root": "ருணராக்",
+            "urichol": "",
+            "etymology": "",
+            "gloss": "கடை"
+          },
+          {
+            "form": "கடை",
+            "root": "கடை",
+            "urichol": "இடைச்சொல்",
+            "etymology": "",
+            "gloss": "இங்கு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:07+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 642,
+      "completionTokens": 90,
+      "latencyMs": 1390,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "பிரிவு",
+            "description": "பிரிவின் வலிமையை உணர்த்துவதாக பாடல் வரிகள் உள்ளன. பிரிவால் ஏற்படும் துயரத்தை 'வின்னா' என்ற சொல் குறிக்கிறது."
+          },
+          {
+            "title": "உணர்வு",
+            "description": "உணர்ச்சிகளின் ஆழத்தை 'உணர்' என்ற சொல் வெளிப்படுத்துகிறது. இது, பிரிவின்போது ஏற்படும் மன வேதனையை உணர்த்துவதாக அமைந்துள்ளது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:08+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 625,
+      "completionTokens": 39,
+      "latencyMs": 859,
+      "value": {
+        "poetics": "அடி எண்: 8. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: பிரிவு. அணி: உவமை."
+      }
+    }
+  }
+}

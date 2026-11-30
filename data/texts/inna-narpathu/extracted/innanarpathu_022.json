@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_022",
+  "poem": "inna-narpathu",
+  "number": 22,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:13:43+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:45+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 64,
+      "latencyMs": 1938,
+      "value": {
+        "urai": "யானையின் தலைவனைக் கண்டதும், ஊனை [இறைத்து] ஆட்டிப் பெருக்குதல், தேன், நெய், புளி ஆகியவற்றின் சுவையைக் [அவன்] வாங்கினால், கான்யா [என்ற] ஊரில் நான் இருக்கிறேன் என்று சொல்கிறான்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:47+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 614,
+      "completionTokens": 48,
+      "latencyMs": 1796,
+      "value": {
+        "english": "Having seen the lord of elephants, whether the flood of the lake is abundant or not, whether the taste of honey and oil is pleasing, if you come, I will go to the village of Riyitta."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:55+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 677,
+      "completionTokens": 612,
+      "latencyMs": 8156,
+      "value": {
+        "words": [
+          {
+            "form": "யானையின்",
+            "root": "யானை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "யானையின்"
+          },
+          {
+            "form": "மன்னரைக்",
+            "root": "மன்னர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மன்னரைக்"
+          },
+          {
+            "form": "காண்ட",
+            "root": "காண்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "காண்ட"
+          },
+          {
+            "form": "னனியின்னா",
+            "root": "நனி",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "நனியின்னா"
+          },
+          {
+            "form": "ஊனைத்தின்",
+            "root": "ஊனை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ஊனைத்தின்"
+          },
+          {
+            "form": "றூனைப்",
+            "root": "ரூ",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ரூனைப்"
+          },
+          {
+            "form": "பெருக்குதல்",
+            "root": "பெருக்கு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "பெருக்குதல்"
+          },
+          {
+            "form": "முன்னின்னா",
+            "root": "முன்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "முன்னின்னா"
+          },
+          {
+            "form": "தேனெய்",
+            "root": "தெய்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தேனெய்"
+          },
+          {
+            "form": "புளிப்பிற்",
+            "root": "புளி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "புளிப்பிற்"
+          },
+          {
+            "form": "சுவையின்னா",
+            "root": "சுவை",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "சுவையின்னா"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாள்",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "வாங்கின்னா"
+          },
+          {
+            "form": "கான்யா@",
+            "root": "கான்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கான்யா"
+          },
+          {
+            "form": "றிடையிட்ட",
+            "root": "றிடை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "றிடையிட்ட"
+          },
+          {
+            "form": "வூர்",
+            "root": "ஊர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வூர்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:57+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 640,
+      "completionTokens": 88,
+      "latencyMs": 1687,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "யானையின் மன்னர்",
+            "description": "யானையின் தலைவனைக் குறிப்பிடுவது, யானைகள் குறித்த பழங்கால மக்களின் அறிவையும், அவற்றின் சமூகக் கட்டமைப்பையும் காட்டுகிறது."
+          },
+          {
+            "title": "தேனெய்",
+            "description": "தேனெய் என்பது தேன் கலந்து செய்யப்பட்ட நெய்யைக் குறிக்கிறது. இது அக்கால உணவுப் பழக்க வழக்கங்களில் ஒன்றாக இருந்திருக்கலாம்."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:58+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 623,
+      "completionTokens": 43,
+      "latencyMs": 968,
+      "value": {
+        "poetics": "பாடலில் ஏழு வரிகள் உள்ளன. ஒவ்வொரு வரியிலும் நான்கு அடி காணப்படுகின்றன. சீர் அமைப்புத் தெரியவில்லை. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

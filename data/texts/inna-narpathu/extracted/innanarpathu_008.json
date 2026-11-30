@@ -1,0 +1,188 @@
+{
+  "id": "innanarpathu_008",
+  "poem": "inna-narpathu",
+  "number": 8,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:10:38+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:40+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 51,
+      "latencyMs": 1344,
+      "value": {
+        "urai": "நல்ல குணங்கள் இல்லாதவர்களிடம் நட்பு கொள்ளக் கூடாது. ஏனெனில், அவர்கள் பகல் நேரத்தில் ஒரு மாதிரிவும், இரவில் ஒரு மாதிரியும் இருப்பார்கள்; மேலும், அவர்கள் நட்பில் உண்மையான அன்பும், அக்கறையும் இருக்காது."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:41+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 610,
+      "completionTokens": 57,
+      "latencyMs": 1608,
+      "value": {
+        "english": "The friendship of those with hearts like the bright day is a fault in character, a fault in friends, a fault in those who rise up to censure, a fault in those without grace, a fault in the friendship of those with minds devoid of charm."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:49+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 673,
+      "completionTokens": 560,
+      "latencyMs": 7343,
+      "value": {
+        "words": [
+          {
+            "form": "பகல்போலு",
+            "root": "பகல்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பகலைப் போன்ற"
+          },
+          {
+            "form": "நெஞ்சத்தார்",
+            "root": "நெஞ்சம்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நெஞ்சம் உள்ள"
+          },
+          {
+            "form": "பண்பின்மை",
+            "root": "பண்பு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பண்பற்ற தன்மை"
+          },
+          {
+            "form": "யின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "நகையாய",
+            "root": "நகை",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "ஏளனம் செய்த"
+          },
+          {
+            "form": "நண்பினார்",
+            "root": "நண்பர்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நண்பர்கள்"
+          },
+          {
+            "form": "நாரின்மை",
+            "root": "நார்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "உறவு இல்லாமை"
+          },
+          {
+            "form": "யின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "இகலி",
+            "root": "இகல்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "எதிர்த்த"
+          },
+          {
+            "form": "னெழுந்தவ",
+            "root": "எழுந்தவர்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "எழுந்தவர்"
+          },
+          {
+            "form": "ரோட்டின்னா",
+            "root": "ஏட்டு",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "ஏன்"
+          },
+          {
+            "form": "வின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "நயமின்",
+            "root": "நயம்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நயமில்லாத"
+          },
+          {
+            "form": "மனத்தவர்",
+            "root": "மனம்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மனம் உள்ள"
+          },
+          {
+            "form": "நட்பு",
+            "root": "நட்பு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நட்பு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:51+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 636,
+      "completionTokens": 131,
+      "latencyMs": 2000,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "நெஞ்சத்தார்",
+            "description": "நெஞ்சத்தார் என்பது மனத்தையா அல்லது உள்ளத்தையா என்பதைக் குறிக்கிறது. இங்கு, மனதின் இயல்பை விளக்கும் பண்புகளைக் கூறுகிறது."
+          },
+          {
+            "title": "நகை",
+            "description": "நகை என்பது இகழ்வு அல்லது ஏளனத்தைக் குறிக்கிறது. இது நட்பின்மையின் விளைவாக ஏற்படும் உணர்வை வெளிப்படுத்துகிறது."
+          },
+          {
+            "title": "நட்பு",
+            "description": "நட்பு என்பது இருவருக்குமான உறவைக் குறிக்கிறது. இங்கு, மனத்தவர் நட்பு நயமில்லாததாக இருக்கும் எனக் கூறப்பட்டுள்ளது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:10:52+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 52,
+      "latencyMs": 1062,
+      "value": {
+        "poetics": "வெள்ளைப்பாடி, 4 வரிகள் உள்ளன. ஒவ்வொரு வரியிலும் 7 சீர்கள் உள்ளன. இது ஒரு நட்புப் பாடல். 'நண்பர்' என்ற சொல் மீண்டும் மீண்டும் வருவதால் உவமை அணி காணப்படுகிறது."
+      }
+    }
+  }
+}

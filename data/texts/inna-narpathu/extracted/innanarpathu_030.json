@@ -1,0 +1,198 @@
+{
+  "id": "innanarpathu_030",
+  "poem": "inna-narpathu",
+  "number": 30,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:15:28+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:30+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 631,
+      "completionTokens": 71,
+      "latencyMs": 1391,
+      "value": {
+        "urai": "கீழ்நீரில் ஓடும் நீரைப் போல, உயரமான நெடுமரத்தைக் கிழித்துச் செல்லும் வேழத்தின் [யானையின்] சீற்றத்தைப் போல, கடுமையான அரவு உறையையும் [பாம்பின் விஷத்தை] அடக்கும். அதுபோல, கடும்புலி வாழும் மதர் [தாய்]"
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:31+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 626,
+      "completionTokens": 59,
+      "latencyMs": 1280,
+      "value": {
+        "english": "How does the water flow downwards, clinging to the roots of the tall trees, rising high? How does the fierce elephant, facing its enemy, shrink back? How does the forest, devoid of fear, exist? Thus roars the mother of the fierce tiger."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:39+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 689,
+      "completionTokens": 693,
+      "latencyMs": 8532,
+      "value": {
+        "words": [
+          {
+            "form": "கீழ்நீர்ப்பாய்ந்தாடுதல்",
+            "root": "கீழ்நீர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கீழே ஓடும் நீர்"
+          },
+          {
+            "form": "நெடுமர",
+            "root": "நெடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நீளமான மரம்"
+          },
+          {
+            "form": "நீள்கோடு",
+            "root": "நீள்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நீளமான கோடு"
+          },
+          {
+            "form": "உயர்பாய்தல்",
+            "root": "ஏறு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "மேலே ஏறுதல்"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்று",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "கடுஞ்சின",
+            "root": "கடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கடுமையான கோபம்"
+          },
+          {
+            "form": "வேழம்",
+            "root": "வேள்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "யானை"
+          },
+          {
+            "form": "எதிர்சேறல்",
+            "root": "எதிர்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "எதிரே செல்லுதல்"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்று",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "ஒடுங்கி",
+            "root": "ஒடுங்கு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "சமாளித்தல்"
+          },
+          {
+            "form": "யரவுறை",
+            "root": "இரவு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "இரவு"
+          },
+          {
+            "form": "உறையுமில்லின்னா",
+            "root": "உறை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உறை இல்லாத"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்று",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "வின்னா",
+            "root": "விண்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வானம்"
+          },
+          {
+            "form": "கடும்புலி",
+            "root": "கடு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கடுமையான புலி"
+          },
+          {
+            "form": "வாழு",
+            "root": "வாழு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "வாழ்"
+          },
+          {
+            "form": "மதர்",
+            "root": "தாய்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தாய்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:42+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 652,
+      "completionTokens": 74,
+      "latencyMs": 2437,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "வேழம்",
+            "description": "வேழம் என்பது ஒரு காட்டு விலங்கு. இது வலிமையானது, கட்டுப்படுத்த முடியாதது."
+          },
+          {
+            "title": "புலி",
+            "description": "புலி ஒரு பெரிய, வலிமையான வேட்டை விலங்கு. இது காடுகளில் வாழும் ஒரு கொடிய விலங்காகக் கருதப்படுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:44+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 635,
+      "completionTokens": 56,
+      "latencyMs": 1875,
+      "value": {
+        "poetics": "பாடலில் ஏழு வரிகள் உள்ளன. ஒவ்வொரு வரியிலும் நான்கு அடி வீதம் 28 அடிகள் உள்ளன. சீர் வடிவமாக இருக்கலாம். திணை: குறிப்பில்லை. கருப்பொருள்: புலம்புதல். அணி: உவமை."
+      }
+    }
+  }
+}

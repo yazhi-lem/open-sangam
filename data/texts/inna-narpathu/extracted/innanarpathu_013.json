@@ -1,0 +1,191 @@
+{
+  "id": "innanarpathu_013",
+  "poem": "inna-narpathu",
+  "number": 13,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:11:43+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:45+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 617,
+      "completionTokens": 77,
+      "latencyMs": 1407,
+      "value": {
+        "urai": "ஒரு தலைவர் தன் படை வீரர்களிடம், 'திறமை இல்லாதவர்கள் தகுதியற்ற சொற்களைப் பேசுகிறார்கள். அவர்கள் சொல்வதைக் கேட்டு, பணிந்து நடக்கும் மன்னர்கள், நோயுற்றது போல வாடுவார்கள்' என்று கூறுகிறார். திறமை இல்லாதவர்களின் பேச்சைக் கேட்டு நடப்பவர்களுக்கு வரும் ஆபத்தை அவர் உணர்த்துகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:47+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 612,
+      "completionTokens": 59,
+      "latencyMs": 1656,
+      "value": {
+        "english": "Whose swift elephants do not heed, what do they speak of steadfastness? What do they speak of not obeying the command of a king? What do they speak of not yielding to the grace of a king? Like the afflicted, they live in their homes."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:54+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 675,
+      "completionTokens": 632,
+      "latencyMs": 7311,
+      "value": {
+        "words": [
+          {
+            "form": "மணியிலாக்",
+            "root": "மணி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ஒருவகை மணி"
+          },
+          {
+            "form": "குஞ்சரம்",
+            "root": "குஞ்சம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "யானை"
+          },
+          {
+            "form": "வேந்",
+            "root": "வேள்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தலைவன்"
+          },
+          {
+            "form": "தூர்தல்",
+            "root": "தூ",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "தள்ளுதல்"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்று",
+            "urichol": "உருபு",
+            "etymology": "",
+            "gloss": "என்று"
+          },
+          {
+            "form": "துணிவில்லார்",
+            "root": "துணிவு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "துணிவு இல்லாதவர்"
+          },
+          {
+            "form": "சொல்லுந்",
+            "root": "சொல்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "கூறும்"
+          },
+          {
+            "form": "தறுகண்மை",
+            "root": "தறு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "திறமை"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்று",
+            "urichol": "உருபு",
+            "etymology": "",
+            "gloss": "என்று"
+          },
+          {
+            "form": "பணியாத",
+            "root": "பணி",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "பணியாத"
+          },
+          {
+            "form": "மன்னர்ப்",
+            "root": "மன்னர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மன்னரின்"
+          },
+          {
+            "form": "பணிவின்னா",
+            "root": "பணிவு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பணிவு"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வென்று",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "வென்று"
+          },
+          {
+            "form": "பிணியன்னார்",
+            "root": "பிணி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நோயைப் போன்ற"
+          },
+          {
+            "form": "வாழு",
+            "root": "வாழு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "வாழ்"
+          },
+          {
+            "form": "மனை",
+            "root": "மனை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வீடு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:55+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 638,
+      "completionTokens": 91,
+      "latencyMs": 1563,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "குஞ்சரம்",
+            "description": "குஞ்சரம் என்பது யானையைக் குறிக்கும். யானைகள் அரசர்கள் மற்றும் உயர்குடியினரின் முக்கிய போக்குவரத்து மற்றும் போர் கருவிகளாக இருந்தன."
+          },
+          {
+            "title": "தறுகண்மை",
+            "description": "தறுகண்மை என்பது நீதி, நேர்மை மற்றும் அறநெறி ஆகியவற்றை உள்ளடக்கிய ஒரு பண்பு. இது அரசரின் முக்கியமான குணமாகக் கருதப்படுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:11:56+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 621,
+      "completionTokens": 46,
+      "latencyMs": 1093,
+      "value": {
+        "poetics": "அடி எண்: 12. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: மன்னரைப் பணிந்து வாழ்தல். அணி: உவமை."
+      }
+    }
+  }
+}

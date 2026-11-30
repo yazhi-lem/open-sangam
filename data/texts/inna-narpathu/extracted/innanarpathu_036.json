@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_036",
+  "poem": "inna-narpathu",
+  "number": 36,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:16:55+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:57+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 616,
+      "completionTokens": 79,
+      "latencyMs": 1718,
+      "value": {
+        "urai": "ஒருவர் நட்பு துறந்து விலகும் சூழ்நிலையை இந்தப் பாடல் கூறுகிறது. பொருளற்ற வேளாண்மை [விவசாயம்] செய்வது விரும்பத்தக்கதல்ல என்றோ, அல்லது வேறு காரணங்களுக்காகவோ ஒருவர் விலகுகிறார். அவர், தான் இருக்கும் இடத்தை விட்டுப் போகும் போது, அது கெடுதலுக்கு வழிவகுக்கும் என்று அறிந்தும் நட்பு துறக்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:58+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 611,
+      "completionTokens": 44,
+      "latencyMs": 1514,
+      "value": {
+        "english": "Without possessions, when agriculture is desired, when there is no long-lasting alliance, when one looks at the roof of the house, when that is ruined, friends will abandon him."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:06+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 674,
+      "completionTokens": 613,
+      "latencyMs": 8094,
+      "value": {
+        "words": [
+          {
+            "form": "பொருளிலான்",
+            "root": "பொருள்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "பொருளற்ற"
+          },
+          {
+            "form": "வேளாண்மை",
+            "root": "வேளாண்மை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வேளாண்மை"
+          },
+          {
+            "form": "காமுறுதல்",
+            "root": "காமுறு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "விரும்புதல்"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "நெடுமாட",
+            "root": "நெடுமாட",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பெரிய மாடம்"
+          },
+          {
+            "form": "நீணகர்க்",
+            "root": "நீள்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "நீண்ட"
+          },
+          {
+            "form": "கைத்தின்மை",
+            "root": "கைத்தல்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "கைத்திறனற்ற"
+          },
+          {
+            "form": "என்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "வருமனை",
+            "root": "வரு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வருவாய் உள்ள மனை"
+          },
+          {
+            "form": "பார்த்திருந்",
+            "root": "பார்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "பார்த்து"
+          },
+          {
+            "form": "தூணின்னா",
+            "root": "தூண்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "தூண்களைக் கடந்த"
+          },
+          {
+            "form": "வின்னா",
+            "root": "விண்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "விண்களைக் கடந்த"
+          },
+          {
+            "form": "கெடுமிடங்",
+            "root": "கெடு",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "அழிவடைய"
+          },
+          {
+            "form": "கைவிடுவார்",
+            "root": "விடு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "விடுப்பவர்"
+          },
+          {
+            "form": "நட்பு",
+            "root": "நட்பு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நட்பு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:08+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 637,
+      "completionTokens": 117,
+      "latencyMs": 1983,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "வேளாண்மை",
+            "description": "வேளாண்மை என்பது அப்பாடலில் ஒரு முக்கியமான தொழில் மற்றும் வாழ்வாதாரமாக குறிப்பிடப்பட்டுள்ளது. பொருளிலான் வேளாண்மை காமுறுதல் என்பது பொருளற்ற வேளாண்மையை விரும்புதலைக் குறிக்கிறது."
+          },
+          {
+            "title": "நட்பு",
+            "description": "கெடுமிடங் கைவிடுவார் நட்பு என்பது கெடுதலுக்கு வரும் இடத்தில் நட்பை கைவிடுவார் என்பதைக் காட்டுகிறது. இது நட்பின் நிலையாமையை அல்லது சூழ்நிலைக்கு ஏற்ப மாறுபடும் நட்பின் தன்மையை உணர்த்துகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:09+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 620,
+      "completionTokens": 39,
+      "latencyMs": 1141,
+      "value": {
+        "poetics": "அடி எண்: 8. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: நட்பு. அணி: உவமை."
+      }
+    }
+  }
+}

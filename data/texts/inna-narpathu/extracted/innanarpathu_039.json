@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_039",
+  "poem": "inna-narpathu",
+  "number": 39,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:17:38+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:39+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 51,
+      "latencyMs": 1110,
+      "value": {
+        "urai": "ஒருவர் வள்ளலாக இருக்க வேண்டுமென்றால், அவர் கொடுக்கும் பொருட்களில் குறைபாடு இல்லாமல் இருக்க வேண்டும். மேலும், கொடுத்த பிறகு பின்வாங்கும் எண்ணம் இல்லாமல் இருக்க வேண்டும். கொடுத்த சொல்லைக் காப்பாற்ற வேண்டும் என்று இந்தப் பாடல் கூறுகிறது."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:40+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 610,
+      "completionTokens": 50,
+      "latencyMs": 1125,
+      "value": {
+        "english": "What is generosity if it doesn't give? What is excellence if it doesn't appear in action? What is steadfastness if it doesn't persist? What is a song if it isn't sung?"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:47+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 673,
+      "completionTokens": 557,
+      "latencyMs": 6592,
+      "value": {
+        "words": [
+          {
+            "form": "கொடுக்கும்",
+            "root": "கொடு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கொடுக்கும்"
+          },
+          {
+            "form": "பொருளில்லான்",
+            "root": "பொருள்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பொருளில்லாத"
+          },
+          {
+            "form": "வள்ளன்மை",
+            "root": "வள்ளன்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வள்ளன்மையோடு"
+          },
+          {
+            "form": "யின்னா",
+            "root": "யின்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "கடித்தமைந்த",
+            "root": "கடி",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கடிந்து அடைந்த"
+          },
+          {
+            "form": "பாக்கினுட்",
+            "root": "பாக்கு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பாக்குக்குள்"
+          },
+          {
+            "form": "கற்படுத",
+            "root": "கற்பு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கற்பனை செய்தல்"
+          },
+          {
+            "form": "லின்னா",
+            "root": "லின்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "கொடுத்த",
+            "root": "கொடு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கொடுத்த"
+          },
+          {
+            "form": "விடாமை",
+            "root": "விடா",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "விடாமை"
+          },
+          {
+            "form": "கவிக்கின்னா",
+            "root": "கவி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கவிக்குள் என்ன"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வின்",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "மடுத்துழிப்",
+            "root": "மடுத்து",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "மடுத்து"
+          },
+          {
+            "form": "பாடா",
+            "root": "பாடு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பாடாத"
+          },
+          {
+            "form": "விடல்",
+            "root": "விடு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "விடாமல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:49+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 636,
+      "completionTokens": 103,
+      "latencyMs": 2266,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "வள்ளன்மை",
+            "description": "கொடுக்கும் பொருளில்லாத வள்ளன்மை என்பது, கொடுப்பதில் பொருள் இல்லாவிட்டாலும், வள்ளல் தன்மையுடன் கொடுப்பதாகும். இது ஒரு உயர்ந்த பண்பாகக் கருதப்படுகிறது."
+          },
+          {
+            "title": "விடாமை",
+            "description": "கொடுத்த விடாமை என்பது, ஒருமுறை கொடுத்த பொருளைத் திரும்பப் பெறாமல், கொடுத்தே முடிக்கும் மன உறுதியைக் குறிக்கிறது. இது வள்ளலின் சிறப்பம்சமாகும்."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:50+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 39,
+      "latencyMs": 937,
+      "value": {
+        "poetics": "அடி எண்: 8. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: வள்ளன்மை. அணி: எதுகை."
+      }
+    }
+  }
+}

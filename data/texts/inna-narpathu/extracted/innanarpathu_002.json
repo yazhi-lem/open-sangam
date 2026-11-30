@@ -1,0 +1,195 @@
+{
+  "id": "innanarpathu_002",
+  "poem": "inna-narpathu",
+  "number": 2,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:09:21+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:22+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 614,
+      "completionTokens": 59,
+      "latencyMs": 1218,
+      "value": {
+        "urai": "ஒரு அரசன் தன் குடிமக்களைக் காப்பாற்றத் தவறினால், அவனை மக்கள் பார்ப்பார், கோழி, நாய் போல வெறுப்பார்கள். நல்லொழுக்கம் இல்லாத, புன்மை [மோசம்] உடைய ஒருவனை வாங்கினாலும், அவன் காப்பாற்ற மாட்டான்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:23+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 609,
+      "completionTokens": 66,
+      "latencyMs": 1406,
+      "value": {
+        "english": "In the chieftain’s house, the hen, the dog, and the well-trained slave – what is the use of a wife who cannot be controlled? If she is of good family, what is the use? What is the use of a king who cannot protect his people in this world?"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:30+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 672,
+      "completionTokens": 590,
+      "latencyMs": 6485,
+      "value": {
+        "words": [
+          {
+            "form": "பார்க்கும்",
+            "root": "பார்க்க",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பார்க்கும்"
+          },
+          {
+            "form": "பாரிற்",
+            "root": "பாரி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பாரி"
+          },
+          {
+            "form": "கோழி",
+            "root": "கோழி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கோழி"
+          },
+          {
+            "form": "நாயும்",
+            "root": "நாய்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நாய்"
+          },
+          {
+            "form": "புகலின்னா",
+            "root": "புகழ்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "புகழின"
+          },
+          {
+            "form": "ஆர்த்த",
+            "root": "ஆர்த்த",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "ஆர்த்த"
+          },
+          {
+            "form": "மனைவி",
+            "root": "மனைவி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மனைவி"
+          },
+          {
+            "form": "யடங்காமை",
+            "root": "யடங்கல்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "யடங்காமை"
+          },
+          {
+            "form": "நன்கின்னா",
+            "root": "நன்மை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நன்கின்னா"
+          },
+          {
+            "form": "பாத்தில்",
+            "root": "பாத்து",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பாத்தில்"
+          },
+          {
+            "form": "புநடைவை",
+            "root": "புன்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "புன்"
+          },
+          {
+            "form": "யுடையின்னா",
+            "root": "உடைய",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "உடையின்னா"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "வாங்கின்னா"
+          },
+          {
+            "form": "காள்பாற்றா",
+            "root": "காப்பற்றி",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "காப்பற்றி"
+          },
+          {
+            "form": "வேந்த",
+            "root": "வேந்தன்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வேந்தன்"
+          },
+          {
+            "form": "னுலகு",
+            "root": "உலகம்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "உலகு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:31+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 635,
+      "completionTokens": 114,
+      "latencyMs": 1562,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "கோழி, நாய்",
+            "description": "கோழி மற்றும் நாய் ஆகிய விலங்குகள் பார்ப்பாரியின் வீட்டில் இருப்பது அக்காலத்திய வீடுகளில் செல்லப்பிராணிகளாக வளர்த்ததை காட்டுகிறது."
+          },
+          {
+            "title": "மனைவி",
+            "description": "மனைவியின் நடத்தை கணவன் அறியாமல் இருப்பது ஒரு சிக்கலான உறவைக் குறிக்கிறது."
+          },
+          {
+            "title": "வேந்தன்",
+            "description": "வேந்தன் என்ற சொல் அக்காலத்திய அரசரைக் குறிக்கிறது. அரசரின் பாதுகாப்பு இல்லாத நிலை இங்கு விமர்சிக்கப்படுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:09:33+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 618,
+      "completionTokens": 77,
+      "latencyMs": 1983,
+      "value": {
+        "poetics": "}அடியார்க்கு மன்னனைத் துதிக்கும் பாடலாகும். ஆசிரியப்பா யாப்பின் கீழ் வரும். நான்கு பெரும் பகுதிகளாகப் பிரிக்கப்பட்டுள்ளது. முதல் இரண்டு அடிகளில் மன்னனின் பெருமையைச் சொல்லும் வரிகள் உள்ளன. மூன்றாவது மற்றும் நான்காவது அடிகளில் மன்னனின் சிறப்பம்சங்கள் கூறப்பட்டுள்ளன. இது ஒரு துதிப்பா யாப்பு ஆகும்."
+      }
+    }
+  }
+}

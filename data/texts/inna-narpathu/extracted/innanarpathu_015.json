@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_015",
+  "poem": "inna-narpathu",
+  "number": 15,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:12:08+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:09+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 92,
+      "latencyMs": 1655,
+      "value": {
+        "urai": "ஒருவர், மற்றவரிடம், 'புல்லாங்குழல் வாசிக்கும் குதிரை இல்லாத, கல்லாதவர்களிடம் கூட நல்ல கருத்துக்களைக் கேட்கும் நல்ல விருப்பம் உடையவராக நீங்கள் இருந்தால், பலரும் உங்களை விரும்பிக் கூடினர் போல இருப்பீர்கள்' என்று கூறுகிறார். அதாவது, கற்றறிஞர்கள் இல்லாவிட்டாலும், நல்ல எண்ணங்கள் கொண்டவராக இருந்தால், மக்கள் உங்களை விரும்புவார்கள் என்று கூறுகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:11+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 610,
+      "completionTokens": 74,
+      "latencyMs": 1532,
+      "value": {
+        "english": "The one who does not have the wealth of the herd of cattle, the sound of whose ornaments is not heard, who does not speak words that the wise would approve of, who does not have any purpose, who does not have a good desire – if you acquire him, you will obtain a companion like the cattle of the herdsman."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:19+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 673,
+      "completionTokens": 620,
+      "latencyMs": 8296,
+      "value": {
+        "words": [
+          {
+            "form": "புல்லார்",
+            "root": "புல்லா",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "புல்லாங்குழல் ஊதும் வாத்தியக் கூட்டில் உள்ளவர்"
+          },
+          {
+            "form": "புரவி",
+            "root": "புரவி",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "குதிரை"
+          },
+          {
+            "form": "மணியின்றி",
+            "root": "மணி",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "அலங்காரங்கள் இல்லாத"
+          },
+          {
+            "form": "யூர்வின்னா",
+            "root": "யூர்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ஊர்"
+          },
+          {
+            "form": "கல்லா",
+            "root": "கல்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "அறிவில்லாத"
+          },
+          {
+            "form": "ருரைக்குங்",
+            "root": "உரை",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "கூறும்"
+          },
+          {
+            "form": "கருமப்",
+            "root": "கருமம்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "செயல்"
+          },
+          {
+            "form": "பொருளின்னா",
+            "root": "பொருள்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உள்ளடக்கம்"
+          },
+          {
+            "form": "இல்லாதார்",
+            "root": "இல்லாத",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "இல்லாத"
+          },
+          {
+            "form": "நல்ல",
+            "root": "நல்ல",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "நல்ல"
+          },
+          {
+            "form": "விருப்பின்னா",
+            "root": "விருப்பின்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "விருப்பம்"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினையெச்சம்",
+            "etymology": "",
+            "gloss": "பெறுதல்"
+          },
+          {
+            "form": "பல்லாரு",
+            "root": "பல்லா",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பல"
+          },
+          {
+            "form": "ணாணப்",
+            "root": "ஏண்",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "நண்ண"
+          },
+          {
+            "form": "படல",
+            "root": "படலம்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கவலை"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:21+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 636,
+      "completionTokens": 88,
+      "latencyMs": 1641,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "புல்லார் புரவி",
+            "description": "புல்லாருடன் புரவி இணைந்திருப்பது அக்காலத்திய போக்குவரத்து முறையைக் காட்டுகிறது. புரவி என்பது குதிரையைக் குறிக்கும்."
+          },
+          {
+            "title": "கருமப் பொருள்",
+            "description": "கருமப் பொருள் என்பது ஒரு செயலுக்கான காரணம் அல்லது நோக்கத்தைக் குறிக்கிறது. இது ஒருவரின் செயலின் பின்னணியை விளக்குகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:22+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 39,
+      "latencyMs": 1030,
+      "value": {
+        "poetics": "அடி எண்: 4. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: தெரியவில்லை. அணி: தெரியவில்லை."
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "id": "innanarpathu_018",
+  "poem": "inna-narpathu",
+  "number": 18,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:12:46+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:47+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 89,
+      "latencyMs": 1468,
+      "value": {
+        "urai": "ஒருவர், உரனுடையாரின் மடிமீது தலை சாய்த்து, வீரனது மார்பில் தலை வைத்து, சுரனின் புகழினைப் பாடும் கானவர் மனதின் உணர்வைப் பற்றி அறிஞர்களிடம் கூறுகிறார். தலை சாய்த்து, மார்பில் தலை வைத்துப் பாடுவதன் மூலம், கானவரின் மனதிலுள்ள உணர்வை அறிஞர்கள் புரிந்துகொள்ள முடியும் என்று கூறுகிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:49+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 610,
+      "completionTokens": 47,
+      "latencyMs": 1437,
+      "value": {
+        "english": "The man of wisdom, having connection, saw the chest of the chieftain’s wife, who was lying, feigning illness, in the lap, and went away singing a song about the generous one."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:55+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 673,
+      "completionTokens": 557,
+      "latencyMs": 6828,
+      "value": {
+        "words": [
+          {
+            "form": "உரனுடையா",
+            "root": "உரல்",
+            "urichol": "பெயர்+",
+            "etymology": "",
+            "gloss": "உயர்ந்த"
+          },
+          {
+            "form": "னுள்ள",
+            "root": "உள்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "உள்ளே"
+          },
+          {
+            "form": "மடிந்திருந்த",
+            "root": "மடி",
+            "urichol": "வினை+",
+            "etymology": "",
+            "gloss": "மடிய"
+          },
+          {
+            "form": "லின்னா",
+            "root": "இன்மை",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இல்லை"
+          },
+          {
+            "form": "மறனுடை",
+            "root": "மரண",
+            "urichol": "பெயர்+",
+            "etymology": "",
+            "gloss": "இறப்பின்"
+          },
+          {
+            "form": "யாளுடையான்",
+            "root": "உடைய",
+            "urichol": "வினை+",
+            "etymology": "",
+            "gloss": "உடைய"
+          },
+          {
+            "form": "மார்பார்த்த",
+            "root": "மார்பு",
+            "urichol": "வினை+",
+            "etymology": "",
+            "gloss": "மார்பை"
+          },
+          {
+            "form": "லின்னா",
+            "root": "இன்மை",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "இல்லை"
+          },
+          {
+            "form": "சுரமரிய",
+            "root": "சுரம்",
+            "urichol": "பெயர்+",
+            "etymology": "",
+            "gloss": "இசை"
+          },
+          {
+            "form": "கானஞ்",
+            "root": "கான",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பாட்டு"
+          },
+          {
+            "form": "செலவின்னா",
+            "root": "செல்",
+            "urichol": "வினை+",
+            "etymology": "",
+            "gloss": "செல்ல"
+          },
+          {
+            "form": "வின்னா",
+            "root": "வென்று",
+            "urichol": "உரிச்சொல்",
+            "etymology": "",
+            "gloss": "வென்ற"
+          },
+          {
+            "form": "மனவறி",
+            "root": "மனம்",
+            "urichol": "பெயர்+",
+            "etymology": "",
+            "gloss": "மனம்"
+          },
+          {
+            "form": "யாளர்",
+            "root": "யார்",
+            "urichol": "பெயர்+",
+            "etymology": "",
+            "gloss": "ஒருவர்"
+          },
+          {
+            "form": "தொடர்பு",
+            "root": "தொடர்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "உறவு"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:57+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 636,
+      "completionTokens": 106,
+      "latencyMs": 1733,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "உரனுடையா",
+            "description": "உரனுடையா என்பது ஒருவரின் பண்பு அல்லது சிறப்பைக் குறிக்கும் சொல்."
+          },
+          {
+            "title": "மறன்",
+            "description": "மறன் என்பது போர் வீரரைக் குறிக்கும் சொல். இது வீரத்தையும், சாகசத்தையும் குறிக்கிறது."
+          },
+          {
+            "title": "சுரமரிய கானம்",
+            "description": "சுரமரிய கானம் என்பது போர்க்களம் அல்லது போர்ச் சூழலைக் குறிக்கிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:12:58+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 37,
+      "latencyMs": 968,
+      "value": {
+        "poetics": "பாடலில் முதல் வரியின் அடிமானம் 4. சீர் அமைப்பு தெரியவில்லை. திணை, கருப்பொருள், அணி ஆகியன தெரியவில்லை."
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_028",
+  "poem": "inna-narpathu",
+  "number": 28,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:15:04+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:06+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 619,
+      "completionTokens": 89,
+      "latencyMs": 1718,
+      "value": {
+        "urai": "கல்லாத ஒருவன், கற்றறிந்த பெரியோரிடம் சென்று, கற்றலின் பயன் என்னவென்று கேட்டான். கற்றறிந்த பெரியோர்கள், கல்லாதவனிடம், ‘நீ கற்றுக் கொள்ளாமல் இருக்கவேண்டியதுதான், நீ கற்றுக் கொண்டால் பயனில்லை’ என்று கூறினார்கள். கல்லாதவன், அவர்கள் சொன்னதைக் கேட்டு, கோட்டையைப் [அரண்மனையை] விட்டு வெளியேறினான்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:07+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 614,
+      "completionTokens": 53,
+      "latencyMs": 1093,
+      "value": {
+        "english": "One who, without learning, investigates the faults of the world, and without learning, understands the meaning of what is said, and without learning, obtains what is desired through the words of others, is like one who counts without knowing."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:14+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 677,
+      "completionTokens": 568,
+      "latencyMs": 7062,
+      "value": {
+        "words": [
+          {
+            "form": "கல்லாதா",
+            "root": "கல்லா",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கல்லாத"
+          },
+          {
+            "form": "னூருங்",
+            "root": "நூறு",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நூறு"
+          },
+          {
+            "form": "கலிமாப்",
+            "root": "கலிமா",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கலிமா"
+          },
+          {
+            "form": "பரிப்பின்னா",
+            "root": "பரி",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பரித்தல்"
+          },
+          {
+            "form": "வல்லாதான்",
+            "root": "வல்லா",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வல்லாத"
+          },
+          {
+            "form": "சொல்லு",
+            "root": "சொல்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "சொல்லுதல்"
+          },
+          {
+            "form": "முரையின்",
+            "root": "முறை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "முறை"
+          },
+          {
+            "form": "பயனின்னா",
+            "root": "பயன்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பயன்"
+          },
+          {
+            "form": "இல்லார்வாய்ச்",
+            "root": "இல்லா",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "இல்லா"
+          },
+          {
+            "form": "சொல்லி",
+            "root": "சொல்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "சொல்லுதல்"
+          },
+          {
+            "form": "னயமின்னா",
+            "root": "நயம்",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நயம்"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "வாங்கின்"
+          },
+          {
+            "form": "கல்லாதான்",
+            "root": "கல்லா",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "கல்லாத"
+          },
+          {
+            "form": "கோட்டி",
+            "root": "கோட்டு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கோட்டுதல்"
+          },
+          {
+            "form": "கொளல்",
+            "root": "கொள்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கொள்தல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:16+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 640,
+      "completionTokens": 99,
+      "latencyMs": 1671,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "கல்வி",
+            "description": "கல்லாதவர் கற்றறிந்தவரின் சொல்லைக் கேட்டு அறிவு பெற வேண்டும் என்பது வலியுறுத்தப்படுகிறது. இதன் மூலம் கல்லாதவர் கூட கற்றலின் பயனை அடைய முடியும்."
+          },
+          {
+            "title": "சொல்லின் முக்கியத்துவம்",
+            "description": "கற்றறிந்தவரின் சொல்லைக் கேட்பது, கல்லாதவருக்கு அறிவைப் பெற உதவும் ஒரு வழியாகக் கருதப்படுகிறது. இதனால், சொல்லின் முக்கியத்துவத்தை இப்பாடல் உணர்த்துகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:17+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 623,
+      "completionTokens": 51,
+      "latencyMs": 1047,
+      "value": {
+        "poetics": "பாடலில் நான்கு வரிகள் உள்ளன. ஒவ்வொரு வரியிலும் நான்கு அடி வீதம் மொத்தம் 16 அடிகள் உள்ளன. சீர் வடிவமாக இருக்கலாம். திணை மற்றும் கருப்பொருள் தெரியவில்லை. உவமை அணி காணப்படுகிறது."
+      }
+    }
+  }
+}

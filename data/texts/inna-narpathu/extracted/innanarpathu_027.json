@@ -1,0 +1,180 @@
+{
+  "id": "innanarpathu_027",
+  "poem": "inna-narpathu",
+  "number": 27,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:14:51+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:52+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 618,
+      "completionTokens": 58,
+      "latencyMs": 1187,
+      "value": {
+        "urai": "பெருமை மிக்க ஒருவரை வீழ்த்திய பிறகு, தாழ்ந்த நிலையிலுள்ள ஒருவரிடம், உங்களைப் பற்றிய பெருமை என்னவென்று கேட்கிறார். பெருமை இல்லாத ஒருவரிடம், உங்கள் இளமை எப்படி மறைந்து, முதுமை வந்துவிட்டது என்று கேட்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:14:53+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 613,
+      "completionTokens": 51,
+      "latencyMs": 1078,
+      "value": {
+        "english": "What is the glory of those who destroy the glory of the proud? What is the excellence of those who banish the time of the aged? What is the youthfulness of those who have no vigour, who show age?"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:02+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 676,
+      "completionTokens": 585,
+      "latencyMs": 8592,
+      "value": {
+        "words": [
+          {
+            "form": "பெருமை",
+            "root": "பெரிமை",
+            "urichol": "பெயரெச்சம்",
+            "etymology": "",
+            "gloss": "புகழ்"
+          },
+          {
+            "form": "உடையார்",
+            "root": "உடைய",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உடைய者"
+          },
+          {
+            "form": "பீடழித்த",
+            "root": "பீடழி",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "வீழ்த்தினான்"
+          },
+          {
+            "form": "லின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "கிழமை",
+            "root": "கிழமை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "காலம்"
+          },
+          {
+            "form": "உடையார்",
+            "root": "உடைய",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "உடைய者"
+          },
+          {
+            "form": "களைந்திடு",
+            "root": "களைந்திடு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "நீக்குதல்"
+          },
+          {
+            "form": "லின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "வளமை",
+            "root": "வளமை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "செல்வம்"
+          },
+          {
+            "form": "யிலாளர்",
+            "root": "ஏவல்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ஏவல் செய்பவர்"
+          },
+          {
+            "form": "வனப்பின்னா",
+            "root": "வனப்பு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வனப்பு என்னா"
+          },
+          {
+            "form": "வின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "இளமையுண்",
+            "root": "இளமை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "இளமை"
+          },
+          {
+            "form": "மூப்புப்",
+            "root": "மூப்பு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "மூப்பு"
+          },
+          {
+            "form": "புகல்",
+            "root": "புகர்",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "காட்டுதல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:03+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 639,
+      "completionTokens": 59,
+      "latencyMs": 1219,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "இளமை, முதுமை",
+            "description": "இளமையுண் மூப்புப் புகல் என்ற சொற்கள் இளமை மற்றும் முதுமை ஆகிய இரண்டு நிலைகளையும் குறிக்கின்றன. காலப்போக்கில் ஏற்படும் மாற்றத்தை இது உணர்த்துகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:15:04+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 622,
+      "completionTokens": 68,
+      "latencyMs": 1358,
+      "value": {
+        "poetics": "பாடலில் நான்கு வரிகள் உள்ளன. முதல் வரியில் 18 அசைகள் உள்ளன. இரண்டாவது வரியில் 18 அசைகள் உள்ளன. மூன்றாவது வரியில் 18 அசைகள் உள்ளன. நான்காவது வரியில் 18 அசைகள் உள்ளன. திணை, கருப்பொருள், அணி ஆகியவை தெரியவில்லை."
+      }
+    }
+  }
+}

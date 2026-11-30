@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_021",
+  "poem": "inna-narpathu",
+  "number": 21,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:13:29+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:30+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 620,
+      "completionTokens": 78,
+      "latencyMs": 1952,
+      "value": {
+        "urai": "}விண்ணாவர் ஒருவர், 'இவ்வுண்டில் பிணியேற்படுகிறதா என்று கேட்டபோது, 'இவ்வுண்டில் பிணியேற்படாது. இவ்வுண்டில் பிணியேற்பட்டால், இவ்வுண்டில் பிணியேற்படாது என்று கூறினாரே!' என்று கூறித் தற்காத்துக் கொள்கிறார்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:32+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 615,
+      "completionTokens": 56,
+      "latencyMs": 1266,
+      "value": {
+        "english": "O, you who are skilled in giving! To those who ask, you look with a face that does not understand. You go to the place of the wise, you understand, you take away the sickness, you are not like those who speak."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:40+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 678,
+      "completionTokens": 578,
+      "latencyMs": 8421,
+      "value": {
+        "words": [
+          {
+            "form": "ஈத்த",
+            "root": "ஈ",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கொடுத்த"
+          },
+          {
+            "form": "வகையா",
+            "root": "வகைய",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வகையை"
+          },
+          {
+            "form": "னுவவாதார்க்",
+            "root": "நுவவாது",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நுவவாதர்களுக்கு"
+          },
+          {
+            "form": "கீப்பின்னா",
+            "root": "காப்ப",
+            "urichol": "வினை",
+            "etymology": "காப்ப + என்னா",
+            "gloss": "காப்பார்களா"
+          },
+          {
+            "form": "பாத்துண",
+            "root": "பாது",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பாதுகாத்து"
+          },
+          {
+            "form": "லில்லா",
+            "root": "இல்ல",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "இல்லாத"
+          },
+          {
+            "form": "ருழைச்சென்",
+            "root": "ருழை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "ருழை"
+          },
+          {
+            "form": "றுணலின்னா",
+            "root": "உண",
+            "urichol": "வினை",
+            "etymology": "உண + என்னா",
+            "gloss": "உணர்களா"
+          },
+          {
+            "form": "மூத்த",
+            "root": "மூத்து",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "மூத்தது"
+          },
+          {
+            "form": "விடத்துப்",
+            "root": "விடத்து",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "விடத்தில்"
+          },
+          {
+            "form": "பிணியின்னா",
+            "root": "பிணி",
+            "urichol": "வினை",
+            "etymology": "பிணி + என்னா",
+            "gloss": "பிணியா"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாள்",
+            "urichol": "வினை",
+            "etymology": "வாள் + என்னா",
+            "gloss": "வாங்கினா"
+          },
+          {
+            "form": "ஒத்திலாப்",
+            "root": "ஒத்திலா",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "ஒத்திலாத"
+          },
+          {
+            "form": "பார்ப்பா",
+            "root": "பார்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பார்ப்ப"
+          },
+          {
+            "form": "னுரை",
+            "root": "உரை",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "உரைப்ப"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:42+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 641,
+      "completionTokens": 82,
+      "latencyMs": 1485,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "உழை",
+            "description": "உழை என்பது ஒரு தொழில் அல்லது பணிவகையாகக் குறிப்பிடப்படுகிறது. இது பாடலில் ஒருவரின் செயலை அல்லது முயற்சியைக் குறிக்கிறது."
+          },
+          {
+            "title": "விடப்பு",
+            "description": "விடப்பு என்பது ஒரு நோயைக் குறிக்கிறது. இது உடல்நலக் குறைவு அல்லது துன்பத்தைக் குறிக்கும் ஒரு சொல்லாகப் பயன்படுத்தப்படுகிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:13:43+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 624,
+      "completionTokens": 17,
+      "latencyMs": 1561,
+      "value": {
+        "poetics": "பாடலின் யாப்பியல் அமைப்புத் தெரியவில்லை."
+      }
+    }
+  }
+}

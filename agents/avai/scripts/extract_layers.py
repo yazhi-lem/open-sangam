@@ -36,7 +36,7 @@ from avai.extraction_instructions import (
     PROMPT_VERSION,
     build_extraction_prompt,
 )
-from avai.scripts.openrouter_adapter import OpenRouterAdapter, OpenRouterError
+from avai.scripts.openrouter_adapter import OpenRouterAdapter, OpenRouterError, load_env
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TAMIL_RE = re.compile(r"[\u0B80-\u0BFF]")
@@ -158,6 +158,7 @@ def extract_verse(
     force: bool,
     pause: float,
     verbose: bool,
+    edition_note: bool = True,
 ) -> dict:
     """Fill the missing layers of one verse record; returns the updated record."""
     record = {
@@ -175,7 +176,9 @@ def extract_verse(
             print(f"  = {verse['id']} {layer_id}: kept existing draft")
             continue
 
-        system, user = build_extraction_prompt(layer_id, verse)
+        system, user = build_extraction_prompt(
+            layer_id, verse, edition_note=edition_note
+        )
         if verbose:
             print(f"  · {verse['id']} {layer_id}: {len(user)} chars prompt")
 
@@ -235,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
+    load_env()
 
     parser = argparse.ArgumentParser(
         description="Draft reader layers for one poem into data/texts/{poem}/extracted/."
@@ -253,6 +257,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out-dir", default=None, help="override the extracted/ directory")
     parser.add_argument("--pause", type=float, default=0.0, help="seconds between calls")
     parser.add_argument("--root", default=str(REPO_ROOT), help="repository root")
+    parser.add_argument(
+        "--no-edition-note",
+        action="store_true",
+        help="omit SOURCE_EDITION_NOTE (only for reproducing the v1 prompt)",
+    )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
 
@@ -301,7 +310,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.dry_run:
             print(f"  → {verse['id']}: {', '.join(pending) if pending else 'nothing to do'}")
             if args.verbose and pending:
-                system, user = build_extraction_prompt(pending[0], verse)
+                system, user = build_extraction_prompt(
+                    pending[0], verse, edition_note=not args.no_edition_note
+                )
                 print("---- system ----\n" + system)
                 print("---- user ----\n" + user + "\n----------------")
             continue
@@ -314,6 +325,7 @@ def main(argv: list[str] | None = None) -> int:
             force=args.force,
             pause=args.pause,
             verbose=args.verbose,
+            edition_note=not args.no_edition_note,
         )
         write_record(path, record)
         written.append(record)

@@ -1,0 +1,195 @@
+{
+  "id": "innanarpathu_040",
+  "poem": "inna-narpathu",
+  "number": 40,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:17:50+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:52+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 618,
+      "completionTokens": 69,
+      "latencyMs": 1516,
+      "value": {
+        "urai": "ஒருவர் அடக்கமில்லாத, கட்டுப்பாடு இல்லாத, கொடியவரைக் குறித்துப் பேசுகிறார். அவர் அடக்கத்தைக் கடைப்பிடிக்காததால், அவரைத் தஞ்சம் புகுவதற்குக் கூடத் தகுதியில்லாதவர் என்று கூறுகிறார். அடக்கமில்லாதவர் சொல்வதைக் கேட்பதில் பயனில்லை."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:17:53+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 613,
+      "completionTokens": 40,
+      "latencyMs": 1000,
+      "value": {
+        "english": "He who controls his senses, he who has no beginning, he who fiercely attacks, he who provides refuge, what is it that the wise do not speak of him?"
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:18:00+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 676,
+      "completionTokens": 641,
+      "latencyMs": 7796,
+      "value": {
+        "words": [
+          {
+            "form": "அடக்க",
+            "root": "அடக்கு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தடை, கட்டுப்பாடு"
+          },
+          {
+            "form": "முடையவன்",
+            "root": "முடை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கட்டுப்பாடு உடையவன்"
+          },
+          {
+            "form": "மீளிமை",
+            "root": "மீள்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "திரும்புதல்"
+          },
+          {
+            "form": "யின்னா",
+            "root": "ஏன்",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "ஏன்"
+          },
+          {
+            "form": "துடக்க",
+            "root": "துடை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "ஆரம்பம்"
+          },
+          {
+            "form": "மிலாதவன்",
+            "root": "பிற",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "பிறக்காதவன்"
+          },
+          {
+            "form": "றற்செருக்",
+            "root": "எரு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "போர்"
+          },
+          {
+            "form": "கின்னா",
+            "root": "கண்",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்று"
+          },
+          {
+            "form": "அடைக்கலம்",
+            "root": "அடை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தங்குமிடம்"
+          },
+          {
+            "form": "வவ்வுதல்",
+            "root": "வவ்வு",
+            "urichol": "வினைச்சொல்",
+            "etymology": "",
+            "gloss": "பிரித்தல்"
+          },
+          {
+            "form": "இன்னா",
+            "root": "இன்மை",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தீமை"
+          },
+          {
+            "form": "வாங்",
+            "root": "வாள்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "வாள்"
+          },
+          {
+            "form": "கின்னா",
+            "root": "கண்",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்று"
+          },
+          {
+            "form": "அடக்க",
+            "root": "அடக்கு",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "தடை, கட்டுப்பாடு"
+          },
+          {
+            "form": "வடங்காதார்",
+            "root": "வந்தது",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கட்டுப்பாடு இல்லாதவர்"
+          },
+          {
+            "form": "சொல்",
+            "root": "சொல்",
+            "urichol": "பெயர்ச்சொல்",
+            "etymology": "",
+            "gloss": "கூற்று"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:18:02+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 639,
+      "completionTokens": 92,
+      "latencyMs": 1406,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "மீளிமை",
+            "description": "மீளிமை என்பது ஒருவரது இயல்பான குணம் அல்லது குரூரமான குணம்."
+          },
+          {
+            "title": "அடைக்கலம்",
+            "description": "அடைக்கலம் என்பது தங்குமிடம் அல்லது புகலிடம்."
+          },
+          {
+            "title": "வவ்வுதல்",
+            "description": "வவ்வுதல் என்பது பிரிந்து செல்லுதல் அல்லது ஒதுங்குதல்."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:18:04+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 622,
+      "completionTokens": 108,
+      "latencyMs": 2375,
+      "value": {
+        "poetics": "}அடக்க முடையவன் மீளிமை யின்னா துடக்க மிலாதவன் றற்செருக் கின்னா அடைக்கலம் வவ்வுத லின்னாவாங் கின்னா அடக்க வடங்காதார் சொல்.{\"\n1. அடக்க முடையவன் மீளிமை யின்னா துடக்க மிலாதவன் றற்செருக் கின்னா அடைக்கலம் வவ்வுத லின்னாவாங் கின்னா அடக்க வடங்காதார் சொல்.\""
+      }
+    }
+  }
+}

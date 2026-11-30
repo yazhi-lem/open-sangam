@@ -1,0 +1,184 @@
+{
+  "id": "innanarpathu_032",
+  "poem": "inna-narpathu",
+  "number": 32,
+  "promptVersion": "2026-11-30.2",
+  "generatedAt": "2026-11-30T08:15:59+00:00",
+  "layers": {
+    "urai": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:00+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 613,
+      "completionTokens": 67,
+      "latencyMs": 1421,
+      "value": {
+        "urai": "முன்னோர்கள் தம்மைப் போற்றாமல், தற்போதைய காலத்து மக்கள் புகழ்ந்து பேசுகிறார்களே! அவ்வாறு புகழ்ந்து பேசுபவர்களுடைய கூற்றை நம்பி, நல்லவர்களுடைய தொடர்பை விலகிச் சென்றால், பழமை வாய்ந்த குடும்பம் அழிந்துவிடும்."
+      }
+    },
+    "english": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:02+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 608,
+      "completionTokens": 38,
+      "latencyMs": 1453,
+      "value": {
+        "english": "When one does not praise oneself, when others speak of the past, when the association of the unworthy prevails, then the decline of the ancient and virtuous begins."
+      }
+    },
+    "glossary": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:09+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 671,
+      "completionTokens": 558,
+      "latencyMs": 7577,
+      "value": {
+        "words": [
+          {
+            "form": "தன்னைத்தான்",
+            "root": "தன்னை",
+            "urichol": "சுட்டுப்பெயர்",
+            "etymology": "",
+            "gloss": "தன்னை"
+          },
+          {
+            "form": "போற்றா",
+            "root": "போற்று",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "புகழா"
+          },
+          {
+            "form": "தொழுகுத",
+            "root": "தொழு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "வணங்க"
+          },
+          {
+            "form": "னன்கின்னா",
+            "root": "என்ன",
+            "urichol": "வினா",
+            "etymology": "",
+            "gloss": "என்ன"
+          },
+          {
+            "form": "முன்னை",
+            "root": "முன்",
+            "urichol": "காலம்",
+            "etymology": "",
+            "gloss": "முன்பு"
+          },
+          {
+            "form": "உரையார்",
+            "root": "உரை",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "கூறார்"
+          },
+          {
+            "form": "புறமொழியக்",
+            "root": "புறமொழி",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "வெளிப்படையான"
+          },
+          {
+            "form": "கூற்றின்னா",
+            "root": "கூற்று",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "சொன்னால்"
+          },
+          {
+            "form": "நன்மை",
+            "root": "நன்மை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "நன்மை"
+          },
+          {
+            "form": "யிலாளர்",
+            "root": "ஏவல்",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "ஏவல் செய்பவர்"
+          },
+          {
+            "form": "தொடர்பின்னா",
+            "root": "தொடர்பு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "தொடர்ந்தால்"
+          },
+          {
+            "form": "வாங்கின்னா",
+            "root": "வாங்கு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "பெறின்னா"
+          },
+          {
+            "form": "தொன்மை",
+            "root": "தொன்மை",
+            "urichol": "பெயர்",
+            "etymology": "",
+            "gloss": "பழமை"
+          },
+          {
+            "form": "உடையார்",
+            "root": "உடைய",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "வைத்திருப்பவர்"
+          },
+          {
+            "form": "கெடல்",
+            "root": "கெடு",
+            "urichol": "வினை",
+            "etymology": "",
+            "gloss": "அழிதல்"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:12+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 634,
+      "completionTokens": 90,
+      "latencyMs": 2406,
+      "value": {
+        "culturalNotes": [
+          {
+            "title": "தொழுதல்",
+            "description": "தொழுதல் என்பது கடவுளை வணங்குதல் அல்லது வழிபடுதல் ஆகும். இது ஒரு முக்கியமான ஆன்மீகச் செயல்."
+          },
+          {
+            "title": "புறமொழி",
+            "description": "புறமொழி என்பது பொதுவான பேச்சு அல்லது வெளிப்படையான கூற்றுக்களைக் குறிக்கிறது. இது மறைமுகமான கருத்துக்களைக் காட்டிலும் நேரடியான தகவல்களைக் குறிக்கிறது."
+          }
+        ]
+      }
+    },
+    "poetics": {
+      "status": "draft",
+      "model": "google/gemma-3-12b-it",
+      "generatedAt": "2026-11-30T08:16:13+00:00",
+      "promptVersion": "2026-11-30.2",
+      "promptTokens": 617,
+      "completionTokens": 39,
+      "latencyMs": 1047,
+      "value": {
+        "poetics": "அடி எண்: 4. சீர் அமைப்பு: தெரியவில்லை. திணை: தெரியவில்லை. கருப்பொருள்: தெரியவில்லை. அணி: தெரியவில்லை."
+      }
+    }
+  }
+}
