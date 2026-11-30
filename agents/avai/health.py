@@ -249,7 +249,7 @@ def capabilities(*, limiter=None) -> dict:
         "swarm": {
             "enabled": True,
             "entry_point": "nakkirar",
-            "topology": "peer_mesh",
+            "topology": "hub_and_spoke",
             "handoffs": {p["id"]: p["handoffs"] for p in poets},
         },
         "session_persistence": persistence.describe(),

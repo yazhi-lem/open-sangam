@@ -55,12 +55,19 @@ def test_agent_has_metadata_and_expected_tools(agent_id):
     assert not missing, f"{agent_id} missing tools: {sorted(missing)}"
 
 
-@pytest.mark.parametrize("agent_id", sorted(AGENT_IDS))
-def test_peer_mesh_exposes_other_poets(agent_id):
+def test_convener_reaches_every_specialist():
+    """Hub-and-spoke: the convener holds a handoff for every specialist."""
+    tools = _tool_names(_PULAVAR_AGENTS["nakkirar"])
+    missing = AGENT_IDS - {"nakkirar"} - tools
+    assert not missing, f"nakkirar cannot hand off to: {sorted(missing)}"
+
+
+@pytest.mark.parametrize("agent_id", sorted(AGENT_IDS - {"nakkirar"}))
+def test_specialists_do_not_hand_off_to_each_other(agent_id):
+    """Specialists answer and return; they do not reach each other."""
     tools = _tool_names(_PULAVAR_AGENTS[agent_id])
-    peers = AGENT_IDS - {agent_id}
-    missing = peers - tools
-    assert not missing, f"{agent_id} cannot hand off to: {sorted(missing)}"
+    leaked = (AGENT_IDS - {agent_id}) & tools
+    assert not leaked, f"{agent_id} still hands off to: {sorted(leaked)}"
 
 
 @pytest.mark.parametrize("agent_id", sorted(AGENT_IDS))
@@ -91,3 +98,4 @@ def test_capability_catalogue_matches_runtime_agents():
     assert reported == AGENT_IDS
     assert capabilities["workflows"] == _WORKFLOW_TO_PULAVAR
     assert capabilities["swarm"]["enabled"] is True
+    assert capabilities["swarm"]["topology"] == "hub_and_spoke"
