@@ -115,9 +115,13 @@ maduraikanchi record). Do not run it; it's kept only for history.
 from earlier batch runs stay in the corpus and are preserved by `normalize_all.py`
 (table above). The scripts that generated them (`ai/translate_with_gemini.py`,
 `ai/translate_all.py`, `ai/extract_etymology.py`) and the nightly
-`translate-english.yml` workflow were removed; nothing in this repo generates
-translations any more. Shared helpers (poem order, verse file discovery, `.env`
-loading) now live in `ai/corpus_io.py`.
+`translate-english.yml` workflow were removed; no `backend/python` script
+generates translations any more. Shared helpers (poem order, verse file
+discovery, `.env` loading) now live in `ai/corpus_io.py`.
+
+Draft generation lives in the Avai tooling instead, and never writes into
+`normalized/` — see `agents/avai/scripts/extract_layers.py` in
+`agents/avai/README.md` › Draft layer extraction.
 
 ### `ai/vectorize.py` — Verse embeddings + semantic search
 

@@ -153,6 +153,47 @@ For a Sarvam-only connectivity check (one chat call, no agent/tools), run
 `python -m avai.evals.sarvam_smoke`; it reads `SARVAM_API_KEY` from the
 environment and never prints it.
 
+## Draft layer extraction
+
+`avai/scripts/extract_layers.py` drafts the reader's text layers for a poem
+from the source verse, one OpenRouter call per layer. The instructions it
+sends are Tamil, one per layer, in `avai/extraction_instructions.py`:
+
+| Layer | `id` | Output | Lands in (schema v2) |
+|---|---|---|---|
+| உரை | `urai` | 2–4 Tamil sentences | `urai` |
+| ஆங்கிலம் | `english` | English translation | `english` |
+| சொல்லகராதி | `glossary` | `form`/`root`/`urichol`/`etymology`/`gloss` per word | `lines[].words[]` |
+| குறிப்புகள் | `notes` | 1–3 cultural notes | `culturalNotes` |
+| யாப்பியல் | `poetics` | metre, tiṇai, figure | *no field yet* |
+
+`original` (the source text) and `context` (read from `tinaiWorld.js`) have no
+instruction on purpose — generating either would forge a second source of
+truth. Every instruction shares one contract: JSON only, source verse only,
+and `{"abstain": true, "reason": …}` instead of a guess.
+
+```bash
+cd agents
+python -m avai.scripts.extract_layers --poem inna-narpathu --dry-run --verbose
+python -m avai.scripts.extract_layers --poem inna-narpathu --numbers 1-5
+python -m avai.scripts.extract_layers --poem inna-narpathu --layers urai,english
+```
+
+Output goes to `data/texts/{poem}/extracted/{verse_id}.json`, **never** into
+`normalized/`: `normalize_all.py` rebuilds records from `raw/` and would wipe
+any field it does not know about. Each layer records `status`, `model`,
+`promptVersion`, token counts and its `value`, so a reviewer can see exactly
+which wording produced a draft. An existing draft is kept unless `--force`.
+
+Model and endpoint come from `SANGAM_EXTRACT_MODEL` and
+`OPENROUTER_API_BASE` (default `google/gemini-2.5-flash`). If the workspace
+has a zero-data-retention guardrail, OpenRouter returns `404 … ZDR violation`
+for models with no compliant endpoint — pick a different model or change the
+workspace guardrail; the script does not silently fall back.
+
+These are drafts. Nothing here sets `verified: true`, and a merge into the
+corpus needs a Tamil reviewer plus (for `poetics`) a schema change.
+
 ## Tests
 
 Tests import `avai.tools.*`, so run pytest from `agents/` (same parent
