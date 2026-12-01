@@ -91,3 +91,50 @@ def test_score_is_fraction_of_checks_passed():
 def test_loan_terms_can_be_disabled():
     result = aram_gate(_answer(text="இந்த தர்மம் தலைவியின் ஏக்கம்."), loan_terms={})
     assert "tamil_pure" not in result.evidence.get("failed_checks", [])
+
+
+# --------------------------------------------------------------------------- #
+# இன்பம் gate (D4)
+# --------------------------------------------------------------------------- #
+
+from avai.gates import inbam_gate  # noqa: E402
+
+
+def test_inbam_gate_is_inbam():
+    result = inbam_gate(_answer())
+    assert result.gate is MuppalGate.INBAM
+
+
+def test_natural_tamil_passes():
+    result = inbam_gate(
+        _answer(text="குறிஞ்சி நிலத்தில் தலைவியும் தலைவனும் கூடினர். மலையும் அருவியும் சான்று.")
+    )
+    assert result.passed is True
+    assert result.evidence["tamil_ratio"] == 1.0
+
+
+def test_english_answer_fails_tamil_ratio():
+    result = inbam_gate(_answer(text="The heroine waits for the hero in the hills."))
+    assert result.passed is False
+    assert "tamil_ratio" in result.evidence["failed_checks"]
+
+
+def test_overlong_sentence_fails():
+    long_sentence = "குறிஞ்சி " * 60  # single sentence, no terminator
+    result = inbam_gate(_answer(text=long_sentence))
+    assert result.passed is False
+    assert "sentence_length" in result.evidence["failed_checks"]
+
+
+def test_repeated_ngram_fails():
+    repeated = "தலைவி தலைவன் கூடினர் மலையில் அருவியில் " * 3
+    result = inbam_gate(_answer(text=repeated))
+    assert result.passed is False
+    assert "no_repetition" in result.evidence["failed_checks"]
+    assert result.evidence["repeated_ngram"]
+
+
+def test_inbam_score_is_fraction():
+    result = inbam_gate(_answer(text="The heroine waits."))
+    # ratio fails, sentence length passes, repetition passes -> 2/3.
+    assert result.score == round(2 / 3, 6) or abs(result.score - 2 / 3) < 1e-9
