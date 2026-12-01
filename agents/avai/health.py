@@ -20,6 +20,7 @@ import time
 from datetime import datetime, timezone
 
 from . import config, persistence, rate_limit
+from .routing import PULAVAR_TO_DEFAULT_WORKFLOW, WORKFLOW_TO_PULAVAR
 from .store import interaction_graph
 from .tools.corpus import corpus_stats
 from .tools.graph import graph_stats
@@ -67,23 +68,9 @@ AGENT_CATALOG = {
     },
 }
 
-WORKFLOW_TO_PULAVAR = {
-    "qa": "avvaiyar",
-    "search": "kapilar",
-    "reimagine": "kapilar",
-    "scenario": "tholkappiyar",
-    "imagery": "paranar",
-    "general": "nakkirar",
-}
-
-PULAVAR_TO_DEFAULT_WORKFLOW = {
-    "avvaiyar": "qa",
-    "kapilar": "search",
-    "tholkappiyar": "scenario",
-    "paranar": "imagery",
-    "nakkirar": "general",
-    "swarm": "qa",
-}
+# WORKFLOW_TO_PULAVAR and PULAVAR_TO_DEFAULT_WORKFLOW are imported from
+# routing.py above and re-exported here: health.py is the public discovery
+# surface, and the router owns the mapping so the two cannot drift.
 
 
 def _iso_now() -> str:
