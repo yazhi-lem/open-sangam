@@ -20,9 +20,16 @@ from .citation_validator import (
     ABSTENTION_MESSAGES_TA,
     PulavarCitationValidator,
 )
-from .gates import aram_gate, inbam_gate
-from .harness import GateResult, HarnessResult, MuppalGate, run_harness
-from .schemas import PulavarAnswer
+from .gates import aram_gate, inbam_gate, porul_gate
+from .harness import HarnessResult, run_harness
+from .schemas import (
+    MudhalPorul,
+    Mupporul,
+    MupporulKaru,
+    PulavarAnswer,
+    Urpporul,
+)
+from .tools.tinai import get_tinai_context
 
 _DEFAULT_VALIDATOR = PulavarCitationValidator()
 
@@ -77,30 +84,41 @@ class FinalAnswer:
         )
 
 
-def _porul_gate(answer: PulavarAnswer) -> GateResult:
-    """பொருள் gate placeholder until Track C ships the முப்பொருள் schema.
+def _mupporul_from_tinai(tinai: str):
+    """Build the Track C data object for one tiṇai, or None when incomplete."""
+    context = get_tinai_context(tinai)
+    if not context or "error" in context:
+        return None
+    try:
+        return Mupporul(
+            mudhalporul=MudhalPorul(**context["mudhalporul"]),
+            karupporul=MupporulKaru(**context["karupporul"]),
+            uripporul=Urpporul(**context["uripporul"]),
+        )
+    except (KeyError, TypeError, ValueError):
+        return None
 
-    The current ``PulavarAnswer`` has no முதற்பொருள்/உரிப்பொருள் fields, so a real
-    content check would invent data. This gate therefore verifies the part that
-    does exist today: every claim the validator kept must itself be supported.
-    It never upgrades a rejected answer — the அறம் and இன்பம் gates still run.
+
+def attach_mupporul(answer: PulavarAnswer) -> PulavarAnswer:
+    """Attach the cited tiṇai's முப்பொருள் when the model did not supply one.
+
+    The validator already verified the citation against the corpus; its
+    ``source.tinai`` is therefore the authoritative key into the Track C data.
+    Multiple tiṇais in one answer are left unresolved rather than guessing.
     """
-    unsupported = [claim.claim_id for claim in answer.claims if not claim.is_supported]
-    passed = not unsupported
-    evidence: dict[str, object] = {
-        "status": "pending_track_c",
-        "claim_count": len(answer.claims),
-        "checks": {"claims_supported": passed},
+    if answer.is_abstained or answer.mupporul is not None:
+        return answer
+    tinais = {
+        citation.source.tinai
+        for citation in answer.citations
+        if citation.is_valid and citation.source and citation.source.tinai
     }
-    if unsupported:
-        evidence["unsupported_claims"] = unsupported
-    return GateResult(
-        gate=MuppalGate.PORUL,
-        passed=passed,
-        score=1.0 if passed else 0.0,
-        reasons=(),
-        evidence=evidence,
-    )
+    if len(tinais) != 1:
+        return answer
+    mupporul = _mupporul_from_tinai(next(iter(tinais)))
+    if mupporul is None:
+        return answer
+    return answer.model_copy(update={"mupporul": mupporul})
 
 
 def run_muppal_harness(answer: PulavarAnswer) -> HarnessResult:
@@ -111,7 +129,7 @@ def run_muppal_harness(answer: PulavarAnswer) -> HarnessResult:
     """
     return run_harness(
         aram=lambda: aram_gate(answer),
-        porul=lambda: _porul_gate(answer),
+        porul=lambda: porul_gate(answer),
         inbam=lambda: inbam_gate(answer),
     )
 
@@ -139,6 +157,7 @@ def finalize_text(
     answer = (validator or _DEFAULT_VALIDATOR).validate_answer(
         candidate, user_query=user_query
     )
+    answer = attach_mupporul(answer)
     harness = run_muppal_harness(answer)
 
     blocked = not harness.overall and not answer.is_abstained
@@ -160,6 +179,7 @@ def finalize_text(
 __all__ = [
     "FinalAnswer",
     "HARNESS_REJECTION_TEXT",
+    "attach_mupporul",
     "finalize_text",
     "run_muppal_harness",
 ]

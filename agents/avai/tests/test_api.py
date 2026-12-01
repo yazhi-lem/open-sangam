@@ -62,6 +62,8 @@ def test_ask_qa_workflow_extracts_real_citation(monkeypatch):
     assert len(body["citations"]) == 1
     assert body["citations"][0]["verse_id"] == "kurunthokai_100"
     assert body["citations"][0]["tinai"] == "kurinji"
+    assert body["muppal"]["gates"]["porul"]["passed"] is True
+    assert body["pulavar_answer"]["mupporul"]["mudhalporul"]["nilam"]
     assert body["session_id"]
     assert body["metadata"]["elapsed_ms"] >= 0
 

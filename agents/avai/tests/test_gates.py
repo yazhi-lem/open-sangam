@@ -3,9 +3,15 @@
 The gate is deterministic and consumes an already-validated PulavarAnswer.
 """
 
-from avai.gates import aram_gate
+from avai.gates import aram_gate, porul_gate
 from avai.harness import MuppalGate
-from avai.schemas import PulavarAnswer, PulavarCitation
+from avai.output_contract import attach_mupporul
+from avai.schemas import (
+    MudhalPorul,
+    PulavarAnswer,
+    PulavarCitation,
+    PulavarSourceMetadata,
+)
 
 
 def _answer(
@@ -138,3 +144,80 @@ def test_inbam_score_is_fraction():
     result = inbam_gate(_answer(text="The heroine waits."))
     # ratio fails, sentence length passes, repetition passes -> 2/3.
     assert result.score == round(2 / 3, 6) or abs(result.score - 2 / 3) < 1e-9
+
+
+# --------------------------------------------------------------------------- #
+# பொருள் gate (Track C)
+# --------------------------------------------------------------------------- #
+
+
+def _cited_answer(*, tinai: str = "kurinji", with_mupporul: bool = True) -> PulavarAnswer:
+    citation = PulavarCitation(
+        citation_id="[^c1]",
+        source_id="kurunthokai_100",
+        source=PulavarSourceMetadata(
+            source_id="kurunthokai_100",
+            tinai=tinai,
+            verified=True,
+        ),
+        is_valid=True,
+    )
+    answer = PulavarAnswer(
+        answer_text="kurunthokai_100 குறிஞ்சி திணையைச் சேர்ந்தது.",
+        citations=[citation],
+        evidence_status="verified",
+    )
+    return attach_mupporul(answer) if with_mupporul else answer
+
+
+def test_porul_gate_is_porul():
+    result = porul_gate(_cited_answer())
+    assert result.gate is MuppalGate.PORUL
+
+
+def test_porul_gate_passes_with_attached_data():
+    answer = _cited_answer()
+    assert answer.mupporul is not None
+    assert answer.mupporul.mudhalporul.nilam
+    result = porul_gate(answer)
+    assert result.passed is True
+    assert result.evidence["tinai"] == "kurinji"
+
+
+def test_porul_gate_fails_when_mupporul_is_missing():
+    result = porul_gate(_cited_answer(with_mupporul=False))
+    assert result.passed is False
+    assert result.evidence["failed_checks"] == ["mupporul_present"]
+
+
+def test_porul_gate_fails_when_nilam_is_missing():
+    answer = _cited_answer()
+    answer = answer.model_copy(
+        update={
+            "mupporul": answer.mupporul.model_copy(
+                update={
+                    "mudhalporul": MudhalPorul(
+                        nilam="",
+                        perumpozhudhu=answer.mupporul.mudhalporul.perumpozhudhu,
+                        sirupozhudhu=answer.mupporul.mudhalporul.sirupozhudhu,
+                        sources=answer.mupporul.mudhalporul.sources,
+                    )
+                }
+            )
+        }
+    )
+    result = porul_gate(answer)
+    assert result.passed is False
+    assert "nilam_present" in result.evidence["failed_checks"]
+
+
+def test_porul_gate_allows_greeting_and_abstention():
+    greeting = PulavarAnswer(answer_text="வணக்கம், நலமா?")
+    assert porul_gate(greeting).passed is True
+
+    abstained = PulavarAnswer(
+        answer_text="சான்றுகள் இல்லை",
+        is_abstained=True,
+        evidence_status="abstained",
+    )
+    assert porul_gate(abstained).passed is True
