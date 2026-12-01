@@ -53,6 +53,18 @@ Functions.
       "poet": "string"
     }
   ],
+  "is_abstained": false,
+  "abstention_reason": "none",
+  "evidence_status": "verified",
+  "muppal": {
+    "overall": true,
+    "failed_gates": [],
+    "gates": {
+      "aram": {"gate": "aram", "passed": true, "score": 1.0, "reasons": [], "evidence": {}},
+      "porul": {"gate": "porul", "passed": true, "score": 1.0, "reasons": [], "evidence": {}},
+      "inbam": {"gate": "inbam", "passed": true, "score": 1.0, "reasons": [], "evidence": {}}
+    }
+  },
   "metadata": {
     "model": "string, e.g. openrouter:google/gemini-2.5-flash",
     "elapsed_ms": "integer",
@@ -64,6 +76,13 @@ Functions.
   }
 }
 ```
+
+The Track D முப்பால் harness runs on every answer. If a gate rejects the
+answer, the response is not returned as a successful answer: `response_text`
+becomes the reviewed Tamil abstention, `is_abstained` is `true`,
+`abstention_reason` is `harness_rejected`, and `citations` is empty. The
+`muppal` verdict still names the failed gate(s). The ADK door enforces the same
+contract through its `after_model` / `after_agent` callbacks.
 
 ### Error `400`
 
