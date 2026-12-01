@@ -1,0 +1,165 @@
+"""Shared output contract for both Avai doors (REST and ADK).
+
+The model proposes; Python decides. This module is the one place that turns a
+raw model string into a validated :class:`PulavarAnswer` and then runs the Track D
+முப்பால் harness over it. ``api/app.py`` and the ADK ``after_agent`` callback both
+call :func:`finalize_text`, so the REST door and ``adk web`` cannot validate an
+answer differently.
+
+The module is deliberately model-free. It performs no I/O and no model calls;
+the citation validator is deterministic and the gates are pure Python.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Optional
+
+from . import safety
+from .citation_validator import (
+    ABSTENTION_MESSAGES_TA,
+    PulavarCitationValidator,
+)
+from .gates import aram_gate, inbam_gate
+from .harness import GateResult, HarnessResult, MuppalGate, run_harness
+from .schemas import PulavarAnswer
+
+_DEFAULT_VALIDATOR = PulavarCitationValidator()
+
+# Reuse an already-reviewed abstention string rather than adding a new Tamil
+# sentence that has not passed native-speaker review.
+HARNESS_REJECTION_TEXT = ABSTENTION_MESSAGES_TA["insufficient_evidence"]
+
+
+@dataclass(frozen=True)
+class FinalAnswer:
+    """A validated answer plus the contract verdict for this turn.
+
+    ``response_text`` is what the REST door returns today (the validator's
+    answer text). ``enforcement_text`` is what an enforcing door must emit: the
+    abstention message when the harness rejects a non-abstained answer.
+    ``blocked`` is true only for a rejected *answer*, never for a legitimate
+    abstention — an abstention is already the safe outcome.
+    """
+
+    answer: PulavarAnswer
+    harness: HarnessResult
+    response_text: str
+    enforcement_text: str
+    blocked: bool
+    output_safety: safety.SafetyResult
+    sanitized: bool
+
+    @property
+    def is_abstained(self) -> bool:
+        return self.answer.is_abstained
+
+    @property
+    def public_answer(self) -> PulavarAnswer:
+        """The answer a door may return.
+
+        A rejected answer is never exposed: the caller gets a safe abstention
+        with no claims and no citations, while ``muppal`` still records which
+        gates failed.
+        """
+        if not self.blocked:
+            return self.answer
+        return PulavarAnswer(
+            answer_text=HARNESS_REJECTION_TEXT,
+            answer_text_ta=HARNESS_REJECTION_TEXT,
+            claims=[],
+            citations=[],
+            evidence_status="abstained",
+            is_abstained=True,
+            abstention_reason="harness_rejected",
+            abstention_message_ta=HARNESS_REJECTION_TEXT,
+            confidence_score=0.0,
+        )
+
+
+def _porul_gate(answer: PulavarAnswer) -> GateResult:
+    """பொருள் gate placeholder until Track C ships the முப்பொருள் schema.
+
+    The current ``PulavarAnswer`` has no முதற்பொருள்/உரிப்பொருள் fields, so a real
+    content check would invent data. This gate therefore verifies the part that
+    does exist today: every claim the validator kept must itself be supported.
+    It never upgrades a rejected answer — the அறம் and இன்பம் gates still run.
+    """
+    unsupported = [claim.claim_id for claim in answer.claims if not claim.is_supported]
+    passed = not unsupported
+    evidence: dict[str, object] = {
+        "status": "pending_track_c",
+        "claim_count": len(answer.claims),
+        "checks": {"claims_supported": passed},
+    }
+    if unsupported:
+        evidence["unsupported_claims"] = unsupported
+    return GateResult(
+        gate=MuppalGate.PORUL,
+        passed=passed,
+        score=1.0 if passed else 0.0,
+        reasons=(),
+        evidence=evidence,
+    )
+
+
+def run_muppal_harness(answer: PulavarAnswer) -> HarnessResult:
+    """Run the three Track D gates over an already-validated answer.
+
+    Kept as a named function so the ADK callback and REST door call exactly the
+    same composition, and so tests can prove the callback reached it.
+    """
+    return run_harness(
+        aram=lambda: aram_gate(answer),
+        porul=lambda: _porul_gate(answer),
+        inbam=lambda: inbam_gate(answer),
+    )
+
+
+def finalize_text(
+    raw_text: str,
+    *,
+    user_query: str = "",
+    validator: Optional[PulavarCitationValidator] = None,
+) -> FinalAnswer:
+    """Validate ``raw_text`` once, then run the Track D harness once.
+
+    Callers must not pre-validate and then call this again: that would duplicate
+    the work and risk the two results disagreeing. The REST door and the ADK
+    callback both start here.
+    """
+    candidate = (raw_text or "").strip()
+
+    output_safety = safety.inspect_output(candidate)
+    sanitized = False
+    if not output_safety.allowed:
+        candidate = safety.sanitize_output(candidate)
+        sanitized = True
+
+    answer = (validator or _DEFAULT_VALIDATOR).validate_answer(
+        candidate, user_query=user_query
+    )
+    harness = run_muppal_harness(answer)
+
+    blocked = not harness.overall and not answer.is_abstained
+    enforcement_text = answer.answer_text
+    if blocked:
+        enforcement_text = HARNESS_REJECTION_TEXT
+
+    return FinalAnswer(
+        answer=answer,
+        harness=harness,
+        response_text=answer.answer_text,
+        enforcement_text=enforcement_text,
+        blocked=blocked,
+        output_safety=output_safety,
+        sanitized=sanitized,
+    )
+
+
+__all__ = [
+    "FinalAnswer",
+    "HARNESS_REJECTION_TEXT",
+    "finalize_text",
+    "run_muppal_harness",
+]

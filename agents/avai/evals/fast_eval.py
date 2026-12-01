@@ -2,7 +2,7 @@
 
 Runs the deterministic gates that should block every PR:
 
-1. Agent contracts (5 poets, tools, peer handoffs, routing)
+1. Agent contracts (5 poets, tools, hub handoffs, routing)
 2. Tool corpus contracts
 3. Citation/abstention gold set (20 cases)
 4. Robustness dataset integrity (150 cases)
@@ -102,9 +102,14 @@ def _check_agents() -> str:
         assert agent.description and agent.description.strip()
         tools = _tool_names(agent)
         assert "get_verse" in tools or "search_verses" in tools, agent_id
-        peers = AGENT_IDS - {agent_id}
-        missing = peers - tools
-        assert not missing, f"{agent_id} missing peer handoffs: {sorted(missing)}"
+    # Hub-and-spoke: the convener reaches every specialist; specialists do not
+    # reach each other.
+    convener_tools = _tool_names(_PULAVAR_AGENTS["nakkirar"])
+    missing = (AGENT_IDS - {"nakkirar"}) - convener_tools
+    assert not missing, f"nakkirar missing peer handoffs: {sorted(missing)}"
+    for agent_id in AGENT_IDS - {"nakkirar"}:
+        leaked = (AGENT_IDS - {agent_id}) & _tool_names(_PULAVAR_AGENTS[agent_id])
+        assert not leaked, f"{agent_id} still hands off to: {sorted(leaked)}"
     return f"5 poets, {sum(len(_tool_names(a)) for a in _PULAVAR_AGENTS.values())} tool bindings"
 
 

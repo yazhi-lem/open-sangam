@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from dataclasses import dataclass
 from typing import Any, List, Optional, Tuple
 
 from .schemas import (
@@ -90,6 +91,12 @@ ABSTENTION_MESSAGES_TA = {
     ),
     "none": "",
 }
+
+# A Track D harness rejection is not the same event as a model abstention, but
+# it reuses the same reviewed Tamil message until a new wording is signed off.
+ABSTENTION_MESSAGES_TA["harness_rejected"] = ABSTENTION_MESSAGES_TA[
+    "insufficient_evidence"
+]
 
 
 def normalize_tamil_text(text: str) -> str:
@@ -736,6 +743,112 @@ class PulavarCitationValidator:
         )
 
 
+# --------------------------------------------------------------------------- #
+# தனித்தமிழ் purity gate (B2)
+#
+# "Pure Tamil" is a per-term decision, not a blanket ban. This gate detects the
+# two hard, checkable markers and leaves the judgement to the caller:
+#   * Grantha letters (ஜ ஶ ஷ ஸ ஹ, க்ஷ) never occur in native Tamil words.
+#   * A curated loan list of வடமொழி words with a native replacement.
+# It is deterministic and model-free. The loan list is seeded from the
+# `tamil-tani-tamil` skill table; B4 expands it and every entry needs a
+# native-speaker sign-off before it ships.
+
+# Grantha letters and the க்ஷ ligature. Any of these in a "pure" sentence means
+# a Sanskrit loan is still present.
+_GRANTHA_CHARS = {"\u0B9C", "\u0BB6", "\u0BB7", "\u0BB8", "\u0BB9"}
+_GRANTHA_KSSHA = "\u0B95\u0BCD\u0BB7"
+_TAMIL_WORD_RE = re.compile(r"[\u0B80-\u0BFF]+")
+
+# Seed loan list: வடமொழி word -> native replacement. Sourced from the
+# tamil-tani-tamil skill substitution table. B4 owns curation and sign-off.
+_LOAN_TERMS: dict[str, str] = {
+    "தர்மம்": "அறம்",
+    "யுத்தம்": "போர்",
+    "சந்தோஷம்": "மகிழ்ச்சி",
+    "ஜனம்": "மக்கள்",
+    "ஷரீரம்": "உடல்",
+    "ஸ்தலம்": "இடம்",
+    "ஹாஸ்பிடல்": "மருத்துவமனை",
+}
+
+
+@dataclass(frozen=True)
+class PuritySpan:
+    """One offending span in a Tamil text.
+
+    ``kind`` is ``"grantha"`` (a Grantha letter or க்ஷ) or ``"loan"`` (a curated
+    வடமொழி word). ``replacement`` is the native suggestion when one is known.
+    """
+
+    term: str
+    start: int
+    end: int
+    kind: str
+    replacement: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class PurityReport:
+    """Result of :func:`verify_tamil_purity`.
+
+    ``spans`` is ordered by position. ``is_pure`` is true when the text carries
+    no Grantha letter and no curated loan word.
+    """
+
+    text: str
+    spans: Tuple[PuritySpan, ...]
+
+    @property
+    def is_pure(self) -> bool:
+        return not self.spans
+
+    @property
+    def offending_terms(self) -> List[str]:
+        return [span.term for span in self.spans]
+
+    @property
+    def grantha_spans(self) -> List[PuritySpan]:
+        return [span for span in self.spans if span.kind == "grantha"]
+
+    @property
+    def loan_spans(self) -> List[PuritySpan]:
+        return [span for span in self.spans if span.kind == "loan"]
+
+
+def verify_tamil_purity(
+    text: str,
+    loan_terms: Optional[dict[str, str]] = None,
+) -> PurityReport:
+    """Return a deterministic purity report for ``text``.
+
+    Grantha letters are always scanned. The loan list defaults to the curated
+    seed; pass ``loan_terms`` to override it (an empty dict disables the loan
+    scan). Pure Tamil returns ``is_pure=True`` with no spans.
+    """
+    spans: List[PuritySpan] = []
+
+    for match in _TAMIL_WORD_RE.finditer(text):
+        word = match.group()
+        if _GRANTHA_KSSHA in word or any(ch in _GRANTHA_CHARS for ch in word):
+            spans.append(PuritySpan(word, match.start(), match.end(), "grantha"))
+
+    terms = _LOAN_TERMS if loan_terms is None else loan_terms
+    for term, replacement in terms.items():
+        start = 0
+        while True:
+            index = text.find(term, start)
+            if index == -1:
+                break
+            spans.append(
+                PuritySpan(term, index, index + len(term), "loan", replacement)
+            )
+            start = index + 1
+
+    spans.sort(key=lambda span: (span.start, span.end))
+    return PurityReport(text=text, spans=tuple(spans))
+
+
 __all__ = [
     "PulavarCitationValidator",
     "normalize_tamil_text",
@@ -745,5 +858,8 @@ __all__ = [
     "verify_poet_attribution",
     "verify_quote_in_verse",
     "check_claim_grounding",
+    "verify_tamil_purity",
+    "PurityReport",
+    "PuritySpan",
     "ABSTENTION_MESSAGES_TA",
 ]

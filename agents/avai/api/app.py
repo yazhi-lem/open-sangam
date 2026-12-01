@@ -19,11 +19,17 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .. import auth, health, persistence, rate_limit, safety, telemetry
 from ..citation_validator import PulavarCitationValidator
+from ..output_contract import finalize_text
 from ..poets.avvaiyar import avvaiyar_agent
 from ..poets.kapilar import kapilar_agent
 from ..poets.nakkirar import nakkirar_agent
 from ..poets.paranar import paranar_agent
 from ..poets.tholkappiyar import tholkappiyar_agent
+from ..routing import (
+    PULAVAR_TO_DEFAULT_WORKFLOW as _PULAVAR_TO_DEFAULT_WORKFLOW,
+    WORKFLOW_TO_PULAVAR as _WORKFLOW_TO_PULAVAR,
+    classify_message,
+)
 from ..store import artifacts, interaction_graph
 from ..swarm import root_agent
 from ..tools.corpus import get_verse
@@ -102,77 +108,9 @@ _RUNNERS = {
     for name, agent in _PULAVAR_AGENTS.items()
 }
 
-# Shared with health.py's capability catalogue so routing and discovery
-# cannot drift apart.
-_WORKFLOW_TO_PULAVAR = health.WORKFLOW_TO_PULAVAR
-_PULAVAR_TO_DEFAULT_WORKFLOW = health.PULAVAR_TO_DEFAULT_WORKFLOW
-
-
-def classify_message(message: str) -> tuple[str, str]:
-    """Classifies user message into (workflow, routing_reason).
-    Default for greetings, meta questions, and unknown intent is ('general', ...).
-    """
-    msg = message.strip()
-    msg_lower = msg.lower()
-
-    # 1. Greetings & meta questions -> general (nakkirar)
-    meta_patterns = [
-        r"^(hi+|hello|hey|vanakkam|வணக்கம்|நலமா)[!.,?\s]*$",
-        r"\b(who are you|what is your workflow|how do you work|your workflow)\b",
-        r"(?:^|[^\w])(நீ\s*யார்|யார்\s*நீ|உன்\s*பணி|உன்\s*வேலை|அவை\s*எவ்வாறு\s*செயல்படுகிறது)(?:[^\w]|$)",
-        r"\b(vera edhum|pesa mttiya)\b|(?:^|[^\w])(வேற\s*எதுவும்|பேச\s*மாட்டியா)(?:[^\w]|$)",
-    ]
-    for pat in meta_patterns:
-        if re.search(pat, msg_lower):
-            return "general", "greeting_or_meta"
-
-    # 2. Verse search & discovery -> search (kapilar)
-    search_patterns = [
-        r"\b(find|search|look for|discover|list|show)\b.*(?:\b(verse|verses|poem|poems|song|songs)\b|(?:^|[^\w])(பாடல்|பாடல்கள்)(?:[^\w]|$))",
-        r"\b(verses|poems|songs)\b.*\b(about|on|for)\b",
-        r"(பாடல்களைத்\s*தேடு|பாடல்\s*தேடல்|பாடல்கள்\s*தேடு|தேடித்\s*தருக|கண்டுபிடி)",
-        r"(பற்றிய\s*பாடல்கள்|குறித்த\s*பாடல்கள்|பாடல்கள்\s*(?:எவை|யாவை)|வருணிக்கும்.*பாடல்கள்)",
-    ]
-    for pat in search_patterns:
-        if re.search(pat, msg_lower):
-            return "search", "verse_search_intent"
-
-    # 3. Visual & Imagery -> imagery (paranar)
-    # Plain "image" is deliberately absent: "the image of a king" is an ordinary
-    # question, not a request for a scene (see test_intent_routing_ordinary_word_image).
-    imagery_patterns = [
-        r"\b(draw|paint|illustrate)\b",
-        r"\b(generate|create|make)\s+(an?\s+)?(image|picture)\b",
-        r"\bpicture\s+of\b",
-        r"\b(imagery|metaphors?|similes?|symbolis[mt]\w*)\b",
-        r"(?:ஓவியம்|படம்|காட்சி|காட்சியை|காட்சியின்|சித்திரம்)\s*(?:வரை|வரைக|வரையவும்|வரைந்து)|காட்சிப்படுத்து",
-        r"(?:உருவகம்|உருவக|உருவகிக்க|உருவகிப்பு|மெய்யுணர்வு)",
-    ]
-    for pat in imagery_patterns:
-        if re.search(pat, msg_lower):
-            return "imagery", "imagery_intent"
-
-    # 4. Grammar, prosody, linguistics -> scenario (tholkappiyar)
-    grammar_patterns = [
-        r"\b(grammar|meter|prosody|poetics|tholkappiyam|tolkappiyam|rule)\b",
-        r"(இலக்கணம்|யாப்பு|தொல்காப்பியம்|சூத்திரம்|அணி)",
-    ]
-    for pat in grammar_patterns:
-        if re.search(pat, msg_lower):
-            return "scenario", "grammar_scenario_intent"
-
-    # 5. Verse commentary / explanation / Q&A -> qa (avvaiyar)
-    qa_patterns = [
-        r"\b[a-z]+_\d{2,4}\b",
-        r"\b(meaning|explain|commentary|philosoph|significance|tiṇai|tinai)\b",
-        r"(பொருள்|விளக்கம்|விளக்குக|கருத்து|தத்துவம்|திணை)",
-    ]
-    for pat in qa_patterns:
-        if re.search(pat, msg_lower):
-            return "qa", "qa_commentary_intent"
-
-    # 6. Default for unknown intent -> nakkirar
-    return "general", "default_convener"
+# Routing is owned by avai.routing; the names are imported above and re-exported
+# here because the routing tests and the floating panel import them from this
+# module.
 
 _VERSE_ID_PATTERN = re.compile(r"\b[a-z]+_\d{2,4}\b")
 
@@ -428,28 +366,42 @@ async def ask(
         token_out=token_out_total,
         status="ok",
     )
-    raw_response_text = final_text.strip()
-    output_safety = safety.inspect_output(raw_response_text)
-    if not output_safety.allowed:
+    # The model proposes; Python decides. The REST door and the ADK callback
+    # share this one validation + Track D harness path.
+    final = finalize_text(
+        final_text,
+        user_query=request.message,
+        validator=_citation_validator,
+    )
+    if not final.output_safety.allowed:
         telemetry.inc(
             "avai_safety_blocks_total",
             stage="output",
-            category=output_safety.category,
+            category=final.output_safety.category,
         )
         logger.warning(
             "Sanitized unsafe model output",
             extra={
                 "pulavar": target_pulavar,
-                "error_code": output_safety.category,
+                "error_code": final.output_safety.category,
             },
         )
-        raw_response_text = safety.sanitize_output(raw_response_text)
-        telemetry.inc("avai_safety_redactions_total", category=output_safety.category)
+        telemetry.inc(
+            "avai_safety_redactions_total", category=final.output_safety.category
+        )
 
-    # The model proposes; Python decides.
-    pulavar_answer = _citation_validator.validate_answer(
-        raw_response_text, user_query=request.message
-    )
+    # A harness rejection is never returned as a successful answer: the public
+    # payload gets the safe abstention, not the rejected text or its citations.
+    pulavar_answer = final.public_answer
+    if final.blocked:
+        telemetry.inc("avai_harness_blocks_total", pulavar=target_pulavar)
+        logger.warning(
+            "Track D harness rejected model output",
+            extra={
+                "pulavar": target_pulavar,
+                "failed_gates": [gate.value for gate in final.harness.failed_gates],
+            },
+        )
 
     for citation in pulavar_answer.citations:
         telemetry.inc("avai_citation_validations_total", valid=str(citation.is_valid))
@@ -509,6 +461,7 @@ async def ask(
         abstention_reason=abstention_reason,
         evidence_status=evidence_status,
         pulavar_answer=pulavar_answer,
+        muppal=final.harness.to_dict(),
         metadata=AskMetadata(
             model=_MODEL_LABEL,
             elapsed_ms=elapsed_ms,

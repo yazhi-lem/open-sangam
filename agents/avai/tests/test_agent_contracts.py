@@ -9,7 +9,7 @@ import pytest
 
 from avai import health
 from avai.api.app import _PULAVAR_AGENTS, _PULAVAR_TO_DEFAULT_WORKFLOW, _WORKFLOW_TO_PULAVAR
-from avai.swarm import poets
+from avai.swarm import active_topology, poets
 
 AGENT_IDS = {"nakkirar", "avvaiyar", "kapilar", "tholkappiyar", "paranar"}
 
@@ -55,12 +55,19 @@ def test_agent_has_metadata_and_expected_tools(agent_id):
     assert not missing, f"{agent_id} missing tools: {sorted(missing)}"
 
 
-@pytest.mark.parametrize("agent_id", sorted(AGENT_IDS))
-def test_peer_mesh_exposes_other_poets(agent_id):
+def test_convener_reaches_every_specialist():
+    """Hub-and-spoke: the convener holds a handoff for every specialist."""
+    tools = _tool_names(_PULAVAR_AGENTS["nakkirar"])
+    missing = AGENT_IDS - {"nakkirar"} - tools
+    assert not missing, f"nakkirar cannot hand off to: {sorted(missing)}"
+
+
+@pytest.mark.parametrize("agent_id", sorted(AGENT_IDS - {"nakkirar"}))
+def test_specialists_do_not_hand_off_to_each_other(agent_id):
+    """Specialists answer and return; they do not reach each other."""
     tools = _tool_names(_PULAVAR_AGENTS[agent_id])
-    peers = AGENT_IDS - {agent_id}
-    missing = peers - tools
-    assert not missing, f"{agent_id} cannot hand off to: {sorted(missing)}"
+    leaked = (AGENT_IDS - {agent_id}) & tools
+    assert not leaked, f"{agent_id} still hands off to: {sorted(leaked)}"
 
 
 @pytest.mark.parametrize("agent_id", sorted(AGENT_IDS))
@@ -91,3 +98,15 @@ def test_capability_catalogue_matches_runtime_agents():
     assert reported == AGENT_IDS
     assert capabilities["workflows"] == _WORKFLOW_TO_PULAVAR
     assert capabilities["swarm"]["enabled"] is True
+    assert capabilities["swarm"]["topology"] == "hub_and_spoke"
+    assert capabilities["swarm"]["topology"] == active_topology()
+
+
+def test_default_topology_is_hub_and_spoke():
+    """The mesh is opt-in via SANGAM_AVAI_TOPOLOGY=mesh, never the default."""
+    assert active_topology() == "hub_and_spoke"
+    convener_tools = _tool_names(_PULAVAR_AGENTS["nakkirar"])
+    assert AGENT_IDS - {"nakkirar"} <= convener_tools
+    for agent_id in AGENT_IDS - {"nakkirar"}:
+        leaked = (AGENT_IDS - {agent_id}) & _tool_names(_PULAVAR_AGENTS[agent_id])
+        assert not leaked, f"{agent_id} still hands off to: {sorted(leaked)}"

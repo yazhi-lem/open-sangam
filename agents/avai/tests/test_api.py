@@ -45,10 +45,11 @@ def test_health():
 
 
 def test_ask_qa_workflow_extracts_real_citation(monkeypatch):
+    answer = "kurunthokai_100 குறிஞ்சி திணையைச் சேர்ந்தது."
     monkeypatch.setattr(
         app_module._RUNNERS["avvaiyar"],
         "run_async",
-        _fake_run_async_factory("kurunthokai_100 is in the kurinji tiṇai."),
+        _fake_run_async_factory(answer),
     )
 
     resp = client.post("/avai/ask", json={"message": "What tiṇai is kurunthokai_100?"})
@@ -57,7 +58,7 @@ def test_ask_qa_workflow_extracts_real_citation(monkeypatch):
     body = resp.json()
     assert body["workflow"] == "qa"
     assert body["poet"] == "avvaiyar"
-    assert body["response_text"] == "kurunthokai_100 is in the kurinji tiṇai."
+    assert body["response_text"] == answer
     assert len(body["citations"]) == 1
     assert body["citations"][0]["verse_id"] == "kurunthokai_100"
     assert body["citations"][0]["tinai"] == "kurinji"
