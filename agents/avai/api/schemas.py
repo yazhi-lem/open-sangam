@@ -75,6 +75,20 @@ class AskMetadata(BaseModel):
     cost_inr: float = 0.0
 
 
+class MuppalGateVerdict(BaseModel):
+    gate: str
+    passed: bool
+    score: float = 0.0
+    reasons: list[str] = Field(default_factory=list)
+    evidence: dict = Field(default_factory=dict)
+
+
+class MuppalVerdict(BaseModel):
+    overall: bool
+    failed_gates: list[str] = Field(default_factory=list)
+    gates: dict[str, MuppalGateVerdict] = Field(default_factory=dict)
+
+
 class AskResponse(BaseModel):
     session_id: str
     workflow: Workflow
@@ -90,6 +104,9 @@ class AskResponse(BaseModel):
     abstention_reason: AbstentionReason = "none"
     evidence_status: EvidenceStatus = "verified"
     pulavar_answer: Optional[PulavarAnswer] = None
+    # Track D முப்பால் verdict. Present on every answer so a caller can see
+    # whether the same harness the ADK door enforces accepted the output.
+    muppal: Optional[MuppalVerdict] = None
 
 
 class ErrorResponse(BaseModel):
@@ -103,6 +120,8 @@ __all__ = [
     "Citation",
     "AskMetadata",
     "AskResponse",
+    "MuppalGateVerdict",
+    "MuppalVerdict",
     "ErrorResponse",
     "EvidenceStatus",
     "AbstentionReason",

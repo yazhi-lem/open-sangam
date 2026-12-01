@@ -1,0 +1,314 @@
+"""ADK callbacks that enforce the Avai output contract.
+
+``after_agent_callback`` runs after an agent has produced its final response.
+It reuses :func:`avai.output_contract.finalize_text`, the exact same validation
+and Track D முப்பால் harness the REST door uses, so ``adk run`` / ``adk web``
+cannot return a rejected answer as a successful one.
+
+This is an ``after_agent`` gate, not a second model call. It is deterministic
+and model-free; the only inputs are the session's last answer text and the user
+question.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Optional
+
+from google.adk.models.llm_response import LlmResponse
+from google.genai import types
+
+from .output_contract import FinalAnswer, finalize_text
+
+# One state key is enough: the callback may run for a specialist and then for
+# the convener in the same invocation. Remembering the last event we inspected
+# stops the same text being validated twice.
+_HARNESS_STATE_KEY = "_avai_harness_last_event"
+# Streaming chunks are held here until the model has finished, so raw text is
+# never emitted before the harness has seen the whole answer.
+_STREAM_BUFFER_KEY = "_avai_stream_buffer"
+# after_model has already emitted the enforced answer for this invocation;
+# after_agent must not validate it a second time.
+_ENFORCED_INVOCATION_KEY = "_avai_harness_enforced_invocation"
+
+
+def _content_text(content: Any) -> str:
+    parts = getattr(content, "parts", None) or []
+    return "".join(
+        part.text
+        for part in parts
+        if getattr(part, "text", None) and not getattr(part, "thought", False)
+    )
+
+
+def _is_user_event(event: Any) -> bool:
+    return getattr(event, "author", "") == "user"
+
+
+def _is_entry_agent(context: Any) -> bool:
+    """True only for the agent the user is actually talking to.
+
+    In a hub-and-spoke handoff the specialist runs as a tool inside the
+    convener's invocation; its output is intermediate, not the final answer.
+    Gating it would corrupt structured specialist output (for example
+    Tholkappiyar's Scenario JSON). The convener's final answer is gated instead.
+    A direct ``adk run`` of a specialist still has that specialist as its root,
+    so it is gated normally.
+    """
+    invocation = getattr(context, "_invocation_context", None)
+    agent = getattr(invocation, "agent", None)
+    if agent is None:
+        # Unit-test fake context: no ADK tree to inspect, so enforce.
+        return True
+    root = getattr(agent, "root_agent", None) or agent
+    return getattr(agent, "name", None) == getattr(root, "name", None)
+
+
+def _session_state(context: Any) -> Optional[dict]:
+    session = getattr(context, "session", None)
+    state = getattr(session, "state", None)
+    if isinstance(state, dict):
+        return state
+    state = getattr(context, "state", None)
+    if state is not None and hasattr(state, "get") and hasattr(state, "__setitem__"):
+        return state
+    return None
+
+
+def _text_events(events: list[Any]) -> list[tuple[Any, str]]:
+    found: list[tuple[Any, str]] = []
+    for event in events:
+        if _is_user_event(event):
+            continue
+        text = _content_text(getattr(event, "content", None))
+        if text.strip():
+            found.append((event, text))
+    return found
+
+
+def _last_user_index(events: list[Any]) -> int:
+    for index in range(len(events) - 1, -1, -1):
+        if _is_user_event(events[index]):
+            return index
+    return -1
+
+
+def last_answer_event(context: Any) -> Optional[tuple[Any, str]]:
+    """Return ``(event, text)`` for the answer this callback should inspect.
+
+    Prefer the last text event authored by the active agent; fall back to the
+    last text event after the user turn because sequential agents emit their
+    answer under a child agent's name.
+    """
+    session = getattr(context, "session", None)
+    events = list(getattr(session, "events", None) or [])
+    turn = events[_last_user_index(events) + 1 :]
+    candidates = _text_events(turn)
+    if not candidates:
+        return None
+
+    agent_name = getattr(context, "agent_name", "")
+    own = [item for item in candidates if getattr(item[0], "author", "") == agent_name]
+    return own[-1] if own else candidates[-1]
+
+
+def _user_query(context: Any) -> str:
+    user_content = getattr(context, "user_content", None)
+    return _content_text(user_content).strip()
+
+
+def _seen(context: Any, event: Any) -> bool:
+    """True when this exact event has already been through the harness."""
+    state = _session_state(context)
+    if state is None:
+        return False
+    try:
+        marker = getattr(event, "id", None) or id(event)
+        return state.get(_HARNESS_STATE_KEY) == marker
+    except (AttributeError, TypeError):
+        return False
+
+
+def _mark_seen(context: Any, event: Any) -> None:
+    state = _session_state(context)
+    if state is None:
+        return
+    try:
+        state[_HARNESS_STATE_KEY] = getattr(event, "id", None) or id(event)
+    except (AttributeError, TypeError):
+        pass
+
+
+def _enforced_in_this_invocation(context: Any) -> bool:
+    state = _session_state(context)
+    invocation_id = getattr(context, "invocation_id", None)
+    if state is None or invocation_id is None:
+        return False
+    return state.get(_ENFORCED_INVOCATION_KEY) == invocation_id
+
+
+def _mark_invocation_enforced(context: Any) -> None:
+    state = _session_state(context)
+    invocation_id = getattr(context, "invocation_id", None)
+    if state is None or invocation_id is None:
+        return
+    state[_ENFORCED_INVOCATION_KEY] = invocation_id
+
+
+def _append_stream_text(context: Any, text: str) -> str:
+    state = _session_state(context)
+    if state is None:
+        return text
+    buffered = state.get(_STREAM_BUFFER_KEY, "")
+    buffered = f"{buffered}{text}"
+    state[_STREAM_BUFFER_KEY] = buffered
+    return buffered
+
+
+def _take_stream_text(context: Any) -> str:
+    state = _session_state(context)
+    if state is None:
+        return ""
+    buffered = state.get(_STREAM_BUFFER_KEY, "")
+    try:
+        state[_STREAM_BUFFER_KEY] = ""
+    except (AttributeError, TypeError):
+        pass
+    return buffered
+
+
+def _rewrite_event(event: Any, text: str) -> None:
+    """Make the persisted final event carry the harness-approved text.
+
+    The callback's returned content is appended as a new event, but the original
+    model event may already be in the session. Rewriting it keeps the stored
+    transcript honest for the next turn.
+    """
+    try:
+        event.content = types.Content(
+            role="model", parts=[types.Part(text=text)]
+        )
+    except (AttributeError, TypeError, ValueError):
+        pass
+
+
+def _replacement(text: str) -> types.Content:
+    return types.Content(role="model", parts=[types.Part(text=text)])
+
+
+def _enforce(
+    context: Any,
+    event: Any,
+    raw_text: str,
+    result: FinalAnswer,
+) -> Optional[types.Content]:
+    _mark_seen(context, event)
+
+    if result.blocked:
+        _rewrite_event(event, result.enforcement_text)
+        return _replacement(result.enforcement_text)
+
+    # A legitimate abstention is the safe outcome. If the validator replaced the
+    # raw text with its reviewed abstention message, make that the final answer.
+    if result.is_abstained:
+        if raw_text.strip() != result.enforcement_text.strip():
+            _rewrite_event(event, result.enforcement_text)
+            return _replacement(result.enforcement_text)
+        return None
+
+    # Successful answer. If validation cleaned the text, emit the cleaned form;
+    # otherwise leave the already-good answer alone.
+    if raw_text.strip() != result.enforcement_text.strip():
+        _rewrite_event(event, result.enforcement_text)
+        return _replacement(result.enforcement_text)
+    return None
+
+
+def _model_text(llm_response: Any) -> str:
+    content = getattr(llm_response, "content", None)
+    return _content_text(content)
+
+
+def _has_function_call(llm_response: Any) -> bool:
+    content = getattr(llm_response, "content", None)
+    parts = getattr(content, "parts", None) or []
+    return any(getattr(part, "function_call", None) for part in parts)
+
+
+def _empty_stream_response(llm_response: Any) -> LlmResponse:
+    return llm_response.model_copy(
+        update={"content": types.Content(role="model", parts=[])}
+    )
+
+
+def _final_model_response(context: Any, llm_response: Any, full_text: str) -> LlmResponse:
+    result = finalize_text(full_text, user_query=_user_query(context))
+    _mark_invocation_enforced(context)
+    return llm_response.model_copy(
+        update={"content": _replacement(result.enforcement_text)}
+    )
+
+
+async def harness_after_model_callback(
+    callback_context: Any,
+    llm_response: LlmResponse,
+) -> Optional[LlmResponse]:
+    """ADK ``after_model`` callback: validate before the answer is emitted.
+
+    Streaming chunks are buffered and replaced with empty responses, so raw model
+    text never reaches the user before the harness has seen the complete answer.
+    The final response carries either the approved text or the safe abstention.
+    Tool-call responses are left untouched — the specialists need them to work.
+
+    ``after_agent`` remains the final safety net for any path that bypasses this
+    callback (for example a non-LLM agent or a future ADK change).
+    """
+    if not _is_entry_agent(callback_context):
+        return None
+    if _has_function_call(llm_response):
+        _take_stream_text(callback_context)
+        return None
+
+    text = _model_text(llm_response)
+    if getattr(llm_response, "partial", None):
+        if text:
+            _append_stream_text(callback_context, text)
+        return _empty_stream_response(llm_response)
+
+    buffered = _take_stream_text(callback_context)
+    full_text = f"{buffered}{text}" if buffered else text
+    if not full_text.strip():
+        return None
+    return _final_model_response(callback_context, llm_response, full_text)
+
+
+async def harness_after_agent_callback(
+    callback_context: Any,
+) -> Optional[types.Content]:
+    """ADK ``after_agent`` callback: every final answer passes the harness.
+
+    Returns replacement :class:`types.Content` when the answer was rejected, when
+    the validator abstained, or when validation changed the text. Returns
+    ``None`` for an already-compliant answer.
+    """
+    if not _is_entry_agent(callback_context):
+        return None
+    if _enforced_in_this_invocation(callback_context):
+        return None
+
+    answer = last_answer_event(callback_context)
+    if answer is None:
+        return None
+
+    event, raw_text = answer
+    if _seen(callback_context, event):
+        return None
+
+    result = finalize_text(raw_text, user_query=_user_query(callback_context))
+    return _enforce(callback_context, event, raw_text, result)
+
+
+__all__ = [
+    "harness_after_agent_callback",
+    "harness_after_model_callback",
+    "last_answer_event",
+]

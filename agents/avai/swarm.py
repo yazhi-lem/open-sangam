@@ -8,13 +8,20 @@ The mesh is selected at process start with ``SANGAM_AVAI_TOPOLOGY=mesh``; it is
 never a per-request routing outcome. ``active_topology()`` reports what is wired.
 
 Both doors share one router: ``select_agent`` and ``POST /avai/ask`` both use
-``avai.routing`` so the ADK door and the REST door cannot disagree.
+``avai.routing`` so the ADK door and the REST door cannot disagree. Both doors
+also share the output contract: every poet carries the Track D
+``harness_after_agent_callback``, so ``adk web`` cannot return an answer the
+REST path would reject.
 """
 
 import os
 
 from google.adk.tools.agent_tool import AgentTool
 
+from .callbacks import (
+    harness_after_agent_callback,
+    harness_after_model_callback,
+)
 from .poets.avvaiyar import avvaiyar_agent
 from .poets.kapilar import kapilar_agent
 from .poets.nakkirar import nakkirar_agent
@@ -80,6 +87,46 @@ if _TOPOLOGY == "mesh":
     wire_mesh()
 else:
     wire_hub()
+
+
+def _iter_agent_tree(agent):
+    """Yield an agent and all of its descendants (sequential wrappers included)."""
+    yield agent
+    for child in getattr(agent, "sub_agents", None) or []:
+        yield from _iter_agent_tree(child)
+
+
+def _append_callback(existing, callback):
+    """Return an idempotent callback slot without dropping an existing one."""
+    if isinstance(existing, list):
+        return existing if callback in existing else [*existing, callback]
+    if existing is None or existing is callback:
+        return callback
+    return [existing, callback]
+
+
+def register_harness_callbacks() -> None:
+    """Attach the shared output gate to the agent tree.
+
+    ``after_model`` buffers streaming chunks before they reach the user and
+    ``after_agent`` is the final safety net. Both check whether the current
+    agent is the entry agent, so internal specialist output used as an
+    AgentTool result is not corrupted; the convener's final answer is gated.
+    Idempotent.
+    """
+    for poet in poets:
+        for agent in _iter_agent_tree(poet):
+            if hasattr(agent, "after_agent_callback"):
+                agent.after_agent_callback = _append_callback(
+                    agent.after_agent_callback, harness_after_agent_callback
+                )
+            if hasattr(agent, "after_model_callback"):
+                agent.after_model_callback = _append_callback(
+                    agent.after_model_callback, harness_after_model_callback
+                )
+
+
+register_harness_callbacks()
 
 _AGENTS_BY_ID = {agent.name: agent for agent in poets}
 

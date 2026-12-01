@@ -34,6 +34,7 @@ AbstentionReason = Literal[
     "out_of_scope",
     "unicode_corruption",
     "prompt_injection",
+    "harness_rejected",
     "none"
 ]
 

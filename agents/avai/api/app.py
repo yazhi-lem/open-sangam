@@ -19,6 +19,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .. import auth, health, persistence, rate_limit, safety, telemetry
 from ..citation_validator import PulavarCitationValidator
+from ..output_contract import finalize_text
 from ..poets.avvaiyar import avvaiyar_agent
 from ..poets.kapilar import kapilar_agent
 from ..poets.nakkirar import nakkirar_agent
@@ -365,28 +366,42 @@ async def ask(
         token_out=token_out_total,
         status="ok",
     )
-    raw_response_text = final_text.strip()
-    output_safety = safety.inspect_output(raw_response_text)
-    if not output_safety.allowed:
+    # The model proposes; Python decides. The REST door and the ADK callback
+    # share this one validation + Track D harness path.
+    final = finalize_text(
+        final_text,
+        user_query=request.message,
+        validator=_citation_validator,
+    )
+    if not final.output_safety.allowed:
         telemetry.inc(
             "avai_safety_blocks_total",
             stage="output",
-            category=output_safety.category,
+            category=final.output_safety.category,
         )
         logger.warning(
             "Sanitized unsafe model output",
             extra={
                 "pulavar": target_pulavar,
-                "error_code": output_safety.category,
+                "error_code": final.output_safety.category,
             },
         )
-        raw_response_text = safety.sanitize_output(raw_response_text)
-        telemetry.inc("avai_safety_redactions_total", category=output_safety.category)
+        telemetry.inc(
+            "avai_safety_redactions_total", category=final.output_safety.category
+        )
 
-    # The model proposes; Python decides.
-    pulavar_answer = _citation_validator.validate_answer(
-        raw_response_text, user_query=request.message
-    )
+    # A harness rejection is never returned as a successful answer: the public
+    # payload gets the safe abstention, not the rejected text or its citations.
+    pulavar_answer = final.public_answer
+    if final.blocked:
+        telemetry.inc("avai_harness_blocks_total", pulavar=target_pulavar)
+        logger.warning(
+            "Track D harness rejected model output",
+            extra={
+                "pulavar": target_pulavar,
+                "failed_gates": [gate.value for gate in final.harness.failed_gates],
+            },
+        )
 
     for citation in pulavar_answer.citations:
         telemetry.inc("avai_citation_validations_total", valid=str(citation.is_valid))
@@ -446,6 +461,7 @@ async def ask(
         abstention_reason=abstention_reason,
         evidence_status=evidence_status,
         pulavar_answer=pulavar_answer,
+        muppal=final.harness.to_dict(),
         metadata=AskMetadata(
             model=_MODEL_LABEL,
             elapsed_ms=elapsed_ms,

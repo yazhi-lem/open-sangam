@@ -92,6 +92,12 @@ ABSTENTION_MESSAGES_TA = {
     "none": "",
 }
 
+# A Track D harness rejection is not the same event as a model abstention, but
+# it reuses the same reviewed Tamil message until a new wording is signed off.
+ABSTENTION_MESSAGES_TA["harness_rejected"] = ABSTENTION_MESSAGES_TA[
+    "insufficient_evidence"
+]
+
 
 def normalize_tamil_text(text: str) -> str:
     """Normalizes Tamil text using Unicode NFC form."""
