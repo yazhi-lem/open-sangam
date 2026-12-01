@@ -14,6 +14,7 @@ structured detail so the caller can render or log it without guessing.
 
 from __future__ import annotations
 
+import re
 from typing import Mapping, Optional
 
 from .citation_validator import verify_tamil_purity
@@ -22,6 +23,20 @@ from .schemas import PulavarAnswer
 
 # The validator only reaches these statuses when the answer is safe to show.
 _ACCEPTED_EVIDENCE_STATUSES = frozenset({"verified", "partially_verified"})
+
+# --------------------------------------------------------------------------- #
+# இன்பம் (inbam) tunables — lenient by design; this gate flags, it does not
+# rewrite. Calque detection is the flagged LLM-judge stage from the plan, not
+# implemented here: a deterministic gate must not become a second hallucination
+# source.
+# ---------------------------------------------------------------------------
+_TAMIL_CHAR_RE = re.compile(r"[\u0B80-\u0BFF]")
+_LATIN_CHAR_RE = re.compile(r"[A-Za-z]")
+_SENTENCE_SPLIT_RE = re.compile(r"[.!?।\n]+")
+
+MIN_TAMIL_RATIO = 0.5
+MAX_SENTENCE_CHARS = 300
+REPEAT_NGRAM = 5
 
 
 def aram_gate(
@@ -92,4 +107,76 @@ def aram_gate(
     )
 
 
-__all__ = ["aram_gate"]
+def _tamil_ratio(text: str) -> float:
+    """Share of letters that are Tamil, ignoring digits and punctuation."""
+    tamil = len(_TAMIL_CHAR_RE.findall(text))
+    latin = len(_LATIN_CHAR_RE.findall(text))
+    total = tamil + latin
+    return tamil / total if total else 0.0
+
+
+def _max_sentence_length(text: str) -> int:
+    parts = [part.strip() for part in _SENTENCE_SPLIT_RE.split(text) if part.strip()]
+    return max((len(part) for part in parts), default=0)
+
+
+def _repeated_ngram(text: str, n: int = REPEAT_NGRAM) -> Optional[str]:
+    """Return the first repeated n-gram, or None."""
+    tokens = text.split()
+    if len(tokens) < n * 2:
+        return None
+    seen: set[str] = set()
+    for index in range(len(tokens) - n + 1):
+        gram = " ".join(tokens[index : index + n])
+        if gram in seen:
+            return gram
+        seen.add(gram)
+    return None
+
+
+def inbam_gate(answer: PulavarAnswer) -> GateResult:
+    """இன்பம் gate — does the answer read as natural Tamil?
+
+    Deterministic checks only:
+    1. Tamil ratio — at least ``MIN_TAMIL_RATIO`` of the letters are Tamil, so
+       an English answer cannot pass the Tamil-first contract;
+    2. sentence length — no sentence longer than ``MAX_SENTENCE_CHARS``;
+    3. repetition — no repeated ``REPEAT_NGRAM``-word span.
+
+    Calque detection is deliberately not here: it needs a judge, and the judge is
+    a flagged second stage. ``evidence`` records the measured values so a caller
+    can surface them without parsing prose.
+    """
+    text = answer.answer_text_ta or answer.answer_text
+    checks: list[tuple[str, bool]] = []
+    evidence: dict[str, object] = {}
+
+    ratio = _tamil_ratio(text)
+    checks.append(("tamil_ratio", ratio >= MIN_TAMIL_RATIO))
+    evidence["tamil_ratio"] = round(ratio, 3)
+
+    longest = _max_sentence_length(text)
+    checks.append(("sentence_length", longest <= MAX_SENTENCE_CHARS))
+    evidence["max_sentence_chars"] = longest
+
+    repeated = _repeated_ngram(text)
+    checks.append(("no_repetition", repeated is None))
+    if repeated is not None:
+        evidence["repeated_ngram"] = repeated
+
+    failed = [name for name, ok in checks if not ok]
+    passed = not failed
+    evidence["checks"] = {name: ok for name, ok in checks}
+    if failed:
+        evidence["failed_checks"] = failed
+
+    return GateResult(
+        gate=MuppalGate.INBAM,
+        passed=passed,
+        score=sum(1 for _, ok in checks if ok) / len(checks),
+        reasons=(),
+        evidence=evidence,
+    )
+
+
+__all__ = ["aram_gate", "inbam_gate"]
