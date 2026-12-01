@@ -38,6 +38,30 @@ MIN_TAMIL_RATIO = 0.5
 MAX_SENTENCE_CHARS = 300
 REPEAT_NGRAM = 5
 
+# The thirteen Tolkappiyam karupporul categories represented in the tiṇai data.
+_KARU_CATEGORIES = (
+    "deity",
+    "people",
+    "food",
+    "village",
+    "water",
+    "tree",
+    "flower",
+    "bird",
+    "animal",
+    "drum",
+    "yazh",
+    "pan",
+    "work",
+)
+
+
+def _has_source(sources) -> bool:
+    return any(
+        getattr(source, "source_id", "") and (getattr(source, "quote", None) or getattr(source, "url", None))
+        for source in sources
+    )
+
 
 def aram_gate(
     answer: PulavarAnswer,
@@ -100,6 +124,80 @@ def aram_gate(
 
     return GateResult(
         gate=MuppalGate.ARAM,
+        passed=passed,
+        score=sum(1 for _, ok in checks if ok) / len(checks),
+        reasons=(),
+        evidence=evidence,
+    )
+
+
+def porul_gate(answer: PulavarAnswer) -> GateResult:
+    """பொருள் gate — does the answer carry the three-fold subject matter?
+
+    The validator attaches ``mupporul`` from the cited verse's tiṇai data. This
+    gate checks that all three elements are present and each carries a source.
+    An abstention is already the safe outcome; a greeting or other non-factual
+    reply with no citations has nothing to substantiate and passes.
+    """
+    checks: list[tuple[str, bool]] = []
+    evidence: dict[str, object] = {}
+
+    if answer.is_abstained:
+        return GateResult(
+            gate=MuppalGate.PORUL,
+            passed=True,
+            score=1.0,
+            reasons=(),
+            evidence={"status": "abstained"},
+        )
+
+    if not answer.citations and not answer.claims:
+        return GateResult(
+            gate=MuppalGate.PORUL,
+            passed=True,
+            score=1.0,
+            reasons=(),
+            evidence={"status": "no_factual_claims"},
+        )
+
+    mupporul = answer.mupporul
+    checks.append(("mupporul_present", mupporul is not None))
+    if mupporul is None:
+        evidence["status"] = "missing_mupporul"
+        evidence["checks"] = {name: ok for name, ok in checks}
+        evidence["failed_checks"] = ["mupporul_present"]
+        return GateResult(gate=MuppalGate.PORUL, passed=False, score=0.0, reasons=(), evidence=evidence)
+
+    mudhal = mupporul.mudhalporul
+    uri = mupporul.uripporul
+    karu = mupporul.karupporul
+
+    checks.extend(
+        [
+            ("nilam_present", bool(mudhal.nilam.strip())),
+            ("perumpozhudhu_present", bool(mudhal.perumpozhudhu)),
+            ("sirupozhudhu_present", bool(mudhal.sirupozhudhu)),
+            ("uripporul_present", bool(uri.ta.strip())),
+            (
+                "karupporul_present",
+                any(getattr(karu, category) for category in _KARU_CATEGORIES),
+            ),
+            ("mudhalporul_sources", _has_source(mudhal.sources)),
+            ("karupporul_sources", _has_source(karu.sources)),
+            ("uripporul_sources", _has_source(uri.sources)),
+            ("citations_present", bool(answer.citations)),
+        ]
+    )
+
+    failed = [name for name, ok in checks if not ok]
+    passed = not failed
+    evidence["checks"] = {name: ok for name, ok in checks}
+    evidence["tinai"] = answer.citations[0].source.tinai if answer.citations and answer.citations[0].source else None
+    if failed:
+        evidence["failed_checks"] = failed
+
+    return GateResult(
+        gate=MuppalGate.PORUL,
         passed=passed,
         score=sum(1 for _, ok in checks if ok) / len(checks),
         reasons=(),
@@ -179,4 +277,4 @@ def inbam_gate(answer: PulavarAnswer) -> GateResult:
     )
 
 
-__all__ = ["aram_gate", "inbam_gate"]
+__all__ = ["aram_gate", "porul_gate", "inbam_gate"]

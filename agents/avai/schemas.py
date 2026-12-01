@@ -6,12 +6,57 @@ class KaruElements(BaseModel):
     fauna: List[str] = Field(description="Animals, birds, or insects mentioned in the verse")
     landscape: List[str] = Field(description="Geographical features like mountains, rivers, or fields")
 
+class MupporulSource(BaseModel):
+    source_id: str = Field(description="Stable source id, e.g. a Tolkappiyam sutra or a named edition")
+    title: Optional[str] = Field(default=None, description="Source title")
+    url: Optional[str] = Field(default=None, description="Source URL when available")
+    quote: Optional[str] = Field(default=None, description="Exact line or table entry used for this value")
+    retrieved: Optional[str] = Field(default=None, description="Date the source was read, ISO-8601")
+    source_type: str = Field(default="secondary", description="primary, secondary, corpus_verse, or secondary_blog")
+    verified: bool = Field(default=False, description="True when the value was checked against the named source")
+    verification_note: Optional[str] = Field(default=None, description="What has and has not been checked")
+
+class MudhalPorul(BaseModel):
+    nilam: str = Field(description="Landscape of the tiṇai")
+    perumpozhudhu: List[str] = Field(default_factory=list, description="Season(s) belonging to the tiṇai")
+    sirupozhudhu: List[str] = Field(default_factory=list, description="Time(s) of day belonging to the tiṇai")
+    sources: List[MupporulSource] = Field(default_factory=list)
+
+class MupporulKaru(BaseModel):
+    deity: List[str] = Field(default_factory=list)
+    people: List[str] = Field(default_factory=list)
+    food: List[str] = Field(default_factory=list)
+    village: List[str] = Field(default_factory=list)
+    water: List[str] = Field(default_factory=list)
+    tree: List[str] = Field(default_factory=list)
+    flower: List[str] = Field(default_factory=list)
+    bird: List[str] = Field(default_factory=list)
+    animal: List[str] = Field(default_factory=list)
+    drum: List[str] = Field(default_factory=list)
+    yazh: List[str] = Field(default_factory=list)
+    pan: List[str] = Field(default_factory=list)
+    work: List[str] = Field(default_factory=list)
+    sources: List[MupporulSource] = Field(default_factory=list)
+
+class Urpporul(BaseModel):
+    ta: str = Field(description="The emotional situation / uripporul in Tamil")
+    sources: List[MupporulSource] = Field(default_factory=list)
+
+class Mupporul(BaseModel):
+    mudhalporul: MudhalPorul
+    karupporul: MupporulKaru
+    uripporul: Urpporul
+
 class Scenario(BaseModel):
     speaker: str = Field(description="The persona speaking the verse (e.g., Thalaivi, Thozhi, Thalaivan)")
     addressee: str = Field(description="The person being spoken to")
     tinai: str = Field(description="The classical landscape or situation (Kurinji, Mullai, Marutam, Neytal, Palai, or Puram tinais)")
     uripporul: str = Field(description="The core emotional theme (e.g., union, separation, waiting)")
     karu: KaruElements = Field(description="The regional elements that form the backdrop of the poem")
+    mudhalporul: Optional[MudhalPorul] = Field(
+        default=None,
+        description="Tolkappiyam முதற்பொருள்: நிலம் and பொழுது for this verse's tiṇai",
+    )
     dramaticSituation: str = Field(description="A concise summary of the dramatic context")
     evidenceLines: List[int] = Field(description="The specific line numbers that provide the strongest evidence for this extraction")
 
@@ -71,6 +116,10 @@ class PulavarAnswer(BaseModel):
     answer_text_ta: Optional[str] = Field(default=None, description="Tamil-first response text")
     claims: List[PulavarClaim] = Field(default_factory=list, description="Decomposed factual claims")
     citations: List[PulavarCitation] = Field(default_factory=list, description="All verified source citations")
+    mupporul: Optional[Mupporul] = Field(
+        default=None,
+        description="Tolkappiyam முப்பொருள்: முதல், கரு, உரி — each with a source",
+    )
     evidence_status: EvidenceStatus = Field(default="verified", description="Overall evidence status")
     is_abstained: bool = Field(default=False, description="True if Pulavar abstains from answering")
     abstention_reason: AbstentionReason = Field(default="none", description="Reason for abstention")
