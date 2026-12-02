@@ -5,6 +5,8 @@ Owner: open-sangam maintainers
 Scope: the சங்க அவை agent council served by `POST /avai/ask` and the ADK path (`adk run` / `adk web`). The reader, library, and corpus pipeline are out of scope.
 Verified: 2026-12-01 against `main@c4928af2`
 
+Download: [avai-readiness.pdf](avai-readiness.pdf)
+
 Avai is a five-poet, Tamil-first answer system over the Sangam corpus. It is
 ready for a supervised beta; it is **not** production-complete. This page is the
 single readiness owner; the plans under `docs/avai/` hold the design rationale.
