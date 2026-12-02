@@ -6,7 +6,7 @@ Status: current · Owner: Arivu · Verified: 2026-11-20 against `main`
 |---|---|
 | [`./`](.) | [`architecture.md`](architecture.md): how production runs today · [`LANGUAGE_POLICY.md`](LANGUAGE_POLICY.md): strict single-language interface |
 | [`api/`](api) | Endpoint contracts (`/avai/ask`, Cloud Functions) · the `/avai/ask` PRD |
-| [`avai/`](avai) | Pulavar answer format + citation validator · launch runbook · [readiness](avai/avai-readiness.md) ([PDF](avai/avai-readiness.pdf)) · latency improvement plan · orchestration and output contract plan |
+| [`avai/`](avai) | Pulavar answer format + citation validator · launch runbook · [readiness](avai/avai-readiness.md) · latency improvement plan · orchestration and output contract plan |
 | [`data/`](data) | Pipeline scripts (the never-destroy rule) · data collection plan · governance · editorial style guide |
 | [`library/`](library) | Tamil artifact library register (old roadmap retired 2026-11-21) |
 | [`research/`](research) | Research prompts and corpus scans · [`tamil-wiki-scout.md`](research/tamil-wiki-scout.md): what Tamil Wikipedia/Wikisource hold for the epic-story expansion, and their licences · [`tamilwiki-classification.md`](research/tamilwiki-classification.md): what `tamil.wiki` `Category:Finalised` actually contains, classified |
