@@ -8,6 +8,9 @@ def test_get_tinai_context_known():
     assert context["verseCount"] == 587
     assert "topPoets" in context
     assert "attested" in context
+    assert context["mudhalporul"]["nilam"]
+    assert context["uripporul"]["ta"]
+    assert context["karupporul"]["deity"] == ["முருகன்"]
 
 
 def test_get_tinai_context_unknown():
