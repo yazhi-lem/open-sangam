@@ -154,6 +154,25 @@ people. To clear it, re-read the verse against the source, then edit the record:
 - sign-off still valid for the new text → `"verified": true, "needs_review": false`
 - sign-off withdrawn, AI drafts stay drafts → `"verified": false, "needs_review": false`
 
+The flag is stored in **two** files, and both have to be cleared for the same
+record id:
+
+| Write to | Because |
+|---|---|
+| `data/texts/<work>/normalized/<id>.json` | `normalize_all` merges from here (`load_existing()`), so this is the copy that would put the flag back |
+| `data/texts/<work>/<work>.json` | the combined file the reader imports, and the one `pipeline/manifest.py` hashes in `normalizedFiles` |
+
+Clearing only the combined file leaves `normalized/` flagged, and the next
+`normalize_all` run copies it straight back. Clearing only `normalized/` leaves
+the reader — and `--compare` — still looking at a flagged record.
+
+Re-running `normalize_all` on its own does **not** clear the flag: it is
+sticky, carried forward from `normalized/` for as long as the record stays
+unverified (`merge_generated_fields()`). Deleting `normalized/` and re-running
+would clear it, but it also throws away every `english`/`urai` draft and every
+word's `etymology`, which live **only** in those files and are not recoverable
+from `raw/` — so edit the two files instead.
+
 Nothing surfaces the queue yet: there is no `--list-needs-review` command and the
 reader does not render the flag. Records carrying it degrade to the existing
 `verified: false` draft labelling in the reader
@@ -161,7 +180,7 @@ reader does not render the flag. Records carrying it degrade to the existing
 human has to find them with:
 
 ```bash
-grep -rl '"needs_review": true' data/texts/*/normalized/ | sort
+grep -rl '"needs_review": true' data/texts/*/normalized/ data/texts/*/*.json | sort
 ```
 
 ⚠️ **Gap: this protection covers the `normalize_all.py` path only.** Several
