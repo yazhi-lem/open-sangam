@@ -84,6 +84,17 @@ def load_existing(norm_dir: Path, record_id: str) -> dict | None:
         return None
 
 
+# What a `verified` sign-off actually covers: the source text and the place it
+# is cited as occupying in the edition (verse number for anthologies, or the
+# section and its line range for idylls). A change to any of these revokes it.
+CITATION_FIELDS = ("sangamTamil", "number", "sectionNumber", "lineStart", "lineEnd")
+
+
+def citation_changes(record: dict, existing: dict) -> list[str]:
+    """Citation fields that differ between the fresh record and the stored one."""
+    return [field for field in CITATION_FIELDS if record.get(field) != existing.get(field)]
+
+
 def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     """Carry forward AI-generated content that raw/ never contains.
 
@@ -108,9 +119,23 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     if not record.get("urai") and existing.get("urai"):
         record["urai"] = existing["urai"]
 
-    # verified is a scholar's call, never a scrape's — it must survive.
+    # verified is a scholar's call, never a scrape's — but it signs off one
+    # specific text at one specific place. If raw/ now disagrees with the stored
+    # citation, the old sign-off no longer covers what we hold: revoke it and
+    # hand the record to a human instead of carrying the sign-off forward.
     if existing.get("verified"):
-        record["verified"] = True
+        if citation_changes(record, existing):
+            record["verified"] = False
+            record["needs_review"] = True
+        else:
+            record["verified"] = True
+            if existing.get("needs_review"):
+                # Contradictory but reachable: a human re-instated the sign-off
+                # and left the review flag on. Never drop a review signal.
+                record["needs_review"] = True
+    elif existing.get("needs_review"):
+        # A revoked sign-off stays revoked until a human clears the flag.
+        record["needs_review"] = True
 
     # Word-level etymology only merges positionally when the word count still
     # matches what was last annotated. A source-text
@@ -173,6 +198,7 @@ def build_datapackage(poem: dict, records: list[dict]) -> dict:
                         {"name": "urai",        "type": "string", "description": "Modern Tamil prose (scraped)"},
                         {"name": "english",     "type": "string", "description": "English translation; null until generated"},
                         {"name": "verified",    "type": "boolean"},
+                        {"name": "needs_review", "type": "boolean", "description": "A scholar sign-off was revoked by a source-text or citation change; re-review required"},
                         *extra_fields,
                     ]
                 },

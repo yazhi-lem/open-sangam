@@ -325,6 +325,11 @@
       "description": "True only after scholar sign-off. While false, every AI-drafted field (urai/yazhi_urai/english/word glosses) is a draft and the reader must label it as such.",
       "default": false
     },
+    "needs_review": {
+      "type": "boolean",
+      "description": "True when a stored `verified` sign-off was revoked because raw/ now carries different `sangamTamil` text or a different citation (`number` / `sectionNumber` / `lineStart` / `lineEnd`). A human must re-review the record and clear the flag; until then the reader must treat its AI-drafted fields as drafts. Set by normalizer/normalize_all.py, never by a scrape.",
+      "default": false
+    },
     "structure": {
       "type": "object",
       "description": "Position of this record inside a structural work (epic, grammar treatise, hymnal). Rendered by frontend/src/data/structure.js as book → chapter → section. `number` is the verse number *within the chapter*; the top-level `sectionNumber` is the global ordinal in the work.",

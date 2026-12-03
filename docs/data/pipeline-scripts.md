@@ -144,8 +144,55 @@ from the normalized file already on disk before overwriting it:
 |---|---|
 | `english`, `englishMeta` | Always kept — `raw/` never has an `english` field. |
 | `urai` | A fresh non-empty value from `raw/` wins (a real source correction); otherwise the existing value is kept (it may be an AI draft `raw/` never had). |
-| `verified` | Once `true`, stays `true` — a scrape can't un-review a scholar's approval. |
+| `verified` | Kept **only while the citation is unchanged**. `verified` signs off one text at one place, so if the fresh `raw/` disagrees with the stored record on `sangamTamil`, `number`, `sectionNumber`, `lineStart` or `lineEnd`, the sign-off is revoked and `needs_review` is set instead. |
+| `needs_review` | Set to `true` when a sign-off is revoked (text or line/verse number changed under it). Sticky: a later run whose text matches again does **not** clear it — only a human does. |
 | `root` / `urichol` / `etymology` / `gloss` (per word), `etymologyMeta` | Kept only if the word count still matches the existing record. A source-text correction that changes word count breaks the positional mapping, so etymology is dropped for that verse — a print line, `N record(s) kept AI-generated content`, tells you when this happened. |
+
+**Clearing `needs_review`.** The flag is how the pipeline hands a record back to
+people. To clear it, re-read the verse against the source, then edit the record:
+
+- sign-off still valid for the new text → `"verified": true, "needs_review": false`
+- sign-off withdrawn, AI drafts stay drafts → `"verified": false, "needs_review": false`
+
+The flag is stored in **two** files, and both have to be cleared for the same
+record id:
+
+| Write to | Because |
+|---|---|
+| `data/texts/<work>/normalized/<id>.json` | `normalize_all` merges from here (`load_existing()`), so this is the copy that would put the flag back |
+| `data/texts/<work>/<work>.json` | the combined file the reader imports, and the one `pipeline/manifest.py` hashes in `normalizedFiles` |
+
+Clearing only the combined file leaves `normalized/` flagged, and the next
+`normalize_all` run copies it straight back. Clearing only `normalized/` leaves
+the reader — and `--compare` — still looking at a flagged record.
+
+Re-running `normalize_all` on its own does **not** clear the flag: it is
+sticky, carried forward from `normalized/` for as long as the record stays
+unverified (`merge_generated_fields()`). Deleting `normalized/` and re-running
+would clear it, but it also throws away every `english`/`urai` draft and every
+word's `etymology`, which live **only** in those files and are not recoverable
+from `raw/` — so edit the two files instead.
+
+Nothing surfaces the queue yet: there is no `--list-needs-review` command and the
+reader does not render the flag. Records carrying it degrade to the existing
+`verified: false` draft labelling in the reader
+(`frontend/src/content/processedContent.js`), so nothing is mislabelled — but a
+human has to find them with:
+
+```bash
+grep -rl '"needs_review": true' data/texts/*/normalized/ data/texts/*/*.json | sort
+```
+
+⚠️ **Gap: this protection covers the `normalize_all.py` path only.** Several
+scrapers rebuild `data/texts/<poem>/normalized/` and the combined file directly
+in their own `write_work()` (`scraper/scrape_pathinen.py:431`,
+`scraper/scrape_wikisource.py:448`, `scraper/scrape_pathinen_minor.py`,
+`scraper/scrape_projectmadurai.py`) with `"verified": False` hardcoded and
+never call `merge_generated_fields()`. Running one of those on a poem that has
+sign-offs wipes them with no `needs_review` flag. `pipeline/manifest.py` reports
+the loss after the fact (`verified records: N -> 0` as a hard failure), but it
+cannot prevent it. Routing those writers through `merge_generated_fields()` is
+the real fix and is not done yet.
 
 `normalizer/normalize_to_json.py` is a **deprecated**, maduraikanchi-only
 predecessor to `normalize_all.py` — running it caused the exact class of bug
@@ -390,6 +437,63 @@ categories × 5 tiṇais), a Tolkappiyam sutra line, and native-reviewer sign-of
 (issue #155). `transcription_checked: true` means "transcribed from that blog",
 not "verified against a primary edition"; `source_reviewed` is the flag that
 flips after #155. Treat the field values as provisional until then.
+
+### `pipeline/manifest.py` — corpus fingerprint + regression guard
+
+```bash
+cd backend/python
+python -m pipeline.manifest --out data/pipeline/manifest.json         # write the baseline
+python -m pipeline.manifest --compare before.json after.json        # guard a run
+```
+
+`data/pipeline/manifest.json` records what a bad run would quietly shrink: verses
+per poem, total verses, distinct poets, scholar sign-offs (`signedOff`), graph
+nodes/edges, the sha256 of the two curated inputs — `data/knowledge/conventions.json`
+and `data/library/poet-aliases.json` — the sha256 of the generated
+`tinai_context.json` and `graph.json`, and the sha256 of every normalized poem
+file. Written atomically (`.tmp` + `os.replace`).
+
+Hashes are taken with CRLF folded to LF, so the baseline reproduces on a Windows
+checkout and on CI alike. Every path argument — `--out`, `--texts`, `--knowledge`
+and both `--compare` operands — resolves from the repo root, not the cwd, so
+`python -m pipeline.manifest --compare data/pipeline/manifest.json after.json`
+means the same thing from `backend/python/` as from the repo root.
+
+`--compare` exits **1** when:
+
+- a poem loses verses or disappears
+- `totalVerses`, `poets`, `graph.nodes` or `graph.edges` drops
+- a poem loses scholar sign-offs (`verified` records)
+- `conventions.json` changes hash (it is curated, not generated)
+- the two files carry different manifest `schema` versions
+
+A poem whose verse count held or grew while its content hash changed prints a
+**WARNING** and still exits **0** — editorial work, not data loss. Same for a
+generated knowledge file whose hash moved while the corpus counts did not. Exit
+`2` is usage or I/O: a bad path, a missing `graph.json`, or an empty corpus —
+the guard refuses to write a plausible-looking empty baseline.
+
+**`poets` dropping is a WARNING when `poet-aliases.json` moved with it.** The
+count is derived, not scraped: `normalizer.canonicalize_poets --write` merges two
+spellings of one poet and the total falls without a verse moving. So the guard
+compares `poetAliasesSha256` too — a drop with a *changed* alias hash is a
+curated merge (WARNING, exit 0); a drop with an *unchanged* hash is lost
+attribution and stays a hard failure. A manifest written before that field
+existed carries no hash, which is not evidence of curation — regenerate the
+baseline rather than reading the drop as a merge.
+
+Known gap in that rule: the same merge feeds the knowledge graph, where poets
+are nodes (top 40 by volume) and poet→tiṇai / poet→poem edges. A curated merge
+can therefore still trip `graph nodes`/`graph edges` as a hard failure even
+while `poets` warns. Deciding whether to demote those too needs its own change;
+the alias hash is recorded so it can be made without another regeneration.
+
+**Refresh the baseline in the same PR** as any corpus change, and any legitimate
+`conventions.json` edit. `tests/test_manifest.py::test_committed_baseline_matches_the_tree`
+fails until you do.
+
+CI wiring (`corpus-and-python` running `--compare`) is still a follow-up; today
+the guard is run by hand and by that test.
 
 ## 3. Environment — use a dedicated `backend/python/.venv`
 

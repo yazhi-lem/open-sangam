@@ -1,0 +1,3 @@
+# Generated data fingerprints must be byte-stable across platforms so
+# regeneration is a no-op in git status on every machine.
+data/pipeline/manifest.json text eol=lf
