@@ -129,6 +129,10 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
             record["needs_review"] = True
         else:
             record["verified"] = True
+            if existing.get("needs_review"):
+                # Contradictory but reachable: a human re-instated the sign-off
+                # and left the review flag on. Never drop a review signal.
+                record["needs_review"] = True
     elif existing.get("needs_review"):
         # A revoked sign-off stays revoked until a human clears the flag.
         record["needs_review"] = True

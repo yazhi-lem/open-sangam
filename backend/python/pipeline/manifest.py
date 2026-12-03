@@ -2,9 +2,9 @@
 
 Records, in one small JSON file, the numbers a bad pipeline run would quietly
 shrink: verses per poem, total verses, distinct poets, scholar sign-offs,
-knowledge-graph size, the hash of the curated conventions file, and the hash of
-the generated knowledge files and every normalized poem file. Compare two
-manifests to detect a regression.
+knowledge-graph size, the hash of the two curated files (`conventions.json` and
+`poet-aliases.json`), and the hash of the generated knowledge files and every
+normalized poem file. Compare two manifests to detect a regression.
 
 Everything here is derived by reading committed data — no scraping, no network,
 no writes outside the manifest path you pass.
@@ -23,7 +23,9 @@ Usage (from backend/python/):
 
 `--compare` fails (exit 1) on data loss or a curated-file change. A poem whose
 verse count held or grew while its content hash changed is reported as a
-WARNING and still exits 0 — that is editorial work, not a regression.
+WARNING and still exits 0 — that is editorial work, not a regression. Same for
+a poet-count drop that comes with a changed `poet-aliases.json`: merging two
+spellings is curation, and the alias hash is what tells the two cases apart.
 
 Exit codes: 0 clean, 1 regression detected, 2 usage or I/O error.
 """
@@ -38,7 +40,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from normalizer.poet_alias import canonical_poet
+from normalizer.poet_alias import ALIASES_PATH, canonical_poet
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = REPO_ROOT / "data"
@@ -140,6 +142,9 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
         "signedOff": sum(signed_off_per_poem.values()),
         "signedOffPerPoem": dict(sorted(signed_off_per_poem.items())),
         "graph": graph,
+        # `poets` is derived from this table, so it is part of the fingerprint:
+        # a canonicalize_poets merge lowers the count without losing a verse.
+        "poetAliasesSha256": sha256_file(ALIASES_PATH),
         "conventionsSha256": sha256_file(knowledge_dir / "conventions.json"),
         "tinaiContextSha256": sha256_file(knowledge_dir / "tinai_context.json"),
         "graphSha256": sha256_file(knowledge_dir / "graph.json"),
@@ -157,7 +162,6 @@ def write_manifest(manifest: dict[str, Any], out: Path) -> None:
         handle.flush()
         os.fsync(handle.fileno())
     os.replace(tmp, out)
-
 
 def _load_manifest(path: Path) -> dict[str, Any]:
     manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -189,12 +193,19 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
         elif now < count:
             problems.append(f"poem '{poem}': {count} -> {now} verses ({now - count:+d})")
 
-    for key, label in (("totalVerses", "total verses"), ("poets", "poets")):
-        was, now = before.get(key), after.get(key)
-        if was is None or now is None:
-            continue
-        if now < was:
-            problems.append(f"{label}: {was} -> {now} ({now - was:+d})")
+    was_total, now_total = before.get("totalVerses"), after.get("totalVerses")
+    if was_total is not None and now_total is not None and now_total < was_total:
+        problems.append(f"total verses: {was_total} -> {now_total} ({now_total - was_total:+d})")
+
+    # A poet-count drop is the one count that can be curation rather than loss:
+    # `poets` is derived from data/library/poet-aliases.json, so merging two
+    # spellings removes a canonical poet with no verse touched. Only a changed
+    # alias table makes that reading available; see manifest_warnings().
+    if _poets_dropped(before, after) and not _poet_aliases_changed(before, after):
+        problems.append(
+            f"poets: {before['poets']} -> {after['poets']} "
+            f"({after['poets'] - before['poets']:+d})"
+        )
 
     # A scholar sign-off is curated data. A writer that rebuilds normalized/
     # without merge_generated_fields() (the scraper write_work() paths) resets
@@ -232,6 +243,22 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
     return problems
 
 
+def _poets_dropped(before: dict[str, Any], after: dict[str, Any]) -> bool:
+    was, now = before.get("poets"), after.get("poets")
+    return was is not None and now is not None and now < was
+
+
+def _poet_aliases_changed(before: dict[str, Any], after: dict[str, Any]) -> bool:
+    """Whether the curated alias table moved between the two manifests.
+
+    Both hashes must be present. A baseline written before `poetAliasesSha256`
+    existed carries None, and "no hash" is not evidence of curation — that case
+    falls through to the hard failure, whose fix is to regenerate the baseline.
+    """
+    was, now = before.get("poetAliasesSha256"), after.get("poetAliasesSha256")
+    return was is not None and now is not None and was != now
+
+
 def manifest_warnings(before: dict[str, Any], after: dict[str, Any]) -> list[str]:
     """Non-fatal changes worth printing: content moved without a verse shrinking.
 
@@ -241,6 +268,17 @@ def manifest_warnings(before: dict[str, Any], after: dict[str, Any]) -> list[str
     failure in compare_manifests(), so it is not repeated here.
     """
     warnings: list[str] = []
+
+    # A merge in the curated alias table: fewer canonical poets, no verse lost.
+    if _poets_dropped(before, after) and _poet_aliases_changed(before, after):
+        was_sha = before.get("poetAliasesSha256") or ""
+        now_sha = after.get("poetAliasesSha256") or ""
+        warnings.append(
+            f"poets: {before['poets']} -> {after['poets']} "
+            f"({after['poets'] - before['poets']:+d}) with poetAliasesSha256 changed "
+            f"({was_sha[:12]} -> {now_sha[:12]}): curated alias merge, not lost attribution"
+        )
+
     before_files = before.get("normalizedFiles") or {}
     after_files = after.get("normalizedFiles") or {}
     before_counts = before.get("versesPerPoem") or {}

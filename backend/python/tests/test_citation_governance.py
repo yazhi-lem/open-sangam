@@ -175,6 +175,20 @@ def test_needs_review_survives_the_next_clean_run():
     assert again["verified"] is False
 
 
+def test_needs_review_is_never_dropped_while_verified_is_true():
+    # Contradictory but reachable: a human ticked the sign-off and left the
+    # review flag on. The flag is a review signal — never drop it silently.
+    existing = reviewed(pipeline.normalize_record(verse_raw(), ANTHOLOGY))
+    existing["needs_review"] = True
+
+    merged = pipeline.merge_generated_fields(
+        pipeline.normalize_record(verse_raw(), ANTHOLOGY), existing
+    )
+
+    assert merged["verified"] is True
+    assert merged["needs_review"] is True
+
+
 def test_renormalize_marks_review_on_disk(tmp_path, monkeypatch):
     texts = tmp_path / "data" / "texts"
     (texts / "natrinai" / "raw").mkdir(parents=True)

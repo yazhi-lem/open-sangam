@@ -448,9 +448,10 @@ python -m pipeline.manifest --compare before.json after.json        # guard a ru
 
 `data/pipeline/manifest.json` records what a bad run would quietly shrink: verses
 per poem, total verses, distinct poets, scholar sign-offs (`signedOff`), graph
-nodes/edges, the sha256 of the curated `data/knowledge/conventions.json`, the
-sha256 of the generated `tinai_context.json` and `graph.json`, and the sha256 of
-every normalized poem file. Written atomically (`.tmp` + `os.replace`).
+nodes/edges, the sha256 of the two curated inputs — `data/knowledge/conventions.json`
+and `data/library/poet-aliases.json` — the sha256 of the generated
+`tinai_context.json` and `graph.json`, and the sha256 of every normalized poem
+file. Written atomically (`.tmp` + `os.replace`).
 
 Hashes are taken with CRLF folded to LF, so the baseline reproduces on a Windows
 checkout and on CI alike. Every path argument — `--out`, `--texts`, `--knowledge`
@@ -471,6 +472,21 @@ A poem whose verse count held or grew while its content hash changed prints a
 generated knowledge file whose hash moved while the corpus counts did not. Exit
 `2` is usage or I/O: a bad path, a missing `graph.json`, or an empty corpus —
 the guard refuses to write a plausible-looking empty baseline.
+
+**`poets` dropping is a WARNING when `poet-aliases.json` moved with it.** The
+count is derived, not scraped: `normalizer.canonicalize_poets --write` merges two
+spellings of one poet and the total falls without a verse moving. So the guard
+compares `poetAliasesSha256` too — a drop with a *changed* alias hash is a
+curated merge (WARNING, exit 0); a drop with an *unchanged* hash is lost
+attribution and stays a hard failure. A manifest written before that field
+existed carries no hash, which is not evidence of curation — regenerate the
+baseline rather than reading the drop as a merge.
+
+Known gap in that rule: the same merge feeds the knowledge graph, where poets
+are nodes (top 40 by volume) and poet→tiṇai / poet→poem edges. A curated merge
+can therefore still trip `graph nodes`/`graph edges` as a hard failure even
+while `poets` warns. Deciding whether to demote those too needs its own change;
+the alias hash is recorded so it can be made without another regeneration.
 
 **Refresh the baseline in the same PR** as any corpus change, and any legitimate
 `conventions.json` edit. `tests/test_manifest.py::test_committed_baseline_matches_the_tree`

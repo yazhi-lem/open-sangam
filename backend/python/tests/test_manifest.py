@@ -84,6 +84,20 @@ def test_manifest_records_missing_conventions_as_null(corpus):
     assert manifest_for(corpus)["conventionsSha256"] is None
 
 
+def test_manifest_records_the_poet_alias_hash(corpus, tmp_path, monkeypatch):
+    # `poets` is derived from this curated table, so the fingerprint has to cover
+    # it — otherwise a canonicalize_poets merge looks like lost attribution.
+    aliases = tmp_path / "poet-aliases.json"
+    aliases.write_text(json.dumps({"aliases": {"a": "b"}}), encoding="utf-8")
+    monkeypatch.setattr(m, "ALIASES_PATH", aliases)
+    assert manifest_for(corpus)["poetAliasesSha256"] == hashlib.sha256(
+        aliases.read_bytes()
+    ).hexdigest()
+
+    aliases.unlink()
+    assert manifest_for(corpus)["poetAliasesSha256"] is None
+
+
 def test_write_manifest_is_atomic_and_leaves_no_tmp(corpus, tmp_path):
     out = tmp_path / "manifest.json"
     m.write_manifest(manifest_for(corpus), out)
@@ -235,6 +249,59 @@ def test_compare_flags_poet_count_dropping(corpus):
 
     problems = m.compare_manifests(before, after)
     assert any("poets: 2 -> 1" in p for p in problems)
+    assert m.manifest_warnings(before, after) == []
+
+
+def test_poet_drop_with_a_changed_alias_table_is_a_warning(corpus, tmp_path, capsys):
+    # normalizer.canonicalize_poets merged two spellings: one fewer canonical
+    # poet, no verse lost, and the curated table it derives from moved. That is
+    # curation, not a regression. The counts alone cannot tell the two apart.
+    before = manifest_for(corpus)
+    before["poetAliasesSha256"] = "a" * 64
+    after = json.loads(json.dumps(before))
+    after["poets"] = 1
+    after["poetAliasesSha256"] = "b" * 64
+
+    assert m.compare_manifests(before, after) == []
+    warnings = m.manifest_warnings(before, after)
+    assert len(warnings) == 1
+    assert "poets: 2 -> 1" in warnings[0] and "curated" in warnings[0]
+
+    before_path = tmp_path / "before.json"
+    after_path = tmp_path / "after.json"
+    m.write_manifest(before, before_path)
+    m.write_manifest(after, after_path)
+
+    assert m.main(["--compare", str(before_path), str(after_path)]) == 0
+    out = capsys.readouterr().out
+    assert "WARNING: poets: 2 -> 1" in out
+    assert "OK: no regression" in out
+
+
+def test_poet_drop_with_the_alias_table_unchanged_is_a_failure(corpus):
+    # Same table, fewer poets: attribution really was lost, e.g. a writer that
+    # reset `poet` to null. Must stay a hard failure.
+    before = manifest_for(corpus)
+    before["poetAliasesSha256"] = "a" * 64
+    after = json.loads(json.dumps(before))
+    after["poets"] = 1
+
+    problems = m.compare_manifests(before, after)
+    assert any("poets: 2 -> 1" in p for p in problems)
+    assert m.manifest_warnings(before, after) == []
+
+
+def test_poet_drop_against_a_manifest_without_an_alias_hash_is_a_failure(corpus):
+    # An older baseline carries no poetAliasesSha256. Curation cannot be proven,
+    # so the safe answer is the hard failure that tells you to regenerate it.
+    before = manifest_for(corpus)
+    before.pop("poetAliasesSha256", None)
+    after = json.loads(json.dumps(before))
+    after["poets"] = 1
+    after["poetAliasesSha256"] = "b" * 64
+
+    assert any("poets: 2 -> 1" in p for p in m.compare_manifests(before, after))
+    assert m.manifest_warnings(before, after) == []
 
 
 def test_compare_flags_graph_nodes_dropping(corpus):
