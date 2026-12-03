@@ -368,10 +368,23 @@ python -m knowledge.build_graph
 ```
 
 Reads every normalized poem and rebuilds `data/knowledge/graph.json` +
-`data/knowledge/tinai_context.json` from scratch. **Preservation is moot
-here** — the graph is entirely derived (nodes/edges/weights mined from
-whatever the corpus currently holds), so a full rebuild is always correct;
-there is no upstream AI content in `data/knowledge/` to lose.
+`data/knowledge/tinai_context.json` from scratch. Both outputs are entirely
+derived (nodes/edges/weights mined from whatever the corpus currently holds),
+so a full rebuild is always correct for them.
+
+**Do not put curated data in either file.** The miner writes them wholesale and
+does not merge. The hand-curated முப்பொருள் (`mudhalporul` / `karupporul` /
+`uripporul`, one block per tiṇai) lives in `data/knowledge/mupporul.json`,
+which `build_graph.py` never reads or writes; `agents/avai/tools/tinai.py`
+merges the two files for readers. This split exists because the curated blocks
+used to live inside `tinai_context.json` and were destroyed by the next
+rebuild — see `tests/test_mupporul_split.py` (backend) and
+`tests/test_tinai.py` (agents), which fail if they are moved back.
+
+⚠️ `mupporul.json` is **not yet source-reviewed**: every value is transcribed
+from one secondary Tamil blog post (`arangameena_2021_03_07`) with its URL and
+quote, and still needs a Tolkappiyam sutra line and native-reviewer sign-off
+(issue #155). Treat the field values as provisional until that lands.
 
 ## 3. Environment — use a dedicated `backend/python/.venv`
 
