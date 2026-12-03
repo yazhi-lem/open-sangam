@@ -117,11 +117,27 @@ def test_hash_is_independent_of_line_endings(tmp_path):
 
 
 def test_hash_survives_a_crlf_split_across_chunks(tmp_path):
-    # sha256_file() streams in chunks; a chunk boundary must not leave a CR
-    # unpaired or fold the pair twice.
+    # sha256_file() streams 1 MiB at a time, so the payload has to be larger than
+    # that for the boundary to happen at all. Put one CRLF pair exactly across it:
+    # CR is the last byte of chunk 1 and LF the first byte of chunk 2. The carry
+    # has to hold the CR back so the pair folds once — not zero times (a stray CR
+    # in the digest) and not twice.
+    boundary = 1024 * 1024
+    head, tail = b"a" * (boundary - 1), b"b" * 5000
     path = tmp_path / "big.json"
-    path.write_bytes(b"\r\n" * 5000)
-    assert m.sha256_file(path) == hashlib.sha256(b"\n" * 5000).hexdigest()
+    path.write_bytes(head + b"\r\n" + tail)
+
+    assert path.stat().st_size > boundary  # the split is real, not theoretical
+    assert m.sha256_file(path) == hashlib.sha256(head + b"\n" + tail).hexdigest()
+
+
+def test_hash_keeps_a_lone_trailing_cr(tmp_path):
+    # Only CRLF pairs fold. A bare CR at end of file is data and must survive,
+    # including when it is the last byte of the final chunk.
+    path = tmp_path / "lone-cr.json"
+    path.write_bytes(b'{"ta": "\xe0\xae\xa4"}\r')
+
+    assert m.sha256_file(path) == hashlib.sha256(b'{"ta": "\xe0\xae\xa4"}\r').hexdigest()
 
 
 # --------------------------------------------------------------------------- #
