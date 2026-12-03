@@ -41,7 +41,7 @@ def _sha(path: Path) -> str:
 
 
 def _sources(section: dict) -> list[dict]:
-    return [s for s in (section.get("sources") or []) if s.get("url") and s.get("verified")]
+    return [s for s in (section.get("sources") or []) if s.get("url") and s.get("transcription_checked")]
 
 
 def test_mupporul_lives_in_its_own_curated_file():
@@ -56,7 +56,7 @@ def test_mupporul_lives_in_its_own_curated_file():
         entry = data[tinai]
         for key in MUPPORUL_KEYS:
             assert key in entry, f"{tinai}: {key} missing"
-            assert _sources(entry[key]), f"{tinai}.{key}: no verified source"
+            assert _sources(entry[key]), f"{tinai}.{key}: no transcribed source"
 
         assert entry["mudhalporul"]["nilam"].strip()
         assert entry["mudhalporul"]["perumpozhudhu"]

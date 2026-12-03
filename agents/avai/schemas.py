@@ -13,7 +13,13 @@ class MupporulSource(BaseModel):
     quote: Optional[str] = Field(default=None, description="Exact line or table entry used for this value")
     retrieved: Optional[str] = Field(default=None, description="Date the source was read, ISO-8601")
     source_type: str = Field(default="secondary", description="primary, secondary, corpus_verse, or secondary_blog")
-    verified: bool = Field(default=False, description="True when the value was checked against the named source")
+    transcription_checked: bool = Field(
+        default=False, description="True when the value was transcribed from the named source"
+    )
+    source_reviewed: bool = Field(
+        default=False,
+        description="True only after a scholar has checked the value against a primary edition (Tolkappiyam)",
+    )
     verification_note: Optional[str] = Field(default=None, description="What has and has not been checked")
 
 class MudhalPorul(BaseModel):
