@@ -288,11 +288,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="directory holding graph.json, tinai_context.json and "
                              "conventions.json (relative paths resolve from the repo root)")
     parser.add_argument("--compare", nargs=2, type=Path, metavar=("BEFORE", "AFTER"),
-                        help="compare two manifests and exit non-zero on regression")
+                        help="compare two manifests and exit non-zero on regression "
+                             "(relative paths resolve from the repo root)")
     args = parser.parse_args(argv)
 
     if args.compare:
-        before_path, after_path = args.compare
+        before_path, after_path = (_resolve_path(p) for p in args.compare)
         try:
             before = _load_manifest(before_path)
             after = _load_manifest(after_path)

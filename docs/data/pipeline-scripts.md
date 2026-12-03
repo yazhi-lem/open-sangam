@@ -434,8 +434,10 @@ sha256 of the generated `tinai_context.json` and `graph.json`, and the sha256 of
 every normalized poem file. Written atomically (`.tmp` + `os.replace`).
 
 Hashes are taken with CRLF folded to LF, so the baseline reproduces on a Windows
-checkout and on CI alike. Relative `--out` / `--texts` / `--knowledge` paths
-resolve from the repo root, not the cwd.
+checkout and on CI alike. Every path argument — `--out`, `--texts`, `--knowledge`
+and both `--compare` operands — resolves from the repo root, not the cwd, so
+`python -m pipeline.manifest --compare data/pipeline/manifest.json after.json`
+means the same thing from `backend/python/` as from the repo root.
 
 `--compare` exits **1** when:
 

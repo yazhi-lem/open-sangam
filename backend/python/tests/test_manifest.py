@@ -98,10 +98,25 @@ def test_write_manifest_is_atomic_and_leaves_no_tmp(corpus, tmp_path):
 def test_relative_paths_resolve_from_the_repo_root(tmp_path):
     # The module is run from backend/python/, so a bare --texts data/texts must
     # not resolve to backend/python/data/texts (which does not exist and used to
-    # produce a plausible-looking empty baseline).
+    # produce a plausible-looking empty baseline). Same rule for --compare: the
+    # CI step in #173 passes repo-relative manifest paths.
     for argument in ("data/pipeline/manifest.json", "data/texts", "data/knowledge"):
         assert m._resolve_path(Path(argument)) == m.REPO_ROOT / argument
     assert m._resolve_path(tmp_path / "m.json") == tmp_path / "m.json"
+
+
+def test_cli_compare_resolves_relative_paths_from_the_repo_root(monkeypatch, capsys):
+    # Run from backend/python/ — where the module has to live — and compare two
+    # repo-relative paths. Before _resolve_path() covered --compare, these
+    # resolved to backend/python/data/pipeline/... and the guard exited 2, which
+    # is exactly what the CI step would have tripped on.
+    monkeypatch.chdir(m.REPO_ROOT / "backend" / "python")
+    assert not (Path.cwd() / "data" / "pipeline" / "manifest.json").exists()
+
+    code = m.main(["--compare", "data/pipeline/manifest.json", "data/pipeline/manifest.json"])
+
+    assert code == 0
+    assert "OK: no regression" in capsys.readouterr().out
 
 
 def test_hash_is_independent_of_line_endings(tmp_path):
