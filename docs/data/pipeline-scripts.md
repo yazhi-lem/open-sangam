@@ -368,10 +368,28 @@ python -m knowledge.build_graph
 ```
 
 Reads every normalized poem and rebuilds `data/knowledge/graph.json` +
-`data/knowledge/tinai_context.json` from scratch. **Preservation is moot
-here** — the graph is entirely derived (nodes/edges/weights mined from
-whatever the corpus currently holds), so a full rebuild is always correct;
-there is no upstream AI content in `data/knowledge/` to lose.
+`data/knowledge/tinai_context.json` from scratch. Both outputs are entirely
+derived (nodes/edges/weights mined from whatever the corpus currently holds),
+so a full rebuild is always correct for them.
+
+**Do not put curated data in either file.** The miner writes them wholesale and
+does not merge. The hand-curated முப்பொருள் (`mudhalporul` / `karupporul` /
+`uripporul`, one block per tiṇai) lives in `data/knowledge/conventions.json`,
+which `build_graph.py` never reads or writes; `agents/avai/tools/tinai.py`
+merges the two files for readers. This split exists because the curated blocks
+used to live inside `tinai_context.json` and were destroyed by the next
+rebuild. `tests/test_mupporul_split.py::test_generated_tinai_context_carries_no_mupporul_keys`
+(backend) fails if the curated keys are moved back into the generated file;
+`tests/test_tinai.py` (agents) guards that the curated file is present and
+complete.
+
+⚠️ `conventions.json` is **not yet source-reviewed**: each section carries a
+section-level quote from one secondary Tamil blog post
+(`arangameena_2021_03_07`), and still needs per-value quotes (13 karupporul
+categories × 5 tiṇais), a Tolkappiyam sutra line, and native-reviewer sign-off
+(issue #155). `transcription_checked: true` means "transcribed from that blog",
+not "verified against a primary edition"; `source_reviewed` is the flag that
+flips after #155. Treat the field values as provisional until then.
 
 ## 3. Environment — use a dedicated `backend/python/.venv`
 

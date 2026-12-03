@@ -77,4 +77,5 @@ python -m avai.evals.qa_smoke        # live, needs a provider key
 ```
 
 Source of truth for the design: `docs/avai/avai-orchestration-and-output-plan.md`.
-Track C data provenance: `data/knowledge/tinai_context.json` (`source` objects).
+Track C data provenance: `data/knowledge/conventions.json` (curated `sources`
+objects); corpus attestations stay in the generated `tinai_context.json`.

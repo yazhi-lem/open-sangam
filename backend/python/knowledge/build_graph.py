@@ -12,6 +12,12 @@ Outputs (consumed by the frontend graph explorer + expanded tiṇai knowledge):
   data/knowledge/graph.json          nodes + typed, weighted edges
   data/knowledge/tinai_context.json  per-tiṇai corpus attestations & samples
 
+Both files are rebuilt from scratch every run and derive only from the corpus.
+The hand-curated முப்பொருள் (mudhalporul / karupporul / uripporul) is NOT written
+here — it lives in data/knowledge/conventions.json and is merged by the readers
+(agents/avai/tools/tinai.py). Never add curated data to the two files above:
+this miner overwrites them wholesale.
+
 Design goal: a base "world graph" of Sangam consciousness — every node reachable
 from every other through the relationships the poems themselves assert.
 
@@ -150,6 +156,7 @@ def main() -> None:
                             )
 
     # ── build tinai_context.json ─────────────────────────────────────────────
+    # Generated-only by design: no mupporul keys here (see module docstring).
     tinai_context = {}
     for t in lexicon:
         rows = sorted(attest[t].values(), key=lambda r: -r["count"])

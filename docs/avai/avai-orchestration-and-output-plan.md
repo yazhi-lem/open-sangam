@@ -5,6 +5,7 @@ Expires: 2026-12-14
 Owner: open-sangam maintainers
 Scope: One orchestration model for Avai, a தனித்தமிழ் output gate, and a two-framework answer contract — முப்பொருள் for content, முப்பால் (அறம் · பொருள் · இன்பம்) as the overall harness.
 Verified: 2026-11-30 against `agents/avai/` (`agent.py`, `swarm.py`, `api/app.py`, `health.py`, `instructions.py`, `schemas.py`, `citation_validator.py`, `data/knowledge/tinai_context.json`)
+Updated: 2026-12-03 — curated முப்பொருள் moved from `tinai_context.json` to `data/knowledge/conventions.json`
 
 Related: `avai-latency-improvement-plan.md` (cold start and per-turn latency).
 
@@ -30,13 +31,14 @@ Tamil-only and no English. It says nothing about வடமொழி loans or Gra
 `citation_validator.py:245` only matches `[\u0B80-\u0BFF]`; there is no purity gate,
 so "தர்மம்" and "ஜனம்" pass as Tamil.
 
-**முப்பொருள் is half-modelled, முப்பால் is not modelled at all.** `schemas.py:9`
-`Scenario` has `tinai`, `uripporul`, `karu` — but no `mudhalporul`. `PulavarAnswer`
-(`schemas.py:68`) has no முப்பொருள் or முப்பால் fields. In
-`data/knowledge/tinai_context.json` the keys are
-`verseCount, topPoets, poemBreakdown, attested, sampleVerses`; `attested` holds
-கருப்பொருள் elements (flora/fauna/landscape/people/deity) but there is **no
-முதற்பொருள் and no உரிப்பொருள் field**, so the data to fill முப்பொருள் is missing.
+**முப்பொருள் is modelled, முப்பால் is not modelled at all.** The generated
+`data/knowledge/tinai_context.json` carries only corpus keys
+(`verseCount, topPoets, poemBreakdown, attested, sampleVerses`); `attested` holds
+கருப்பொருள் elements (flora/fauna/landscape/people/deity). The hand-curated
+முதற்பொருள் / கருப்பொருள் / உரிப்பொருள் now lives in
+`data/knowledge/conventions.json`, merged at read time by
+`agents/avai/tools/tinai.py`. The values are transcribed but **not yet reviewed
+against a Tolkappiyam edition** — that citation + native review is #155.
 
 ## 3. The two frameworks
 
@@ -95,9 +97,12 @@ native-speaker sign-off before it ships.
 
 ## 6. Track C — முப்பொருள் data and schema
 
-**C1. Fill the data gap first.** Add `mudhalporul` (`nilam`, `pozhudhu`) and
-`uripporul` to each of the five tiṇai entries in
-`data/knowledge/tinai_context.json`. Without this, முப்பொருள் output is invented.
+**C1. Fill the data gap first.** The curated `mudhalporul` (`nilam`, `pozhudhu`)
+and `uripporul` now live in `data/knowledge/conventions.json` (one block per
+tiṇai), **not** in the generated `data/knowledge/tinai_context.json` — the miner
+overwrites that file wholesale. Do not add curated data there. Remaining work on
+this item: a Tolkappiyam citation and native-reviewer sign-off for the values
+(#155).
 
 **C2. Extend the schema.** `MudhalPorul(nilam, pozhudhu)`, `Mupporul(mudhalporul,
 karupporul, uripporul)`; add `mudhalporul` to `Scenario`; add `mupporul: Mupporul`

@@ -1,7 +1,8 @@
 """Track C data contract: ஐந்திணை முப்பொருள்.
 
 The supplied source is a secondary Tamil blog page, transcribed with its URL and
-quote. These tests lock the shape and ensure a cited answer gets the three
+a section-level quote; per-value quotes and the Tolkappiyam citation are pending
+#155. These tests lock the shape and ensure a cited answer gets the three
 elements attached before the பொருள் gate runs.
 """
 
@@ -63,6 +64,11 @@ def test_every_source_is_attributed(tinai):
             assert source["url"].startswith("https://arangameena.blogspot.com/")
             assert source["quote"].strip()
             assert source["retrieved"]
+            assert source["transcription_checked"] is True
+            assert source["source_reviewed"] is False, (
+                "flip source_reviewed only after the Tolkappiyam citation and "
+                "native review in #155 land"
+            )
 
 
 def test_cited_answer_gets_mupporul_attached():
