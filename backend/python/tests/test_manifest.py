@@ -206,6 +206,63 @@ def test_compare_flags_conventions_vanishing(corpus):
 
 
 # --------------------------------------------------------------------------- #
+# Per-poem content changes are warnings, not failures — unless verses are lost
+# --------------------------------------------------------------------------- #
+
+
+def test_content_change_with_same_verse_count_is_a_warning_not_a_failure(corpus, tmp_path, capsys):
+    before = manifest_for(corpus)
+
+    # Same three verses in natrinai, one verse text edited.
+    path = corpus["texts"] / "natrinai" / "natrinai.json"
+    records = json.loads(path.read_text(encoding="utf-8"))
+    records[0]["sangamTamil"] = "திருத்திய வரி"
+    path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+
+    after = manifest_for(corpus)
+    assert m.compare_manifests(before, after) == []
+    warnings = m.manifest_warnings(before, after)
+    assert len(warnings) == 1
+    assert "natrinai" in warnings[0] and "3 -> 3" in warnings[0]
+
+    before_path = tmp_path / "before.json"
+    after_path = tmp_path / "after.json"
+    m.write_manifest(before, before_path)
+    m.write_manifest(after, after_path)
+
+    assert m.main(["--compare", str(before_path), str(after_path)]) == 0
+    out = capsys.readouterr().out
+    assert "WARNING: poem 'natrinai' content changed" in out
+    assert "OK: no regression" in out
+
+
+def test_content_change_with_growing_verse_count_is_a_warning(corpus):
+    before = manifest_for(corpus)
+    write_poem(
+        corpus["texts"],
+        "natrinai",
+        ["கபிலர்", "பெயர் தெரியவில்லை", "ஔவையார்", "கபிலர்"],
+    )
+
+    after = manifest_for(corpus)
+    assert m.compare_manifests(before, after) == []
+    assert any("3 -> 4" in w for w in m.manifest_warnings(before, after))
+
+
+def test_content_change_with_lost_verses_is_a_failure_not_a_warning(corpus):
+    before = manifest_for(corpus)
+    write_poem(corpus["texts"], "natrinai", ["கபிலர்", "ஔவையார்"])
+
+    after = manifest_for(corpus)
+    assert m.compare_manifests(before, after)
+    assert m.manifest_warnings(before, after) == []
+
+
+def test_unchanged_content_produces_no_warnings(corpus):
+    assert m.manifest_warnings(manifest_for(corpus), manifest_for(corpus)) == []
+
+
+# --------------------------------------------------------------------------- #
 # CLI
 # --------------------------------------------------------------------------- #
 

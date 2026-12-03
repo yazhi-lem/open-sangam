@@ -13,6 +13,10 @@ Usage (from backend/python/):
     python -m pipeline.manifest --out data/pipeline/manifest.json
     python -m pipeline.manifest --compare before.json after.json
 
+`--compare` fails (exit 1) only on data loss or a curated-file change. A poem
+whose verse count held or grew while its content hash changed is reported as a
+WARNING and still exits 0 — that is editorial work, not a regression.
+
 Exit codes: 0 clean, 1 regression detected, 2 usage or I/O error.
 """
 
@@ -178,6 +182,36 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
     return problems
 
 
+def manifest_warnings(before: dict[str, Any], after: dict[str, Any]) -> list[str]:
+    """Non-fatal changes worth printing: content moved without a verse shrinking.
+
+    A per-poem file hash changing while its verse count stays the same or grows
+    means the verse text or its metadata was edited — normal editorial work, and
+    not a reason to fail a run. A poem that lost verses is already a hard
+    failure in compare_manifests(), so it is not repeated here.
+    """
+    warnings: list[str] = []
+    before_files = before.get("normalizedFiles") or {}
+    after_files = after.get("normalizedFiles") or {}
+    before_counts = before.get("versesPerPoem") or {}
+    after_counts = after.get("versesPerPoem") or {}
+
+    for poem, sha in sorted(before_files.items()):
+        now_sha = after_files.get(poem)
+        if now_sha is None or now_sha == sha:
+            continue  # disappeared or unchanged: nothing to warn about
+        was = before_counts.get(poem, 0)
+        now = after_counts.get(poem, 0)
+        if now < was:
+            continue  # counted as a regression, not a warning
+        warnings.append(
+            f"poem '{poem}' content changed (sha256 {sha[:12]} -> {(now_sha or '')[:12]}, "
+            f"verses {was} -> {now})"
+        )
+
+    return warnings
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m pipeline.manifest",
@@ -204,12 +238,17 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
         problems = compare_manifests(before, after)
+        warnings = manifest_warnings(before, after)
         if problems:
             print(f"REGRESSION: {after_path} is smaller or different from {before_path}:")
             for problem in problems:
                 print(f"  - {problem}")
+            for warning in warnings:
+                print(f"  ~ warning: {warning}")
             return 1
 
+        for warning in warnings:
+            print(f"WARNING: {warning}")
         print(
             "OK: no regression "
             f"({after.get('totalVerses')} verses, {after.get('poets')} poets, "
