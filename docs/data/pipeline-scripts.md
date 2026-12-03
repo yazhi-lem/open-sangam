@@ -378,13 +378,18 @@ does not merge. The hand-curated முப்பொருள் (`mudhalporul` /
 which `build_graph.py` never reads or writes; `agents/avai/tools/tinai.py`
 merges the two files for readers. This split exists because the curated blocks
 used to live inside `tinai_context.json` and were destroyed by the next
-rebuild — see `tests/test_mupporul_split.py` (backend) and
-`tests/test_tinai.py` (agents), which fail if they are moved back.
+rebuild. `tests/test_mupporul_split.py::test_generated_tinai_context_carries_no_mupporul_keys`
+(backend) fails if the curated keys are moved back into the generated file;
+`tests/test_tinai.py` (agents) guards that the curated file is present and
+complete.
 
-⚠️ `conventions.json` is **not yet source-reviewed**: every value is transcribed
-from one secondary Tamil blog post (`arangameena_2021_03_07`) with its URL and
-quote, and still needs a Tolkappiyam sutra line and native-reviewer sign-off
-(issue #155). Treat the field values as provisional until that lands.
+⚠️ `conventions.json` is **not yet source-reviewed**: each section carries a
+section-level quote from one secondary Tamil blog post
+(`arangameena_2021_03_07`), and still needs per-value quotes (13 karupporul
+categories × 5 tiṇais), a Tolkappiyam sutra line, and native-reviewer sign-off
+(issue #155). `transcription_checked: true` means "transcribed from that blog",
+not "verified against a primary edition"; `source_reviewed` is the flag that
+flips after #155. Treat the field values as provisional until then.
 
 ## 3. Environment — use a dedicated `backend/python/.venv`
 
