@@ -1,20 +1,28 @@
 """manifest.py — a fingerprint of the corpus, and a guard against silent loss.
 
 Records, in one small JSON file, the numbers a bad pipeline run would quietly
-shrink: verses per poem, total verses, distinct poets, knowledge-graph size,
-the hash of the curated conventions file, and the hash of every normalized
-poem file. Compare two manifests to detect a regression.
+shrink: verses per poem, total verses, distinct poets, scholar sign-offs,
+knowledge-graph size, the hash of the curated conventions file, and the hash of
+the generated knowledge files and every normalized poem file. Compare two
+manifests to detect a regression.
 
 Everything here is derived by reading committed data — no scraping, no network,
 no writes outside the manifest path you pass.
+
+Scope note: this guard reads the files on disk. It does not stop a writer that
+overwrites `data/texts/<poem>/normalized/` without going through
+`normalizer.normalize_all.merge_generated_fields()` (the `scraper.scrape_*`
+`write_work()` paths do exactly that). What it does instead is make the damage
+visible afterwards: a dropped verse count, or a dropped sign-off count, is a
+hard failure.
 
 Usage (from backend/python/):
 
     python -m pipeline.manifest --out data/pipeline/manifest.json
     python -m pipeline.manifest --compare before.json after.json
 
-`--compare` fails (exit 1) only on data loss or a curated-file change. A poem
-whose verse count held or grew while its content hash changed is reported as a
+`--compare` fails (exit 1) on data loss or a curated-file change. A poem whose
+verse count held or grew while its content hash changed is reported as a
 WARNING and still exits 0 — that is editorial work, not a regression.
 
 Exit codes: 0 clean, 1 regression detected, 2 usage or I/O error.
@@ -42,13 +50,27 @@ SCHEMA_VERSION = 1
 
 
 def sha256_file(path: Path) -> str | None:
-    """Hex digest of a file, or None when it does not exist."""
+    """Hex digest of a file's content with CRLF folded to LF, or None if absent.
+
+    Git materialises one blob as CRLF on a `core.autocrlf=true` checkout and as
+    LF on Linux. Hashing raw bytes therefore pins the manifest to whichever
+    platform wrote it: the committed baseline would not reproduce on CI. Fold
+    the newlines first so the digest describes the text, not the checkout.
+    """
     if not path.exists():
         return None
     digest = hashlib.sha256()
+    carry = b""
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
+            data = carry + chunk
+            if data.endswith(b"\r"):  # a chunk can split a CRLF pair
+                carry, data = b"\r", data[:-1]
+            else:
+                carry = b""
+            digest.update(data.replace(b"\r\n", b"\n"))
+    if carry:
+        digest.update(carry)
     return digest.hexdigest()
 
 
@@ -76,9 +98,21 @@ def _load_graph_size(knowledge_dir: Path) -> dict[str, int | None]:
     }
 
 
+def _resolve_path(path: Path) -> Path:
+    """Repo-relative paths mean "from the repo root", not from the cwd.
+
+    The module always runs from backend/python/ (that is where the package
+    lives), so a bare `--texts data/texts` would otherwise resolve to
+    backend/python/data/texts — which does not exist, and used to produce a
+    plausible-looking empty manifest.
+    """
+    return path if path.is_absolute() else REPO_ROOT / path
+
+
 def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_DIR) -> dict[str, Any]:
     """Fingerprint the corpus as it stands on disk."""
     verses_per_poem: dict[str, int] = {}
+    signed_off_per_poem: dict[str, int] = {}
     normalized_files: dict[str, str | None] = {}
     poets: set[str] = set()
 
@@ -86,6 +120,7 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
         records = json.loads(path.read_text(encoding="utf-8"))
         records = [r for r in records if isinstance(r, dict)]
         verses_per_poem[poem] = len(records)
+        signed_off_per_poem[poem] = sum(1 for r in records if r.get("verified"))
         normalized_files[poem] = sha256_file(path)
         for record in records:
             # canonical_poet() already returns None for anonymous/lost-attribution
@@ -102,20 +137,14 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
         "versesPerPoem": dict(sorted(verses_per_poem.items())),
         "totalVerses": sum(verses_per_poem.values()),
         "poets": len(poets),
+        "signedOff": sum(signed_off_per_poem.values()),
+        "signedOffPerPoem": dict(sorted(signed_off_per_poem.items())),
         "graph": graph,
         "conventionsSha256": sha256_file(knowledge_dir / "conventions.json"),
+        "tinaiContextSha256": sha256_file(knowledge_dir / "tinai_context.json"),
+        "graphSha256": sha256_file(knowledge_dir / "graph.json"),
         "normalizedFiles": dict(sorted(normalized_files.items())),
     }
-
-
-def _resolve_out(path: Path) -> Path:
-    """Repo-relative --out paths mean "from the repo root", not from the cwd.
-
-    The module is always run from backend/python/ (that is where the package
-    lives), so a bare `--out data/pipeline/manifest.json` would otherwise land
-    in backend/python/data/ — a path that does not exist in this repo.
-    """
-    return path if path.is_absolute() else REPO_ROOT / path
 
 
 def write_manifest(manifest: dict[str, Any], out: Path) -> None:
@@ -145,6 +174,12 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
     """
     problems: list[str] = []
 
+    if before.get("schema") != after.get("schema"):
+        problems.append(
+            f"manifest schema: {before.get('schema')} -> {after.get('schema')} "
+            "(the two files describe different formats; regenerate the baseline)"
+        )
+
     before_poems = before.get("versesPerPoem", {})
     after_poems = after.get("versesPerPoem", {})
     for poem, count in sorted(before_poems.items()):
@@ -160,6 +195,21 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
             continue
         if now < was:
             problems.append(f"{label}: {was} -> {now} ({now - was:+d})")
+
+    # A scholar sign-off is curated data. A writer that rebuilds normalized/
+    # without merge_generated_fields() (the scraper write_work() paths) resets
+    # verified to False, leaving counts intact — so this is the only signal.
+    before_signed = before.get("signedOffPerPoem") or {}
+    after_signed = after.get("signedOffPerPoem") or {}
+    for poem, count in sorted(before_signed.items()):
+        now = after_signed.get(poem, 0)
+        if now < count:
+            problems.append(
+                f"poem '{poem}' lost scholar sign-offs: {count} -> {now} verified records"
+            )
+    was_signed, now_signed = before.get("signedOff"), after.get("signedOff")
+    if was_signed is not None and now_signed is not None and now_signed < was_signed:
+        problems.append(f"verified records: {was_signed} -> {now_signed} ({now_signed - was_signed:+d})")
 
     before_graph = before.get("graph") or {}
     after_graph = after.get("graph") or {}
@@ -209,6 +259,17 @@ def manifest_warnings(before: dict[str, Any], after: dict[str, Any]) -> list[str
             f"verses {was} -> {now})"
         )
 
+    # Generated knowledge files: a hash change with the same counts means the
+    # generator's output moved (sample verses, weights, curated blocks) without
+    # the corpus changing. Suspicious, but generated data is rebuildable.
+    counts_moved = before.get("totalVerses") != after.get("totalVerses")
+    for key, label in (("tinaiContextSha256", "tinai_context.json"),
+                       ("graphSha256", "graph.json")):
+        was, now = before.get(key), after.get(key)
+        if counts_moved or was == now:
+            continue
+        warnings.append(f"{label} content changed with the corpus unchanged ({was} -> {now})")
+
     return warnings
 
 
@@ -221,9 +282,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="where to write the manifest; relative paths are resolved "
                              f"from the repo root (default: {DEFAULT_OUT})")
     parser.add_argument("--texts", type=Path, default=TEXTS_DIR,
-                        help="corpus directory of per-poem combined files")
+                        help="corpus directory of per-poem combined files "
+                             "(relative paths resolve from the repo root)")
     parser.add_argument("--knowledge", type=Path, default=KNOWLEDGE_DIR,
-                        help="directory holding graph.json and conventions.json")
+                        help="directory holding graph.json, tinai_context.json and "
+                             "conventions.json (relative paths resolve from the repo root)")
     parser.add_argument("--compare", nargs=2, type=Path, metavar=("BEFORE", "AFTER"),
                         help="compare two manifests and exit non-zero on regression")
     args = parser.parse_args(argv)
@@ -257,17 +320,42 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    texts = _resolve_path(args.texts)
+    knowledge = _resolve_path(args.knowledge)
+    out = _resolve_path(args.out)
+
     try:
-        manifest = build_manifest(args.texts, args.knowledge)
-        out = _resolve_out(args.out)
-        write_manifest(manifest, out)
+        manifest = build_manifest(texts, knowledge)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    # A wrong path must not yield a valid-looking empty baseline.
+    if not manifest["versesPerPoem"]:
+        print(
+            f"error: no corpus files under {texts} "
+            "(expected data/texts/<poem>/<poem>.json); refusing to write an empty manifest",
+            file=sys.stderr,
+        )
+        return 2
+    if manifest["graph"]["nodes"] is None:
+        print(
+            f"error: {knowledge / 'graph.json'} is missing; "
+            "run `python -m knowledge.build_graph` first",
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        write_manifest(manifest, out)
+    except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
     print(
         f"wrote {out}: {len(manifest['versesPerPoem'])} poems, "
         f"{manifest['totalVerses']} verses, {manifest['poets']} poets, "
+        f"{manifest['signedOff']} verified, "
         f"graph {manifest['graph']['nodes']}n/{manifest['graph']['edges']}e"
     )
     return 0

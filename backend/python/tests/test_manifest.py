@@ -95,13 +95,53 @@ def test_write_manifest_is_atomic_and_leaves_no_tmp(corpus, tmp_path):
     ]
 
 
-def test_relative_out_resolves_from_the_repo_root(tmp_path):
-    # The module is run from backend/python/, so a bare --out must not land in
-    # backend/python/data/ (which does not exist).
-    assert m._resolve_out(Path("data/pipeline/manifest.json")) == (
-        m.REPO_ROOT / "data" / "pipeline" / "manifest.json"
-    )
-    assert m._resolve_out(tmp_path / "m.json") == tmp_path / "m.json"
+def test_relative_paths_resolve_from_the_repo_root(tmp_path):
+    # The module is run from backend/python/, so a bare --texts data/texts must
+    # not resolve to backend/python/data/texts (which does not exist and used to
+    # produce a plausible-looking empty baseline).
+    for argument in ("data/pipeline/manifest.json", "data/texts", "data/knowledge"):
+        assert m._resolve_path(Path(argument)) == m.REPO_ROOT / argument
+    assert m._resolve_path(tmp_path / "m.json") == tmp_path / "m.json"
+
+
+def test_hash_is_independent_of_line_endings(tmp_path):
+    # Git hands the same blob to a CRLF checkout and an LF one; the fingerprint
+    # must describe the text, not the platform.
+    lf = tmp_path / "lf.json"
+    crlf = tmp_path / "crlf.json"
+    lf.write_bytes(b'{\n "ta": "\xe0\xae\xa4\xe0\xae\xae\xe0\xae\xbf\xe0\xae\xb4\xe0\xaf\x8d",\n "n": 1\n}\n')
+    crlf.write_bytes(lf.read_bytes().replace(b"\n", b"\r\n"))
+
+    assert m.sha256_file(lf) == m.sha256_file(crlf)
+    assert m.sha256_file(tmp_path / "missing.json") is None
+
+
+def test_hash_survives_a_crlf_split_across_chunks(tmp_path):
+    # sha256_file() streams in chunks; a chunk boundary must not leave a CR
+    # unpaired or fold the pair twice.
+    path = tmp_path / "big.json"
+    path.write_bytes(b"\r\n" * 5000)
+    assert m.sha256_file(path) == hashlib.sha256(b"\n" * 5000).hexdigest()
+
+
+# --------------------------------------------------------------------------- #
+# The committed baseline must reproduce on any checkout
+# --------------------------------------------------------------------------- #
+
+
+def test_committed_baseline_matches_the_tree():
+    """data/pipeline/manifest.json must equal a fresh build of this checkout.
+
+    This is the guard on the guard: it fails if the baseline was generated from a
+    checkout with different line endings, or if the corpus moved without the
+    baseline being refreshed.
+    """
+    baseline = json.loads(m.DEFAULT_OUT.read_text(encoding="utf-8"))
+    fresh = m.build_manifest()
+
+    assert m.compare_manifests(baseline, fresh) == []
+    assert m.manifest_warnings(baseline, fresh) == []
+    assert baseline == fresh
 
 
 # --------------------------------------------------------------------------- #
@@ -184,9 +224,8 @@ def test_compare_flags_graph_edges_dropping(corpus):
     assert any("graph edges: 34 -> 33" in p for p in problems)
 
 
-def test_compare_flags_conventions_hash_changing(corpus, tmp_path):
+def test_compare_flags_conventions_hash_changing(corpus):
     before = manifest_for(corpus)
-    out = tmp_path / "conventions-edited.json"
     (corpus["knowledge"] / "conventions.json").write_text(
         json.dumps({"curated": "edited"}), encoding="utf-8"
     )
@@ -194,7 +233,52 @@ def test_compare_flags_conventions_hash_changing(corpus, tmp_path):
 
     problems = m.compare_manifests(before, after)
     assert any("conventionsSha256 changed" in p for p in problems)
-    assert not out.exists()
+
+
+def test_compare_flags_lost_scholar_sign_offs(corpus):
+    # A writer that rebuilds normalized/ without merge_generated_fields() (the
+    # scraper write_work() paths) sets verified back to False and leaves the
+    # verse count alone. The sign-off count is the only signal.
+    path = corpus["texts"] / "natrinai" / "natrinai.json"
+    records = json.loads(path.read_text(encoding="utf-8"))
+    for record in records:
+        record["verified"] = True
+    path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+    before = manifest_for(corpus)
+    assert before["signedOff"] == 3
+
+    for record in records:
+        record["verified"] = False
+    path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+    after = manifest_for(corpus)
+
+    assert after["totalVerses"] == before["totalVerses"]  # counts unchanged
+    problems = m.compare_manifests(before, after)
+    assert any("lost scholar sign-offs: 3 -> 0" in p for p in problems)
+    assert any("verified records: 3 -> 0" in p for p in problems)
+
+
+def test_compare_flags_schema_version_mismatch(corpus):
+    before = manifest_for(corpus)
+    after = json.loads(json.dumps(before))
+    after["schema"] = before["schema"] + 1
+
+    problems = m.compare_manifests(before, after)
+    assert any("manifest schema: 1 -> 2" in p for p in problems)
+
+
+def test_generated_knowledge_change_is_a_warning_when_counts_hold(corpus):
+    (corpus["knowledge"] / "tinai_context.json").write_text(
+        json.dumps({"kurinji": {"attested": []}}), encoding="utf-8"
+    )
+    before = manifest_for(corpus)
+    (corpus["knowledge"] / "tinai_context.json").write_text(
+        json.dumps({"kurinji": {"attested": ["changed"]}}), encoding="utf-8"
+    )
+    after = manifest_for(corpus)
+
+    assert m.compare_manifests(before, after) == []
+    assert any("tinai_context.json content changed" in w for w in m.manifest_warnings(before, after))
 
 
 def test_compare_flags_conventions_vanishing(corpus):
@@ -298,6 +382,28 @@ def test_cli_compare_regression_exits_nonzero_with_message(corpus, tmp_path, cap
     assert code == 1
     assert "REGRESSION" in out
     assert "natrinai" in out and "3 -> 1" in out
+
+
+def test_cli_refuses_an_empty_corpus(corpus, tmp_path, capsys):
+    # A wrong --texts path used to write a valid-looking 0-poem baseline.
+    code = m.main(["--out", str(tmp_path / "m.json"),
+                   "--texts", str(corpus["root"] / "no-such-corpus"),
+                   "--knowledge", str(corpus["knowledge"])])
+
+    assert code == 2
+    assert "refusing to write an empty manifest" in capsys.readouterr().err
+    assert not (tmp_path / "m.json").exists()
+
+
+def test_cli_refuses_a_missing_graph(corpus, tmp_path, capsys):
+    (corpus["knowledge"] / "graph.json").unlink()
+    code = m.main(["--out", str(tmp_path / "m.json"),
+                   "--texts", str(corpus["texts"]),
+                   "--knowledge", str(corpus["knowledge"])])
+
+    assert code == 2
+    assert "graph.json" in capsys.readouterr().err
+    assert not (tmp_path / "m.json").exists()
 
 
 def test_cli_compare_missing_file_exits_two(tmp_path, capsys):
