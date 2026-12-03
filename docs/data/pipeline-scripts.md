@@ -144,8 +144,36 @@ from the normalized file already on disk before overwriting it:
 |---|---|
 | `english`, `englishMeta` | Always kept — `raw/` never has an `english` field. |
 | `urai` | A fresh non-empty value from `raw/` wins (a real source correction); otherwise the existing value is kept (it may be an AI draft `raw/` never had). |
-| `verified` | Once `true`, stays `true` — a scrape can't un-review a scholar's approval. |
+| `verified` | Kept **only while the citation is unchanged**. `verified` signs off one text at one place, so if the fresh `raw/` disagrees with the stored record on `sangamTamil`, `number`, `sectionNumber`, `lineStart` or `lineEnd`, the sign-off is revoked and `needs_review` is set instead. |
+| `needs_review` | Set to `true` when a sign-off is revoked (text or line/verse number changed under it). Sticky: a later run whose text matches again does **not** clear it — only a human does. |
 | `root` / `urichol` / `etymology` / `gloss` (per word), `etymologyMeta` | Kept only if the word count still matches the existing record. A source-text correction that changes word count breaks the positional mapping, so etymology is dropped for that verse — a print line, `N record(s) kept AI-generated content`, tells you when this happened. |
+
+**Clearing `needs_review`.** The flag is how the pipeline hands a record back to
+people. To clear it, re-read the verse against the source, then edit the record:
+
+- sign-off still valid for the new text → `"verified": true, "needs_review": false`
+- sign-off withdrawn, AI drafts stay drafts → `"verified": false, "needs_review": false`
+
+Nothing surfaces the queue yet: there is no `--list-needs-review` command and the
+reader does not render the flag. Records carrying it degrade to the existing
+`verified: false` draft labelling in the reader
+(`frontend/src/content/processedContent.js`), so nothing is mislabelled — but a
+human has to find them with:
+
+```bash
+grep -rl '"needs_review": true' data/texts/*/normalized/ | sort
+```
+
+⚠️ **Gap: this protection covers the `normalize_all.py` path only.** Several
+scrapers rebuild `data/texts/<poem>/normalized/` and the combined file directly
+in their own `write_work()` (`scraper/scrape_pathinen.py:431`,
+`scraper/scrape_wikisource.py:448`, `scraper/scrape_pathinen_minor.py`,
+`scraper/scrape_projectmadurai.py`) with `"verified": False` hardcoded and
+never call `merge_generated_fields()`. Running one of those on a poem that has
+sign-offs wipes them with no `needs_review` flag. `pipeline/manifest.py` reports
+the loss after the fact (`verified records: N -> 0` as a hard failure), but it
+cannot prevent it. Routing those writers through `merge_generated_fields()` is
+the real fix and is not done yet.
 
 `normalizer/normalize_to_json.py` is a **deprecated**, maduraikanchi-only
 predecessor to `normalize_all.py` — running it caused the exact class of bug
@@ -390,6 +418,45 @@ categories × 5 tiṇais), a Tolkappiyam sutra line, and native-reviewer sign-of
 (issue #155). `transcription_checked: true` means "transcribed from that blog",
 not "verified against a primary edition"; `source_reviewed` is the flag that
 flips after #155. Treat the field values as provisional until then.
+
+### `pipeline/manifest.py` — corpus fingerprint + regression guard
+
+```bash
+cd backend/python
+python -m pipeline.manifest --out data/pipeline/manifest.json         # write the baseline
+python -m pipeline.manifest --compare before.json after.json        # guard a run
+```
+
+`data/pipeline/manifest.json` records what a bad run would quietly shrink: verses
+per poem, total verses, distinct poets, scholar sign-offs (`signedOff`), graph
+nodes/edges, the sha256 of the curated `data/knowledge/conventions.json`, the
+sha256 of the generated `tinai_context.json` and `graph.json`, and the sha256 of
+every normalized poem file. Written atomically (`.tmp` + `os.replace`).
+
+Hashes are taken with CRLF folded to LF, so the baseline reproduces on a Windows
+checkout and on CI alike. Relative `--out` / `--texts` / `--knowledge` paths
+resolve from the repo root, not the cwd.
+
+`--compare` exits **1** when:
+
+- a poem loses verses or disappears
+- `totalVerses`, `poets`, `graph.nodes` or `graph.edges` drops
+- a poem loses scholar sign-offs (`verified` records)
+- `conventions.json` changes hash (it is curated, not generated)
+- the two files carry different manifest `schema` versions
+
+A poem whose verse count held or grew while its content hash changed prints a
+**WARNING** and still exits **0** — editorial work, not data loss. Same for a
+generated knowledge file whose hash moved while the corpus counts did not. Exit
+`2` is usage or I/O: a bad path, a missing `graph.json`, or an empty corpus —
+the guard refuses to write a plausible-looking empty baseline.
+
+**Refresh the baseline in the same PR** as any corpus change, and any legitimate
+`conventions.json` edit. `tests/test_manifest.py::test_committed_baseline_matches_the_tree`
+fails until you do.
+
+CI wiring (`corpus-and-python` running `--compare`) is still a follow-up; today
+the guard is run by hand and by that test.
 
 ## 3. Environment — use a dedicated `backend/python/.venv`
 
