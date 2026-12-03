@@ -13,13 +13,25 @@ KNOWLEDGE_DIR = Path(__file__).resolve().parents[3] / "data" / "knowledge"
 TINAI_FILE = KNOWLEDGE_DIR / "tinai_context.json"
 CONVENTIONS_FILE = KNOWLEDGE_DIR / "conventions.json"
 
-_TINAI_CONTEXT = json.loads(TINAI_FILE.read_text(encoding="utf-8"))
-_CONVENTIONS = json.loads(CONVENTIONS_FILE.read_text(encoding="utf-8"))
+
+def _load(path: Path, *, label: str) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"{label} missing or unreadable: {path}") from exc
+
+
+_TINAI_CONTEXT = _load(TINAI_FILE, label="generated tiṇai context")
+_CONVENTIONS = _load(CONVENTIONS_FILE, label="curated mupporul data")
 
 
 def tinai_stats() -> dict:
     """Return the available tiṇai keys for health/capability endpoints."""
-    return {"count": len(_TINAI_CONTEXT), "tinais": sorted(_TINAI_CONTEXT)}
+    return {
+        "count": len(_TINAI_CONTEXT),
+        "tinais": sorted(_TINAI_CONTEXT),
+        "mupporul_count": len(_CONVENTIONS),
+    }
 
 
 def get_tinai_context(tinai: str) -> dict:
@@ -30,5 +42,5 @@ def get_tinai_context(tinai: str) -> dict:
         return {"error": f"திணை சூழல் கிடைக்கவில்லை: {tinai!r}; எதிர்பார்க்கப்படும் திணைகள்: {list(_TINAI_CONTEXT)}"}
     curated = _CONVENTIONS.get(tinai)
     if not curated:
-        return context
+        return {**context}
     return {**context, **curated}

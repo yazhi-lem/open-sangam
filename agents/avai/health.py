@@ -139,11 +139,12 @@ def readiness() -> tuple[dict, int]:
     tinai = None
     try:
         tinai = tinai_stats()
+        curated = tinai.get("mupporul_count", 0)
         checks.append(
             _check(
                 "tinai_context",
-                tinai["count"] >= 5,
-                detail={"count": tinai["count"]},
+                tinai["count"] >= 5 and curated >= 5,
+                detail={"count": tinai["count"], "mupporul": curated},
             )
         )
     except Exception as exc:  # pragma: no cover
