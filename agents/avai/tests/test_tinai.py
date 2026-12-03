@@ -28,8 +28,8 @@ def test_mupporul_is_sourced_from_its_own_curated_file():
     # The generated tinai_context.json is rebuilt from scratch by
     # backend/python/knowledge/build_graph.py; the curated முப்பொருள் data
     # lives beside it so a rebuild cannot drop it.
-    assert tinai_tool.MUPPORUL_FILE.exists()
-    curated = json.loads(tinai_tool.MUPPORUL_FILE.read_text(encoding="utf-8"))
+    assert tinai_tool.CONVENTIONS_FILE.exists()
+    curated = json.loads(tinai_tool.CONVENTIONS_FILE.read_text(encoding="utf-8"))
     assert set(curated) == TINAIS
     for tinai in TINAIS:
         for key in MUPPORUL_KEYS:

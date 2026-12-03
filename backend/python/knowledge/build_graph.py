@@ -14,7 +14,7 @@ Outputs (consumed by the frontend graph explorer + expanded tiṇai knowledge):
 
 Both files are rebuilt from scratch every run and derive only from the corpus.
 The hand-curated முப்பொருள் (mudhalporul / karupporul / uripporul) is NOT written
-here — it lives in data/knowledge/mupporul.json and is merged by the readers
+here — it lives in data/knowledge/conventions.json and is merged by the readers
 (agents/avai/tools/tinai.py). Never add curated data to the two files above:
 this miner overwrites them wholesale.
 

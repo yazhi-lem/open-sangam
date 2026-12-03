@@ -374,14 +374,14 @@ so a full rebuild is always correct for them.
 
 **Do not put curated data in either file.** The miner writes them wholesale and
 does not merge. The hand-curated முப்பொருள் (`mudhalporul` / `karupporul` /
-`uripporul`, one block per tiṇai) lives in `data/knowledge/mupporul.json`,
+`uripporul`, one block per tiṇai) lives in `data/knowledge/conventions.json`,
 which `build_graph.py` never reads or writes; `agents/avai/tools/tinai.py`
 merges the two files for readers. This split exists because the curated blocks
 used to live inside `tinai_context.json` and were destroyed by the next
 rebuild — see `tests/test_mupporul_split.py` (backend) and
 `tests/test_tinai.py` (agents), which fail if they are moved back.
 
-⚠️ `mupporul.json` is **not yet source-reviewed**: every value is transcribed
+⚠️ `conventions.json` is **not yet source-reviewed**: every value is transcribed
 from one secondary Tamil blog post (`arangameena_2021_03_07`) with its URL and
 quote, and still needs a Tolkappiyam sutra line and native-reviewer sign-off
 (issue #155). Treat the field values as provisional until that lands.

@@ -78,7 +78,7 @@ data/knowledge/
 ├── patrons.json        # [{ id, ta, en, dynasty, emblem, era, verseRefs[] }]
 ├── instruments.json
 ├── glossary.json       # karu-poruḷ terms, keyed to tinai
-└── conventions.json    # muthal/karu/uri + puṟam tiṇai definitions
+└── conventions.json    # CURATED: akam mupporul (live) + puṟam tiṇai definitions (pending)
 ```
 
 Each record uses the same `verseRefs: ["purananooru_0192", …]` convention so the
@@ -149,10 +149,10 @@ backend/python/knowledge/
 data/knowledge/
 ├── graph.json            # nodes (tiṇai·poem·poet·karu) + typed weighted edges
 ├── tinai_context.json    # per-tiṇai attestations, top poets, sample verses
-└── mupporul.json         # CURATED: mudhalporul / karupporul / uripporul per tiṇai
+└── conventions.json      # CURATED: mudhalporul / karupporul / uripporul per tiṇai
 ```
 
-The two files the miner writes are disposable; `mupporul.json` is not.
+The two files the miner writes are disposable; `conventions.json` is not.
 `build_graph.py` never reads or writes it (a rebuild that dropped it was the
 bug this split fixes), and `agents/avai/tools/tinai.py` merges it with
 `tinai_context.json` at load time. Its values are still transcribed from a

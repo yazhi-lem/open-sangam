@@ -4,7 +4,7 @@
 every run and writes only ``verseCount`` / ``topPoets`` / ``poemBreakdown`` /
 ``attested`` / ``sampleVerses``. The hand-curated முப்பொருள் (``mudhalporul`` /
 ``karupporul`` / ``uripporul``) therefore lives in its own file,
-``data/knowledge/mupporul.json``, which the miner never reads or writes.
+``data/knowledge/conventions.json``, which the miner never reads or writes.
 
 These tests fail if the curated data is ever folded back into the generated file
 (where the next rebuild would silently drop it) or if the miner starts writing
@@ -24,7 +24,7 @@ from knowledge import build_graph
 
 KNOWLEDGE = Path(__file__).resolve().parents[3] / "data" / "knowledge"
 TINAI_CONTEXT = KNOWLEDGE / "tinai_context.json"
-MUPPORUL = KNOWLEDGE / "mupporul.json"
+CONVENTIONS = KNOWLEDGE / "conventions.json"
 
 TINAIS = ("kurinji", "mullai", "marutam", "neytal", "palai")
 MUPPORUL_KEYS = ("mudhalporul", "karupporul", "uripporul")
@@ -45,11 +45,11 @@ def _sources(section: dict) -> list[dict]:
 
 
 def test_mupporul_lives_in_its_own_curated_file():
-    assert MUPPORUL.exists(), (
-        "data/knowledge/mupporul.json is missing — the curated முப்பொருள் data "
+    assert CONVENTIONS.exists(), (
+        "data/knowledge/conventions.json is missing — the curated முப்பொருள் data "
         "must not live in the generated tinai_context.json"
     )
-    data = json.loads(MUPPORUL.read_text(encoding="utf-8"))
+    data = json.loads(CONVENTIONS.read_text(encoding="utf-8"))
     assert set(data) == set(TINAIS)
 
     for tinai in TINAIS:
@@ -73,12 +73,12 @@ def test_generated_tinai_context_carries_no_mupporul_keys():
         for key in MUPPORUL_KEYS:
             assert key not in context[tinai], (
                 f"{tinai}.{key} is still in the generated tinai_context.json; "
-                "it belongs in mupporul.json or the next build_graph run will drop it"
+                "it belongs in conventions.json or the next build_graph run will drop it"
             )
 
 
-def test_build_graph_regeneration_never_touches_mupporul_json(tmp_path, monkeypatch):
-    """The miner must rewrite tinai_context.json and leave mupporul.json alone."""
+def test_build_graph_regeneration_never_touches_conventions_json(tmp_path, monkeypatch):
+    """The miner must rewrite tinai_context.json and leave conventions.json alone."""
     poem_dir = tmp_path / "texts" / "kuruntokai"
     poem_dir.mkdir(parents=True)
     (poem_dir / "001.json").write_text(
@@ -100,8 +100,8 @@ def test_build_graph_regeneration_never_touches_mupporul_json(tmp_path, monkeypa
 
     out = tmp_path / "knowledge"
     out.mkdir()
-    shutil.copy(MUPPORUL, out / "mupporul.json")
-    before = _sha(out / "mupporul.json")
+    shutil.copy(CONVENTIONS, out / "conventions.json")
+    before = _sha(out / "conventions.json")
 
     monkeypatch.setattr(build_graph, "TEXTS", tmp_path / "texts")
     monkeypatch.setattr(build_graph, "OUT", out)
@@ -109,7 +109,7 @@ def test_build_graph_regeneration_never_touches_mupporul_json(tmp_path, monkeypa
 
     assert (out / "tinai_context.json").exists()
     assert (out / "graph.json").exists()
-    assert _sha(out / "mupporul.json") == before, "build_graph overwrote the curated mupporul.json"
+    assert _sha(out / "conventions.json") == before, "build_graph overwrote the curated conventions.json"
 
     regenerated = json.loads((out / "tinai_context.json").read_text(encoding="utf-8"))
     for tinai, entry in regenerated.items():
