@@ -121,6 +121,17 @@ def test_unknown_top_level_field_rejected(validator):
     assert errors(validator, record)
 
 
+def test_needs_review_is_part_of_the_contract(validator):
+    # normalizer/normalize_all.py sets this when a sign-off is revoked; the
+    # schema has to accept it or the corpus fails validation after a re-scrape.
+    record = copy.deepcopy(ANTHOLOGY)
+    record["needs_review"] = True
+    assert errors(validator, record) == []
+
+    record["needs_review"] = "yes"
+    assert errors(validator, record)
+
+
 def test_unknown_word_field_rejected(validator):
     record = copy.deepcopy(ANTHOLOGY)
     record["lines"][0]["words"][0]["meaning"] = "x"
