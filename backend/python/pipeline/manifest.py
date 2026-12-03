@@ -1,0 +1,238 @@
+"""manifest.py — a fingerprint of the corpus, and a guard against silent loss.
+
+Records, in one small JSON file, the numbers a bad pipeline run would quietly
+shrink: verses per poem, total verses, distinct poets, knowledge-graph size,
+the hash of the curated conventions file, and the hash of every normalized
+poem file. Compare two manifests to detect a regression.
+
+Everything here is derived by reading committed data — no scraping, no network,
+no writes outside the manifest path you pass.
+
+Usage (from backend/python/):
+
+    python -m pipeline.manifest --out data/pipeline/manifest.json
+    python -m pipeline.manifest --compare before.json after.json
+
+Exit codes: 0 clean, 1 regression detected, 2 usage or I/O error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+from typing import Any
+
+from normalizer.poet_alias import canonical_poet
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+DATA_DIR = REPO_ROOT / "data"
+TEXTS_DIR = DATA_DIR / "texts"
+KNOWLEDGE_DIR = DATA_DIR / "knowledge"
+DEFAULT_OUT = DATA_DIR / "pipeline" / "manifest.json"
+
+SCHEMA_VERSION = 1
+
+
+def sha256_file(path: Path) -> str | None:
+    """Hex digest of a file, or None when it does not exist."""
+    if not path.exists():
+        return None
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def poem_files(texts_dir: Path) -> dict[str, Path]:
+    """The combined normalized file per poem: data/texts/<poem>/<poem>.json."""
+    found: dict[str, Path] = {}
+    if not texts_dir.exists():
+        return found
+    for poem_dir in sorted(p for p in texts_dir.iterdir() if p.is_dir()):
+        combined = poem_dir / f"{poem_dir.name}.json"
+        if combined.exists():
+            found[poem_dir.name] = combined
+    return found
+
+
+def _load_graph_size(knowledge_dir: Path) -> dict[str, int | None]:
+    graph_path = knowledge_dir / "graph.json"
+    if not graph_path.exists():
+        return {"nodes": None, "edges": None}
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    meta = graph.get("meta", {})
+    return {
+        "nodes": meta.get("nodes", len(graph.get("nodes", []))),
+        "edges": meta.get("edges", len(graph.get("edges", []))),
+    }
+
+
+def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_DIR) -> dict[str, Any]:
+    """Fingerprint the corpus as it stands on disk."""
+    verses_per_poem: dict[str, int] = {}
+    normalized_files: dict[str, str | None] = {}
+    poets: set[str] = set()
+
+    for poem, path in poem_files(texts_dir).items():
+        records = json.loads(path.read_text(encoding="utf-8"))
+        records = [r for r in records if isinstance(r, dict)]
+        verses_per_poem[poem] = len(records)
+        normalized_files[poem] = sha256_file(path)
+        for record in records:
+            # canonical_poet() already returns None for anonymous/lost-attribution
+            # names, which is the same convention knowledge/build_graph.py uses.
+            poet = canonical_poet(record.get("poet"))
+            if poet:
+                poets.add(poet)
+
+    graph = _load_graph_size(knowledge_dir)
+
+    return {
+        "schema": SCHEMA_VERSION,
+        "generatedFrom": "data/texts/<poem>/<poem>.json",
+        "versesPerPoem": dict(sorted(verses_per_poem.items())),
+        "totalVerses": sum(verses_per_poem.values()),
+        "poets": len(poets),
+        "graph": graph,
+        "conventionsSha256": sha256_file(knowledge_dir / "conventions.json"),
+        "normalizedFiles": dict(sorted(normalized_files.items())),
+    }
+
+
+def _resolve_out(path: Path) -> Path:
+    """Repo-relative --out paths mean "from the repo root", not from the cwd.
+
+    The module is always run from backend/python/ (that is where the package
+    lives), so a bare `--out data/pipeline/manifest.json` would otherwise land
+    in backend/python/data/ — a path that does not exist in this repo.
+    """
+    return path if path.is_absolute() else REPO_ROOT / path
+
+
+def write_manifest(manifest: dict[str, Any], out: Path) -> None:
+    """Write atomically: a .tmp file in the same directory, then os.replace."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
+    payload = json.dumps(manifest, ensure_ascii=False, indent=1) + "\n"
+    with tmp.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(payload)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(tmp, out)
+
+
+def _load_manifest(path: Path) -> dict[str, Any]:
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict) or "versesPerPoem" not in manifest:
+        raise ValueError(f"{path}: not a corpus manifest")
+    return manifest
+
+
+def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str]:
+    """Return one message per regression. An empty list means the corpus is safe.
+
+    Increases are allowed — a poem gaining verses, or a new poem, is normal
+    growth. Anything shrinking is a regression worth stopping the run for.
+    """
+    problems: list[str] = []
+
+    before_poems = before.get("versesPerPoem", {})
+    after_poems = after.get("versesPerPoem", {})
+    for poem, count in sorted(before_poems.items()):
+        now = after_poems.get(poem)
+        if now is None:
+            problems.append(f"poem '{poem}' disappeared (was {count} verses)")
+        elif now < count:
+            problems.append(f"poem '{poem}': {count} -> {now} verses ({now - count:+d})")
+
+    for key, label in (("totalVerses", "total verses"), ("poets", "poets")):
+        was, now = before.get(key), after.get(key)
+        if was is None or now is None:
+            continue
+        if now < was:
+            problems.append(f"{label}: {was} -> {now} ({now - was:+d})")
+
+    before_graph = before.get("graph") or {}
+    after_graph = after.get("graph") or {}
+    for key in ("nodes", "edges"):
+        was, now = before_graph.get(key), after_graph.get(key)
+        if was is None or now is None:
+            continue
+        if now < was:
+            problems.append(f"graph {key}: {was} -> {now} ({now - was:+d})")
+
+    before_sha = before.get("conventionsSha256")
+    after_sha = after.get("conventionsSha256")
+    if before_sha != after_sha:
+        problems.append(
+            "conventionsSha256 changed: "
+            f"{before_sha or '(missing)'} -> {after_sha or '(missing)'} "
+            "(data/knowledge/conventions.json is curated, not generated)"
+        )
+
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="python -m pipeline.manifest",
+        description="Fingerprint the corpus, or compare two manifests for regressions.",
+    )
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT,
+                        help="where to write the manifest; relative paths are resolved "
+                             f"from the repo root (default: {DEFAULT_OUT})")
+    parser.add_argument("--texts", type=Path, default=TEXTS_DIR,
+                        help="corpus directory of per-poem combined files")
+    parser.add_argument("--knowledge", type=Path, default=KNOWLEDGE_DIR,
+                        help="directory holding graph.json and conventions.json")
+    parser.add_argument("--compare", nargs=2, type=Path, metavar=("BEFORE", "AFTER"),
+                        help="compare two manifests and exit non-zero on regression")
+    args = parser.parse_args(argv)
+
+    if args.compare:
+        before_path, after_path = args.compare
+        try:
+            before = _load_manifest(before_path)
+            after = _load_manifest(after_path)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
+        problems = compare_manifests(before, after)
+        if problems:
+            print(f"REGRESSION: {after_path} is smaller or different from {before_path}:")
+            for problem in problems:
+                print(f"  - {problem}")
+            return 1
+
+        print(
+            "OK: no regression "
+            f"({after.get('totalVerses')} verses, {after.get('poets')} poets, "
+            f"{after.get('graph', {}).get('nodes')} nodes, "
+            f"{after.get('graph', {}).get('edges')} edges)"
+        )
+        return 0
+
+    try:
+        manifest = build_manifest(args.texts, args.knowledge)
+        out = _resolve_out(args.out)
+        write_manifest(manifest, out)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    print(
+        f"wrote {out}: {len(manifest['versesPerPoem'])} poems, "
+        f"{manifest['totalVerses']} verses, {manifest['poets']} poets, "
+        f"graph {manifest['graph']['nodes']}n/{manifest['graph']['edges']}e"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
