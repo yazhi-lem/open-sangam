@@ -37,6 +37,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -153,15 +154,26 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
 
 
 def write_manifest(manifest: dict[str, Any], out: Path) -> None:
-    """Write atomically: a .tmp file in the same directory, then os.replace."""
+    """Write atomically: a unique temp file in the same directory, then os.replace.
+
+    mkstemp keeps the temp name unique per call, so two runs writing the same
+    --out cannot interleave into one file; the temp file is removed if the
+    replace never happens.
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_name(out.name + ".tmp")
     payload = json.dumps(manifest, ensure_ascii=False, indent=1) + "\n"
-    with tmp.open("w", encoding="utf-8", newline="\n") as handle:
-        handle.write(payload)
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.replace(tmp, out)
+    handle_fd, tmp_name = tempfile.mkstemp(dir=out.parent, prefix=out.name + ".", suffix=".tmp")
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(handle_fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, out)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
 
 def _load_manifest(path: Path) -> dict[str, Any]:
     manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -173,8 +185,12 @@ def _load_manifest(path: Path) -> dict[str, Any]:
 def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str]:
     """Return one message per regression. An empty list means the corpus is safe.
 
-    Increases are allowed — a poem gaining verses, or a new poem, is normal
+    Growth is allowed — a poem gaining verses, or a new poem, is normal
     growth. Anything shrinking is a regression worth stopping the run for.
+
+    `schema` stays 1 through the additions in this PR because the format has
+    never shipped; a future shape change must bump it, since it is compared here.
+    A manifest without `signedOffPerPoem` is treated as unknown, not as zero.
     """
     problems: list[str] = []
 
@@ -213,7 +229,9 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
     before_signed = before.get("signedOffPerPoem") or {}
     after_signed = after.get("signedOffPerPoem") or {}
     for poem, count in sorted(before_signed.items()):
-        now = after_signed.get(poem, 0)
+        now = after_signed.get(poem)
+        if now is None:
+            continue  # key absent means unknown, not zero sign-offs
         if now < count:
             problems.append(
                 f"poem '{poem}' lost scholar sign-offs: {count} -> {now} verified records"

@@ -189,6 +189,45 @@ def test_committed_baseline_matches_the_tree():
     assert baseline == fresh
 
 
+def test_write_manifest_leaves_no_temp_file_when_the_replace_fails(corpus, tmp_path, monkeypatch):
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    out = out_dir / "manifest.json"
+    out.write_text('{"old": true}', encoding="utf-8")
+
+    def boom(src, dst):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(m.os, "replace", boom)
+    with pytest.raises(OSError):
+        m.write_manifest(manifest_for(corpus), out)
+
+    assert out.read_text(encoding="utf-8") == '{"old": true}'  # untouched
+    assert [p.name for p in out_dir.iterdir()] == ["manifest.json"]  # no stray .tmp
+
+
+def test_write_manifest_uses_a_unique_temp_name_per_call(corpus, tmp_path, monkeypatch):
+    # A fixed `manifest.json.tmp` lets two concurrent runs interleave into one
+    # file, so the survivor can be a mix of both.
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    seen = []
+    real_replace = m.os.replace
+
+    def spy(src, dst):
+        seen.append(Path(src).name)
+        real_replace(src, dst)
+
+    monkeypatch.setattr(m.os, "replace", spy)
+    m.write_manifest(manifest_for(corpus), out_dir / "manifest.json")
+    m.write_manifest(manifest_for(corpus), out_dir / "manifest.json")
+
+    assert len(seen) == 2
+    assert seen[0] != seen[1]  # unique per call
+    assert all(name.startswith("manifest.json.") for name in seen)
+    assert [p.name for p in out_dir.iterdir()] == ["manifest.json"]
+
+
 # --------------------------------------------------------------------------- #
 # compare_manifests — the clean case and every failure the guard must catch
 # --------------------------------------------------------------------------- #
@@ -354,6 +393,32 @@ def test_compare_flags_lost_scholar_sign_offs(corpus):
     problems = m.compare_manifests(before, after)
     assert any("lost scholar sign-offs: 3 -> 0" in p for p in problems)
     assert any("verified records: 3 -> 0" in p for p in problems)
+
+
+def test_compare_skips_an_absent_signed_off_map_in_either_direction():
+    # A manifest predating the sign-off counts, or any manifest that simply does
+    # not carry the key, means "unknown" — not "zero sign-offs".
+    current = {
+        "schema": 1,
+        "versesPerPoem": {"p": 1},
+        "totalVerses": 1,
+        "poets": 1,
+        "signedOff": 1,
+        "signedOffPerPoem": {"p": 1},
+        "graph": {"nodes": 1, "edges": 1},
+        "conventionsSha256": "x",
+        "normalizedFiles": {"p": "a"},
+    }
+    older = {k: v for k, v in current.items() if not k.startswith("signedOff")}
+
+    assert m.compare_manifests(older, current) == []
+    assert m.compare_manifests(current, older) == []
+
+    # ...but a key that is present and lower is still a regression.
+    dropped = json.loads(json.dumps(current))
+    dropped["signedOffPerPoem"] = {"p": 0}
+    dropped["signedOff"] = 0
+    assert m.compare_manifests(current, dropped)
 
 
 def test_compare_flags_schema_version_mismatch(corpus):
