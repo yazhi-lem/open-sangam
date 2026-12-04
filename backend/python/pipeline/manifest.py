@@ -54,7 +54,8 @@ SCHEMA_VERSION = 1
 
 # Word fields an annotation run fills in. They cannot be rebuilt from `raw/`, so
 # losing them is data loss even when every verse is still there (#176).
-ANNOTATION_FIELDS = ("etymology", "root", "gloss")
+# `urichol` is authored by the same run as the rest, so it is counted too.
+ANNOTATION_FIELDS = ("etymology", "root", "gloss", "urichol")
 
 
 def sha256_file(path: Path) -> str | None:
@@ -285,9 +286,11 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
         if after_poems.get(poem, 0) < before_poems.get(poem, 0):
             continue  # already reported as lost verses
         for field in ANNOTATION_FIELDS:
-            was = (before_entry or {}).get(field, 0)
-            now = (after_entry or {}).get(field, 0)
-            if now < was:
+            # Absent means unknown here too: an entry carrying only some of the
+            # counts is not evidence that the rest dropped to zero.
+            was = (before_entry or {}).get(field)
+            now = (after_entry or {}).get(field)
+            if was is not None and now is not None and now < was:
                 problems.append(f"poem '{poem}' lost word annotations: {field} {was} -> {now}")
 
     # Poet attribution can be destroyed one poem at a time while `poets` holds,
