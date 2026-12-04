@@ -402,7 +402,19 @@ def test_replay_issue_176_keeps_the_annotation_totals(tmp_path, monkeypatch):
         )
         lines = record["sangamTamil"].split("\n") + [UPSTREAM_LINE]
         if rid == "mullaippattu_15":
-            lines[0] = UPSTREAM_LINE  # the upstream rewrite of that line
+            # The upstream rewrite of line 1. That line is the only one in this
+            # verse without annotations, so nothing annotated has to be parked.
+            lines[0] = UPSTREAM_LINE
+        if rid == "mullaippattu_16":
+            # Here the real rewrite also landed on an unannotated line, so one
+            # annotated line is replaced instead: this is the unmatched branch
+            # running on real annotations.
+            index = next(
+                position
+                for position, line in enumerate(record["lines"])
+                if any(word.get("gloss") for word in line["words"])
+            )
+            lines[index] = "புதிய வரி"
         raw = {
             "id": rid,
             "poem": "mullaippattu",
@@ -439,7 +451,12 @@ def test_replay_issue_176_keeps_the_annotation_totals(tmp_path, monkeypatch):
         # The provenance survives too, marked as predating this text.
         assert record["etymologyMeta"]["stale"] is True
 
-    fifteen = combined["mullaippattu_15"]
-    assert fifteen["annotationsNeedReview"] is True
-    assert fifteen["etymologyStale"]  # first-line annotations kept out of place
-    assert "needs_review" not in fifteen or fifteen["needs_review"] is False
+    # _15's rewrite hit its one unannotated line, so everything still matched.
+    assert "etymologyStale" not in combined["mullaippattu_15"]
+
+    # _16's replaced line carried annotations: they are parked, not erased.
+    sixteen = combined["mullaippattu_16"]
+    assert sixteen["annotationsNeedReview"] is True
+    assert [entry["form"] for entry in sixteen["etymologyStale"]]
+    assert all(entry["gloss"] for entry in sixteen["etymologyStale"])
+    assert sixteen.get("needs_review") in (None, False)
