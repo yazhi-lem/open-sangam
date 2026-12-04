@@ -98,6 +98,16 @@ def test_manifest_records_the_poet_alias_hash(corpus, tmp_path, monkeypatch):
     assert manifest_for(corpus)["poetAliasesSha256"] is None
 
 
+def test_manifest_records_poet_coverage_per_poem(corpus):
+    # #175: `poets` is a distinct-name count, so losing a name that exists in
+    # another work leaves it unchanged. Coverage is per poem, like verses and
+    # scholar sign-offs, and anonymous markers are not attribution.
+    result = manifest_for(corpus)
+
+    assert result["poetCoveragePerPoem"]["natrinai"] == {"withPoet": 2, "records": 3}
+    assert result["poetCoveragePerPoem"]["kurunthokai"] == {"withPoet": 1, "records": 1}
+
+
 def test_write_manifest_is_atomic_and_leaves_no_tmp(corpus, tmp_path):
     out = tmp_path / "manifest.json"
     m.write_manifest(manifest_for(corpus), out)
@@ -187,6 +197,20 @@ def test_committed_baseline_matches_the_tree():
     assert m.compare_manifests(baseline, fresh) == []
     assert m.manifest_warnings(baseline, fresh) == []
     assert baseline == fresh
+    # The guard on the guard: the committed baseline must actually carry the
+    # per-poem coverage map, or the #175 regression stays invisible to --compare.
+    assert baseline["poetCoveragePerPoem"]
+
+
+def test_poet_coverage_covers_exactly_the_poems_that_exist(corpus):
+    # A poem missing from the coverage map is invisible to the #175 guard, so
+    # the map's key set has to track versesPerPoem exactly — in a build from a
+    # corpus, and in the committed baseline that --compare reads.
+    built = manifest_for(corpus)
+    assert set(built["poetCoveragePerPoem"]) == set(built["versesPerPoem"])
+
+    baseline = json.loads(m.DEFAULT_OUT.read_text(encoding="utf-8"))
+    assert set(baseline["poetCoveragePerPoem"]) == set(baseline["versesPerPoem"])
 
 
 def test_write_manifest_leaves_no_temp_file_when_the_replace_fails(corpus, tmp_path, monkeypatch):
@@ -419,6 +443,98 @@ def test_compare_skips_an_absent_signed_off_map_in_either_direction():
     dropped["signedOffPerPoem"] = {"p": 0}
     dropped["signedOff"] = 0
     assert m.compare_manifests(current, dropped)
+
+
+def test_compare_flags_lost_poet_coverage_when_the_global_poet_count_holds(corpus):
+    # The #175 replay: three idylls lose the field on re-normalize, but every
+    # one of those names also appears in another work, so `poets` does not move
+    # and the old guard stays silent.
+    for poem, count in (("kurinjipattu", 3), ("maduraikanchi", 2), ("pattinappalai", 2)):
+        write_poem(corpus["texts"], poem, ["கபிலர்"] * count)
+    before = manifest_for(corpus)
+    assert before["poetCoveragePerPoem"]["kurinjipattu"] == {"withPoet": 3, "records": 3}
+
+    for poem in ("kurinjipattu", "maduraikanchi", "pattinappalai"):
+        path = corpus["texts"] / poem / f"{poem}.json"
+        records = json.loads(path.read_text(encoding="utf-8"))
+        for record in records:
+            del record["poet"]
+        path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+    after = manifest_for(corpus)
+
+    assert after["poets"] == before["poets"]  # every name still exists elsewhere
+    assert after["totalVerses"] == before["totalVerses"]
+
+    problems = m.compare_manifests(before, after)
+    assert not any(problem.startswith("poets:") for problem in problems)
+    assert sum("lost poet attribution" in problem for problem in problems) == 3
+    assert any("'kurinjipattu' lost poet attribution: 3 -> 0" in p for p in problems)
+
+
+def test_compare_allows_poet_coverage_to_grow(corpus):
+    path = corpus["texts"] / "natrinai" / "natrinai.json"
+    records = json.loads(path.read_text(encoding="utf-8"))
+    before = manifest_for(corpus)
+
+    for record in records:
+        # "பெயர் தெரியவில்லை" is stored text but not attribution, so target the
+        # canonical reading the manifest itself uses.
+        if m.canonical_poet(record.get("poet")) is None:
+            record["poet"] = "கபிலர்"  # attribution recovered for a lost name
+    path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+    after = manifest_for(corpus)
+
+    assert after["poetCoveragePerPoem"]["natrinai"] == {"withPoet": 3, "records": 3}
+    assert m.compare_manifests(before, after) == []
+
+
+def test_compare_skips_an_absent_poet_coverage_map():
+    # Same rule as signedOffPerPoem: a manifest written before the key existed
+    # means "unknown", not "zero records have a poet".
+    current = {
+        "schema": 1,
+        "versesPerPoem": {"p": 1},
+        "totalVerses": 1,
+        "poets": 1,
+        "signedOff": 0,
+        "signedOffPerPoem": {"p": 0},
+        "poetCoveragePerPoem": {"p": {"withPoet": 1, "records": 1}},
+        "graph": {"nodes": 1, "edges": 1},
+        "conventionsSha256": "x",
+        "normalizedFiles": {"p": "a"},
+    }
+    older = {k: v for k, v in current.items() if k != "poetCoveragePerPoem"}
+
+    assert m.compare_manifests(older, current) == []
+    assert m.compare_manifests(current, older) == []
+
+    # ...but a key that is present and lower is still a regression.
+    dropped = json.loads(json.dumps(current))
+    dropped["poetCoveragePerPoem"]["p"]["withPoet"] = 0
+    assert m.compare_manifests(current, dropped)
+
+
+def test_compare_skips_a_coverage_entry_whose_withPoet_is_absent():
+    # "Absent means unknown" has to hold one level down too: an entry that
+    # exists but carries no `withPoet` (a hand-edited baseline, a future shape)
+    # must not be read as zero records with a poet, in either direction.
+    current = {
+        "schema": 1,
+        "versesPerPoem": {"p": 1},
+        "totalVerses": 1,
+        "poets": 1,
+        "signedOff": 0,
+        "signedOffPerPoem": {"p": 0},
+        "poetCoveragePerPoem": {"p": {"withPoet": 1, "records": 1}},
+        "graph": {"nodes": 1, "edges": 1},
+        "conventionsSha256": "x",
+        "normalizedFiles": {"p": "a"},
+    }
+    without_with_poet = json.loads(json.dumps(current))
+    without_with_poet["poetCoveragePerPoem"]["p"] = {"records": 1}
+
+    assert m.compare_manifests(without_with_poet, current) == []
+    assert m.compare_manifests(current, without_with_poet) == []
 
 
 def test_compare_flags_schema_version_mismatch(corpus):

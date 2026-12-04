@@ -144,6 +144,7 @@ from the normalized file already on disk before overwriting it:
 |---|---|
 | `english`, `englishMeta` | Always kept — `raw/` never has an `english` field. |
 | `urai` | A fresh non-empty value from `raw/` wins (a real source correction); otherwise the existing value is kept (it may be an AI draft `raw/` never had). |
+| `poet` | Kept when the rebuilt record has none. The 10paddu branch of `normalize_record()` sets no `poet` and `raw/` carries none — the idyll names were added to the data directly (#96) — so a rebuild would otherwise erase an attribution it cannot re-derive (#175). A freshly scraped non-anonymous 8thokai name still wins; an anonymous marker counts as "none", so a rebuild never overwrites a name with one. |
 | `verified` | Kept **only while the citation is unchanged**. `verified` signs off one text at one place, so if the fresh `raw/` disagrees with the stored record on `sangamTamil`, `number`, `sectionNumber`, `lineStart` or `lineEnd`, the sign-off is revoked and `needs_review` is set instead. |
 | `needs_review` | Set to `true` when a sign-off is revoked (text or line/verse number changed under it). Sticky: a later run whose text matches again does **not** clear it — only a human does. |
 | `root` / `urichol` / `etymology` / `gloss` (per word), `etymologyMeta` | Kept only if the word count still matches the existing record. A source-text correction that changes word count breaks the positional mapping, so etymology is dropped for that verse — a print line, `N record(s) kept AI-generated content`, tells you when this happened. |
@@ -169,9 +170,9 @@ the reader — and `--compare` — still looking at a flagged record.
 Re-running `normalize_all` on its own does **not** clear the flag: it is
 sticky, carried forward from `normalized/` for as long as the record stays
 unverified (`merge_generated_fields()`). Deleting `normalized/` and re-running
-would clear it, but it also throws away every `english`/`urai` draft and every
-word's `etymology`, which live **only** in those files and are not recoverable
-from `raw/` — so edit the two files instead.
+would clear it, but it also throws away every `english`/`urai` draft, every
+word's `etymology`, and the idyll `poet` names, which live **only** in those
+files and are not recoverable from `raw/` — so edit the two files instead.
 
 Nothing surfaces the queue yet: there is no `--list-needs-review` command and the
 reader does not render the flag. Records carrying it degrade to the existing
@@ -447,7 +448,8 @@ python -m pipeline.manifest --compare before.json after.json        # guard a ru
 ```
 
 `data/pipeline/manifest.json` records what a bad run would quietly shrink: verses
-per poem, total verses, distinct poets, scholar sign-offs (`signedOff`), graph
+per poem, total verses, distinct poets, per-poem poet coverage
+(`poetCoveragePerPoem`), scholar sign-offs (`signedOff`), graph
 nodes/edges, the sha256 of the two curated inputs — `data/knowledge/conventions.json`
 and `data/library/poet-aliases.json` — the sha256 of the generated
 `tinai_context.json` and `graph.json`, and the sha256 of every normalized poem
@@ -463,6 +465,8 @@ means the same thing from `backend/python/` as from the repo root.
 
 - a poem loses verses or disappears
 - `totalVerses`, `poets`, `graph.nodes` or `graph.edges` drops
+- a poem loses poet attribution (`poetCoveragePerPoem.withPoet`), even when
+  `poets` holds — see below
 - a poem loses scholar sign-offs (`verified` records)
 - `conventions.json` changes hash (it is curated, not generated)
 - the two files carry different manifest `schema` versions
@@ -481,6 +485,24 @@ curated merge (WARNING, exit 0); a drop with an *unchanged* hash is lost
 attribution and stays a hard failure. A manifest written before that field
 existed carries no hash, which is not evidence of curation — regenerate the
 baseline rather than reading the drop as a merge.
+
+**`poetCoveragePerPoem` covers the case `poets` cannot see.** `poets` is a
+*distinct set of names*, so a work can lose the field on every record while the
+same name survives in another work and the count never moves — the three idylls
+whose poet also appears elsewhere lost 118 records that way (#175). Coverage is
+recorded per poem as `{withPoet, records}`, beside the verse and sign-off
+counts, and counted through `canonical_poet()`, so an anonymous marker
+("பெயர் தெரியவில்லை") is not attribution. A drop is a hard failure; an increase
+is normal curation; a key absent from either manifest means *unknown*, not zero
+— the same rule as `signedOffPerPoem`, so an older baseline is not read as
+"no poem has a poet", and it applies to the entry too: a `withPoet` that is not
+there is unknown, never a drop to zero. A legitimate drop — a wrong attribution
+corrected to anonymous, say — is handled by regenerating the committed
+`data/pipeline/manifest.json` in the same change, exactly like a deliberate
+`conventions.json` edit. Read the same rule backwards: a baseline without
+`poetCoveragePerPoem` is unknown to that guard, so regenerate it before the
+poet-coverage guard protects anything. `purananooru` is the reason the check is
+per poem and not a corpus ratio: it legitimately carries 0/400 today.
 
 Known gap in that rule: the same merge feeds the knowledge graph, where poets
 are nodes (top 40 by volume) and poet→tiṇai / poet→poem edges. A curated merge
