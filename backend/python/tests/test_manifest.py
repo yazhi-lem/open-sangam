@@ -503,6 +503,29 @@ def test_compare_skips_an_absent_poet_coverage_map():
     assert m.compare_manifests(current, dropped)
 
 
+def test_compare_skips_a_coverage_entry_whose_withPoet_is_absent():
+    # "Absent means unknown" has to hold one level down too: an entry that
+    # exists but carries no `withPoet` (a hand-edited baseline, a future shape)
+    # must not be read as zero records with a poet, in either direction.
+    current = {
+        "schema": 1,
+        "versesPerPoem": {"p": 1},
+        "totalVerses": 1,
+        "poets": 1,
+        "signedOff": 0,
+        "signedOffPerPoem": {"p": 0},
+        "poetCoveragePerPoem": {"p": {"withPoet": 1, "records": 1}},
+        "graph": {"nodes": 1, "edges": 1},
+        "conventionsSha256": "x",
+        "normalizedFiles": {"p": "a"},
+    }
+    without_with_poet = json.loads(json.dumps(current))
+    without_with_poet["poetCoveragePerPoem"]["p"] = {"records": 1}
+
+    assert m.compare_manifests(without_with_poet, current) == []
+    assert m.compare_manifests(current, without_with_poet) == []
+
+
 def test_compare_flags_schema_version_mismatch(corpus):
     before = manifest_for(corpus)
     after = json.loads(json.dumps(before))
