@@ -687,3 +687,147 @@ def test_writer_refuses_an_orphan_whose_only_curated_field_is_a_note(tree, kind)
     assert (work_dir(tree, kind) / "normalized" / "thirukkural_0002.json").exists()
 
 
+
+
+# --------------------------------------------------------------------------- #
+# CLI: a refusal is exit code 2, and the flag is wired through
+# --------------------------------------------------------------------------- #
+
+
+def test_pathinen_cli_exits_2_on_a_curated_orphan(tree, monkeypatch, capsys):
+    write_stored(
+        tree, "pathinen", [stored_record(), stored_record(record_id="thirukkural_0002")]
+    )
+    monkeypatch.setattr(scrape_pathinen, "build_kural", lambda: [fresh_record()])
+    monkeypatch.setattr(sys, "argv", ["scrape_pathinen", "--work", "thirukkural"])
+
+    assert scrape_pathinen.main() == 2
+    assert "refusing to rebuild" in capsys.readouterr().err
+    assert (work_dir(tree, "pathinen") / "normalized" / "thirukkural_0002.json").exists()
+
+
+def test_pathinen_cli_drops_a_bare_orphan_only_with_the_flag(tree, monkeypatch):
+    norm = write_stored(
+        tree, "pathinen", [stored_record(), fresh_record(record_id="thirukkural_0002")]
+    )
+    monkeypatch.setattr(scrape_pathinen, "build_kural", lambda: [fresh_record()])
+
+    monkeypatch.setattr(sys, "argv", ["scrape_pathinen", "--work", "thirukkural"])
+    assert scrape_pathinen.main() == 2
+    assert (norm / "thirukkural_0002.json").exists()
+
+    monkeypatch.setattr(
+        sys, "argv", ["scrape_pathinen", "--work", "thirukkural", "--allow-orphan-drop"]
+    )
+    assert scrape_pathinen.main() == 0
+    assert not (norm / "thirukkural_0002.json").exists()
+
+
+def _wikisource_work(pages):
+    return {**WIKI_WORK, "pages": list(pages)}
+
+
+def _stub_wikisource(monkeypatch, tree, records):
+    """One cached page and an adapter that yields `records`; no network."""
+    monkeypatch.setitem(scrape_wikisource.WORKS, "manimekalai", _wikisource_work(["P1"]))
+    raw = tree / "manimekalai" / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    (raw / "P1.wikitext").write_text("text", encoding="utf-8")
+    monkeypatch.setitem(
+        scrape_wikisource.ADAPTERS,
+        "manimekalai",
+        lambda work, texts: (list(records), []),
+    )
+
+
+def test_wikisource_cli_exits_2_on_a_curated_orphan(tree, monkeypatch, capsys):
+    write_stored(
+        tree,
+        "wikisource",
+        [stored_record(), stored_record(record_id="thirukkural_0002")],
+    )
+    _stub_wikisource(monkeypatch, tree, [fresh_record()])
+
+    assert scrape_wikisource.main(["--work", "manimekalai", "--offline"]) == 2
+    assert "refusing to rebuild" in capsys.readouterr().err
+    assert (
+        work_dir(tree, "wikisource") / "normalized" / "thirukkural_0002.json"
+    ).exists()
+
+
+def test_wikisource_cli_drops_a_bare_orphan_only_with_the_flag(tree, monkeypatch):
+    norm = write_stored(
+        tree, "wikisource", [stored_record(), fresh_record(record_id="thirukkural_0002")]
+    )
+    _stub_wikisource(monkeypatch, tree, [fresh_record()])
+
+    assert scrape_wikisource.main(["--work", "manimekalai", "--offline"]) == 2
+    assert (norm / "thirukkural_0002.json").exists()
+
+    assert (
+        scrape_wikisource.main(
+            ["--work", "manimekalai", "--offline", "--allow-orphan-drop"]
+        )
+        == 0
+    )
+    assert not (norm / "thirukkural_0002.json").exists()
+
+
+def _stub_minor(monkeypatch, records):
+    """One contiguous verse, so the count gate passes and the writer runs."""
+    work = dataclasses.replace(MINOR_WORK, expected=1, publish=True)
+    monkeypatch.setattr(scrape_pathinen_minor, "WORKS", [work])
+    monkeypatch.setattr(scrape_pathinen_minor, "fetch", lambda pm_id: [])
+    monkeypatch.setattr(scrape_pathinen_minor, "slice_span", lambda lines, w: [])
+    monkeypatch.setattr(
+        scrape_pathinen_minor,
+        "parse_verses",
+        lambda span, skip, heading_title: (
+            [{"number": 1, "text": "ஒன்று", "chapter": None, "tinai": None}],
+            [],
+        ),
+    )
+    monkeypatch.setattr(
+        scrape_pathinen_minor, "to_records", lambda w, verses: list(records)
+    )
+
+
+def test_minor_cli_exits_2_on_a_curated_orphan(tree, monkeypatch, capsys):
+    write_stored(
+        tree,
+        "minor",
+        [
+            stored_record(record_id="nanmanikkadikai_001"),
+            stored_record(record_id="nanmanikkadikai_002"),
+        ],
+    )
+    _stub_minor(monkeypatch, [fresh_record(record_id="nanmanikkadikai_001")])
+
+    assert scrape_pathinen_minor.main(["--work", "nanmanikkadikai"]) == 2
+    assert "refusing to rebuild" in capsys.readouterr().err
+    assert (
+        work_dir(tree, "minor") / "normalized" / "nanmanikkadikai_002.json"
+    ).exists()
+
+
+def test_minor_cli_drops_a_bare_orphan_only_with_the_flag(tree, monkeypatch):
+    norm = write_stored(
+        tree,
+        "minor",
+        [
+            stored_record(record_id="nanmanikkadikai_001"),
+            fresh_record(record_id="nanmanikkadikai_002"),
+        ],
+    )
+    _stub_minor(monkeypatch, [fresh_record(record_id="nanmanikkadikai_001")])
+
+    assert scrape_pathinen_minor.main(["--work", "nanmanikkadikai"]) == 2
+    assert (norm / "nanmanikkadikai_002.json").exists()
+
+    assert (
+        scrape_pathinen_minor.main(
+            ["--work", "nanmanikkadikai", "--allow-orphan-drop"]
+        )
+        == 0
+    )
+    assert not (norm / "nanmanikkadikai_002.json").exists()
