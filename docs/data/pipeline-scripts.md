@@ -237,16 +237,30 @@ The second grep is the same stopgap for the **annotation** queue: `annotationsNe
 also has no command and no reader surface yet, so the flag lives only in the data until
 someone looks for it.
 
-⚠️ **Gap: this protection covers the `normalize_all.py` path only.** Several
-scrapers rebuild `data/texts/<poem>/normalized/` and the combined file directly
-in their own `write_work()` (`scraper/scrape_pathinen.py:431`,
-`scraper/scrape_wikisource.py:448`, `scraper/scrape_pathinen_minor.py`,
-`scraper/scrape_projectmadurai.py`) with `"verified": False` hardcoded and
-never call `merge_generated_fields()`. Running one of those on a poem that has
-sign-offs wipes them with no `needs_review` flag. `pipeline/manifest.py` reports
-the loss after the fact (`verified records: N -> 0` as a hard failure), but it
-cannot prevent it. Routing those writers through `merge_generated_fields()` is
-the real fix and is not done yet.
+**The scrape writers merge too (#172).** `scrape_pathinen.write_work()`,
+`scrape_wikisource.write_work()` and `scrape_pathinen_minor.write_package()`
+rebuild `normalized/` from a fresh parse, so all three now put every record
+through `merge_generated_fields()` before writing it
+(`normalizer/corpus_write.py`). Sign-offs, `poet`, translations,
+`culturalNotes`, provenance and word annotations survive a re-scrape, and a
+changed word list parks what it cannot place exactly as a re-normalize does.
+
+Those writers also refuse rather than erase:
+
+- a stored record the parse no longer produces (an **orphan**) stops the run
+  with exit code 2 and **writes nothing** while it carries curated data — a
+  sign-off, review flag, poet, translation, provenance or any word annotation;
+- an orphan with nothing curated inside is kept and reported;
+  `--allow-orphan-drop` deletes those, and never a curated one;
+- a stored record that cannot be parsed aborts the run instead of being
+  overwritten;
+- every output is staged to a temp file and replaced atomically, so a failed
+  run leaves the corpus byte-identical.
+
+`scraper/scrape_projectmadurai.py` is a different shape: it edits the stored
+records in place, so it does not wipe them, but a *replaced* line still loses
+that line's annotations without parking them, and a retargeted line range
+changes the citation without revoking `verified`. Both remain open.
 
 `normalizer/normalize_to_json.py` is a **deprecated**, maduraikanchi-only
 predecessor to `normalize_all.py` — running it caused the exact class of bug
