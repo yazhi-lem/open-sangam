@@ -250,8 +250,10 @@ Those writers also refuse rather than erase:
 - a stored record the parse no longer produces (an **orphan**) stops the run
   with exit code 2 and **writes nothing** while it carries curated data — a
   sign-off, review flag, poet, translation, provenance or any word annotation;
-- an orphan with nothing curated inside is kept and reported;
-  `--allow-orphan-drop` deletes those, and never a curated one;
+- an orphan with nothing curated inside also stops the run. There is no safe
+  half-state: keeping the file while the combined file drops it hides a record
+  from the reader and the manifest. `--allow-orphan-drop` is you saying you have
+  reviewed it — then it is deleted, and never a curated one;
 - a stored record that cannot be parsed aborts the run instead of being
   overwritten;
 - every output is staged to a temp file and replaced atomically, so a failed
