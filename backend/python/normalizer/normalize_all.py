@@ -20,6 +20,7 @@ Usage:
 
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 from scraper.registry import POEM_BY_ID, POEMS
@@ -96,6 +97,113 @@ def citation_changes(record: dict, existing: dict) -> list[str]:
     return [field for field in CITATION_FIELDS if record.get(field) != existing.get(field)]
 
 
+# Fields an annotation run writes onto a word. `urichol` travels with the rest:
+# it is authored the same way, and losing it is the same data loss (#176).
+WORD_ANNOTATION_FIELDS = ("root", "urichol", "etymology", "gloss")
+
+
+def record_words(record: dict) -> list[dict]:
+    return [word for line in record.get("lines", []) for word in line.get("words", [])]
+
+
+def carries_annotation(word: dict) -> bool:
+    return any(word.get(field) for field in WORD_ANNOTATION_FIELDS)
+
+
+def merge_word_annotations(record: dict, existing: dict) -> None:
+    """Copy word annotations forward by surface form, not by position.
+
+    A source-text correction can insert, drop or rewrite words, so a positional
+    `zip` cannot be trusted — but discarding the verse's annotations because the
+    counts differ destroys values that are still correct for the words that did
+    not move (#176). Match on the word's own text, consuming repeats in order so
+    the second identical form takes the second annotation, and keep anything
+    that found no match in `etymologyStale` instead of erasing it.
+
+    The parked entries are candidates too, so a word that comes back to the
+    verse re-absorbs the annotation parked for it instead of leaving a second
+    copy behind. Matching and parking are computed in one pass: whatever is
+    still unmatched is the new side field, and an empty queue clears the flag.
+
+    Annotations cannot be re-derived from `raw/`, so they are only ever moved:
+    a re-run may leave a word unannotated, never un-annotate one.
+    """
+    new_words = record_words(record)
+    old_words = record_words(existing)
+    previous_stale = [dict(entry) for entry in (existing.get("etymologyStale") or [])]
+    meta = dict(existing.get("etymologyMeta") or {})
+    unmatched: list[dict] = []
+
+    same_forms = [word.get("form") for word in new_words] == [
+        word.get("form") for word in old_words
+    ]
+    if same_forms and not previous_stale:
+        # Same words in the same order and nothing parked: position is exact, so
+        # keep the old behaviour and the old provenance untouched.
+        for new_word, old_word in zip(new_words, old_words):
+            for field in WORD_ANNOTATION_FIELDS:
+                new_word[field] = old_word.get(field)
+    else:
+        # Candidates per surface form, best first: a word that is already
+        # annotated in place, then a parked annotation of the same form, then a
+        # word with nothing to carry.
+        by_form: dict[str, dict[str, list[dict]]] = defaultdict(
+            lambda: {"annotated": [], "bare": [], "parked": []}
+        )
+        for old_word in old_words:
+            slot = by_form[old_word.get("form")]
+            slot["annotated" if carries_annotation(old_word) else "bare"].append(old_word)
+        for entry in previous_stale:
+            by_form[entry.get("form")]["parked"].append(entry)
+
+        for new_word in new_words:
+            slot = by_form.get(new_word.get("form"))
+            if slot is None:
+                continue
+            if slot["annotated"]:
+                source = slot["annotated"].pop(0)
+                for field in WORD_ANNOTATION_FIELDS:
+                    new_word[field] = source.get(field)
+                # A fresh annotation of this word supersedes the parked copy,
+                # so it is consumed rather than left behind as a duplicate; only
+                # the fields the fresh run left empty are taken from it.
+                if slot["parked"]:
+                    superseded = slot["parked"].pop(0)
+                    for field in WORD_ANNOTATION_FIELDS:
+                        if not new_word.get(field):
+                            new_word[field] = superseded.get(field)
+            elif slot["parked"]:
+                source = slot["parked"].pop(0)
+                for field in WORD_ANNOTATION_FIELDS:
+                    new_word[field] = source.get(field)
+            elif slot["bare"]:
+                source = slot["bare"].pop(0)
+                for field in WORD_ANNOTATION_FIELDS:
+                    new_word[field] = source.get(field)
+
+        # Only words that actually carry an annotation are worth preserving (and
+        # worth a human's time); the rest are nulls with nothing to lose.
+        unmatched = [
+            word
+            for slot in by_form.values()
+            for word in slot["parked"] + slot["annotated"]
+            if carries_annotation(word)
+        ]
+        if not same_forms:
+            # The run that produced this provenance annotated an earlier text.
+            meta["stale"] = True
+
+    if meta:
+        record["etymologyMeta"] = meta
+
+    # The side field and the flag describe what is still out of place, so they
+    # are rewritten from this run's leftovers: an empty queue clears both, which
+    # is how a returning word or a fresh annotation closes the review.
+    if unmatched:
+        record["etymologyStale"] = unmatched
+        record["annotationsNeedReview"] = True
+
+
 def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     """Carry forward what raw/ never contains, so a rebuild cannot erase it.
 
@@ -157,18 +265,11 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
         # A revoked sign-off stays revoked until a human clears the flag.
         record["needs_review"] = True
 
-    # Word-level etymology only merges positionally when the word count still
-    # matches what was last annotated. A source-text
-    # correction that changes the word count invalidates that mapping, so
-    # etymology is left null for that verse rather than mis-applied.
-    if existing.get("etymologyMeta"):
-        new_words = [w for line in record.get("lines", []) for w in line.get("words", [])]
-        old_words = [w for line in existing.get("lines", []) for w in line.get("words", [])]
-        if len(new_words) == len(old_words):
-            for new_word, old_word in zip(new_words, old_words):
-                for field in ("root", "urichol", "etymology", "gloss"):
-                    new_word[field] = old_word.get(field)
-            record["etymologyMeta"] = existing["etymologyMeta"]
+    # Word-level annotations are matched by surface form, never by position: a
+    # source-text correction that changes the word list moves annotations with
+    # the words that survived and parks the rest in `etymologyStale` (#176).
+    if existing.get("etymologyMeta") or existing.get("etymologyStale"):
+        merge_word_annotations(record, existing)
 
     return record
 
@@ -222,6 +323,8 @@ def build_datapackage(poem: dict, records: list[dict]) -> dict:
                         {"name": "english",     "type": "string", "description": "English translation; null until generated"},
                         {"name": "verified",    "type": "boolean"},
                         {"name": "needs_review", "type": "boolean", "description": "A scholar sign-off was revoked by a source-text or citation change; re-review required"},
+                        {"name": "annotationsNeedReview", "type": "boolean", "description": "Word annotations had to be preserved out of place after a source-text change; re-review recommended"},
+                        {"name": "etymologyStale", "type": "array", "description": "Old word annotations that no longer match any word in this verse, kept instead of erased"},
                         *extra_fields,
                     ]
                 },

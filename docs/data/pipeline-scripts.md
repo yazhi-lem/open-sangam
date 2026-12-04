@@ -147,7 +147,55 @@ from the normalized file already on disk before overwriting it:
 | `poet` | Kept when the rebuilt record has none. The 10paddu branch of `normalize_record()` sets no `poet` and `raw/` carries none — the idyll names were added to the data directly (#96) — so a rebuild would otherwise erase an attribution it cannot re-derive (#175). A freshly scraped non-anonymous 8thokai name still wins; an anonymous marker counts as "none", so a rebuild never overwrites a name with one. |
 | `verified` | Kept **only while the citation is unchanged**. `verified` signs off one text at one place, so if the fresh `raw/` disagrees with the stored record on `sangamTamil`, `number`, `sectionNumber`, `lineStart` or `lineEnd`, the sign-off is revoked and `needs_review` is set instead. |
 | `needs_review` | Set to `true` when a sign-off is revoked (text or line/verse number changed under it). Sticky: a later run whose text matches again does **not** clear it — only a human does. |
-| `root` / `urichol` / `etymology` / `gloss` (per word), `etymologyMeta` | Kept only if the word count still matches the existing record. A source-text correction that changes word count breaks the positional mapping, so etymology is dropped for that verse — a print line, `N record(s) kept AI-generated content`, tells you when this happened. |
+| `root` / `urichol` / `etymology` / `gloss` (per word), `etymologyMeta` | Matched **by the word's own text**, not by position — see below. |
+
+**Word annotations after a source-text change.** A source correction can insert,
+drop or rewrite words, so a positional copy cannot be trusted. `merge_word_annotations()`
+works from the word's **surface form**:
+
+1. If the word lists are identical in order and text, the old positional copy happens and
+   nothing else changes — this is the normal re-normalize, and it stays byte-for-byte stable.
+2. Otherwise every word whose form still occurs keeps its annotation, consuming repeats in
+   order: the second `சொல்` takes the second stored annotation, never the first one twice.
+   The entries parked in `etymologyStale` are candidates too, so a word that comes back to the
+   verse re-absorbs the annotation waiting for it, and a word that was annotated again
+   supersedes its parked copy (taking only the fields the fresh run left empty).
+3. A word whose form is gone from the verse, and which carried an annotation, is moved to
+   **`etymologyStale`** on the record — a list of the old word entries (`form`, `root`,
+   `urichol`, `etymology`, `gloss`). Nothing is erased.
+4. That record is flagged **`annotationsNeedReview: true`**. This is deliberately *not*
+   `needs_review`, which means a revoked scholar sign-off with its own clearing rules.
+5. `etymologyMeta` is kept and marked `"stale": true`, because the run that produced it
+   annotated an earlier text. provider/model/promptVersion/runId all survive.
+
+The rule the merge follows: **a re-run may leave a word unannotated, but it may never
+un-annotate one.** A word that is new stays `null` — inventing an annotation is worse than
+leaving a gap.
+
+`etymologyStale` and `annotationsNeedReview` describe **what is still out of place**, not
+history: every run recomputes both from the leftovers of one matching pass, so an empty queue
+clears both, and neither clears while something is still parked. `etymologyMeta.stale` is
+independent — it says the provenance predates the current text, so it can be `true` with an
+empty side field and no flag (a pure reorder matches every word, parks nothing, and still
+leaves the run older than the text it annotated).
+
+**Clearing `annotationsNeedReview`.** Same shape as the sign-off queue — read the verse
+against the source, then act on `data/texts/<work>/normalized/<id>.json` (the copy the merge
+reads) and on the combined `data/texts/<work>/<work>.json` (the copy the reader and the
+manifest hash):
+
+- **the words came back to the verse** → nothing to do by hand: the next `normalize_all` run
+  re-attaches each parked annotation by form and clears both keys. Check where it landed, and
+  regenerate the baseline if the count moved;
+- **the change was a real source rewrite** → re-run `python -m ai.extract_etymology` for that
+  verse, then **delete the parked entries** it supersedes. A re-annotation on its own does
+  *not* clear the queue: entries are only dropped when a word that is present in the verse is
+  annotated again, so anything parked for a word the source dropped stays, flag included;
+- **you reviewed the leftovers yourself** → move each one onto the word that came back, then
+  delete `etymologyStale` and clear `annotationsNeedReview` in both files;
+- either way, if the annotation count legitimately drops, **regenerate
+  `data/pipeline/manifest.json` in the same change**, or `--compare` reads the intended drop
+  as a regression (see the manifest section below).
 
 **Clearing `needs_review`.** The flag is how the pipeline hands a record back to
 people. To clear it, re-read the verse against the source, then edit the record:
@@ -182,7 +230,12 @@ human has to find them with:
 
 ```bash
 grep -rl '"needs_review": true' data/texts/*/normalized/ data/texts/*/*.json | sort
+grep -rl '"annotationsNeedReview": true' data/texts/*/normalized/ data/texts/*/*.json | sort
 ```
+
+The second grep is the same stopgap for the **annotation** queue: `annotationsNeedReview`
+also has no command and no reader surface yet, so the flag lives only in the data until
+someone looks for it.
 
 ⚠️ **Gap: this protection covers the `normalize_all.py` path only.** Several
 scrapers rebuild `data/texts/<poem>/normalized/` and the combined file directly
@@ -449,7 +502,9 @@ python -m pipeline.manifest --compare before.json after.json        # guard a ru
 
 `data/pipeline/manifest.json` records what a bad run would quietly shrink: verses
 per poem, total verses, distinct poets, per-poem poet coverage
-(`poetCoveragePerPoem`), scholar sign-offs (`signedOff`), graph
+(`poetCoveragePerPoem`), scholar sign-offs (`signedOff`), word-annotation counts
+(`annotationsPerPoem`: etymology / root / gloss / urichol words per poem, counting both
+`lines[].words` and anything parked in `etymologyStale`), graph
 nodes/edges, the sha256 of the two curated inputs — `data/knowledge/conventions.json`
 and `data/library/poet-aliases.json` — the sha256 of the generated
 `tinai_context.json` and `graph.json`, and the sha256 of every normalized poem
@@ -467,6 +522,8 @@ means the same thing from `backend/python/` as from the repo root.
 - `totalVerses`, `poets`, `graph.nodes` or `graph.edges` drops
 - a poem loses poet attribution (`poetCoveragePerPoem.withPoet`), even when
   `poets` holds — see below
+- a poem loses word annotations (`annotationsPerPoem`) while its verse count holds or grows;
+  a legitimate drop means regenerating the baseline in the same change
 - a poem loses scholar sign-offs (`verified` records)
 - `conventions.json` changes hash (it is curated, not generated)
 - the two files carry different manifest `schema` versions
@@ -509,6 +566,21 @@ are nodes (top 40 by volume) and poet→tiṇai / poet→poem edges. A curated m
 can therefore still trip `graph nodes`/`graph edges` as a hard failure even
 while `poets` warns. Deciding whether to demote those too needs its own change;
 the alias hash is recorded so it can be made without another regeneration.
+
+**`annotationsPerPoem` covers the loss the counts could not see (#176).** A source-text
+change used to discard every `root`/`urichol`/`etymology`/`gloss` in the verse while
+`totalVerses` held — the only signal was a content-hash WARNING that looks identical to an
+editorial improvement. The guard now counts annotated words per poem and fails when one drops
+and the poem's verses held or grew. Growth is normal; a key absent from either manifest — or a
+count absent from a poem's entry — means *unknown*, not zero; and a poem that lost verses is
+already reported as such, so the annotation report is skipped there rather than
+double-counting one cause.
+
+**A legitimate annotation drop is a baseline change.** If a human deliberately removes
+annotations (or re-annotates a verse to a smaller set), regenerate
+`data/pipeline/manifest.json` in the same commit, exactly like a `conventions.json` edit —
+otherwise `--compare` and `test_committed_baseline_matches_the_tree` will fail, which is the
+intended behaviour.
 
 **Refresh the baseline in the same PR** as any corpus change, and any legitimate
 `conventions.json` edit. `tests/test_manifest.py::test_committed_baseline_matches_the_tree`

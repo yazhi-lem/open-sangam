@@ -203,6 +203,10 @@
         "wordsAnnotated": {
           "type": "integer",
           "description": "Word count covered by this run, for a quick sanity check against lines[].words"
+        },
+        "stale": {
+          "type": "boolean",
+          "description": "True when this annotation run predates a change to the verse's word list, so the provenance describes an earlier text. Set by normalizer/normalize_all.py when the words no longer match positionally (#176)."
         }
       }
     },
@@ -329,6 +333,53 @@
       "type": "boolean",
       "description": "True when a stored `verified` sign-off was revoked because raw/ now carries different `sangamTamil` text or a different citation (`number` / `sectionNumber` / `lineStart` / `lineEnd`). A human must re-review the record and clear the flag; until then the reader must treat its AI-drafted fields as drafts. Set by normalizer/normalize_all.py, never by a scrape.",
       "default": false
+    },
+    "annotationsNeedReview": {
+      "type": "boolean",
+      "description": "True when a source-text change forced word annotations to be preserved out of place (`etymologyStale`). Separate from `needs_review`, which means a revoked scholar sign-off: this flag asks someone to re-match or re-run the annotation, it does not invalidate a sign-off. Sticky until a human clears it. Set by normalizer/normalize_all.py, never by a scrape.",
+      "default": false
+    },
+    "etymologyStale": {
+      "type": "array",
+      "description": "Word annotations that no longer match any word in this verse, kept here instead of being erased when the source text changed (#176). Each entry is the old word's entry: the same shape as one item of lines[].words. A re-run may leave a word unannotated, but it may never un-annotate one, so these are moved, not deleted.",
+      "items": {
+        "type": "object",
+        "required": [
+          "form"
+        ],
+        "properties": {
+          "form": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Surface form of the word as it appeared in the text this annotation was written for"
+          },
+          "root": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "urichol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "etymology": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gloss": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "structure": {
       "type": "object",
