@@ -542,8 +542,8 @@ def write_work(
     for path in dropped:
         path.unlink(missing_ok=True)
     if dropped:
-        print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: "
-              f"{", ".join(path.name for path in dropped)}")
+        names = ", ".join(path.name for path in dropped)
+        print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: {names}")
 
     print(
         f"  {work_id:16} records={len(merged):>3} lines={lines:>6} verses={verses:>5} "

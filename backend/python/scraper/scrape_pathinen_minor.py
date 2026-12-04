@@ -467,8 +467,8 @@ def write_package(
     for path in dropped:
         path.unlink(missing_ok=True)
     if dropped:
-        print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: "
-              f"{", ".join(path.name for path in dropped)}")
+        names = ", ".join(path.name for path in dropped)
+        print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: {names}")
 
 
 def main(argv: list[str] | None = None) -> int:

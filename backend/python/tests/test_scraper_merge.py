@@ -349,6 +349,21 @@ def test_writer_refuses_a_bare_orphan_unless_dropping_is_allowed(tree, kind):
 
 
 @pytest.mark.parametrize("kind", KINDS)
+def test_writer_reports_the_bare_orphans_it_drops(tree, kind, capsys):
+    # The report is the only trace of a deliberate drop, and building it is what
+    # used a 3.12-only f-string (#172 review). Exercise it for every writer.
+    write_stored(
+        tree, kind, [stored_record(), fresh_record(record_id="thirukkural_0002")]
+    )
+
+    run_writer(kind, [fresh_record()], allow_orphan_drop=True)
+
+    out = capsys.readouterr().out
+    assert "dropped 1 bare orphan(s) as allowed" in out
+    assert "thirukkural_0002.json" in out
+
+
+@pytest.mark.parametrize("kind", KINDS)
 def test_writer_does_not_hide_a_bare_orphan_from_the_combined_file(tree, kind):
     # Behavioural form of the finding, independent of how the run reacts: either
     # it refuses (safe), or it writes a corpus where normalized/ and the combined
