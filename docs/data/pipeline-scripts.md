@@ -217,7 +217,12 @@ human has to find them with:
 
 ```bash
 grep -rl '"needs_review": true' data/texts/*/normalized/ data/texts/*/*.json | sort
+grep -rl '"annotationsNeedReview": true' data/texts/*/normalized/ data/texts/*/*.json | sort
 ```
+
+The second grep is the same stopgap for the **annotation** queue: `annotationsNeedReview`
+also has no command and no reader surface yet, so the flag lives only in the data until
+someone looks for it.
 
 ⚠️ **Gap: this protection covers the `normalize_all.py` path only.** Several
 scrapers rebuild `data/texts/<poem>/normalized/` and the combined file directly
