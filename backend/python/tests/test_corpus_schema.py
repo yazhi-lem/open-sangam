@@ -173,3 +173,42 @@ def test_line_gap_detected(tmp_path, validator):
     report = vc.Report()
     vc.check_record(path, record, validator, report)
     assert report.line_gaps == {"maduraikanchi_001": 2}
+
+
+def test_etymology_stale_is_part_of_the_contract(validator):
+    # normalize_all keeps annotations it could not re-match here instead of
+    # erasing them (#176), and flags the record for review.
+    record = copy.deepcopy(ANTHOLOGY)
+    record["annotationsNeedReview"] = True
+    record["etymologyStale"] = [
+        {
+            "form": "சொல்",
+            "root": None,
+            "urichol": None,
+            "etymology": "old explanation",
+            "gloss": "old gloss",
+        }
+    ]
+    assert errors(validator, record) == []
+
+    record["annotationsNeedReview"] = "yes"
+    assert errors(validator, record)
+
+
+def test_unknown_field_inside_etymology_stale_rejected(validator):
+    record = copy.deepcopy(ANTHOLOGY)
+    record["etymologyStale"] = [{"form": "சொல்", "meaning": "x"}]
+    assert errors(validator, record)
+
+
+def test_etymology_stale_entry_needs_a_form(validator):
+    record = copy.deepcopy(ANTHOLOGY)
+    record["etymologyStale"] = [{"root": "x"}]
+    assert errors(validator, record)
+
+
+def test_etymology_meta_may_be_marked_stale(validator):
+    # The provenance stays; `stale` says it predates the current word list.
+    record = copy.deepcopy(ANTHOLOGY)
+    record["etymologyMeta"] = {"provider": "openrouter", "runId": "r1", "stale": True}
+    assert errors(validator, record) == []

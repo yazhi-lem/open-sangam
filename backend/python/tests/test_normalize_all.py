@@ -151,21 +151,133 @@ def test_merge_carries_etymology_forward_by_word_position():
     assert merged["etymologyMeta"]["runId"] == "r1"
 
 
-def test_merge_drops_etymology_when_word_count_no_longer_matches():
-    raw = raw_record(sangam="தமிழ் சொல்")
-    record = pipeline.normalize_record(raw, POEM)
-    existing = json.loads(json.dumps(record))
+def record_with_words(*lines: str) -> dict:
+    return pipeline.normalize_record(raw_record(sangam="\n".join(lines)), POEM)
+
+
+def annotate_words(record: dict) -> dict:
+    """Give every word a distinguishable root/etymology/gloss."""
+    for line in record["lines"]:
+        for word in line["words"]:
+            word["root"] = f"root:{word['form']}"
+            word["etymology"] = f"etym:{word['form']}"
+            word["gloss"] = f"gloss:{word['form']}"
+    record["etymologyMeta"] = {"provider": "openrouter", "runId": "r1"}
+    return record
+
+
+def flat(record: dict) -> list[dict]:
+    return [word for line in record["lines"] for word in line["words"]]
+
+
+def annotated_count(record: dict, field: str) -> int:
+    return sum(1 for word in flat(record) if word.get(field))
+
+
+def test_merge_keeps_every_annotation_when_the_words_are_identical():
+    existing = annotate_words(record_with_words("தமிழ் சொல்", "வரி இரண்டு"))
+    record = record_with_words("தமிழ் சொல்", "வரி இரண்டு")
+
+    merged = pipeline.merge_generated_fields(record, json.loads(json.dumps(existing)))
+
+    assert [word["gloss"] for word in flat(merged)] == [
+        "gloss:தமிழ்", "gloss:சொல்", "gloss:வரி", "gloss:இரண்டு"
+    ]
+    assert merged["etymologyMeta"] == {"provider": "openrouter", "runId": "r1"}
+    assert "etymologyStale" not in merged
+    assert "annotationsNeedReview" not in merged
+
+
+def test_merge_keeps_matched_annotations_when_a_line_is_added():
+    existing = annotate_words(record_with_words("தமிழ் சொல்"))
+    record = record_with_words("தமிழ் சொல்", "........................... காணாள்,")
+
+    merged = pipeline.merge_generated_fields(record, json.loads(json.dumps(existing)))
+
+    assert merged["lines"][0]["words"][0]["root"] == "root:தமிழ்"
+    assert merged["lines"][0]["words"][1]["root"] == "root:சொல்"
+    assert merged["lines"][1]["words"][0]["root"] is None  # new word, nothing to copy
+    assert "etymologyStale" not in merged  # nothing failed to match
+    assert "annotationsNeedReview" not in merged
+    # The meta predates the text change, and says so.
+    assert merged["etymologyMeta"]["stale"] is True
+
+
+def test_merge_moves_a_removed_word_annotation_to_the_side_field():
+    existing = annotate_words(record_with_words("தமிழ் சொல்"))
+    record = record_with_words("தமிழ்")
+
+    merged = pipeline.merge_generated_fields(record, json.loads(json.dumps(existing)))
+
+    assert merged["lines"][0]["words"][0]["root"] == "root:தமிழ்"
+    stale = merged["etymologyStale"]
+    assert len(stale) == 1
+    assert stale[0]["form"] == "சொல்"
+    assert stale[0]["root"] == "root:சொல்"
+    assert stale[0]["gloss"] == "gloss:சொல்"
+    assert merged["annotationsNeedReview"] is True
+    assert "needs_review" not in merged  # that flag means a revoked sign-off
+
+
+def test_merge_matches_repeated_words_in_order():
+    existing = record_with_words("சொல் சொல்")
+    existing["lines"][0]["words"][0]["gloss"] = "first"
+    existing["lines"][0]["words"][1]["gloss"] = "second"
+    existing["etymologyMeta"] = {"provider": "openrouter", "runId": "r1"}
+
+    record = record_with_words("சொல் சொல் சொல்")
+    merged = pipeline.merge_generated_fields(record, json.loads(json.dumps(existing)))
+
+    assert [word["gloss"] for word in flat(merged)] == ["first", "second", None]
+    assert "etymologyStale" not in merged
+
+
+def test_merge_keeps_fully_different_text_in_the_side_field():
+    existing = annotate_words(record_with_words("பழைய சொல்"))
+    record = record_with_words("முற்றிலும் வேறு")
+
+    merged = pipeline.merge_generated_fields(record, json.loads(json.dumps(existing)))
+
+    assert all(word["root"] is None for word in flat(merged))
+    assert [entry["form"] for entry in merged["etymologyStale"]] == ["பழைய", "சொல்"]
+    assert merged["annotationsNeedReview"] is True
+
+
+def test_merge_keeps_the_side_field_and_flag_on_a_repeat_run():
+    # Run 1 preserved an annotation out of place. Run 2 sees the run-1 output as
+    # `existing`; the side field is on disk and nothing in raw/ can rebuild it.
+    existing = annotate_words(record_with_words("தமிழ் சொல்"))
+    first = pipeline.merge_generated_fields(
+        record_with_words("தமிழ்"), json.loads(json.dumps(existing))
+    )
+
+    second = pipeline.merge_generated_fields(
+        record_with_words("தமிழ்"), json.loads(json.dumps(first))
+    )
+
+    assert second["etymologyStale"] == first["etymologyStale"]
+    assert second["annotationsNeedReview"] is True
+    assert second["etymologyMeta"]["stale"] is True
+
+
+def test_merge_keeps_annotations_when_a_word_is_inserted_mid_verse():
+    # Positional merging cannot survive an insertion — the whole point of #176 is
+    # that the old answer (throw the verse's annotations away) destroyed data.
+    existing = pipeline.normalize_record(raw_record(sangam="தமிழ் சொல்"), POEM)
+    existing = json.loads(json.dumps(existing))
     existing["etymologyMeta"] = {"provider": "openrouter", "runId": "r1"}
     existing["lines"][0]["words"][0]["root"] = "தமிழ்-root"
+    existing["lines"][0]["words"][1]["root"] = "சொல்-root"
 
-    # raw/ now has an extra word — a source-text correction — so the old
-    # per-word annotations no longer line up positionally.
     new_raw = raw_record(sangam="தமிழ் புதிய சொல்")
     new_record = pipeline.normalize_record(new_raw, POEM)
 
     merged = pipeline.merge_generated_fields(new_record, existing)
-    assert "etymologyMeta" not in merged
-    assert all(w["root"] is None for w in merged["lines"][0]["words"])
+    assert [w["root"] for w in merged["lines"][0]["words"]] == [
+        "தமிழ்-root", None, "சொல்-root"
+    ]
+    assert merged["etymologyMeta"]["runId"] == "r1"
+    assert "etymologyStale" not in merged  # every old word found its match
 
 
 # --------------------------------------------------------------------------- #
@@ -212,6 +324,15 @@ def test_renormalize_preserves_english_and_etymology_on_disk(corpus):
     assert combined[0]["english"] == "A draft translation."
 
 
+def test_datapackage_declares_the_annotation_review_fields():
+    records = [pipeline.normalize_record(raw_section(), PADDU)]
+    schema = pipeline.build_datapackage(PADDU, records)["resources"][0]["schema"]
+    fields = [field["name"] for field in schema["fields"]]
+
+    assert "etymologyStale" in fields
+    assert "annotationsNeedReview" in fields
+
+
 def test_renormalize_keeps_the_poet_on_every_10paddu_record(corpus):
     # Replays the #175 dry run: 18 idyll sections, a poet added to the data by
     # #96, then one re-normalize from raw/ — which carries no poet at all.
@@ -234,3 +355,91 @@ def test_renormalize_keeps_the_poet_on_every_10paddu_record(corpus):
     )
     assert len(combined) == 18
     assert [record.get("poet") for record in combined] == ["நப்பூதனார்"] * 18
+
+
+# --------------------------------------------------------------------------- #
+# Replay of #176 on the four records that lost every annotation
+# --------------------------------------------------------------------------- #
+
+# What the source text gained upstream: a trailing line, and (in _15) a
+# rewritten first line. Either alone makes the word list differ, which is the
+# condition that used to discard the whole verse's annotations.
+UPSTREAM_LINE = "........................... காணாள், துயர் உழந்து,"
+ISSUE_176 = ("mullaippattu_11", "mullaippattu_14", "mullaippattu_15", "mullaippattu_16")
+
+
+def test_replay_issue_176_keeps_the_annotation_totals(tmp_path, monkeypatch):
+    real_texts = pipeline.DATA_BASE
+    stored = {
+        record["id"]: record
+        for record in json.loads(
+            (real_texts / "mullaippattu" / "mullaippattu.json").read_text(encoding="utf-8")
+        )
+    }
+
+    def counts(record: dict) -> dict[str, int]:
+        return {field: annotated_count(record, field) for field in ("etymology", "root", "gloss")}
+
+    before = {rid: counts(stored[rid]) for rid in ISSUE_176}
+    # The numbers measured in #176 before the loss.
+    assert before == {
+        "mullaippattu_11": {"etymology": 20, "root": 9, "gloss": 20},
+        "mullaippattu_14": {"etymology": 17, "root": 7, "gloss": 17},
+        "mullaippattu_15": {"etymology": 41, "root": 28, "gloss": 41},
+        "mullaippattu_16": {"etymology": 14, "root": 10, "gloss": 15},
+    }
+
+    texts = tmp_path / "texts"
+    raw_dir = texts / "mullaippattu" / "raw"
+    norm_dir = texts / "mullaippattu" / "normalized"
+    raw_dir.mkdir(parents=True)
+    norm_dir.mkdir(parents=True)
+
+    for rid in ISSUE_176:
+        record = stored[rid]
+        (norm_dir / f"{rid}.json").write_text(
+            json.dumps(record, ensure_ascii=False), encoding="utf-8"
+        )
+        lines = record["sangamTamil"].split("\n") + [UPSTREAM_LINE]
+        if rid == "mullaippattu_15":
+            lines[0] = UPSTREAM_LINE  # the upstream rewrite of that line
+        raw = {
+            "id": rid,
+            "poem": "mullaippattu",
+            "sectionNumber": record["sectionNumber"],
+            "title": record["title"],
+            "lineStart": record["lineStart"],
+            "lineEnd": record["lineEnd"],
+            "tinai": record["tinai"],
+            "sangamTamil": "\n".join(lines),
+            "urai": record["urai"],
+            "source": record["source"],
+            "verified": record["verified"],
+        }
+        (raw_dir / f"section_{record['sectionNumber']:02d}.json").write_text(
+            json.dumps(raw, ensure_ascii=False), encoding="utf-8"
+        )
+
+    monkeypatch.setattr(pipeline, "DATA_BASE", texts)
+    pipeline.normalize_poem(PADDU)
+
+    combined = {
+        record["id"]: record
+        for record in json.loads(
+            (texts / "mullaippattu" / "mullaippattu.json").read_text(encoding="utf-8")
+        )
+    }
+
+    for rid in ISSUE_176:
+        record = combined[rid]
+        stale = record.get("etymologyStale") or []
+        for field in ("etymology", "root", "gloss"):
+            kept = annotated_count(record, field) + sum(1 for entry in stale if entry.get(field))
+            assert kept == before[rid][field], f"{rid}: {field} {before[rid][field]} -> {kept}"
+        # The provenance survives too, marked as predating this text.
+        assert record["etymologyMeta"]["stale"] is True
+
+    fifteen = combined["mullaippattu_15"]
+    assert fifteen["annotationsNeedReview"] is True
+    assert fifteen["etymologyStale"]  # first-line annotations kept out of place
+    assert "needs_review" not in fifteen or fifteen["needs_review"] is False
