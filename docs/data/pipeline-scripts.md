@@ -157,6 +157,9 @@ works from the word's **surface form**:
    nothing else changes — this is the normal re-normalize, and it stays byte-for-byte stable.
 2. Otherwise every word whose form still occurs keeps its annotation, consuming repeats in
    order: the second `சொல்` takes the second stored annotation, never the first one twice.
+   The entries parked in `etymologyStale` are candidates too, so a word that comes back to the
+   verse re-absorbs the annotation waiting for it, and a word that was annotated again
+   supersedes its parked copy (taking only the fields the fresh run left empty).
 3. A word whose form is gone from the verse, and which carried an annotation, is moved to
    **`etymologyStale`** on the record — a list of the old word entries (`form`, `root`,
    `urichol`, `etymology`, `gloss`). Nothing is erased.
@@ -169,17 +172,27 @@ The rule the merge follows: **a re-run may leave a word unannotated, but it may 
 un-annotate one.** A word that is new stays `null` — inventing an annotation is worse than
 leaving a gap.
 
-Both `etymologyStale` and `annotationsNeedReview` are **sticky**: they live on disk, `raw/`
-cannot rebuild them, so a later run carries them forward instead of quietly clearing them.
+`etymologyStale` and `annotationsNeedReview` describe **what is still out of place**, not
+history: every run recomputes both from the leftovers of one matching pass, so an empty queue
+clears both, and neither clears while something is still parked. `etymologyMeta.stale` is
+independent — it says the provenance predates the current text, so it can be `true` with an
+empty side field and no flag (a pure reorder matches every word, parks nothing, and still
+leaves the run older than the text it annotated).
 
 **Clearing `annotationsNeedReview`.** Same shape as the sign-off queue — read the verse
-against the source, then edit the record in **both** `data/texts/<work>/normalized/<id>.json`
-and `data/texts/<work>/<work>.json`:
+against the source, then act on `data/texts/<work>/normalized/<id>.json` (the copy the merge
+reads) and on the combined `data/texts/<work>/<work>.json` (the copy the reader and the
+manifest hash):
 
-- the side entries apply to words that are back in the verse → move them onto those words'
-  `root`/`etymology`/`gloss`, delete `etymologyStale`, clear the flag;
-- the change was a real source rewrite → drop the side entries you have reviewed and clear the
-  flag, or re-annotate that verse with `python -m ai.extract_etymology`;
+- **the words came back to the verse** → nothing to do by hand: the next `normalize_all` run
+  re-attaches each parked annotation by form and clears both keys. Check where it landed, and
+  regenerate the baseline if the count moved;
+- **the change was a real source rewrite** → re-run `python -m ai.extract_etymology` for that
+  verse, then **delete the parked entries** it supersedes. A re-annotation on its own does
+  *not* clear the queue: entries are only dropped when a word that is present in the verse is
+  annotated again, so anything parked for a word the source dropped stays, flag included;
+- **you reviewed the leftovers yourself** → move each one onto the word that came back, then
+  delete `etymologyStale` and clear `annotationsNeedReview` in both files;
 - either way, if the annotation count legitimately drops, **regenerate
   `data/pipeline/manifest.json` in the same change**, or `--compare` reads the intended drop
   as a regression (see the manifest section below).
@@ -490,7 +503,7 @@ python -m pipeline.manifest --compare before.json after.json        # guard a ru
 `data/pipeline/manifest.json` records what a bad run would quietly shrink: verses
 per poem, total verses, distinct poets, per-poem poet coverage
 (`poetCoveragePerPoem`), scholar sign-offs (`signedOff`), word-annotation counts
-(`annotationsPerPoem`: etymology / root / gloss words per poem, counting both
+(`annotationsPerPoem`: etymology / root / gloss / urichol words per poem, counting both
 `lines[].words` and anything parked in `etymologyStale`), graph
 nodes/edges, the sha256 of the two curated inputs — `data/knowledge/conventions.json`
 and `data/library/poet-aliases.json` — the sha256 of the generated
@@ -558,9 +571,10 @@ the alias hash is recorded so it can be made without another regeneration.
 change used to discard every `root`/`urichol`/`etymology`/`gloss` in the verse while
 `totalVerses` held — the only signal was a content-hash WARNING that looks identical to an
 editorial improvement. The guard now counts annotated words per poem and fails when one drops
-and the poem's verses held or grew. Growth is normal; a key absent from either manifest means
-*unknown*, not zero; and a poem that lost verses is already reported as such, so the
-annotation report is skipped there rather than double-counting one cause.
+and the poem's verses held or grew. Growth is normal; a key absent from either manifest — or a
+count absent from a poem's entry — means *unknown*, not zero; and a poem that lost verses is
+already reported as such, so the annotation report is skipped there rather than
+double-counting one cause.
 
 **A legitimate annotation drop is a baseline change.** If a human deliberately removes
 annotations (or re-annotates a verse to a smaller set), regenerate
