@@ -444,7 +444,7 @@ def write_work(work: str, records: list[dict], allow_orphan_drop: bool = False) 
     norm_dir.mkdir(parents=True, exist_ok=True)
 
     merged = corpus_write.merge_existing(norm_dir, records)
-    kept, dropped = corpus_write.preflight(
+    dropped = corpus_write.preflight(
         norm_dir, merged, allow_orphan_drop=allow_orphan_drop
     )
 
@@ -495,8 +495,9 @@ def write_work(work: str, records: list[dict], allow_orphan_drop: bool = False) 
 
     for path in dropped:
         path.unlink(missing_ok=True)
-    for path in kept:
-        print(f"  · kept orphan {path.name} (no curated data; --allow-orphan-drop deletes it)")
+    if dropped:
+        print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: "
+              f"{", ".join(path.name for path in dropped)}")
     print(f"  ✓ {work}: {len(merged)} records → normalized/ + {work}.json")
 
 
@@ -506,7 +507,7 @@ def main() -> int:
     parser.add_argument(
         "--allow-orphan-drop",
         action="store_true",
-        help="delete stored records with no curated data that the scrape no longer produces",
+        help="delete stored records the scrape no longer produces (bare ones only); without it the run refuses",
     )
     args = parser.parse_args()
 

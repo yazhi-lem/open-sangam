@@ -432,7 +432,7 @@ def write_package(
     norm.mkdir(parents=True, exist_ok=True)
 
     merged = corpus_write.merge_existing(norm, records)
-    kept, dropped = corpus_write.preflight(
+    dropped = corpus_write.preflight(
         norm, merged, allow_orphan_drop=allow_orphan_drop
     )
 
@@ -466,8 +466,9 @@ def write_package(
 
     for path in dropped:
         path.unlink(missing_ok=True)
-    for path in kept:
-        print(f"  · kept orphan {path.name} (no curated data; --allow-orphan-drop deletes it)")
+    if dropped:
+        print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: "
+              f"{", ".join(path.name for path in dropped)}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -477,7 +478,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--allow-orphan-drop",
         action="store_true",
-        help="delete stored records with no curated data that the parse no longer produces",
+        help="delete stored records the scrape no longer produces (bare ones only); without it the run refuses",
     )
     args = ap.parse_args(argv)
 

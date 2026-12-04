@@ -8,10 +8,13 @@ three the same three rules:
 
 1. **merge** — the stored record is carried into the fresh one through
    `merge_generated_fields()`, so nothing curated is re-derived or dropped;
-2. **preflight** — a stored record that would disappear (an orphan) while it
-   still carries curated data refuses the run; the run writes nothing. Bare
-   orphans are only deleted when the caller explicitly allows it, and a record
-   that cannot be parsed aborts the run instead of being overwritten;
+2. **preflight** — a stored record that would disappear (an orphan) refuses the
+   run, and the run writes nothing: always when it still carries curated data,
+   and by default when it carries none. `--allow-orphan-drop` is the operator
+   saying they have reviewed a bare orphan, and only then is it deleted — the
+   alternative is worse, because a file left in `normalized/` while the combined
+   file stops listing it hides a record from every reader. A record that cannot
+   be parsed aborts the run instead of being overwritten;
 3. **atomic write** — every output is staged to a temp file, then replaced, so
    a failed write leaves the corpus exactly as it was.
 
@@ -91,6 +94,28 @@ class RollbackError(CorpusWriteError):
         self.backups = backups
 
 
+class BareOrphanError(CorpusWriteError):
+    """Stored records with nothing curated inside would disappear from the corpus.
+
+    Refused by default because there is no safe half-state: keeping the files
+    while the combined file drops them hides records from the reader and the
+    manifest, and deleting them without review is still a deletion. The message
+    names both routes out — review them and pass `--allow-orphan-drop`, or
+    resolve them by hand.
+    """
+
+    def __init__(self, orphans: list[Path]) -> None:
+        names = ", ".join(path.name for path in orphans)
+        super().__init__(
+            f"refusing to rebuild: {len(orphans)} stored record(s) are no longer in the "
+            f"scrape: {names}. Keeping them would hide them from the combined corpus, and "
+            "deleting them is a deletion. Review them, then re-run with "
+            "--allow-orphan-drop (bare records only), or resolve them by hand; nothing "
+            "was written."
+        )
+        self.orphans = orphans
+
+
 class CuratedOrphanError(CorpusWriteError):
     """Stored records would disappear from the corpus while they carry curated data."""
 
@@ -140,15 +165,19 @@ def carries_curated_data(record: dict) -> bool:
 
 def preflight(
     norm_dir: Path, records: list[dict], *, allow_orphan_drop: bool = False
-) -> tuple[list[Path], list[Path]]:
+) -> list[Path]:
     """Decide what may happen to stored records the scrape no longer produces.
 
-    Returns `(kept, dropped)`: bare orphans (nothing curated inside) that the
-    caller should keep, and the ones it may delete. Raises `CuratedOrphanError`
-    when any orphan carries curated data, whatever `allow_orphan_drop` says.
+    Returns the bare orphans to delete (empty unless the caller passed
+    `allow_orphan_drop`). Raises `CuratedOrphanError` when any orphan carries
+    curated data — whatever `allow_orphan_drop` says — and `BareOrphanError`
+    when bare orphans exist and the operator has not allowed dropping them.
+
+    There is no "kept orphan" answer: a file left in `normalized/` while the
+    combined file stops listing it is a record hidden from every reader.
     """
     if not norm_dir.exists():
-        return [], []
+        return []
 
     keep = {record["id"] for record in records}
     curated: list[Path] = []
@@ -164,7 +193,9 @@ def preflight(
 
     if curated:
         raise CuratedOrphanError(curated)
-    return ([], bare) if allow_orphan_drop else (bare, [])
+    if bare and not allow_orphan_drop:
+        raise BareOrphanError(bare)
+    return bare
 
 
 def _newline_for(original: bytes | None) -> str:
