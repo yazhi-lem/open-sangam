@@ -1,0 +1,95 @@
+{
+  "note": "Curated வடமொழி (Sanskrit) loans and their native Tamil replacements. Read by verify_tamil_purity() in agents/avai/citation_validator.py (#156 B2/B4). Seeds: the tamil-tani-tamil substitution table in yazhi-skills; every entry needs a native-speaker sign-off before #156 can close, so reviewed_by stays null until then. Do not add a word this project does not write in user-facing Tamil.",
+  "entries": [
+    {
+      "term": "தர்மம்",
+      "replacement": "அறம்",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "யுத்தம்",
+      "replacement": "போர்",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "சந்தோஷம்",
+      "replacement": "மகிழ்ச்சி",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "சுதந்திரம்",
+      "replacement": "விடுதலை",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "சமாதானம்",
+      "replacement": "அமைதி",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "பிரச்சனை",
+      "replacement": "சிக்கல்",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "பிரச்சினை",
+      "replacement": "சிக்கல்",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "தைரியம்",
+      "replacement": "துணிவு",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "தேசம்",
+      "replacement": "நாடு",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "உபயோகம்",
+      "replacement": "பயன்பாடு",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "ஜனம்",
+      "replacement": "மக்கள்",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "ராஜா",
+      "replacement": "அரசன்",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "ஷரீரம்",
+      "replacement": "உடல்",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "ஸ்தலம்",
+      "replacement": "இடம்",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    },
+    {
+      "term": "ஹாஸ்பிடல்",
+      "replacement": "மருத்துவமனை",
+      "source": "tamil-tani-tamil",
+      "reviewed_by": null
+    }
+  ]
+}

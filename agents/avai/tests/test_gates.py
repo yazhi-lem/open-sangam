@@ -5,7 +5,7 @@ The gate is deterministic and consumes an already-validated PulavarAnswer.
 
 from avai.gates import aram_gate, porul_gate
 from avai.harness import MuppalGate
-from avai.output_contract import attach_mupporul
+from avai.output_contract import attach_mupporul, run_muppal_harness
 from avai.schemas import (
     MudhalPorul,
     PulavarAnswer,
@@ -97,6 +97,25 @@ def test_score_is_fraction_of_checks_passed():
 def test_loan_terms_can_be_disabled():
     result = aram_gate(_answer(text="இந்த தர்மம் தலைவியின் ஏக்கம்."), loan_terms={})
     assert "tamil_pure" not in result.evidence.get("failed_checks", [])
+
+
+def test_purity_failure_is_flagged_and_never_rewritten():
+    # B3: flag, never rewrite. The gate names the offending word and leaves the
+    # answer text exactly as the model produced it.
+    original = "இந்த ஜனம் தலைவியின் ஏக்கம்."
+    answer = _answer(text=original, citations=[_citation()])
+    result = aram_gate(answer)
+    assert result.passed is False
+    assert result.evidence["impure_terms"] == ["ஜனம்"]
+    assert answer.answer_text == original
+
+
+def test_impure_answer_fails_the_harness_on_the_flag_alone():
+    answer = _answer(text="இந்த தர்மம் தலைவியின் ஏக்கம்.", citations=[_citation()])
+    harness = run_muppal_harness(answer)
+    assert harness.aram.passed is False
+    assert harness.aram.evidence["impure_terms"] == ["தர்மம்"]
+    assert harness.overall is False
 
 
 # --------------------------------------------------------------------------- #

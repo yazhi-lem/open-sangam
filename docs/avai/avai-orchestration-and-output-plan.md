@@ -79,21 +79,33 @@ runs the §7 harness, so `adk web` cannot bypass the gate.
 
 ## 5. Track B — தனித்தமிழ் output
 
+Status 2026-12-03: B1 and B3 are implemented, B2 was already. B4 has a seed list
+with per-entry review status; it stays open until a native speaker signs every
+entry (#156).
+
 **B1. Strengthen the instruction.** Extend `PURE_TAMIL_RULE` with the three markers
-from the `tamil-tani-tamil` skill: no Grantha letters (ஜ ஶ ஷ ஹ, க்ஷ), no Sanskrit
+from the `tamil-tani-tamil` skill: no Grantha letters (ஜ ஶ ஷ ஸ ஹ, க்ஷ), no Sanskrit
 abstract noun when a native word exists, no Latin script except verified verse IDs.
-Brand and pulavar names stay.
+Brand and pulavar names stay. The letter set must equal `GRANTHA_LETTERS` in
+`citation_validator.py`, and `test_prompts.py` fails if the two drift.
 
 **B2. Add a Python purity gate.** `verify_tamil_purity(text) -> PurityReport` in
 `citation_validator.py`: scan Grantha code points and a curated loan list, return
-offending spans with their offsets. Deterministic; no model.
+offending spans with their offsets. Deterministic; no model. Every span is a whole
+Tamil word, and loans are matched on their -ம்-less stem so `தர்மத்தை` is caught,
+not just `தர்மம்`.
 
-**B3. Pick the failure mode.** One rewrite pass naming the offending spans, or return
-`impure_terms` for the caller to decide. Choose once, make it explicit.
+**B3. Pick the failure mode — chosen: flag, never rewrite.** The gate reports the
+offending words in `evidence["impure_terms"]` and leaves the answer text untouched;
+the door turns the failing gate into a `harness_rejected` abstention. No second model
+pass, because a rewrite is another generation that can fabricate. Implemented in
+`gates.py` `aram_gate`, tested in `tests/test_gates.py`.
 
-**B4. Curate the loan list.** Seed from `translate/glossary.json` and the
-`tamil-tani-tamil` substitution table. Every entry needs a native replacement and a
-native-speaker sign-off before it ships.
+**B4. Curate the loan list.** The list lives in `data/knowledge/loan_terms.json`, one
+entry per word with `term`, `replacement`, `source` and `reviewed_by`. Seeded from the
+`tamil-tani-tamil` substitution table. Every entry needs a native-speaker sign-off
+before #156 closes, so `reviewed_by` is null throughout today; `reviewed_by` is
+present (not omitted) so the sign-off shows up in the diff one word at a time.
 
 ## 6. Track C — முப்பொருள் data and schema
 

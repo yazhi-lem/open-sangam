@@ -3,7 +3,7 @@
 Status: current
 Owner: open-sangam maintainers
 Scope: the சங்க அவை agent council served by `POST /avai/ask` and the ADK path (`adk run` / `adk web`). The reader, library, and corpus pipeline are out of scope.
-Verified: 2026-12-01 against `main@c4928af2`
+Verified: 2026-12-03 against `main@623dd679` plus the #156 Track B changes
 
 Download: [avai-readiness.pdf](avai-readiness.pdf)
 
@@ -21,16 +21,16 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 | Citation contract | ✅ | `PulavarCitationValidator` rejects fabricated, mismatched, and unsupported claims and abstains explicitly |
 | Track D harness | ✅ code | அறம், பொருள், இன்பம் gates; `muppal.overall`; both doors enforce |
 | Track C data | ✅ code, ⚠️ source | All five tiṇai have `mudhalporul`, `karupporul` (13 categories), and `uripporul`; source is a secondary Tamil page, not yet a Tolkappiyam edition |
-| Track B purity | 🔶 partial | `verify_tamil_purity` and the அறம் purity check exist; instruction and curated loan list are not final |
+| Track B purity | 🔶 partial | `PURE_TAMIL_RULE` states the three தனித்தமிழ் markers, `verify_tamil_purity` flags Grantha letters and curated loans, and the அறம் gate flags rather than rewrites; the curated list still needs native sign-off |
 | Corpus | ✅ | 6,167 verses / 39 works; graph: 279 nodes, 1,358 edges |
 | Operations | 🔶 partial | Health/readiness/capabilities/metrics, CORS, optional auth, rate limiter, request trace ids |
-| Verification | ✅ | 325 tests pass; live `adk run` and `adk web` Dev UI + `/run_sse` smoke; CI green |
+| Verification | ✅ | 316 tests pass; live `adk run` and `adk web` Dev UI + `/run_sse` smoke; CI green |
 
 ## What is not ready
 
 | Gap | Why it blocks completion | Issue |
 |---|---|---|
-| B1/B4 — Tamil purity instruction and curated loan list | The Python gate exists, but the prompt does not state the Grantha/loan rules and the loan list has no native-speaker sign-off | #156 |
+| B4 — curated loan list review | The list in `data/knowledge/loan_terms.json` is seeded and enforced, but every `reviewed_by` is still null; no native speaker has signed an entry | #156 |
 | Tamil gate reasons | Gate `reasons` are empty; evidence is machine-readable, but the Track D acceptance asks for user-facing Tamil reasons naming the span/element | #157 |
 | C1 source quality | Data is transcribed from a secondary blog; Tolkappiyam sutra numbers and native Tamil data review are missing | #155 |
 | Frontend de-duplication | The frontend still carries its own routing table and does not read `/avai/capabilities`; it also does not render `muppal`/`mupporul` | #158 |
@@ -45,7 +45,7 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 | Track | Code | Remaining |
 |---|---|---|
 | A — orchestration | 4/4 | none |
-| B — தனித்தமிழ் | B2 done; B3 behaviour chosen | B1 instruction, B4 loan curation, native review |
+| B — தனித்தமிழ் | B1–B3 done | B4 loan curation and native review |
 | C — முப்பொருள் | C1–C4 code done | primary-source mapping and native review |
 | D — முப்பால் | D1–D5 code done | Tamil reasons and acceptance eval |
 | E — frontend | 0/4 | router de-duplication, capabilities, Tamil strings, `muppal` UI |
@@ -56,7 +56,10 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 ## What must happen to call Avai complete
 
 1. **Data review (2–3 d + review).** Map each `mudhalporul`/`uripporul` value to a Tolkappiyam sutra, attach the exact line, and get a native Tamil reviewer sign-off. Update #155.
-2. **Tamil output (3–4 d + review).** Implement B1 instruction markers, B3 failure wording, and B4 loan-list curation; ban Grantha letters and unreviewed Sanskrit loans in user-facing output. Update #156.
+2. **Tamil output (2–3 d + review).** Every entry of `data/knowledge/loan_terms.json`
+   still has `reviewed_by: null`: a native Tamil speaker must confirm each
+   replacement, and any entry that fails review comes out of the list. Then confirm
+   zero Grantha letters in shipped answers. Update #156.
 3. **Harness acceptance (1–2 d).** Fill user-facing Tamil `reasons` for each gate, then run the gold set and red-team set until `harness.overall` is true/false as expected. Update #157.
 4. **Formal evals (1–2 d).** Add a structured `adk eval` evalset for routing, citations, abstention, purity, and `mupporul`.
 5. **Frontend (1.5 d + review).** Drop the duplicate JS router, read `/avai/capabilities`, and render `muppal` + `mupporul`. Update #158.
