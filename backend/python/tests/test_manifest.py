@@ -835,3 +835,24 @@ def test_compare_does_not_report_annotations_when_the_verses_dropped_too(corpus)
     problems = m.compare_manifests(before, after)
     assert any("verses" in problem for problem in problems)
     assert not any("lost word annotations" in problem for problem in problems)
+
+
+def test_manifest_counts_parked_annotations_as_present(corpus):
+    # A re-normalize that could not place an annotation moves it to
+    # `etymologyStale` instead of erasing it. Counting only lines[].words would
+    # make that safe preservation look like the loss it exists to prevent.
+    path = corpus["texts"] / "natrinai" / "natrinai.json"
+    write_annotations(path, etymology=2)
+    before = manifest_for(corpus)
+    assert before["annotationsPerPoem"]["natrinai"]["etymology"] == 2
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    record = data[0]
+    record["etymologyStale"] = [dict(word) for word in record["lines"][0]["words"]]
+    record["annotationsNeedReview"] = True
+    record["lines"] = []
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    after = manifest_for(corpus)
+
+    assert after["annotationsPerPoem"]["natrinai"]["etymology"] == 2
+    assert m.compare_manifests(before, after) == []

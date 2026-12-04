@@ -485,7 +485,8 @@ python -m pipeline.manifest --compare before.json after.json        # guard a ru
 `data/pipeline/manifest.json` records what a bad run would quietly shrink: verses
 per poem, total verses, distinct poets, per-poem poet coverage
 (`poetCoveragePerPoem`), scholar sign-offs (`signedOff`), word-annotation counts
-(`annotationsPerPoem`: etymology / root / gloss words per poem), graph
+(`annotationsPerPoem`: etymology / root / gloss words per poem, counting both
+`lines[].words` and anything parked in `etymologyStale`), graph
 nodes/edges, the sha256 of the two curated inputs — `data/knowledge/conventions.json`
 and `data/library/poet-aliases.json` — the sha256 of the generated
 `tinai_context.json` and `graph.json`, and the sha256 of every normalized poem

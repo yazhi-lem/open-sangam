@@ -146,6 +146,13 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
                     for field in ANNOTATION_FIELDS:
                         if word.get(field):
                             annotations[field] += 1
+            # Annotations parked in `etymologyStale` are still on disk and still
+            # ours (#176). Counting only the in-place ones would make a safe
+            # preservation read as the very loss the guard exists to catch.
+            for entry in record.get("etymologyStale") or []:
+                for field in ANNOTATION_FIELDS:
+                    if entry.get(field):
+                        annotations[field] += 1
         annotations_per_poem[poem] = annotations
         for record in records:
             # canonical_poet() already returns None for anonymous/lost-attribution
