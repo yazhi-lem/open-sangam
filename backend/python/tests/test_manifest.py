@@ -197,6 +197,9 @@ def test_committed_baseline_matches_the_tree():
     assert m.compare_manifests(baseline, fresh) == []
     assert m.manifest_warnings(baseline, fresh) == []
     assert baseline == fresh
+    # The guard on the guard: the committed baseline must actually carry the
+    # per-poem coverage map, or the #175 regression stays invisible to --compare.
+    assert baseline["poetCoveragePerPoem"]
 
 
 def test_write_manifest_leaves_no_temp_file_when_the_replace_fails(corpus, tmp_path, monkeypatch):
@@ -463,7 +466,9 @@ def test_compare_allows_poet_coverage_to_grow(corpus):
     before = manifest_for(corpus)
 
     for record in records:
-        if not record.get("poet"):
+        # "பெயர் தெரியவில்லை" is stored text but not attribution, so target the
+        # canonical reading the manifest itself uses.
+        if m.canonical_poet(record.get("poet")) is None:
             record["poet"] = "கபிலர்"  # attribution recovered for a lost name
     path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
     after = manifest_for(corpus)

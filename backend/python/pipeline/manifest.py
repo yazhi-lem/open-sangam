@@ -1,8 +1,9 @@
 """manifest.py — a fingerprint of the corpus, and a guard against silent loss.
 
 Records, in one small JSON file, the numbers a bad pipeline run would quietly
-shrink: verses per poem, total verses, distinct poets, scholar sign-offs,
-knowledge-graph size, the hash of the two curated files (`conventions.json` and
+shrink: verses per poem, total verses, distinct poets, per-poem poet coverage,
+scholar sign-offs, knowledge-graph size, the hash of the two curated files
+(`conventions.json` and
 `poet-aliases.json`), and the hash of the generated knowledge files and every
 normalized poem file. Compare two manifests to detect a regression.
 
@@ -116,6 +117,7 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
     """Fingerprint the corpus as it stands on disk."""
     verses_per_poem: dict[str, int] = {}
     signed_off_per_poem: dict[str, int] = {}
+    poet_coverage_per_poem: dict[str, dict[str, int]] = {}
     normalized_files: dict[str, str | None] = {}
     poets: set[str] = set()
 
@@ -125,6 +127,13 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
         verses_per_poem[poem] = len(records)
         signed_off_per_poem[poem] = sum(1 for r in records if r.get("verified"))
         normalized_files[poem] = sha256_file(path)
+        # Per poem, because `poets` is a distinct-name count: a name that also
+        # exists in another work keeps that count intact while a whole work
+        # loses its attribution (#175).
+        poet_coverage_per_poem[poem] = {
+            "withPoet": sum(1 for record in records if canonical_poet(record.get("poet"))),
+            "records": len(records),
+        }
         for record in records:
             # canonical_poet() already returns None for anonymous/lost-attribution
             # names, which is the same convention knowledge/build_graph.py uses.
@@ -140,6 +149,7 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
         "versesPerPoem": dict(sorted(verses_per_poem.items())),
         "totalVerses": sum(verses_per_poem.values()),
         "poets": len(poets),
+        "poetCoveragePerPoem": dict(sorted(poet_coverage_per_poem.items())),
         "signedOff": sum(signed_off_per_poem.values()),
         "signedOffPerPoem": dict(sorted(signed_off_per_poem.items())),
         "graph": graph,
@@ -190,7 +200,8 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
 
     `schema` stays 1 through the additions in this PR because the format has
     never shipped; a future shape change must bump it, since it is compared here.
-    A manifest without `signedOffPerPoem` is treated as unknown, not as zero.
+    A manifest without `signedOffPerPoem` or `poetCoveragePerPoem` is treated as
+    unknown, not as zero.
     """
     problems: list[str] = []
 
@@ -239,6 +250,23 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
     was_signed, now_signed = before.get("signedOff"), after.get("signedOff")
     if was_signed is not None and now_signed is not None and now_signed < was_signed:
         problems.append(f"verified records: {was_signed} -> {now_signed} ({now_signed - was_signed:+d})")
+
+    # Poet attribution can be destroyed one poem at a time while `poets` holds,
+    # because that count is a distinct set of names (#175). Coverage is the
+    # signal; an absent key means unknown, not "no poets", exactly like the
+    # sign-off map above.
+    before_coverage = before.get("poetCoveragePerPoem") or {}
+    after_coverage = after.get("poetCoveragePerPoem") or {}
+    for poem, before_entry in sorted(before_coverage.items()):
+        after_entry = after_coverage.get(poem)
+        if after_entry is None:
+            continue  # key absent means unknown, not zero
+        was = (before_entry or {}).get("withPoet", 0)
+        now = (after_entry or {}).get("withPoet", 0)
+        if now < was:
+            problems.append(
+                f"poem '{poem}' lost poet attribution: {was} -> {now} records with a poet"
+            )
 
     before_graph = before.get("graph") or {}
     after_graph = after.get("graph") or {}

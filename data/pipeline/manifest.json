@@ -44,6 +44,164 @@
  },
  "totalVerses": 6167,
  "poets": 508,
+ "poetCoveragePerPoem": {
+  "acharakkovai": {
+   "withPoet": 0,
+   "records": 97
+  },
+  "ainkurunooru": {
+   "withPoet": 500,
+   "records": 500
+  },
+  "ainthinai-aimpathu": {
+   "withPoet": 0,
+   "records": 49
+  },
+  "ainthinai-ezhupathu": {
+   "withPoet": 0,
+   "records": 65
+  },
+  "akananooru": {
+   "withPoet": 397,
+   "records": 400
+  },
+  "elathi": {
+   "withPoet": 0,
+   "records": 80
+  },
+  "iniyavai-narpathu": {
+   "withPoet": 0,
+   "records": 40
+  },
+  "inna-narpathu": {
+   "withPoet": 0,
+   "records": 40
+  },
+  "kaar-narpathu": {
+   "withPoet": 0,
+   "records": 40
+  },
+  "kainnilai": {
+   "withPoet": 0,
+   "records": 60
+  },
+  "kalavazhi-narpathu": {
+   "withPoet": 0,
+   "records": 40
+  },
+  "kalithokai": {
+   "withPoet": 149,
+   "records": 149
+  },
+  "kurinjipattu": {
+   "withPoet": 25,
+   "records": 25
+  },
+  "kurunthokai": {
+   "withPoet": 389,
+   "records": 400
+  },
+  "maduraikanchi": {
+   "withPoet": 63,
+   "records": 63
+  },
+  "malaipadukadam": {
+   "withPoet": 45,
+   "records": 45
+  },
+  "manimekalai": {
+   "withPoet": 0,
+   "records": 31
+  },
+  "mullaippattu": {
+   "withPoet": 18,
+   "records": 18
+  },
+  "muthumozhikkanchi": {
+   "withPoet": 0,
+   "records": 100
+  },
+  "naladiyar": {
+   "withPoet": 400,
+   "records": 400
+  },
+  "nanmanikkadikai": {
+   "withPoet": 0,
+   "records": 106
+  },
+  "natrinai": {
+   "withPoet": 340,
+   "records": 400
+  },
+  "nedunalvadai": {
+   "withPoet": 17,
+   "records": 17
+  },
+  "paripadal": {
+   "withPoet": 19,
+   "records": 23
+  },
+  "pathitrupathu": {
+   "withPoet": 80,
+   "records": 80
+  },
+  "pattinappalai": {
+   "withPoet": 30,
+   "records": 30
+  },
+  "pazhamozhi-nanuru": {
+   "withPoet": 0,
+   "records": 395
+  },
+  "perumpanatrupadai": {
+   "withPoet": 0,
+   "records": 41
+  },
+  "perunkathai": {
+   "withPoet": 0,
+   "records": 99
+  },
+  "porunaratrupadai": {
+   "withPoet": 0,
+   "records": 21
+  },
+  "purananooru": {
+   "withPoet": 0,
+   "records": 400
+  },
+  "ramavataram": {
+   "withPoet": 0,
+   "records": 125
+  },
+  "sirupanatrupadai": {
+   "withPoet": 0,
+   "records": 25
+  },
+  "sirupanjamulam": {
+   "withPoet": 0,
+   "records": 98
+  },
+  "thinaimalai-nurraimpathu": {
+   "withPoet": 0,
+   "records": 153
+  },
+  "thinaimozhi-aimpathu": {
+   "withPoet": 0,
+   "records": 50
+  },
+  "thirikadugam": {
+   "withPoet": 0,
+   "records": 100
+  },
+  "thirukkural": {
+   "withPoet": 1330,
+   "records": 1330
+  },
+  "thirumurugatrupadai": {
+   "withPoet": 0,
+   "records": 32
+  }
+ },
  "signedOff": 0,
  "signedOffPerPoem": {
   "acharakkovai": 0,
