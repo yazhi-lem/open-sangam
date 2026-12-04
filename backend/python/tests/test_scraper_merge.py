@@ -315,18 +315,76 @@ def test_writer_refuses_and_writes_nothing_when_a_curated_orphan_exists(tree, ki
     assert not list(norm.glob("*.tmp"))
 
 
+def declared_count(kind: str, work: Path) -> int:
+    """The record count each writer's datapackage claims."""
+    package = json.loads((work / "datapackage.json").read_text(encoding="utf-8"))
+    if kind == "pathinen":
+        return package["stats"]["records"]
+    if kind == "wikisource":
+        return package["openSangam"]["records"]
+    return package["coverage"]["available"]
+
+
 @pytest.mark.parametrize("kind", KINDS)
-def test_writer_keeps_a_bare_orphan_unless_dropping_is_allowed(tree, kind):
-    bare = fresh_record(record_id="thirukkural_0002")
-    norm = write_stored(tree, kind, [stored_record(), bare])
+def test_writer_refuses_a_bare_orphan_unless_dropping_is_allowed(tree, kind):
+    # Review finding: `preflight()` used to hand bare orphans back as "kept",
+    # so the file stayed in `normalized/` while the combined file — the only
+    # thing the reader, `pipeline.manifest` and Avai read — stopped listing it.
+    # A record must never be half-present: refuse, or delete it.
+    norm = write_stored(
+        tree, kind, [stored_record(), fresh_record(record_id="thirukkural_0002")]
+    )
+    before = snapshot(work_dir(tree, kind))
 
-    run_writer(kind, [fresh_record()])
+    with pytest.raises(corpus_write.BareOrphanError) as caught:
+        run_writer(kind, [fresh_record()])
 
-    assert (norm / "thirukkural_0002.json").exists()  # kept by default
+    assert [path.name for path in caught.value.orphans] == ["thirukkural_0002.json"]
+    assert snapshot(work_dir(tree, kind)) == before  # nothing written
+    assert (norm / "thirukkural_0002.json").exists()
 
     run_writer(kind, [fresh_record()], allow_orphan_drop=True)
 
     assert not (norm / "thirukkural_0002.json").exists()
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_does_not_hide_a_bare_orphan_from_the_combined_file(tree, kind):
+    # Behavioural form of the finding, independent of how the run reacts: either
+    # it refuses (safe), or it writes a corpus where normalized/ and the combined
+    # file name the same records. It must not keep the file and drop the record.
+    write_stored(
+        tree, kind, [stored_record(), fresh_record(record_id="thirukkural_0002")]
+    )
+
+    try:
+        run_writer(kind, [fresh_record()])
+    except corpus_write.CorpusWriteError:
+        return  # refusing the run is the safe answer
+
+    work = work_dir(tree, kind)
+    combined = json.loads((work / f"{work.name}.json").read_text(encoding="utf-8"))
+    on_disk = sorted(path.stem for path in (work / "normalized").glob("*.json"))
+    assert sorted(record["id"] for record in combined) == on_disk
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_combined_file_lists_exactly_the_records_on_disk(tree, kind):
+    # The invariant behind the finding: after any run, normalized/ and the
+    # combined file name the same set of records, and the datapackage count
+    # agrees with them.
+    write_stored(
+        tree, kind, [stored_record(), fresh_record(record_id="thirukkural_0002")]
+    )
+
+    run_writer(kind, [fresh_record()], allow_orphan_drop=True)
+
+    work = work_dir(tree, kind)
+    combined = json.loads((work / f"{work.name}.json").read_text(encoding="utf-8"))
+    on_disk = sorted(path.stem for path in (work / "normalized").glob("*.json"))
+    assert sorted(record["id"] for record in combined) == on_disk
+    assert on_disk == ["thirukkural_0001"]
+    assert declared_count(kind, work) == len(combined)
 
 
 @pytest.mark.parametrize("kind", KINDS)
