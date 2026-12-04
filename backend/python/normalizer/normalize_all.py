@@ -119,6 +119,14 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     if not record.get("urai") and existing.get("urai"):
         record["urai"] = existing["urai"]
 
+    # `poet` is authored data for the Ten Idylls: normalize_record() sets it only
+    # on the 8thokai branch, and the 10paddu scraper writes none into raw/ — the
+    # names were added to the data directly (#96). A rebuild cannot re-derive
+    # them, so it must not erase them (#175). A freshly scraped 8thokai name
+    # still wins, because the guard is "the new record has none".
+    if not record.get("poet") and existing.get("poet"):
+        record["poet"] = existing["poet"]
+
     # verified is a scholar's call, never a scrape's — but it signs off one
     # specific text at one specific place. If raw/ now disagrees with the stored
     # citation, the old sign-off no longer covers what we hold: revoke it and
@@ -172,6 +180,9 @@ def build_datapackage(poem: dict, records: list[dict]) -> dict:
             {"name": "title",         "type": "string", "description": "Section title in Tamil"},
             {"name": "lineStart",     "type": "integer"},
             {"name": "lineEnd",       "type": "integer"},
+            # Preserved from the data by merge_generated_fields() (#175), so the
+            # OKF schema has to describe it on this branch too.
+            {"name": "poet",          "type": "string", "description": "Poet name in Tamil"},
         ]
 
     return {
