@@ -144,7 +144,7 @@ from the normalized file already on disk before overwriting it:
 |---|---|
 | `english`, `englishMeta` | Always kept — `raw/` never has an `english` field. |
 | `urai` | A fresh non-empty value from `raw/` wins (a real source correction); otherwise the existing value is kept (it may be an AI draft `raw/` never had). |
-| `poet` | Kept when the rebuilt record has none. The 10paddu branch of `normalize_record()` sets no `poet` and `raw/` carries none — the idyll names were added to the data directly (#96) — so a rebuild would otherwise erase an attribution it cannot re-derive (#175). A freshly scraped 8thokai name still wins. |
+| `poet` | Kept when the rebuilt record has none. The 10paddu branch of `normalize_record()` sets no `poet` and `raw/` carries none — the idyll names were added to the data directly (#96) — so a rebuild would otherwise erase an attribution it cannot re-derive (#175). A freshly scraped non-anonymous 8thokai name still wins; an anonymous marker counts as "none", so a rebuild never overwrites a name with one. |
 | `verified` | Kept **only while the citation is unchanged**. `verified` signs off one text at one place, so if the fresh `raw/` disagrees with the stored record on `sangamTamil`, `number`, `sectionNumber`, `lineStart` or `lineEnd`, the sign-off is revoked and `needs_review` is set instead. |
 | `needs_review` | Set to `true` when a sign-off is revoked (text or line/verse number changed under it). Sticky: a later run whose text matches again does **not** clear it — only a human does. |
 | `root` / `urichol` / `etymology` / `gloss` (per word), `etymologyMeta` | Kept only if the word count still matches the existing record. A source-text correction that changes word count breaks the positional mapping, so etymology is dropped for that verse — a print line, `N record(s) kept AI-generated content`, tells you when this happened. |
@@ -495,7 +495,11 @@ counts, and counted through `canonical_poet()`, so an anonymous marker
 ("பெயர் தெரியவில்லை") is not attribution. A drop is a hard failure; an increase
 is normal curation; a key absent from either manifest means *unknown*, not zero
 — the same rule as `signedOffPerPoem`, so an older baseline is not read as
-"no poem has a poet". `purananooru` is the reason the check is per poem and not
+"no poem has a poet", and it applies to the entry too: a `withPoet` that is not
+there is unknown, never a drop to zero. A legitimate drop — a wrong attribution
+corrected to anonymous, say — is handled by regenerating the committed
+`data/pipeline/manifest.json` in the same change, exactly like a deliberate
+`conventions.json` edit. `purananooru` is the reason the check is per poem and not
 a corpus ratio: it legitimately carries 0/400 today.
 
 Known gap in that rule: the same merge feeds the knowledge graph, where poets

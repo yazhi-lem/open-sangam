@@ -9,9 +9,10 @@ Normalizes raw scraped files for every poem in the registry to:
 Every record is rebuilt from data/texts/{poem_id}/raw/ — which holds ONLY the
 scraped source, never AI output. A re-run therefore merges each new record
 against whatever normalized file already exists for that id (see
-merge_generated_fields()), so earlier machine-drafted english/urai fields
-and word glossaries survive a re-normalize instead
-of silently reverting to null. See docs/data/pipeline-scripts.md.
+merge_generated_fields()), so earlier machine-drafted english/urai fields,
+word glossaries, and the authored idyll `poet` names (added to the data
+directly in #96, not AI output) survive a re-normalize instead of silently
+reverting to null. See docs/data/pipeline-scripts.md.
 
 Usage:
     python -m normalizer.normalize_all [--poem natrinai|all]
@@ -96,12 +97,16 @@ def citation_changes(record: dict, existing: dict) -> list[str]:
 
 
 def merge_generated_fields(record: dict, existing: dict | None) -> dict:
-    """Carry forward AI-generated content that raw/ never contains.
+    """Carry forward what raw/ never contains, so a rebuild cannot erase it.
 
     `record` was just rebuilt from raw/ and so has english=None, all-null word
     fields, and verified=False regardless of any prior AI run — raw/ only ever
     holds the scraped source. Without this merge, re-running the normalizer
     would silently discard every machine-drafted field already stored.
+
+    That includes one field that is not AI output at all: the idyll `poet`
+    names are authored data, added to the tree directly (#96). Against that
+    default, a scraped non-anonymous name still wins — see the field comment.
     """
     if existing is None:
         return record
@@ -122,8 +127,15 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     # `poet` is authored data for the Ten Idylls: normalize_record() sets it only
     # on the 8thokai branch, and the 10paddu scraper writes none into raw/ — the
     # names were added to the data directly (#96). A rebuild cannot re-derive
-    # them, so it must not erase them (#175). A freshly scraped 8thokai name
-    # still wins, because the guard is "the new record has none".
+    # them, so it must not erase them (#175).
+    #
+    # The guard is "the rebuilt record carries no name", which also covers an
+    # anonymous marker: preserving is the safe default, because the alternative
+    # loses an attribution the corpus cannot recover. A scraped non-anonymous
+    # 8thokai name still wins over the stored one. Correcting a name *to*
+    # anonymous is therefore a manual edit of the data, followed by regenerating
+    # data/pipeline/manifest.json in the same change — otherwise --compare reads
+    # the intended drop as a regression.
     if not record.get("poet") and existing.get("poet"):
         record["poet"] = existing["poet"]
 

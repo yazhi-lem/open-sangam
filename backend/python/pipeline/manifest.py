@@ -261,9 +261,11 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
         after_entry = after_coverage.get(poem)
         if after_entry is None:
             continue  # key absent means unknown, not zero
-        was = (before_entry or {}).get("withPoet", 0)
-        now = (after_entry or {}).get("withPoet", 0)
-        if now < was:
+        # The same rule one level down: a `withPoet` that is not there is
+        # unknown, not "no record has a poet" — so it never reads as a drop.
+        was = (before_entry or {}).get("withPoet")
+        now = (after_entry or {}).get("withPoet")
+        if was is not None and now is not None and now < was:
             problems.append(
                 f"poem '{poem}' lost poet attribution: {was} -> {now} records with a poet"
             )
