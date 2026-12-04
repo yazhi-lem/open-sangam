@@ -499,8 +499,10 @@ is normal curation; a key absent from either manifest means *unknown*, not zero
 there is unknown, never a drop to zero. A legitimate drop — a wrong attribution
 corrected to anonymous, say — is handled by regenerating the committed
 `data/pipeline/manifest.json` in the same change, exactly like a deliberate
-`conventions.json` edit. `purananooru` is the reason the check is per poem and not
-a corpus ratio: it legitimately carries 0/400 today.
+`conventions.json` edit. Read the same rule backwards: a baseline without
+`poetCoveragePerPoem` is unknown to that guard, so regenerate it before the
+poet-coverage guard protects anything. `purananooru` is the reason the check is
+per poem and not a corpus ratio: it legitimately carries 0/400 today.
 
 Known gap in that rule: the same merge feeds the knowledge graph, where poets
 are nodes (top 40 by volume) and poet→tiṇai / poet→poem edges. A curated merge

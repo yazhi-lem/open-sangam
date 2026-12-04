@@ -202,6 +202,17 @@ def test_committed_baseline_matches_the_tree():
     assert baseline["poetCoveragePerPoem"]
 
 
+def test_poet_coverage_covers_exactly_the_poems_that_exist(corpus):
+    # A poem missing from the coverage map is invisible to the #175 guard, so
+    # the map's key set has to track versesPerPoem exactly — in a build from a
+    # corpus, and in the committed baseline that --compare reads.
+    built = manifest_for(corpus)
+    assert set(built["poetCoveragePerPoem"]) == set(built["versesPerPoem"])
+
+    baseline = json.loads(m.DEFAULT_OUT.read_text(encoding="utf-8"))
+    assert set(baseline["poetCoveragePerPoem"]) == set(baseline["versesPerPoem"])
+
+
 def test_write_manifest_leaves_no_temp_file_when_the_replace_fails(corpus, tmp_path, monkeypatch):
     out_dir = tmp_path / "out"
     out_dir.mkdir()
