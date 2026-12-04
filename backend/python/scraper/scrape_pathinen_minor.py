@@ -34,6 +34,8 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
+from normalizer import corpus_write
+
 REPO = Path(__file__).parents[3]
 DATA_TEXT = REPO / "data" / "texts"
 RAW_CACHE = REPO / "data" / "raw" / "projectmadurai"
@@ -415,27 +417,41 @@ def to_records(work: Work, verses: list[dict]) -> list[dict]:
     ]
 
 
-def write_package(work: Work, records: list[dict]) -> None:
-    """Write the frontend bundle, per-record normalized files and OKF datapackage."""
-    nums = {r["number"] for r in records}
-    missing = [x for x in range(1, work.expected + 1) if x not in nums]
-    coverage = {"available": len(records), "expected": work.expected, "missing": missing}
+def write_package(
+    work: Work, records: list[dict], allow_orphan_drop: bool = False
+) -> None:
+    """Write the frontend bundle, per-record normalized files and OKF datapackage.
+
+    The records come from a fresh parse, so each stored record is merged into its
+    replacement first: sign-offs, poets, translations, provenance and word
+    annotations cannot be re-derived from the source (#172). A stored record the
+    parse no longer produces is never deleted while it carries curated data.
+    """
     out_dir = DATA_TEXT / work.id
     norm = out_dir / "normalized"
     norm.mkdir(parents=True, exist_ok=True)
 
-    (out_dir / f"{work.id}.json").write_text(
-        json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    merged = corpus_write.merge_existing(norm, records)
+    kept, dropped = corpus_write.preflight(
+        norm, merged, allow_orphan_drop=allow_orphan_drop
     )
-    for rec in records:
-        (norm / f"{rec['id']}.json").write_text(
-            json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+
+    nums = {r["number"] for r in merged}
+    missing = [x for x in range(1, work.expected + 1) if x not in nums]
+    coverage = {"available": len(merged), "expected": work.expected, "missing": missing}
+
+    files = {
+        norm / f"{rec['id']}.json": json.dumps(rec, ensure_ascii=False, indent=2) + "\n"
+        for rec in merged
+    }
+    files[out_dir / f"{work.id}.json"] = (
+        json.dumps(merged, ensure_ascii=False, indent=2) + "\n"
+    )
 
     package = {
         "name": f"open-sangam-{work.id}",
         "title": f"{work.ta} — {work.en}",
-        "description": f"{work.en} ({work.ta}), Pathinenkilkkanakku — {len(records)} verses.",
+        "description": f"{work.en} ({work.ta}), Pathinenkilkkanakku — {len(merged)} verses.",
         "version": "0.1.0",
         "licenses": [{"name": "odc-pddl", "title": "Open Data Commons Public Domain Dedication and License"}],
         "sources": [{"title": "Project Madurai", "path": f"https://www.projectmadurai.org/pm_etexts/utf8/{work.pm_id}.html"}],
@@ -443,15 +459,26 @@ def write_package(work: Work, records: list[dict]) -> None:
         "keywords": ["Tamil", "Pathinenkilkkanakku", work.en],
         "coverage": coverage,
     }
-    (out_dir / "datapackage.json").write_text(
-        json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    files[out_dir / "datapackage.json"] = (
+        json.dumps(package, ensure_ascii=False, indent=2) + "\n"
     )
+    corpus_write.write_files(files)
+
+    for path in dropped:
+        path.unlink(missing_ok=True)
+    for path in kept:
+        print(f"  · kept orphan {path.name} (no curated data; --allow-orphan-drop deletes it)")
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--work", default="all", help="work id or 'all'")
     ap.add_argument("--report", action="store_true", help="parse only; print counts, write nothing")
+    ap.add_argument(
+        "--allow-orphan-drop",
+        action="store_true",
+        help="delete stored records with no curated data that the parse no longer produces",
+    )
     args = ap.parse_args(argv)
 
     selected = WORKS if args.work == "all" else [w for w in WORKS if w.id == args.work]
@@ -490,7 +517,13 @@ def main(argv: list[str] | None = None) -> int:
             ok.append(work)
             if work.publish and not args.report:
                 records = to_records(work, verses)
-                write_package(work, records)
+                try:
+                    write_package(
+                        work, records, allow_orphan_drop=args.allow_orphan_drop
+                    )
+                except corpus_write.CorpusWriteError as exc:
+                    print(f"      ✗ {work.id}: {exc}", file=sys.stderr)
+                    return 2
                 print(f"      wrote data/texts/{work.id}/ ({len(records)} records)")
         else:
             bad.append((work.id, f"{len(verses)}/{work.expected}"))
