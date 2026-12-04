@@ -21,6 +21,9 @@ POEM = {
     "num_digits": 2,
 }
 
+# Ten Idylls: section-based records, and raw/ never carries a poet (see #96).
+PADDU = {**POEM, "collection": "10paddu"}
+
 
 def raw_record(number=1, sangam="தமிழ் வரி"):
     return {"number": number, "sangamTamil": sangam, "source": "sangathamizh.com"}
@@ -57,6 +60,50 @@ def test_merge_preserves_yazhi_urai_that_raw_never_carries():
     merged = pipeline.merge_generated_fields(dict(record), existing)
     assert merged["yazhi_urai"] == "எளிய தமிழ்."
     assert merged["yazhi_uraiMeta"] == {"provider": "openrouter", "runId": "r1"}
+
+
+def raw_section(number=1, sangam="தமிழ் வரி"):
+    return {"sectionNumber": number, "sangamTamil": sangam, "source": "sangathamizh.com"}
+
+
+def test_merge_preserves_a_poet_that_raw_never_carries():
+    # #175: normalize_record() only sets `poet` on the 8thokai branch, and the
+    # 10paddu scraper writes no poet into raw/. The name was added to the data
+    # directly (#96), so a rebuild must carry it forward like english/urai.
+    record = pipeline.normalize_record(raw_section(), PADDU)
+    assert "poet" not in record
+
+    existing = dict(record)
+    existing["poet"] = "நப்பூதனார்"
+
+    merged = pipeline.merge_generated_fields(dict(record), existing)
+    assert merged["poet"] == "நப்பூதனார்"
+
+
+def test_merge_lets_a_freshly_scraped_poet_win_over_the_stored_one():
+    # The guard is "no fresh poet", not "always prefer existing": an 8thokai
+    # scrape that carries a name must still replace what is on disk.
+    raw = raw_record()
+    raw["poet"] = "கபிலர்"
+    record = pipeline.normalize_record(raw, POEM)
+    assert record["poet"] == "கபிலர்"
+
+    existing = dict(record)
+    existing["poet"] = "ஔவையார்"
+
+    merged = pipeline.merge_generated_fields(dict(record), existing)
+    assert merged["poet"] == "கபிலர்"
+
+
+def test_datapackage_declares_poet_for_10paddu():
+    # The field is preserved now, so the OKF schema has to describe it — it was
+    # listed only on the 8thokai branch while the value was being dropped.
+    records = [pipeline.normalize_record(raw_section(), PADDU)]
+    schema = pipeline.build_datapackage(PADDU, records)["resources"][0]["schema"]
+    fields = [field["name"] for field in schema["fields"]]
+
+    assert "poet" in fields
+    assert "sectionNumber" in fields
 
 
 def test_merge_prefers_a_fresh_non_empty_urai_from_raw():
@@ -163,3 +210,27 @@ def test_renormalize_preserves_english_and_etymology_on_disk(corpus):
 
     combined = json.loads((corpus / "mullaippattu" / "mullaippattu.json").read_text(encoding="utf-8"))
     assert combined[0]["english"] == "A draft translation."
+
+
+def test_renormalize_keeps_the_poet_on_every_10paddu_record(corpus):
+    # Replays the #175 dry run: 18 idyll sections, a poet added to the data by
+    # #96, then one re-normalize from raw/ — which carries no poet at all.
+    for number in range(1, 19):
+        write_raw(corpus, number, **raw_section(number))
+
+    pipeline.normalize_poem(PADDU)
+    norm_dir = corpus / "mullaippattu" / "normalized"
+    for number in range(1, 19):
+        path = norm_dir / f"mullaippattu_{number:02d}.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        assert "poet" not in record  # raw/ has none, so the first pass has none
+        record["poet"] = "நப்பூதனார்"
+        path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+
+    pipeline.normalize_poem(PADDU)
+
+    combined = json.loads(
+        (corpus / "mullaippattu" / "mullaippattu.json").read_text(encoding="utf-8")
+    )
+    assert len(combined) == 18
+    assert [record.get("poet") for record in combined] == ["நப்பூதனார்"] * 18
