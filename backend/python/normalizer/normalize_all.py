@@ -120,6 +120,11 @@ def merge_word_annotations(record: dict, existing: dict) -> None:
     the second identical form takes the second annotation, and keep anything
     that found no match in `etymologyStale` instead of erasing it.
 
+    The parked entries are candidates too, so a word that comes back to the
+    verse re-absorbs the annotation parked for it instead of leaving a second
+    copy behind. Matching and parking are computed in one pass: whatever is
+    still unmatched is the new side field, and an empty queue clears the flag.
+
     Annotations cannot be re-derived from `raw/`, so they are only ever moved:
     a re-run may leave a word unannotated, never un-annotate one.
     """
@@ -129,45 +134,73 @@ def merge_word_annotations(record: dict, existing: dict) -> None:
     meta = dict(existing.get("etymologyMeta") or {})
     unmatched: list[dict] = []
 
-    if [word.get("form") for word in new_words] == [word.get("form") for word in old_words]:
-        # Same words in the same order: position is exact, so keep the old
-        # behaviour and the old provenance untouched.
+    same_forms = [word.get("form") for word in new_words] == [
+        word.get("form") for word in old_words
+    ]
+    if same_forms and not previous_stale:
+        # Same words in the same order and nothing parked: position is exact, so
+        # keep the old behaviour and the old provenance untouched.
         for new_word, old_word in zip(new_words, old_words):
             for field in WORD_ANNOTATION_FIELDS:
                 new_word[field] = old_word.get(field)
     else:
-        by_form: dict[str, list[dict]] = defaultdict(list)
+        # Candidates per surface form, best first: a word that is already
+        # annotated in place, then a parked annotation of the same form, then a
+        # word with nothing to carry.
+        by_form: dict[str, dict[str, list[dict]]] = defaultdict(
+            lambda: {"annotated": [], "bare": [], "parked": []}
+        )
         for old_word in old_words:
-            by_form[old_word.get("form")].append(old_word)
+            slot = by_form[old_word.get("form")]
+            slot["annotated" if carries_annotation(old_word) else "bare"].append(old_word)
+        for entry in previous_stale:
+            by_form[entry.get("form")]["parked"].append(entry)
 
         for new_word in new_words:
-            candidates = by_form.get(new_word.get("form"))
-            if candidates:
-                old_word = candidates.pop(0)
+            slot = by_form.get(new_word.get("form"))
+            if slot is None:
+                continue
+            if slot["annotated"]:
+                source = slot["annotated"].pop(0)
                 for field in WORD_ANNOTATION_FIELDS:
-                    new_word[field] = old_word.get(field)
+                    new_word[field] = source.get(field)
+                # A fresh annotation of this word supersedes the parked copy,
+                # so it is consumed rather than left behind as a duplicate; only
+                # the fields the fresh run left empty are taken from it.
+                if slot["parked"]:
+                    superseded = slot["parked"].pop(0)
+                    for field in WORD_ANNOTATION_FIELDS:
+                        if not new_word.get(field):
+                            new_word[field] = superseded.get(field)
+            elif slot["parked"]:
+                source = slot["parked"].pop(0)
+                for field in WORD_ANNOTATION_FIELDS:
+                    new_word[field] = source.get(field)
+            elif slot["bare"]:
+                source = slot["bare"].pop(0)
+                for field in WORD_ANNOTATION_FIELDS:
+                    new_word[field] = source.get(field)
 
         # Only words that actually carry an annotation are worth preserving (and
         # worth a human's time); the rest are nulls with nothing to lose.
         unmatched = [
-            old_word
-            for leftovers in by_form.values()
-            for old_word in leftovers
-            if carries_annotation(old_word)
+            word
+            for slot in by_form.values()
+            for word in slot["parked"] + slot["annotated"]
+            if carries_annotation(word)
         ]
-        # The run that produced this provenance annotated an earlier text.
-        meta["stale"] = True
+        if not same_forms:
+            # The run that produced this provenance annotated an earlier text.
+            meta["stale"] = True
 
     if meta:
         record["etymologyMeta"] = meta
 
-    # The side field and the flag are sticky: they live on disk and `raw/`
-    # cannot rebuild them, so a later run must not quietly drop them.
-    stale = previous_stale + unmatched
-    if stale:
-        record["etymologyStale"] = stale
-        record["annotationsNeedReview"] = True
-    elif existing.get("annotationsNeedReview"):
+    # The side field and the flag describe what is still out of place, so they
+    # are rewritten from this run's leftovers: an empty queue clears both, which
+    # is how a returning word or a fresh annotation closes the review.
+    if unmatched:
+        record["etymologyStale"] = unmatched
         record["annotationsNeedReview"] = True
 
 
