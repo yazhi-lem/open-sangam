@@ -741,12 +741,32 @@ def test_manifest_records_annotation_counts_per_poem(corpus):
         "etymology": 2,
         "root": 1,
         "gloss": 3,
+        "urichol": 0,
     }
     assert result["annotationsPerPoem"]["kurunthokai"] == {
         "etymology": 0,
         "root": 0,
         "gloss": 0,
+        "urichol": 0,
     }
+
+
+def test_manifest_counts_urichol_and_flags_its_loss(corpus):
+    # `urichol` is authored by the same run as root/etymology/gloss, so losing it
+    # is the same data loss and the guard has to count it (#176 review).
+    path = corpus["texts"] / "natrinai" / "natrinai.json"
+    write_annotations(path, urichol=2)
+    before = manifest_for(corpus)
+    assert before["annotationsPerPoem"]["natrinai"]["urichol"] == 2
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for word in data[0]["lines"][0]["words"]:
+        word["urichol"] = None
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    after = manifest_for(corpus)
+
+    problems = m.compare_manifests(before, after)
+    assert any("urichol" in problem for problem in problems)
 
 
 def test_compare_flags_lost_word_annotations_while_verses_hold(corpus):
@@ -793,6 +813,44 @@ def test_compare_allows_annotation_counts_to_grow(corpus):
     after = manifest_for(corpus)
 
     assert m.compare_manifests(before, after) == []
+
+
+def test_compare_skips_a_missing_annotation_field_in_either_direction():
+    # "Absent means unknown" holds per field too: an entry carrying only some of
+    # the counts must not be read as zero for the rest, in either direction.
+    current = {
+        "schema": 1,
+        "versesPerPoem": {"p": 1},
+        "totalVerses": 1,
+        "poets": 1,
+        "signedOff": 0,
+        "signedOffPerPoem": {"p": 0},
+        "annotationsPerPoem": {"p": {"etymology": 2, "root": 2, "gloss": 2, "urichol": 2}},
+        "graph": {"nodes": 1, "edges": 1},
+        "conventionsSha256": "x",
+        "normalizedFiles": {"p": "a"},
+    }
+    partial = json.loads(json.dumps(current))
+    partial["annotationsPerPoem"]["p"] = {"etymology": 2, "gloss": 2}
+
+    assert m.compare_manifests(partial, current) == []
+    assert m.compare_manifests(current, partial) == []
+
+    # ...but a field that is present and lower is still a regression.
+    dropped = json.loads(json.dumps(current))
+    dropped["annotationsPerPoem"]["p"]["root"] = 0
+    assert any("root" in problem for problem in m.compare_manifests(current, dropped))
+
+
+def test_annotation_counts_cover_exactly_the_poems_that_exist(corpus):
+    # A poem missing from the map is invisible to the guard, so the key set has
+    # to track versesPerPoem exactly — in a build, and in the committed baseline
+    # that --compare reads.
+    built = manifest_for(corpus)
+    assert set(built["annotationsPerPoem"]) == set(built["versesPerPoem"])
+
+    baseline = json.loads(m.DEFAULT_OUT.read_text(encoding="utf-8"))
+    assert set(baseline["annotationsPerPoem"]) == set(baseline["versesPerPoem"])
 
 
 def test_compare_skips_an_absent_annotation_map():

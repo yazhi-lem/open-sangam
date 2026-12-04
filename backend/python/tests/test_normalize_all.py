@@ -11,6 +11,7 @@ import json
 import pytest
 
 from normalizer import normalize_all as pipeline
+from pipeline import manifest as corpus_manifest
 
 POEM = {
     "id": "mullaippattu",
@@ -460,3 +461,115 @@ def test_replay_issue_176_keeps_the_annotation_totals(tmp_path, monkeypatch):
     assert [entry["form"] for entry in sixteen["etymologyStale"]]
     assert all(entry["gloss"] for entry in sixteen["etymologyStale"])
     assert sixteen.get("needs_review") in (None, False)
+
+
+# --------------------------------------------------------------------------- #
+# The parked side field is reconciled, not accumulated (#176 review)
+# --------------------------------------------------------------------------- #
+
+
+def parked(form: str, **fields) -> dict:
+    entry = {"form": form, "root": None, "urichol": None, "etymology": None, "gloss": None}
+    entry.update(fields)
+    return entry
+
+
+def test_merge_re_attaches_a_parked_annotation_when_the_word_returns():
+    # A word that comes back to the verse must re-absorb the annotation parked
+    # for it. Keeping the side copy as well would carry the same annotation
+    # twice and leave the flag set forever.
+    existing = record_with_words("தமிழ் சொல்")
+    existing["etymologyMeta"] = {"provider": "openrouter", "runId": "r1", "stale": True}
+    existing["etymologyStale"] = [parked("சொல்", gloss="gloss:old", root="root:old")]
+    existing["annotationsNeedReview"] = True
+
+    merged = pipeline.merge_generated_fields(
+        record_with_words("தமிழ் சொல்"), json.loads(json.dumps(existing))
+    )
+
+    assert [word["gloss"] for word in flat(merged)] == [None, "gloss:old"]
+    assert merged["lines"][0]["words"][1]["root"] == "root:old"
+    assert "etymologyStale" not in merged
+    assert "annotationsNeedReview" not in merged
+
+
+def test_merge_does_not_duplicate_an_annotation_re_run_in_place():
+    # A human or a fresh AI run annotated the word again while the old copy sat
+    # in the side field: the fresh annotation wins, the parked copy only fills
+    # the fields it lacks, and nothing is left parked.
+    existing = record_with_words("தமிழ் சொல்")
+    existing["lines"][0]["words"][1]["gloss"] = "gloss:new"
+    existing["etymologyMeta"] = {"provider": "openrouter", "runId": "r2"}
+    existing["etymologyStale"] = [parked("சொல்", gloss="gloss:old", root="root:old")]
+    existing["annotationsNeedReview"] = True
+
+    merged = pipeline.merge_generated_fields(
+        record_with_words("தமிழ் சொல்"), json.loads(json.dumps(existing))
+    )
+
+    words = flat(merged)
+    assert len(words) == 2  # no extra word, no duplicate entry
+    assert words[1]["gloss"] == "gloss:new"  # the re-run wins
+    assert words[1]["root"] == "root:old"  # nothing the parked copy held is lost
+    assert "etymologyStale" not in merged
+    assert "annotationsNeedReview" not in merged
+
+
+def test_merge_keeps_unreconciled_parked_entries_and_the_flag():
+    # Nothing matched and the word is still gone: the side field and the flag
+    # survive, and the merged record is stable on a second run.
+    existing = record_with_words("தமிழ் சொல்")
+    existing["etymologyMeta"] = {"provider": "openrouter", "runId": "r1", "stale": True}
+    existing["etymologyStale"] = [parked("சொல்", gloss="gloss:old")]
+    existing["annotationsNeedReview"] = True
+
+    once = pipeline.merge_generated_fields(
+        record_with_words("தமிழ் வரி"), json.loads(json.dumps(existing))
+    )
+    twice = pipeline.merge_generated_fields(
+        record_with_words("தமிழ் வரி"), json.loads(json.dumps(once))
+    )
+
+    assert [entry["form"] for entry in once["etymologyStale"]] == ["சொல்"]
+    assert once["annotationsNeedReview"] is True
+    assert twice["etymologyStale"] == once["etymologyStale"]  # no pile-up
+    assert twice["annotationsNeedReview"] is True
+
+
+def test_annotation_counts_do_not_inflate_across_park_restore_and_rerun(corpus):
+    # The review's simulation, end to end: park an annotation, put the word back,
+    # re-run the normalizer. The fingerprint must return to where it started
+    # instead of counting one more copy per cycle.
+    write_raw(corpus, 1, sangamTamil="ஒன்று இரண்டு")
+    pipeline.normalize_poem(POEM)
+    norm = corpus / "mullaippattu" / "normalized" / "mullaippattu_01.json"
+    record = json.loads(norm.read_text(encoding="utf-8"))
+    record["lines"][0]["words"][0]["gloss"] = "g1"
+    record["lines"][0]["words"][1]["gloss"] = "g2"
+    record["etymologyMeta"] = {"provider": "openrouter", "runId": "r1"}
+    norm.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    pipeline.normalize_poem(POEM)  # carries the annotations into the combined file
+
+    def gloss_count() -> int:
+        built = corpus_manifest.build_manifest(corpus, corpus)
+        return built["annotationsPerPoem"]["mullaippattu"]["gloss"]
+
+    assert gloss_count() == 2
+
+    write_raw(corpus, 1, sangamTamil="ஒன்று மூன்று")  # இரண்டு is gone: parked
+    pipeline.normalize_poem(POEM)
+    assert gloss_count() == 2  # still on disk, out of place
+
+    write_raw(corpus, 1, sangamTamil="ஒன்று இரண்டு")  # the word comes back
+    pipeline.normalize_poem(POEM)
+    assert gloss_count() == 2  # re-attached, not copied
+
+    pipeline.normalize_poem(POEM)  # and a plain re-run
+    assert gloss_count() == 2
+
+    combined = json.loads(
+        (corpus / "mullaippattu" / "mullaippattu.json").read_text(encoding="utf-8")
+    )
+    assert [word["gloss"] for word in flat(combined[0])] == ["g1", "g2"]
+    assert "etymologyStale" not in combined[0]
+    assert "annotationsNeedReview" not in combined[0]
