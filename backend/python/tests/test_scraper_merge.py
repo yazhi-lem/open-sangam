@@ -639,3 +639,51 @@ def test_writer_deletes_the_bare_orphan_inside_the_write_transaction(
     assert not list(work_dir(tree, kind).rglob("*.rollback.bak"))
 
 
+# --------------------------------------------------------------------------- #
+# CURATED_KEYS is the mirror of the merge, and must not drift from it
+# --------------------------------------------------------------------------- #
+
+# Everything `merge_generated_fields()` carries forward. A record holding only
+# one of these is not bare: a scrape cannot re-derive it.
+PRESERVED_BY_MERGE = (
+    "verified",
+    "needs_review",
+    "annotationsNeedReview",
+    "etymologyStale",
+    "etymologyMeta",
+    "english",
+    "englishMeta",
+    "yazhi_urai",
+    "yazhi_uraiMeta",
+    "urai",
+    "poet",
+    "culturalNotes",
+)
+
+
+def test_curated_keys_cover_every_field_the_merge_preserves():
+    # `preflight()` decides what may be deleted; the merge decides what is kept.
+    # A field the merge preserves but `CURATED_KEYS` forgets makes a record that
+    # carries only that field look bare, and `--allow-orphan-drop` deletes it.
+    assert set(PRESERVED_BY_MERGE) <= set(corpus_write.CURATED_KEYS)
+
+
+def test_curated_word_fields_are_the_pipeline_fields():
+    # One constant, not two: a fifth word field added to the merge must be
+    # visible to preflight, or the same drop would erase it.
+    assert corpus_write.WORD_ANNOTATION_FIELDS is pipeline.WORD_ANNOTATION_FIELDS
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_refuses_an_orphan_whose_only_curated_field_is_a_note(tree, kind):
+    # The merge keeps `culturalNotes`; preflight must therefore refuse to drop a
+    # record whose only curated content is a note.
+    note_only = fresh_record(record_id="thirukkural_0002", culturalNotes=["curated"])
+    write_stored(tree, kind, [stored_record(), note_only])
+
+    with pytest.raises(corpus_write.CuratedOrphanError):
+        run_writer(kind, [fresh_record()], allow_orphan_drop=True)
+
+    assert (work_dir(tree, kind) / "normalized" / "thirukkural_0002.json").exists()
+
+

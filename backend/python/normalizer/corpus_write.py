@@ -31,10 +31,16 @@ import tempfile
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
-from normalizer.normalize_all import merge_generated_fields
+from normalizer.normalize_all import WORD_ANNOTATION_FIELDS, merge_generated_fields
 
 # A field a scrape cannot re-derive: curated by a human or authored by an AI run.
 # Losing any of them is data loss even when the verse is still there.
+#
+# This is the mirror of what `merge_generated_fields()` carries forward, and the
+# two must move together: a field the merge preserves but this tuple forgets
+# makes a record that carries nothing else look *bare*, so `--allow-orphan-drop`
+# deletes data the merge would have kept. `test_curated_keys_cover_the_merge`
+# pins the pair.
 CURATED_KEYS = (
     "verified",
     "needs_review",
@@ -49,8 +55,6 @@ CURATED_KEYS = (
     "poet",
     "culturalNotes",
 )
-
-WORD_FIELDS = ("root", "urichol", "etymology", "gloss")
 
 
 class CorpusWriteError(RuntimeError):
@@ -160,7 +164,7 @@ def carries_curated_data(record: dict) -> bool:
         return True
     for line in record.get("lines") or []:
         for word in line.get("words") or []:
-            if any(word.get(field) for field in WORD_FIELDS):
+            if any(word.get(field) for field in WORD_ANNOTATION_FIELDS):
                 return True
     return False
 
