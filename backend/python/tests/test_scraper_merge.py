@@ -1,0 +1,477 @@
+"""The scrape writers must carry stored records forward and write atomically (#172).
+
+Before #172, `write_work()` / `write_package()` rebuilt `normalized/` from scratch,
+so a re-scrape erased scholar sign-offs, poets, translations, provenance and word
+annotations before `normalize_all` ever ran. These tests pin the three rules that
+replace that:
+
+1. merge the stored record into the fresh one before writing it;
+2. refuse the run, writing nothing, when a stored record would disappear while it
+   still carries curated data (and never delete such a record);
+3. stage every output and replace it atomically, so a failed run changes nothing.
+
+Pure local: tmp directories, fabricated records, no network, no real corpus.
+Run from backend/python/:
+
+    pytest tests/test_scraper_merge.py
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from normalizer import corpus_write
+from normalizer import normalize_all as pipeline
+from scraper import scrape_pathinen, scrape_pathinen_minor, scrape_wikisource
+
+KINDS = ["pathinen", "wikisource", "minor"]
+
+WIKI_WORK = {
+    "ta": "மணிமேகலை",
+    "en": "Manimekalai",
+    "adapter": "manimekalai",
+    "level": 2,
+    "author": "சீத்தலைச் சாத்தனார்",
+}
+
+MINOR_WORK = scrape_pathinen_minor.Work(
+    id="nanmanikkadikai",
+    ta="நான்மணிக்கடிகை",
+    en="Nanmanikkadikai",
+    poet="விளம்பி நாகனார்",
+    unit="verse",
+    expected=106,
+    pm_id="pm_0235",
+)
+
+
+# --------------------------------------------------------------------------- #
+# Fixtures
+# --------------------------------------------------------------------------- #
+
+
+def word(form, **fields):
+    entry = {
+        "form": form,
+        "root": None,
+        "urichol": None,
+        "etymology": None,
+        "gloss": None,
+    }
+    entry.update(fields)
+    return entry
+
+
+def stored_record(record_id="thirukkural_0001", words=None, **overrides):
+    """A record as it sits on disk after a scholar and an annotation run touched it."""
+    record = {
+        "id": record_id,
+        "poem": "thirukkural",
+        "number": 1,
+        "sectionNumber": 1,
+        "sangamTamil": "ஒன்று இரண்டு",
+        "urai": "old urai",
+        "english": "A public-domain translation.",
+        "englishMeta": {"provider": "projectmadurai", "runId": "stored"},
+        "poet": "கபிலர்",
+        "tinai": "unknown",
+        "lines": [
+            {
+                "lineNumber": 1,
+                "text": "ஒன்று இரண்டு",
+                "words": words
+                or [
+                    word("ஒன்று", root="r1", etymology="e1", gloss="g1"),
+                    word("இரண்டு", root="r2", etymology="e2", gloss="g2"),
+                ],
+            }
+        ],
+        "culturalNotes": ["a curated note"],
+        "audioUrl": None,
+        "source": "https://example.invalid/stored",
+        "verified": True,
+        "etymologyMeta": {"provider": "openrouter", "runId": "stored", "stale": True},
+        "etymologyStale": [word("நான்கு", gloss="g4")],
+        "annotationsNeedReview": True,
+    }
+    record.update(overrides)
+    return record
+
+
+def fresh_record(
+    record_id="thirukkural_0001", text="ஒன்று இரண்டு", **overrides
+):
+    """What a writer builds from a scrape: source text and nothing curated."""
+    lines = [
+        {"lineNumber": index + 1, "text": line, "words": [word(form) for form in line.split()]}
+        for index, line in enumerate(text.splitlines())
+    ]
+    record = {
+        "id": record_id,
+        "poem": "thirukkural",
+        "number": 1,
+        "sectionNumber": 1,
+        "sangamTamil": text,
+        "urai": None,
+        "english": None,
+        "lines": lines,
+        "culturalNotes": [],
+        "audioUrl": None,
+        "source": "https://example.invalid/fresh",
+        "verified": False,
+        "structure": {"book": "test"},
+    }
+    record.update(overrides)
+    return record
+
+
+@pytest.fixture
+def tree(tmp_path, monkeypatch):
+    """Point all three writers at one tmp texts root."""
+    texts = tmp_path / "texts"
+    texts.mkdir()
+    monkeypatch.setattr(scrape_pathinen, "DATA_BASE", texts)
+    monkeypatch.setattr(scrape_wikisource, "TEXTS", texts)
+    monkeypatch.setattr(scrape_pathinen_minor, "DATA_TEXT", texts)
+    return texts
+
+
+def work_dir(tree: Path, kind: str) -> Path:
+    return {
+        "pathinen": tree / "thirukkural",
+        "wikisource": tree / "manimekalai",
+        "minor": tree / "nanmanikkadikai",
+    }[kind]
+
+
+def write_stored(tree: Path, kind: str, records: list[dict]) -> Path:
+    norm = work_dir(tree, kind) / "normalized"
+    norm.mkdir(parents=True, exist_ok=True)
+    for record in records:
+        (norm / f"{record['id']}.json").write_text(
+            json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+    return norm
+
+
+def run_writer(kind: str, records: list[dict], *, allow_orphan_drop: bool = False) -> None:
+    if kind == "pathinen":
+        scrape_pathinen.write_work(
+            "thirukkural", records, allow_orphan_drop=allow_orphan_drop
+        )
+    elif kind == "wikisource":
+        scrape_wikisource.write_work(
+            "manimekalai", WIKI_WORK, records, [], False,
+            allow_orphan_drop=allow_orphan_drop,
+        )
+    else:
+        scrape_pathinen_minor.write_package(
+            MINOR_WORK, records, allow_orphan_drop=allow_orphan_drop
+        )
+
+
+def load_written(tree: Path, kind: str, record_id: str) -> dict:
+    path = work_dir(tree, kind) / "normalized" / f"{record_id}.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def snapshot(directory: Path) -> dict[str, bytes]:
+    return {
+        str(path.relative_to(directory)): path.read_bytes()
+        for path in sorted(directory.rglob("*"))
+        if path.is_file()
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Preservation
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_keeps_every_curated_field_on_an_unchanged_scrape(tree, kind):
+    write_stored(tree, kind, [stored_record()])
+
+    run_writer(kind, [fresh_record()])
+
+    result = load_written(tree, kind, "thirukkural_0001")
+    assert result["verified"] is True
+    assert "needs_review" not in result
+    assert result["poet"] == "கபிலர்"
+    assert result["urai"] == "old urai"
+    assert result["english"] == "A public-domain translation."
+    assert result["englishMeta"] == {"provider": "projectmadurai", "runId": "stored"}
+    assert result["culturalNotes"] == ["a curated note"]
+    assert [w["gloss"] for w in result["lines"][0]["words"]] == ["g1", "g2"]
+    assert result["lines"][0]["words"][0]["etymology"] == "e1"
+    assert result["etymologyMeta"]["runId"] == "stored"
+    assert [entry["form"] for entry in result["etymologyStale"]] == ["நான்கு"]
+    assert result["annotationsNeedReview"] is True
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_keeps_matched_annotations_when_a_word_is_inserted(tree, kind):
+    write_stored(tree, kind, [stored_record()])
+
+    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")])
+
+    result = load_written(tree, kind, "thirukkural_0001")
+    assert [w["gloss"] for w in result["lines"][0]["words"]] == ["g1", "g2", None]
+    # The text moved, so the stored sign-off no longer covers this verse.
+    assert result["needs_review"] is True
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_parks_the_annotation_of_a_removed_word(tree, kind):
+    write_stored(tree, kind, [stored_record()])
+
+    run_writer(kind, [fresh_record(text="ஒன்று")])
+
+    result = load_written(tree, kind, "thirukkural_0001")
+    assert [w["gloss"] for w in result["lines"][0]["words"]] == ["g1"]
+    parked = {entry["form"]: entry["gloss"] for entry in result["etymologyStale"]}
+    assert parked == {"இரண்டு": "g2", "நான்கு": "g4"}
+    assert result["annotationsNeedReview"] is True
+    assert result["needs_review"] is True  # text moved under the stored sign-off
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_recovers_a_parked_annotation_when_the_word_returns(tree, kind):
+    stored = stored_record(
+        words=[word("ஒன்று", gloss="g1")],
+        etymologyStale=[word("இரண்டு", gloss="g2")],
+        annotationsNeedReview=True,
+    )
+    write_stored(tree, kind, [stored])
+
+    run_writer(kind, [fresh_record()])
+
+    result = load_written(tree, kind, "thirukkural_0001")
+    assert [w["gloss"] for w in result["lines"][0]["words"]] == ["g1", "g2"]
+    assert "etymologyStale" not in result
+    assert "annotationsNeedReview" not in result
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_revokes_a_sign_off_when_the_citation_changes(tree, kind):
+    write_stored(tree, kind, [stored_record()])
+
+    run_writer(kind, [fresh_record(text="ஒன்று மாறியது")])
+
+    result = load_written(tree, kind, "thirukkural_0001")
+    assert result["verified"] is False
+    assert result["needs_review"] is True
+
+
+def test_merge_keeps_cultural_notes_and_annotations_without_provenance():
+    # Approved scope for #172: `culturalNotes` is curated, and word annotations
+    # are preserved even when the stored record has no etymologyMeta/Stale.
+    stored = stored_record()
+    stored.pop("etymologyMeta")
+    stored.pop("etymologyStale")
+    stored.pop("annotationsNeedReview")
+    stored["culturalNotes"] = ["curated"]
+    record = pipeline.normalize_record(
+        {"number": 1, "sangamTamil": "ஒன்று இரண்டு", "source": "s"},
+        {
+            "id": "thirukkural",
+            "title_ta": "த",
+            "title_en": "T",
+            "collection": "8thokai",
+            "index_url": "http://example.invalid",
+            "num_digits": 4,
+        },
+    )
+
+    merged = pipeline.merge_generated_fields(record, stored)
+
+    assert merged["culturalNotes"] == ["curated"]
+    assert [w["gloss"] for w in merged["lines"][0]["words"]] == ["g1", "g2"]
+
+
+# --------------------------------------------------------------------------- #
+# Preflight: curated orphans refuse the run; bare orphans need a flag
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_refuses_and_writes_nothing_when_a_curated_orphan_exists(tree, kind):
+    norm = write_stored(
+        tree, kind, [stored_record(), stored_record(record_id="thirukkural_0002")]
+    )
+    combined = work_dir(tree, kind) / "thirukkural.json"
+    combined.parent.mkdir(parents=True, exist_ok=True)
+    combined.write_text("sentinel", encoding="utf-8")
+    before = snapshot(work_dir(tree, kind))
+
+    with pytest.raises(corpus_write.CuratedOrphanError) as caught:
+        run_writer(kind, [fresh_record()])
+
+    assert [path.name for path in caught.value.orphans] == ["thirukkural_0002.json"]
+    assert snapshot(work_dir(tree, kind)) == before
+    assert combined.read_text(encoding="utf-8") == "sentinel"
+    assert (norm / "thirukkural_0002.json").exists()
+    assert not list(norm.glob("*.tmp"))
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_keeps_a_bare_orphan_unless_dropping_is_allowed(tree, kind):
+    bare = fresh_record(record_id="thirukkural_0002")
+    norm = write_stored(tree, kind, [stored_record(), bare])
+
+    run_writer(kind, [fresh_record()])
+
+    assert (norm / "thirukkural_0002.json").exists()  # kept by default
+
+    run_writer(kind, [fresh_record()], allow_orphan_drop=True)
+
+    assert not (norm / "thirukkural_0002.json").exists()
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_never_drops_a_curated_orphan_even_when_allowed(tree, kind):
+    norm = write_stored(
+        tree, kind, [stored_record(), stored_record(record_id="thirukkural_0002")]
+    )
+
+    with pytest.raises(corpus_write.CuratedOrphanError):
+        run_writer(kind, [fresh_record()], allow_orphan_drop=True)
+
+    assert (norm / "thirukkural_0002.json").exists()
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_aborts_on_a_corrupt_stored_record(tree, kind):
+    norm = write_stored(tree, kind, [stored_record()])
+    (norm / "thirukkural_0001.json").write_text("{not json", encoding="utf-8")
+    before = snapshot(work_dir(tree, kind))
+
+    with pytest.raises(corpus_write.CorruptRecordError):
+        run_writer(kind, [fresh_record()])
+
+    assert snapshot(work_dir(tree, kind)) == before
+    assert (norm / "thirukkural_0001.json").read_text(encoding="utf-8") == "{not json"
+
+
+# --------------------------------------------------------------------------- #
+# Atomicity
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_restores_every_file_when_a_replace_fails(tree, kind, monkeypatch):
+    write_stored(tree, kind, [stored_record()])
+    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")])
+    before = snapshot(work_dir(tree, kind))
+
+    real_replace = corpus_write.os.replace
+    calls = {"n": 0}
+
+    def flaky_replace(src, dst):
+        calls["n"] += 1
+        if calls["n"] == 3:
+            raise OSError("disk full")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(corpus_write.os, "replace", flaky_replace)
+    with pytest.raises(OSError):
+        run_writer(kind, [fresh_record(text="முற்றிலும் வேறு")])
+
+    assert snapshot(work_dir(tree, kind)) == before
+    assert not list(work_dir(tree, kind).rglob("*.tmp"))
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_is_byte_stable_across_two_runs(tree, kind):
+    write_stored(tree, kind, [stored_record()])
+
+    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")])
+    first = snapshot(work_dir(tree, kind))
+    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")])
+    second = snapshot(work_dir(tree, kind))
+
+    assert first == second
+    assert not list(work_dir(tree, kind).rglob("*.tmp"))
+
+
+def test_merge_existing_is_a_noop_when_nothing_is_stored(tmp_path):
+    records = [fresh_record()]
+
+    merged = corpus_write.merge_existing(tmp_path / "normalized", records)
+
+    assert merged == records
+
+
+# --------------------------------------------------------------------------- #
+# Line endings and rollback recovery
+# --------------------------------------------------------------------------- #
+
+
+def test_write_files_preserves_crlf_and_lf(tmp_path):
+    crlf = tmp_path / "crlf.json"
+    crlf.write_bytes(b'{\r\n "a": 1\r\n}\r\n')
+    lf = tmp_path / "lf.json"
+    lf.write_bytes(b'{\n "a": 1\n}\n')
+    fresh = tmp_path / "fresh.json"
+
+    corpus_write.write_files(
+        {crlf: '{\n "a": 2\n}\n', lf: '{\n "a": 2\n}\n', fresh: '{\n "a": 2\n}\n'}
+    )
+
+    assert crlf.read_bytes() == b'{\r\n "a": 2\r\n}\r\n'  # CRLF stays CRLF
+    assert lf.read_bytes() == b'{\n "a": 2\n}\n'  # LF stays LF
+    assert fresh.read_bytes() == b'{\n "a": 2\n}\n'  # new files default to LF
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_preserves_the_stored_line_endings(tree, kind):
+    norm = write_stored(tree, kind, [stored_record()])
+    stored_path = norm / "thirukkural_0001.json"
+    crlf = stored_path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    stored_path.write_bytes(crlf)
+
+    run_writer(kind, [fresh_record()])
+
+    written = stored_path.read_bytes()
+    assert b"\r\n" in written
+    assert written.count(b"\n") == written.count(b"\r\n")
+
+
+def test_write_files_keeps_a_backup_and_names_every_file_when_rollback_fails(
+    tmp_path, monkeypatch
+):
+    first = tmp_path / "first.json"
+    second = tmp_path / "second.json"
+    first.write_bytes(b"one")
+    second.write_bytes(b"two")
+    original_second = second.read_bytes()
+
+    real_replace = corpus_write.os.replace
+    calls = {"n": 0}
+
+    def flaky_replace(src, dst):
+        calls["n"] += 1
+        if calls["n"] == 2:  # the second replace fails, after the first succeeded
+            raise OSError("disk full")
+        return real_replace(src, dst)
+
+    real_restore = corpus_write._restore
+
+    def failing_restore(path, original):
+        if path == second:
+            raise OSError("cannot restore")
+        return real_restore(path, original)
+
+    monkeypatch.setattr(corpus_write.os, "replace", flaky_replace)
+    monkeypatch.setattr(corpus_write, "_restore", failing_restore)
+
+    with pytest.raises(corpus_write.RollbackError) as caught:
+        corpus_write.write_files({first: "ONE", second: "TWO"})
+
+    error = caught.value
+    assert error.failed == [second]
+    backup = error.backups[second]
+    assert backup.exists() and backup.read_bytes() == original_second
+    assert first.read_bytes() == b"one"  # the file that could be restored, was
+    assert not list(tmp_path.glob("*.tmp"))
