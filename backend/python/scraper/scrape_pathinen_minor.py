@@ -425,7 +425,9 @@ def write_package(
     The records come from a fresh parse, so each stored record is merged into its
     replacement first: sign-offs, poets, translations, provenance and word
     annotations cannot be re-derived from the source (#172). A stored record the
-    parse no longer produces is never deleted while it carries curated data.
+    parse no longer produces is never deleted while it carries curated data, and a
+    reviewed bare orphan is deleted in the same transaction as the writes, so the
+    combined file and `normalized/` always name the same records.
     """
     out_dir = DATA_TEXT / work.id
     norm = out_dir / "normalized"
@@ -462,10 +464,8 @@ def write_package(
     files[out_dir / "datapackage.json"] = (
         json.dumps(package, ensure_ascii=False, indent=2) + "\n"
     )
-    corpus_write.write_files(files)
+    corpus_write.write_files(files, remove=dropped)
 
-    for path in dropped:
-        path.unlink(missing_ok=True)
     if dropped:
         names = ", ".join(path.name for path in dropped)
         print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: {names}")

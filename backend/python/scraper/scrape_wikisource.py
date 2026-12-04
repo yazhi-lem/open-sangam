@@ -461,6 +461,8 @@ def write_work(
     annotations cannot be re-derived from the wikitext (#172). A stored record
     the parse no longer produces used to be unlinked outright; now it refuses the
     run while it carries curated data, and bare orphans need an explicit flag.
+    Even then the deletion is part of the same transaction as the writes, so the
+    combined file and `normalized/` always name the same records.
     """
     out_dir = TEXTS / work_id
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -537,10 +539,8 @@ def write_work(
         ]
     )
 
-    corpus_write.write_files(files)
+    corpus_write.write_files(files, remove=dropped)
 
-    for path in dropped:
-        path.unlink(missing_ok=True)
     if dropped:
         names = ", ".join(path.name for path in dropped)
         print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: {names}")

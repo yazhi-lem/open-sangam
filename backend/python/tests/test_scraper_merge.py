@@ -8,7 +8,9 @@ replace that:
 1. merge the stored record into the fresh one before writing it;
 2. refuse the run, writing nothing, when a stored record would disappear while it
    still carries curated data (and never delete such a record);
-3. stage every output and replace it atomically, so a failed run changes nothing.
+3. stage every output and replace it atomically, so a failed run changes nothing —
+   and a reviewed orphan is deleted inside that same transaction, so the drop
+   cannot leave `normalized/` and the combined file disagreeing.
 
 Pure local: tmp directories, fabricated records, no network, no real corpus.
 Run from backend/python/:
@@ -16,7 +18,9 @@ Run from backend/python/:
     pytest tests/test_scraper_merge.py
 """
 
+import dataclasses
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -548,3 +552,90 @@ def test_write_files_keeps_a_backup_and_names_every_file_when_rollback_fails(
     assert backup.exists() and backup.read_bytes() == original_second
     assert first.read_bytes() == b"one"  # the file that could be restored, was
     assert not list(tmp_path.glob("*.tmp"))
+
+
+# --------------------------------------------------------------------------- #
+# Orphan deletion belongs to the write transaction
+# --------------------------------------------------------------------------- #
+
+
+def test_write_files_removes_in_the_same_transaction(tmp_path):
+    keep = tmp_path / "keep.json"
+    gone = tmp_path / "gone.json"
+    keep.write_bytes(b"old")
+    gone.write_bytes(b"orphan")
+
+    corpus_write.write_files({keep: "new"}, remove=[gone])
+
+    assert keep.read_bytes() == b"new"
+    assert not gone.exists()
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_write_files_puts_a_deleted_file_back_when_a_later_delete_fails(
+    tmp_path, monkeypatch
+):
+    # The gap this closes: deleting after `write_files()` returns leaves the
+    # combined file at N records while `normalized/` still holds N+1. Inside the
+    # transaction, a failed delete undoes the writes too.
+    keep = tmp_path / "keep.json"
+    first = tmp_path / "first.json"
+    second = tmp_path / "second.json"
+    keep.write_bytes(b"old keep")
+    first.write_bytes(b"first orphan")
+    second.write_bytes(b"second orphan")
+
+    real_remove = corpus_write._remove
+
+    def failing_remove(path):
+        if path == second:
+            raise OSError("cannot delete")
+        return real_remove(path)
+
+    monkeypatch.setattr(corpus_write, "_remove", failing_remove)
+
+    with pytest.raises(OSError):
+        corpus_write.write_files({keep: "new keep"}, remove=[first, second])
+
+    assert keep.read_bytes() == b"old keep"
+    assert first.read_bytes() == b"first orphan"  # already deleted, put back
+    assert second.read_bytes() == b"second orphan"
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_write_files_refuses_a_path_that_is_both_written_and_removed(tmp_path):
+    path = tmp_path / "both.json"
+    path.write_bytes(b"old")
+
+    with pytest.raises(ValueError):
+        corpus_write.write_files({path: "new"}, remove=[path])
+
+    assert path.read_bytes() == b"old"
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_deletes_the_bare_orphan_inside_the_write_transaction(
+    tree, kind, monkeypatch
+):
+    # Behavioural form: make the delete fail. The run must leave the corpus
+    # byte-identical, orphan included — never the combined file without it.
+    norm = write_stored(
+        tree, kind, [stored_record(), fresh_record(record_id="thirukkural_0002")]
+    )
+    before = snapshot(work_dir(tree, kind))
+    orphan = norm / "thirukkural_0002.json"
+
+    def failing_remove(path):
+        raise OSError("cannot delete")
+
+    monkeypatch.setattr(corpus_write, "_remove", failing_remove)
+
+    with pytest.raises(OSError):
+        run_writer(kind, [fresh_record()], allow_orphan_drop=True)
+
+    assert snapshot(work_dir(tree, kind)) == before
+    assert orphan.exists()
+    assert not list(work_dir(tree, kind).rglob("*.tmp"))
+    assert not list(work_dir(tree, kind).rglob("*.rollback.bak"))
+
+

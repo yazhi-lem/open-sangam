@@ -436,7 +436,9 @@ def write_work(work: str, records: list[dict], allow_orphan_drop: bool = False) 
     This is a rebuild from a fresh scrape, so every stored record is merged into
     its replacement first: sign-offs, poets, translations, provenance and word
     annotations cannot be re-derived from the source (#172). A stored record the
-    scrape no longer produces is never deleted while it carries curated data.
+    scrape no longer produces is never deleted while it carries curated data, and
+    a reviewed bare orphan is deleted in the same transaction as the writes, so
+    the combined file and `normalized/` always name the same records.
     """
     meta = SOURCES[work]
     work_dir = DATA_BASE / work
@@ -491,10 +493,8 @@ def write_work(work: str, records: list[dict], allow_orphan_drop: bool = False) 
     files[work_dir / "datapackage.json"] = json.dumps(
         datapackage, ensure_ascii=False, indent=2
     )
-    corpus_write.write_files(files)
+    corpus_write.write_files(files, remove=dropped)
 
-    for path in dropped:
-        path.unlink(missing_ok=True)
     if dropped:
         names = ", ".join(path.name for path in dropped)
         print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: {names}")

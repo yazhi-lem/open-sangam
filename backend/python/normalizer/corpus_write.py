@@ -15,8 +15,10 @@ three the same three rules:
    alternative is worse, because a file left in `normalized/` while the combined
    file stops listing it hides a record from every reader. A record that cannot
    be parsed aborts the run instead of being overwritten;
-3. **atomic write** — every output is staged to a temp file, then replaced, so
-   a failed write leaves the corpus exactly as it was.
+3. **atomic write** — every output is staged to a temp file, then replaced, and
+   the reviewed orphans are deleted in the same step, so a failed run leaves the
+   corpus exactly as it was: no file is written and no orphan is removed unless
+   the whole set landed.
 
 Used by the scrapers; `normalize_all` keeps its own merge path.
 """
@@ -26,7 +28,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 from normalizer.normalize_all import merge_generated_fields
@@ -207,6 +209,11 @@ def _newline_for(original: bytes | None) -> str:
     return "\r\n" if original and b"\r\n" in original else "\n"
 
 
+def _remove(path: Path) -> None:
+    """Delete `path` if it is there."""
+    path.unlink(missing_ok=True)
+
+
 def _restore(path: Path, original: bytes | None) -> None:
     """Put `original` back at `path`, or delete a file the run created."""
     if original is None:
@@ -242,18 +249,33 @@ def _rollback(
     return failed, backups
 
 
-def write_files(files: Mapping[Path, str]) -> None:
-    """Stage every output, then replace each one; undo the set if one fails.
+def write_files(
+    files: Mapping[Path, str], *, remove: Iterable[Path] = ()
+) -> None:
+    """Stage every output, then replace and delete; undo the set if one fails.
 
     `os.replace` is atomic **per file**, not across the set: a multi-file update
     has no transaction, so this function stages every file first (a failure while
-    staging leaves the corpus untouched), then replaces them one at a time, and
-    restores the originals if a replace fails part-way.
+    staging leaves the corpus untouched), then replaces and deletes them one at a
+    time, and restores the originals if any of those steps fails part-way.
+
+    `remove` is the reviewed orphans. It is part of the same transaction on
+    purpose: a deletion done after this call (as the writers used to) can leave
+    the combined file naming N records while `normalized/` still holds N+1 — the
+    half-state the merge exists to prevent. The bytes of every path in `remove`
+    are kept before the deletes run, so a failure part-way through deletions puts
+    the set back the way it was.
 
     Restoration is best effort. If it fails too, `RollbackError` names every file
     left in the failed state, and the original bytes of each are written beside
     it as `<name>.rollback.bak` so nothing is lost.
     """
+    removals = list(remove)
+    overlap = set(files) & set(removals)
+    if overlap:
+        names = ", ".join(sorted(path.name for path in overlap))
+        raise ValueError(f"cannot write and remove the same file(s): {names}")
+
     staged: list[tuple[Path, Path]] = []
     originals: dict[Path, bytes | None] = {}
     try:
@@ -271,8 +293,14 @@ def write_files(files: Mapping[Path, str]) -> None:
                 handle.write(text.replace("\r\n", "\n").replace("\n", newline))
                 handle.flush()
                 os.fsync(handle.fileno())
+        # Read the removals' bytes before anything changes, so the rollback can
+        # put a half-deleted set back together.
+        for path in removals:
+            originals[path] = path.read_bytes() if path.exists() else None
         for tmp, path in staged:
             os.replace(tmp, path)
+        for path in removals:
+            _remove(path)
     except BaseException as exc:
         failed, backups = _rollback(staged, originals)
         if failed:
