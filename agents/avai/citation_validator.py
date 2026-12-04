@@ -12,6 +12,7 @@ import json
 import re
 import unicodedata
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, List, Optional, Tuple
 
 from .schemas import (
@@ -750,27 +751,51 @@ class PulavarCitationValidator:
 # two hard, checkable markers and leaves the judgement to the caller:
 #   * Grantha letters (ஜ ஶ ஷ ஸ ஹ, க்ஷ) never occur in native Tamil words.
 #   * A curated loan list of வடமொழி words with a native replacement.
-# It is deterministic and model-free. The loan list is seeded from the
-# `tamil-tani-tamil` skill table; B4 expands it and every entry needs a
-# native-speaker sign-off before it ships.
+# It is deterministic and model-free. The loan list lives in
+# ``data/knowledge/loan_terms.json`` so a reviewer can edit and sign off one
+# entry at a time; B4 curation and native-speaker sign-off are still open on
+# #156 and every ``reviewed_by`` there is still null.
 
 # Grantha letters and the க்ஷ ligature. Any of these in a "pure" sentence means
-# a Sanskrit loan is still present.
-_GRANTHA_CHARS = {"\u0B9C", "\u0BB6", "\u0BB7", "\u0BB8", "\u0BB9"}
+# a Sanskrit loan is still present. PURE_TAMIL_RULE in instructions.py repeats
+# this letter set; keep the two in step so the prompt and the gate always agree
+# on what counts as a Grantha letter.
+GRANTHA_LETTERS = frozenset({"\u0B9C", "\u0BB6", "\u0BB7", "\u0BB8", "\u0BB9"})
 _GRANTHA_KSSHA = "\u0B95\u0BCD\u0BB7"
 _TAMIL_WORD_RE = re.compile(r"[\u0B80-\u0BFF]+")
 
-# Seed loan list: வடமொழி word -> native replacement. Sourced from the
-# tamil-tani-tamil skill substitution table. B4 owns curation and sign-off.
-_LOAN_TERMS: dict[str, str] = {
-    "தர்மம்": "அறம்",
-    "யுத்தம்": "போர்",
-    "சந்தோஷம்": "மகிழ்ச்சி",
-    "ஜனம்": "மக்கள்",
-    "ஷரீரம்": "உடல்",
-    "ஸ்தலம்": "இடம்",
-    "ஹாஸ்பிடல்": "மருத்துவமனை",
-}
+_LOAN_TERMS_FILE = Path(__file__).resolve().parents[2] / "data" / "knowledge" / "loan_terms.json"
+
+
+def _load_loan_terms(path: Path = _LOAN_TERMS_FILE) -> dict[str, str]:
+    """Read the curated loan list. A missing or malformed file is an error.
+
+    The gate must not silently fall back to an empty list: an empty loan list
+    would report every answer as pure.
+    """
+    try:
+        entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
+        return {entry["term"]: entry["replacement"] for entry in entries}
+    except (OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"curated loan list missing or unreadable: {path}") from exc
+
+
+_LOAN_TERMS: dict[str, str] = _load_loan_terms()
+
+
+_LOAN_STEM_SUFFIX = "\u0BAE\u0BCD"  # ம் — the Tamil ending on வடமொழி abstract nouns
+
+
+def _loan_stem(term: str) -> str:
+    """The part of a loan word that stays fixed under Tamil inflection.
+
+    வடமொழி abstract nouns wear the Tamil -ம் ending (தர்மம், தேசம்), which
+    inflection replaces: தர்மத்தை, தேசத்தில். Matching the bare term would miss
+    all of those, so match its -ம்-less stem and report the whole word.
+    """
+    if len(term) > len(_LOAN_STEM_SUFFIX) and term.endswith(_LOAN_STEM_SUFFIX):
+        return term[: -len(_LOAN_STEM_SUFFIX)]
+    return term
 
 
 @dataclass(frozen=True)
@@ -823,27 +848,28 @@ def verify_tamil_purity(
     """Return a deterministic purity report for ``text``.
 
     Grantha letters are always scanned. The loan list defaults to the curated
-    seed; pass ``loan_terms`` to override it (an empty dict disables the loan
-    scan). Pure Tamil returns ``is_pure=True`` with no spans.
+    ``data/knowledge/loan_terms.json``; pass ``loan_terms`` to override it (an
+    empty dict disables the loan scan). Pure Tamil returns ``is_pure=True`` with
+    no spans. Every span is a whole Tamil word, so ``text[start:end]`` is always
+    something the caller can show or rewrite.
     """
     spans: List[PuritySpan] = []
 
     for match in _TAMIL_WORD_RE.finditer(text):
         word = match.group()
-        if _GRANTHA_KSSHA in word or any(ch in _GRANTHA_CHARS for ch in word):
+        if _GRANTHA_KSSHA in word or any(ch in GRANTHA_LETTERS for ch in word):
             spans.append(PuritySpan(word, match.start(), match.end(), "grantha"))
 
     terms = _LOAN_TERMS if loan_terms is None else loan_terms
-    for term, replacement in terms.items():
-        start = 0
-        while True:
-            index = text.find(term, start)
-            if index == -1:
+    stems = {_loan_stem(term): replacement for term, replacement in terms.items()}
+    for match in _TAMIL_WORD_RE.finditer(text):
+        word = match.group()
+        for stem, replacement in stems.items():
+            if word.startswith(stem):
+                spans.append(
+                    PuritySpan(word, match.start(), match.end(), "loan", replacement)
+                )
                 break
-            spans.append(
-                PuritySpan(term, index, index + len(term), "loan", replacement)
-            )
-            start = index + 1
 
     spans.sort(key=lambda span: (span.start, span.end))
     return PurityReport(text=text, spans=tuple(spans))
@@ -861,5 +887,6 @@ __all__ = [
     "verify_tamil_purity",
     "PurityReport",
     "PuritySpan",
+    "GRANTHA_LETTERS",
     "ABSTENTION_MESSAGES_TA",
 ]

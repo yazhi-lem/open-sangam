@@ -7,9 +7,15 @@ The gates consume the *already validated* ``PulavarAnswer`` that
 model or re-parse raw output — the REST door and the ADK door both validate
 first, and the gate is the second, deterministic read of that result.
 
-User-facing Tamil ``reasons`` are deliberately left empty until B3 decides the
-failure mode and a native speaker reviews the wording. ``evidence`` carries the
-structured detail so the caller can render or log it without guessing.
+User-facing Tamil ``reasons`` are deliberately left empty until a native
+speaker reviews the wording (#157).
+
+Failure mode (B3, chosen once in #156): **flag, never rewrite**. A gate that
+fails the purity check reports the offending words in ``evidence`` under
+``impure_terms`` and stops there. There is no second model pass that repairs
+the answer: a rewrite is another generation that could fabricate, and the
+caller already turns any failing gate into an explicit ``harness_rejected``
+abstention. The answer's own text is never edited in place.
 """
 
 from __future__ import annotations
@@ -76,7 +82,11 @@ def aram_gate(
     2. every citation present is valid (the validator already rejects fabricated
        sources, wrong attribution, and unsupported factual claims),
     3. the evidence status is ``verified`` or ``partially_verified``,
-    4. both ``answer_text`` and ``answer_text_ta`` are Grantha-free.
+    4. both ``answer_text`` and ``answer_text_ta`` are Grantha-free and carry no
+       curated வடமொழி loan word (see ``data/knowledge/loan_terms.json``).
+
+    Purity failures are flagged, not repaired (B3): the offending words land in
+    ``evidence["impure_terms"]`` and the answer text is returned untouched.
 
     A greeting with no citations still passes: the validator only leaves a
     non-abstained answer when its factual claims are supported, so "no

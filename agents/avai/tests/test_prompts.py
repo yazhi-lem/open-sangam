@@ -71,3 +71,37 @@ def test_reflection_rule_is_in_every_pulavar_persona():
         PARANAR_INSTRUCTION,
     ):
         assert REFLECTION_RULE in instruction
+
+
+def test_pure_tamil_rule_states_the_three_tani_tamil_markers():
+    """B1 (#156): the prompt must ask for exactly what the gate enforces."""
+    from avai.citation_validator import GRANTHA_LETTERS
+    from avai.instructions import PURE_TAMIL_RULE
+
+    for letter in sorted(GRANTHA_LETTERS):
+        assert letter in PURE_TAMIL_RULE
+    assert "க்ஷ" in PURE_TAMIL_RULE
+    # A Sanskrit abstract noun must carry its native replacement in the rule.
+    assert "தர்மம் → அறம்" in PURE_TAMIL_RULE
+    # The only Latin script the rule allows.
+    assert "kurunthokai_100" in PURE_TAMIL_RULE
+
+
+def test_purity_rule_is_in_every_pulavar_persona():
+    from avai.instructions import (
+        AVVAIYAR_INSTRUCTION,
+        KAPILAR_INSTRUCTION,
+        NAKKIRAR_INSTRUCTION,
+        PARANAR_INSTRUCTION,
+        PURE_TAMIL_RULE,
+        THOLKAPPIYAR_INSTRUCTION,
+    )
+
+    for instruction in (
+        NAKKIRAR_INSTRUCTION,
+        AVVAIYAR_INSTRUCTION,
+        KAPILAR_INSTRUCTION,
+        THOLKAPPIYAR_INSTRUCTION,
+        PARANAR_INSTRUCTION,
+    ):
+        assert PURE_TAMIL_RULE in instruction
