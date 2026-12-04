@@ -200,6 +200,8 @@ def test_committed_baseline_matches_the_tree():
     # The guard on the guard: the committed baseline must actually carry the
     # per-poem coverage map, or the #175 regression stays invisible to --compare.
     assert baseline["poetCoveragePerPoem"]
+    # Same for the annotation counts (#176).
+    assert baseline["annotationsPerPoem"]
 
 
 def test_poet_coverage_covers_exactly_the_poems_that_exist(corpus):

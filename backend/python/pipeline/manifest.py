@@ -2,8 +2,8 @@
 
 Records, in one small JSON file, the numbers a bad pipeline run would quietly
 shrink: verses per poem, total verses, distinct poets, per-poem poet coverage,
-scholar sign-offs, knowledge-graph size, the hash of the two curated files
-(`conventions.json` and
+scholar sign-offs, word-annotation counts, knowledge-graph size, the hash of the
+two curated files (`conventions.json` and
 `poet-aliases.json`), and the hash of the generated knowledge files and every
 normalized poem file. Compare two manifests to detect a regression.
 
@@ -51,6 +51,10 @@ KNOWLEDGE_DIR = DATA_DIR / "knowledge"
 DEFAULT_OUT = DATA_DIR / "pipeline" / "manifest.json"
 
 SCHEMA_VERSION = 1
+
+# Word fields an annotation run fills in. They cannot be rebuilt from `raw/`, so
+# losing them is data loss even when every verse is still there (#176).
+ANNOTATION_FIELDS = ("etymology", "root", "gloss")
 
 
 def sha256_file(path: Path) -> str | None:
@@ -118,6 +122,7 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
     verses_per_poem: dict[str, int] = {}
     signed_off_per_poem: dict[str, int] = {}
     poet_coverage_per_poem: dict[str, dict[str, int]] = {}
+    annotations_per_poem: dict[str, dict[str, int]] = {}
     normalized_files: dict[str, str | None] = {}
     poets: set[str] = set()
 
@@ -134,6 +139,14 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
             "withPoet": sum(1 for record in records if canonical_poet(record.get("poet"))),
             "records": len(records),
         }
+        annotations = dict.fromkeys(ANNOTATION_FIELDS, 0)
+        for record in records:
+            for line in record.get("lines") or []:
+                for word in line.get("words") or []:
+                    for field in ANNOTATION_FIELDS:
+                        if word.get(field):
+                            annotations[field] += 1
+        annotations_per_poem[poem] = annotations
         for record in records:
             # canonical_poet() already returns None for anonymous/lost-attribution
             # names, which is the same convention knowledge/build_graph.py uses.
@@ -150,6 +163,7 @@ def build_manifest(texts_dir: Path = TEXTS_DIR, knowledge_dir: Path = KNOWLEDGE_
         "totalVerses": sum(verses_per_poem.values()),
         "poets": len(poets),
         "poetCoveragePerPoem": dict(sorted(poet_coverage_per_poem.items())),
+        "annotationsPerPoem": dict(sorted(annotations_per_poem.items())),
         "signedOff": sum(signed_off_per_poem.values()),
         "signedOffPerPoem": dict(sorted(signed_off_per_poem.items())),
         "graph": graph,
@@ -200,8 +214,8 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
 
     `schema` stays 1 through the additions in this PR because the format has
     never shipped; a future shape change must bump it, since it is compared here.
-    A manifest without `signedOffPerPoem` or `poetCoveragePerPoem` is treated as
-    unknown, not as zero.
+    A manifest without `signedOffPerPoem`, `poetCoveragePerPoem` or
+    `annotationsPerPoem` is treated as unknown, not as zero.
     """
     problems: list[str] = []
 
@@ -250,6 +264,24 @@ def compare_manifests(before: dict[str, Any], after: dict[str, Any]) -> list[str
     was_signed, now_signed = before.get("signedOff"), after.get("signedOff")
     if was_signed is not None and now_signed is not None and now_signed < was_signed:
         problems.append(f"verified records: {was_signed} -> {now_signed} ({now_signed - was_signed:+d})")
+
+    # Word annotations are authored by a run and cannot be rebuilt from raw/, so a
+    # drop is loss (#176). Only report it when the poem's verses held or grew: a
+    # lost verse is already the hard failure above, and one cause should not
+    # produce two.
+    before_annotations = before.get("annotationsPerPoem") or {}
+    after_annotations = after.get("annotationsPerPoem") or {}
+    for poem, before_entry in sorted(before_annotations.items()):
+        after_entry = after_annotations.get(poem)
+        if after_entry is None:
+            continue  # key absent means unknown, not zero annotations
+        if after_poems.get(poem, 0) < before_poems.get(poem, 0):
+            continue  # already reported as lost verses
+        for field in ANNOTATION_FIELDS:
+            was = (before_entry or {}).get(field, 0)
+            now = (after_entry or {}).get(field, 0)
+            if now < was:
+                problems.append(f"poem '{poem}' lost word annotations: {field} {was} -> {now}")
 
     # Poet attribution can be destroyed one poem at a time while `poets` holds,
     # because that count is a distinct set of names (#175). Coverage is the
