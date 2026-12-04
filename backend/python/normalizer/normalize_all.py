@@ -265,10 +265,22 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
         # A revoked sign-off stays revoked until a human clears the flag.
         record["needs_review"] = True
 
+    # culturalNotes is curated: a rebuild starts from an empty list, and only a
+    # human adds notes, so keep what is stored until someone replaces it.
+    if not record.get("culturalNotes") and existing.get("culturalNotes"):
+        record["culturalNotes"] = existing["culturalNotes"]
+
     # Word-level annotations are matched by surface form, never by position: a
     # source-text correction that changes the word list moves annotations with
     # the words that survived and parks the rest in `etymologyStale` (#176).
-    if existing.get("etymologyMeta") or existing.get("etymologyStale"):
+    # The gate is the annotations themselves, not the provenance: a record can
+    # carry word fields without an `etymologyMeta` block (a manual annotation,
+    # an older run), and those must not be dropped because provenance is absent.
+    if (
+        existing.get("etymologyMeta")
+        or existing.get("etymologyStale")
+        or any(carries_annotation(word) for word in record_words(existing))
+    ):
         merge_word_annotations(record, existing)
 
     return record
