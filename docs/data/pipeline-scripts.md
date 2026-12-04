@@ -256,8 +256,16 @@ Those writers also refuse rather than erase:
   reviewed it — then it is deleted, and never a curated one;
 - a stored record that cannot be parsed aborts the run instead of being
   overwritten;
-- every output is staged to a temp file and replaced atomically, so a failed
-  run leaves the corpus byte-identical.
+- every output is staged to a temp file and replaced atomically, and a reviewed
+  orphan is deleted in that same transaction, so a failed run leaves the corpus
+  byte-identical and `normalized/` and the combined file always name the same
+  records. A delete that ran after the writes could leave the combined file at N
+  records while `normalized/` still held N+1 — the half-state this protection
+  exists to prevent;
+- atomicity is **per work**, not across the batch: `--work all` writes each work
+  as it validates it, so an earlier work stays written when a later one refuses.
+  Re-run the refused work once it is resolved; a refused `--work all` did not
+  necessarily change nothing.
 
 `scraper/scrape_projectmadurai.py` is a different shape: it edits the stored
 records in place, so it does not wipe them, but a *replaced* line still loses
