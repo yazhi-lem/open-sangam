@@ -19,6 +19,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .. import auth, health, persistence, rate_limit, safety, telemetry
 from ..citation_validator import PulavarCitationValidator
+from ..discussion import DiscussionError, run_discussion
 from ..output_contract import finalize_text
 from ..poets.avvaiyar import avvaiyar_agent
 from ..poets.kapilar import kapilar_agent
@@ -41,6 +42,9 @@ from .schemas import (
     AskRequest,
     AskResponse,
     Citation,
+    DiscussMetadata,
+    DiscussRequest,
+    DiscussResponse,
     PulavarAnswer,
     PulavarClaim,
 )
@@ -473,5 +477,122 @@ async def ask(
             token_out=token_out_total,
             cost_usd=cost_usd,
             cost_inr=telemetry.usd_to_inr(cost_usd),
+        ),
+    )
+
+
+_DISCUSSION_USER_ID = "avai-discussion"
+
+
+@app.post("/avai/discuss", response_model=DiscussResponse)
+async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResponse:
+    """அவை discussion mode: several pulavars argue a topic from their own poems.
+
+    The orchestration lives in ``avai.discussion``; this route only checks the
+    caller, supplies the ADK runners as the speaker, and records telemetry. Every
+    turn passes the same validator and முப்பால் harness as ``/avai/ask``.
+    """
+    auth.require_api_token(http_request)
+    await _check_rate_limit(http_request)
+
+    input_safety = safety.inspect_input(request.topic)
+    if not input_safety.allowed:
+        telemetry.inc(
+            "avai_safety_blocks_total", stage="input", category=input_safety.category
+        )
+        raise HTTPException(status_code=400, detail=input_safety.reason)
+
+    provider, model_name = _MODEL_LABEL.split(":", 1)
+    usage = {"calls": 0, "token_in": 0, "token_out": 0, "cost_usd": 0.0}
+
+    async def speak(pulavar: str, prompt: str) -> str:
+        # Each turn is a fresh one-message session: the prompt carries all the
+        # discussion context, so no turn can leak another's hidden state.
+        runner = _RUNNERS[pulavar]
+        session_id = f"discuss-{uuid.uuid4()}"
+        await _session_service.create_session(
+            app_name=sessions.APP_NAME, user_id=_DISCUSSION_USER_ID, session_id=session_id
+        )
+        content = types.Content(role="user", parts=[types.Part(text=prompt)])
+        text = ""
+        token_in = token_out = 0
+        start = time.monotonic()
+        status = "ok"
+        try:
+            async for event in runner.run_async(
+                user_id=_DISCUSSION_USER_ID, session_id=session_id, new_message=content
+            ):
+                event_in, event_out = telemetry.extract_usage(event)
+                token_in += event_in
+                token_out += event_out
+                if event.content and event.content.parts:
+                    for part in event.content.parts:
+                        if part.text:
+                            text += part.text
+        except Exception as exc:
+            status = "error"
+            telemetry.inc(
+                "avai_agent_errors_total", pulavar=pulavar, error_type=type(exc).__name__
+            )
+            raise
+        finally:
+            usage["calls"] += 1
+            usage["token_in"] += token_in
+            usage["token_out"] += token_out
+            usage["cost_usd"] += telemetry.record_model_call(
+                provider=provider,
+                model=model_name,
+                latency_ms=(time.monotonic() - start) * 1000,
+                token_in=token_in,
+                token_out=token_out,
+                status=status,
+            )
+            try:
+                await _session_service.delete_session(
+                    app_name=sessions.APP_NAME,
+                    user_id=_DISCUSSION_USER_ID,
+                    session_id=session_id,
+                )
+            except Exception:
+                logger.debug("discussion session cleanup failed", exc_info=True)
+        return text
+
+    start = time.monotonic()
+    try:
+        discussion = await run_discussion(
+            request.topic,
+            speak,
+            participants=request.participants,
+            rounds=request.rounds,
+            validator=_citation_validator,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except DiscussionError as exc:
+        logger.error("Avai discussion failed: every model call errored")
+        detail = "Agent execution failed. Please try again."
+        if os.getenv("AVAI_DEBUG_ERRORS") == "1":
+            detail = f"Agent execution failed: {exc}"
+        raise HTTPException(status_code=502, detail=detail) from exc
+
+    for turn in [*discussion.turns, discussion.summary]:
+        telemetry.inc(
+            "avai_discussion_turns_total",
+            pulavar=turn.pulavar,
+            stage=turn.stage,
+            rejection=turn.rejection,
+        )
+
+    return DiscussResponse(
+        discussion=discussion,
+        metadata=DiscussMetadata(
+            model=_MODEL_LABEL,
+            elapsed_ms=int((time.monotonic() - start) * 1000),
+            timestamp=datetime.now(timezone.utc).isoformat(),
+            model_calls=usage["calls"],
+            token_in=usage["token_in"],
+            token_out=usage["token_out"],
+            cost_usd=usage["cost_usd"],
+            cost_inr=telemetry.usd_to_inr(usage["cost_usd"]),
         ),
     )

@@ -17,6 +17,7 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 |---|---|---|
 | Council and routing | ✅ | Five poets, hub-and-spoke default, mesh opt-in (`SANGAM_AVAI_TOPOLOGY=mesh`), REST and ADK share `agents/avai/routing.py` |
 | REST door | ✅ | `POST /avai/ask` returns citations, claims, abstention, `muppal`, and `pulavar_answer` |
+| Discussion mode | 🔶 code | `POST /avai/discuss`: நக்கீரர் convenes, pulavars answer from their own poems over 1–3 rounds, cited summary; every turn validated and gated; prompts await native review; REST only (no ADK door yet) |
 | ADK door | ✅ | `after_model` buffers streaming chunks; `after_agent` is the fallback; rejected answers become `harness_rejected` abstentions |
 | Citation contract | ✅ | `PulavarCitationValidator` rejects fabricated, mismatched, and unsupported claims and abstains explicitly |
 | Track D harness | ✅ code | அறம், பொருள், இன்பம் gates; `muppal.overall`; both doors enforce |

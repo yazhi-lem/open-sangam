@@ -216,6 +216,40 @@ curl -X POST http://localhost:8080/avai/ask \
   -d '{"message": "What tiṇai is kurunthokai_100?"}'
 ```
 
+## REST API — `POST /avai/discuss` (அவை discussion mode)
+
+`/avai/ask` routes a question to one pulavar. `/avai/discuss` puts a topic to
+the council instead (`discussion.py`):
+
+1. **Convene.** நக்கீரர் puts the topic to the participants — by default
+   ஔவையார், கபிலர், பரணர், தொல்காப்பியர்.
+2. **Opening round.** Each answers from the top-ranked lines of *their own
+   poems* (BM25 over the corpus, filtered by the colophon's poet), with
+   citations. தொல்காப்பியர் has no poems in the corpus, so he answers as the
+   grammarian from lines across the corpus.
+3. **Challenge rounds** (`rounds` − 1 of them). Each answers another
+   participant's accepted turn — agree, qualify or dispute — in a fixed rotation.
+4. **Close.** நக்கீரர் summarises the accepted turns, citing only verses the
+   avai already cited.
+
+Every turn goes through `finalize_text` — the same citation validator and
+முப்பால் harness as `/avai/ask` — plus one discussion rule: a pulavar must cite
+at least one of their own verses and may otherwise cite only verses already in
+the avai. A turn that fails is kept in the transcript as a safe abstention with
+a `rejection` code (`no_own_evidence`, `abstained`, `harness_rejected`,
+`not_own_poems`, `speaker_error`), never as the rejected text. If every model
+call fails the route returns `502`; it does not hide that as an abstention.
+
+```bash
+curl -X POST http://localhost:8080/avai/discuss \
+  -H "Content-Type: application/json" \
+  -d '{"topic": "மலை அருவி", "rounds": 2}'
+```
+
+A two-round discussion with four participants is 4 + 4 + 1 = 9 model calls;
+`metadata.model_calls`, tokens and cost cover all of them. The discussion
+prompts in `discussion.py` are AI-drafted Tamil awaiting native review.
+
 ### Durable sessions & distributed rate limiting
 
 Sessions use ADK's in-memory service by default. Set `AVAI_DATABASE_URL` to a
