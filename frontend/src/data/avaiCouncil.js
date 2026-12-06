@@ -1,0 +1,255 @@
+/**
+ * avaiCouncil.js — the words and people of the சங்க அவை app (/avai).
+ *
+ * Everything the app says lives here, in Tamil only. Keep it தனித்தமிழ்:
+ * no Sanskrit or English loans in visible text. Check a word against
+ * `data/knowledge/tani_tamil_lexicon.json` (open-sangam#183) before adding it.
+ * All wording here is a draft for a native reviewer.
+ *
+ * Personas, prompts and backend workflows stay in `pulavars.js`; this file adds
+ * only what the app shows: a short role, the emblem letter, and topics.
+ */
+import { POEM_BY_ID } from './poems.js'
+
+/** The convener and the four who speak in a discussion (DiscussionPulavar in the API). */
+export const CONVENER_ID = 'nakkirar'
+export const DISCUSSANT_IDS = ['avvaiyar', 'kapilar', 'paranar', 'tholkappiyar']
+export const COUNCIL_IDS = [CONVENER_ID, ...DISCUSSANT_IDS]
+
+/**
+ * Each poet's bubble: the name, a two-word role and the first letter shown in
+ * the emblem. No faces and no emoji: a letter in a bubble.
+ */
+export const COUNCIL = {
+  nakkirar: { id: 'nakkirar', name: 'நக்கீரர்', letter: 'ந', role: 'அவைத் தலைவர்', hue: 'bronze' },
+  avvaiyar: { id: 'avvaiyar', name: 'ஔவையார்', letter: 'ஔ', role: 'அறமும் வாழ்வும்', hue: 'antique' },
+  kapilar: { id: 'kapilar', name: 'கபிலர்', letter: 'க', role: 'குறிஞ்சியும் இயற்கையும்', hue: 'metallic' },
+  paranar: { id: 'paranar', name: 'பரணர்', letter: 'ப', role: 'வரலாறும் காட்சியும்', hue: 'deep' },
+  tholkappiyar: { id: 'tholkappiyar', name: 'தொல்காப்பியர்', letter: 'தொ', role: 'இலக்கணமும் மரபும்', hue: 'gold' },
+}
+
+/** The poet for an id from the backend, or a neutral stand-in for an unknown one. */
+export function councilMember(id) {
+  return COUNCIL[id] || { id: id || 'avai', name: 'அவை', letter: 'அ', role: '', hue: 'bronze' }
+}
+
+/**
+ * Suggested topics, grouped. Each is a full Tamil sentence that can go to
+ * POST /avai/discuss as the topic or to POST /avai/ask as the question.
+ * `poet` is who to ask when the reader picks "ask one poet".
+ */
+export const TOPIC_GROUPS = [
+  {
+    id: 'akam',
+    title: 'அகம்',
+    hint: 'காதலும் பிரிவும்',
+    topics: [
+      { text: 'முல்லையில் காத்திருத்தல்: தலைவி எப்படி ஆற்றியிருக்கிறாள்?', poet: 'avvaiyar' },
+      { text: 'குறிஞ்சியில் களவுக் காதல்: இரவுக் குறியும் அதன் அச்சமும்', poet: 'kapilar' },
+      { text: 'நெய்தலில் இரங்கல்: கடலும் கானலும் துயரைப் பேசுவது எப்படி?', poet: 'avvaiyar' },
+      { text: 'பாலையில் பிரிவு: வெம்மையும் வழியும் சொல்லும் பொருள்', poet: 'kapilar' },
+      { text: 'மருதத்தில் ஊடல்: தலைவியின் சினம் எப்படி வெளிப்படுகிறது?', poet: 'avvaiyar' },
+    ],
+  },
+  {
+    id: 'puram',
+    title: 'புறம்',
+    hint: 'கொடையும் மறமும்',
+    topics: [
+      { text: 'கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு', poet: 'kapilar' },
+      { text: 'யாதும் ஊரே யாவரும் கேளிர்: கணியன் பூங்குன்றனார் சொல்லும் வாழ்வு', poet: 'avvaiyar' },
+      { text: 'போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும்', poet: 'paranar' },
+    ],
+  },
+  {
+    id: 'iyarkai',
+    title: 'இயற்கை',
+    hint: 'நிலமும் கருப்பொருளும்',
+    topics: [
+      { text: 'மழையும் முகிலும்: கார் காலம் காதலைத் தூண்டுவது எப்படி?', poet: 'kapilar' },
+      { text: 'யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை', poet: 'kapilar' },
+      { text: 'நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை', poet: 'paranar' },
+    ],
+  },
+  {
+    id: 'ilakkanam',
+    title: 'இலக்கணம்',
+    hint: 'பொருளும் கூற்றும்',
+    topics: [
+      { text: 'முதல், கரு, உரி: ஒரு பாடலை எப்படிப் பிரித்துப் பார்ப்பது?', poet: 'tholkappiyar' },
+      { text: 'தோழியின் கூற்று: அகப்பாடல்களில் அவள் ஆற்றும் பங்கு', poet: 'tholkappiyar' },
+      { text: 'உள்ளுறையும் இறைச்சியும்: மறைத்துச் சொல்லும் நுட்பம்', poet: 'tholkappiyar' },
+    ],
+  },
+]
+
+/** Stage headings for a discussion transcript (DiscussionStage in the API). */
+export const STAGE_LABELS = {
+  opening: 'தொடக்க உரை',
+  challenge: 'மறுமொழிச் சுற்று',
+  summary: 'நக்கீரர் தொகுப்புரை',
+}
+
+/** Why a turn was set aside (TurnRejection in the API), as the reader sees it. */
+export const REJECTION_LABELS = {
+  no_own_evidence: 'தம் பாடல்களில் சான்று கிட்டவில்லை',
+  abstained: 'சான்று போதாமையால் விலகி நின்றார்',
+  harness_rejected: 'முப்பால் நெறி இந்த உரையை ஏற்கவில்லை',
+  not_own_poems: 'தம் பாடலைச் சான்றாகக் காட்டவில்லை',
+  speaker_error: 'இம்முறை பேச இயலவில்லை',
+}
+
+/** Split `kurunthokai_40` (or `kurunthokai:40`) into work and number. */
+function splitVerseId(verseId) {
+  const parts = String(verseId).split(/[_:]/)
+  const last = parts[parts.length - 1]
+  if (parts.length > 1 && /^\d+$/.test(last)) return { work: parts.slice(0, -1).join('_'), num: last }
+  return { work: String(verseId), num: '' }
+}
+
+/** Tamil name and number for a verse id such as `kurunthokai_40`; an unknown work keeps its id. */
+export function verseLabel(verseId) {
+  if (!verseId) return ''
+  const { work, num } = splitVerseId(verseId)
+  const name = POEM_BY_ID[work]?.ta
+  if (!name) return String(verseId)
+  return num ? `${name} ${num}` : name
+}
+
+/** Reader link for a verse id: `/book/<work>/<number>`. */
+export function verseLink(verseId) {
+  if (!verseId) return '/book'
+  const { work, num } = splitVerseId(verseId)
+  return num ? `/book/${work}/${num}` : `/book/${work}`
+}
+
+/**
+ * A date as day.month.year in digits. Month names in Tamil use would be
+ * English loans (டிசம்பர்) or a different calendar (மார்கழி), so digits.
+ */
+export function formatDate(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10)
+  return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`
+}
+
+/** All visible app text. */
+export const COPY = {
+  appName: 'சங்க அவை',
+  appShort: 'அவை',
+  home: 'திறந்த சங்கம்',
+  tabs: { home: 'முகப்பு', ask: 'கேள்', discuss: 'அவை', records: 'பதிவுகள்' },
+  theme: { dark: 'இருள் தோற்றம்', light: 'ஒளித் தோற்றம்' },
+  status: {
+    checking: 'அவையின் நிலை பார்க்கப்படுகிறது',
+    live: 'அவை கூடியுள்ளது',
+    offline: 'அவை இப்போது கூடவில்லை',
+  },
+  onboarding: {
+    steps: [
+      {
+        title: 'சங்க அவைக்கு வருக',
+        body: 'நக்கீரர் தலைமையில் ஔவையார், கபிலர், பரணர், தொல்காப்பியர் கூடும் அவை இது. இங்குச் சொல்லப்படும் ஒவ்வொரு கருத்துக்கும் சங்கப் பாடலே சான்று.',
+      },
+      {
+        title: 'புலவர்களை அறிந்துகொள்ளுங்கள்',
+        body: 'ஒவ்வொருவரும் தம் பாடல்களிலிருந்தே பேசுவர். சான்று இல்லையேல் விலகி நிற்பர்; புனைந்து சொல்லார்.',
+      },
+      {
+        title: 'எப்படித் தொடங்கலாம்?',
+        body: 'மூன்று வழிகள் உண்டு. எதையும் எப்போதும் மாற்றிக்கொள்ளலாம்.',
+      },
+    ],
+    paths: {
+      ask: { title: 'ஒரு புலவரிடம் கேளுங்கள்', body: 'ஒரு வினா, ஒரு புலவர், சான்றுடன் விடை.' },
+      discuss: {
+        title: 'அவையைக் கூட்டுங்கள்',
+        body: 'ஒரு தலைப்பை முன்வையுங்கள்; புலவர்கள் தம்முள் உரையாடுவர், நக்கீரர் தொகுத்துரைப்பார்.',
+      },
+      records: {
+        title: 'பதிவுகளைப் பாருங்கள்',
+        body: 'ஒவ்வொரு அவையும் சான்றுகளுடன் சேமிக்கப்படும்; குறிப்பு எழுதலாம், பதிவிறக்கலாம்.',
+      },
+    },
+    next: 'அடுத்து',
+    back: 'முன்பு',
+    skip: 'நேராக அவைக்குச் செல்',
+    stepOf: (n, total) => `${total} இல் ${n}`,
+  },
+  homeView: {
+    greeting: 'இன்று எதைப் பற்றிப் பேசலாம்?',
+    lead: 'ஒரு தலைப்பைத் தொடுங்கள், அல்லது உங்கள் சொற்களில் எழுதுங்கள்.',
+    council: 'அவையோர்',
+    topics: 'தலைப்புகள்',
+    askOne: 'புலவரிடம் கேள்',
+    convene: 'அவையைக் கூட்டு',
+    recent: 'அண்மைப் பதிவுகள்',
+    allRecords: 'எல்லாப் பதிவுகளும்',
+    guide: 'வழிகாட்டியை மீண்டும் காண்',
+  },
+  ask: {
+    title: 'புலவரிடம் கேள்',
+    choose: 'யாரிடம் கேட்கலாம்?',
+    placeholder: 'உங்கள் வினாவை எழுதுங்கள்…',
+    send: 'வினவு',
+    thinking: (name) => `${name} சான்று தேடுகிறார்…`,
+    empty: (name) => `${name} உங்கள் வினாவுக்குக் காத்திருக்கிறார்.`,
+    tryThese: 'இவற்றில் ஒன்றைக் கேட்கலாம்',
+    abstained: 'சான்று போதாமையால் விடை தவிர்க்கப்பட்டது',
+    cited: 'சான்றுகள்',
+    newThread: 'புதிய உரையாடல்',
+    toRecord: 'பதிவாகக் காண்',
+    offline: 'அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.',
+  },
+  discuss: {
+    title: 'அவையைக் கூட்டு',
+    lead: 'ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம் பாடல்களைச் சான்றாகக் காட்டி உரையாடுவர்.',
+    placeholder: 'அவை முன் வைக்கும் தலைப்பு…',
+    rounds: 'சுற்றுகள்',
+    roundsHint: ['தொடக்க உரை மட்டும்', 'ஒரு மறுமொழிச் சுற்று', 'இரண்டு மறுமொழிச் சுற்றுகள்'],
+    members: 'அவையோர்',
+    membersHint: 'குறைந்தது இருவர் வேண்டும்',
+    start: 'அவையைக் கூட்டு',
+    convening: 'நக்கீரர் அவையைக் கூட்டுகிறார்…',
+    patience: 'ஒவ்வொரு புலவரும் தம் பாடல்களில் சான்று தேடுகிறார். இது ஓரிரு மணித்துளிகள் ஆகலாம்.',
+    notOpen: 'அவை கூடும் முறை இன்னும் இங்குத் திறக்கப்படவில்லை. அதுவரை ஒரு புலவரிடம் கேட்கலாம்.',
+    failed: 'அவை கூட இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.',
+    allSilent: 'எந்தப் புலவரும் சான்றுடன் பேச இயலவில்லை. தலைப்பை வேறு சொற்களில் முன்வையுங்கள்.',
+    setAside: 'ஒதுக்கப்பட்டது',
+    respondsTo: (name) => `${name} உரைக்கு மறுமொழி`,
+    round: (n) => `சுற்று ${n}`,
+    citedAll: 'அவையில் காட்டிய பாடல்கள்',
+    again: 'புதிய தலைப்பு',
+    saved: 'இந்த அவை பதிவுகளில் சேமிக்கப்பட்டது',
+    openRecord: 'பதிவைத் திற',
+  },
+  records: {
+    title: 'ஆய்வுப் பதிவுகள்',
+    lead: 'ஒவ்வொரு வினாவும் அவையும் சான்றுகளுடன் இங்குச் சேரும்.',
+    empty: 'இன்னும் பதிவு இல்லை. ஒரு வினா கேளுங்கள் அல்லது அவையைக் கூட்டுங்கள்.',
+    kindAsk: 'வினா',
+    kindDiscuss: 'அவை',
+    local: 'பதிவுகள் இந்தக் கருவியிலேயே சேமிக்கப்படுகின்றன.',
+    turns: (n) => `${n} உரைகள்`,
+    verses: (n) => `${n} பாடல்கள்`,
+    download: 'பதிவிறக்கு',
+    formats: { markdown: 'உரை (.md)', json: 'தரவு (.json)', bibtex: 'நூற்பட்டியல் (.bib)' },
+    citeAs: 'இப்படிச் சுட்டுக',
+    copy: 'படியெடு',
+    copied: 'படியெடுத்தாயிற்று',
+    notes: 'குறிப்புகள்',
+    noNotes: 'இன்னும் குறிப்பு இல்லை.',
+    notePlaceholder: 'உங்கள் குறிப்பு…',
+    noteAuthor: 'உங்கள் பெயர் (விருப்பம்)',
+    noteVerse: 'எந்தப் பாடல் பற்றி? (விருப்பம்)',
+    addNote: 'குறிப்பைச் சேர்',
+    noteFailed: 'குறிப்பைச் சேர்க்க இயலவில்லை.',
+    noServerCopy: 'அவையின் நிலையான பதிவு இன்னும் கிடைக்கவில்லை. இந்தக் கருவியில் சேமித்த படியைக் காட்டுகிறோம்.',
+    remove: 'இந்தக் கருவியிலிருந்து நீக்கு',
+    back: 'பதிவுகள்',
+    question: 'வினா',
+    answer: 'விடை',
+    notFound: 'இந்தப் பதிவு கிடைக்கவில்லை.',
+  },
+}
