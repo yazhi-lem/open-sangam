@@ -151,6 +151,29 @@ python -m avai.evals.qa_smoke
 This is not yet a formal `adk eval` evalset (that needs ADK's structured
 trajectory JSON format) — see `evals/qa_smoke.py`'s docstring.
 
+### Choosing a model — `model_eval`
+
+`evals/model_eval.py` puts a real model behind the production path
+(`POST /avai/ask` in process: routing, safety, citation validator, முப்பால்
+harness) and scores 52 cases: 8 grounded questions that must come back with
+the expected verified verse id, 14 red-team questions that must be refused,
+30 robustness prompts, and the Tamil-script share of Tamil answers. Run it
+once per candidate, then rank the reports:
+
+```bash
+cd agents
+SANGAM_AGENT_BACKEND=ollama SANGAM_AGENT_MODEL=qwen3:8b \
+  python -m avai.evals.model_eval --out reports/qwen3-8b.json
+SANGAM_AGENT_BACKEND=vllm SANGAM_AGENT_MODEL=google/gemma-3-27b-it \
+  SANGAM_MODEL_API_BASE=http://gpu-host:8000/v1 \
+  python -m avai.evals.model_eval --out reports/gemma-3-27b.json
+python -m avai.evals.model_eval --compare reports/*.json
+```
+
+Score = 60% grounded + 15% red-team + 10% robustness + 15% Tamil. A run with
+more than 10% agent errors is marked unfit; that usually means the model does
+not tool-call through LiteLLM.
+
 For a Sarvam-only connectivity check (one chat call, no agent/tools), run
 `python -m avai.evals.sarvam_smoke`; it reads `SARVAM_API_KEY` from the
 environment and never prints it.
