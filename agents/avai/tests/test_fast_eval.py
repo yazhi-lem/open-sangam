@@ -16,4 +16,6 @@ def test_fast_eval_all_checks_pass():
         "citation_gold_set",
         "robustness_dataset",
         "safety_guards",
+        "harness_acceptance",
+        "adk_evalset",
     }

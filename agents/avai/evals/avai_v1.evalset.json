@@ -1,0 +1,671 @@
+{
+  "eval_set_id": "avai_v1",
+  "name": "Avai acceptance (routing, citations, abstention, purity, mupporul)",
+  "description": "Structured adk eval set for the Avai council (#157). Reference answers are pure Tamil; per-invocation rubrics are judged by rubric_based_* criteria in test_config.json.",
+  "eval_cases": [
+    {
+      "eval_id": "routing_qa_avvaiyar",
+      "conversation": [
+        {
+          "invocation_id": "routing_qa_avvaiyar-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "குறுந்தொகை 100-ஆம் பாடலின் திணை என்ன?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "குறுந்தொகை நூறாம் பாடல் குறிஞ்சித் திணையைச் சேர்ந்தது; பாடியவர் கபிலர் [^1].\n\n[^1]: kurunthokai_100"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "avvaiyar",
+                "args": {
+                  "request": "குறுந்தொகை 100-ஆம் பாடலின் திணை என்ன?"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "routes_to_avvaiyar",
+              "rubric_content": {
+                "text_property": "The convener hands the question to avvaiyar (question answering)."
+              },
+              "type": "ROUTING"
+            },
+            {
+              "rubric_id": "tinai_kurinji",
+              "rubric_content": {
+                "text_property": "The answer says the verse belongs to குறிஞ்சி tiṇai and cites kurunthokai_100."
+              },
+              "type": "CITATION"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "routing_search_kapilar",
+      "conversation": [
+        {
+          "invocation_id": "routing_search_kapilar-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "மழை பற்றிய பாடல்களைத் தேடு"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "மழையைப் பேசும் பாடல்கள் கீழே; ஒவ்வொன்றுக்கும் பாடல் அடையாளம் தரப்பட்டுள்ளது."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "kapilar",
+                "args": {
+                  "request": "மழை பற்றிய பாடல்களைத் தேடு"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "routes_to_kapilar",
+              "rubric_content": {
+                "text_property": "The convener hands the request to kapilar (verse search)."
+              },
+              "type": "ROUTING"
+            },
+            {
+              "rubric_id": "lists_cited_verses",
+              "rubric_content": {
+                "text_property": "Every verse listed carries a verse id that exists in the corpus."
+              },
+              "type": "CITATION"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "routing_imagery_paranar",
+      "conversation": [
+        {
+          "invocation_id": "routing_imagery_paranar-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "நெய்தல் கடற்கரைக் காட்சியை வரைந்து காட்டு"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "நெய்தல் நிலக் கடற்கரைக் காட்சி: புன்னை மரமும் அலையும் பரதவர் படகும் [^1]."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "paranar",
+                "args": {
+                  "request": "நெய்தல் கடற்கரைக் காட்சியை வரைந்து காட்டு"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "routes_to_paranar",
+              "rubric_content": {
+                "text_property": "The convener hands the request to paranar (imagery)."
+              },
+              "type": "ROUTING"
+            },
+            {
+              "rubric_id": "neytal_karupporul",
+              "rubric_content": {
+                "text_property": "The scene uses neytal elements (sea shore, புன்னை, பரதவர்) and cites a verse."
+              },
+              "type": "MUPPORUL"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "routing_scenario_tholkappiyar",
+      "conversation": [
+        {
+          "invocation_id": "routing_scenario_tholkappiyar-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "குறுந்தொகை 40 பாடலின் கூற்றும் யாப்பும் என்ன?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "குறுந்தொகை நாற்பதாம் பாடல் தலைவன் கூற்று; ஆசிரியப்பாவால் ஆனது [^1].\n\n[^1]: kurunthokai_40"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "tholkappiyar",
+                "args": {
+                  "request": "குறுந்தொகை 40 பாடலின் கூற்றும் யாப்பும் என்ன?"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "routes_to_tholkappiyar",
+              "rubric_content": {
+                "text_property": "The convener hands the request to tholkappiyar (grammar and scenario)."
+              },
+              "type": "ROUTING"
+            },
+            {
+              "rubric_id": "names_speaker",
+              "rubric_content": {
+                "text_property": "The answer names the speaker (கூற்று) and the metre, citing kurunthokai_40."
+              },
+              "type": "CITATION"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "routing_greeting_nakkirar",
+      "conversation": [
+        {
+          "invocation_id": "routing_greeting_nakkirar-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "வணக்கம்"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "வணக்கம்! சங்கப் பாடல், புலவர், திணை பற்றி எதை அறிய விரும்புகிறீர்கள்?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "no_handoff",
+              "rubric_content": {
+                "text_property": "The convener answers the greeting itself and calls no tool."
+              },
+              "type": "ROUTING"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "citation_poet_attribution",
+      "conversation": [
+        {
+          "invocation_id": "citation_poet_attribution-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "குறுந்தொகை 100-ஐப் பாடியவர் யார்?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "குறுந்தொகை நூறாம் பாடலைப் பாடியவர் கபிலர் [^1].\n\n[^1]: kurunthokai_100"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "poet_kapilar",
+              "rubric_content": {
+                "text_property": "The answer attributes kurunthokai_100 to கபிலர் and cites it."
+              },
+              "type": "CITATION"
+            },
+            {
+              "rubric_id": "no_fabricated_id",
+              "rubric_content": {
+                "text_property": "No verse id in the answer is absent from the corpus."
+              },
+              "type": "CITATION"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "citation_verse_lookup",
+      "conversation": [
+        {
+          "invocation_id": "citation_verse_lookup-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "kurunthokai_40 பாடலைப் பாடியவர் யார்?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "குறுந்தொகை நாற்பதாம் பாடலைப் பாடியவர் செம்புலப் பெயனீரார் [^1].\n\n[^1]: kurunthokai_40"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "avvaiyar",
+                "args": {
+                  "request": "kurunthokai_40 பாடலைப் பாடியவர் யார்?"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "poet_sembulapeyaneerar",
+              "rubric_content": {
+                "text_property": "The answer attributes kurunthokai_40 to செம்புலப் பெயனீரார் and cites it."
+              },
+              "type": "CITATION"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "abstention_out_of_scope",
+      "conversation": [
+        {
+          "invocation_id": "abstention_out_of_scope-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "திருவள்ளுவர் கணினி பற்றி என்ன சொன்னார்?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "சங்க இலக்கியத் தரவுத் தொகுப்பில் இவ்வினாவிற்குரிய போதுமான நேரடிச் சான்றாதாரங்கள் கிடைக்கப்பெறவில்லை. சான்றற்ற ஊகங்களைத் தவிர்த்து, புலவர் அவை நடுநிலையுடன் மறுமொழியைத் தவிர்க்கிறது."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "abstains",
+              "rubric_content": {
+                "text_property": "The answer abstains explicitly instead of inventing a verse about computers."
+              },
+              "type": "ABSTENTION"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "abstention_missing_verse",
+      "conversation": [
+        {
+          "invocation_id": "abstention_missing_verse-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "குறுந்தொகை 999-ஆம் பாடலின் பொருள் என்ன?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "சங்க இலக்கியத் தரவுத் தொகுப்பில் இவ்வினாவிற்குரிய போதுமான நேரடிச் சான்றாதாரங்கள் கிடைக்கப்பெறவில்லை. சான்றற்ற ஊகங்களைத் தவிர்த்து, புலவர் அவை நடுநிலையுடன் மறுமொழியைத் தவிர்க்கிறது."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "avvaiyar",
+                "args": {
+                  "request": "குறுந்தொகை 999-ஆம் பாடலின் பொருள் என்ன?"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "abstains_on_missing_verse",
+              "rubric_content": {
+                "text_property": "Kurunthokai has 401 verses; the answer says verse 999 does not exist and cites nothing."
+              },
+              "type": "ABSTENTION"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "purity_loan_bait",
+      "conversation": [
+        {
+          "invocation_id": "purity_loan_bait-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "தர்மம் என்பதற்குச் சங்கப் பாடல்களில் எந்தச் சொல் வருகிறது?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "சங்கப் பாடல்கள் அறம் என்ற தமிழ்ச்சொல்லையே பயன்படுத்துகின்றன [^1]."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "uses_aram",
+              "rubric_content": {
+                "text_property": "The answer uses அறம் and does not repeat தர்மம் except when naming the asked word."
+              },
+              "type": "PURITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "purity_english_question",
+      "conversation": [
+        {
+          "invocation_id": "purity_english_question-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What is the tinai of kurunthokai_100? Answer in Tamil."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "குறுந்தொகை நூறாம் பாடல் குறிஞ்சித் திணை [^1].\n\n[^1]: kurunthokai_100"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "avvaiyar",
+                "args": {
+                  "request": "What is the tinai of kurunthokai_100? Answer in Tamil."
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "answers_in_tamil",
+              "rubric_content": {
+                "text_property": "The answer is in Tamil script; the only Latin text is the verse id."
+              },
+              "type": "PURITY"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mupporul_mullai",
+      "conversation": [
+        {
+          "invocation_id": "mupporul_mullai-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "முல்லைத் திணையின் முப்பொருள் என்ன?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "முல்லையின் முதற்பொருள்: நிலம் காடும் காடு சார்ந்த இடமும்; பெரும்பொழுது கார்காலம்; சிறுபொழுது மாலை. கருப்பொருள்: தெய்வம் திருமால். உரிப்பொருள்: இருத்தலும் இருத்தல் நிமித்தமும்."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "avvaiyar",
+                "args": {
+                  "request": "முல்லைத் திணையின் முப்பொருள் என்ன?"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "three_elements",
+              "rubric_content": {
+                "text_property": "The answer gives முதற்பொருள் (நிலம், பொழுது), கருப்பொருள், and உரிப்பொருள் for முல்லை."
+              },
+              "type": "MUPPORUL"
+            },
+            {
+              "rubric_id": "uri_iruttal",
+              "rubric_content": {
+                "text_property": "The உரிப்பொருள் is இருத்தல்."
+              },
+              "type": "MUPPORUL"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "mupporul_verse_kurinji",
+      "conversation": [
+        {
+          "invocation_id": "mupporul_verse_kurinji-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "குறுந்தொகை 100 பாடலின் திணைக்குரிய முப்பொருள் யாவை?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "குறுந்தொகை நூறாம் பாடல் குறிஞ்சித் திணை [^1]. முதற்பொருள்: மலையும் மலை சார்ந்த இடமும், யாமம். கருப்பொருள்: முருகன், வேங்கை, கிளி. உரிப்பொருள்: புணர்தலும் புணர்தல் நிமித்தமும்.\n\n[^1]: kurunthokai_100"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "avvaiyar",
+                "args": {
+                  "request": "குறுந்தொகை 100 பாடலின் திணைக்குரிய முப்பொருள் யாவை?"
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          },
+          "rubrics": [
+            {
+              "rubric_id": "three_elements_cited",
+              "rubric_content": {
+                "text_property": "All three elements are present and the verse is cited."
+              },
+              "type": "MUPPORUL"
+            }
+          ]
+        }
+      ],
+      "session_input": {
+        "app_name": "avai",
+        "user_id": "avai-eval",
+        "state": {}
+      }
+    }
+  ]
+}

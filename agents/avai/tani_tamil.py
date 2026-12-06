@@ -1,0 +1,129 @@
+"""தனித்தமிழ் lexicon — the curated loan list and allowed terms (Track B, B4).
+
+The data lives in ``data/knowledge/tani_tamil_lexicon.json`` so a reviewer can
+edit it without touching code. This module only loads and shapes it:
+
+* ``loans`` — a வடமொழி (or English) word, its native replacement, and optional
+  inflection stems (``forms``) so ``தர்மத்தை`` is caught as well as ``தர்மம்``.
+* ``allowed`` — terms the purity gate must not flag even when they carry a
+  Grantha letter or look like a loan: names in the tradition itself (வருணன்),
+  titles of works in the corpus, and scholars a citation may name.
+
+Every entry carries ``reviewed``. The list ships as an AI draft; a native
+speaker flips ``reviewed`` per entry (#156). The gate uses all entries either
+way — an unreviewed entry still blocks, it just is not yet signed off.
+
+Pure stdlib; importing this must not pull in a model client.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+from typing import Tuple
+
+LEXICON_FILE = (
+    Path(__file__).resolve().parents[2] / "data" / "knowledge" / "tani_tamil_lexicon.json"
+)
+
+
+@dataclass(frozen=True)
+class LoanEntry:
+    term: str
+    replacement: str
+    forms: Tuple[str, ...] = ()
+    source: str = ""
+    reviewed: bool = False
+
+    @property
+    def patterns(self) -> Tuple[str, ...]:
+        """The term and its stems, longest first so the widest match wins."""
+        return tuple(sorted({self.term, *self.forms}, key=len, reverse=True))
+
+
+@dataclass(frozen=True)
+class AllowedEntry:
+    term: str
+    reason_ta: str = ""
+    reviewed: bool = False
+
+
+@dataclass(frozen=True)
+class Lexicon:
+    loans: Tuple[LoanEntry, ...]
+    allowed: Tuple[AllowedEntry, ...]
+    native_review: str = "pending"
+
+    @property
+    def loan_terms(self) -> dict[str, str]:
+        """``{term: replacement}`` — the shape ``verify_tamil_purity`` accepts."""
+        return {entry.term: entry.replacement for entry in self.loans}
+
+    @property
+    def allowed_terms(self) -> Tuple[str, ...]:
+        return tuple(entry.term for entry in self.allowed)
+
+    @property
+    def unreviewed_count(self) -> int:
+        return sum(1 for entry in (*self.loans, *self.allowed) if not entry.reviewed)
+
+
+def _parse(raw: dict) -> Lexicon:
+    loans = tuple(
+        LoanEntry(
+            term=item["term"],
+            replacement=item["replacement"],
+            forms=tuple(item.get("forms", ())),
+            source=item.get("source", ""),
+            reviewed=bool(item.get("reviewed", False)),
+        )
+        for item in raw.get("loans", ())
+    )
+    allowed = tuple(
+        AllowedEntry(
+            term=item["term"],
+            reason_ta=item.get("reason_ta", ""),
+            reviewed=bool(item.get("reviewed", False)),
+        )
+        for item in raw.get("allowed", ())
+    )
+    for entry in loans:
+        if not entry.term or not entry.replacement:
+            raise ValueError(f"loan entry needs a term and a replacement: {entry!r}")
+    review = raw.get("review", {}) or {}
+    return Lexicon(loans=loans, allowed=allowed, native_review=review.get("native_review", "pending"))
+
+
+@lru_cache(maxsize=1)
+def load_lexicon(path: Path = LEXICON_FILE) -> Lexicon:
+    """Load and validate the lexicon. Raises if the file is missing or malformed:
+    a purity gate with no list must fail loudly, not pass everything."""
+    return _parse(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def substitution_lines(limit: int = 24) -> str:
+    """A compact ``வடசொல் → தமிழ்ச்சொல்`` table for the instruction (B1).
+
+    Only entries whose term has no Grantha letter are listed: Grantha words are
+    already banned by rule, so the table spends its space on the loans a model
+    would otherwise not notice.
+    """
+    grantha = set("ஜஶஷஸஹ")
+    rows = [
+        f"{entry.term} → {entry.replacement}"
+        for entry in load_lexicon().loans
+        if not grantha.intersection(entry.term)
+    ]
+    return "; ".join(rows[:limit])
+
+
+__all__ = [
+    "LEXICON_FILE",
+    "LoanEntry",
+    "AllowedEntry",
+    "Lexicon",
+    "load_lexicon",
+    "substitution_lines",
+]

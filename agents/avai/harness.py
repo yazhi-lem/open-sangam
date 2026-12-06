@@ -13,8 +13,8 @@ This module owns the *contract* only. D1 defines the types and the composition;
 D2–D4 fill the gates; D5 wires the result into the REST and ADK doors. Importing
 this module must not pull in a model client — it is pure stdlib.
 
-Design note: ``reasons`` are user-facing Tamil. Gate implementations must fill
-them only after native-speaker review (see the plan's Track B gate).
+Design note: ``reasons`` are user-facing Tamil, built by ``avai.reasons_ta``.
+The wording is an AI draft pending native-speaker review (#157).
 """
 
 from __future__ import annotations
@@ -38,7 +38,8 @@ class GateResult:
 
     ``score`` is 0..1. ``passed`` is the gate's own boolean, not a threshold —
     a gate may pass with a score below 1.0 when its reasons are advisory.
-    ``reasons`` are user-facing Tamil, empty until native review fills them.
+    ``reasons`` are user-facing Tamil naming the span or missing element; empty
+    when the gate passes.
     ``evidence`` is machine-readable detail (spans, ids, counts) for the caller
     and the eval harness; never shown to the user raw.
     """

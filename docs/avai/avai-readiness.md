@@ -19,9 +19,9 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 | REST door | ✅ | `POST /avai/ask` returns citations, claims, abstention, `muppal`, and `pulavar_answer` |
 | ADK door | ✅ | `after_model` buffers streaming chunks; `after_agent` is the fallback; rejected answers become `harness_rejected` abstentions |
 | Citation contract | ✅ | `PulavarCitationValidator` rejects fabricated, mismatched, and unsupported claims and abstains explicitly |
-| Track D harness | ✅ code | அறம், பொருள், இன்பம் gates; `muppal.overall`; both doors enforce |
-| Track C data | ✅ code, ⚠️ source | All five tiṇai have `mudhalporul`, `karupporul` (13 categories), and `uripporul`; source is a secondary Tamil page, not yet a Tolkappiyam edition |
-| Track B purity | 🔶 partial | `verify_tamil_purity` and the அறம் purity check exist; instruction and curated loan list are not final |
+| Track D harness | ✅ code | அறம், பொருள், இன்பம் gates; `muppal.overall`; both doors enforce; each failed check carries a Tamil reason naming the word or missing element (draft wording) |
+| Track C data | ✅ code, ⚠️ source | All five tiṇai have `mudhalporul`, `karupporul` (13 categories), and `uripporul`; source is a secondary Tamil page. Every value is now mapped to a candidate sutra in `data/knowledge/tolkappiyam_refs.json` with a status; reviewer checklist in [tinai-sutra-review.md](tinai-sutra-review.md) |
+| Track B purity | ✅ code, ⚠️ review | Instruction states the three markers with examples from the gate's own lexicon; 62 curated loans (with inflection stems) and 6 allowed terms in `data/knowledge/tani_tamil_lexicon.json`; verified verse quotes are shielded. No entry is native-reviewed yet |
 | Corpus | ✅ | 6,167 verses / 39 works; graph: 279 nodes, 1,358 edges |
 | Operations | 🔶 partial | Health/readiness/capabilities/metrics, CORS, optional auth, rate limiter, request trace ids |
 | Verification | ✅ | 325 tests pass; live `adk run` and `adk web` Dev UI + `/run_sse` smoke; CI green |
@@ -30,11 +30,11 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 
 | Gap | Why it blocks completion | Issue |
 |---|---|---|
-| B1/B4 — Tamil purity instruction and curated loan list | The Python gate exists, but the prompt does not state the Grantha/loan rules and the loan list has no native-speaker sign-off | #156 |
-| Tamil gate reasons | Gate `reasons` are empty; evidence is machine-readable, but the Track D acceptance asks for user-facing Tamil reasons naming the span/element | #157 |
-| C1 source quality | Data is transcribed from a secondary blog; Tolkappiyam sutra numbers and native Tamil data review are missing | #155 |
+| B1/B4 — native sign-off | Instruction and loan list are in place; no entry in the lexicon is native-reviewed, and the rule wording is an AI draft | #156 |
+| Tamil gate reasons — review | Reasons are filled and tested (`avai/reasons_ta.py`); the wording needs native review | #157 |
+| C1 source quality | Sutra mapping prepared, but most sutra texts/numbers are unconfirmed, 113 karupporul and season values need a non-Tolkappiyam primary source, and பாலை's land needs a decision | #155 |
 | Frontend de-duplication | The frontend still carries its own routing table and does not read `/avai/capabilities`; it also does not render `muppal`/`mupporul` | #158 |
-| Formal ADK evalset | Only fast deterministic eval and live smoke exist; no structured `adk eval` trajectory set | #157 |
+| Formal ADK evalset — live run | `avai/evals/avai_v1.evalset.json` (13 cases: routing, citation, abstention, purity, mupporul) and `test_config.json` exist and are checked offline; no live `adk eval` run yet (needs provider and judge keys) | #157 |
 | Silent failure logging | Some Avai failures still lack structured logs | #150 |
 | Injected HTML sanitisation | If Avai renders user/model HTML, `dangerouslySetInnerHTML` paths need sanitising | #149 |
 | Production defaults | Default backend is OpenRouter (foreign API); sessions are memory-only; rate limiting is off by default; image backend is off; auth is optional | — |
@@ -45,9 +45,9 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 | Track | Code | Remaining |
 |---|---|---|
 | A — orchestration | 4/4 | none |
-| B — தனித்தமிழ் | B2 done; B3 behaviour chosen | B1 instruction, B4 loan curation, native review |
+| B — தனித்தமிழ் | B1–B4 code done; B3 = reject and name | native review |
 | C — முப்பொருள் | C1–C4 code done | primary-source mapping and native review |
-| D — முப்பால் | D1–D5 code done | Tamil reasons and acceptance eval |
+| D — முப்பால் | D1–D5 code done; Tamil reasons; acceptance set (5 gold, 7 red-team) in `fast_eval` | live `adk eval` run, native review of reasons |
 | E — frontend | 0/4 | router de-duplication, capabilities, Tamil strings, `muppal` UI |
 
 **Readiness**: engineering demo/beta **yes**; production/sovereign/child-safe
@@ -74,6 +74,8 @@ cd agents
 python -m pytest avai/tests -q
 ./avai/scripts/test_avai.sh
 python -m avai.evals.qa_smoke        # live, needs a provider key
+python -m avai.evals.harness_acceptance
+adk eval avai avai/evals/avai_v1.evalset.json --config_file_path avai/evals/test_config.json  # live
 ```
 
 Source of truth for the design: `docs/avai/avai-orchestration-and-output-plan.md`.

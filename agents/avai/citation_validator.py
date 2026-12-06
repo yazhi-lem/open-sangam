@@ -12,7 +12,7 @@ import json
 import re
 import unicodedata
 from dataclasses import dataclass
-from typing import Any, List, Optional, Tuple
+from typing import Any, List, Mapping, Optional, Tuple
 
 from .schemas import (
     AbstentionReason,
@@ -22,6 +22,7 @@ from .schemas import (
     PulavarClaim,
     PulavarSourceMetadata,
 )
+from .tani_tamil import load_lexicon
 from .tools.corpus import _VERSE_INDEX, get_verse
 
 # Regex patterns
@@ -750,35 +751,33 @@ class PulavarCitationValidator:
 # two hard, checkable markers and leaves the judgement to the caller:
 #   * Grantha letters (ஜ ஶ ஷ ஸ ஹ, க்ஷ) never occur in native Tamil words.
 #   * A curated loan list of வடமொழி words with a native replacement.
-# It is deterministic and model-free. The loan list is seeded from the
-# `tamil-tani-tamil` skill table; B4 expands it and every entry needs a
-# native-speaker sign-off before it ships.
+# It is deterministic and model-free. The loan list lives in
+# data/knowledge/tani_tamil_lexicon.json (B4, loaded by avai.tani_tamil); every
+# entry needs a native-speaker sign-off before it ships.
 
 # Grantha letters and the க்ஷ ligature. Any of these in a "pure" sentence means
 # a Sanskrit loan is still present.
 _GRANTHA_CHARS = {"\u0B9C", "\u0BB6", "\u0BB7", "\u0BB8", "\u0BB9"}
 _GRANTHA_KSSHA = "\u0B95\u0BCD\u0BB7"
 _TAMIL_WORD_RE = re.compile(r"[\u0B80-\u0BFF]+")
+# Vowel signs, virama and the au length mark. A loan stem may not end right
+# before one of these, or "கோப" would match inside "கோப்பை".
+_TAMIL_COMBINING_RE = re.compile(r"[\u0B82\u0BBE-\u0BCD\u0BD7]")
 
-# Seed loan list: வடமொழி word -> native replacement. Sourced from the
-# tamil-tani-tamil skill substitution table. B4 owns curation and sign-off.
-_LOAN_TERMS: dict[str, str] = {
-    "தர்மம்": "அறம்",
-    "யுத்தம்": "போர்",
-    "சந்தோஷம்": "மகிழ்ச்சி",
-    "ஜனம்": "மக்கள்",
-    "ஷரீரம்": "உடல்",
-    "ஸ்தலம்": "இடம்",
-    "ஹாஸ்பிடல்": "மருத்துவமனை",
-}
+
+def _is_tamil_char(ch: str) -> bool:
+    return "\u0B80" <= ch <= "\u0BFF"
 
 
 @dataclass(frozen=True)
 class PuritySpan:
-    """One offending span in a Tamil text.
+    """One offending word in a Tamil text.
 
-    ``kind`` is ``"grantha"`` (a Grantha letter or க்ஷ) or ``"loan"`` (a curated
-    வடமொழி word). ``replacement`` is the native suggestion when one is known.
+    ``kind`` is ``"loan"`` when the word matches a curated loan (its
+    ``replacement`` is the native suggestion and ``lemma`` the listed form) or
+    ``"grantha"`` when it carries a Grantha letter or க்ஷ but is not listed.
+    A listed loan that also has a Grantha letter is reported once, as a loan,
+    so the caller can name the replacement. ``text[start:end] == term``.
     """
 
     term: str
@@ -786,6 +785,7 @@ class PuritySpan:
     end: int
     kind: str
     replacement: Optional[str] = None
+    lemma: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -793,7 +793,7 @@ class PurityReport:
     """Result of :func:`verify_tamil_purity`.
 
     ``spans`` is ordered by position. ``is_pure`` is true when the text carries
-    no Grantha letter and no curated loan word.
+    no Grantha letter and no curated loan word outside an allowed term.
     """
 
     text: str
@@ -816,37 +816,83 @@ class PurityReport:
         return [span for span in self.spans if span.kind == "loan"]
 
 
+def _allowed_ranges(text: str, allowed: Tuple[str, ...]) -> List[Tuple[int, int]]:
+    ranges: List[Tuple[int, int]] = []
+    for term in allowed:
+        start = 0
+        while term and (index := text.find(term, start)) != -1:
+            ranges.append((index, index + len(term)))
+            start = index + 1
+    return ranges
+
+
+def _word_end(text: str, index: int) -> int:
+    while index < len(text) and _is_tamil_char(text[index]):
+        index += 1
+    return index
+
+
+def _loan_patterns(loan_terms: Optional[Mapping[str, str]]):
+    """Yield ``(pattern, lemma, replacement)``, longest pattern first."""
+    if loan_terms is None:
+        entries = [
+            (pattern, entry.term, entry.replacement)
+            for entry in load_lexicon().loans
+            for pattern in entry.patterns
+        ]
+    else:
+        entries = [(term, term, repl) for term, repl in loan_terms.items()]
+    return sorted(entries, key=lambda item: len(item[0]), reverse=True)
+
+
 def verify_tamil_purity(
     text: str,
-    loan_terms: Optional[dict[str, str]] = None,
+    loan_terms: Optional[Mapping[str, str]] = None,
+    allowed_terms: Optional[Tuple[str, ...]] = None,
 ) -> PurityReport:
     """Return a deterministic purity report for ``text``.
 
-    Grantha letters are always scanned. The loan list defaults to the curated
-    seed; pass ``loan_terms`` to override it (an empty dict disables the loan
-    scan). Pure Tamil returns ``is_pure=True`` with no spans.
+    Grantha letters are always scanned. Loans default to the curated lexicon in
+    ``data/knowledge/tani_tamil_lexicon.json`` (term plus its inflection stems);
+    pass ``loan_terms`` to override it (an empty dict disables the loan scan).
+    A loan matches only at the start of a Tamil word. ``allowed_terms`` (default:
+    the lexicon's ``allowed`` list) are never flagged. Pure Tamil returns
+    ``is_pure=True`` with no spans.
     """
-    spans: List[PuritySpan] = []
+    allowed = load_lexicon().allowed_terms if allowed_terms is None else tuple(allowed_terms)
+    shielded = _allowed_ranges(text, allowed)
+
+    def _is_allowed(start: int, end: int) -> bool:
+        return any(a_start <= start and end <= a_end for a_start, a_end in shielded)
+
+    spans: dict[int, PuritySpan] = {}
+
+    for pattern, lemma, replacement in _loan_patterns(loan_terms):
+        if not pattern:
+            continue
+        start = 0
+        while (index := text.find(pattern, start)) != -1:
+            start = index + 1
+            if index in spans:
+                continue
+            if index > 0 and _is_tamil_char(text[index - 1]):
+                continue  # not at a word start
+            after = index + len(pattern)
+            if after < len(text) and _TAMIL_COMBINING_RE.match(text[after]):
+                continue  # the stem would split a letter
+            end = _word_end(text, after)
+            if _is_allowed(index, end):
+                continue
+            spans[index] = PuritySpan(text[index:end], index, end, "loan", replacement, lemma)
 
     for match in _TAMIL_WORD_RE.finditer(text):
         word = match.group()
+        if match.start() in spans or _is_allowed(match.start(), match.end()):
+            continue
         if _GRANTHA_KSSHA in word or any(ch in _GRANTHA_CHARS for ch in word):
-            spans.append(PuritySpan(word, match.start(), match.end(), "grantha"))
+            spans[match.start()] = PuritySpan(word, match.start(), match.end(), "grantha")
 
-    terms = _LOAN_TERMS if loan_terms is None else loan_terms
-    for term, replacement in terms.items():
-        start = 0
-        while True:
-            index = text.find(term, start)
-            if index == -1:
-                break
-            spans.append(
-                PuritySpan(term, index, index + len(term), "loan", replacement)
-            )
-            start = index + 1
-
-    spans.sort(key=lambda span: (span.start, span.end))
-    return PurityReport(text=text, spans=tuple(spans))
+    return PurityReport(text=text, spans=tuple(sorted(spans.values(), key=lambda s: (s.start, s.end))))
 
 
 __all__ = [

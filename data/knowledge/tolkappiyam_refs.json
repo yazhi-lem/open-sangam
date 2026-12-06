@@ -1,0 +1,1472 @@
+{
+  "version": 1,
+  "status": "draft",
+  "description": "Tolkappiyam sutra mapping for the curated முப்பொருள் in conventions.json (#155). Prepared for a native Tamil reviewer; nothing here is signed off.",
+  "edition": {
+    "id": "tolkappiyam_porul_nachchinarkkiniyar_pm0500",
+    "title": "தொல்காப்பியம் பொருளதிகாரம் — நச்சினார்க்கினியர் உரை (Project Madurai pm0500)",
+    "url": "https://projectmadurai.org/pm_etexts/utf8/pmuni0500_01.html",
+    "numbering": "அகத்திணையியல் nūrpā numbers as printed in this edition; other editions number differently, so a reviewer must record the edition with each number.",
+    "checked": "2026-12-06 — agam_2, 5 (lines 1–2), 6, 7, 8 read on the page; agam_9 seen as a cross-reference only."
+  },
+  "statuses": {
+    "mapped_verified": "Value, sutra text and number checked against the edition and signed off by a reviewer.",
+    "mapped_unverified": "A sutra supports the value; text or number still needs checking against the edition.",
+    "wording_differs": "A sutra supports the meaning but the stored wording is a later gloss or a different name.",
+    "category_only": "The sutra names the category; the value itself needs another primary source.",
+    "not_in_tolkappiyam": "Tolkappiyam does not state this; the value needs its real source (commentary, later grammar).",
+    "needs_reviewer_decision": "The data and the sutra disagree; the reviewer decides what Avai should say."
+  },
+  "sutras": {
+    "agam_2": {
+      "text": "நடுவண் ஐந்திணை நடுவண தொழியப் / படுதிரை வையம் பாத்திய பண்பே",
+      "number": "அகத்திணையியல் 2",
+      "text_checked": true,
+      "number_checked": true,
+      "covers": "பாலைக்குத் தனி நிலம் இல்லை; நான்கு நிலங்களே பகுக்கப்பட்டன."
+    },
+    "agam_5": {
+      "text": "மாயோன் மேய காடுறை உலகமுஞ் / சேயோன் மேய மைவரை உலகமும் / வேந்தன் மேய தீம்புனல் உலகமும் / வருணன் மேய பெருமணல் உலகமும் / முல்லை குறிஞ்சி மருதம் நெய்தல் எனச் / சொல்லிய முறையாற் சொல்லவும் படுமே",
+      "number": "அகத்திணையியல் 5",
+      "text_checked": false,
+      "number_checked": true,
+      "covers": "நான்கு நிலமும் அவற்றின் தெய்வமும்.",
+      "check_note": "First two lines and the number checked against the edition page; lines 3–6 are from memory and must be checked."
+    },
+    "agam_6": {
+      "text": "காரும் மாலையும் முல்லை / குறிஞ்சி கூதிர் யாமம் என்மனார் புலவர்",
+      "number": "அகத்திணையியல் 6",
+      "text_checked": true,
+      "number_checked": true,
+      "covers": "முல்லை, குறிஞ்சிப் பொழுதுகள்."
+    },
+    "agam_7": {
+      "text": "பனியெதிர் பருவமும் உரித்தென மொழிப",
+      "number": "அகத்திணையியல் 7",
+      "text_checked": true,
+      "number_checked": true,
+      "covers": "குறிஞ்சிக்கு முன்பனியும் உரியது."
+    },
+    "agam_8": {
+      "text": "வைகுறு விடியன் மருதம் ஏற்பாடு / நெய்தல் ஆதல் மெய்பெறத் தோன்றும்",
+      "number": "அகத்திணையியல் 8",
+      "text_checked": true,
+      "number_checked": true,
+      "covers": "மருதம், நெய்தல் சிறுபொழுதுகள்.",
+      "check_note": "Text as printed in the edition (விடியன், ஏற்பாடு); other editions read வைகறை விடியல், எற்பாடு."
+    },
+    "agam_9": {
+      "text": "நடுவுநிலைத் திணையே நண்பகல் வேனிலொடு / முடிவுநிலை மருங்கின் முன்னிய நெறித்தே",
+      "number": "அகத்திணையியல் 9",
+      "text_checked": false,
+      "number_checked": true,
+      "covers": "பாலைக்கு நண்பகலும் வேனிலும்.",
+      "check_note": "Number seen as a cross-reference (தொல். அகத். 9) in the commentary; sutra text from memory."
+    },
+    "agam_pinpani": {
+      "text": "பின்பனி தானும் உரித்தென மொழிப",
+      "number": null,
+      "text_checked": false,
+      "number_checked": false,
+      "covers": "பாலைக்குப் பின்பனியும் உரியது."
+    },
+    "agam_uri": {
+      "text": "புணர்தல் பிரிதல் இருத்தல் இரங்கல் / ஊடல் இவற்றின் நிமித்தம் என்றிவை / தேருங் காலைத் திணைக்குரிப் பொருளே",
+      "number": null,
+      "text_checked": false,
+      "number_checked": false,
+      "covers": "ஐந்து உரிப்பொருள்கள். திணைக்கு ஒன்றாகப் பகுத்தது உரையாசிரியர் வழி.",
+      "check_note": "Text from memory; the per-tiṇai assignment is commentary, not the sutra."
+    },
+    "agam_karu": {
+      "text": "தெய்வம் உணாவே மா மரம் புள் பறை / செய்தி யாழின் பகுதியொடு தொகைஇ / அவ்வகை பிறவும் கரு என மொழிப",
+      "number": null,
+      "text_checked": false,
+      "number_checked": false,
+      "covers": "கருப்பொருள் வகைகள்: தெய்வம், உணா, மா, மரம், புள், பறை, செய்தி, யாழ்.",
+      "check_note": "Text from memory. Names 8 categories plus 'அவ்வகை பிறவும்'; the data's 13 add people, village, water, flower, pan from later works."
+    }
+  },
+  "items": [
+    {
+      "tinai": "kurinji",
+      "element": "mudhalporul",
+      "field": "nilam",
+      "value": "மலையும் மலை சார்ந்த இடமும்",
+      "sutra": "agam_5",
+      "status": "wording_differs",
+      "native_review": "pending",
+      "note": "The stored value is a later gloss, not the sutra's wording; keep it as the display value and cite the sutra, or replace it — reviewer decides."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "குளிர்காலம்",
+      "sutra": "agam_6",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "Modern season name for the sutra's term; confirm the equivalence."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "முன்பனிக்காலம்",
+      "sutra": "agam_7",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "Modern season name for the sutra's term; confirm the equivalence."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "mudhalporul",
+      "field": "sirupozhudhu",
+      "value": "யாமம்",
+      "sutra": "agam_6",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": ""
+    },
+    {
+      "tinai": "kurinji",
+      "element": "uripporul",
+      "field": "ta",
+      "value": "புணர்தலும் புணர்தல் நிமித்தமும்",
+      "sutra": "agam_uri",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "The five உரிப்பொருள்கள் are in the sutra; the tiṇai each belongs to is commentary."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "deity",
+      "value": "முருகன்",
+      "sutra": "agam_5",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "Sutra names the deity by epithet (மாயோன், சேயோன்)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "people",
+      "value": "குறவன்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "people",
+      "value": "குறத்தி",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "food",
+      "value": "மலைநெல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "food",
+      "value": "தினை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "village",
+      "value": "சிறுகுடி",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "water",
+      "value": "சுனை நீர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "வேங்கை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "அகில்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "குறிஞ்சி",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "கிளி",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "மயில்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "புலி",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "கரடி",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "drum",
+      "value": "தொண்டகம்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "yazh",
+      "value": "குறிஞ்சியாழ்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "pan",
+      "value": "குறிஞ்சிப்பண்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "work",
+      "value": "தினை அகழ்தல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "kurinji",
+      "element": "karupporul",
+      "field": "work",
+      "value": "வெறியாடல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "mudhalporul",
+      "field": "nilam",
+      "value": "காடும் காடு சார்ந்த இடமும்",
+      "sutra": "agam_5",
+      "status": "wording_differs",
+      "native_review": "pending",
+      "note": "The stored value is a later gloss, not the sutra's wording; keep it as the display value and cite the sutra, or replace it — reviewer decides."
+    },
+    {
+      "tinai": "mullai",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "கார்காலம்",
+      "sutra": "agam_6",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "Modern season name for the sutra's term; confirm the equivalence."
+    },
+    {
+      "tinai": "mullai",
+      "element": "mudhalporul",
+      "field": "sirupozhudhu",
+      "value": "மாலை",
+      "sutra": "agam_6",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": ""
+    },
+    {
+      "tinai": "mullai",
+      "element": "uripporul",
+      "field": "ta",
+      "value": "இருத்தலும் இருத்தல் நிமித்தமும்",
+      "sutra": "agam_uri",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "The five உரிப்பொருள்கள் are in the sutra; the tiṇai each belongs to is commentary."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "deity",
+      "value": "திருமால்",
+      "sutra": "agam_5",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "Sutra names the deity by epithet (மாயோன், சேயோன்)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "people",
+      "value": "இடையர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "people",
+      "value": "இடைச்சியர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "food",
+      "value": "வரகு",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "food",
+      "value": "சாமை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "village",
+      "value": "பாடி",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "village",
+      "value": "சேரி",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "water",
+      "value": "காட்டாறு",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "கொன்றை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "குருந்தம்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "முல்லை",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "பிடவு",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "காட்டுக்கோழி",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "சேவல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "பசு",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "முயல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "drum",
+      "value": "ஏறுகோட்பறை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "yazh",
+      "value": "முல்லையாழ்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "pan",
+      "value": "சாதாரிப்பண்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "work",
+      "value": "நிரை மேய்த்தல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "mullai",
+      "element": "karupporul",
+      "field": "work",
+      "value": "களை விடுதல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "mudhalporul",
+      "field": "nilam",
+      "value": "வயலும் வயல் சார்ந்த இடமும்",
+      "sutra": "agam_5",
+      "status": "wording_differs",
+      "native_review": "pending",
+      "note": "The stored value is a later gloss, not the sutra's wording; keep it as the display value and cite the sutra, or replace it — reviewer decides."
+    },
+    {
+      "tinai": "marutam",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "இளவேனிற்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "முதுவேனிற்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "கார்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "குளிர்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "முன்பனிக்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "பின்பனிக்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "mudhalporul",
+      "field": "sirupozhudhu",
+      "value": "வைகறை",
+      "sutra": "agam_8",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": ""
+    },
+    {
+      "tinai": "marutam",
+      "element": "uripporul",
+      "field": "ta",
+      "value": "ஊடலும் ஊடல் நிமித்தமும்",
+      "sutra": "agam_uri",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "The five உரிப்பொருள்கள் are in the sutra; the tiṇai each belongs to is commentary."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "deity",
+      "value": "இந்திரன்",
+      "sutra": "agam_5",
+      "status": "wording_differs",
+      "native_review": "pending",
+      "note": "The sutra names வேந்தன்; the data's இந்திரன் is the commentators' identification."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "people",
+      "value": "உழவர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "people",
+      "value": "உழத்தியர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "food",
+      "value": "செந்நெல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "food",
+      "value": "வெண்ணெல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "village",
+      "value": "ஊர்கள்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "water",
+      "value": "ஆறு",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "water",
+      "value": "பொய்கை",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "வஞ்சி",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "மருதம்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "கழுநீர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "தாமரை",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "நீர்க்கோழி",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "நாரை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "எருமை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "நீர்நாய்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "drum",
+      "value": "மணமுழவு",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "yazh",
+      "value": "மருதயாழ்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "pan",
+      "value": "மருதப்பண்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "work",
+      "value": "நெல்லரிதல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "marutam",
+      "element": "karupporul",
+      "field": "work",
+      "value": "களை பறித்தல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "mudhalporul",
+      "field": "nilam",
+      "value": "கடலும் கடல் சார்ந்த இடமும்",
+      "sutra": "agam_5",
+      "status": "wording_differs",
+      "native_review": "pending",
+      "note": "The stored value is a later gloss, not the sutra's wording; keep it as the display value and cite the sutra, or replace it — reviewer decides."
+    },
+    {
+      "tinai": "neytal",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "இளவேனிற்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "முதுவேனிற்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "கார்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "குளிர்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "முன்பனிக்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "பின்பனிக்காலம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "No sutra assigns a பெரும்பொழுது to this tiṇai; 'all six seasons' is the commentators' reading. Name the commentary as the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "mudhalporul",
+      "field": "sirupozhudhu",
+      "value": "எற்பாடு",
+      "sutra": "agam_8",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": ""
+    },
+    {
+      "tinai": "neytal",
+      "element": "uripporul",
+      "field": "ta",
+      "value": "இரங்கலும் இரங்கல் நிமித்தமும்",
+      "sutra": "agam_uri",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "The five உரிப்பொருள்கள் are in the sutra; the tiṇai each belongs to is commentary."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "deity",
+      "value": "வருணன்",
+      "sutra": "agam_5",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": ""
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "people",
+      "value": "பரதர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "people",
+      "value": "பரத்தியர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "food",
+      "value": "மீன்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "food",
+      "value": "உப்பு விற்றுப் பெற்றவை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "village",
+      "value": "பட்டினம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "village",
+      "value": "பாக்கம்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "water",
+      "value": "மணல்கிணறு",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "water",
+      "value": "உவர்க்குழிநீர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "புன்னை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "ஞாழல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "நெய்தல்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "தாழை",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "அன்னம்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "கடற்காகம்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "உப்பு சுமக்கும் எருது",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "சுறா",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "drum",
+      "value": "மீன்கோட்பறை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "yazh",
+      "value": "நெய்தல்யாழ்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "pan",
+      "value": "செவ்வழிப்பண்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "work",
+      "value": "மீன் பிடித்தல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "neytal",
+      "element": "karupporul",
+      "field": "work",
+      "value": "உப்பு விளைத்தல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "mudhalporul",
+      "field": "nilam",
+      "value": "குறிஞ்சியும் முல்லையும் தம் இயல்பில் இருந்து மாறிய நிலை",
+      "sutra": "agam_2",
+      "status": "needs_reviewer_decision",
+      "native_review": "pending",
+      "note": "Tolkappiyam gives பாலை no land of its own. The stored wording matches சிலப்பதிகாரம், காடுகாண் காதை (முல்லையும் குறிஞ்சியும் முறைமையில் திரிந்து…); cite that as the source and agam_2 for the absence."
+    },
+    {
+      "tinai": "palai",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "இளவேனிற்காலம்",
+      "sutra": "agam_9",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "Modern season name for the sutra's term; confirm the equivalence."
+    },
+    {
+      "tinai": "palai",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "முதுவேனிற்காலம்",
+      "sutra": "agam_9",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "Modern season name for the sutra's term; confirm the equivalence."
+    },
+    {
+      "tinai": "palai",
+      "element": "mudhalporul",
+      "field": "perumpozhudhu",
+      "value": "பின்பனிக்காலம்",
+      "sutra": "agam_pinpani",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "Modern season name for the sutra's term; confirm the equivalence."
+    },
+    {
+      "tinai": "palai",
+      "element": "mudhalporul",
+      "field": "sirupozhudhu",
+      "value": "நண்பகல்",
+      "sutra": "agam_9",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": ""
+    },
+    {
+      "tinai": "palai",
+      "element": "uripporul",
+      "field": "ta",
+      "value": "பிரிதலும் பிரிதல் நிமித்தமும்",
+      "sutra": "agam_uri",
+      "status": "mapped_unverified",
+      "native_review": "pending",
+      "note": "The five உரிப்பொருள்கள் are in the sutra; the tiṇai each belongs to is commentary."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "deity",
+      "value": "கொற்றவை",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "கொற்றவை for பாலை comes from later works; name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "people",
+      "value": "எயினர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "people",
+      "value": "எயிற்றியர்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "food",
+      "value": "வழிப்பறி செய்தன",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "food",
+      "value": "சூறை கொண்டன",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "village",
+      "value": "பறந்தலை",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "village",
+      "value": "குறும்பு",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "water",
+      "value": "கூவல்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "water",
+      "value": "வற்றிய சுனை",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "இருப்பை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "tree",
+      "value": "பாலை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "மரா",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "flower",
+      "value": "குரா",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "கழுகு",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "bird",
+      "value": "பருந்து",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "வலிவற்ற யானை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "animal",
+      "value": "புலி",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "drum",
+      "value": "நிரைகோட்பறை",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "yazh",
+      "value": "பாலையாழ்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "pan",
+      "value": "பஞ்சுரப்பண்",
+      "sutra": null,
+      "status": "not_in_tolkappiyam",
+      "native_review": "pending",
+      "note": "Category not in the karu sutra; it comes from later grammars. Name the source."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "work",
+      "value": "வழிப்பறி",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    },
+    {
+      "tinai": "palai",
+      "element": "karupporul",
+      "field": "work",
+      "value": "சூறையாடல்",
+      "sutra": "agam_karu",
+      "status": "category_only",
+      "native_review": "pending",
+      "note": "The sutra names the category, not this value. The value needs a primary source (e.g. நம்பி அகப்பொருள் or a commentary)."
+    }
+  ]
+}

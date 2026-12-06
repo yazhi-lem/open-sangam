@@ -1,0 +1,577 @@
+{
+  "version": 1,
+  "status": "draft",
+  "description": "தனித்தமிழ் lexicon for Avai output: Sanskrit/English loans with a native replacement, and allowed terms the purity gate must not flag. Read by agents/avai/tani_tamil.py.",
+  "review": {
+    "native_review": "pending",
+    "reviewer": null,
+    "signed_off": null,
+    "note": "AI-drafted. Every entry needs native-speaker sign-off (#156). Set an entry's reviewed=true only after review; keep the entry or replace it with the reviewer's choice."
+  },
+  "loans": [
+    {
+      "term": "தர்மம்",
+      "replacement": "அறம்",
+      "forms": [
+        "தர்ம"
+      ],
+      "source": "tamil-tani-tamil skill substitution table (original seed)",
+      "reviewed": false
+    },
+    {
+      "term": "யுத்தம்",
+      "replacement": "போர்",
+      "forms": [
+        "யுத்த"
+      ],
+      "source": "tamil-tani-tamil skill substitution table (original seed)",
+      "reviewed": false
+    },
+    {
+      "term": "சந்தோஷம்",
+      "replacement": "மகிழ்ச்சி",
+      "forms": [
+        "சந்தோஷ"
+      ],
+      "source": "tamil-tani-tamil skill substitution table (original seed)",
+      "reviewed": false
+    },
+    {
+      "term": "ஜனம்",
+      "replacement": "மக்கள்",
+      "forms": [
+        "ஜன"
+      ],
+      "source": "tamil-tani-tamil skill substitution table (original seed)",
+      "reviewed": false
+    },
+    {
+      "term": "ஷரீரம்",
+      "replacement": "உடல்",
+      "forms": [],
+      "source": "tamil-tani-tamil skill substitution table (original seed)",
+      "reviewed": false
+    },
+    {
+      "term": "ஸ்தலம்",
+      "replacement": "இடம்",
+      "forms": [],
+      "source": "tamil-tani-tamil skill substitution table (original seed)",
+      "reviewed": false
+    },
+    {
+      "term": "ஹாஸ்பிடல்",
+      "replacement": "மருத்துவமனை",
+      "forms": [],
+      "source": "tamil-tani-tamil skill substitution table (original seed)",
+      "reviewed": false
+    },
+    {
+      "term": "சரீரம்",
+      "replacement": "உடல்",
+      "forms": [
+        "சரீர"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "அர்த்தம்",
+      "replacement": "பொருள்",
+      "forms": [
+        "அர்த்த"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "காரியம்",
+      "replacement": "செயல்",
+      "forms": [
+        "காரிய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "உதாரணம்",
+      "replacement": "எடுத்துக்காட்டு",
+      "forms": [
+        "உதாரண"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "அனுபவம்",
+      "replacement": "பட்டறிவு",
+      "forms": [
+        "அனுபவ"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "ஆரம்பம்",
+      "replacement": "தொடக்கம்",
+      "forms": [
+        "ஆரம்ப"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "முக்கியம்",
+      "replacement": "முதன்மை",
+      "forms": [
+        "முக்கிய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சரித்திரம்",
+      "replacement": "வரலாறு",
+      "forms": [
+        "சரித்திர"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "பிரச்சினை",
+      "replacement": "சிக்கல்",
+      "forms": [
+        "பிரச்சனை"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "வருடம்",
+      "replacement": "ஆண்டு",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "ஆகாயம்",
+      "replacement": "வானம்",
+      "forms": [
+        "ஆகாய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சூரியன்",
+      "replacement": "ஞாயிறு",
+      "forms": [
+        "சூரிய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சந்திரன்",
+      "replacement": "திங்கள்",
+      "forms": [
+        "சந்திர"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "நட்சத்திரம்",
+      "replacement": "விண்மீன்",
+      "forms": [
+        "நட்சத்திர"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "புத்தகம்",
+      "replacement": "நூல்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "வாக்கியம்",
+      "replacement": "தொடர்",
+      "forms": [
+        "வாக்கிய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சம்பந்தம்",
+      "replacement": "தொடர்பு",
+      "forms": [
+        "சம்பந்த"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "அபிப்பிராயம்",
+      "replacement": "கருத்து",
+      "forms": [
+        "அபிப்பிராய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "ஆனந்தம்",
+      "replacement": "மகிழ்ச்சி",
+      "forms": [
+        "ஆனந்த"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "துக்கம்",
+      "replacement": "துயரம்",
+      "forms": [
+        "துக்க"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "தேசம்",
+      "replacement": "நாடு",
+      "forms": [
+        "தேச"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "ராஜா",
+      "replacement": "அரசன்",
+      "forms": [
+        "ராஜ"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "மந்திரி",
+      "replacement": "அமைச்சர்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சபை",
+      "replacement": "அவை",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "ஞானம்",
+      "replacement": "அறிவு",
+      "forms": [
+        "ஞான"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "வித்தியாசம்",
+      "replacement": "வேறுபாடு",
+      "forms": [
+        "வித்தியாச"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சுதந்திரம்",
+      "replacement": "விடுதலை",
+      "forms": [
+        "சுதந்திர"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "பிரதேசம்",
+      "replacement": "பகுதி",
+      "forms": [
+        "பிரதேச"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "கிராமம்",
+      "replacement": "ஊர்",
+      "forms": [
+        "கிராம"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "உபயோகம்",
+      "replacement": "பயன்பாடு",
+      "forms": [
+        "உபயோக"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "அவசியம்",
+      "replacement": "தேவை",
+      "forms": [
+        "அவசிய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "ஆச்சரியம்",
+      "replacement": "வியப்பு",
+      "forms": [
+        "ஆச்சரிய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சக்தி",
+      "replacement": "ஆற்றல்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "இருதயம்",
+      "replacement": "நெஞ்சம்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "விவாகம்",
+      "replacement": "திருமணம்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "கல்யாணம்",
+      "replacement": "திருமணம்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "தினம்",
+      "replacement": "நாள்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "நிச்சயம்",
+      "replacement": "உறுதி",
+      "forms": [
+        "நிச்சய"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சுத்தம்",
+      "replacement": "தூய்மை",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "சூத்திரம்",
+      "replacement": "நூற்பா",
+      "forms": [
+        "சூத்திர"
+      ],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "விஷயம்",
+      "replacement": "செய்தி",
+      "forms": [
+        "விஷய"
+      ],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "புஷ்பம்",
+      "replacement": "மலர்",
+      "forms": [],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "கஷ்டம்",
+      "replacement": "துன்பம்",
+      "forms": [],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "வஸ்திரம்",
+      "replacement": "ஆடை",
+      "forms": [],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "வருஷம்",
+      "replacement": "ஆண்டு",
+      "forms": [],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "ஜோடி",
+      "replacement": "இணை",
+      "forms": [],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "கர்ஜனை",
+      "replacement": "முழக்கம்",
+      "forms": [
+        "கர்ஜி"
+      ],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "விஷம்",
+      "replacement": "நஞ்சு",
+      "forms": [],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "பிரயோஜனம்",
+      "replacement": "பயன்",
+      "forms": [],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "சமஸ்கிருதம்",
+      "replacement": "வடமொழி",
+      "forms": [
+        "சமஸ்கிருத"
+      ],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "ஜீவன்",
+      "replacement": "உயிர்",
+      "forms": [],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "விசேஷம்",
+      "replacement": "சிறப்பு",
+      "forms": [
+        "விசேஷ"
+      ],
+      "source": "grantha word seen in the corpus commentary (data/texts/*/normalized)",
+      "reviewed": false
+    },
+    {
+      "term": "பாஷை",
+      "replacement": "மொழி",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "ஸ்திரீ",
+      "replacement": "பெண்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    },
+    {
+      "term": "புருஷன்",
+      "replacement": "கணவன்",
+      "forms": [],
+      "source": "common Sanskrit loan in Tamil prose without a Grantha letter",
+      "reviewed": false
+    }
+  ],
+  "excluded": [
+    {
+      "term": "பயம்",
+      "reason_ta": "சங்கப் பாடல்களில் பால், பயன் எனப் பொருள்படும் தமிழ்ச்சொல்; அச்சம் என்ற பொருளில் மட்டும் வடசொல்.",
+      "note": "Removed after a corpus scan: 82 verse hits, mostly the native sense."
+    },
+    {
+      "term": "கோபம்",
+      "reason_ta": "அகநானூறு, கார் நாற்பதில் இந்திரகோபம் (தம்பலப் பூச்சி) எனும் பொருளில் வரும்.",
+      "note": "Removed after a corpus scan; anger-sense use needs a reviewer decision."
+    },
+    {
+      "term": "வருட",
+      "reason_ta": "வருடு (தடவு) என்ற தமிழ் வினையின் வடிவம்; ஆகவே வருடம் என்ற முழுச்சொல் மட்டும் பட்டியலில் உள்ளது.",
+      "note": "Stem removed; the full word stays."
+    },
+    {
+      "term": "புத்தக",
+      "reason_ta": "புத்தகல் (புது + அகல்) போன்ற தமிழ்ச் சொற்களுடன் மோதும்; ஆகவே புத்தகம் என்ற முழுச்சொல் மட்டும்.",
+      "note": "Stem removed; the full word stays."
+    }
+  ],
+  "allowed": [
+    {
+      "term": "வருணன்",
+      "reason_ta": "நெய்தல் தெய்வம்; தொல்காப்பிய நூற்பாவிலேயே வரும் பெயர் (அகத்திணையியல் 5).",
+      "reviewed": false
+    },
+    {
+      "term": "இந்திரன்",
+      "reason_ta": "மருதத் தெய்வம் என உரையாசிரியர் கொள்ளும் பெயர்; திணைத் தரவில் உள்ளது.",
+      "reviewed": false
+    },
+    {
+      "term": "அதிகாரம்",
+      "reason_ta": "தொல்காப்பியம், திருக்குறள் பகுப்பின் மரபுப் பெயர்.",
+      "reviewed": false
+    },
+    {
+      "term": "இராமாவதாரம்",
+      "reason_ta": "தொகுப்பில் உள்ள நூலின் பெயர் (data/texts/ramavataram).",
+      "reviewed": false
+    },
+    {
+      "term": "ஜி. யு. போப்",
+      "reason_ta": "சங்க நூல்களை மொழிபெயர்த்தவரின் பெயர்; மேற்கோளில் வரலாம்.",
+      "reviewed": false
+    },
+    {
+      "term": "ஜார்ஜ் ஹார்ட்",
+      "reason_ta": "புறநானூற்றை மொழிபெயர்த்தவரின் பெயர்; மேற்கோளில் வரலாம்.",
+      "reviewed": false
+    }
+  ]
+}

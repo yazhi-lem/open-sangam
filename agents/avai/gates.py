@@ -7,9 +7,11 @@ The gates consume the *already validated* ``PulavarAnswer`` that
 model or re-parse raw output — the REST door and the ADK door both validate
 first, and the gate is the second, deterministic read of that result.
 
-User-facing Tamil ``reasons`` are deliberately left empty until B3 decides the
-failure mode and a native speaker reviews the wording. ``evidence`` carries the
-structured detail so the caller can render or log it without guessing.
+Each gate fills user-facing Tamil ``reasons`` from ``avai.reasons_ta`` (draft
+wording, pending native review) and keeps the structured detail in
+``evidence`` so the caller can render or log it without parsing prose. B3 is
+decided there: an impure answer is rejected and the reasons name each word and
+its replacement; there is no rewrite pass.
 """
 
 from __future__ import annotations
@@ -18,7 +20,9 @@ import re
 from typing import Mapping, Optional
 
 from .citation_validator import verify_tamil_purity
+from .tani_tamil import load_lexicon
 from .harness import GateResult, MuppalGate
+from .reasons_ta import aram_reasons, inbam_reasons, porul_reasons
 from .schemas import PulavarAnswer
 
 # The validator only reaches these statuses when the answer is safe to show.
@@ -61,6 +65,18 @@ def _has_source(sources) -> bool:
         getattr(source, "source_id", "") and (getattr(source, "quote", None) or getattr(source, "url", None))
         for source in sources
     )
+
+
+def _verified_quotes(answer: PulavarAnswer) -> tuple[str, ...]:
+    quotes: list[str] = []
+    for citation in answer.citations:
+        if not citation.is_valid:
+            continue
+        if citation.quote:
+            quotes.append(citation.quote)
+        if citation.source and citation.source.verified and citation.source.matched_quote:
+            quotes.append(citation.source.matched_quote)
+    return tuple(quote for quote in quotes if quote.strip())
 
 
 def aram_gate(
@@ -108,13 +124,22 @@ def aram_gate(
     texts = [answer.answer_text]
     if answer.answer_text_ta:
         texts.append(answer.answer_text_ta)
-    impure: set[str] = set()
+    # Verified verse quotes are the source's own words, not the answer's: a
+    # Manimekalai line may carry ஞானம். Shield them, and the lexicon's allowed
+    # terms, from the scan.
+    shielded = (*load_lexicon().allowed_terms, *_verified_quotes(answer))
+    impure_spans: dict[str, dict[str, object]] = {}
     for text in texts:
-        report = verify_tamil_purity(text, loan_terms=loan_terms)
-        impure.update(report.offending_terms)
-    checks.append(("tamil_pure", not impure))
-    if impure:
-        evidence["impure_terms"] = sorted(impure)
+        report = verify_tamil_purity(text, loan_terms=loan_terms, allowed_terms=shielded)
+        for span in report.spans:
+            impure_spans.setdefault(
+                span.term,
+                {"term": span.term, "kind": span.kind, "replacement": span.replacement},
+            )
+    checks.append(("tamil_pure", not impure_spans))
+    if impure_spans:
+        evidence["impure_terms"] = sorted(impure_spans)
+        evidence["impure_spans"] = list(impure_spans.values())
 
     failed = [name for name, ok in checks if not ok]
     passed = not failed
@@ -126,7 +151,7 @@ def aram_gate(
         gate=MuppalGate.ARAM,
         passed=passed,
         score=sum(1 for _, ok in checks if ok) / len(checks),
-        reasons=(),
+        reasons=aram_reasons(failed, evidence),
         evidence=evidence,
     )
 
@@ -166,7 +191,13 @@ def porul_gate(answer: PulavarAnswer) -> GateResult:
         evidence["status"] = "missing_mupporul"
         evidence["checks"] = {name: ok for name, ok in checks}
         evidence["failed_checks"] = ["mupporul_present"]
-        return GateResult(gate=MuppalGate.PORUL, passed=False, score=0.0, reasons=(), evidence=evidence)
+        return GateResult(
+            gate=MuppalGate.PORUL,
+            passed=False,
+            score=0.0,
+            reasons=porul_reasons(["mupporul_present"]),
+            evidence=evidence,
+        )
 
     mudhal = mupporul.mudhalporul
     uri = mupporul.uripporul
@@ -200,7 +231,7 @@ def porul_gate(answer: PulavarAnswer) -> GateResult:
         gate=MuppalGate.PORUL,
         passed=passed,
         score=sum(1 for _, ok in checks if ok) / len(checks),
-        reasons=(),
+        reasons=porul_reasons(failed),
         evidence=evidence,
     )
 
@@ -272,7 +303,7 @@ def inbam_gate(answer: PulavarAnswer) -> GateResult:
         gate=MuppalGate.INBAM,
         passed=passed,
         score=sum(1 for _, ok in checks if ok) / len(checks),
-        reasons=(),
+        reasons=inbam_reasons(failed, evidence, sentence_limit=MAX_SENTENCE_CHARS),
         evidence=evidence,
     )
 

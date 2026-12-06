@@ -91,6 +91,11 @@ offending spans with their offsets. Deterministic; no model.
 **B3. Pick the failure mode.** One rewrite pass naming the offending spans, or return
 `impure_terms` for the caller to decide. Choose once, make it explicit.
 
+*Decided (#156):* reject and name, never rewrite. An impure answer fails அறம், the
+harness returns the safe abstention, and `muppal.gates.aram.reasons` names each word
+with its replacement (`avai/reasons_ta.py`). A rewrite pass would be a second,
+unvalidated generation. Verified verse quotes are shielded from the scan.
+
 **B4. Curate the loan list.** Seed from `translate/glossary.json` and the
 `tamil-tani-tamil` substitution table. Every entry needs a native replacement and a
 native-speaker sign-off before it ships.
