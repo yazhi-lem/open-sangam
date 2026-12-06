@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from google.adk.runners import Runner
 from google.genai import types
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -30,13 +30,14 @@ from ..routing import (
     WORKFLOW_TO_PULAVAR as _WORKFLOW_TO_PULAVAR,
     classify_message,
 )
-from ..store import artifacts, interaction_graph
+from ..store import artifacts, interaction_graph, records
 from ..swarm import root_agent
 from ..tools.corpus import get_verse
 from ..utils.context import augment_with_context
 from ..utils.http import allowed_origins
 from . import sessions
 from .schemas import (
+    AnnotationRequest,
     AskMetadata,
     AskRequest,
     AskResponse,
@@ -232,6 +233,8 @@ def _capture_artifact(
     response_text: str,
     citations: list[Citation],
     elapsed_ms: int,
+    is_abstained: bool = False,
+    evidence_status: str = "verified",
 ) -> None:
     """Runs after the response is sent (see BackgroundTasks below) so dataset
     persistence and graph growth never add latency to /avai/ask."""
@@ -250,6 +253,19 @@ def _capture_artifact(
         )
         interaction_graph.record_interaction(pulavar, citation_dicts)
     telemetry.inc("avai_artifacts_total", pulavar=pulavar, workflow=workflow)
+    with telemetry.timer("avai_record_persist_duration_ms", pulavar=pulavar):
+        records.record_turn(
+            session_id=session_id,
+            user_id=user_id,
+            question=message,
+            pulavar=pulavar,
+            workflow=workflow,
+            answer=response_text,
+            citations=citation_dicts,
+            is_abstained=is_abstained,
+            evidence_status=evidence_status,
+            model=_MODEL_LABEL,
+        )
 
 
 @app.post("/avai/ask", response_model=AskResponse)
@@ -446,6 +462,8 @@ async def ask(
         response_text=response_text,
         citations=citations,
         elapsed_ms=elapsed_ms,
+        is_abstained=is_abstained,
+        evidence_status=evidence_status,
     )
 
     return AskResponse(
@@ -475,3 +493,93 @@ async def ask(
             cost_inr=telemetry.usd_to_inr(cost_usd),
         ),
     )
+
+
+# --- research records -------------------------------------------------------
+# One citable record per session (store/records.py). Reads and writes go through
+# the same optional bearer token as /avai/ask: records hold user questions.
+# The session id is an unguessable uuid4 and acts as the record capability;
+# listing is by user_id, and "anonymous" is never listable because every
+# caller who omits user_id shares it.
+
+_EXPORT_MEDIA = {
+    "json": "application/json",
+    "markdown": "text/markdown; charset=utf-8",
+    "bibtex": "application/x-bibtex; charset=utf-8",
+}
+_EXPORT_SUFFIX = {"json": "json", "markdown": "md", "bibtex": "bib"}
+
+
+def _require_records(http_request: Request) -> None:
+    auth.require_api_token(http_request)
+    if not records.enabled():
+        raise HTTPException(status_code=404, detail="Research records are disabled.")
+
+
+def _load_record(session_id: str) -> dict:
+    try:
+        return records.get_record(session_id)
+    except records.RecordNotFound as exc:
+        raise HTTPException(status_code=404, detail="No research record for this session.") from exc
+
+
+@app.get("/avai/records")
+async def list_research_records(
+    http_request: Request, user_id: str, limit: int = 50
+) -> dict:
+    _require_records(http_request)
+    if not user_id.strip() or user_id == "anonymous":
+        raise HTTPException(
+            status_code=400,
+            detail="`user_id` is required to list records; anonymous records are reachable by session id only.",
+        )
+    limit = max(1, min(limit, 200))
+    return {"records": records.list_records(user_id, limit=limit)}
+
+
+@app.get("/avai/records/{session_id}")
+async def get_research_record(session_id: str, http_request: Request) -> JSONResponse:
+    _require_records(http_request)
+    return JSONResponse(content=_load_record(session_id), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/avai/records/{session_id}/export")
+async def export_research_record(
+    session_id: str, http_request: Request, format: str = "markdown"
+):
+    _require_records(http_request)
+    if format not in _EXPORT_MEDIA:
+        raise HTTPException(
+            status_code=400, detail="`format` invalid: use json, markdown or bibtex"
+        )
+    record = _load_record(session_id)
+    filename = f"{record['record_id']}.{_EXPORT_SUFFIX[format]}"
+    headers = {
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "Cache-Control": "no-store",
+    }
+    if format == "json":
+        return JSONResponse(content=record, headers=headers)
+    body = records.to_markdown(record) if format == "markdown" else records.to_bibtex(record)
+    return PlainTextResponse(content=body, media_type=_EXPORT_MEDIA[format], headers=headers)
+
+
+@app.post("/avai/records/{session_id}/annotations", status_code=201)
+async def annotate_research_record(
+    session_id: str, request: AnnotationRequest, http_request: Request
+) -> dict:
+    _require_records(http_request)
+    try:
+        annotation = records.add_annotation(
+            session_id,
+            note=request.note,
+            author=request.author or "anonymous",
+            turn=request.turn,
+            verse_id=request.verse_id,
+        )
+    except records.RecordNotFound as exc:
+        raise HTTPException(status_code=404, detail="No research record for this session.") from exc
+    except records.InvalidAnnotation as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    telemetry.inc("avai_record_annotations_total")
+    return annotation
