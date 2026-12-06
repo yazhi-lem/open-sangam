@@ -286,3 +286,25 @@ def test_quote_spanning_two_lines_reports_both():
     ok, lines, err = verify_quote_in_verse("செம்புலப் பெயல் நீர் போல, அன்புடை நெஞ்சம்", verse)
     assert ok is True and err is None
     assert lines == [4, 5]
+
+
+def test_approved_footnote_answer_survives_revalidation():
+    """The ADK callback approves an answer and the REST door validates it again.
+
+    The approved text must keep its footnote definitions, or the second pass
+    sees "[^1]" with no source and abstains as fabricated_reference.
+    """
+    validator = PulavarCitationValidator()
+    raw = (
+        "குறுந்தொகை 100-ஆம் பாடல் குறிஞ்சித் திணையைச் சார்ந்தது, இயற்றியவர் கபிலர் [^1].\n\n"
+        "[^1]: kurunthokai_100"
+    )
+    query = "What tiṇai is the verse kurunthokai_100 in?"
+
+    first = validator.validate_answer(raw, user_query=query)
+    assert not first.is_abstained
+    assert "[^1]: kurunthokai_100" in first.answer_text
+
+    second = validator.validate_answer(first.answer_text, user_query=query)
+    assert not second.is_abstained, second.abstention_reason
+    assert [c.source_id for c in second.citations] == ["kurunthokai_100"]
