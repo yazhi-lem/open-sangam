@@ -22,7 +22,7 @@ from .schemas import (
     PulavarClaim,
     PulavarSourceMetadata,
 )
-from .tani_tamil import load_lexicon
+from .tani_tamil import is_inflection, load_lexicon, noun_class
 from .tools.corpus import _VERSE_INDEX, get_verse
 
 # Regex patterns
@@ -835,10 +835,13 @@ def _word_end(text: str, index: int) -> int:
 def _loan_patterns(loan_terms: Optional[Mapping[str, str]]):
     """Yield ``(pattern, lemma, replacement)``, longest pattern first."""
     if loan_terms is None:
+        lexicon = load_lexicon()
+        excluded = set(lexicon.excluded_terms)
         entries = [
             (pattern, entry.term, entry.replacement)
-            for entry in load_lexicon().loans
+            for entry in lexicon.loans
             for pattern in entry.patterns
+            if pattern == entry.term or pattern not in excluded
         ]
     else:
         entries = [(term, term, repl) for term, repl in loan_terms.items()]
@@ -855,7 +858,9 @@ def verify_tamil_purity(
     Grantha letters are always scanned. Loans default to the curated lexicon in
     ``data/knowledge/tani_tamil_lexicon.json`` (term plus its inflection stems);
     pass ``loan_terms`` to override it (an empty dict disables the loan scan).
-    A loan matches only at the start of a Tamil word. ``allowed_terms`` (default:
+    A loan matches only when the whole Tamil word is the loan's stem plus an
+    inflection ending (``avai.tani_tamil.INFLECTION_ENDINGS``), so a name
+    built on a stem (சந்திரதத்தன்) is not flagged. ``allowed_terms`` (default:
     the lexicon's ``allowed`` list) are never flagged. Pure Tamil returns
     ``is_pure=True`` with no spans.
     """
@@ -881,6 +886,11 @@ def verify_tamil_purity(
             if after < len(text) and _TAMIL_COMBINING_RE.match(text[after]):
                 continue  # the stem would split a letter
             end = _word_end(text, after)
+            remainder = text[after:end]
+            klass = noun_class(lemma)
+            whole = remainder == "" and (pattern == lemma or klass == "vowel")
+            if not whole and not is_inflection(remainder, klass):
+                continue  # a longer word built on the stem, e.g. a name
             if _is_allowed(index, end):
                 continue
             spans[index] = PuritySpan(text[index:end], index, end, "loan", replacement, lemma)

@@ -398,6 +398,13 @@
       "reviewed": false
     },
     {
+      "term": "கோபம்",
+      "replacement": "சினம்",
+      "forms": [],
+      "source": "common Sanskrit loan; corpus: the word கோபம் occurs only in இராமாவதாரம் (17 verses). Sangam இந்திரகோபம் appears only in sandhi forms (கோபச், கோபந்), which do not match",
+      "reviewed": false
+    },
+    {
       "term": "சூத்திரம்",
       "replacement": "நூற்பா",
       "forms": [
@@ -524,22 +531,20 @@
     {
       "term": "பயம்",
       "reason_ta": "சங்கப் பாடல்களில் பால், பயன் எனப் பொருள்படும் தமிழ்ச்சொல்; அச்சம் என்ற பொருளில் மட்டும் வடசொல்.",
-      "note": "Removed after a corpus scan: 82 verse hits, mostly the native sense."
-    },
-    {
-      "term": "கோபம்",
-      "reason_ta": "அகநானூறு, கார் நாற்பதில் இந்திரகோபம் (தம்பலப் பூச்சி) எனும் பொருளில் வரும்.",
-      "note": "Removed after a corpus scan; anger-sense use needs a reviewer decision."
+      "note": "Removed after a corpus scan.",
+      "source": "data/texts: 107 verses; அகநானூறு 29, பதிற்றுப்பத்து 9, நற்றிணை 6 …"
     },
     {
       "term": "வருட",
       "reason_ta": "வருடு (தடவு) என்ற தமிழ் வினையின் வடிவம்; ஆகவே வருடம் என்ற முழுச்சொல் மட்டும் பட்டியலில் உள்ளது.",
-      "note": "Stem removed; the full word stays."
+      "note": "Stem removed; the full word stays.",
+      "source": "data/texts: 67 verses; நற்றிணை 6, அகநானூறு 3 …"
     },
     {
       "term": "புத்தக",
       "reason_ta": "புத்தகல் (புது + அகல்) போன்ற தமிழ்ச் சொற்களுடன் மோதும்; ஆகவே புத்தகம் என்ற முழுச்சொல் மட்டும்.",
-      "note": "Stem removed; the full word stays."
+      "note": "Stem removed; the full word stays.",
+      "source": "data/texts: 4 verses in அகநானூறு and புறநானூறு, all புத்தகல்"
     }
   ],
   "allowed": [

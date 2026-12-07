@@ -21,10 +21,10 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 | Citation contract | ✅ | `PulavarCitationValidator` rejects fabricated, mismatched, and unsupported claims and abstains explicitly |
 | Track D harness | ✅ code | அறம், பொருள், இன்பம் gates; `muppal.overall`; both doors enforce; each failed check carries a Tamil reason naming the word or missing element (draft wording) |
 | Track C data | ✅ code, ⚠️ source | All five tiṇai have `mudhalporul`, `karupporul` (13 categories), and `uripporul`; source is a secondary Tamil page. Every value is now mapped to a candidate sutra in `data/knowledge/tolkappiyam_refs.json` with a status; reviewer checklist in [tinai-sutra-review.md](tinai-sutra-review.md) |
-| Track B purity | ✅ code, ⚠️ review | Instruction states the three markers with examples from the gate's own lexicon; 62 curated loans (with inflection stems) and 6 allowed terms in `data/knowledge/tani_tamil_lexicon.json`; verified verse quotes are shielded. No entry is native-reviewed yet |
+| Track B purity | ✅ code, ⚠️ review | Instruction states the three markers with examples from the gate's own lexicon; 63 curated loans (stem + inflection ending only, so names built on a stem pass) and 6 allowed terms in `data/knowledge/tani_tamil_lexicon.json`; verified verse quotes are shielded. No entry is native-reviewed yet |
 | Corpus | ✅ | 6,167 verses / 39 works; graph: 279 nodes, 1,358 edges |
 | Operations | 🔶 partial | Health/readiness/capabilities/metrics, CORS, optional auth, rate limiter, request trace ids |
-| Verification | ✅ | 325 tests pass; live `adk run` and `adk web` Dev UI + `/run_sse` smoke; CI green |
+| Verification | ✅ | 396 tests pass (PR #183); live `adk run` and `adk web` Dev UI + `/run_sse` smoke; CI green |
 
 ## What is not ready
 

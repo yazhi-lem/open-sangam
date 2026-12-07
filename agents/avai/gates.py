@@ -121,21 +121,30 @@ def aram_gate(
     evidence["evidence_status"] = answer.evidence_status
 
     # 4. தனித்தமிழ் purity on both text fields.
-    texts = [answer.answer_text]
+    texts = [("answer_text", answer.answer_text)]
     if answer.answer_text_ta:
-        texts.append(answer.answer_text_ta)
+        texts.append(("answer_text_ta", answer.answer_text_ta))
     # Verified verse quotes are the source's own words, not the answer's: a
     # Manimekalai line may carry ஞானம். Shield them, and the lexicon's allowed
     # terms, from the scan.
     shielded = (*load_lexicon().allowed_terms, *_verified_quotes(answer))
+    # One entry per distinct word (so the reader gets one reason per word),
+    # with every occurrence's offsets so a caller can highlight each one.
     impure_spans: dict[str, dict[str, object]] = {}
-    for text in texts:
+    for field, text in texts:
         report = verify_tamil_purity(text, loan_terms=loan_terms, allowed_terms=shielded)
         for span in report.spans:
-            impure_spans.setdefault(
+            entry = impure_spans.setdefault(
                 span.term,
-                {"term": span.term, "kind": span.kind, "replacement": span.replacement},
+                {
+                    "term": span.term,
+                    "kind": span.kind,
+                    "replacement": span.replacement,
+                    "lemma": span.lemma,
+                    "occurrences": [],
+                },
             )
+            entry["occurrences"].append({"field": field, "start": span.start, "end": span.end})
     checks.append(("tamil_pure", not impure_spans))
     if impure_spans:
         evidence["impure_terms"] = sorted(impure_spans)

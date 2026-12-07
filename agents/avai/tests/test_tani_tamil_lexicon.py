@@ -76,11 +76,22 @@ def test_inflected_loans_are_caught_with_their_lemma(text, lemma):
         "புத்தகல் ஏற்றினர்.",  # புது + அகல், not புத்தகம்
         "மெல்ல வருடினாள்.",  # வருடு, a native verb
         "பயம் கெழு பாலை.",  # பயம் in the Sangam sense
+        "கோப்பை உடைந்தது.",
         "தினை விதைத்தனர்.",
     ],
 )
 def test_native_words_sharing_letters_with_loans_pass(text):
     assert verify_tamil_purity(text).is_pure
+
+
+def test_evidence_keeps_offsets_for_every_occurrence():
+    from avai.gates import aram_gate
+    from avai.schemas import PulavarAnswer
+
+    result = aram_gate(PulavarAnswer(answer_text="தர்மம் பெரிது; தர்மம் வெல்லும்."))
+    [entry] = result.evidence["impure_spans"]
+    assert [o["start"] for o in entry["occurrences"]] == [0, 15]
+    assert len(result.reasons) == 1
 
 
 def test_loan_inside_a_word_is_not_matched():
@@ -116,3 +127,71 @@ def test_instruction_examples_come_from_the_gate_lexicon():
     assert "தர்மம் → அறம்" in lines
     assert lines in PURE_TAMIL_RULE
     assert not _GRANTHA.intersection(lines), "Grantha words are banned by rule, not listed"
+
+
+# --------------------------------------------------------------------------- #
+# Names built on a loan stem, and a pinned corpus scan (review of #183).
+# --------------------------------------------------------------------------- #
+
+import glob  # noqa: E402
+from collections import Counter  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+_TEXTS = Path(LEXICON_FILE).parents[1] / "texts"
+
+# The Sangam anthologies and idylls: the gate must not flag a single verse.
+_SANGAM_WORKS = {
+    "natrinai", "kurunthokai", "ainkurunooru", "pathitrupathu", "paripadal",
+    "kalithokai", "akananooru", "purananooru", "thirumurugatrupadai",
+    "porunaratrupadai", "sirupanatrupadai", "perumpanatrupadai", "mullaippattu",
+    "maduraikanchi", "nedunalvadai", "kurinjipattu", "pattinappalai", "malaipadukadam",
+}
+
+# Flagged verses per work. Every flag here was read and is a real loan in a
+# post-Sangam text. A lexicon change that moves these numbers must update the
+# pin, so a reviewer sees the effect on the corpus.
+_PINNED_FLAGS = {
+    "acharakkovai": 1,
+    "elathi": 1,
+    "manimekalai": 6,
+    "muthumozhikkanchi": 1,
+    "naladiyar": 2,
+    "pazhamozhi-nanuru": 1,
+    "perunkathai": 11,
+    "ramavataram": 90,
+    "sirupanjamulam": 2,
+    "thirukkural": 1,
+}
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["சந்திரதத்தன்", "ஆகாயகங்கை", "சந்திரசயிலம்", "சூரியகாந்தி"],
+)
+def test_names_built_on_a_loan_stem_are_not_flagged(name):
+    assert verify_tamil_purity(f"மணிமேகலையில் {name} வருகிறது.").is_pure
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["இது தினனே.", "மெல்ல வருட.", "கோபச் சிவப்பு."],
+)
+def test_stem_with_another_class_ending_is_not_a_loan(text):
+    # தின + னே is not a form of தினம்; வருட alone is the native verb.
+    assert verify_tamil_purity(text).is_pure
+
+
+def test_kopam_is_a_loan_again():
+    # Only இராமாவதாரம் has the word; Sangam இந்திரகோபம் appears as கோபச்/கோபந்.
+    report = verify_tamil_purity("கோபம் கொண்டான்.")
+    assert [span.replacement for span in report.loan_spans] == ["சினம்"]
+
+
+def test_corpus_scan_matches_the_pin():
+    flagged: Counter[str] = Counter()
+    for path in sorted(glob.glob(str(_TEXTS / "*" / "normalized" / "*.json"))):
+        record = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not verify_tamil_purity(record.get("sangamTamil") or "").is_pure:
+            flagged[record["poem"]] += 1
+    assert not set(flagged) & _SANGAM_WORKS, {w: flagged[w] for w in _SANGAM_WORKS if flagged[w]}
+    assert dict(flagged) == _PINNED_FLAGS

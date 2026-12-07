@@ -64,6 +64,9 @@ def test_unmapped_items_say_where_the_value_comes_from(refs):
 
 
 def test_nothing_is_verified_without_a_checked_sutra_and_a_reviewer(refs):
+    """Tripwire: no item is ``mapped_verified`` yet, so today this asserts
+    nothing. A green run does not mean the data was reviewed; it fires once a
+    reviewer starts marking items verified."""
     for item in refs["items"]:
         if item["status"] == "mapped_verified":
             sutra = refs["sutras"][item["sutra"]]

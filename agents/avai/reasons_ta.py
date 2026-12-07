@@ -7,6 +7,9 @@ the missing element, so a reader sees *why* an answer was held back.
 DRAFT Tamil (AI-written): every template needs native-reviewer sign-off before
 launch. The templates are themselves written in தனித்தமிழ் and a test runs them
 through ``verify_tamil_purity`` so a reason cannot break the rule it enforces.
+A *rendered* loan or Grantha reason is impure by design: it quotes the
+offending word in «» so the reader can find it. Audit templates, not rendered
+reasons, with the purity gate.
 
 B3 decision (failure mode): **reject and name, never rewrite.** An impure answer
 fails அறம்; the harness returns the safe abstention, and the reasons list each
@@ -36,7 +39,7 @@ ARAM_TEMPLATES: Mapping[str, str] = {
 # English token to the reader.
 EVIDENCE_STATUS_TA: Mapping[str, str] = {
     "verified": "உறுதிசெய்யப்பட்டது",
-    "partially_verified": "பகுதி உறுதி",
+    "partially_verified": "பகுதியாக உறுதிசெய்யப்பட்டது",
     "unsupported": "சான்று ஆதரவு இல்லை",
     "conflicting": "சான்றுகள் முரண்படுகின்றன",
     "abstained": "விலகல்",

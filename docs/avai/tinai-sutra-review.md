@@ -30,8 +30,9 @@ Edition used for the checks: [தொல்காப்பியம் பொர�
    is commentary. 12 values affected.
 5. **கருப்பொருள்.** The karu sutra names eight categories and "அவ்வகை பிறவும்". The
    data's people, village, water, flower and pan come from later grammars, and no
-   specific value (முருகன், தினை, கிளி …) is in the sutra. 60 values are
-   `category_only` and 41 are `not_in_tolkappiyam`; each needs a primary source
+   specific value (முருகன், தினை, கிளி …) is in the sutra. 60 karupporul values are
+   `category_only` and 41 karupporul values are `not_in_tolkappiyam` (53 across all
+   elements, counting the 12 மருதம் and நெய்தல் season values); each needs a primary source
    (for example நம்பி அகப்பொருள் விளக்கம் or a named commentary).
 6. **உரிப்பொருள்.** The five are in one sutra; which tiṇai gets which is commentary.
 

@@ -5,6 +5,8 @@ edit it without touching code. This module only loads and shapes it:
 
 * ``loans`` — a வடமொழி (or English) word, its native replacement, and optional
   inflection stems (``forms``) so ``தர்மத்தை`` is caught as well as ``தர்மம்``.
+* ``excluded`` — words or stems a corpus scan showed to be native in the
+  Sangam texts; they are never used as a match pattern.
 * ``allowed`` — terms the purity gate must not flag even when they carry a
   Grantha letter or look like a loan: names in the tradition itself (வருணன்),
   titles of works in the corpus, and scholars a citation may name.
@@ -22,11 +24,67 @@ import json
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Tuple
+from typing import Mapping, Tuple
 
 LEXICON_FILE = (
     Path(__file__).resolve().parents[2] / "data" / "knowledge" / "tani_tamil_lexicon.json"
 )
+
+
+# What may follow a loan's stem for the word to still be that loan: case
+# endings, plural, clitics, and the -ம்/-ன் noun links (தர்ம + த்தை). A word is a
+# loan only when it is the stem plus one of these, optionally closed by a sandhi
+# consonant; anything longer is a different word, usually a name built on the
+# stem (சந்திரதத்தன், ஆகாயகங்கை), and is left alone.
+_AM_ENDINGS = frozenset(
+    {
+        # -ம் nouns, after the stem: தர்ம + ம், மும், த்தை, த்தின், ங்கள் …
+        "ம்", "மும்", "மே", "மோ", "மா", "மாக", "மான", "மாகும்", "மாகிய", "மாய்", "மென்று",
+        "த்தை", "த்தையும்", "த்தின்", "த்தினால்", "த்தில்", "த்திலும்", "த்தால்", "த்துக்கு",
+        "த்திற்கு", "த்து", "த்தும்", "த்தோடு", "த்தொடு", "த்தே",
+        "ங்கள்", "ங்களை", "ங்களின்", "ங்களில்", "ங்களுக்கு", "ங்களும்",
+    }
+)
+_AN_ENDINGS = frozenset(
+    {
+        # -ன் nouns, after the stem: சூரிய + ன், னை, னின், னுக்கு …
+        "ன்", "னை", "னால்", "னோடு", "னொடு", "னுக்கு", "னின்", "னில்", "னிடம்", "னும்",
+        "னே", "னோ", "னது", "னுடைய", "ர்", "ர்கள்",
+    }
+)
+_VOWEL_ENDINGS = frozenset(
+    {
+        # vowel-final nouns, after the whole word: சபை + யில், க்கு, கள் …
+        "யை", "யின்", "யில்", "யால்", "யோடு", "யொடு", "க்கு", "யும்", "யே", "யிடம்", "யான", "யாக",
+        "கள்", "களை", "களின்", "களில்", "களுக்கு", "களும்", "களால்",
+    }
+)
+INFLECTION_ENDINGS: Mapping[str, frozenset[str]] = {
+    "am": _AM_ENDINGS,
+    "an": _AN_ENDINGS,
+    "vowel": _VOWEL_ENDINGS,
+}
+_SANDHI = ("க்", "ச்", "த்", "ப்")
+
+
+def noun_class(term: str) -> str:
+    """``am`` for -ம் nouns, ``an`` for -ன் nouns, ``vowel`` otherwise."""
+    if term.endswith("ம்"):
+        return "am"
+    if term.endswith("ன்"):
+        return "an"
+    return "vowel"
+
+
+def is_inflection(remainder: str, klass: str) -> bool:
+    """True when ``remainder`` may follow a stem of noun class ``klass``,
+    optionally closed by a sandhi consonant (தர்மத்தைக்)."""
+    endings = INFLECTION_ENDINGS[klass]
+    if remainder in endings:
+        return True
+    return any(
+        remainder.endswith(tail) and remainder[: -len(tail)] in endings for tail in _SANDHI
+    )
 
 
 @dataclass(frozen=True)
@@ -39,8 +97,12 @@ class LoanEntry:
 
     @property
     def patterns(self) -> Tuple[str, ...]:
-        """The term and its stems, longest first so the widest match wins."""
-        return tuple(sorted({self.term, *self.forms}, key=len, reverse=True))
+        """The term, its listed stems, and the bare stem of a -ம்/-ன் noun,
+        longest first so the widest match wins."""
+        stems = {self.term, *self.forms}
+        if self.term.endswith(("ம்", "ன்")) and len(self.term) > 4:
+            stems.add(self.term[:-2])
+        return tuple(sorted(stems, key=len, reverse=True))
 
 
 @dataclass(frozen=True)
@@ -55,6 +117,7 @@ class Lexicon:
     loans: Tuple[LoanEntry, ...]
     allowed: Tuple[AllowedEntry, ...]
     native_review: str = "pending"
+    excluded_terms: Tuple[str, ...] = ()
 
     @property
     def loan_terms(self) -> dict[str, str]:
@@ -93,7 +156,13 @@ def _parse(raw: dict) -> Lexicon:
         if not entry.term or not entry.replacement:
             raise ValueError(f"loan entry needs a term and a replacement: {entry!r}")
     review = raw.get("review", {}) or {}
-    return Lexicon(loans=loans, allowed=allowed, native_review=review.get("native_review", "pending"))
+    excluded = tuple(item["term"] for item in raw.get("excluded", ()))
+    return Lexicon(
+        loans=loans,
+        allowed=allowed,
+        native_review=review.get("native_review", "pending"),
+        excluded_terms=excluded,
+    )
 
 
 @lru_cache(maxsize=1)
@@ -120,6 +189,9 @@ def substitution_lines(limit: int = 24) -> str:
 
 
 __all__ = [
+    "INFLECTION_ENDINGS",
+    "is_inflection",
+    "noun_class",
     "LEXICON_FILE",
     "LoanEntry",
     "AllowedEntry",
