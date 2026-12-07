@@ -430,7 +430,12 @@ def build_naladiyar() -> list[dict]:
     return records
 
 
-def write_work(work: str, records: list[dict], allow_orphan_drop: bool = False) -> None:
+def write_work(
+    work: str,
+    records: list[dict],
+    allow_orphan_drop: bool = False,
+    allow_text_change: bool = False,
+) -> None:
     """Write one Pathinenkilkkanakku work, carrying stored records forward.
 
     This is a rebuild from a fresh scrape, so every stored record is merged into
@@ -444,6 +449,12 @@ def write_work(work: str, records: list[dict], allow_orphan_drop: bool = False) 
     work_dir = DATA_BASE / work
     norm_dir = work_dir / "normalized"
     norm_dir.mkdir(parents=True, exist_ok=True)
+
+    # Refuse before merging: a source that disagrees with the stored verse text
+    # is a decision for a reviewer, not something a re-scrape may apply (#180).
+    corpus_write.check_text_changes(
+        norm_dir, records, allow_text_change=allow_text_change
+    )
 
     merged = corpus_write.merge_existing(norm_dir, records)
     dropped = corpus_write.preflight(
@@ -509,6 +520,11 @@ def main() -> int:
         action="store_true",
         help="delete stored records the scrape no longer produces (bare ones only); without it the run refuses",
     )
+    parser.add_argument(
+        "--allow-text-change",
+        action="store_true",
+        help="apply a scrape whose verse text differs from the stored records; without it the run refuses and prints the diff",
+    )
     args = parser.parse_args()
 
     targets = ["thirukkural", "naladiyar"] if args.work == "all" else [args.work]
@@ -516,7 +532,12 @@ def main() -> int:
         print(f"Ingesting {work}…")
         records = build_kural() if work == "thirukkural" else build_naladiyar()
         try:
-            write_work(work, records, allow_orphan_drop=args.allow_orphan_drop)
+            write_work(
+                work,
+                records,
+                allow_orphan_drop=args.allow_orphan_drop,
+                allow_text_change=args.allow_text_change,
+            )
         except corpus_write.CorpusWriteError as exc:
             print(f"  ✗ {work}: {exc}", file=sys.stderr)
             return 2

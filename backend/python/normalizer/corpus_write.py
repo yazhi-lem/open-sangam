@@ -8,14 +8,18 @@ three the same three rules:
 
 1. **merge** — the stored record is carried into the fresh one through
    `merge_generated_fields()`, so nothing curated is re-derived or dropped;
-2. **preflight** — a stored record that would disappear (an orphan) refuses the
+2. **freeze the verse text** — a fresh record whose `sangamTamil`/`lines`
+   differs from the stored one stops the run before anything is written, naming
+   each record with a short diff. `--allow-text-change` is the operator saying
+   they have read it (#180);
+3. **preflight** — a stored record that would disappear (an orphan) refuses the
    run, and the run writes nothing: always when it still carries curated data,
    and by default when it carries none. `--allow-orphan-drop` is the operator
    saying they have reviewed a bare orphan, and only then is it deleted — the
    alternative is worse, because a file left in `normalized/` while the combined
    file stops listing it hides a record from every reader. A record that cannot
    be parsed aborts the run instead of being overwritten;
-3. **atomic write** — every output is staged to a temp file, then replaced, and
+4. **atomic write** — every output is staged to a temp file, then replaced, and
    the reviewed orphans are deleted in the same step, so a failed run leaves the
    corpus exactly as it was: no file is written and no orphan is removed unless
    the whole set landed.
@@ -25,6 +29,7 @@ Used by the scrapers; `normalize_all` keeps its own merge path.
 
 from __future__ import annotations
 
+import difflib
 import json
 import os
 import tempfile
@@ -156,6 +161,133 @@ def merge_existing(norm_dir: Path, records: list[dict]) -> list[dict]:
         merge_generated_fields(dict(record), load_stored(norm_dir, record["id"]))
         for record in records
     ]
+
+
+# --------------------------------------------------------------------------- #
+# Verse text: a scrape may not replace what the corpus already holds (#180)
+# --------------------------------------------------------------------------- #
+
+def verse_lines(record: dict) -> list[str]:
+    """The verse's lines as text, whichever shape the record uses.
+
+    A stored record carries `lines`; a fresh parse carries `sangamTamil` (and
+    `lines` once `normalize_record()` has run). Both are the same text, so the
+    comparison goes through this one accessor and cannot report a false change
+    just because one side has not been normalized yet.
+    """
+    lines = record.get("lines")
+    if lines:
+        return [
+            (line.get("text") or "").strip()
+            for line in lines
+            if (line.get("text") or "").strip()
+        ]
+    return [line.strip() for line in (record.get("sangamTamil") or "").splitlines() if line.strip()]
+
+
+def verse_text(record: dict) -> str:
+    """The verse's text, newline-joined — the value a text change is about."""
+    return "\n".join(verse_lines(record))
+
+
+SNIPPET_CHARS = 42
+
+
+def _snippet(text: str) -> str:
+    return text if len(text) <= SNIPPET_CHARS else text[:SNIPPET_CHARS] + "…"
+
+
+def _format_change(tag, old, new, i1, i2, j1, j2) -> list[str]:
+    """One readable line per changed line, with enough text to recognise it."""
+    out: list[str] = []
+    if tag == "replace":
+        for offset in range(max(i2 - i1, j2 - j1)):
+            before = old[i1 + offset] if i1 + offset < i2 else None
+            after = new[j1 + offset] if j1 + offset < j2 else None
+            if before is not None and after is not None:
+                out.append(
+                    f'  line {i1 + offset + 1}: "{_snippet(before)}" → "{_snippet(after)}"'
+                )
+            elif before is not None:
+                out.append(f'  - line {i1 + offset + 1}: "{_snippet(before)}"')
+            else:
+                out.append(f'  + line {j1 + offset + 1}: "{_snippet(after)}"')
+    elif tag == "delete":
+        for index in range(i1, i2):
+            out.append(f'  - line {index + 1}: "{_snippet(old[index])}"')
+    elif tag == "insert":
+        for index in range(j1, j2):
+            out.append(f'  + line {index + 1}: "{_snippet(new[index])}"')
+    return out
+
+
+def describe_text_change(record_id: str, stored: dict, fresh: dict) -> str:
+    """A short diff of one record's verse text, or "" when it did not change."""
+    old = verse_lines(stored)
+    new = verse_lines(fresh)
+    if old == new:
+        return ""
+    lines = [f"{record_id} ({len(old)} → {len(new)} line(s)):"]
+    matcher = difflib.SequenceMatcher(a=old, b=new, autojunk=False)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag != "equal":
+            lines.extend(_format_change(tag, old, new, i1, i2, j1, j2))
+    return "\n".join(lines)
+
+
+class TextChangeError(CorpusWriteError):
+    """A scrape disagrees with the stored verse text for at least one record.
+
+    Refused by default because the stored text may be the reviewed edition: a
+    site page that dropped a line, renumbered a verse or replaced a line with a
+    lacuna marker would otherwise silently overwrite it. `--allow-text-change`
+    is the operator saying they have read this diff; the merge then carries the
+    annotations of every word that survived, as always.
+    """
+
+    def __init__(self, changes: list[str]) -> None:
+        header = (
+            f"refusing to rebuild: the scrape disagrees with the stored verse text for "
+            f"{len(changes)} record(s); nothing was written.\n"
+        )
+        footer = (
+            "\nRead every diff above. If the source correction is wanted, re-run with "
+            "--allow-text-change — word annotations are then kept for every word that "
+            "survives, and any that do not are parked in etymologyStale."
+        )
+        super().__init__(header + "\n".join(changes) + footer)
+        self.changes = changes
+
+
+def text_changes(norm_dir: Path, records: list[dict]) -> list[str]:
+    """Every stored record whose verse text the fresh records would replace."""
+    changes: list[str] = []
+    for record in records:
+        record_id = record.get("id")
+        if not record_id:
+            continue
+        stored = load_stored(norm_dir, record_id)
+        if stored is None:
+            continue  # a new record cannot contradict a text that is not there
+        described = describe_text_change(record_id, stored, record)
+        if described:
+            changes.append(described)
+    return changes
+
+
+def check_text_changes(
+    norm_dir: Path, records: list[dict], *, allow_text_change: bool = False
+) -> list[str]:
+    """Refuse unless the operator has allowed the reviewed text change.
+
+    Returns the diffs so the caller can print them (they are the record of what
+    the run was allowed to do). Raises `TextChangeError` — before anything is
+    written — when a change exists and was not allowed.
+    """
+    changes = text_changes(norm_dir, records)
+    if changes and not allow_text_change:
+        raise TextChangeError(changes)
+    return changes
 
 
 def carries_curated_data(record: dict) -> bool:

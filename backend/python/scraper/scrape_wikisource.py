@@ -453,6 +453,7 @@ def write_work(
     problems: list[str],
     offline: bool,
     allow_orphan_drop: bool = False,
+    allow_text_change: bool = False,
 ) -> None:
     """Write one Wikisource work, carrying stored records forward.
 
@@ -468,6 +469,12 @@ def write_work(
     out_dir.mkdir(parents=True, exist_ok=True)
     norm = out_dir / "normalized"
     norm.mkdir(exist_ok=True)
+
+    # Refuse before merging: a source that disagrees with the stored verse text
+    # is a decision for a reviewer, not something a re-scrape may apply (#180).
+    corpus_write.check_text_changes(
+        norm, records, allow_text_change=allow_text_change
+    )
 
     merged = corpus_write.merge_existing(norm, records)
     dropped = corpus_write.preflight(
@@ -564,6 +571,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="delete stored records the scrape no longer produces (bare ones only); without it the run refuses",
     )
+    parser.add_argument(
+        "--allow-text-change",
+        action="store_true",
+        help="apply a scrape whose verse text differs from the stored records; without it the run refuses and prints the diff",
+    )
     args = parser.parse_args(argv)
 
     wanted = list(WORKS) if args.work == "all" else [args.work]
@@ -605,6 +617,7 @@ def main(argv: list[str] | None = None) -> int:
                 problems,
                 args.offline,
                 allow_orphan_drop=args.allow_orphan_drop,
+                allow_text_change=args.allow_text_change,
             )
         except corpus_write.CorpusWriteError as exc:
             print(f"  ✗ {work_id}: {exc}", file=sys.stderr)
