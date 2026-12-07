@@ -6,6 +6,7 @@ Run from backend/python/:
     pytest tests
 """
 
+import argparse
 import json
 
 import pytest
@@ -695,3 +696,79 @@ def test_repair_skips_a_zero_line_record_instead_of_emitting_an_inverted_range()
     # Nothing the repair *did* move is inverted.
     moved = [r for r in records if r["id"] in changed]
     assert all(r["lineStart"] <= r["lineEnd"] for r in moved)
+
+
+# --------------------------------------------------------------------------- #
+# CLI exit codes for refusals (#185 review)
+# --------------------------------------------------------------------------- #
+
+
+def test_line_range_error_is_a_corpus_write_error():
+    """So the same `except` that catches a scrape refusal catches this one."""
+    from normalizer import corpus_write
+
+    assert issubclass(pipeline.LineRangeError, corpus_write.CorpusWriteError)
+
+
+def _refusing_corpus(tmp_path):
+    """A poem whose repair would move a verified record.
+
+    Section 1's heading undercounts its span (1..2 for three lines), so section 2
+    is expected at 4; section 2 still says 3..5 and carries a sign-off.
+    """
+    work = tmp_path / "texts" / "mullaippattu"
+    (work / "raw").mkdir(parents=True)
+    (work / "normalized").mkdir(parents=True)
+
+    (work / "raw" / "section_01.json").write_text(
+        json.dumps({"sectionNumber": 1, "title": "t", "lineStart": 1, "lineEnd": 2,
+                    "sangamTamil": "a\nb\nc", "urai": None,
+                    "source": "s", "verified": False}),
+        encoding="utf-8",
+    )
+    (work / "raw" / "section_02.json").write_text(
+        json.dumps({"sectionNumber": 2, "title": "u", "lineStart": 3, "lineEnd": 5,
+                    "sangamTamil": "d\ne\nf", "urai": None,
+                    "source": "s", "verified": False}),
+        encoding="utf-8",
+    )
+    for number, start in ((1, 1), (2, 3)):
+        (work / "normalized" / f"mullaippattu_0{number}.json").write_text(
+            json.dumps({
+                "id": f"mullaippattu_0{number}", "poem": "mullaippattu",
+                "sectionNumber": number, "title": "stored",
+                "lineStart": start, "lineEnd": start + 2,
+                "sangamTamil": "a\nb\nc" if number == 1 else "d\ne\nf",
+                "poet": "நப்பூதனார்", "verified": number == 2,
+                "lines": [{"lineNumber": i + 1, "text": t, "words": []}
+                          for i, t in enumerate(("a", "b", "c") if number == 1 else ("d", "e", "f"))],
+            }, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    return work
+
+
+def test_cli_exits_2_on_a_line_range_refusal(tmp_path, monkeypatch, capsys):
+    work = _refusing_corpus(tmp_path)
+    monkeypatch.setattr(pipeline, "DATA_BASE", tmp_path / "texts")
+
+    code = pipeline.main_from_cli(argparse.Namespace(poem="mullaippattu"))
+
+    assert code == 2
+    captured = capsys.readouterr()
+    assert "mullaippattu_02" in (captured.out + captured.err)
+    # Nothing was written for the refused poem.
+    assert not (work / "mullaippattu.json").exists()
+
+
+def test_the_refusal_says_the_guarantee_is_per_poem(tmp_path, monkeypatch, capsys):
+    """Under --poem all, earlier poems are already on disk: do not overclaim."""
+    _refusing_corpus(tmp_path)
+    monkeypatch.setattr(pipeline, "DATA_BASE", tmp_path / "texts")
+
+    pipeline.main_from_cli(argparse.Namespace(poem="mullaippattu"))
+
+    message = capsys.readouterr().err.lower()
+    assert "nothing was written for this poem" in message
+    assert "poems normalized before it are already on disk" in message
+    assert "per poem, not per batch" in message

@@ -36,6 +36,7 @@ import tempfile
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
+from normalizer.errors import CorpusWriteError
 from normalizer.normalize_all import WORD_ANNOTATION_FIELDS, merge_generated_fields
 
 # A field a scrape cannot re-derive: curated by a human or authored by an AI run.
@@ -62,8 +63,9 @@ CURATED_KEYS = (
 )
 
 
-class CorpusWriteError(RuntimeError):
-    """The run would lose or corrupt stored data, so nothing was written."""
+# `CorpusWriteError` is imported above and re-exported: callers keep using
+# `corpus_write.CorpusWriteError`, and `normalize_all` subclasses it from the
+# leaf module without a cycle.
 
 
 class CorruptRecordError(CorpusWriteError):

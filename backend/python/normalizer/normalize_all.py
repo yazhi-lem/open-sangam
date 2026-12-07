@@ -20,11 +20,13 @@ Usage:
 
 import argparse
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 from scraper.registry import POEM_BY_ID, POEMS
 
+from normalizer.errors import CorpusWriteError
 from normalizer.poet_alias import canonical_poet
 
 DATA_BASE = Path(__file__).parents[3] / "data" / "texts"
@@ -286,12 +288,16 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     return record
 
 
-class LineRangeError(RuntimeError):
+class LineRangeError(CorpusWriteError):
     """Repairing section line ranges would move a record a scholar signed off.
 
     A sign-off covers one text at one place in the edition. Renumbering the
     sections around a source correction moves that place, so the safe answer is
     to stop and let a human decide, not to revoke the sign-off as a side effect.
+
+    Subclasses `CorpusWriteError` so every corpus CLI turns it into exit 2, the
+    same way a scrape refusal is reported — an uncaught traceback and exit 1 is
+    not an operator-facing refusal.
     """
 
     def __init__(self, blocked: list[str], moved: list[str]) -> None:
@@ -300,7 +306,9 @@ class LineRangeError(RuntimeError):
             f"{len(blocked)} verified record(s): {', '.join(blocked)} "
             f"(all records it would move: {', '.join(moved)}). "
             "Re-read those verses against the source, clear `verified` by hand if "
-            "the citation really moved, then re-run; nothing was written."
+            "the citation really moved, then re-run. Nothing was written for this "
+            "poem; under `--poem all`, poems normalized before it are already on "
+            "disk — the guarantee is per poem, not per batch."
         )
         self.blocked = blocked
         self.moved = moved
@@ -491,7 +499,13 @@ def main_from_cli(args) -> int:
 
     print(f"Normalizing {len(targets)} poem(s)…")
     for poem in targets:
-        normalize_poem(poem)
+        try:
+            normalize_poem(poem)
+        except CorpusWriteError as exc:
+            # A refusal is an operator-facing stop, not a crash: exit 2 like the
+            # scrape writers, so `cli.py normalize` and CI see the same code.
+            print(f"\n✗ {poem['id']}: {exc}", file=sys.stderr)
+            return 2
     print("Done.")
     return 0
 

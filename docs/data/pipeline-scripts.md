@@ -278,7 +278,10 @@ an unchanged corpus a no-op. If the repair would move a record carrying
 `verified`, it **refuses with `LineRangeError` instead**: a sign-off covers one
 text at one place, and renumbering around it would revoke it as a side effect.
 Re-read the verse, clear `verified` by hand if the citation really moved, then
-re-run.
+re-run. The refusal prints as exit **2** (it is a `CorpusWriteError`, like the
+scrape refusals), never an uncaught traceback, and it guarantees no writes for
+**that poem** — under `--poem all`, poems normalized before it are already on
+disk, the same per-work honesty as the scrape writers above.
 
 **The scrape writers merge too (#172).** `scrape_pathinen.write_work()`,
 `scrape_wikisource.write_work()` and `scrape_pathinen_minor.write_package()`
