@@ -418,7 +418,10 @@ def to_records(work: Work, verses: list[dict]) -> list[dict]:
 
 
 def write_package(
-    work: Work, records: list[dict], allow_orphan_drop: bool = False
+    work: Work,
+    records: list[dict],
+    allow_orphan_drop: bool = False,
+    allow_text_change: bool = False,
 ) -> None:
     """Write the frontend bundle, per-record normalized files and OKF datapackage.
 
@@ -431,6 +434,13 @@ def write_package(
     """
     out_dir = DATA_TEXT / work.id
     norm = out_dir / "normalized"
+
+    # Refuse before creating anything: a source that disagrees with the stored
+    # verse text is a decision for a reviewer, not something a re-scrape may
+    # apply (#180).
+    corpus_write.check_text_changes(
+        norm, records, allow_text_change=allow_text_change
+    )
     norm.mkdir(parents=True, exist_ok=True)
 
     merged = corpus_write.merge_existing(norm, records)
@@ -480,6 +490,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="delete stored records the scrape no longer produces (bare ones only); without it the run refuses",
     )
+    ap.add_argument(
+        "--allow-text-change",
+        action="store_true",
+        help="apply a scrape whose verse text differs from the stored records; without it the run refuses and prints the diff",
+    )
     args = ap.parse_args(argv)
 
     selected = WORKS if args.work == "all" else [w for w in WORKS if w.id == args.work]
@@ -520,7 +535,10 @@ def main(argv: list[str] | None = None) -> int:
                 records = to_records(work, verses)
                 try:
                     write_package(
-                        work, records, allow_orphan_drop=args.allow_orphan_drop
+                        work,
+                        records,
+                        allow_orphan_drop=args.allow_orphan_drop,
+                        allow_text_change=args.allow_text_change,
                     )
                 except corpus_write.CorpusWriteError as exc:
                     print(f"      ✗ {work.id}: {exc}", file=sys.stderr)

@@ -6,11 +6,13 @@ Run from backend/python/:
     pytest tests
 """
 
+import argparse
 import json
 
 import pytest
 
 from normalizer import normalize_all as pipeline
+from normalizer import validate_corpus as vc
 from pipeline import manifest as corpus_manifest
 
 POEM = {
@@ -573,3 +575,200 @@ def test_annotation_counts_do_not_inflate_across_park_restore_and_rerun(corpus):
     assert [word["gloss"] for word in flat(combined[0])] == ["g1", "g2"]
     assert "etymologyStale" not in combined[0]
     assert "annotationsNeedReview" not in combined[0]
+
+
+# --------------------------------------------------------------------------- #
+# Section line ranges after a source text change (#180)
+# --------------------------------------------------------------------------- #
+
+
+def section(number, lines, line_start, *, verified=False):
+    return {
+        "id": f"mullaippattu_{number:02d}",
+        "poem": "mullaippattu",
+        "sectionNumber": number,
+        "title": f"section {number}",
+        "lineStart": line_start,
+        "lineEnd": line_start + len(lines) - 1,
+        "sangamTamil": "\n".join(lines),
+        "verified": verified,
+        "lines": [{"lineNumber": i + 1, "text": t, "words": []} for i, t in enumerate(lines)],
+    }
+
+
+def assert_contiguous(records):
+    """The invariant validate_corpus.check_section_continuity enforces."""
+    report = vc.Report()
+    vc.check_section_continuity({"mullaippattu": records}, report)
+    assert report.range_issues == {}
+
+
+def test_repair_leaves_a_contiguous_poem_byte_identical():
+    records = [
+        section(1, ["a", "b"], 1),
+        section(2, ["c", "d"], 3),
+    ]
+    before = json.dumps(records, ensure_ascii=False, sort_keys=True)
+
+    changed = pipeline.repair_line_ranges(records)
+
+    assert changed == []
+    assert json.dumps(records, ensure_ascii=False, sort_keys=True) == before
+
+
+def test_repair_shifts_following_sections_when_one_gains_a_line():
+    """Section 1 grew from 2 to 3 lines, so section 2 no longer starts where it says."""
+    records = [
+        section(1, ["a", "b", "c"], 1),
+        section(2, ["d", "e"], 3),   # heading still says 3; must become 4
+        section(3, ["f"], 5),        # and this one must follow
+    ]
+    assert not all(r["lineStart"] == p["lineEnd"] + 1 for p, r in zip(records, records[1:]))
+
+    changed = pipeline.repair_line_ranges(records)
+
+    assert changed == ["mullaippattu_02", "mullaippattu_03"]
+    assert [r["lineStart"] for r in records] == [1, 4, 6]
+    assert [r["lineEnd"] for r in records] == [3, 5, 6]
+    assert_contiguous(records)
+
+
+def test_repair_keeps_each_sections_line_count():
+    records = [section(1, ["a", "b", "c"], 1), section(2, ["d", "e", "f"], 3)]
+    pipeline.repair_line_ranges(records)
+
+    for record in records:
+        span = record["lineEnd"] - record["lineStart"] + 1
+        assert span == len(record["lines"])
+
+
+def test_repair_refuses_to_move_a_verified_records_citation():
+    """A sign-off covers a place; shifting it silently would revoke it without saying so."""
+    records = [
+        section(1, ["a", "b", "c"], 1),
+        section(2, ["d", "e"], 3, verified=True),
+    ]
+
+    with pytest.raises(pipeline.LineRangeError) as excinfo:
+        pipeline.repair_line_ranges(records)
+
+    assert "mullaippattu_02" in str(excinfo.value)
+    assert "verified" in str(excinfo.value)
+    # Refusing must not half-apply: the ranges are untouched.
+    assert [r["lineStart"] for r in records] == [1, 3]
+
+
+def test_repair_ignores_verse_numbered_records():
+    """8thokai records have no line range; the repair must not invent one."""
+    records = [{"id": "kurunthokai_001", "number": 1, "lines": [{"text": "a", "words": []}]}]
+    assert pipeline.repair_line_ranges(records) == []
+
+
+def test_repair_skips_a_zero_line_record_instead_of_emitting_an_inverted_range():
+    """A record with no lines has no range worth re-anchoring.
+
+    Planning it from `expected` while keeping its stale `lineEnd` can emit
+    `lineStart > lineEnd`; leaving it untouched hands the problem to
+    validate_corpus, which reports it as a gap rather than inventing a range.
+    """
+    # Section 1 spans 1..9, so the next section is expected at 10. The zero-line
+    # record still carries a stale range from before the text shrank (5..4), so
+    # re-anchoring it to 10 while keeping `lineEnd` would emit 10..4.
+    records = [
+        section(1, [f"l{i}" for i in range(1, 10)], 1),
+        {
+            "id": "mullaippattu_02",
+            "poem": "mullaippattu",
+            "sectionNumber": 2,
+            "lineStart": 5,
+            "lineEnd": 4,
+            "sangamTamil": "",
+            "verified": False,
+            "lines": [],
+        },
+        section(3, ["b"], 11),
+    ]
+
+    changed = pipeline.repair_line_ranges(records)
+
+    assert "mullaippattu_02" not in changed
+    assert (records[1]["lineStart"], records[1]["lineEnd"]) == (5, 4)
+    # Nothing the repair *did* move is inverted.
+    moved = [r for r in records if r["id"] in changed]
+    assert all(r["lineStart"] <= r["lineEnd"] for r in moved)
+
+
+# --------------------------------------------------------------------------- #
+# CLI exit codes for refusals (#185 review)
+# --------------------------------------------------------------------------- #
+
+
+def test_line_range_error_is_a_corpus_write_error():
+    """So the same `except` that catches a scrape refusal catches this one."""
+    from normalizer import corpus_write
+
+    assert issubclass(pipeline.LineRangeError, corpus_write.CorpusWriteError)
+
+
+def _refusing_corpus(tmp_path):
+    """A poem whose repair would move a verified record.
+
+    Section 1's heading undercounts its span (1..2 for three lines), so section 2
+    is expected at 4; section 2 still says 3..5 and carries a sign-off.
+    """
+    work = tmp_path / "texts" / "mullaippattu"
+    (work / "raw").mkdir(parents=True)
+    (work / "normalized").mkdir(parents=True)
+
+    (work / "raw" / "section_01.json").write_text(
+        json.dumps({"sectionNumber": 1, "title": "t", "lineStart": 1, "lineEnd": 2,
+                    "sangamTamil": "a\nb\nc", "urai": None,
+                    "source": "s", "verified": False}),
+        encoding="utf-8",
+    )
+    (work / "raw" / "section_02.json").write_text(
+        json.dumps({"sectionNumber": 2, "title": "u", "lineStart": 3, "lineEnd": 5,
+                    "sangamTamil": "d\ne\nf", "urai": None,
+                    "source": "s", "verified": False}),
+        encoding="utf-8",
+    )
+    for number, start in ((1, 1), (2, 3)):
+        (work / "normalized" / f"mullaippattu_0{number}.json").write_text(
+            json.dumps({
+                "id": f"mullaippattu_0{number}", "poem": "mullaippattu",
+                "sectionNumber": number, "title": "stored",
+                "lineStart": start, "lineEnd": start + 2,
+                "sangamTamil": "a\nb\nc" if number == 1 else "d\ne\nf",
+                "poet": "நப்பூதனார்", "verified": number == 2,
+                "lines": [{"lineNumber": i + 1, "text": t, "words": []}
+                          for i, t in enumerate(("a", "b", "c") if number == 1 else ("d", "e", "f"))],
+            }, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    return work
+
+
+def test_cli_exits_2_on_a_line_range_refusal(tmp_path, monkeypatch, capsys):
+    work = _refusing_corpus(tmp_path)
+    monkeypatch.setattr(pipeline, "DATA_BASE", tmp_path / "texts")
+
+    code = pipeline.main_from_cli(argparse.Namespace(poem="mullaippattu"))
+
+    assert code == 2
+    captured = capsys.readouterr()
+    assert "mullaippattu_02" in (captured.out + captured.err)
+    # Nothing was written for the refused poem.
+    assert not (work / "mullaippattu.json").exists()
+
+
+def test_the_refusal_says_the_guarantee_is_per_poem(tmp_path, monkeypatch, capsys):
+    """Under --poem all, earlier poems are already on disk: do not overclaim."""
+    _refusing_corpus(tmp_path)
+    monkeypatch.setattr(pipeline, "DATA_BASE", tmp_path / "texts")
+
+    pipeline.main_from_cli(argparse.Namespace(poem="mullaippattu"))
+
+    message = capsys.readouterr().err.lower()
+    assert "nothing was written for this poem" in message
+    assert "poems normalized before it are already on disk" in message
+    assert "per poem, not per batch" in message

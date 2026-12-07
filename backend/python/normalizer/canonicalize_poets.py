@@ -142,6 +142,17 @@ def load_authority() -> dict[str, list[str]]:
 
 
 # ── corpus scan ────────────────────────────────────────────────────────────
+def _display(path: Path) -> str:
+    """A repo-relative path for the log, or the absolute one when it is outside.
+
+    Tests point the module at a tmp directory, and `relative_to()` raises there.
+    """
+    try:
+        return str(path.relative_to(REPO))
+    except ValueError:
+        return str(path)
+
+
 def data_files() -> list[Path]:
     files: list[Path] = []
     for path in sorted(TEXTS.glob("*/*.json")):
@@ -282,10 +293,43 @@ def main(argv: list[str] | None = None) -> int:
     # Merge, never replace. Once the corpus is canonical there are no duplicates
     # left to derive, so a second --write would otherwise wipe the table and a
     # later re-scrape of an old spelling would go unfixed.
-    existing: dict[str, str] = {}
+    existing_doc: dict = {}
     if ALIASES_PATH.exists():
-        existing = json.loads(ALIASES_PATH.read_text(encoding="utf-8")).get("aliases", {})
+        try:
+            existing_doc = json.loads(ALIASES_PATH.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            existing_doc = {}
+    existing: dict[str, str] = existing_doc.get("aliases") or {}
     merged = dict(sorted({**existing, **aliases}.items()))
+
+    stats = {
+        "poetStrings": before_variants,
+        "poets": before_people,
+        "duplicateGroups": len(dupes),
+        "authorityMatches": from_wiki,
+        "aliases": len(merged),
+    }
+
+    # Write only when the table itself moved. The file is curated (its hash is
+    # part of the corpus manifest), so a no-op run that restamped `updated` and
+    # reordered `stats` churned a curated file and its fingerprint for nothing —
+    # and the manifest cannot see it, because it only reads the alias hash when
+    # the poet count drops (#180).
+    #
+    # The comparison is on `aliases`, not `stats`: the stats describe the corpus
+    # as scanned, and the run that rewrites `poet` fields legitimately changes
+    # what the next scan sees. Judging the write by them would make every run
+    # after a real rewrite write again, which is the churn this guard removes.
+    if existing_doc.get("aliases") == merged:
+        print(f"\nrewrote {changed} poet fields across {len(files)} files")
+        print(f"aliases unchanged → {_display(ALIASES_PATH)} (not rewritten)")
+        if changed:
+            # The table did not move, but `poet` fields did (a colophon
+            # placeholder turned into null, say), so the graph and the vault are
+            # stale even though nothing was written here.
+            print("Now rebuild derived data: python -m knowledge.build_graph && "
+                  "python -m knowledge.export_obsidian")
+        return 0
 
     ALIASES_PATH.write_text(
         json.dumps(
@@ -296,13 +340,7 @@ def main(argv: list[str] | None = None) -> int:
                                 "unlisted poets keep the corpus's most frequent spelling."),
                 "generatedBy": "cd backend/python && python -m normalizer.canonicalize_poets --write",
                 "updated": time.strftime("%Y-%m-%d"),
-                "stats": {
-                    "poetStrings": before_variants,
-                    "poets": before_people,
-                    "duplicateGroups": len(dupes),
-                    "authorityMatches": from_wiki,
-                    "aliases": len(merged),
-                },
+                "stats": stats,
                 "aliases": merged,
             },
             ensure_ascii=False,
@@ -312,7 +350,7 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
     print(f"\nrewrote {changed} poet fields across {len(files)} files")
-    print(f"aliases written → {ALIASES_PATH.relative_to(REPO)}")
+    print(f"aliases written → {_display(ALIASES_PATH)}")
     print("Now rebuild derived data: python -m knowledge.build_graph && "
           "python -m knowledge.export_obsidian")
     return 0
