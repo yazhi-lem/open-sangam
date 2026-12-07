@@ -286,6 +286,80 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     return record
 
 
+class LineRangeError(RuntimeError):
+    """Repairing section line ranges would move a record a scholar signed off.
+
+    A sign-off covers one text at one place in the edition. Renumbering the
+    sections around a source correction moves that place, so the safe answer is
+    to stop and let a human decide, not to revoke the sign-off as a side effect.
+    """
+
+    def __init__(self, blocked: list[str], moved: list[str]) -> None:
+        super().__init__(
+            "refusing to renumber section line ranges: the repair would move "
+            f"{len(blocked)} verified record(s): {', '.join(blocked)} "
+            f"(all records it would move: {', '.join(moved)}). "
+            "Re-read those verses against the source, clear `verified` by hand if "
+            "the citation really moved, then re-run; nothing was written."
+        )
+        self.blocked = blocked
+        self.moved = moved
+
+
+def repair_line_ranges(records: list[dict]) -> list[str]:
+    """Make idyll section ranges contiguous again after the text changed.
+
+    A section's range is `lineStart`..`lineEnd` in the edition. When a source
+    correction adds or drops a line, every later section's numbering shifts, and
+    the headings the site prints are frequently stale by exactly that much — the
+    dry run on mullaippattu produced four overlapping sections this way. Walking
+    the sections in order and re-anchoring each one after the previous one ends
+    restores the invariant `validate_corpus.check_section_continuity()` enforces,
+    while preserving each section's line count.
+
+    A poem whose ranges are already contiguous is left byte-identical, which is
+    what keeps a re-normalize of an unchanged corpus a no-op. Returns the ids of
+    the records it moved, or raises `LineRangeError` when a verified record would
+    move.
+    """
+    ranged = [
+        record
+        for record in records
+        if record.get("lineStart") is not None and record.get("lineEnd") is not None
+    ]
+    if not ranged:
+        return []
+
+    ordered = sorted(
+        ranged,
+        key=lambda record: (record.get("sectionNumber") or 0, record.get("id") or ""),
+    )
+
+    planned: list[tuple[dict, int, int]] = []
+    expected = ordered[0].get("lineStart") or 1
+    for record in ordered:
+        count = len(record.get("lines") or [])
+        if count == 0:
+            count = max(record["lineEnd"] - record["lineStart"] + 1, 0)
+        new_start = expected
+        new_end = expected + count - 1 if count else record["lineEnd"]
+        if record["lineStart"] != new_start or record["lineEnd"] != new_end:
+            planned.append((record, new_start, new_end))
+        expected = (new_end if new_end is not None else expected) + 1
+
+    if not planned:
+        return []
+
+    blocked = [record["id"] for record, _start, _end in planned if record.get("verified")]
+    if blocked:
+        raise LineRangeError(blocked, [record["id"] for record, _s, _e in planned])
+
+    for record, start, end in planned:
+        record["lineStart"] = start
+        record["lineEnd"] = end
+    return [record["id"] for record, _start, _end in planned]
+
+
 def build_datapackage(poem: dict, records: list[dict]) -> dict:
     p = poem
     has_urai = sum(1 for r in records if r.get("urai"))
@@ -378,6 +452,12 @@ def normalize_poem(poem: dict) -> None:
         if merged.get("english") or merged.get("etymologyMeta"):
             preserved += 1
         records.append(merged)
+
+    # After the merge, so a sign-off carried forward is still visible here: the
+    # repair must refuse rather than move a citation a scholar signed off (#180).
+    moved = repair_line_ranges(records)
+    if moved:
+        print(f"  · renumbered section line ranges: {', '.join(moved)}")
 
     for rec in records:
         out = norm_dir / f"{rec['id']}.json"
