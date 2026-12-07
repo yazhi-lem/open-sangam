@@ -280,7 +280,7 @@
   gap: 0.3rem;
   overflow-x: auto;
   padding: 0.2rem 0 0.5rem;
-  scrollbar-width: none;
+  scrollbar-width: thin;
 }
 
 .av-poet {
@@ -425,7 +425,8 @@
   gap: 0.4rem;
   overflow-x: auto;
   margin-bottom: 0.6rem;
-  scrollbar-width: none;
+  padding-bottom: 0.3rem;
+  scrollbar-width: thin;
 }
 
 .av-btn {
@@ -758,6 +759,11 @@ textarea.av-field {
 .av-dots span[data-on='true'] {
   width: 1.2rem;
   background: var(--av-accent);
+}
+
+.av-id {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.6rem;
 }
 
 .av-sr {

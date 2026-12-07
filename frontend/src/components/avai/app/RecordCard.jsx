@@ -1,6 +1,6 @@
 /** One journal entry as a card in a list: kind, topic, poets, counts, date. */
 import { Link } from 'react-router-dom'
-import { COPY, formatDate } from '../../../data/avaiCouncil'
+import { COPY, councilMember, formatDate } from '../../../data/avaiCouncil'
 import { entryTurnCount, entryVerseIds } from '../../../data/avaiJournal'
 import { Emblem } from './parts'
 
@@ -24,6 +24,7 @@ export default function RecordCard({ entry }) {
           {ids.map((id) => (
             <Emblem key={id} id={id} size="sm" />
           ))}
+          <span className="av-sr">{ids.map((id) => councilMember(id).name).join(', ')}</span>
           <span className="av-small" style={{ marginLeft: '0.3rem' }}>
             {T.turns(entryTurnCount(entry))} · {T.verses(entryVerseIds(entry).length)}
           </span>

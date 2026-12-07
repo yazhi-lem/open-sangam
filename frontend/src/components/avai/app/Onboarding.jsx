@@ -3,9 +3,10 @@
  * and again from "வழிகாட்டியை மீண்டும் காண்". The last step hands the reader
  * one of three ways in, so the guide ends inside the app, not on a blank page.
  */
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { BookMarked, MessageCircle, Users } from 'lucide-react'
 import { COPY, COUNCIL, COUNCIL_IDS } from '../../../data/avaiCouncil'
+import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import { AvaiMark, Emblem } from './parts'
 
 const T = COPY.onboarding
@@ -18,6 +19,9 @@ const PATHS = [
 export default function Onboarding({ onDone }) {
   const [step, setStep] = useState(0)
   const headingRef = useRef(null)
+  const dialogRef = useRef(null)
+  const close = useCallback(() => onDone('/avai'), [onDone])
+  useDialogFocus(dialogRef, close)
   const total = T.steps.length
   const current = T.steps[step]
 
@@ -25,17 +29,9 @@ export default function Onboarding({ onDone }) {
     headingRef.current?.focus()
   }, [step])
 
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') onDone('/avai')
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onDone])
-
   return (
     <div className="av-overlay">
-      <div className="av-sheet" role="dialog" aria-modal="true" aria-labelledby="av-onboard-title" lang="ta">
+      <div ref={dialogRef} className="av-sheet" role="dialog" aria-modal="true" aria-labelledby="av-onboard-title" lang="ta">
         <AvaiMark className="av-sheet-mark" width={60} />
         <p className="av-small" style={{ textAlign: 'center', margin: 0 }}>
           {T.stepOf(step + 1, total)}

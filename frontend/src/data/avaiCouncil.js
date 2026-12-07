@@ -1,7 +1,8 @@
 /**
  * avaiCouncil.js — the words and people of the சங்க அவை app (/avai).
  *
- * Everything the app says lives here, in Tamil only. Keep it தனித்தமிழ்:
+ * All the app's own copy lives here, in Tamil only (data from the backend,
+ * such as a record id or a cite-as line, is shown as it comes). Keep it தனித்தமிழ்:
  * no Sanskrit or English loans in visible text. Check a word against
  * `data/knowledge/tani_tamil_lexicon.json` (open-sangam#183) before adding it.
  * All wording here is a draft for a native reviewer.
@@ -36,7 +37,9 @@ export function councilMember(id) {
 /**
  * Suggested topics, grouped. Each is a full Tamil sentence that can go to
  * POST /avai/discuss as the topic or to POST /avai/ask as the question.
- * `poet` is who to ask when the reader picks "ask one poet".
+ * `poet` is who to ask when the reader picks "ask one poet": a poet with
+ * their own poems on that tiṇai in the corpus (data/texts), or தொல்காப்பியர்
+ * for a grammar question. Checked 2026-12-07 against the corpus `poet` field.
  */
 export const TOPIC_GROUPS = [
   {
@@ -44,11 +47,11 @@ export const TOPIC_GROUPS = [
     title: 'அகம்',
     hint: 'காதலும் பிரிவும்',
     topics: [
-      { text: 'முல்லையில் காத்திருத்தல்: தலைவி எப்படி ஆற்றியிருக்கிறாள்?', poet: 'avvaiyar' },
+      { text: 'முல்லையில் காத்திருத்தல்: தலைவி எப்படி ஆற்றியிருக்கிறாள்?', poet: 'tholkappiyar' },
       { text: 'குறிஞ்சியில் களவுக் காதல்: இரவுக் குறியும் அதன் அச்சமும்', poet: 'kapilar' },
-      { text: 'நெய்தலில் இரங்கல்: கடலும் கானலும் துயரைப் பேசுவது எப்படி?', poet: 'avvaiyar' },
-      { text: 'பாலையில் பிரிவு: வெம்மையும் வழியும் சொல்லும் பொருள்', poet: 'kapilar' },
-      { text: 'மருதத்தில் ஊடல்: தலைவியின் சினம் எப்படி வெளிப்படுகிறது?', poet: 'avvaiyar' },
+      { text: 'நெய்தலில் இரங்கல்: கடலும் கானலும் துயரைப் பேசுவது எப்படி?', poet: 'nakkirar' },
+      { text: 'பாலையில் பிரிவு: வெம்மையும் வழியும் சொல்லும் பொருள்', poet: 'avvaiyar' },
+      { text: 'மருதத்தில் ஊடல்: தலைவியின் சினம் எப்படி வெளிப்படுகிறது?', poet: 'paranar' },
     ],
   },
   {
@@ -57,7 +60,7 @@ export const TOPIC_GROUPS = [
     hint: 'கொடையும் மறமும்',
     topics: [
       { text: 'கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு', poet: 'kapilar' },
-      { text: 'யாதும் ஊரே யாவரும் கேளிர்: கணியன் பூங்குன்றனார் சொல்லும் வாழ்வு', poet: 'avvaiyar' },
+      { text: 'பதிற்றுப்பத்து: சேர மன்னரைக் கபிலரும் பரணரும் பாடிய முறை', poet: 'kapilar' },
       { text: 'போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும்', poet: 'paranar' },
     ],
   },
@@ -66,7 +69,7 @@ export const TOPIC_GROUPS = [
     title: 'இயற்கை',
     hint: 'நிலமும் கருப்பொருளும்',
     topics: [
-      { text: 'மழையும் முகிலும்: கார் காலம் காதலைத் தூண்டுவது எப்படி?', poet: 'kapilar' },
+      { text: 'மழையும் அருவியும்: குறிஞ்சி மலையில் கார் காலம்', poet: 'kapilar' },
       { text: 'யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை', poet: 'kapilar' },
       { text: 'நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை', poet: 'paranar' },
     ],
@@ -103,7 +106,11 @@ export const REJECTION_LABELS = {
 function splitVerseId(verseId) {
   const parts = String(verseId).split(/[_:]/)
   const last = parts[parts.length - 1]
-  if (parts.length > 1 && /^\d+$/.test(last)) return { work: parts.slice(0, -1).join('_'), num: last }
+  // Corpus ids are zero-padded (natrinai_001) while the reader matches the
+  // unpadded section number (1), so drop leading zeros.
+  if (parts.length > 1 && /^\d+$/.test(last)) {
+    return { work: parts.slice(0, -1).join('_'), num: last.replace(/^0+(?=\d)/, '') }
+  }
   return { work: String(verseId), num: '' }
 }
 
@@ -173,9 +180,9 @@ export const COPY = {
       },
     },
     next: 'அடுத்து',
-    back: 'முன்பு',
+    back: 'பின்செல்',
     skip: 'நேராக அவைக்குச் செல்',
-    stepOf: (n, total) => `${total} இல் ${n}`,
+    stepOf: (n, total) => `படி ${n} / ${total}`,
   },
   homeView: {
     greeting: 'இன்று எதைப் பற்றிப் பேசலாம்?',
@@ -234,7 +241,7 @@ export const COPY = {
     turns: (n) => `${n} உரைகள்`,
     verses: (n) => `${n} பாடல்கள்`,
     download: 'பதிவிறக்கு',
-    formats: { markdown: 'உரை (.md)', json: 'தரவு (.json)', bibtex: 'நூற்பட்டியல் (.bib)' },
+    formats: { markdown: 'எழுத்து (.md)', json: 'தரவு (.json)', bibtex: 'நூற்பட்டியல் (.bib)' },
     citeAs: 'இப்படிச் சுட்டுக',
     copy: 'படியெடு',
     copied: 'படியெடுத்தாயிற்று',

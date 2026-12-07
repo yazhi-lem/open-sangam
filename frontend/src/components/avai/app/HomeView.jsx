@@ -3,10 +3,11 @@
  * topics grouped by அகம் / புறம் / இயற்கை / இலக்கணம், and the latest records.
  * Tapping a topic opens a small sheet: ask one poet, or convene the அவை.
  */
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { BookMarked, ChevronRight, MessageCircle, Users } from 'lucide-react'
 import { COPY, COUNCIL, COUNCIL_IDS, TOPIC_GROUPS } from '../../../data/avaiCouncil'
+import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import { Emblem } from './parts'
 import RecordCard from './RecordCard'
 
@@ -15,12 +16,11 @@ const T = COPY.homeView
 function TopicSheet({ topic, onClose }) {
   const navigate = useNavigate()
   const firstRef = useRef(null)
+  const dialogRef = useRef(null)
+  useDialogFocus(dialogRef, onClose)
   useEffect(() => {
     firstRef.current?.focus()
-    const onKey = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [])
 
   const poet = COUNCIL[topic.poet]
   const go = (to) => {
@@ -30,6 +30,7 @@ function TopicSheet({ topic, onClose }) {
   return (
     <div className="av-overlay" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="av-sheet"
         role="dialog"
         aria-modal="true"
@@ -75,6 +76,7 @@ function TopicSheet({ topic, onClose }) {
 export default function HomeView({ entries, onReplayGuide }) {
   const [groupId, setGroupId] = useState(TOPIC_GROUPS[0].id)
   const [openTopic, setOpenTopic] = useState(null)
+  const closeTopic = useCallback(() => setOpenTopic(null), [])
   const group = TOPIC_GROUPS.find((g) => g.id === groupId) || TOPIC_GROUPS[0]
   const recent = entries.slice(0, 3)
 
@@ -148,7 +150,7 @@ export default function HomeView({ entries, onReplayGuide }) {
         </button>
       </p>
 
-      {openTopic && <TopicSheet topic={openTopic} onClose={() => setOpenTopic(null)} />}
+      {openTopic && <TopicSheet topic={openTopic} onClose={closeTopic} />}
     </div>
   )
 }

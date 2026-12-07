@@ -28,9 +28,13 @@ test('every topic names a poet of the council', () => {
 })
 
 test('verse ids read as Tamil work names and link to the reader', () => {
-  assert.equal(verseLabel('kurunthokai_40'), 'குறுந்தொகை 40')
+  // Real corpus ids are zero-padded; the reader matches the unpadded number.
+  assert.equal(verseLabel('kurunthokai_040'), 'குறுந்தொகை 40')
+  assert.equal(verseLink('kurunthokai_040'), '/book/kurunthokai/40')
+  assert.equal(verseLink('natrinai_001'), '/book/natrinai/1')
+  assert.equal(verseLink('mullaippattu_01'), '/book/mullaippattu/1')
+  assert.equal(verseLink('purananooru_100'), '/book/purananooru/100')
   assert.equal(verseLabel('natrinai:1'), 'நற்றிணை 1')
-  assert.equal(verseLink('akananooru_2'), '/book/akananooru/2')
   // An unknown work keeps its id rather than a guessed name.
   assert.equal(verseLabel('unknown_work_3'), 'unknown_work_3')
 })

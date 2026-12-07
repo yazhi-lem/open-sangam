@@ -8,7 +8,7 @@
  * in the transcript, dimmed, with its reason: the reader sees what was not
  * accepted, not a cleaned-up story.
  */
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { BookMarked, MessageCircle, RotateCcw } from 'lucide-react'
 import Markdown from '../../ui/Markdown'
@@ -110,6 +110,15 @@ export default function DiscussView({ onJournalChange }) {
   const [errorKind, setErrorKind] = useState(null)
   const [result, setResult] = useState(null)
   const [entryId, setEntryId] = useState(null)
+  // The call can take minutes; a reader may leave meanwhile. The result is
+  // still saved to the journal, but no state is set on an unmounted view.
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   useEffect(() => {
     if (params.get('topic')) setParams({}, { replace: true })
@@ -124,17 +133,16 @@ export default function DiscussView({ onJournalChange }) {
     setTopic(clean)
     setPhase('convening')
     const { data, status } = await discussAvai({ topic: clean, rounds, participants: members })
+    const entry = data?.discussion ? recordDiscussion(localStorage, { topic: clean, result: data }) : null
+    if (entry) onJournalChange()
+    if (!mounted.current) return
     if (!data?.discussion) {
       setErrorKind(status === 404 || status === 405 ? 'notOpen' : 'failed')
       setPhase('error')
       return
     }
     setResult(data.discussion)
-    const entry = recordDiscussion(localStorage, { topic: clean, result: data })
-    if (entry) {
-      setEntryId(entry.id)
-      onJournalChange()
-    }
+    if (entry) setEntryId(entry.id)
     setPhase('done')
   }
 
