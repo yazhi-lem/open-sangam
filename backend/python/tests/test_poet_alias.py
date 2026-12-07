@@ -164,3 +164,36 @@ def test_a_real_alias_change_still_writes(canon):
     assert aliases.read_bytes() != first
     table = json.loads(aliases.read_text(encoding="utf-8"))["aliases"]
     assert table.get("கபில ர்") == "கபிலர்"
+
+
+def test_a_no_op_alias_write_still_hints_when_poets_were_rewritten(canon, capsys):
+    """The early return must not hide that `poet` fields moved on disk.
+
+    A placeholder colophon rewritten to `poet: null` changes the corpus without
+    changing the alias map, so the alias file is (correctly) left alone — but
+    build_graph/export_obsidian are now stale and the operator has to be told.
+    """
+    canonicalize_poets, texts, aliases = canon
+    aliases.write_text(
+        json.dumps(
+            {
+                "schemaVersion": 1,
+                "description": "d",
+                "generatedBy": "g",
+                "updated": "2020-01-01",
+                "stats": {},
+                "aliases": {},
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    _write_corpus(texts, ["ஆசிரியர் அறியப்படவில்லை."])
+
+    assert canonicalize_poets.main(["--write"]) == 0
+
+    out = capsys.readouterr().out
+    assert "aliases unchanged" in out
+    assert "Now rebuild derived data" in out
+    # The table itself did not move, so its timestamp must not either.
+    assert json.loads(aliases.read_text(encoding="utf-8"))["updated"] == "2020-01-01"

@@ -219,7 +219,8 @@ def scrape_poem(
     """
     poem_id = poem["id"]
     out_dir = DATA_BASE / poem_id / "raw"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    # Created only once the run is allowed to write: a refusal must leave no
+    # empty `raw/` behind, or "writes nothing" is not true.
     norm_dir = DATA_BASE / poem_id / "normalized"
 
     print(f"\n{'='*60}")
@@ -319,6 +320,7 @@ def scrape_poem(
         allow_text_change=allow_text_change,
     )
 
+    out_dir.mkdir(parents=True, exist_ok=True)
     for path, data in pending:
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 

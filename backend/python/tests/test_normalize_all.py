@@ -661,3 +661,37 @@ def test_repair_ignores_verse_numbered_records():
     """8thokai records have no line range; the repair must not invent one."""
     records = [{"id": "kurunthokai_001", "number": 1, "lines": [{"text": "a", "words": []}]}]
     assert pipeline.repair_line_ranges(records) == []
+
+
+def test_repair_skips_a_zero_line_record_instead_of_emitting_an_inverted_range():
+    """A record with no lines has no range worth re-anchoring.
+
+    Planning it from `expected` while keeping its stale `lineEnd` can emit
+    `lineStart > lineEnd`; leaving it untouched hands the problem to
+    validate_corpus, which reports it as a gap rather than inventing a range.
+    """
+    # Section 1 spans 1..9, so the next section is expected at 10. The zero-line
+    # record still carries a stale range from before the text shrank (5..4), so
+    # re-anchoring it to 10 while keeping `lineEnd` would emit 10..4.
+    records = [
+        section(1, [f"l{i}" for i in range(1, 10)], 1),
+        {
+            "id": "mullaippattu_02",
+            "poem": "mullaippattu",
+            "sectionNumber": 2,
+            "lineStart": 5,
+            "lineEnd": 4,
+            "sangamTamil": "",
+            "verified": False,
+            "lines": [],
+        },
+        section(3, ["b"], 11),
+    ]
+
+    changed = pipeline.repair_line_ranges(records)
+
+    assert "mullaippattu_02" not in changed
+    assert (records[1]["lineStart"], records[1]["lineEnd"]) == (5, 4)
+    # Nothing the repair *did* move is inverted.
+    moved = [r for r in records if r["id"] in changed]
+    assert all(r["lineStart"] <= r["lineEnd"] for r in moved)

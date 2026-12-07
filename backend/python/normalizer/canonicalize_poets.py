@@ -323,6 +323,12 @@ def main(argv: list[str] | None = None) -> int:
     if existing_doc.get("aliases") == merged:
         print(f"\nrewrote {changed} poet fields across {len(files)} files")
         print(f"aliases unchanged → {_display(ALIASES_PATH)} (not rewritten)")
+        if changed:
+            # The table did not move, but `poet` fields did (a colophon
+            # placeholder turned into null, say), so the graph and the vault are
+            # stale even though nothing was written here.
+            print("Now rebuild derived data: python -m knowledge.build_graph && "
+                  "python -m knowledge.export_obsidian")
         return 0
 
     ALIASES_PATH.write_text(

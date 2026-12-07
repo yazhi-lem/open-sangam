@@ -466,15 +466,16 @@ def write_work(
     combined file and `normalized/` always name the same records.
     """
     out_dir = TEXTS / work_id
-    out_dir.mkdir(parents=True, exist_ok=True)
     norm = out_dir / "normalized"
-    norm.mkdir(exist_ok=True)
 
-    # Refuse before merging: a source that disagrees with the stored verse text
-    # is a decision for a reviewer, not something a re-scrape may apply (#180).
+    # Refuse before creating anything: a source that disagrees with the stored
+    # verse text is a decision for a reviewer, not something a re-scrape may
+    # apply (#180).
     corpus_write.check_text_changes(
         norm, records, allow_text_change=allow_text_change
     )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    norm.mkdir(exist_ok=True)
 
     merged = corpus_write.merge_existing(norm, records)
     dropped = corpus_write.preflight(

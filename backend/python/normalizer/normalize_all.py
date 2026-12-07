@@ -341,11 +341,16 @@ def repair_line_ranges(records: list[dict]) -> list[str]:
         count = len(record.get("lines") or [])
         if count == 0:
             count = max(record["lineEnd"] - record["lineStart"] + 1, 0)
+        if count <= 0:
+            # A record with no lines has no span to re-anchor. Planning it from
+            # `expected` while keeping its stale `lineEnd` can emit
+            # `lineStart > lineEnd`, so leave it for validate_corpus to report.
+            continue
         new_start = expected
-        new_end = expected + count - 1 if count else record["lineEnd"]
+        new_end = expected + count - 1
         if record["lineStart"] != new_start or record["lineEnd"] != new_end:
             planned.append((record, new_start, new_end))
-        expected = (new_end if new_end is not None else expected) + 1
+        expected = new_end + 1
 
     if not planned:
         return []

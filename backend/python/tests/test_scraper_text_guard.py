@@ -263,3 +263,18 @@ def test_cli_writes_when_allow_text_change_is_passed(tree, monkeypatch):
 
     assert code == 0
     assert len(raw_files(tree)) == 2
+
+
+def test_a_refused_scrape_creates_no_raw_directory(tree, monkeypatch):
+    """mullaippattu is exactly this case: `normalized/` committed, `raw/` absent.
+
+    "Writes nothing" has to include the directory, or a refused first scrape
+    leaves an empty `raw/` behind and the claim in the message is not true.
+    """
+    write_stored(tree, [stored_section(2, [PM_LINE, TAIL])])
+    two_section_poem(monkeypatch, second_lines=[SITE_LINE, TAIL])
+
+    with pytest.raises(corpus_write.TextChangeError):
+        scrape_poem.scrape_poem(POEM, resume=False)
+
+    assert not (tree / POEM["id"] / "raw").exists()

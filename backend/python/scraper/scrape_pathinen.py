@@ -448,13 +448,14 @@ def write_work(
     meta = SOURCES[work]
     work_dir = DATA_BASE / work
     norm_dir = work_dir / "normalized"
-    norm_dir.mkdir(parents=True, exist_ok=True)
 
-    # Refuse before merging: a source that disagrees with the stored verse text
-    # is a decision for a reviewer, not something a re-scrape may apply (#180).
+    # Refuse before creating anything: a source that disagrees with the stored
+    # verse text is a decision for a reviewer, not something a re-scrape may
+    # apply (#180).
     corpus_write.check_text_changes(
         norm_dir, records, allow_text_change=allow_text_change
     )
+    norm_dir.mkdir(parents=True, exist_ok=True)
 
     merged = corpus_write.merge_existing(norm_dir, records)
     dropped = corpus_write.preflight(
