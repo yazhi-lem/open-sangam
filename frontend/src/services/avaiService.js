@@ -3,6 +3,8 @@
  * Integrates with FastAPI /avai/ask endpoint with resilient offline fallback.
  */
 
+import { AVAI_FALLBACK_STRINGS, format } from '../i18n/avaiFallbackStrings.js'
+
 // Optional-chained so this module can be imported outside Vite (the node:test
 // suite imports it directly) instead of throwing on `import.meta.env`.
 const AVAI_API_BASE = import.meta.env?.VITE_AVAI_API_URL || ''
@@ -330,13 +332,16 @@ export async function askAvaiAgent({
  */
 export function generateBackendErrorResponse({ pulavar, sessionId, status, errorDetail, workflow = null }) {
   const currentSessionId = sessionId || `sess_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`
-  const detailText = errorDetail ? `\n\n**பிழை விவரம் / Error Details:** \`${errorDetail}\`` : ''
+  const strings = AVAI_FALLBACK_STRINGS.backendError
+  const detailText = errorDetail
+    ? `\n\n${format(strings.detail, { detail: errorDetail })}`
+    : ''
 
-  const responseText = `⚠️ **சேவையகப் பிழை • Backend Error (HTTP ${status})**
+  const responseText = `${format(strings.title, { status })}
 
-மன்னிக்கவும், சங்க அவை சேவையகம் கோரிக்கையைச் செயலாக்கும் போது பிழையைத் தந்துள்ளது (HTTP ${status}).${detailText}
+${format(strings.body, { status })}${detailText}
 
-The Sangam Avai backend responded with an HTTP ${status} error. Please check your query or verify backend service logs.`
+${format(strings.english, { status })}`
 
   return {
     session_id: currentSessionId,
@@ -367,23 +372,28 @@ export function generateClientFallbackResponse({ pulavar, sessionId, workflow = 
 
   // Visitors on the deployed site get a plain "try again" notice; the
   // how-to-start-the-backend steps only make sense on a developer's machine.
+  // Every user-visible string is in i18n/avaiFallbackStrings.js.
   const responseText = import.meta.env?.DEV
-    ? `⚠️ **அவை சேவையகம் இணைப்பிலில்லை • Avai Backend Unreachable**
-
-மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் (Avai Multi-Agent Backend on port 8080) தொடர்புகொள்ள முடியவில்லை. நேரலை புலவர் உரையாடலைப் பெற சேவையகம் இயங்குவதை உறுதிசெய்யவும்.
-
-The Sangam Avai agent backend is currently unreachable. Live poet inference and multi-agent debate require the backend service to be running.
-
-**சேவையகத்தை இயக்கும் முறை / How to start the backend:**
-1. \`agents/\` அடைவிலிருந்து சேவையகத்தை இயக்கவும்:
-   \`python -m uvicorn avai.api.app:app --host 127.0.0.1 --port 8080\`
-   (அல்லது \`./start_open_sangam.sh\` ஸ்கிரிப்டைப் பயன்படுத்தவும்)
-2. சேவையகம் இயங்கிய பின்னர், உங்கள் வினாவை **மீண்டும் வினவவும் (Retry / Send again)**.`
-    : `⚠️ **புலவர்கள் இப்போது ஓய்வில் உள்ளனர் • The poets are resting**
-
-மன்னிக்கவும், சங்க அவை தற்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவவும்.
-
-Sangam Avai can't answer right now — it may be busy or briefly offline. Please try again in a minute. Meanwhile, every verse is still open in the [Library](/book).`
+    ? [
+        AVAI_FALLBACK_STRINGS.backendUnreachable.title,
+        '',
+        AVAI_FALLBACK_STRINGS.backendUnreachable.body,
+        '',
+        AVAI_FALLBACK_STRINGS.backendUnreachable.english,
+        '',
+        AVAI_FALLBACK_STRINGS.backendUnreachable.howToTitle,
+        AVAI_FALLBACK_STRINGS.backendUnreachable.step1,
+        AVAI_FALLBACK_STRINGS.backendUnreachable.command,
+        AVAI_FALLBACK_STRINGS.backendUnreachable.step1Alternative,
+        AVAI_FALLBACK_STRINGS.backendUnreachable.step2,
+      ].join('\n')
+    : [
+        AVAI_FALLBACK_STRINGS.poetsResting.title,
+        '',
+        AVAI_FALLBACK_STRINGS.poetsResting.body,
+        '',
+        AVAI_FALLBACK_STRINGS.poetsResting.english,
+      ].join('\n')
 
   return {
     session_id: currentSessionId,
