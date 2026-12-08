@@ -140,45 +140,46 @@ its own review.
 | 97 | `frontend/src/data/avaiCouncil.js` | `COPY.records.question` | வினா | — |
 | 98 | `frontend/src/data/avaiCouncil.js` | `COPY.records.answer` | விடை | — |
 | 99 | `frontend/src/data/avaiCouncil.js` | `COPY.records.notFound` | இந்தப் பதிவு கிடைக்கவில்லை. | — |
-| 100 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.nakkirar.name` | நக்கீரர் | — |
-| 101 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.nakkirar.role` | அவைத் தலைவர் | — |
-| 102 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.avvaiyar.name` | ஔவையார் | — |
-| 103 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.avvaiyar.role` | அறமும் வாழ்வும் | — |
-| 104 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.kapilar.name` | கபிலர் | — |
-| 105 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.kapilar.role` | குறிஞ்சியும் இயற்கையும் | — |
-| 106 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.paranar.name` | பரணர் | — |
-| 107 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.paranar.role` | வரலாறும் காட்சியும் | — |
-| 108 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.tholkappiyar.name` | தொல்காப்பியர் | — |
-| 109 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.tholkappiyar.role` | இலக்கணமும் மரபும் | — |
-| 110 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].title` | அகம் | — |
-| 111 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].hint` | காதலும் பிரிவும் | — |
-| 112 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[0].text` | முல்லையில் காத்திருத்தல்: தலைவி எப்படி ஆற்றியிருக்கிறாள்? | — |
-| 113 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[1].text` | குறிஞ்சியில் களவுக் காதல்: இரவுக் குறியும் அதன் அச்சமும் | — |
-| 114 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[2].text` | நெய்தலில் இரங்கல்: கடலும் கானலும் துயரைப் பேசுவது எப்படி? | — |
-| 115 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[3].text` | பாலையில் பிரிவு: வெம்மையும் வழியும் சொல்லும் பொருள் | — |
-| 116 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[4].text` | மருதத்தில் ஊடல்: தலைவியின் சினம் எப்படி வெளிப்படுகிறது? | — |
-| 117 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].title` | புறம் | — |
-| 118 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].hint` | கொடையும் மறமும் | — |
-| 119 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].topics[0].text` | கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு | — |
-| 120 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].topics[1].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | — |
-| 121 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].title` | இயற்கை | — |
-| 122 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].hint` | நிலமும் கருப்பொருளும் | — |
-| 123 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[0].text` | மழையும் முகிலும்: கார் காலம் காதலைத் தூண்டுவது எப்படி? | — |
-| 124 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[1].text` | யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை | — |
-| 125 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[2].text` | நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை | — |
-| 126 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].title` | இலக்கணம் | — |
-| 127 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].hint` | பொருளும் கூற்றும் | — |
-| 128 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[0].text` | முதல், கரு, உரி: ஒரு பாடலை எப்படிப் பிரித்துப் பார்ப்பது? | — |
-| 129 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[1].text` | தோழியின் கூற்று: அகப்பாடல்களில் அவள் ஆற்றும் பங்கு | — |
-| 130 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[2].text` | உள்ளுறையும் இறைச்சியும்: மறைத்துச் சொல்லும் நுட்பம் | — |
-| 131 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.opening` | தொடக்க உரை | — |
-| 132 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.challenge` | மறுமொழிச் சுற்று | — |
-| 133 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.summary` | நக்கீரர் தொகுப்புரை | — |
-| 134 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.no_own_evidence` | தம் பாடல்களில் சான்று கிட்டவில்லை | — |
-| 135 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.abstained` | சான்று போதாமையால் விலகி நின்றார் | — |
-| 136 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.harness_rejected` | முப்பால் நெறி இந்த உரையை ஏற்கவில்லை | — |
-| 137 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.not_own_poems` | தம் பாடலைச் சான்றாகக் காட்டவில்லை | — |
-| 138 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.speaker_error` | இம்முறை பேச இயலவில்லை | — |
+| 100 | `frontend/src/data/avaiCouncil.js` | `COPY.records.recordId` | பதிவு எண் | Screen-reader label for the Latin record id, added in the B5 fix because a `<code>` element cannot carry an aria-label. Unreviewed candidate. |
+| 101 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.nakkirar.name` | நக்கீரர் | — |
+| 102 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.nakkirar.role` | அவைத் தலைவர் | — |
+| 103 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.avvaiyar.name` | ஔவையார் | — |
+| 104 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.avvaiyar.role` | அறமும் வாழ்வும் | — |
+| 105 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.kapilar.name` | கபிலர் | — |
+| 106 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.kapilar.role` | குறிஞ்சியும் இயற்கையும் | — |
+| 107 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.paranar.name` | பரணர் | — |
+| 108 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.paranar.role` | வரலாறும் காட்சியும் | — |
+| 109 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.tholkappiyar.name` | தொல்காப்பியர் | — |
+| 110 | `frontend/src/data/avaiCouncil.js` | `COUNCIL.tholkappiyar.role` | இலக்கணமும் மரபும் | — |
+| 111 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].title` | அகம் | — |
+| 112 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].hint` | காதலும் பிரிவும் | — |
+| 113 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[0].text` | முல்லையில் காத்திருத்தல்: தலைவி எப்படி ஆற்றியிருக்கிறாள்? | — |
+| 114 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[1].text` | குறிஞ்சியில் களவுக் காதல்: இரவுக் குறியும் அதன் அச்சமும் | — |
+| 115 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[2].text` | நெய்தலில் இரங்கல்: கடலும் கானலும் துயரைப் பேசுவது எப்படி? | — |
+| 116 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[3].text` | பாலையில் பிரிவு: வெம்மையும் வழியும் சொல்லும் பொருள் | — |
+| 117 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[0].topics[4].text` | மருதத்தில் ஊடல்: தலைவியின் சினம் எப்படி வெளிப்படுகிறது? | — |
+| 118 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].title` | புறம் | — |
+| 119 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].hint` | கொடையும் மறமும் | — |
+| 120 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].topics[0].text` | கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு | — |
+| 121 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].topics[1].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | — |
+| 122 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].title` | இயற்கை | — |
+| 123 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].hint` | நிலமும் கருப்பொருளும் | — |
+| 124 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[0].text` | மழையும் முகிலும்: கார் காலம் காதலைத் தூண்டுவது எப்படி? | — |
+| 125 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[1].text` | யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை | — |
+| 126 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[2].text` | நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை | — |
+| 127 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].title` | இலக்கணம் | — |
+| 128 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].hint` | பொருளும் கூற்றும் | — |
+| 129 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[0].text` | முதல், கரு, உரி: ஒரு பாடலை எப்படிப் பிரித்துப் பார்ப்பது? | — |
+| 130 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[1].text` | தோழியின் கூற்று: அகப்பாடல்களில் அவள் ஆற்றும் பங்கு | — |
+| 131 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[2].text` | உள்ளுறையும் இறைச்சியும்: மறைத்துச் சொல்லும் நுட்பம் | — |
+| 132 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.opening` | தொடக்க உரை | — |
+| 133 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.challenge` | மறுமொழிச் சுற்று | — |
+| 134 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.summary` | நக்கீரர் தொகுப்புரை | — |
+| 135 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.no_own_evidence` | தம் பாடல்களில் சான்று கிட்டவில்லை | — |
+| 136 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.abstained` | சான்று போதாமையால் விலகி நின்றார் | — |
+| 137 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.harness_rejected` | முப்பால் நெறி இந்த உரையை ஏற்கவில்லை | — |
+| 138 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.not_own_poems` | தம் பாடலைச் சான்றாகக் காட்டவில்லை | — |
+| 139 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.speaker_error` | இம்முறை பேச இயலவில்லை | — |
 
 ## Sign-off
 

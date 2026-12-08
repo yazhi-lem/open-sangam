@@ -760,6 +760,14 @@ textarea.av-field {
   background: var(--av-accent);
 }
 
+/* A technical identifier may stay Latin, in monospace:
+   docs/LANGUAGE_POLICY.md rule 3. Only record ids use this. */
+.av-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  color: var(--av-muted);
+}
+
 .av-sr {
   position: absolute;
   width: 1px;

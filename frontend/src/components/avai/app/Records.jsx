@@ -13,7 +13,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, Copy, Download, Trash2 } from 'lucide-react'
 import Markdown from '../../ui/Markdown'
 import { annotateAvaiRecord, avaiRecordExportUrl, fetchAvaiRecord } from '../../../services/avaiService'
-import { COPY, COUNCIL, STAGE_LABELS, councilMember, formatDate } from '../../../data/avaiCouncil'
+import { COPY, COUNCIL, STAGE_LABELS, councilMember, formatDate, verseLabel } from '../../../data/avaiCouncil'
 import { entryToMarkdown, entryVerseIds, getEntry, removeEntry } from '../../../data/avaiJournal'
 import { DiscussionTranscript } from './Discussion'
 import { Emblem, VerseChips } from './parts'
@@ -156,7 +156,7 @@ function Notes({ sessionId, record, onAdded }) {
             <li key={a.id} style={{ borderBottom: '1px solid var(--av-line)', padding: '0.4rem 0' }}>
               <span className="av-small">
                 {a.author} · {formatDate(a.created_at)}
-                {a.verse_id ? ` · ${a.verse_id}` : ''}
+                {a.verse_id ? ` · ${verseLabel(a.verse_id)}` : ''}
               </span>
               <p style={{ margin: '0.2rem 0 0', whiteSpace: 'pre-wrap' }}>{a.note}</p>
             </li>
@@ -181,7 +181,7 @@ function Notes({ sessionId, record, onAdded }) {
               <option value="">{T.noteVerse}</option>
               {verses.map((v) => (
                 <option key={v} value={v}>
-                  {v}
+                  {verseLabel(v)}
                 </option>
               ))}
             </select>
@@ -243,7 +243,18 @@ export function RecordDetail({ onJournalChange }) {
         <>
           <p className="av-small" style={{ margin: 0 }}>
             {isDiscussion ? T.kindDiscuss : T.kindAsk} · {formatDate(record?.updated_at || local?.updatedAt)}
-            {record?.record_id ? ` · ${record.record_id}` : ''}
+            {record?.record_id && (
+              <>
+                {' · '}
+                {/* The id is what a citation quotes, so it stays Latin in
+                    monospace (docs/LANGUAGE_POLICY.md rule 3); the hidden label
+                    keeps it announceable. */}
+                <code className="av-id">
+                  <span className="av-sr">{T.recordId} </span>
+                  {record.record_id}
+                </code>
+              </>
+            )}
           </p>
           <h1 className="av-h1">{topic}</h1>
 

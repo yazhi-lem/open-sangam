@@ -263,5 +263,7 @@ export const COPY = {
     question: 'வினா',
     answer: 'விடை',
     notFound: 'இந்தப் பதிவு கிடைக்கவில்லை.',
+    // Screen-reader label for the Latin record id shown in monospace.
+    recordId: 'பதிவு எண்',
   },
 }

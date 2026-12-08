@@ -86,9 +86,15 @@ the views live in `src/components/avai/app/`:
 - **Guided.** The first visit shows a three-step guide (`Onboarding.jsx`) that ends
   on a choice of ask, convene or records. A topic opens a sheet: convene the அவை
   or ask the poet it suits.
-- **Pure Tamil.** Every visible string is in `src/data/avaiCouncil.js`;
-  `avaiCouncil.test.js` fails on any Latin letter. Dates are digits (month names
-  would be loans). All wording is a draft for a native reviewer.
+- **Pure Tamil.** All of the app's own copy is in `src/data/avaiCouncil.js`, and
+  `avaiCouncil.test.js` fails on any Latin letter in it. `avaiVisibleText.test.js`
+  also walks this app's own screens (`pages/Avai.jsx`, `components/avai/app/*.jsx`)
+  and fails on Latin drawn as text, or on a raw verse/record id drawn outside
+  `<code>`; the bilingual `FloatingAvai.jsx` launcher on the rest of the site is
+  out of scope, since `docs/LANGUAGE_POLICY.md` rule 3 keeps technical ids in
+  monospace. Dates are digits (month names would be loans). The wording is a
+  draft: `docs/avai/TAMIL_REVIEW.md` lists every string for a native reviewer,
+  and the deploy keeps `/avai` off until that review is signed.
 - **Honest states.** A 404 from `/avai/discuss` says the council is not open yet
   and offers asking one poet. A turn the validator or முப்பால் harness set aside
   stays in the transcript, dimmed, with its reason.
