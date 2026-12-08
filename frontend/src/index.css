@@ -570,6 +570,12 @@ p, h1, h2, h3, h4, span, blockquote, li {
 }
 
 
-/* Strict interface language: never show the other language's tagged text. */
+/* Strict interface language: never show the other language's tagged text.
+
+   One carve-out: the சங்க அவை app (/avai) is Tamil-only and has no language
+   switch of its own, so the English rule must not reach inside `.avai-app` —
+   it would blank the whole screen for a reader who had picked English, with
+   the library link hidden inside the app's own header. The `:not()` list keeps
+   the app's display values untouched instead of re-declaring them. */
 html[data-ui-language="ta"] [lang="en"] { display: none !important; }
-html[data-ui-language="en"] [lang="ta"] { display: none !important; }
+html[data-ui-language="en"] [lang="ta"]:not(.avai-app, .avai-app *) { display: none !important; }

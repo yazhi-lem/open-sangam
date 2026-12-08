@@ -20,7 +20,10 @@ the navbar controls the whole app.
    - The reader must not silently mix translation languages in one layer.
 5. **Tagged language pairs are hidden globally.**
    - `html[data-ui-language="ta"] [lang="en"]` is hidden.
-   - `html[data-ui-language="en"] [lang="ta"]` is hidden.
+   - `html[data-ui-language="en"] [lang="ta"]:not(.avai-app, .avai-app *)` is hidden.
+   - The `.avai-app` carve-out is deliberate: `/avai` is a Tamil-only app with
+     no language switch of its own, so hiding its Tamil blanks the screen. It
+     must keep its link back to the library visible in both modes.
    - Prefer splitting labels instead of relying on this CSS fallback.
 
 ## Implementation
