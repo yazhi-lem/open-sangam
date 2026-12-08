@@ -32,8 +32,8 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 |---|---|---|
 | B1/B4 — Tamil purity instruction and curated loan list | The Python gate exists, but the prompt does not state the Grantha/loan rules and the loan list has no native-speaker sign-off | #156 |
 | Tamil gate reasons | Gate `reasons` are empty; evidence is machine-readable, but the Track D acceptance asks for user-facing Tamil reasons naming the span/element | #157 |
-| C1 source quality | Data is transcribed from a secondary blog; Tolkappiyam sutra numbers and native Tamil data review are missing | #155 |
-| Frontend de-duplication | In flight, not merged: #188 (E1) reads the workflow from `/avai/capabilities` and drops the JS routing table; #189 (E2) reads the poet roster the same way and drops the hardcoded list. Still open after those: #190 (E3) native review of the fallback Tamil, and #191 (E4), a draft that renders `muppal`. `mupporul` is still not rendered | #158 |
+| C1 source quality | Values now cite Tolkappiyam sutras (exact quote, number, edition) where the text states them, and declare the rest as gaps; the sutras come from one digital transcription with no printed edition named, and no native Tamil review has happened | #155 |
+| Frontend de-duplication | #188 (E1) and #189 (E2) merged: the workflow and the poet roster now come from `/avai/capabilities`, and the JS routing table and hardcoded list are gone. Still open: #190 (E3), native review of the fallback Tamil; and #191 (E4), a draft that renders `muppal`. `mupporul` is still not rendered | #158 |
 | Formal ADK evalset | Only fast deterministic eval and live smoke exist; no structured `adk eval` trajectory set | #157 |
 | Silent failure logging | Some Avai failures still lack structured logs | #150 |
 | Injected HTML sanitisation | If Avai renders user/model HTML, `dangerouslySetInnerHTML` paths need sanitising | #149 |
@@ -46,7 +46,7 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 |---|---|---|
 | A — orchestration | 4/4 | none |
 | B — தனித்தமிழ் | B2 done; B3 behaviour chosen | B1 instruction, B4 loan curation, native review |
-| C — முப்பொருள் | C1–C4 code done | primary-source mapping and native review |
+| C — முப்பொருள் | C1–C4 code done; sutra-level citations recorded | native review; printed-edition check of the sutra numbers |
 | D — முப்பால் | D1–D5 code done | Tamil reasons and acceptance eval |
 | E — frontend | E1, E2 in review; E3 awaiting native review; E4 draft | merge the stack, native review of the fallback Tamil, `mupporul` UI |
 
