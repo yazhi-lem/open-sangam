@@ -16,7 +16,9 @@
  *     already used across the app.
  *   - கோப்பு for a shell file, and இயக்கு for the action — ஸ்கிரிப்ட் carries
  *     the Grantha letter ஸ and names the format rather than the action.
- *   - No English gloss of an action the UI already labels in Tamil (வினவு).
+ *   - No English gloss *inside* the Tamil sentence. The English block under
+ *     each notice stays: the notices are deliberately bilingual, so do not
+ *     "purify" it away later.
  * Command lines and file paths stay in Latin script: they are code, not prose.
  *
  * Placeholders use `{name}` and are filled by `format()` below.
@@ -34,7 +36,7 @@ export const AVAI_FALLBACK_STRINGS = {
   backendUnreachable: {
     title: '⚠️ **அவை சேவையகம் இணைப்பிலில்லை • Avai Backend Unreachable**',
     body:
-      'மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் (Avai Multi-Agent Backend on port 8080) தொடர்புகொள்ள முடியவில்லை. நேரலைப் புலவர் உரையாடலைப் பெறச் சேவையகம் இயங்குவதை உறுதிசெய்யவும்.',
+      'மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் (Avai Multi-Agent Backend on port 8080) தொடர்புகொள்ள முடியவில்லை. நேரலைப் புலவர் உரையாடலைப் பெற, சேவையகம் இயங்குவதை உறுதிசெய்யவும்.',
     english:
       'The Sangam Avai agent backend is currently unreachable. Live poet inference and multi-agent debate require the backend service to be running.',
     howToTitle: '**சேவையகத்தை இயக்கும் முறை / How to start the backend:**',

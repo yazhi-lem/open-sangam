@@ -43,13 +43,22 @@ test('format fills placeholders and leaves unknown ones visible', () => {
   assert.equal(format('{missing} here'), '{missing} here')
 })
 
-test('every placeholder in the notice copy is supplied by its builder', () => {
+test('the notice copy uses only {status} and {detail} placeholders', () => {
   const used = new Set()
   for (const { value } of allStrings(AVAI_FALLBACK_STRINGS)) {
     for (const match of value.matchAll(/\{(\w+)\}/g)) used.add(match[1])
   }
 
   assert.deepEqual([...used].sort(), ['detail', 'status'])
+})
+
+test('both builders resolve every placeholder they render', () => {
+  const error = generateBackendErrorResponse({ pulavar: 'kapilar', status: 503, errorDetail: 'x' })
+  const offline = generateClientFallbackResponse({ pulavar: 'kapilar' })
+
+  for (const response of [error, offline]) {
+    assert.ok(!/\{\w+\}/.test(response.response_text), response.response_text)
+  }
 })
 
 test('a backend error notice keeps its honesty flags and shows the status', () => {
