@@ -12,6 +12,8 @@ export const OFFLINE_FALLBACK = 'offline-fallback'
 
 /** In-flight/resolved GET /avai/capabilities, shared by every caller. */
 let capabilitiesRequest = null
+/** The last *resolved* probe, readable synchronously by the ask path. */
+let capabilitiesCache = null
 
 const STORAGE_KEY_PREFIX = 'open_sangam_avai_chat_'
 
@@ -70,9 +72,19 @@ export function fetchCapabilities({ force = false } = {}) {
     // A failed probe must not be cached, or one flaky boot pins the frontend
     // into offline mode for the rest of the session.
     if (!result.capabilities) capabilitiesRequest = null
+    else capabilitiesCache = result
     return result
   })
   return capabilitiesRequest
+}
+
+/**
+ * The probe if it has already resolved, otherwise `null`. The ask path uses
+ * this so a cold first question never waits on a display-only probe: with no
+ * cached answer it sends no workflow and lets the backend decide.
+ */
+export function cachedCapabilities() {
+  return capabilitiesCache
 }
 
 /** Pre-cache name for `fetchCapabilities`; kept so callers keep working. */
@@ -80,9 +92,10 @@ export function fetchAvaiCapabilities() {
   return fetchCapabilities()
 }
 
-/** Drop the cached capabilities probe (used by tests and by retry buttons). */
+/** Drop the cached capabilities probe (tests, and a retry after a failure). */
 export function resetCapabilitiesCache() {
   capabilitiesRequest = null
+  capabilitiesCache = null
 }
 
 /**
@@ -95,15 +108,23 @@ export function offlineFallbackCapabilities() {
 }
 
 /**
- * The workflow a pulavar should run, read from the backend's own table.
+ * The workflow to send for a pulavar, read from the backend's own table.
  *
  * `capabilities.workflows` is `WORKFLOW_TO_PULAVAR` (agents/avai/routing.py) —
- * workflow -> pulavar — so it is inverted here. A pulavar can own several
- * workflows (kapilar: search, reimagine); its default is the first one the
- * backend declares for it. Nothing in this file names a workflow or a poet.
+ * workflow -> pulavar — so it is inverted here.
+ *
+ * A workflow is sent **only when the backend leaves exactly one choice** for
+ * that poet. A poet with several workflows (kapilar: search, reimagine) has a
+ * default that `/avai/capabilities` does not expose: it lives in
+ * `PULAVAR_TO_DEFAULT_WORKFLOW` (`agents/avai/routing.py`), which is not part
+ * of the probe. Guessing `workflows[0]` here would be a second copy of that
+ * table, and `api/app.py:273` would honour the guess over the backend's own
+ * default — so for those poets the field is omitted and the backend decides.
+ *
+ * Nothing in this file names a workflow or a poet.
  *
  * @returns {{workflow: string|null, source: string}} `workflow: null` means
- *   "send no workflow field" so the backend's classify_message decides.
+ *   "send no workflow field": the backend's routing decides.
  */
 export function resolveWorkflow(pulavarId, capabilities) {
   if (!pulavarId) return { workflow: null, source: 'backend-classifier' }
@@ -111,13 +132,14 @@ export function resolveWorkflow(pulavarId, capabilities) {
   const poets = Array.isArray(capabilities?.poets) ? capabilities.poets : []
   const poet = poets.find((entry) => entry?.id === pulavarId)
   const declared = Array.isArray(poet?.workflows) ? poet.workflows.filter(Boolean) : []
-  if (declared.length > 0) return { workflow: declared[0], source: 'capabilities' }
-
   const workflows = capabilities?.workflows
-  const owned = workflows && typeof workflows === 'object'
+  const owned = declared.length === 0 && workflows && typeof workflows === 'object'
     ? Object.keys(workflows).filter((id) => workflows[id] === pulavarId)
     : []
-  if (owned.length > 0) return { workflow: owned[0], source: 'capabilities' }
+  const candidates = declared.length > 0 ? declared : owned
+
+  if (candidates.length === 1) return { workflow: candidates[0], source: 'capabilities' }
+  if (candidates.length > 1) return { workflow: null, source: 'backend-default' }
 
   return {
     workflow: null,
@@ -168,12 +190,14 @@ export async function askAvaiAgent({
 }) {
   const targetPulavar = pulavar || poet || null
 
-  // Routing comes from the backend, never from a table in this file. If the
-  // probe fails we keep the offline fallback, which resolves to no workflow.
-  const { capabilities } = await fetchCapabilities()
+  // Routing comes from the backend, never from a table in this file, and the
+  // display probe never delays a question: if it has not resolved yet, we warm
+  // it for the next turn and send no workflow, so this POST goes out at once
+  // and the backend's own routing decides.
+  if (!cachedCapabilities()) void fetchCapabilities()
   const { workflow: capabilitiesWorkflow } = resolveWorkflow(
     targetPulavar,
-    capabilities || offlineFallbackCapabilities(),
+    cachedCapabilities()?.capabilities || offlineFallbackCapabilities(),
   )
   const targetWorkflow = workflow || capabilitiesWorkflow
 

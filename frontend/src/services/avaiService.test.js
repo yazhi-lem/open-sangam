@@ -9,6 +9,7 @@ import test, { afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   askAvaiAgent,
+  fetchCapabilities,
   offlineFallbackCapabilities,
   resetCapabilitiesCache,
   resolveWorkflow,
@@ -85,15 +86,27 @@ afterEach(() => {
   resetCapabilitiesCache()
 })
 
-test('a picked pulavar runs the workflow the backend declares for it', async () => {
+test('a poet with one workflow runs the workflow the backend declares', async () => {
   const calls = stubFetch()
+  await fetchCapabilities()
 
-  const result = await askAvaiAgent({ pulavar: 'kapilar', message: 'find verses about mullai' })
+  await askAvaiAgent({ pulavar: 'avvaiyar', message: 'explain kurunthokai 40' })
 
   const body = askBody(calls)
-  assert.equal(body.workflow, 'search')
-  assert.equal(body.pulavar, 'kapilar')
-  assert.equal(result.pulavar, 'kapilar')
+  assert.equal(body.workflow, 'qa')
+  assert.equal(body.pulavar, 'avvaiyar')
+})
+
+test('a poet with several workflows sends none, so the router picks the default', async () => {
+  // kapilar owns search + reimagine. /avai/capabilities does not expose
+  // PULAVAR_TO_DEFAULT_WORKFLOW, so choosing one here would be a second table.
+  const calls = stubFetch()
+  await fetchCapabilities()
+
+  await askAvaiAgent({ pulavar: 'kapilar', message: 'find verses about mullai' })
+
+  assert.equal(askBody(calls).pulavar, 'kapilar')
+  assert.ok(!('workflow' in askBody(calls)), 'workflow must be absent, not guessed')
 })
 
 test('changing the backend routing table changes the request with no JS edit', async () => {
@@ -105,14 +118,34 @@ test('changing the backend routing table changes the request with no JS edit', a
       workflows: { reimagine: 'kapilar' },
     },
   })
+  await fetchCapabilities()
 
   await askAvaiAgent({ pulavar: 'kapilar', message: 'find verses about mullai' })
 
   assert.equal(askBody(calls).workflow, 'reimagine')
 })
 
+test('a cold first question does not wait on the display probe', async () => {
+  const calls = stubFetch()
+
+  // No capabilities fetched yet: the POST must go out immediately, with no
+  // workflow, and must not block on /avai/capabilities.
+  const answer = await askAvaiAgent({ pulavar: 'avvaiyar', message: 'yaadhum oore' })
+
+  const order = calls.map((call) => call.url.replace(/^.*\/avai\//, ''))
+  assert.deepEqual(order, ['capabilities', 'ask'])
+  assert.ok(!('workflow' in askBody(calls)), 'a cold ask must not guess a workflow')
+  assert.equal(askBody(calls).pulavar, 'avvaiyar')
+  assert.equal(answer.isFallback, undefined)
+
+  // The probe it warmed is used by the next turn.
+  await askAvaiAgent({ pulavar: 'avvaiyar', message: 'second' })
+  assert.equal(calls.filter((call) => call.url.endsWith('/avai/ask')).at(-1).body.workflow, 'qa')
+})
+
 test('an unknown pulavar sends no workflow field so the backend classifies', async () => {
   const calls = stubFetch()
+  await fetchCapabilities()
 
   await askAvaiAgent({ pulavar: 'some-future-poet', message: 'yaadhum oore' })
 
@@ -131,6 +164,7 @@ test('the assembly mode (no pulavar) sends no workflow field', async () => {
 
 test('capabilities are probed once and shared by every call', async () => {
   const calls = stubFetch()
+  await fetchCapabilities()
 
   await askAvaiAgent({ pulavar: 'kapilar', message: 'one' })
   await askAvaiAgent({ pulavar: 'avvaiyar', message: 'two' })
@@ -156,6 +190,14 @@ test('resolveWorkflow inverts capabilities.workflows when poets are silent', () 
   const resolved = resolveWorkflow('avvaiyar', { workflows: { qa: 'avvaiyar' } })
 
   assert.deepEqual(resolved, { workflow: 'qa', source: 'capabilities' })
+})
+
+test('resolveWorkflow refuses to invent a default for a multi-workflow poet', () => {
+  const resolved = resolveWorkflow('kapilar', {
+    workflows: { search: 'kapilar', reimagine: 'kapilar' },
+  })
+
+  assert.deepEqual(resolved, { workflow: null, source: 'backend-default' })
 })
 
 test('resolveWorkflow reports the offline fallback instead of a workflow', () => {
