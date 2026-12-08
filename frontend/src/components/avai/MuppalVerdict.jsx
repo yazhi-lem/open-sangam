@@ -17,7 +17,7 @@
 import { CircleHelp, CircleX, ShieldCheck } from 'lucide-react'
 import LanguageText from '../ui/LanguageText'
 import useAppStore from '../../store/useAppStore'
-import { UNKNOWN_LABEL, muppalGates } from './muppalGates.js'
+import { UNKNOWN_LABEL, normalizeGates } from './muppalGates.js'
 
 const STATE_STYLE = {
   pass: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
@@ -48,8 +48,9 @@ export default function MuppalVerdict({ verdict, className = '' }) {
   const language = useAppStore((s) => s.language)
   const copy = language === 'ta' ? COPY.ta : COPY.en
   // The stored projection is already read; a raw verdict object from an older
-  // saved thread is not.
-  const gates = Array.isArray(verdict) ? verdict : muppalGates(verdict)
+  // saved thread is not. Either way the shape is normalised before render:
+  // `reasons` and `state` come from localStorage and are not trusted here.
+  const gates = normalizeGates(verdict)
 
   if (!gates) return null
 

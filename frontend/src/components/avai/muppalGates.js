@@ -92,6 +92,45 @@ export function muppalGates(verdict) {
   return MUPPAL_GATES.map((gate) => ({ ...gate, ...readGate(source[gate.key]) }))
 }
 
+/** The three states the component can style; anything else is `unknown`. */
+const GATE_STATES = new Set(['pass', 'fail', 'unknown'])
+
+/**
+ * The gates to render, from either a stored projection (an array, already
+ * read) or a raw verdict object (an older saved thread), with every field the
+ * component reads guaranteed to exist.
+ *
+ * A projection written by a different build, a hand-edited thread, or a future
+ * field rename is still data from `localStorage`: `reasons` may be absent and
+ * `state` may be a value this build does not know. Rendering reads
+ * `gate.reasons.length` and indexes `STATE_ICON[gate.state]`, so both are
+ * normalised here rather than trusted at the call site — a missing `reasons`
+ * would otherwise throw inside render and take the whole message list with it,
+ * and an unknown `state` would resolve to an undefined component.
+ *
+ * Returns `null` when there is nothing to show, so the component renders
+ * nothing rather than an empty frame.
+ */
+export function normalizeGates(verdict) {
+  const gates = Array.isArray(verdict) ? verdict : muppalGates(verdict)
+  if (!Array.isArray(gates)) return null
+
+  const normalized = gates
+    .filter((gate) => isPlainObject(gate))
+    .map((gate, index) => ({
+      ...gate,
+      key: typeof gate.key === 'string' && gate.key ? gate.key : `gate-${index}`,
+      state: GATE_STATES.has(gate.state) ? gate.state : 'unknown',
+      score:
+        typeof gate.score === 'number' && gate.score >= 0 && gate.score <= 1 ? gate.score : null,
+      reasons: Array.isArray(gate.reasons)
+        ? gate.reasons.filter((reason) => typeof reason === 'string' && reason.trim())
+        : [],
+    }))
+
+  return normalized.length > 0 ? normalized : null
+}
+
 /**
  * The only thing worth keeping from an answer's verdict: the three gate states.
  *

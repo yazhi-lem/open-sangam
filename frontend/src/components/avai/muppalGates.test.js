@@ -10,6 +10,7 @@ import {
   UNKNOWN_LABEL,
   muppalGates,
   muppalSummary,
+  normalizeGates,
   verdictFrom,
 } from './muppalGates.js'
 
@@ -180,4 +181,70 @@ test('the three gate names are the ones the harness composes', () => {
   assert.deepEqual(MUPPAL_GATES.map((gate) => gate.key), ['aram', 'porul', 'inbam'])
   assert.deepEqual(MUPPAL_GATES.map((gate) => gate.ta), ['அறம்', 'பொருள்', 'இன்பம்'])
   assert.equal(UNKNOWN_LABEL.ta, 'தெரியவில்லை')
+})
+
+test('a projected gate without reasons does not break the render path', () => {
+  // What a thread saved by another build can hold: the array the component
+  // accepts, minus the field it reads unconditionally.
+  const projected = [
+    { key: 'aram', ta: 'அறம்', state: 'pass' },
+    { key: 'porul', ta: 'பொருள்', state: 'fail', score: 0.2 },
+    { key: 'inbam', ta: 'இன்பம்', state: 'pass', score: 0.9 },
+  ]
+
+  const gates = normalizeGates(projected)
+
+  assert.equal(gates.length, 3)
+  for (const gate of gates) {
+    assert.deepEqual(gate.reasons, [], `${gate.key}.reasons is not an array`)
+  }
+  // The component reads `gate.reasons.length` and maps over it; both are safe.
+  assert.equal(gates.filter((gate) => gate.reasons.length > 0).length, 0)
+  assert.deepEqual(gates.flatMap((gate) => gate.reasons), [])
+})
+
+test('a projected gate with an unusable state reads unknown, never pass', () => {
+  const gates = normalizeGates([
+    { key: 'aram', ta: 'அறம்', state: 'PASS', reasons: [] },
+    { key: 'porul', ta: 'பொருள்', reasons: [] },
+    { key: 'inbam', ta: 'இன்பம்', state: null, reasons: [] },
+  ])
+
+  assert.deepEqual(gates.map((gate) => gate.state), ['unknown', 'unknown', 'unknown'])
+})
+
+test('a projection is normalised field by field', () => {
+  const gates = normalizeGates([
+    { key: 'aram', ta: 'அறம்', state: 'fail', score: 7, reasons: ['ஒன்று', '', 3] },
+    { key: 'porul', ta: 'பொருள்', state: 'pass', score: 0.5, reasons: 'not-an-array' },
+    { ta: 'இன்பம்', state: 'pass', score: 1 },
+  ])
+
+  assert.equal(gates[0].score, null, 'an out-of-range score is dropped')
+  assert.deepEqual(gates[0].reasons, ['ஒன்று'], 'non-strings are dropped')
+  assert.deepEqual(gates[1].reasons, [])
+  assert.equal(gates[2].key, 'gate-2', 'a missing key still gets a stable one')
+})
+
+test('nothing renderable normalises to null', () => {
+  assert.equal(normalizeGates(null), null)
+  assert.equal(normalizeGates(undefined), null)
+  assert.equal(normalizeGates([]), null)
+  assert.equal(normalizeGates(['nope', 3, null]), null)
+  // A verdict object with no gate map is three unknowns, never three passes —
+  // the rule `muppalGates` already documents and tests.
+  assert.deepEqual(
+    normalizeGates({}).map((gate) => gate.state),
+    ['unknown', 'unknown', 'unknown'],
+  )
+})
+
+test('normalising a raw verdict agrees with reading it', () => {
+  const verdict = shippedVerdict({ gates: { porul: { gate: 'porul', passed: false, score: 0.2, reasons: ['குறை'] } } })
+
+  assert.deepEqual(
+    normalizeGates(verdict).map((gate) => [gate.key, gate.state]),
+    muppalGates(verdict).map((gate) => [gate.key, gate.state]),
+  )
+  assert.deepEqual(normalizeGates(verdict)[1].reasons, ['குறை'])
 })
