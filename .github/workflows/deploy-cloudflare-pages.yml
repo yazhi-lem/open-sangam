@@ -48,7 +48,11 @@ jobs:
           # posts to same-origin /avai/ask, which Pages can't serve.
           VITE_AVAI_API_URL: ${{ secrets.VITE_AVAI_API_URL }}
           # Launch flag: show /avai in the production nav/router.
-          VITE_ENABLE_AVAI: 'true'
+          # Off until a native Tamil speaker signs the app's copy off in
+          # docs/avai/TAMIL_REVIEW.md (open-sangam#184, finding B3): merging the
+          # copy as it stands is publishing it. Signing the review and flipping
+          # this to 'true' go in the same pull request.
+          VITE_ENABLE_AVAI: 'false'
         run: npm run build
 
       - name: Resolve Cloudflare secrets
