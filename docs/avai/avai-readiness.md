@@ -3,7 +3,7 @@
 Status: current
 Owner: open-sangam maintainers
 Scope: the சங்க அவை agent council served by `POST /avai/ask` and the ADK path (`adk run` / `adk web`). The reader, library, and corpus pipeline are out of scope.
-Verified: 2026-12-03 against `main@623dd679` plus the #156 Track B changes
+Verified: 2026-12-08 against `main` after #188, #189, #190 and #192, plus the #156 Track B changes; frontend rows re-checked against the open Track E PR (#191)
 
 Download: [avai-readiness.pdf](avai-readiness.pdf)
 
@@ -32,8 +32,8 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 |---|---|---|
 | B4 — curated loan list review | The list in `data/knowledge/loan_terms.json` is seeded and enforced, but every `reviewed_by` is still null; no native speaker has signed an entry | #156 |
 | Tamil gate reasons | Gate `reasons` are empty; evidence is machine-readable, but the Track D acceptance asks for user-facing Tamil reasons naming the span/element | #157 |
-| C1 source quality | Data is transcribed from a secondary blog; Tolkappiyam sutra numbers and native Tamil data review are missing | #155 |
-| Frontend de-duplication | The frontend still carries its own routing table and does not read `/avai/capabilities`; it also does not render `muppal`/`mupporul` | #158 |
+| C1 source quality | Values now cite Tolkappiyam sutras (exact quote, number, edition) where the text states them, and declare the rest as gaps; the sutras come from one digital transcription with no printed edition named, and no native Tamil review has happened | #155 |
+| Frontend de-duplication | #188 (E1) and #189 (E2) merged: the workflow and the poet roster now come from `/avai/capabilities`, and the JS routing table and hardcoded list are gone. #191 (E4) renders `muppal` and is waiting on native review plus a screenshot of a failing answer. `mupporul` is still not rendered | #158 |
 | Formal ADK evalset | Only fast deterministic eval and live smoke exist; no structured `adk eval` trajectory set | #157 |
 | Silent failure logging | Some Avai failures still lack structured logs | #150 |
 | Injected HTML sanitisation | If Avai renders user/model HTML, `dangerouslySetInnerHTML` paths need sanitising | #149 |
@@ -46,9 +46,9 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 |---|---|---|
 | A — orchestration | 4/4 | none |
 | B — தனித்தமிழ் | B1–B3 done | B4 loan curation and native review |
-| C — முப்பொருள் | C1–C4 code done | primary-source mapping and native review |
+| C — முப்பொருள் | C1–C4 code done; sutra-level citations recorded | native review; printed-edition check of the sutra numbers |
 | D — முப்பால் | D1–D5 code done | Tamil reasons and acceptance eval |
-| E — frontend | 0/4 | router de-duplication, capabilities, Tamil strings, `muppal` UI |
+| E — frontend | E1–E3 merged; E4 in review | native review of the fallback Tamil and the E4 verdict copy, `mupporul` UI |
 
 **Readiness**: engineering demo/beta **yes**; production/sovereign/child-safe
 **no**.

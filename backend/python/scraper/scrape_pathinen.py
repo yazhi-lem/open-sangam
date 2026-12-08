@@ -24,11 +24,14 @@ import argparse
 import html
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+
+from normalizer import corpus_write
 
 DATA_BASE = Path(__file__).parents[3] / "data" / "texts"
 PM_BASE = "https://www.projectmadurai.org/pm_etexts/utf8"
@@ -427,25 +430,50 @@ def build_naladiyar() -> list[dict]:
     return records
 
 
-def write_work(work: str, records: list[dict]) -> None:
+def write_work(
+    work: str,
+    records: list[dict],
+    allow_orphan_drop: bool = False,
+    allow_text_change: bool = False,
+) -> None:
+    """Write one Pathinenkilkkanakku work, carrying stored records forward.
+
+    This is a rebuild from a fresh scrape, so every stored record is merged into
+    its replacement first: sign-offs, poets, translations, provenance and word
+    annotations cannot be re-derived from the source (#172). A stored record the
+    scrape no longer produces is never deleted while it carries curated data, and
+    a reviewed bare orphan is deleted in the same transaction as the writes, so
+    the combined file and `normalized/` always name the same records.
+    """
     meta = SOURCES[work]
     work_dir = DATA_BASE / work
     norm_dir = work_dir / "normalized"
-    norm_dir.mkdir(parents=True, exist_ok=True)
-    for record in records:
-        (norm_dir / f"{record['id']}.json").write_text(
-            json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-    (work_dir / f"{work}.json").write_text(
-        json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8"
+
+    # Refuse before creating anything: a source that disagrees with the stored
+    # verse text is a decision for a reviewer, not something a re-scrape may
+    # apply (#180).
+    corpus_write.check_text_changes(
+        norm_dir, records, allow_text_change=allow_text_change
     )
+    norm_dir.mkdir(parents=True, exist_ok=True)
+
+    merged = corpus_write.merge_existing(norm_dir, records)
+    dropped = corpus_write.preflight(
+        norm_dir, merged, allow_orphan_drop=allow_orphan_drop
+    )
+
+    files = {
+        norm_dir / f"{record['id']}.json": json.dumps(record, ensure_ascii=False, indent=2)
+        for record in merged
+    }
+    files[work_dir / f"{work}.json"] = json.dumps(merged, ensure_ascii=False, indent=2)
 
     datapackage = {
         "name": f"open-sangam-{work}",
         "title": f"{meta['ta_title']} — {meta['en_title']}",
         "description": (
             f"{meta['en_title']} ({meta['ta_title']}), Pathinenkilkkanakku — "
-            f"{len(records)} verses with public-domain English translation."
+            f"{len(merged)} verses with public-domain English translation."
         ),
         "version": "0.1.0",
         "licenses": [
@@ -470,27 +498,52 @@ def write_work(work: str, records: list[dict]) -> None:
             }
         ],
         "stats": {
-            "records": len(records),
-            "withEnglish": sum(1 for r in records if r.get("english")),
+            "records": len(merged),
+            "withEnglish": sum(1 for r in merged if r.get("english")),
         },
     }
-    (work_dir / "datapackage.json").write_text(
-        json.dumps(datapackage, ensure_ascii=False, indent=2), encoding="utf-8"
+    files[work_dir / "datapackage.json"] = json.dumps(
+        datapackage, ensure_ascii=False, indent=2
     )
-    print(f"  ✓ {work}: {len(records)} records → normalized/ + {work}.json")
+    corpus_write.write_files(files, remove=dropped)
+
+    if dropped:
+        names = ", ".join(path.name for path in dropped)
+        print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: {names}")
+    print(f"  ✓ {work}: {len(merged)} records → normalized/ + {work}.json")
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description="Ingest Pathinenkilkkanakku works")
     parser.add_argument("--work", default="all", choices=["all", "thirukkural", "naladiyar"])
+    parser.add_argument(
+        "--allow-orphan-drop",
+        action="store_true",
+        help="delete stored records the scrape no longer produces (bare ones only); without it the run refuses",
+    )
+    parser.add_argument(
+        "--allow-text-change",
+        action="store_true",
+        help="apply a scrape whose verse text differs from the stored records; without it the run refuses and prints the diff",
+    )
     args = parser.parse_args()
 
     targets = ["thirukkural", "naladiyar"] if args.work == "all" else [args.work]
     for work in targets:
         print(f"Ingesting {work}…")
         records = build_kural() if work == "thirukkural" else build_naladiyar()
-        write_work(work, records)
+        try:
+            write_work(
+                work,
+                records,
+                allow_orphan_drop=args.allow_orphan_drop,
+                allow_text_change=args.allow_text_change,
+            )
+        except corpus_write.CorpusWriteError as exc:
+            print(f"  ✗ {work}: {exc}", file=sys.stderr)
+            return 2
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

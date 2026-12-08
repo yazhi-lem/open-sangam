@@ -30,6 +30,10 @@ def main():
     # Duplicate arguments from scrape_poem.py's parser
     scrape_parser.add_argument("--poem", default="all", help="Poem ID from registry, or 'all'")
     scrape_parser.add_argument("--no-resume", action="store_true", help="Re-scrape even if raw files already exist")
+    scrape_parser.add_argument(
+        "--allow-text-change", action="store_true",
+        help="apply a scrape whose verse text differs from the stored records; without it the run refuses",
+    )
     scrape_parser.set_defaults(func=scrape_poem.main_from_cli)
 
     # Normalize subcommand

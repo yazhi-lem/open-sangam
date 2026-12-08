@@ -119,3 +119,40 @@ def test_gold_set_answers_carry_no_grantha_letters():
         if report.grantha_spans:
             offenders[case["id"]] = report.offending_terms
     assert offenders == {}
+
+
+def test_derived_word_is_not_matched_as_a_loan():
+    """A stem followed by a vowel sign is a new word, not an inflected loan.
+
+    தேசம் is a curated loan, but தேசியம் ("national") derives from it and is
+    not the same noun — the curated replacement ("நாடு") does not fit it.
+    """
+    for derived in ("தேசியம்", "தேசியக் கொடி"):
+        report = verify_tamil_purity(derived)
+        assert report.is_pure, (derived, report.offending_terms)
+
+
+def test_plural_of_a_loan_noun_is_still_flagged():
+    report = verify_tamil_purity("தேசங்கள் பல.")
+    loans = report.loan_spans
+    assert [span.term for span in loans] == ["தேசங்கள்"]
+    assert loans[0].replacement == "நாடு"
+
+
+def test_a_grantha_word_sharing_a_curated_stem_gets_no_replacement():
+    """ஜனவரி is not the curated term ஜனம்; no replacement fits a month name.
+
+    The stem match must still flag the Grantha letter, but it must not offer
+    the curated term's replacement.
+    """
+    report = verify_tamil_purity("ஜனவரி மாதம்.")
+    assert [span.kind for span in report.spans] == ["grantha"]
+    assert report.offending_terms == ["ஜனவரி"]
+
+
+def test_a_curated_grantha_term_keeps_its_replacement():
+    """சந்தோஷம் contains ஷ *and* is on the list, so its replacement ships."""
+    report = verify_tamil_purity("சந்தோஷம்.")
+    kinds = {span.kind for span in report.spans}
+    assert kinds == {"grantha", "loan"}
+    assert report.loan_spans[0].replacement == "மகிழ்ச்சி"

@@ -34,10 +34,13 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+from normalizer import corpus_write
 
 REPO = Path(__file__).parents[3]
 TEXTS = REPO / "data" / "texts"
@@ -443,26 +446,50 @@ def page_order(title: str) -> tuple:
 
 
 # ── output ─────────────────────────────────────────────────────────────────
-def write_work(work_id: str, work: dict, records: list[dict], problems: list[str], offline: bool) -> None:
+def write_work(
+    work_id: str,
+    work: dict,
+    records: list[dict],
+    problems: list[str],
+    offline: bool,
+    allow_orphan_drop: bool = False,
+    allow_text_change: bool = False,
+) -> None:
+    """Write one Wikisource work, carrying stored records forward.
+
+    The records come from a fresh parse, so each stored record is merged into its
+    replacement first: sign-offs, poets, translations, provenance and word
+    annotations cannot be re-derived from the wikitext (#172). A stored record
+    the parse no longer produces used to be unlinked outright; now it refuses the
+    run while it carries curated data, and bare orphans need an explicit flag.
+    Even then the deletion is part of the same transaction as the writes, so the
+    combined file and `normalized/` always name the same records.
+    """
     out_dir = TEXTS / work_id
+    norm = out_dir / "normalized"
+
+    # Refuse before creating anything: a source that disagrees with the stored
+    # verse text is a decision for a reviewer, not something a re-scrape may
+    # apply (#180).
+    corpus_write.check_text_changes(
+        norm, records, allow_text_change=allow_text_change
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
-    combined = out_dir / f"{work_id}.json"
+    norm.mkdir(exist_ok=True)
+
+    merged = corpus_write.merge_existing(norm, records)
+    dropped = corpus_write.preflight(
+        norm, merged, allow_orphan_drop=allow_orphan_drop
+    )
+
     # Compact, not indented: Kamba Ramayanam is 49k lines, and indent=2 was 68 MB
     # against 39 MB compact. Per-record files below stay one-record-per-file, so
     # diffs remain reviewable without paying for pretty-printing everywhere.
-    combined.write_text(dumps(records), encoding="utf-8")
+    files = {norm / f"{record['id']}.json": dumps(record) for record in merged}
+    files[out_dir / f"{work_id}.json"] = dumps(merged)
 
-    norm = out_dir / "normalized"
-    norm.mkdir(exist_ok=True)
-    keep = {f"{record['id']}.json" for record in records}
-    for stale in norm.glob("*.json"):
-        if stale.name not in keep:
-            stale.unlink()  # a rename or a dropped chapter must not leave orphans
-    for record in records:
-        (norm / f"{record['id']}.json").write_text(dumps(record), encoding="utf-8")
-
-    verses = sum((r.get("structure") or {}).get("verseCount") or 0 for r in records)
-    lines = sum(len(r["lines"]) for r in records)
+    verses = sum((r.get("structure") or {}).get("verseCount") or 0 for r in merged)
+    lines = sum(len(r["lines"]) for r in merged)
     datapackage = {
         "name": work_id,
         "title": work["en"],
@@ -476,55 +503,58 @@ def write_work(work_id: str, work: dict, records: list[dict], problems: list[str
                 "format": "json",
                 "mediatype": "application/json",
                 "schema": "../../schema/verse_schema.json",
-                "count": len(records),
+                "count": len(merged),
             }
         ],
         "openSangam": {
             "adapter": work["adapter"],
             "structureLevel": work["level"],
-            "records": len(records),
+            "records": len(merged),
             "lines": lines,
             "numberedVerses": verses,
             "problems": problems,
             "offline": offline,
         },
     }
-    (out_dir / "datapackage.json").write_text(
-        json.dumps(datapackage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    files[out_dir / "datapackage.json"] = (
+        json.dumps(datapackage, ensure_ascii=False, indent=2) + "\n"
     )
 
-    (out_dir / "contributors.md").write_text(
-        "\n".join(
-            [
-                f"# {work['ta']} · {work['en']} — contributors",
-                "",
-                "| Role | Name |",
-                "|---|---|",
-                f"| Author | {work['author']} |",
-                "| Text source | Tamil Wikisource (ta.wikisource.org), CC BY-SA 4.0 |",
-                "| Scraper | `backend/python/scraper/scrape_wikisource.py` (`{0}` adapter) |".format(work["adapter"]),
-                "| Reviewer | _none yet_ — every record is `verified: false` |",
-                "",
-                "## Provenance",
-                "",
-                f"- Licences: text CC BY-SA 4.0 via Tamil Wikisource; underlying work is public domain.",
-                f"- Retrieved: {time.strftime('%Y-%m-%d')}.",
-                f"- Records: {len(records)} · lines: {lines} · numbered verses: {verses}.",
-                "- Per-record source URL is in the record's `source` field.",
-                "",
-                "## Known source defects",
-                "",
-                "- Wikisource editions are community transcriptions; OCR slips and inconsistent",
-                "  numbering are preserved as-is rather than silently corrected.",
-                "- Lacunae in the underlying text are kept verbatim (`…` markers).",
-                "",
-            ]
-        ),
-        encoding="utf-8",
+    files[out_dir / "contributors.md"] = "\n".join(
+        [
+            f"# {work['ta']} · {work['en']} — contributors",
+            "",
+            "| Role | Name |",
+            "|---|---|",
+            f"| Author | {work['author']} |",
+            "| Text source | Tamil Wikisource (ta.wikisource.org), CC BY-SA 4.0 |",
+            "| Scraper | `backend/python/scraper/scrape_wikisource.py` (`{0}` adapter) |".format(work["adapter"]),
+            "| Reviewer | _none yet_ — every record is `verified: false` |",
+            "",
+            "## Provenance",
+            "",
+            f"- Licences: text CC BY-SA 4.0 via Tamil Wikisource; underlying work is public domain.",
+            f"- Retrieved: {time.strftime('%Y-%m-%d')}.",
+            f"- Records: {len(merged)} · lines: {lines} · numbered verses: {verses}.",
+            "- Per-record source URL is in the record's `source` field.",
+            "",
+            "## Known source defects",
+            "",
+            "- Wikisource editions are community transcriptions; OCR slips and inconsistent",
+            "  numbering are preserved as-is rather than silently corrected.",
+            "- Lacunae in the underlying text are kept verbatim (`…` markers).",
+            "",
+        ]
     )
+
+    corpus_write.write_files(files, remove=dropped)
+
+    if dropped:
+        names = ", ".join(path.name for path in dropped)
+        print(f"  · dropped {len(dropped)} bare orphan(s) as allowed: {names}")
 
     print(
-        f"  {work_id:16} records={len(records):>3} lines={lines:>6} verses={verses:>5} "
+        f"  {work_id:16} records={len(merged):>3} lines={lines:>6} verses={verses:>5} "
         f"problems={len(problems)}"
     )
     for problem in problems[:6]:
@@ -537,6 +567,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Harvest structural epics from Tamil Wikisource")
     parser.add_argument("--work", default="all", help="work id, or 'all'")
     parser.add_argument("--offline", action="store_true", help="use cached raw wikitext only")
+    parser.add_argument(
+        "--allow-orphan-drop",
+        action="store_true",
+        help="delete stored records the scrape no longer produces (bare ones only); without it the run refuses",
+    )
+    parser.add_argument(
+        "--allow-text-change",
+        action="store_true",
+        help="apply a scrape whose verse text differs from the stored records; without it the run refuses and prints the diff",
+    )
     args = parser.parse_args(argv)
 
     wanted = list(WORKS) if args.work == "all" else [args.work]
@@ -570,7 +610,19 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {work_id}: no pages (offline cache empty)")
             continue
         records, problems = ADAPTERS[work["adapter"]](work, texts)
-        write_work(work_id, work, records, problems, args.offline)
+        try:
+            write_work(
+                work_id,
+                work,
+                records,
+                problems,
+                args.offline,
+                allow_orphan_drop=args.allow_orphan_drop,
+                allow_text_change=args.allow_text_change,
+            )
+        except corpus_write.CorpusWriteError as exc:
+            print(f"  ✗ {work_id}: {exc}", file=sys.stderr)
+            return 2
     return 0
 
 

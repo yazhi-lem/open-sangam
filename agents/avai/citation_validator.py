@@ -784,6 +784,14 @@ _LOAN_TERMS: dict[str, str] = _load_loan_terms()
 
 
 _LOAN_STEM_SUFFIX = "\u0BAE\u0BCD"  # ம் — the Tamil ending on வடமொழி abstract nouns
+# Dependent vowel signs (ா ி ீ ு ூ ெ ே ை ொ ோ ௌ). A stem followed by one of
+# these is a different, derived word, not the loan noun with a case ending:
+# தேசம் → தேசியம் ("national"), not "of the country". Case endings and
+# plurals attach a consonant buffer instead (த், ட், ற், ங், க்):
+# தர்மத்தை, தேசங்கள்.
+_DEPENDENT_VOWEL_SIGNS = frozenset(
+    "\u0BBE\u0BBF\u0BC0\u0BC1\u0BC2\u0BC6\u0BC7\u0BC8\u0BCA\u0BCB\u0BCC"
+)
 
 
 def _loan_stem(term: str) -> str:
@@ -860,16 +868,28 @@ def verify_tamil_purity(
         if _GRANTHA_KSSHA in word or any(ch in GRANTHA_LETTERS for ch in word):
             spans.append(PuritySpan(word, match.start(), match.end(), "grantha"))
 
+    grantha_ranges = {(span.start, span.end) for span in spans}
     terms = _LOAN_TERMS if loan_terms is None else loan_terms
-    stems = {_loan_stem(term): replacement for term, replacement in terms.items()}
+    stems = {
+        _loan_stem(term): (term, replacement) for term, replacement in terms.items()
+    }
     for match in _TAMIL_WORD_RE.finditer(text):
         word = match.group()
-        for stem, replacement in stems.items():
-            if word.startswith(stem):
-                spans.append(
-                    PuritySpan(word, match.start(), match.end(), "loan", replacement)
-                )
+        for stem, (term, replacement) in stems.items():
+            if not word.startswith(stem):
+                continue
+            remainder = word[len(stem):]
+            if remainder[:1] in _DEPENDENT_VOWEL_SIGNS:
+                break  # a derived word (தேசியம்), not an inflected loan noun
+            # A Grantha word that merely shares a curated stem (ஜனவரி vs
+            # ஜனம்) gets no replacement: none is curated for it. A word that
+            # really is the curated term (சந்தோஷம்) keeps its replacement.
+            if (match.start(), match.end()) in grantha_ranges and not word.startswith(term):
                 break
+            spans.append(
+                PuritySpan(word, match.start(), match.end(), "loan", replacement)
+            )
+            break
 
     spans.sort(key=lambda span: (span.start, span.end))
     return PurityReport(text=text, spans=tuple(spans))
