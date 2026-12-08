@@ -1,25 +1,15 @@
 """Tests for the continuous-enrichment dataset (store.artifacts) and the
-usage-driven interaction graph (store.interaction_graph)."""
+usage-driven interaction graph (store.interaction_graph).
+
+Both stores are redirected to a per-test temporary directory by the shared
+autouse fixture in ``conftest.py`` (issue #193), so these tests never touch
+``data/generated/``.
+"""
 
 import json
 
-import pytest
-
 from avai.store import artifacts, interaction_graph, swaram
 from avai.tools import graph as graph_tool
-
-
-@pytest.fixture(autouse=True)
-def _isolated_dataset_file(tmp_path, monkeypatch):
-    monkeypatch.setattr(artifacts, "DATASET_FILE", tmp_path / "agent_artifacts.jsonl")
-    yield
-
-
-@pytest.fixture(autouse=True)
-def _isolated_interaction_graph(tmp_path, monkeypatch):
-    monkeypatch.setattr(interaction_graph, "_INTERACTION_GRAPH", interaction_graph._empty_graph())
-    monkeypatch.setattr(interaction_graph, "GRAPH_FILE", tmp_path / "interaction_graph.json")
-    yield
 
 
 def test_segment_aksharas_is_lossless():
