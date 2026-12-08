@@ -409,10 +409,11 @@ export default function Avai() {
 
     try {
       const isExplicitSelection = Boolean(agentId)
+      // No workflow is sent: askAvaiAgent reads it from GET /avai/capabilities,
+      // so agents/avai/routing.py owns routing without a JS edit.
       const response = await askAvaiAgent({
         pulavar: isExplicitSelection ? effectiveAgentId : null,
         message: query,
-        workflow: isExplicitSelection ? activeAgent.workflow : null,
         sessionId,
         context: {
           tinai: selectedTinai || undefined,
