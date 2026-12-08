@@ -100,9 +100,20 @@ native-speaker sign-off before it ships.
 **C1. Fill the data gap first.** The curated `mudhalporul` (`nilam`, `pozhudhu`)
 and `uripporul` now live in `data/knowledge/conventions.json` (one block per
 tiṇai), **not** in the generated `data/knowledge/tinai_context.json` — the miner
-overwrites that file wholesale. Do not add curated data there. Remaining work on
-this item: a Tolkappiyam citation and native-reviewer sign-off for the values
-(#155).
+overwrites that file wholesale. Do not add curated data there.
+
+Acceptance for the data is checked against `conventions.json` (the issue says
+`tinai_context.json`; that file is generated and cannot hold curated values).
+Each value now either cites a Tolkappiyam sutra (exact quote, sutra number,
+edition, `covers`) or is listed in that section's `review.gaps` with a reason;
+`backend/python/tests/test_mupporul_citations.py` enforces both. A source may
+only set `source_reviewed: true` when it also names `reviewed_by`, `reviewed_on`
+and an edition (`agents/avai/schemas.py`).
+
+Still open on this item: **native-reviewer sign-off**. The sutra numbers come
+from one digital transcription that names no printed edition, so a reviewer has
+to locate each line in an edition and record the sign-off; the open questions
+are listed in `docs/avai/mupporul-review-packet.md` (#155).
 
 **C2. Extend the schema.** `MudhalPorul(nilam, pozhudhu)`, `Mupporul(mudhalporul,
 karupporul, uripporul)`; add `mudhalporul` to `Scenario`; add `mupporul: Mupporul`

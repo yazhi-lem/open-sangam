@@ -20,11 +20,13 @@ Usage:
 
 import argparse
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 from scraper.registry import POEM_BY_ID, POEMS
 
+from normalizer.errors import CorpusWriteError
 from normalizer.poet_alias import canonical_poet
 
 DATA_BASE = Path(__file__).parents[3] / "data" / "texts"
@@ -286,6 +288,91 @@ def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     return record
 
 
+class LineRangeError(CorpusWriteError):
+    """Repairing section line ranges would move a record a scholar signed off.
+
+    A sign-off covers one text at one place in the edition. Renumbering the
+    sections around a source correction moves that place, so the safe answer is
+    to stop and let a human decide, not to revoke the sign-off as a side effect.
+
+    Subclasses `CorpusWriteError` so every corpus CLI turns it into exit 2, the
+    same way a scrape refusal is reported — an uncaught traceback and exit 1 is
+    not an operator-facing refusal.
+    """
+
+    def __init__(self, blocked: list[str], moved: list[str]) -> None:
+        super().__init__(
+            "refusing to renumber section line ranges: the repair would move "
+            f"{len(blocked)} verified record(s): {', '.join(blocked)} "
+            f"(all records it would move: {', '.join(moved)}). "
+            "Re-read those verses against the source, clear `verified` by hand if "
+            "the citation really moved, then re-run. Nothing was written for this "
+            "poem; under `--poem all`, poems normalized before it are already on "
+            "disk — the guarantee is per poem, not per batch."
+        )
+        self.blocked = blocked
+        self.moved = moved
+
+
+def repair_line_ranges(records: list[dict]) -> list[str]:
+    """Make idyll section ranges contiguous again after the text changed.
+
+    A section's range is `lineStart`..`lineEnd` in the edition. When a source
+    correction adds or drops a line, every later section's numbering shifts, and
+    the headings the site prints are frequently stale by exactly that much — the
+    dry run on mullaippattu produced four overlapping sections this way. Walking
+    the sections in order and re-anchoring each one after the previous one ends
+    restores the invariant `validate_corpus.check_section_continuity()` enforces,
+    while preserving each section's line count.
+
+    A poem whose ranges are already contiguous is left byte-identical, which is
+    what keeps a re-normalize of an unchanged corpus a no-op. Returns the ids of
+    the records it moved, or raises `LineRangeError` when a verified record would
+    move.
+    """
+    ranged = [
+        record
+        for record in records
+        if record.get("lineStart") is not None and record.get("lineEnd") is not None
+    ]
+    if not ranged:
+        return []
+
+    ordered = sorted(
+        ranged,
+        key=lambda record: (record.get("sectionNumber") or 0, record.get("id") or ""),
+    )
+
+    planned: list[tuple[dict, int, int]] = []
+    expected = ordered[0].get("lineStart") or 1
+    for record in ordered:
+        count = len(record.get("lines") or [])
+        if count == 0:
+            count = max(record["lineEnd"] - record["lineStart"] + 1, 0)
+        if count <= 0:
+            # A record with no lines has no span to re-anchor. Planning it from
+            # `expected` while keeping its stale `lineEnd` can emit
+            # `lineStart > lineEnd`, so leave it for validate_corpus to report.
+            continue
+        new_start = expected
+        new_end = expected + count - 1
+        if record["lineStart"] != new_start or record["lineEnd"] != new_end:
+            planned.append((record, new_start, new_end))
+        expected = new_end + 1
+
+    if not planned:
+        return []
+
+    blocked = [record["id"] for record, _start, _end in planned if record.get("verified")]
+    if blocked:
+        raise LineRangeError(blocked, [record["id"] for record, _s, _e in planned])
+
+    for record, start, end in planned:
+        record["lineStart"] = start
+        record["lineEnd"] = end
+    return [record["id"] for record, _start, _end in planned]
+
+
 def build_datapackage(poem: dict, records: list[dict]) -> dict:
     p = poem
     has_urai = sum(1 for r in records if r.get("urai"))
@@ -379,6 +466,12 @@ def normalize_poem(poem: dict) -> None:
             preserved += 1
         records.append(merged)
 
+    # After the merge, so a sign-off carried forward is still visible here: the
+    # repair must refuse rather than move a citation a scholar signed off (#180).
+    moved = repair_line_ranges(records)
+    if moved:
+        print(f"  · renumbered section line ranges: {', '.join(moved)}")
+
     for rec in records:
         out = norm_dir / f"{rec['id']}.json"
         out.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -406,7 +499,13 @@ def main_from_cli(args) -> int:
 
     print(f"Normalizing {len(targets)} poem(s)…")
     for poem in targets:
-        normalize_poem(poem)
+        try:
+            normalize_poem(poem)
+        except CorpusWriteError as exc:
+            # A refusal is an operator-facing stop, not a crash: exit 2 like the
+            # scrape writers, so `cli.py normalize` and CI see the same code.
+            print(f"\n✗ {poem['id']}: {exc}", file=sys.stderr)
+            return 2
     print("Done.")
     return 0
 

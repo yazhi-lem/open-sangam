@@ -1,5 +1,5 @@
 from typing import List, Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 class KaruElements(BaseModel):
     flora: List[str] = Field(description="Plants, trees, or flowers mentioned in the verse")
@@ -12,7 +12,32 @@ class MupporulSource(BaseModel):
     url: Optional[str] = Field(default=None, description="Source URL when available")
     quote: Optional[str] = Field(default=None, description="Exact line or table entry used for this value")
     retrieved: Optional[str] = Field(default=None, description="Date the source was read, ISO-8601")
-    source_type: str = Field(default="secondary", description="primary, secondary, corpus_verse, or secondary_blog")
+    source_type: str = Field(
+        default="secondary",
+        description=(
+            "primary, primary_text_transcription (a digital transcription, not a printed "
+            "edition), secondary, corpus_verse, or secondary_blog"
+        ),
+    )
+    edition: Optional[str] = Field(
+        default=None,
+        description="Which edition or transcription this text comes from, including its revision",
+    )
+    sutra: Optional[str] = Field(
+        default=None,
+        description="Sutra number(s) as numbered in the cited edition, e.g. '4' or '11-12'",
+    )
+    quote_scope: str = Field(
+        default="section",
+        description=(
+            "What the quote covers: 'value' (this exact value), 'sutra' (the whole sutra), "
+            "or 'section' (a passage covering several values)"
+        ),
+    )
+    covers: List[str] = Field(
+        default_factory=list,
+        description="Value names this source substantiates, e.g. ['nilam'] or ['deity', 'food']",
+    )
     transcription_checked: bool = Field(
         default=False, description="True when the value was transcribed from the named source"
     )
@@ -20,7 +45,38 @@ class MupporulSource(BaseModel):
         default=False,
         description="True only after a scholar has checked the value against a primary edition (Tolkappiyam)",
     )
+    reviewed_by: Optional[str] = Field(
+        default=None, description="Name of the reviewer who signed this source off"
+    )
+    reviewed_on: Optional[str] = Field(
+        default=None, description="Date of that sign-off, ISO-8601"
+    )
     verification_note: Optional[str] = Field(default=None, description="What has and has not been checked")
+
+    @model_validator(mode="after")
+    def _reviewed_sources_name_their_reviewer(self):
+        """`source_reviewed: true` must be checkable, not a claim.
+
+        A reviewed source has to name who reviewed it, when, and which edition
+        it was checked against. Without that, flipping the flag would be an
+        unsourced assertion — the exact thing this field exists to prevent.
+        """
+        if self.source_reviewed:
+            missing = [
+                name
+                for name, value in (
+                    ("reviewed_by", self.reviewed_by),
+                    ("reviewed_on", self.reviewed_on),
+                    ("edition or sutra", self.edition or self.sutra),
+                )
+                if not value
+            ]
+            if missing:
+                raise ValueError(
+                    "source_reviewed=True needs " + ", ".join(missing)
+                    + f" (source_id={self.source_id!r})"
+                )
+        return self
 
 class MudhalPorul(BaseModel):
     nilam: str = Field(description="Landscape of the tiṇai")
