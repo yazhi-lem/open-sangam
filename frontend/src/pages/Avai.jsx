@@ -9,7 +9,7 @@
  * - Collapsible "புலவர் சிந்தனை ஓட்டம் • Reasoning" block.
  */
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import {
   Send,
@@ -37,8 +37,9 @@ import {
 } from 'lucide-react'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
-import { PULAVAR_AGENTS, TINAI_FILTER_OPTIONS } from '../data/pulavars'
-import { askAvaiAgent, getSavedChat, saveChat, clearSavedChat, fetchAvaiCapabilities } from '../services/avaiService'
+import { TINAI_FILTER_OPTIONS } from '../data/pulavars'
+import useAvaiRoster from '../hooks/useAvaiRoster'
+import { askAvaiAgent, getSavedChat, saveChat, clearSavedChat } from '../services/avaiService'
 import Badge from '../components/ui/Badge'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
@@ -231,25 +232,34 @@ export default function Avai() {
   const { agentId } = useParams()
   const navigate = useNavigate()
 
-  const isExplicitSelection = Boolean(agentId && PULAVAR_AGENTS.some((a) => a.id === agentId))
+  // The roster is the backend's (GET /avai/capabilities), merged with the
+  // display extras in data/pulavars.js. Nothing here names a poet.
+  const { status: rosterStatus, poets, capabilities: rosterCapabilities } = useAvaiRoster()
+
+  const isExplicitSelection = Boolean(agentId && poets.some((a) => a.id === agentId))
   const effectiveAgentId = isExplicitSelection ? agentId : 'auto'
   const activeAgent = isExplicitSelection
-    ? PULAVAR_AGENTS.find((a) => a.id === effectiveAgentId) || PULAVAR_AGENTS[0]
+    ? poets.find((a) => a.id === effectiveAgentId) || poets[0]
     : AUTO_AVAI_PROFILE
 
   const [selectedTinai, setSelectedTinai] = useState('')
   const [filterOpen, setFilterOpen] = useState(false)
   const [autoTranslateEnabled, setAutoTranslateEnabled] = useState(false)
 
-  const [allChats, setAllChats] = useState(() => {
-    const initial = {
-      auto: getSavedChat('auto'),
-    }
-    for (const agent of PULAVAR_AGENTS) {
-      initial[agent.id] = getSavedChat(agent.id)
-    }
-    return initial
-  })
+  // Saved threads are read from localStorage for whichever poets the roster
+  // names; this session's turns live in state on top, so no effect has to
+  // synchronise the two.
+  const savedChats = useMemo(() => {
+    const loaded = { auto: getSavedChat('auto') }
+    for (const poet of poets) loaded[poet.id] = getSavedChat(poet.id)
+    return loaded
+  }, [poets])
+
+  const [liveChats, setLiveChats] = useState({})
+  const allChats = useMemo(
+    () => ({ ...savedChats, ...liveChats }),
+    [savedChats, liveChats],
+  )
 
   const { messages = [], title: chatTitle = '' } = allChats[effectiveAgentId] || {}
 
@@ -258,47 +268,24 @@ export default function Avai() {
   const [sessionId, setSessionId] = useState(null)
   const [copiedIndex, setCopiedIndex] = useState(null)
   const [mobileAgentDrawer, setMobileAgentDrawer] = useState(false)
-  const [avaiStatus, setAvaiStatus] = useState({
-    state: 'checking',
-    poets: 0,
-    version: '',
-    corpusVerses: 0,
-    graphNodes: 0,
-    graphEdges: 0,
-  })
+  // Derived from the same probe the roster uses — no second request, no state.
+  const avaiStatus = useMemo(() => {
+    if (rosterStatus === 'loading') {
+      return { state: 'checking', poets: 0, version: '', corpusVerses: 0, graphNodes: 0, graphEdges: 0 }
+    }
+    return {
+      state: rosterStatus === 'live' ? 'live' : 'offline',
+      poets: rosterStatus === 'live' ? poets.length : 0,
+      version: rosterCapabilities?.version || '',
+      corpusVerses: rosterCapabilities?.corpus?.verses || 0,
+      graphNodes: rosterCapabilities?.knowledge_graph?.nodes || 0,
+      graphEdges: rosterCapabilities?.knowledge_graph?.edges || 0,
+    }
+  }, [rosterStatus, poets.length, rosterCapabilities])
 
   const chatContainerRef = useRef(null)
   const textareaRef = useRef(null)
   const prevMsgCountRef = useRef(0)
-
-  useEffect(() => {
-    let cancelled = false
-    fetchAvaiCapabilities().then(({ capabilities, isLive }) => {
-      if (cancelled) return
-      if (isLive && capabilities?.poets?.length) {
-        setAvaiStatus({
-          state: 'live',
-          poets: capabilities.poets.length,
-          version: capabilities.version || '',
-          corpusVerses: capabilities.corpus?.verses || 0,
-          graphNodes: capabilities.knowledge_graph?.nodes || 0,
-          graphEdges: capabilities.knowledge_graph?.edges || 0,
-        })
-      } else {
-        setAvaiStatus({
-          state: 'offline',
-          poets: 0,
-          version: '',
-          corpusVerses: 0,
-          graphNodes: 0,
-          graphEdges: 0,
-        })
-      }
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   useEffect(() => {
     if (chatContainerRef.current && (messages.length > prevMsgCountRef.current || isLoading)) {
@@ -321,7 +308,7 @@ export default function Avai() {
 
   const handleNewChat = (targetPulavarId = effectiveAgentId) => {
     clearSavedChat(targetPulavarId)
-    setAllChats((prev) => ({
+    setLiveChats((prev) => ({
       ...prev,
       [targetPulavarId]: { messages: [], title: '' },
     }))
@@ -395,7 +382,7 @@ export default function Avai() {
     }
 
     const updatedMessages = [...messages, userMsg]
-    setAllChats((prev) => ({
+    setLiveChats((prev) => ({
       ...prev,
       [effectiveAgentId]: { messages: updatedMessages, title: tempTitle },
     }))
@@ -408,7 +395,6 @@ export default function Avai() {
     }
 
     try {
-      const isExplicitSelection = Boolean(agentId)
       // No workflow is sent: askAvaiAgent reads it from GET /avai/capabilities,
       // so agents/avai/routing.py owns routing without a JS edit.
       const response = await askAvaiAgent({
@@ -447,7 +433,7 @@ export default function Avai() {
         ? summarizeResponseToTitle(response.response_text, query)
         : (chatTitle || summarizeResponseToTitle(response.response_text, query))
 
-      setAllChats((prev) => ({
+      setLiveChats((prev) => ({
         ...prev,
         [effectiveAgentId]: { messages: finalMessages, title: summarizedTitle },
       }))
@@ -462,7 +448,7 @@ export default function Avai() {
         timestamp: new Date().toISOString(),
       }
       const finalMessages = [...updatedMessages, errorMsg]
-      setAllChats((prev) => ({
+      setLiveChats((prev) => ({
         ...prev,
         [effectiveAgentId]: { messages: finalMessages, title: tempTitle },
       }))
@@ -607,7 +593,7 @@ export default function Avai() {
                   </div>
                 </button>
               )}
-              {PULAVAR_AGENTS.map((agent) => {
+              {poets.map((agent) => {
                 const chatData = allChats[agent.id]
                 const hasChat = chatData?.messages?.length > 0
                 if (!hasChat) return null
@@ -656,7 +642,7 @@ export default function Avai() {
             </div>
 
             <div className="grid grid-cols-3 gap-1.5">
-              {PULAVAR_AGENTS.map((agent) => {
+              {poets.map((agent) => {
                 const isActive = agent.id === effectiveAgentId
                 return (
                   <button
@@ -849,7 +835,7 @@ export default function Avai() {
             {messages.map((msg, idx) => {
               const isUser = msg.role === 'user'
               const msgPoet = !isUser
-                ? PULAVAR_AGENTS.find((a) => a.id === msg.pulavarId) ||
+                ? poets.find((a) => a.id === msg.pulavarId) ||
                   (msg.pulavarId === 'auto' ? AUTO_AVAI_PROFILE : activeAgent)
                 : null
 

@@ -171,7 +171,8 @@ async function executeFetch(url, payload, timeoutMs = 25000) {
  * Send a user query to a specific Pulavar agent or the Avai Swarm.
  *
  * @param {Object} params
- * @param {string} [params.pulavar] - 'nakkirar' | 'avvaiyar' | 'kapilar' | 'tholkappiyar' | 'paranar' | 'swarm'
+ * @param {string} [params.pulavar] - a poet id from GET /avai/capabilities
+ *   (`capabilities.poets[].id`); omit it to let the backend classify
  * @param {string} [params.poet] - Alias for pulavar
  * @param {string} params.message - User prompt text
  * @param {string} [params.workflow] - Explicit override; normally omitted so
@@ -200,6 +201,10 @@ export async function askAvaiAgent({
     cachedCapabilities()?.capabilities || offlineFallbackCapabilities(),
   )
   const targetWorkflow = workflow || capabilitiesWorkflow
+
+  // No poet is named in this file: the backend says who the convener is
+  // (`capabilities.swarm.entry_point`), and an unreachable API names nobody.
+  const fallbackPulavar = targetPulavar || capabilities?.swarm?.entry_point || null
 
   const payload = {
     message,
@@ -262,7 +267,7 @@ export async function askAvaiAgent({
     if (isJson && errorDetail) {
       console.warn(`[AvaiService] Backend error HTTP ${res.status}: ${errorDetail}`)
       return generateBackendErrorResponse({
-        pulavar: targetPulavar || 'nakkirar',
+        pulavar: fallbackPulavar,
         sessionId,
         status: res.status,
         errorDetail,
@@ -273,7 +278,7 @@ export async function askAvaiAgent({
     // Proxy-generated failures (empty body or non-JSON, like Vite 502 Bad Gateway)
     console.warn(`[AvaiService] Proxy gateway failure (HTTP ${res.status}). Returning offline notice.`)
     return generateClientFallbackResponse({
-      pulavar: targetPulavar || 'nakkirar',
+      pulavar: fallbackPulavar,
       sessionId,
       workflow: targetWorkflow,
     })
@@ -282,7 +287,7 @@ export async function askAvaiAgent({
   // Network down, timeout, or DNS resolution failure
   console.warn(`[AvaiService] Live backend unreachable (${error?.message || 'network error'}). Returning offline notice.`)
   return generateClientFallbackResponse({
-    pulavar: targetPulavar || 'nakkirar',
+    pulavar: fallbackPulavar,
     sessionId,
     workflow: targetWorkflow,
   })
@@ -304,8 +309,8 @@ The Sangam Avai backend responded with an HTTP ${status} error. Please check you
   return {
     session_id: currentSessionId,
     workflow,
-    pulavar: pulavar || 'nakkirar',
-    poet: pulavar || 'nakkirar',
+    pulavar,
+    poet: pulavar,
     response_text: responseText,
     citations: [],
     scenario: null,
@@ -351,8 +356,8 @@ Sangam Avai can't answer right now — it may be busy or briefly offline. Please
   return {
     session_id: currentSessionId,
     workflow,
-    pulavar: pulavar || 'nakkirar',
-    poet: pulavar || 'nakkirar',
+    pulavar,
+    poet: pulavar,
     response_text: responseText,
     citations: [],
     scenario: null,

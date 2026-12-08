@@ -205,3 +205,23 @@ test('resolveWorkflow reports the offline fallback instead of a workflow', () =>
 
   assert.deepEqual(resolved, { workflow: null, source: 'offline-fallback' })
 })
+
+test('an offline answer names no poet when the backend named none', async () => {
+  stubFetch({ capabilitiesDown: true, askDown: true })
+
+  const result = await askAvaiAgent({ message: 'explain kurunthokai 40' })
+
+  assert.equal(result.pulavar, null)
+  assert.equal(result.poet, null)
+})
+
+test('an offline answer uses the entry point the backend advertises', async () => {
+  stubFetch({
+    capabilities: { ...CAPABILITIES, swarm: { entry_point: 'nakkirar' } },
+    askDown: true,
+  })
+
+  const result = await askAvaiAgent({ message: 'explain kurunthokai 40' })
+
+  assert.equal(result.pulavar, 'nakkirar')
+})

@@ -18,7 +18,7 @@
  * Both paths share `askAvaiAgent`, the same client and prompt contract the
  * /avai page uses, and keep one session id per council mode.
  */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -37,7 +37,8 @@ import {
 import useAppStore from '../../store/useAppStore'
 import LanguageText from '../ui/LanguageText'
 import Markdown from '../ui/Markdown'
-import { PULAVAR_AGENTS } from '../../data/pulavars'
+import useAvaiRoster from '../../hooks/useAvaiRoster'
+import { ASSEMBLY_ID, assemblyEntry } from '../../data/pulavarRoster'
 import {
   askAvaiAgent,
   clearSavedChat,
@@ -50,28 +51,27 @@ const LOGO_SRC = '/brand/avai-logo.png'
 /** History lives beside the /avai page's, never on top of it. */
 const STORE_SCOPE = 'float'
 
-/** The sixth mode: no pulavar sent, the backend's intent router decides. */
-const ASSEMBLY_ID = 'swarm'
-
-/** Council order: the five Pulavars, then the whole assembly. */
-const COUNCIL_IDS = ['nakkirar', 'avvaiyar', 'kapilar', 'tholkappiyar', 'paranar', ASSEMBLY_ID]
+/**
+ * The council roster is read from GET /avai/capabilities (useAvaiRoster), not
+ * listed here: `assemblyEntry()` is the அவை mode and the poets arrive in the
+ * order the backend serves them. Adding a poet in agents/avai/health.py adds a
+ * card here with no JS edit.
+ */
 
 /**
- * UI-only presentation layer. Names, titles, workflows and suggested prompts
- * all come from `data/pulavars.js` — the single source of truth shared with the
- * /avai page — so no agent is described twice. Deliberately no avatar images or
- * emoji portraits: each Pulavar gets an emblem, never a face.
+ * Emblems are icons, so they cannot come from data. Keyed by poet id with a
+ * neutral fallback: a poet the backend adds still gets a card.
  */
-const PROFILES = {
-  nakkirar: { Icon: Crown, roleTa: 'தலைமை வழிகாட்டி', roleEn: 'Chief Literary Guide' },
-  avvaiyar: { Icon: BookOpen, roleTa: 'தமிழ் அறிவு வல்லுநர்', roleEn: 'Tamil Knowledge' },
-  kapilar: { Icon: Compass, roleTa: 'இலக்கிய ஆய்வுத் தேடல்', roleEn: 'Literary Research' },
-  tholkappiyar: { Icon: ScrollText, roleTa: 'இலக்கண வல்லுநர்', roleEn: 'Grammar' },
-  paranar: { Icon: Palette, roleTa: 'காட்சி உருவகம்', roleEn: 'Imagery' },
-  swarm: { Icon: Landmark, roleTa: 'அனைத்துப் புலவர்கள்', roleEn: 'All Pulavars' },
+const EMBLEMS = {
+  nakkirar: Crown,
+  avvaiyar: BookOpen,
+  kapilar: Compass,
+  tholkappiyar: ScrollText,
+  paranar: Palette,
+  [ASSEMBLY_ID]: Landmark,
 }
 
-const AGENT_BY_ID = Object.fromEntries(PULAVAR_AGENTS.map((agent) => [agent.id, agent]))
+const DEFAULT_EMBLEM = Quote
 
 /** Backend `routing_reason` codes (agents/avai/api/app.py) → readable labels. */
 const ROUTE_LABELS = {
@@ -93,6 +93,8 @@ const COPY = {
     subtitle: 'ஐந்து புலவர்கள் • ஒரே அவை',
     fullPage: 'முழுப் பக்கத்தைத் திற',
     council: 'புலவரைத் தேர்ந்தெடுங்கள்',
+    loadingCouncil: 'புலவர்களை ஏற்றுகிறது…',
+    offlineCouncil: 'புலவர் விவரங்கள் காட்சிக்கு மட்டும் — அவைச் சேவையகம் இணைப்பில் இல்லை',
     assemblyHint: 'அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும்',
     placeholder: 'உங்கள் வினாவை எழுதுங்கள்…',
     send: 'வினவு',
@@ -113,6 +115,8 @@ const COPY = {
     subtitle: 'Five Pulavars • One Assembly',
     fullPage: 'Open the full page',
     council: 'Choose a Pulavar',
+    loadingCouncil: 'Loading the council…',
+    offlineCouncil: 'Poet details are display-only — the Avai backend is unreachable',
     assemblyHint: 'Assembly — the platform picks the poet your question needs',
     placeholder: 'Write your question…',
     send: 'Ask',
@@ -146,10 +150,10 @@ function storageKey(agentId) {
   return `${STORE_SCOPE}:${agentId}`
 }
 
-/** One saved thread per council mode, read once on mount. */
-function loadThreads() {
+/** One saved thread per council mode, read for whichever ids the roster names. */
+function loadThreads(ids) {
   const loaded = {}
-  for (const id of COUNCIL_IDS) {
+  for (const id of ids) {
     const saved = getSavedChat(storageKey(id))
     loaded[id] = Array.isArray(saved.messages) ? saved.messages : []
   }
@@ -161,9 +165,22 @@ export default function FloatingAvai() {
   const isTa = language === 'ta'
   const copy = isTa ? COPY.ta : COPY.en
 
+  const { status: rosterStatus, poets } = useAvaiRoster()
+
+  /** Backend order, then the அவை mode. Never a literal list of ids. */
+  const councilIds = useMemo(
+    () => [...poets.map((poet) => poet.id), ASSEMBLY_ID],
+    [poets],
+  )
+
+  const agentById = useMemo(
+    () => Object.fromEntries([...poets, assemblyEntry()].map((agent) => [agent.id, agent])),
+    [poets],
+  )
+
   const [open, setOpen] = useState(false)
   const [activeId, setActiveId] = useState(ASSEMBLY_ID)
-  const [threads, setThreads] = useState(loadThreads)
+  const [liveThreads, setLiveThreads] = useState({})
   const [sessions, setSessions] = useState({})
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -173,9 +190,17 @@ export default function FloatingAvai() {
   const logRef = useRef(null)
   const cardRefs = useRef({})
 
+  // Saved threads for the council the backend describes, with this session's
+  // turns layered on top — no effect has to synchronise the two.
+  const savedThreads = useMemo(() => loadThreads(councilIds), [councilIds])
+  const threads = useMemo(
+    () => ({ ...savedThreads, ...liveThreads }),
+    [savedThreads, liveThreads],
+  )
+
   const messages = threads[activeId] || []
-  const activeAgent = AGENT_BY_ID[activeId]
-  const activeProfile = PROFILES[activeId]
+  const activeAgent = agentById[activeId]
+  const ActiveIcon = EMBLEMS[activeId] || DEFAULT_EMBLEM
   const isAssembly = activeId === ASSEMBLY_ID
 
   const closePanel = useCallback(() => {
@@ -215,14 +240,14 @@ export default function FloatingAvai() {
       const userMessage = { id: nextMessageId('user'), role: 'user', text, pulavarId: targetId }
       const withUser = [...(threads[targetId] || []), userMessage]
 
-      setThreads((prev) => ({ ...prev, [targetId]: withUser }))
+      setLiveThreads((prev) => ({ ...prev, [targetId]: withUser }))
       saveChat(targetKey, withUser)
       setInput('')
       setIsLoading(true)
 
       const appendAgent = (agentMessage) => {
         const withAgent = [...withUser, agentMessage]
-        setThreads((prev) => ({ ...prev, [targetId]: withAgent }))
+        setLiveThreads((prev) => ({ ...prev, [targetId]: withAgent }))
         saveChat(targetKey, withAgent)
       }
 
@@ -277,7 +302,7 @@ export default function FloatingAvai() {
 
   const startNewChat = () => {
     clearSavedChat(storageKey(activeId))
-    setThreads((prev) => ({ ...prev, [activeId]: [] }))
+    setLiveThreads((prev) => ({ ...prev, [activeId]: [] }))
     setSessions((prev) => ({ ...prev, [activeId]: null }))
     inputRef.current?.focus()
   }
@@ -293,11 +318,11 @@ export default function FloatingAvai() {
   // group with a roving tabindex should.
   const onCouncilKeyDown = (event) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
-    if (!step) return
+    if (!step || councilIds.length === 0) return
     event.preventDefault()
-    const focusedId = COUNCIL_IDS.find((id) => cardRefs.current[id] === document.activeElement)
-    const index = COUNCIL_IDS.indexOf(focusedId || activeId)
-    const nextId = COUNCIL_IDS[(index + step + COUNCIL_IDS.length) % COUNCIL_IDS.length]
+    const focusedId = councilIds.find((id) => cardRefs.current[id] === document.activeElement)
+    const index = councilIds.indexOf(focusedId || activeId)
+    const nextId = councilIds[(index + step + councilIds.length) % councilIds.length]
     setActiveId(nextId)
     cardRefs.current[nextId]?.focus()
   }
@@ -309,7 +334,6 @@ export default function FloatingAvai() {
   }
 
   const suggestions = (activeAgent?.suggestedPrompts || []).slice(0, 3)
-  const ActiveIcon = activeProfile.Icon
 
   return (
     <div className="avai-assistant fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
@@ -373,10 +397,9 @@ export default function FloatingAvai() {
             onKeyDown={onCouncilKeyDown}
             className="grid shrink-0 grid-cols-2 gap-1.5 border-b border-line px-2.5 py-2 sm:grid-cols-3"
           >
-            {COUNCIL_IDS.map((id) => {
-              const agent = AGENT_BY_ID[id]
-              const profile = PROFILES[id]
-              const Icon = profile.Icon
+            {councilIds.map((id) => {
+              const agent = agentById[id]
+              const Icon = EMBLEMS[id] || DEFAULT_EMBLEM
               const selected = id === activeId
               return (
                 <button
@@ -389,8 +412,8 @@ export default function FloatingAvai() {
                   aria-checked={selected}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveId(id)}
-                  title={`${agent?.nameEn} — ${profile.roleEn}`}
-                  aria-label={`${agent?.nameTa}, ${agent?.nameEn} — ${isTa ? profile.roleTa : profile.roleEn}`}
+                  title={`${agent?.nameEn} — ${agent?.roleEn}`}
+                  aria-label={`${agent?.nameTa}, ${agent?.nameEn} — ${isTa ? agent?.roleTa : agent?.roleEn}`}
                   className="avai-agent-card flex min-w-0 flex-col items-start gap-0.5 rounded-xl border px-2 py-1.5 text-left focus-ring"
                 >
                   {/* Proper names stay in their own script, like the /avai page's
@@ -408,14 +431,23 @@ export default function FloatingAvai() {
                     {agent?.nameEn}
                   </span>
                   <LanguageText
-                    ta={profile.roleTa}
-                    en={profile.roleEn}
+                    ta={agent?.roleTa}
+                    en={agent?.roleEn}
                     className="line-clamp-1 w-full text-[10px] leading-snug text-faint"
                   />
                 </button>
               )
             })}
           </div>
+
+          {(rosterStatus === 'loading' || rosterStatus === 'offline') && (
+            <p className="shrink-0 border-b border-line px-3 py-1.5 text-[10px] leading-snug text-faint">
+              <LanguageText
+                ta={rosterStatus === 'loading' ? COPY.ta.loadingCouncil : COPY.ta.offlineCouncil}
+                en={rosterStatus === 'loading' ? COPY.en.loadingCouncil : COPY.en.offlineCouncil}
+              />
+            </p>
+          )}
 
           <div
             ref={logRef}
@@ -477,7 +509,7 @@ export default function FloatingAvai() {
                   )
                 }
 
-                const answeredBy = AGENT_BY_ID[message.pulavarId]
+                const answeredBy = agentById[message.pulavarId]
                 const reason = message.routingReason ? routeLabel(message.routingReason) : null
                 const citations = message.citations || []
 
@@ -550,7 +582,7 @@ export default function FloatingAvai() {
               <ActiveIcon size={11} className="text-accent" aria-hidden="true" />
               <LanguageText ta={activeAgent?.nameTa} en={activeAgent?.nameEn} />
               <span className="text-faint/70">·</span>
-              <LanguageText ta={activeProfile.roleTa} en={activeProfile.roleEn} className="font-normal" />
+              <LanguageText ta={activeAgent?.roleTa} en={activeAgent?.roleEn} className="font-normal" />
             </p>
             <div className="flex items-end gap-2">
               <textarea
