@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bot, Play, Sparkles } from 'lucide-react'
 import useAvaiRoster from '../../hooks/useAvaiRoster'
+import { rosterStateCopy } from '../../i18n/avaiRosterStrings'
 import {
   RESEARCH_CAMPAIGNS,
   CORPUS_ARTIFACTS,
@@ -23,7 +24,8 @@ function pick(language, ta, en) {
 
 export default function ResearchDesk() {
   // The roster is the backend's; an unreachable API leaves it empty.
-  const { poets } = useAvaiRoster()
+  const { poets, status: rosterStatus } = useAvaiRoster()
+  const rosterState = rosterStateCopy(rosterStatus)
   const language = useAppStore((s) => s.language)
   const L = (ta, en) => pick(language, ta, en)
   const [campaignId, setCampaignId] = useState(RESEARCH_CAMPAIGNS[0]?.id || null)
@@ -75,8 +77,15 @@ export default function ResearchDesk() {
               {L('அவைப் புலவர்களைத் தொட்டு அவர்களின் பங்கை அறியுங்கள்.', 'Hover a Pulavar to see their research role and prompts.')}
             </p>
           </div>
-          <Badge variant="accent" size="sm">{poets.length} agents</Badge>
+          <Badge variant="accent" size="sm">
+            {rosterStatus === 'loading' ? '…' : `${poets.length} agents`}
+          </Badge>
         </div>
+        {rosterState && (
+          <p lang="ta" className="tamil mb-3 text-xs text-faint">
+            {rosterState.ta}
+          </p>
+        )}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {poets.map((agent) => (
             <div

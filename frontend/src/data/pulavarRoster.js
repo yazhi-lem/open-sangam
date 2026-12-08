@@ -49,6 +49,7 @@ export function mergePoet(poet = {}, extras = {}) {
   return {
     ...style,
     // Backend identity and role metadata, kept for callers that need it.
+    // Display code must read roleTa / roleEn, never `role`.
     id: poet.id,
     role: poet.role || '',
     workflows: Array.isArray(poet.workflows) ? poet.workflows : [],
@@ -59,8 +60,11 @@ export function mergePoet(poet = {}, extras = {}) {
     nameEn: englishName,
     titleTa: style.titleTa || tamilName,
     titleEn: style.titleEn || englishName,
-    roleTa: style.roleTa || poet.role || englishName,
-    roleEn: style.roleEn || poet.role || englishName,
+    // `poet.role` is a machine token (`poem_recreation_and_search`), never
+    // copy: a Tamil line must not fall back to it. Losing the role label is
+    // better than printing an identifier at a reader.
+    roleTa: style.roleTa || style.titleTa || tamilName,
+    roleEn: style.roleEn || style.titleEn || englishName,
     bioTa: style.bioTa || poet.description || '',
     bioEn: style.bioEn || poet.description || '',
     suggestedPrompts: Array.isArray(style.suggestedPrompts) ? style.suggestedPrompts : [],
@@ -82,6 +86,15 @@ export function buildRoster(capabilities) {
  */
 export function buildOfflineRoster() {
   return Object.keys(PULAVAR_DISPLAY).map((id) => mergePoet({ id }, PULAVAR_DISPLAY[id]))
+}
+
+/**
+ * A display-only stand-in for a deep-linked poet id whose roster has not
+ * arrived yet (or whose id the backend will reject). It renders from the
+ * extras only and is replaced as soon as the roster resolves.
+ */
+export function placeholderPoet(id) {
+  return mergePoet({ id }, PULAVAR_DISPLAY[id])
 }
 
 /** The அவை mode as one render-ready entry (never part of the poet roster). */

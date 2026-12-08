@@ -11,6 +11,7 @@ import {
   buildOfflineRoster,
   buildRoster,
   mergePoet,
+  placeholderPoet,
 } from './pulavarRoster.js'
 import { ASSEMBLY_DISPLAY, PULAVAR_DISPLAY } from './pulavars.js'
 import { OFFLINE_FALLBACK } from '../services/avaiService.js'
@@ -63,8 +64,11 @@ test('a poet with no display extras still renders', () => {
   assert.equal(poet.nameEn, 'New Poet')
   assert.equal(poet.titleTa, 'புதுப் புலவர்')
   assert.equal(poet.titleEn, 'New Poet')
-  assert.equal(poet.roleTa, 'imagery')
-  assert.equal(poet.roleEn, 'imagery')
+  // `role` is a machine token; a Tamil line must fall back to the title, not
+  // to `imagery`.
+  assert.equal(poet.role, 'imagery')
+  assert.equal(poet.roleTa, 'புதுப் புலவர்')
+  assert.equal(poet.roleEn, 'New Poet')
   assert.equal(poet.bioTa, '')
   assert.equal(poet.avatarEmoji, '🪶')
   assert.deepEqual(poet.suggestedPrompts, [])
@@ -100,6 +104,19 @@ test('mergePoet keeps the backend routing fields for callers that need them', ()
   assert.deepEqual(poet.workflows, ['qa', 'search'])
   assert.deepEqual(poet.tools, ['corpus'])
   assert.equal(poet.description, 'd')
+})
+
+test('a deep-linked id has a display-only placeholder until the roster lands', () => {
+  const placeholder = placeholderPoet('kapilar')
+
+  assert.equal(placeholder.id, 'kapilar')
+  assert.equal(placeholder.nameTa, PULAVAR_DISPLAY.kapilar.nameTa)
+  assert.deepEqual(placeholder.workflows, [])
+
+  // An id nobody serves still renders, without crashing, and claims nothing.
+  const unknown = placeholderPoet('not-a-poet')
+  assert.equal(unknown.nameTa, 'not-a-poet')
+  assert.deepEqual(unknown.workflows, [])
 })
 
 test('the assembly entry is the அவை mode, not a poet', () => {

@@ -38,7 +38,9 @@ import {
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import { TINAI_FILTER_OPTIONS } from '../data/pulavars'
+import { placeholderPoet } from '../data/pulavarRoster'
 import useAvaiRoster from '../hooks/useAvaiRoster'
+import { rosterStateCopy } from '../i18n/avaiRosterStrings'
 import { askAvaiAgent, getSavedChat, saveChat, clearSavedChat } from '../services/avaiService'
 import Badge from '../components/ui/Badge'
 import Button from '../components/ui/Button'
@@ -236,10 +238,17 @@ export default function Avai() {
   // display extras in data/pulavars.js. Nothing here names a poet.
   const { status: rosterStatus, poets, capabilities: rosterCapabilities } = useAvaiRoster()
 
-  const isExplicitSelection = Boolean(agentId && poets.some((a) => a.id === agentId))
+  // A deep link is explicit from the first render: validating it against the
+  // roster only *after* the roster arrives stops /avai/kapilar from silently
+  // becoming the automatic thread while the probe is still in flight. Sending
+  // is blocked in that window (see handleSendMessage).
+  const rosterLoading = rosterStatus === 'loading'
+  const isExplicitSelection = Boolean(
+    agentId && (rosterLoading || poets.some((a) => a.id === agentId)),
+  )
   const effectiveAgentId = isExplicitSelection ? agentId : 'auto'
   const activeAgent = isExplicitSelection
-    ? poets.find((a) => a.id === effectiveAgentId) || poets[0]
+    ? poets.find((a) => a.id === effectiveAgentId) || placeholderPoet(effectiveAgentId)
     : AUTO_AVAI_PROFILE
 
   const [selectedTinai, setSelectedTinai] = useState('')
@@ -273,15 +282,22 @@ export default function Avai() {
     if (rosterStatus === 'loading') {
       return { state: 'checking', poets: 0, version: '', corpusVerses: 0, graphNodes: 0, graphEdges: 0 }
     }
+    // `empty` means the backend answered and serves no poets: it is reachable,
+    // so it must not be described as unreachable.
+    const reachable = rosterStatus === 'live' || rosterStatus === 'empty'
     return {
-      state: rosterStatus === 'live' ? 'live' : 'offline',
-      poets: rosterStatus === 'live' ? poets.length : 0,
+      state: reachable ? 'live' : 'offline',
+      poets: reachable ? poets.length : 0,
       version: rosterCapabilities?.version || '',
       corpusVerses: rosterCapabilities?.corpus?.verses || 0,
       graphNodes: rosterCapabilities?.knowledge_graph?.nodes || 0,
       graphEdges: rosterCapabilities?.knowledge_graph?.edges || 0,
     }
   }, [rosterStatus, poets.length, rosterCapabilities])
+
+  // Same copy the floating council and the research desk show, so the three
+  // surfaces cannot describe these states differently.
+  const rosterState = rosterStateCopy(rosterStatus)
 
   const chatContainerRef = useRef(null)
   const textareaRef = useRef(null)
@@ -365,7 +381,10 @@ export default function Avai() {
 
   const handleSendMessage = async (textToSend) => {
     let query = (textToSend || inputMessage).trim()
-    if (!query || isLoading) return
+    // The roster is what makes an explicit poet valid; a turn sent before it
+    // arrives would be routed as an automatic question and filed under the
+    // wrong thread.
+    if (!query || isLoading || rosterLoading) return
 
     if (autoTranslateEnabled && !textToSend) {
       query = autoTranslateToTamil(query)
@@ -640,6 +659,12 @@ export default function Avai() {
                 <Plus size={13} />
               </button>
             </div>
+
+            {rosterState && (
+              <p lang="ta" className="tamil text-[10px] leading-snug text-faint">
+                {rosterState.ta}
+              </p>
+            )}
 
             <div className="grid grid-cols-3 gap-1.5">
               {poets.map((agent) => {
@@ -1008,7 +1033,11 @@ export default function Avai() {
                 value={inputMessage}
                 onChange={handleTextareaChange}
                 onKeyDown={handleKeyDown}
-                placeholder={`சங்க இலக்கியம் குறித்து ${activeAgent.nameTa} இடம் கேளுங்கள்... (Enter அனுப்ப, Shift+Enter புதிய வரி)`}
+                placeholder={
+                  rosterLoading
+                    ? 'புலவர்களை ஏற்றுகிறது…'
+                    : `சங்க இலக்கியம் குறித்து ${activeAgent.nameTa} இடம் கேளுங்கள்... (Enter அனுப்ப, Shift+Enter புதிய வரி)`
+                }
                 rows={1}
                 className="flex-1 max-h-32 bg-transparent resize-none border-0 p-1 text-xs sm:text-sm text-primary placeholder:text-faint focus:outline-hidden leading-relaxed"
               />
@@ -1016,7 +1045,7 @@ export default function Avai() {
                 variant="primary"
                 size="sm"
                 onClick={() => handleSendMessage()}
-                disabled={!inputMessage.trim() || isLoading}
+                disabled={!inputMessage.trim() || isLoading || rosterLoading}
                 className="shrink-0 rounded-lg px-3 py-2"
                 aria-label="புலவருக்கு செய்தி அனுப்ப"
               >

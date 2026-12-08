@@ -38,6 +38,7 @@ import useAppStore from '../../store/useAppStore'
 import LanguageText from '../ui/LanguageText'
 import Markdown from '../ui/Markdown'
 import useAvaiRoster from '../../hooks/useAvaiRoster'
+import { rosterStateCopy } from '../../i18n/avaiRosterStrings'
 import { ASSEMBLY_ID, assemblyEntry } from '../../data/pulavarRoster'
 import {
   askAvaiAgent,
@@ -93,8 +94,7 @@ const COPY = {
     subtitle: 'ஐந்து புலவர்கள் • ஒரே அவை',
     fullPage: 'முழுப் பக்கத்தைத் திற',
     council: 'புலவரைத் தேர்ந்தெடுங்கள்',
-    loadingCouncil: 'புலவர்களை ஏற்றுகிறது…',
-    offlineCouncil: 'புலவர் விவரங்கள் காட்சிக்கு மட்டும் — அவைச் சேவையகம் இணைப்பில் இல்லை',
+
     assemblyHint: 'அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும்',
     placeholder: 'உங்கள் வினாவை எழுதுங்கள்…',
     send: 'வினவு',
@@ -115,8 +115,7 @@ const COPY = {
     subtitle: 'Five Pulavars • One Assembly',
     fullPage: 'Open the full page',
     council: 'Choose a Pulavar',
-    loadingCouncil: 'Loading the council…',
-    offlineCouncil: 'Poet details are display-only — the Avai backend is unreachable',
+
     assemblyHint: 'Assembly — the platform picks the poet your question needs',
     placeholder: 'Write your question…',
     send: 'Ask',
@@ -166,6 +165,8 @@ export default function FloatingAvai() {
   const copy = isTa ? COPY.ta : COPY.en
 
   const { status: rosterStatus, poets } = useAvaiRoster()
+  // Loading / offline / empty copy is shared with /avai and the research desk.
+  const rosterState = rosterStateCopy(rosterStatus)
 
   /** Backend order, then the அவை mode. Never a literal list of ids. */
   const councilIds = useMemo(
@@ -440,12 +441,9 @@ export default function FloatingAvai() {
             })}
           </div>
 
-          {(rosterStatus === 'loading' || rosterStatus === 'offline') && (
+          {rosterState && (
             <p className="shrink-0 border-b border-line px-3 py-1.5 text-[10px] leading-snug text-faint">
-              <LanguageText
-                ta={rosterStatus === 'loading' ? COPY.ta.loadingCouncil : COPY.ta.offlineCouncil}
-                en={rosterStatus === 'loading' ? COPY.en.loadingCouncil : COPY.en.offlineCouncil}
-              />
+              <LanguageText ta={rosterState.ta} en={rosterState.en} />
             </p>
           )}
 

@@ -13,6 +13,7 @@ import {
   offlineFallbackCapabilities,
   resetCapabilitiesCache,
   resolveWorkflow,
+  subscribeCapabilities,
 } from './avaiService.js'
 
 const originalFetch = globalThis.fetch
@@ -86,6 +87,32 @@ afterEach(() => {
   resetCapabilitiesCache()
 })
 
+test('a successful answer re-probes after a failed probe and publishes it', async () => {
+  let probes = 0
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith('/avai/capabilities')) {
+      probes += 1
+      if (probes === 1) throw new Error('network error')
+      return jsonResponse(CAPABILITIES)
+    }
+    return jsonResponse(ASK_REPLY)
+  }
+  const published = []
+  const unsubscribe = subscribeCapabilities((result) => published.push(result))
+
+  const failed = await fetchCapabilities()
+  assert.equal(failed.isLive, false)
+  assert.equal(published.length, 0, 'nothing is published for a failed probe')
+
+  await askAvaiAgent({ message: 'yaadhum oore' })
+  await new Promise((resolve) => setTimeout(resolve, 0))
+
+  assert.equal(probes, 2)
+  assert.equal(published.length, 1)
+  assert.equal(published[0].isLive, true)
+  unsubscribe()
+})
+
 test('a poet with one workflow runs the workflow the backend declares', async () => {
   const calls = stubFetch()
   await fetchCapabilities()
@@ -133,12 +160,15 @@ test('a cold first question does not wait on the display probe', async () => {
   const answer = await askAvaiAgent({ pulavar: 'avvaiyar', message: 'yaadhum oore' })
 
   const order = calls.map((call) => call.url.replace(/^.*\/avai\//, ''))
-  assert.deepEqual(order, ['capabilities', 'ask'])
+  // The POST is issued straight after the probe is *started*, not after it
+  // resolves, and it carries no workflow because none is known yet.
+  assert.deepEqual(order.slice(0, 2), ['capabilities', 'ask'])
   assert.ok(!('workflow' in askBody(calls)), 'a cold ask must not guess a workflow')
   assert.equal(askBody(calls).pulavar, 'avvaiyar')
   assert.equal(answer.isFallback, undefined)
 
   // The probe it warmed is used by the next turn.
+  await fetchCapabilities()
   await askAvaiAgent({ pulavar: 'avvaiyar', message: 'second' })
   assert.equal(calls.filter((call) => call.url.endsWith('/avai/ask')).at(-1).body.workflow, 'qa')
 })
@@ -220,6 +250,9 @@ test('an offline answer uses the entry point the backend advertises', async () =
     capabilities: { ...CAPABILITIES, swarm: { entry_point: 'nakkirar' } },
     askDown: true,
   })
+  // The page probes capabilities on mount, so the roster is known before the
+  // backend goes down.
+  await fetchCapabilities()
 
   const result = await askAvaiAgent({ message: 'explain kurunthokai 40' })
 
