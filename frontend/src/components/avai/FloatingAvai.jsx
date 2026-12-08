@@ -37,6 +37,7 @@ import useAppStore from '../../store/useAppStore'
 import LanguageText from '../ui/LanguageText'
 import Markdown from '../ui/Markdown'
 import { PULAVAR_AGENTS } from '../../data/pulavars'
+import { verseLink } from '../../data/avaiCouncil'
 import {
   askAvaiAgent,
   clearSavedChat,
@@ -125,14 +126,6 @@ const COPY = {
     abstained: 'The Pulavar abstained — not enough evidence',
     locallyAnswered: 'Local corpus evidence',
   },
-}
-
-/** Same link shape the /avai page uses for a citation chip. */
-function getVerseLink(verseId) {
-  if (!verseId) return '/book'
-  const parts = String(verseId).split('_')
-  if (parts.length >= 2) return `/book/${parts[0]}/${parts[1]}`
-  return `/book/${verseId}`
 }
 
 let messageSeq = 0
@@ -517,7 +510,7 @@ export default function FloatingAvai() {
                             {citations.slice(0, 6).map((citation, index) => (
                               <li key={`${message.id}_${index}`}>
                                 <Link
-                                  to={getVerseLink(citation.verse_id)}
+                                  to={verseLink(citation.verse_id)}
                                   title={citation.quote ? `“${citation.quote}”` : citation.verse_id}
                                   className="inline-flex items-center gap-1 rounded-md border border-accent/40 bg-surface-alt/60 px-1.5 py-0.5 font-mono text-[10px] text-accent hover:bg-accent hover:text-on-accent focus-ring"
                                 >

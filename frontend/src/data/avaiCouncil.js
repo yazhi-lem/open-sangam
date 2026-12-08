@@ -99,15 +99,24 @@ export const REJECTION_LABELS = {
   speaker_error: 'இம்முறை பேச இயலவில்லை',
 }
 
-/** Split `kurunthokai_40` (or `kurunthokai:40`) into work and number. */
+/**
+ * Split `kurunthokai_040` (or `kurunthokai:40`) into work and number.
+ *
+ * The corpus pads its ids (`natrinai_001`) but the reader matches the unpadded
+ * section number (`"1" === String(sectionId)`, components/reader/Reader.jsx), so
+ * the padding goes here and nowhere else: a padded link silently opens verse 1
+ * of the right work. One helper feeds both the link and the label.
+ */
 function splitVerseId(verseId) {
   const parts = String(verseId).split(/[_:]/)
   const last = parts[parts.length - 1]
-  if (parts.length > 1 && /^\d+$/.test(last)) return { work: parts.slice(0, -1).join('_'), num: last }
+  if (parts.length > 1 && /^\d+$/.test(last)) {
+    return { work: parts.slice(0, -1).join('_'), num: last.replace(/^0+(?=\d)/, '') }
+  }
   return { work: String(verseId), num: '' }
 }
 
-/** Tamil name and number for a verse id such as `kurunthokai_40`; an unknown work keeps its id. */
+/** Tamil name and number for a verse id such as `kurunthokai_040`; an unknown work keeps its id. */
 export function verseLabel(verseId) {
   if (!verseId) return ''
   const { work, num } = splitVerseId(verseId)
