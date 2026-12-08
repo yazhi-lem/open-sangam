@@ -1,0 +1,163 @@
+{
+  "description": "Corpus audit of the அவை app suggested topics (frontend/src/data/avaiCouncil.js), one row per topic in the order the app shows them. A finding is a fact about the corpus, not automatically a bug: tholkappiyar is a grammarian and has no verses here at all. Rewording a topic or changing its poet needs `npm run audit:avai-topics -- --write` from frontend/, so the change is deliberate and reviewable. Which findings to accept is a Tamil scholar's call, not this file's.",
+  "generatedBy": "cd frontend && npm run audit:avai-topics -- --write",
+  "textsDir": "data/texts",
+  "findings": [
+    {
+      "group": "akam",
+      "poet": "avvaiyar",
+      "poetName": "ஔவையார்",
+      "tinai": "mullai",
+      "ownVerses": 9,
+      "tinaiVerses": 0,
+      "quotedVerse": null,
+      "finding": "poet-has-no-verses-in-that-tinai",
+      "text": "முல்லையில் காத்திருத்தல்: தலைவி எப்படி ஆற்றியிருக்கிறாள்?"
+    },
+    {
+      "group": "akam",
+      "poet": "kapilar",
+      "poetName": "கபிலர்",
+      "tinai": "kurinji",
+      "ownVerses": 230,
+      "tinaiVerses": 214,
+      "quotedVerse": null,
+      "finding": "ok",
+      "text": "குறிஞ்சியில் களவுக் காதல்: இரவுக் குறியும் அதன் அச்சமும்"
+    },
+    {
+      "group": "akam",
+      "poet": "avvaiyar",
+      "poetName": "ஔவையார்",
+      "tinai": "neytal",
+      "ownVerses": 9,
+      "tinaiVerses": 0,
+      "quotedVerse": null,
+      "finding": "poet-has-no-verses-in-that-tinai",
+      "text": "நெய்தலில் இரங்கல்: கடலும் கானலும் துயரைப் பேசுவது எப்படி?"
+    },
+    {
+      "group": "akam",
+      "poet": "kapilar",
+      "poetName": "கபிலர்",
+      "tinai": "palai",
+      "ownVerses": 230,
+      "tinaiVerses": 1,
+      "quotedVerse": null,
+      "finding": "ok",
+      "text": "பாலையில் பிரிவு: வெம்மையும் வழியும் சொல்லும் பொருள்"
+    },
+    {
+      "group": "akam",
+      "poet": "avvaiyar",
+      "poetName": "ஔவையார்",
+      "tinai": "marutam",
+      "ownVerses": 9,
+      "tinaiVerses": 1,
+      "quotedVerse": null,
+      "finding": "ok",
+      "text": "மருதத்தில் ஊடல்: தலைவியின் சினம் எப்படி வெளிப்படுகிறது?"
+    },
+    {
+      "group": "puram",
+      "poet": "kapilar",
+      "poetName": "கபிலர்",
+      "tinai": null,
+      "ownVerses": 230,
+      "tinaiVerses": null,
+      "quotedVerse": null,
+      "finding": "ok",
+      "text": "கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு"
+    },
+    {
+      "group": "puram",
+      "poet": "paranar",
+      "poetName": "பரணர்",
+      "tinai": null,
+      "ownVerses": 73,
+      "tinaiVerses": null,
+      "quotedVerse": null,
+      "finding": "ok",
+      "text": "போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும்"
+    },
+    {
+      "group": "iyarkai",
+      "poet": "kapilar",
+      "poetName": "கபிலர்",
+      "tinai": null,
+      "ownVerses": 230,
+      "tinaiVerses": null,
+      "quotedVerse": null,
+      "finding": "ok",
+      "text": "மழையும் முகிலும்: கார் காலம் காதலைத் தூண்டுவது எப்படி?"
+    },
+    {
+      "group": "iyarkai",
+      "poet": "kapilar",
+      "poetName": "கபிலர்",
+      "tinai": "kurinji",
+      "ownVerses": 230,
+      "tinaiVerses": 214,
+      "quotedVerse": null,
+      "finding": "ok",
+      "text": "யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை"
+    },
+    {
+      "group": "iyarkai",
+      "poet": "paranar",
+      "poetName": "பரணர்",
+      "tinai": "marutam",
+      "ownVerses": 73,
+      "tinaiVerses": 26,
+      "quotedVerse": null,
+      "finding": "ok",
+      "text": "நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை"
+    },
+    {
+      "group": "ilakkanam",
+      "poet": "tholkappiyar",
+      "poetName": "தொல்காப்பியர்",
+      "tinai": null,
+      "ownVerses": 0,
+      "tinaiVerses": null,
+      "quotedVerse": null,
+      "finding": "poet-has-no-verses-in-corpus",
+      "text": "முதல், கரு, உரி: ஒரு பாடலை எப்படிப் பிரித்துப் பார்ப்பது?"
+    },
+    {
+      "group": "ilakkanam",
+      "poet": "tholkappiyar",
+      "poetName": "தொல்காப்பியர்",
+      "tinai": null,
+      "ownVerses": 0,
+      "tinaiVerses": null,
+      "quotedVerse": null,
+      "finding": "poet-has-no-verses-in-corpus",
+      "text": "தோழியின் கூற்று: அகப்பாடல்களில் அவள் ஆற்றும் பங்கு"
+    },
+    {
+      "group": "ilakkanam",
+      "poet": "tholkappiyar",
+      "poetName": "தொல்காப்பியர்",
+      "tinai": null,
+      "ownVerses": 0,
+      "tinaiVerses": null,
+      "quotedVerse": null,
+      "finding": "poet-has-no-verses-in-corpus",
+      "text": "உள்ளுறையும் இறைச்சியும்: மறைத்துச் சொல்லும் நுட்பம்"
+    }
+  ],
+  "unresolvedSpellings": [
+    {
+      "name": "அவ்வையார்",
+      "verses": 16,
+      "byTinai": {
+        "marutam": 3,
+        "mullai": 6,
+        "neytal": 3,
+        "kurinji": 3,
+        "palai": 1
+      }
+    }
+  ]
+}

@@ -16,9 +16,10 @@ Signed: (unfilled)
 ## What to review
 
 All strings live in `frontend/src/data/avaiCouncil.js` and are the app's own
-copy; there is no second source. The four blocks are the poets' roles, the 16
+copy; there is no second source. The four blocks are the poets' roles, the
 suggested topics, the three-step onboarding guide, and `COPY` (labels, buttons,
-notices, empty states).
+notices, empty states). The table is generated from that file, so a string the
+app no longer shows is not listed here.
 
 Wording is not changed by the developer who filed this review: the `Concern`
 column records a doubt, and any replacement word is marked
@@ -159,26 +160,25 @@ its own review.
 | 117 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].title` | புறம் | — |
 | 118 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].hint` | கொடையும் மறமும் | — |
 | 119 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].topics[0].text` | கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு | — |
-| 120 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].topics[1].text` | யாதும் ஊரே யாவரும் கேளிர்: கணியன் பூங்குன்றனார் சொல்லும் வாழ்வு | — |
-| 121 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].topics[2].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | — |
-| 122 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].title` | இயற்கை | — |
-| 123 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].hint` | நிலமும் கருப்பொருளும் | — |
-| 124 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[0].text` | மழையும் முகிலும்: கார் காலம் காதலைத் தூண்டுவது எப்படி? | — |
-| 125 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[1].text` | யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை | — |
-| 126 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[2].text` | நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை | — |
-| 127 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].title` | இலக்கணம் | — |
-| 128 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].hint` | பொருளும் கூற்றும் | — |
-| 129 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[0].text` | முதல், கரு, உரி: ஒரு பாடலை எப்படிப் பிரித்துப் பார்ப்பது? | — |
-| 130 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[1].text` | தோழியின் கூற்று: அகப்பாடல்களில் அவள் ஆற்றும் பங்கு | — |
-| 131 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[2].text` | உள்ளுறையும் இறைச்சியும்: மறைத்துச் சொல்லும் நுட்பம் | — |
-| 132 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.opening` | தொடக்க உரை | — |
-| 133 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.challenge` | மறுமொழிச் சுற்று | — |
-| 134 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.summary` | நக்கீரர் தொகுப்புரை | — |
-| 135 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.no_own_evidence` | தம் பாடல்களில் சான்று கிட்டவில்லை | — |
-| 136 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.abstained` | சான்று போதாமையால் விலகி நின்றார் | — |
-| 137 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.harness_rejected` | முப்பால் நெறி இந்த உரையை ஏற்கவில்லை | — |
-| 138 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.not_own_poems` | தம் பாடலைச் சான்றாகக் காட்டவில்லை | — |
-| 139 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.speaker_error` | இம்முறை பேச இயலவில்லை | — |
+| 120 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[1].topics[1].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | — |
+| 121 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].title` | இயற்கை | — |
+| 122 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].hint` | நிலமும் கருப்பொருளும் | — |
+| 123 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[0].text` | மழையும் முகிலும்: கார் காலம் காதலைத் தூண்டுவது எப்படி? | — |
+| 124 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[1].text` | யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை | — |
+| 125 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[2].text` | நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை | — |
+| 126 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].title` | இலக்கணம் | — |
+| 127 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].hint` | பொருளும் கூற்றும் | — |
+| 128 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[0].text` | முதல், கரு, உரி: ஒரு பாடலை எப்படிப் பிரித்துப் பார்ப்பது? | — |
+| 129 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[1].text` | தோழியின் கூற்று: அகப்பாடல்களில் அவள் ஆற்றும் பங்கு | — |
+| 130 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[3].topics[2].text` | உள்ளுறையும் இறைச்சியும்: மறைத்துச் சொல்லும் நுட்பம் | — |
+| 131 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.opening` | தொடக்க உரை | — |
+| 132 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.challenge` | மறுமொழிச் சுற்று | — |
+| 133 | `frontend/src/data/avaiCouncil.js` | `STAGE_LABELS.summary` | நக்கீரர் தொகுப்புரை | — |
+| 134 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.no_own_evidence` | தம் பாடல்களில் சான்று கிட்டவில்லை | — |
+| 135 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.abstained` | சான்று போதாமையால் விலகி நின்றார் | — |
+| 136 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.harness_rejected` | முப்பால் நெறி இந்த உரையை ஏற்கவில்லை | — |
+| 137 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.not_own_poems` | தம் பாடலைச் சான்றாகக் காட்டவில்லை | — |
+| 138 | `frontend/src/data/avaiCouncil.js` | `REJECTION_LABELS.speaker_error` | இம்முறை பேச இயலவில்லை | — |
 
 ## Sign-off
 

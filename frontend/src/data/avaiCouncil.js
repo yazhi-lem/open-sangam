@@ -57,7 +57,10 @@ export const TOPIC_GROUPS = [
     hint: 'கொடையும் மறமும்',
     topics: [
       { text: 'கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு', poet: 'kapilar' },
-      { text: 'யாதும் ஊரே யாவரும் கேளிர்: கணியன் பூங்குன்றனார் சொல்லும் வாழ்வு', poet: 'avvaiyar' },
+      // "யாதும் ஊரே யாவரும் கேளிர்" (purananooru_192) is கணியன் பூங்குன்றனார்'s
+      // verse, and he is not among the five who sit here, so no member can cite
+      // it. Nothing was re-pointed in its place: a topic belongs to a poet who
+      // has verses of their own in the corpus (open-sangam#184, finding B4).
       { text: 'போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும்', poet: 'paranar' },
     ],
   },

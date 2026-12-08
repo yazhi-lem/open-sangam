@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "articles": "node scripts/build-articles.mjs",
+    "audit:avai-topics": "node scripts/audit-avai-topics.mjs",
     "predev": "node scripts/build-articles.mjs",
     "dev": "vite",
     "prebuild": "node scripts/build-articles.mjs",
