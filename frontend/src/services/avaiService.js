@@ -14,6 +14,23 @@ export const OFFLINE_FALLBACK = 'offline-fallback'
 let capabilitiesRequest = null
 /** The last *resolved* probe, readable synchronously by the ask path. */
 let capabilitiesCache = null
+/** Surfaces that re-render when a probe resolves (useAvaiRoster). */
+const capabilitiesListeners = new Set()
+
+/**
+ * Subscribe to resolved capabilities probes. Every subscriber is called with
+ * the same result shape as `fetchCapabilities()`, so a page that failed its
+ * first probe recovers when a later one succeeds instead of staying offline
+ * for the session.
+ */
+export function subscribeCapabilities(listener) {
+  capabilitiesListeners.add(listener)
+  return () => capabilitiesListeners.delete(listener)
+}
+
+function publishCapabilities(result) {
+  for (const listener of capabilitiesListeners) listener(result)
+}
 
 const STORAGE_KEY_PREFIX = 'open_sangam_avai_chat_'
 
@@ -72,7 +89,10 @@ export function fetchCapabilities({ force = false } = {}) {
     // A failed probe must not be cached, or one flaky boot pins the frontend
     // into offline mode for the rest of the session.
     if (!result.capabilities) capabilitiesRequest = null
-    else capabilitiesCache = result
+    else {
+      capabilitiesCache = result
+      publishCapabilities(result)
+    }
     return result
   })
   return capabilitiesRequest
@@ -85,6 +105,11 @@ export function fetchCapabilities({ force = false } = {}) {
  */
 export function cachedCapabilities() {
   return capabilitiesCache
+}
+
+/** True while a probe is in flight, so the ask path does not start a second. */
+function probePending() {
+  return Boolean(capabilitiesRequest)
 }
 
 /** Pre-cache name for `fetchCapabilities`; kept so callers keep working. */
@@ -171,7 +196,8 @@ async function executeFetch(url, payload, timeoutMs = 25000) {
  * Send a user query to a specific Pulavar agent or the Avai Swarm.
  *
  * @param {Object} params
- * @param {string} [params.pulavar] - 'nakkirar' | 'avvaiyar' | 'kapilar' | 'tholkappiyar' | 'paranar' | 'swarm'
+ * @param {string} [params.pulavar] - a poet id from GET /avai/capabilities
+ *   (`capabilities.poets[].id`); omit it to let the backend classify
  * @param {string} [params.poet] - Alias for pulavar
  * @param {string} params.message - User prompt text
  * @param {string} [params.workflow] - Explicit override; normally omitted so
@@ -200,6 +226,12 @@ export async function askAvaiAgent({
     cachedCapabilities()?.capabilities || offlineFallbackCapabilities(),
   )
   const targetWorkflow = workflow || capabilitiesWorkflow
+
+  // No poet is named in this file: the backend says who the convener is
+  // (`capabilities.swarm.entry_point`), and a cold or unreachable probe names
+  // nobody. Read lazily, because the probe may resolve while the POST runs.
+  const fallbackPulavar = () =>
+    targetPulavar || cachedCapabilities()?.capabilities?.swarm?.entry_point || null
 
   const payload = {
     message,
@@ -238,6 +270,11 @@ export async function askAvaiAgent({
   if (res) {
     if (res.ok) {
       const data = await res.json()
+      // The backend just answered, so a probe that failed earlier is out of
+      // date. Re-probe once (never while one is already in flight); the result
+      // is published through subscribeCapabilities(), so a surface stuck on the
+      // display-only roster recovers instead of staying offline for the session.
+      if (!cachedCapabilities() && !probePending()) void fetchCapabilities({ force: true })
       return {
         ...data,
         isLive: true,
@@ -262,7 +299,7 @@ export async function askAvaiAgent({
     if (isJson && errorDetail) {
       console.warn(`[AvaiService] Backend error HTTP ${res.status}: ${errorDetail}`)
       return generateBackendErrorResponse({
-        pulavar: targetPulavar || 'nakkirar',
+        pulavar: fallbackPulavar(),
         sessionId,
         status: res.status,
         errorDetail,
@@ -273,7 +310,7 @@ export async function askAvaiAgent({
     // Proxy-generated failures (empty body or non-JSON, like Vite 502 Bad Gateway)
     console.warn(`[AvaiService] Proxy gateway failure (HTTP ${res.status}). Returning offline notice.`)
     return generateClientFallbackResponse({
-      pulavar: targetPulavar || 'nakkirar',
+      pulavar: fallbackPulavar(),
       sessionId,
       workflow: targetWorkflow,
     })
@@ -282,7 +319,7 @@ export async function askAvaiAgent({
   // Network down, timeout, or DNS resolution failure
   console.warn(`[AvaiService] Live backend unreachable (${error?.message || 'network error'}). Returning offline notice.`)
   return generateClientFallbackResponse({
-    pulavar: targetPulavar || 'nakkirar',
+    pulavar: fallbackPulavar(),
     sessionId,
     workflow: targetWorkflow,
   })
@@ -304,8 +341,8 @@ The Sangam Avai backend responded with an HTTP ${status} error. Please check you
   return {
     session_id: currentSessionId,
     workflow,
-    pulavar: pulavar || 'nakkirar',
-    poet: pulavar || 'nakkirar',
+    pulavar,
+    poet: pulavar,
     response_text: responseText,
     citations: [],
     scenario: null,
@@ -351,8 +388,8 @@ Sangam Avai can't answer right now — it may be busy or briefly offline. Please
   return {
     session_id: currentSessionId,
     workflow,
-    pulavar: pulavar || 'nakkirar',
-    poet: pulavar || 'nakkirar',
+    pulavar,
+    poet: pulavar,
     response_text: responseText,
     citations: [],
     scenario: null,

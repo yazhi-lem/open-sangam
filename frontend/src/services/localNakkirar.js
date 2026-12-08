@@ -8,7 +8,7 @@
  */
 import { TINAI_LIST } from '../data/tinaiWorld'
 import { KNOWLEDGE_SECTIONS } from '../data/knowledge'
-import { PULAVAR_AGENTS } from '../data/pulavars'
+import { buildOfflineRoster } from '../data/pulavarRoster'
 import { POEMS } from '../data/poems'
 import { CORPUS_ARTIFACTS } from '../data/library'
 
@@ -158,8 +158,9 @@ export async function askLocalNakkirar({ message, language = 'ta' }) {
     }
   }
 
-  // 2. Poet / agent
-  for (const agent of PULAVAR_AGENTS) {
+  // 2. Poet / agent — the offline display roster: by definition this agent only
+  // runs when /avai/capabilities cannot answer, so it has no live roster.
+  for (const agent of buildOfflineRoster()) {
     if (query.includes(agent.id) || query.includes(agent.nameTa.toLowerCase()) || query.includes(agent.nameEn.toLowerCase())) {
       return poetAnswer(agent, language)
     }
