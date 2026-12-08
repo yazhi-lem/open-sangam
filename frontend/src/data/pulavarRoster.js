@@ -17,6 +17,22 @@ import {
 
 export { ASSEMBLY_ID }
 
+/** Tamil script (U+0B80–U+0BFF): the test that tells the two copy fields apart. */
+const TAMIL_SCRIPT = /[\u0B80-\u0BFF]/
+
+/**
+ * The backend's `description` is whatever language the agent was written in —
+ * Tamil, for every poet in `agents/avai/health.py`. A description may only fill
+ * the field of the language it is actually written in: an English bio must not
+ * receive Tamil prose (or the reverse) just because no extras were served.
+ * Returning `''` loses a line of copy; printing the wrong language at a reader
+ * is worse.
+ */
+function descriptionFor(description, { tamil }) {
+  if (typeof description !== 'string' || !description.trim()) return ''
+  return TAMIL_SCRIPT.test(description) === tamil ? description : ''
+}
+
 /** Neutral presentation used when the backend serves a poet we have no extras for. */
 const DEFAULT_EXTRAS = {
   titleTa: '',
@@ -65,8 +81,8 @@ export function mergePoet(poet = {}, extras = {}) {
     // better than printing an identifier at a reader.
     roleTa: style.roleTa || style.titleTa || tamilName,
     roleEn: style.roleEn || style.titleEn || englishName,
-    bioTa: style.bioTa || poet.description || '',
-    bioEn: style.bioEn || poet.description || '',
+    bioTa: style.bioTa || descriptionFor(poet.description, { tamil: true }),
+    bioEn: style.bioEn || descriptionFor(poet.description, { tamil: false }),
     suggestedPrompts: Array.isArray(style.suggestedPrompts) ? style.suggestedPrompts : [],
   }
 }

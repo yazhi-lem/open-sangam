@@ -82,8 +82,8 @@ export default function ResearchDesk() {
           </Badge>
         </div>
         {rosterState && (
-          <p lang="ta" className="tamil mb-3 text-xs text-faint">
-            {rosterState.ta}
+          <p className={`mb-3 text-xs text-faint ${language === 'ta' ? 'tamil' : ''}`}>
+            {L(rosterState.ta, rosterState.en)}
           </p>
         )}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

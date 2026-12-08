@@ -40,8 +40,9 @@ import DOMPurify from 'dompurify'
 import { TINAI_FILTER_OPTIONS } from '../data/pulavars'
 import { placeholderPoet } from '../data/pulavarRoster'
 import useAvaiRoster from '../hooks/useAvaiRoster'
-import { rosterStateCopy } from '../i18n/avaiRosterStrings'
+import { ROSTER_STATE_COPY, rosterStateCopy } from '../i18n/avaiRosterStrings'
 import { askAvaiAgent, getSavedChat, saveChat, clearSavedChat } from '../services/avaiService'
+import LanguageText from '../components/ui/LanguageText'
 import Badge from '../components/ui/Badge'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
@@ -661,9 +662,12 @@ export default function Avai() {
             </div>
 
             {rosterState && (
-              <p lang="ta" className="tamil text-[10px] leading-snug text-faint">
-                {rosterState.ta}
-              </p>
+              <LanguageText
+                as="p"
+                ta={rosterState.ta}
+                en={rosterState.en}
+                className="text-[10px] leading-snug text-faint"
+              />
             )}
 
             <div className="grid grid-cols-3 gap-1.5">
@@ -1035,7 +1039,7 @@ export default function Avai() {
                 onKeyDown={handleKeyDown}
                 placeholder={
                   rosterLoading
-                    ? 'புலவர்களை ஏற்றுகிறது…'
+                    ? ROSTER_STATE_COPY.loading.ta
                     : `சங்க இலக்கியம் குறித்து ${activeAgent.nameTa} இடம் கேளுங்கள்... (Enter அனுப்ப, Shift+Enter புதிய வரி)`
                 }
                 rows={1}

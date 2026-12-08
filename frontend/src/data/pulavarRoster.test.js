@@ -127,3 +127,35 @@ test('the assembly entry is the அவை mode, not a poet', () => {
   assert.ok(assembly.roleTa.length > 0)
   assert.ok(!buildRoster(CAPABILITIES).some((poet) => poet.id === ASSEMBLY_ID))
 })
+
+test('a Tamil backend description never fills the English bio', () => {
+  // health.py:220 serves `agent.description`, and every poet's is Tamil.
+  const description = 'நக்கீரர் (Nakkirar) — சங்க இலக்கிய அவையின் தலைவர்.'
+  const [poet] = buildRoster({
+    poets: [{ id: 'unstyled', tamil_name: 'புதுப் புலவர்', english_name: 'New Poet', role: 'imagery', description }],
+  })
+
+  assert.equal(poet.description, description)
+  assert.equal(poet.bioTa, description)
+  // Losing a line of English copy beats printing Tamil prose at an English reader.
+  assert.equal(poet.bioEn, '')
+})
+
+test('an English backend description never fills the Tamil bio', () => {
+  const [poet] = buildRoster({
+    poets: [{ id: 'unstyled', tamil_name: 'புதுப் புலவர்', english_name: 'New Poet', description: 'Chief of the Sangam.' }],
+  })
+
+  assert.equal(poet.bioEn, 'Chief of the Sangam.')
+  assert.equal(poet.bioTa, '')
+})
+
+test('display extras still win over the backend description', () => {
+  const [poet] = buildRoster({
+    poets: [{ id: 'kapilar', tamil_name: 'கபிலர்', english_name: 'Kapilar', description: 'மதுரைக் கபிலர்.' }],
+  })
+
+  assert.equal(poet.bioTa, PULAVAR_DISPLAY.kapilar.bioTa)
+  assert.equal(poet.bioEn, PULAVAR_DISPLAY.kapilar.bioEn)
+  assert.notEqual(poet.bioTa, 'மதுரைக் கபிலர்.')
+})
