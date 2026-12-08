@@ -2,7 +2,9 @@
  * MuppalVerdict — the முப்பால் harness verdict on one answer: அறம் · பொருள் · இன்பம்.
  *
  * Display layer only: `muppalGates.js` reads the backend's verdict, this
- * renders it. Two rules it must never break:
+ * renders it. The prop is `muppalSummary()`'s projection of the gates; a
+ * thread saved before that projection existed still carries the raw verdict
+ * object, so a plain object is read here too. Two rules it must never break:
  *
  *   - a failed gate is visible, never hidden, collapsed, or softened into a
  *     tooltip — the reader has to see that the answer did not pass;
@@ -29,7 +31,7 @@ const COPY = {
   ta: {
     label: 'முப்பால் தேர்வு',
     failedBanner: 'இந்த விடை முப்பால் தேர்வில் தேரவில்லை',
-    pass: 'தேரிற்று',
+    pass: 'தேர்ந்தது',
     fail: 'தேரவில்லை',
     unknown: UNKNOWN_LABEL.ta,
   },
@@ -45,7 +47,9 @@ const COPY = {
 export default function MuppalVerdict({ verdict, className = '' }) {
   const language = useAppStore((s) => s.language)
   const copy = language === 'ta' ? COPY.ta : COPY.en
-  const gates = muppalGates(verdict)
+  // The stored projection is already read; a raw verdict object from an older
+  // saved thread is not.
+  const gates = Array.isArray(verdict) ? verdict : muppalGates(verdict)
 
   if (!gates) return null
 

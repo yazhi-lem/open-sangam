@@ -91,3 +91,18 @@ export function muppalGates(verdict) {
 
   return MUPPAL_GATES.map((gate) => ({ ...gate, ...readGate(source[gate.key]) }))
 }
+
+/**
+ * The only thing worth keeping from an answer's verdict: the three gate states.
+ *
+ * `evidence` is machine detail (`harness.py` says "never shown to the user
+ * raw"), so it is dropped here rather than carried on the message object and
+ * written into localStorage with the thread — a long conversation would
+ * otherwise fill the chat-history quota with spans and ids, and `saveChat`
+ * swallows quota errors.
+ *
+ * Returns `null` when the answer has no verdict, so callers persist nothing.
+ */
+export function muppalSummary(response) {
+  return muppalGates(verdictFrom(response))
+}

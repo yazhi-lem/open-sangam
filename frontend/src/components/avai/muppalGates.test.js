@@ -9,6 +9,7 @@ import {
   MUPPAL_GATES,
   UNKNOWN_LABEL,
   muppalGates,
+  muppalSummary,
   verdictFrom,
 } from './muppalGates.js'
 
@@ -131,6 +132,48 @@ test('a score outside 0..1 is dropped, not shown as a percentage', () => {
   })
 
   assert.equal(muppalGates(verdict)[0].score, null)
+})
+
+test('the persisted projection carries no harness evidence', () => {
+  const verdict = shippedVerdict({
+    gates: {
+      aram: {
+        gate: 'aram',
+        passed: false,
+        score: 0.4,
+        reasons: ['சான்று பொருந்தவில்லை'],
+        evidence: { spans: ['ஜனம்'], ids: ['kurunthokai_40'], counts: { impure: 1 } },
+      },
+    },
+  })
+
+  const summary = muppalSummary({ muppal: verdict })
+  const serialized = JSON.stringify(summary)
+
+  assert.ok(!serialized.includes('evidence'))
+  assert.ok(!serialized.includes('spans'))
+  assert.ok(!serialized.includes('kurunthokai_40'))
+  // What the component reads survives the projection.
+  const aram = summary.find((gate) => gate.key === 'aram')
+  assert.equal(aram.state, 'fail')
+  assert.deepEqual(aram.reasons, ['சான்று பொருந்தவில்லை'])
+  assert.equal(aram.score, 0.4)
+})
+
+test('an answer with no verdict projects to nothing', () => {
+  assert.equal(muppalSummary({ response_text: 'x' }), null)
+  assert.equal(muppalSummary(null), null)
+})
+
+test('the projection keeps the muppal-over-verdict precedence', () => {
+  const shipped = shippedVerdict()
+  const flat = { aram: { passed: false }, porul: { passed: false }, inbam: { passed: false } }
+
+  const states = Object.fromEntries(
+    muppalSummary({ muppal: shipped, verdict: flat }).map((gate) => [gate.key, gate.state]),
+  )
+
+  assert.deepEqual(states, { aram: 'pass', porul: 'pass', inbam: 'pass' })
 })
 
 test('the three gate names are the ones the harness composes', () => {
