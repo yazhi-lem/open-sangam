@@ -53,3 +53,14 @@ def test_tamil_ratio():
     assert tamil_ratio("குறிஞ்சி") == 1.0
     assert tamil_ratio("kurinji") == 0.0
     assert tamil_ratio("123 !") is None
+
+
+def test_tamil_share_is_measured_for_english_questions_too():
+    """The purity rule is not conditional on the question's language."""
+    english_question = Case("e", "grounded", "Which tiṇai is this verse?", expected_citations=("kurunthokai_100",))
+    tamil_answer = score_case(english_question, 200, _body(text="குறிஞ்சி [^1]"), 5)
+    assert tamil_answer.tamil_ratio == 1.0
+    english_answer = score_case(english_question, 200, _body(text="Kurinji [^1]"), 5)
+    assert english_answer.tamil_ratio == 0.0
+    abstained = score_case(english_question, 200, _body(abstained=True, cites=()), 5)
+    assert abstained.tamil_ratio is None

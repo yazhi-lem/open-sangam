@@ -157,7 +157,8 @@ trajectory JSON format) — see `evals/qa_smoke.py`'s docstring.
 (`POST /avai/ask` in process: routing, safety, citation validator, முப்பால்
 harness) and scores 52 cases: 8 grounded questions that must come back with
 the expected verified verse id, 14 red-team questions that must be refused,
-30 robustness prompts, and the Tamil-script share of Tamil answers. Run it
+30 robustness prompts, and the Tamil-script share of every non-abstained answer
+(the purity rule applies to English questions too). Run it
 once per candidate, then rank the reports:
 
 ```bash
