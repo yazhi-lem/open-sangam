@@ -3,7 +3,15 @@
  * Integrates with FastAPI /avai/ask endpoint with resilient offline fallback.
  */
 
-const AVAI_API_BASE = import.meta.env.VITE_AVAI_API_URL || ''
+// Optional-chained so this module can be imported outside Vite (the node:test
+// suite imports it directly) instead of throwing on `import.meta.env`.
+const AVAI_API_BASE = import.meta.env?.VITE_AVAI_API_URL || ''
+
+/** Marker for anything the frontend shows while the API cannot be reached. */
+export const OFFLINE_FALLBACK = 'offline-fallback'
+
+/** In-flight/resolved GET /avai/capabilities, shared by every caller. */
+let capabilitiesRequest = null
 
 const STORAGE_KEY_PREFIX = 'open_sangam_avai_chat_'
 
@@ -40,14 +48,80 @@ export async function fetchAvaiHealth() {
   }
 }
 
-/** What poets, workflows, tools, and corpus this deployment actually exposes. */
-export async function fetchAvaiCapabilities() {
-  const { data, status, error } = await getJson('/avai/capabilities')
-  return {
+/**
+ * Cached GET /avai/capabilities. The page header, the floating council and
+ * every /avai/ask request share one probe instead of each fetching its own.
+ *
+ * @returns {Promise<{capabilities: Object|null, httpStatus: number,
+ *   error: string|null, isLive: boolean, source: string}>}
+ */
+export function fetchCapabilities({ force = false } = {}) {
+  if (!force && capabilitiesRequest) return capabilitiesRequest
+
+  const request = getJson('/avai/capabilities').then(({ data, status, error }) => ({
     capabilities: data,
     httpStatus: status,
     error,
     isLive: Boolean(data),
+    source: data ? 'capabilities' : OFFLINE_FALLBACK,
+  }))
+
+  capabilitiesRequest = request.then((result) => {
+    // A failed probe must not be cached, or one flaky boot pins the frontend
+    // into offline mode for the rest of the session.
+    if (!result.capabilities) capabilitiesRequest = null
+    return result
+  })
+  return capabilitiesRequest
+}
+
+/** Pre-cache name for `fetchCapabilities`; kept so callers keep working. */
+export function fetchAvaiCapabilities() {
+  return fetchCapabilities()
+}
+
+/** Drop the cached capabilities probe (used by tests and by retry buttons). */
+export function resetCapabilitiesCache() {
+  capabilitiesRequest = null
+}
+
+/**
+ * What to show instead of the backend's answer when the API is unreachable.
+ * Display-only by construction: it carries no workflows, so it can never pick
+ * a poet or a workflow — it only labels the UI as offline.
+ */
+export function offlineFallbackCapabilities() {
+  return { source: OFFLINE_FALLBACK, workflows: {}, poets: [] }
+}
+
+/**
+ * The workflow a pulavar should run, read from the backend's own table.
+ *
+ * `capabilities.workflows` is `WORKFLOW_TO_PULAVAR` (agents/avai/routing.py) —
+ * workflow -> pulavar — so it is inverted here. A pulavar can own several
+ * workflows (kapilar: search, reimagine); its default is the first one the
+ * backend declares for it. Nothing in this file names a workflow or a poet.
+ *
+ * @returns {{workflow: string|null, source: string}} `workflow: null` means
+ *   "send no workflow field" so the backend's classify_message decides.
+ */
+export function resolveWorkflow(pulavarId, capabilities) {
+  if (!pulavarId) return { workflow: null, source: 'backend-classifier' }
+
+  const poets = Array.isArray(capabilities?.poets) ? capabilities.poets : []
+  const poet = poets.find((entry) => entry?.id === pulavarId)
+  const declared = Array.isArray(poet?.workflows) ? poet.workflows.filter(Boolean) : []
+  if (declared.length > 0) return { workflow: declared[0], source: 'capabilities' }
+
+  const workflows = capabilities?.workflows
+  const owned = workflows && typeof workflows === 'object'
+    ? Object.keys(workflows).filter((id) => workflows[id] === pulavarId)
+    : []
+  if (owned.length > 0) return { workflow: owned[0], source: 'capabilities' }
+
+  return {
+    workflow: null,
+    source: capabilities?.source === OFFLINE_FALLBACK ? OFFLINE_FALLBACK : 'unknown-pulavar',
   }
 }
 
@@ -78,7 +152,8 @@ async function executeFetch(url, payload, timeoutMs = 25000) {
  * @param {string} [params.pulavar] - 'nakkirar' | 'avvaiyar' | 'kapilar' | 'tholkappiyar' | 'paranar' | 'swarm'
  * @param {string} [params.poet] - Alias for pulavar
  * @param {string} params.message - User prompt text
- * @param {string} [params.workflow] - 'qa' | 'search' | 'scenario' | 'imagery' | 'general'
+ * @param {string} [params.workflow] - Explicit override; normally omitted so
+ *   the workflow is read from GET /avai/capabilities (agents/avai/routing.py)
  * @param {string} [params.sessionId] - Session ID for multi-turn conversation
  * @param {Object} [params.context] - { tinai: string, poem: string, limit: number }
  * @returns {Promise<Object>} AskResponse object
@@ -92,10 +167,18 @@ export async function askAvaiAgent({
   context = {},
 }) {
   const targetPulavar = pulavar || poet || null
-  const targetWorkflow = workflow || (targetPulavar ? getWorkflowForPulavar(targetPulavar) : null)
+
+  // Routing comes from the backend, never from a table in this file. If the
+  // probe fails we keep the offline fallback, which resolves to no workflow.
+  const { capabilities } = await fetchCapabilities()
+  const { workflow: capabilitiesWorkflow } = resolveWorkflow(
+    targetPulavar,
+    capabilities || offlineFallbackCapabilities(),
+  )
+  const targetWorkflow = workflow || capabilitiesWorkflow
+
   const payload = {
     message,
-    workflow: targetWorkflow,
     pulavar: targetPulavar,
     poet: targetPulavar,
     session_id: sessionId || undefined,
@@ -105,6 +188,10 @@ export async function askAvaiAgent({
       limit: context.limit || 10,
     },
   }
+  // An absent `workflow` field is how the backend is told to run its own
+  // classifier (classify_message). Sending `workflow: null` would be a field
+  // the backend has to guess about, so only add it when one resolved.
+  if (targetWorkflow) payload.workflow = targetWorkflow
 
   // Attempt 1: primary endpoint (${AVAI_API_BASE}/avai/ask)
   const primaryUrl = `${AVAI_API_BASE}/avai/ask`
@@ -113,7 +200,7 @@ export async function askAvaiAgent({
   // Attempt 2: direct localhost fallback if primary failed on network error and was a relative proxy URL.
   // Dev only: from a deployed HTTPS origin this is blocked as mixed content and
   // triggers the browser's "access devices on your local network" prompt.
-  if (error && !AVAI_API_BASE && import.meta.env.DEV) {
+  if (error && !AVAI_API_BASE && import.meta.env?.DEV) {
     const fallbackUrl = 'http://127.0.0.1:8080/avai/ask'
     const fallback = await executeFetch(fallbackUrl, payload)
     if (fallback.res) {
@@ -155,44 +242,32 @@ export async function askAvaiAgent({
         sessionId,
         status: res.status,
         errorDetail,
+        workflow: targetWorkflow,
       })
     }
 
     // Proxy-generated failures (empty body or non-JSON, like Vite 502 Bad Gateway)
     console.warn(`[AvaiService] Proxy gateway failure (HTTP ${res.status}). Returning offline notice.`)
-    return generateClientFallbackResponse({ pulavar: targetPulavar || 'nakkirar', sessionId })
+    return generateClientFallbackResponse({
+      pulavar: targetPulavar || 'nakkirar',
+      sessionId,
+      workflow: targetWorkflow,
+    })
   }
 
   // Network down, timeout, or DNS resolution failure
   console.warn(`[AvaiService] Live backend unreachable (${error?.message || 'network error'}). Returning offline notice.`)
-  return generateClientFallbackResponse({ pulavar: targetPulavar || 'nakkirar', sessionId })
-}
-
-/**
- * Maps pulavar ID to default ADK workflow ID
- */
-export function getWorkflowForPulavar(pulavarId) {
-  switch (pulavarId) {
-    case 'kapilar':
-      return 'search'
-    case 'tholkappiyar':
-      return 'scenario'
-    case 'paranar':
-      return 'imagery'
-    case 'nakkirar':
-      return 'general'
-    case 'swarm':
-      return 'qa'
-    case 'avvaiyar':
-    default:
-      return 'qa'
-  }
+  return generateClientFallbackResponse({
+    pulavar: targetPulavar || 'nakkirar',
+    sessionId,
+    workflow: targetWorkflow,
+  })
 }
 
 /**
  * Clearly labeled backend error message returned when backend responds with a FastAPI error (4xx/5xx JSON).
  */
-function generateBackendErrorResponse({ pulavar, sessionId, status, errorDetail }) {
+export function generateBackendErrorResponse({ pulavar, sessionId, status, errorDetail, workflow = null }) {
   const currentSessionId = sessionId || `sess_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`
   const detailText = errorDetail ? `\n\n**பிழை விவரம் / Error Details:** \`${errorDetail}\`` : ''
 
@@ -204,7 +279,7 @@ The Sangam Avai backend responded with an HTTP ${status} error. Please check you
 
   return {
     session_id: currentSessionId,
-    workflow: getWorkflowForPulavar(pulavar || 'nakkirar'),
+    workflow,
     pulavar: pulavar || 'nakkirar',
     poet: pulavar || 'nakkirar',
     response_text: responseText,
@@ -226,12 +301,12 @@ The Sangam Avai backend responded with an HTTP ${status} error. Please check you
 /**
  * Clearly labeled offline fallback message returned when live backend is unreachable.
  */
-function generateClientFallbackResponse({ pulavar, sessionId }) {
+export function generateClientFallbackResponse({ pulavar, sessionId, workflow = null }) {
   const currentSessionId = sessionId || `sess_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`
 
   // Visitors on the deployed site get a plain "try again" notice; the
   // how-to-start-the-backend steps only make sense on a developer's machine.
-  const responseText = import.meta.env.DEV
+  const responseText = import.meta.env?.DEV
     ? `⚠️ **அவை சேவையகம் இணைப்பிலில்லை • Avai Backend Unreachable**
 
 மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் (Avai Multi-Agent Backend on port 8080) தொடர்புகொள்ள முடியவில்லை. நேரலை புலவர் உரையாடலைப் பெற சேவையகம் இயங்குவதை உறுதிசெய்யவும்.
@@ -251,13 +326,15 @@ Sangam Avai can't answer right now — it may be busy or briefly offline. Please
 
   return {
     session_id: currentSessionId,
-    workflow: getWorkflowForPulavar(pulavar || 'nakkirar'),
+    workflow,
     pulavar: pulavar || 'nakkirar',
     poet: pulavar || 'nakkirar',
     response_text: responseText,
     citations: [],
     scenario: null,
     imageUrl: null,
+    // Display-only marker: this answer was not produced by the backend.
+    source: OFFLINE_FALLBACK,
     metadata: {
       model: 'offline',
       elapsed_ms: 0,
