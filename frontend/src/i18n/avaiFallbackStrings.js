@@ -18,8 +18,16 @@
  *     the Grantha letter ஸ and names the format rather than the action.
  *   - No English gloss *inside* the Tamil sentence. The English block under
  *     each notice stays: the notices are deliberately bilingual, so do not
- *     "purify" it away later.
+ *     "purify" it away later. Technical detail a developer needs — the port,
+ *     the service name — belongs in that English block or in `command`, never
+ *     in a Tamil sentence.
  * Command lines and file paths stay in Latin script: they are code, not prose.
+ *
+ * Who reads what: `poetsResting` is what a **deployed visitor** sees when the
+ * backend is down, and `backendError` is what they see when it refuses the
+ * request — both are production copy and need native review. Only
+ * `backendUnreachable` (with its how-to-start block) is developer-only: it
+ * renders under `import.meta.env.DEV`.
  *
  * Placeholders use `{name}` and are filled by `format()` below.
  */
@@ -36,9 +44,9 @@ export const AVAI_FALLBACK_STRINGS = {
   backendUnreachable: {
     title: '⚠️ **அவை சேவையகம் இணைப்பிலில்லை • Avai Backend Unreachable**',
     body:
-      'மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் (Avai Multi-Agent Backend on port 8080) தொடர்புகொள்ள முடியவில்லை. நேரலைப் புலவர் உரையாடலைப் பெற, சேவையகம் இயங்குவதை உறுதிசெய்யவும்.',
+      'மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் தொடர்புகொள்ள முடியவில்லை. நேரலைப் புலவர் உரையாடலைப் பெற, சேவையகம் இயங்குவதை உறுதிசெய்யவும்.',
     english:
-      'The Sangam Avai agent backend is currently unreachable. Live poet inference and multi-agent debate require the backend service to be running.',
+      'The Sangam Avai agent backend (the multi-agent service on port 8080) is currently unreachable. Live poet inference and multi-agent debate require the backend service to be running.',
     howToTitle: '**சேவையகத்தை இயக்கும் முறை / How to start the backend:**',
     step1: '1. `agents/` அடைவிலிருந்து சேவையகத்தை இயக்கவும்:',
     command: '   `python -m uvicorn avai.api.app:app --host 127.0.0.1 --port 8080`',

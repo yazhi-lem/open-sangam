@@ -108,3 +108,27 @@ test('the developer notice spells out how to start the backend', () => {
   assert.match(dev.step1Alternative, /start_open_sangam\.sh/)
   assert.ok(!GRANTHA.test(dev.step1Alternative))
 })
+
+test('the unreachable notice keeps its Tamil sentence free of English glosses', () => {
+  // The port and the service name belong in `english` / `command`, not inside
+  // the Tamil sentence the file's own header rule protects.
+  const { body } = AVAI_FALLBACK_STRINGS.backendUnreachable
+  assert.ok(!/[A-Za-z]/.test(body), `Tamil body carries Latin text: ${body}`)
+})
+
+test('the developer detail still says where the backend listens', () => {
+  const dev = AVAI_FALLBACK_STRINGS.backendUnreachable
+  assert.match(dev.english, /port 8080/)
+  assert.match(dev.command, /--port 8080/)
+  assert.match(dev.command, /uvicorn avai\.api\.app:app/)
+})
+
+test('the production notices are the ones a visitor can reach', () => {
+  // The header claims poetsResting and backendError are production copy and
+  // backendUnreachable is dev-only; the builders must agree with that.
+  const offline = generateClientFallbackResponse({ sessionId: 's' })
+  assert.match(offline.response_text, /புலவர்கள் இப்போது ஓய்வில் உள்ளனர்/)
+
+  const error = generateBackendErrorResponse({ sessionId: 's', status: 503, errorDetail: 'boom' })
+  assert.match(error.response_text, /சேவையகப் பிழை/)
+})
