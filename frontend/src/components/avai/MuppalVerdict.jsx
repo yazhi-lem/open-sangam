@@ -81,7 +81,15 @@ export default function MuppalVerdict({ verdict, className = '' }) {
               key={gate.key}
               data-gate={gate.key}
               data-state={gate.state}
+              // The score exists only in the tooltip otherwise, so a touch
+              // reader or a screen reader never hears it. Put it in the
+              // accessible name too; the visible text stays unchanged.
               title={gate.score === null ? stateLabel : `${stateLabel} · ${Math.round(gate.score * 100)}%`}
+              aria-label={
+                gate.score === null
+                  ? `${gate.ta} · ${stateLabel}`
+                  : `${gate.ta} · ${stateLabel} · ${Math.round(gate.score * 100)}%`
+              }
               className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-semibold ${STATE_STYLE[gate.state]}`}
             >
               <Icon size={10} aria-hidden="true" />
