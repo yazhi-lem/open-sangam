@@ -16,12 +16,14 @@ Usage:
 import argparse
 import json
 import re
+import sys
 import time
 from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
 
+from normalizer import corpus_write
 from scraper.registry import POEMS, POEM_BY_ID, TINAI_MAP
 
 BASE_URL = "http://www.sangathamizh.com"
@@ -203,10 +205,23 @@ def get_ainkurunooru_metadata(poem_num: int) -> tuple[str, str]:
     return "unknown", ""
 
 
-def scrape_poem(poem: dict, resume: bool = True) -> None:
+def scrape_poem(
+    poem: dict, resume: bool = True, allow_text_change: bool = False
+) -> list[str]:
+    """Scrape one poem into `raw/`, refusing to replace stored verse text.
+
+    Every page is fetched and buffered before a single file is written, because
+    the refusal has to be all-or-nothing: half a poem's `raw/` replaced is worse
+    than none of it. `normalized/` is the authority for what the corpus already
+    says, since `raw/` is disposable and the merge reads `normalized/` (#180).
+
+    Returns the text diffs the run was allowed to apply (empty on a clean run).
+    """
     poem_id = poem["id"]
     out_dir = DATA_BASE / poem_id / "raw"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    # Created only once the run is allowed to write: a refusal must leave no
+    # empty `raw/` behind, or "writes nothing" is not true.
+    norm_dir = DATA_BASE / poem_id / "normalized"
 
     print(f"\n{'='*60}")
     print(f"  {poem['title_en']} ({poem['title_ta']})")
@@ -216,11 +231,13 @@ def scrape_poem(poem: dict, resume: bool = True) -> None:
     links = get_sub_page_links(index_soup, poem)
     if not links:
         print(f"  ⚠ No sub-page links found — skipping")
-        return
+        return []
 
     print(f"  Found {len(links)} {'verses' if poem['collection'] == '8thokai' else 'sections'}")
 
     scrape_fn = scrape_8thokai_page if poem["collection"] == "8thokai" else scrape_10paddu_page
+    # (path, record) pairs, written only once the whole poem has been checked.
+    pending: list[tuple[Path, dict]] = []
 
     for num, url, label in links:
         if poem.get("grouped_page"):
@@ -277,9 +294,9 @@ def scrape_poem(poem: dict, resume: bool = True) -> None:
                     }
                     
                     out_file = out_dir / f"verse_{poem_num:0{poem['num_digits']}d}.json"
-                    out_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+                    pending.append((out_file, data))
                     scraped_count += 1
-                print(f"  [{num:02d}] ✓ (scraped {scraped_count} poems)")
+                print(f"  [{num:02d}] fetched {scraped_count} poem(s)")
             except Exception as exc:
                 print(f"  [{num:02d}] ✗ {exc}")
             time.sleep(0.7)
@@ -289,13 +306,28 @@ def scrape_poem(poem: dict, resume: bool = True) -> None:
                 continue
             try:
                 data = scrape_fn(num, url, label, poem)
-                out_file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-                print(f"  [{num:0{poem['num_digits']}d}] ✓")
+                pending.append((out_file, data))
+                print(f"  [{num:0{poem['num_digits']}d}] fetched")
             except Exception as exc:
                 print(f"  [{num:0{poem['num_digits']}d}] ✗ {exc}")
             time.sleep(0.7)
 
+    # Refuse before writing anything: a page that disagrees with the stored text
+    # may be a source defect, and the stored text may be the reviewed edition.
+    changes = corpus_write.check_text_changes(
+        norm_dir,
+        [record for _path, record in pending],
+        allow_text_change=allow_text_change,
+    )
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for path, data in pending:
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    for change in changes:
+        print(f"  ! applied an allowed text change:\n{change}")
     print(f"  Done → {out_dir}")
+    return changes
 
 
 # ── CLI ──────────────────────────────────────────────────────────────────────
@@ -310,8 +342,17 @@ def main_from_cli(args) -> int:
         print(f"Error: Unknown poem '{args.poem}'. Available: {', '.join(POEM_BY_ID)}")
         return 2
 
+    allow_text_change = getattr(args, "allow_text_change", False)
     for poem in targets:
-        scrape_poem(poem, resume=not args.no_resume)
+        try:
+            scrape_poem(
+                poem,
+                resume=not args.no_resume,
+                allow_text_change=allow_text_change,
+            )
+        except corpus_write.CorpusWriteError as exc:
+            print(f"\n✗ {poem['id']}: {exc}", file=sys.stderr)
+            return 2
 
     print("\nAll done.")
     return 0
@@ -326,6 +367,11 @@ def main() -> None:
     parser.add_argument(
         "--no-resume", action="store_true",
         help="Re-scrape even if raw files already exist"
+    )
+    parser.add_argument(
+        "--allow-text-change", action="store_true",
+        help=("apply a scrape whose verse text differs from the stored records; "
+              "without it the run refuses, prints the diff and writes nothing")
     )
     args = parser.parse_args()
     raise SystemExit(main_from_cli(args))

@@ -19,7 +19,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "மலையும் மலை சார்ந்த இடமும்"
+     "quote": "மலையும் மலை சார்ந்த இடமும்",
+     "quote_scope": "value",
+     "covers": [
+      "nilam"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -30,7 +34,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "குளிர்காலம்"
+     "quote": "குளிர்காலம்",
+     "quote_scope": "value",
+     "covers": [
+      "perumpozhudhu"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -41,7 +49,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "முன்பனிக்காலம்"
+     "quote": "முன்பனிக்காலம்",
+     "quote_scope": "value",
+     "covers": [
+      "perumpozhudhu"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -52,9 +64,74 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "யாமம்"
+     "quote": "யாமம்",
+     "quote_scope": "value",
+     "covers": [
+      "sirupozhudhu"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s5",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "மாயோன் மேய காடு உறை உலகமும் / சேயோன் மேய மை வரை உலகமும் / வேந்தன் மேய தீம் புனல் உலகமும் / வருணன் மேய பெரு மணல் உலகமும் / முல்லை குறிஞ்சி மருதம் நெய்தல் எனச் / சொல்லிய முறையான் சொல்லவும் படுமே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "5",
+     "quote_scope": "sutra",
+     "covers": [
+      "nilam"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 5 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s7",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "குறிஞ்சி, / கூதிர் யாமம் என்மனார் புலவர்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "7",
+     "quote_scope": "sutra",
+     "covers": [
+      "perumpozhudhu",
+      "sirupozhudhu"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 7 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s8",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "பனி எதிர் பருவமும் உரித்து என மொழிப.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "8",
+     "quote_scope": "sutra",
+     "covers": [
+      "perumpozhudhu"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 8 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [],
+    "questions": [
+     {
+      "value": "nilam",
+      "question": "Sutra 5 words the kurinji land as 'சேயோன் மேய மை வரை உலகம்'; the value above is the secondary source's phrasing. Is it the intended paraphrase?"
+     }
+    ]
+   }
   },
   "karupporul": {
    "deity": [
@@ -112,9 +189,65 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன."
+     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன.",
+     "quote_scope": "section",
+     "covers": []
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s20",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "தெய்வம் உணாவே மா மரம் புள் பறை / செய்தி யாழின் பகுதியொடு தொகைஇ / அவ் வகை பிறவும் கரு என மொழிப.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "20",
+     "quote_scope": "sutra",
+     "covers": [
+      "deity",
+      "food",
+      "tree",
+      "bird",
+      "drum",
+      "yazh"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 20 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s21",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "எந் நில மருங்கின் பூவும் புள்ளும் / அந் நிலம் பொழுதொடு வாரா ஆயினும் / வந்த நிலத்தின் பயத்த ஆகும்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "21",
+     "quote_scope": "sutra",
+     "covers": [
+      "flower",
+      "bird"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 21 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [
+     {
+      "value": "karupporul.*",
+      "reason": "Tolkappiyam 20 names the categories (தெய்வம், உணா, மா மரம், புள், பறை, செய்தி, யாழின் பகுதி, பிறவும்) but not the items listed under them here (முருகன், வேங்கை, கிளி…). The 13-category split and every specific item still rest on the section-level secondary source, so there is no per-value primary quote yet for people, village, water, animal, pan and work (flower and bird are covered by sutra 21)."
+     }
+    ],
+    "questions": [
+     {
+      "value": "karupporul.*",
+      "question": "Does this 13-category split come from a named commentary (நம்பியகப்பொருள், இலக்கணவிளக்கம்) or from the secondary source's own summary? Sutra 20 names six categories plus 'பிறவும்'."
+     }
+    ]
+   }
   },
   "uripporul": {
    "ta": "புணர்தலும் புணர்தல் நிமித்தமும்",
@@ -128,9 +261,34 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "புணர்தலும் புணர்தல் நிமித்தமும்"
+     "quote": "புணர்தலும் புணர்தல் நிமித்தமும்",
+     "quote_scope": "value",
+     "covers": [
+      "ta"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s16",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "புணர்தல் பிரிதல் இருத்தல் இரங்கல் / ஊடல் அவற்றின் நிமித்தம் என்றிவை / தேரும் காலை திணைக்கு உரிப்பொருளே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "16",
+     "quote_scope": "sutra",
+     "covers": [
+      "ta"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 16 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [],
+    "questions": []
+   }
   }
  },
  "mullai": {
@@ -152,7 +310,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "காடும் காடு சார்ந்த இடமும்"
+     "quote": "காடும் காடு சார்ந்த இடமும்",
+     "quote_scope": "value",
+     "covers": [
+      "nilam"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -163,7 +325,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "கார்காலம்"
+     "quote": "கார்காலம்",
+     "quote_scope": "value",
+     "covers": [
+      "perumpozhudhu"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -174,9 +340,57 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "மாலை"
+     "quote": "மாலை",
+     "quote_scope": "value",
+     "covers": [
+      "sirupozhudhu"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s5",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "மாயோன் மேய காடு உறை உலகமும் / சேயோன் மேய மை வரை உலகமும் / வேந்தன் மேய தீம் புனல் உலகமும் / வருணன் மேய பெரு மணல் உலகமும் / முல்லை குறிஞ்சி மருதம் நெய்தல் எனச் / சொல்லிய முறையான் சொல்லவும் படுமே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "5",
+     "quote_scope": "sutra",
+     "covers": [
+      "nilam"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 5 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s6",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "காரும் மாலையும் முல்லை.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "6",
+     "quote_scope": "sutra",
+     "covers": [
+      "perumpozhudhu",
+      "sirupozhudhu"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 6 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [],
+    "questions": [
+     {
+      "value": "nilam",
+      "question": "Sutra 5 words the mullai land as 'மாயோன் மேய காடு உறை உலகம்'; the value above is the secondary source's phrasing."
+     }
+    ]
+   }
   },
   "karupporul": {
    "deity": [
@@ -236,9 +450,65 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன."
+     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன.",
+     "quote_scope": "section",
+     "covers": []
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s20",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "தெய்வம் உணாவே மா மரம் புள் பறை / செய்தி யாழின் பகுதியொடு தொகைஇ / அவ் வகை பிறவும் கரு என மொழிப.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "20",
+     "quote_scope": "sutra",
+     "covers": [
+      "deity",
+      "food",
+      "tree",
+      "bird",
+      "drum",
+      "yazh"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 20 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s21",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "எந் நில மருங்கின் பூவும் புள்ளும் / அந் நிலம் பொழுதொடு வாரா ஆயினும் / வந்த நிலத்தின் பயத்த ஆகும்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "21",
+     "quote_scope": "sutra",
+     "covers": [
+      "flower",
+      "bird"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 21 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [
+     {
+      "value": "karupporul.*",
+      "reason": "Tolkappiyam 20 names the categories (தெய்வம், உணா, மா மரம், புள், பறை, செய்தி, யாழின் பகுதி, பிறவும்) but not the items listed under them here (முருகன், வேங்கை, கிளி…). The 13-category split and every specific item still rest on the section-level secondary source, so there is no per-value primary quote yet for people, village, water, animal, pan and work (flower and bird are covered by sutra 21)."
+     }
+    ],
+    "questions": [
+     {
+      "value": "karupporul.*",
+      "question": "Does this 13-category split come from a named commentary (நம்பியகப்பொருள், இலக்கணவிளக்கம்) or from the secondary source's own summary? Sutra 20 names six categories plus 'பிறவும்'."
+     }
+    ]
+   }
   },
   "uripporul": {
    "ta": "இருத்தலும் இருத்தல் நிமித்தமும்",
@@ -252,9 +522,34 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "இருத்தலும் இருத்தல் நிமித்தமும்"
+     "quote": "இருத்தலும் இருத்தல் நிமித்தமும்",
+     "quote_scope": "value",
+     "covers": [
+      "ta"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s16",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "புணர்தல் பிரிதல் இருத்தல் இரங்கல் / ஊடல் அவற்றின் நிமித்தம் என்றிவை / தேரும் காலை திணைக்கு உரிப்பொருளே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "16",
+     "quote_scope": "sutra",
+     "covers": [
+      "ta"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 16 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [],
+    "questions": []
+   }
   }
  },
  "marutam": {
@@ -281,7 +576,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "வயலும் வயல் சார்ந்த இடமும்"
+     "quote": "வயலும் வயல் சார்ந்த இடமும்",
+     "quote_scope": "value",
+     "covers": [
+      "nilam"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -292,7 +591,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "ஆறு பெரும்பொழுதுகள்"
+     "quote": "ஆறு பெரும்பொழுதுகள்",
+     "quote_scope": "section",
+     "covers": [
+      "perumpozhudhu"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -303,9 +606,61 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "வைகறை"
+     "quote": "வைகறை",
+     "quote_scope": "value",
+     "covers": [
+      "sirupozhudhu"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s5",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "மாயோன் மேய காடு உறை உலகமும் / சேயோன் மேய மை வரை உலகமும் / வேந்தன் மேய தீம் புனல் உலகமும் / வருணன் மேய பெரு மணல் உலகமும் / முல்லை குறிஞ்சி மருதம் நெய்தல் எனச் / சொல்லிய முறையான் சொல்லவும் படுமே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "5",
+     "quote_scope": "sutra",
+     "covers": [
+      "nilam"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 5 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s9",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "வைகறை விடியல் மருதம்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "9",
+     "quote_scope": "sutra",
+     "covers": [
+      "sirupozhudhu"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 9 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [
+     {
+      "value": "perumpozhudhu",
+      "reason": "Sutras 9-12 assign வைகறை (marutam), எற்பாடு (neytal), நண்பகல் with வேனில், and பின்பனி to the middle tiṇai; they do not give marutam all six seasons. The six-season list comes from the secondary source."
+     }
+    ],
+    "questions": [
+     {
+      "value": "nilam",
+      "question": "Sutra 5 words the marutam land as 'வேந்தன் மேய தீம் புனல் உலகம்'; the value above is the secondary source's phrasing."
+     }
+    ]
+   }
   },
   "karupporul": {
    "deity": [
@@ -365,9 +720,65 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன."
+     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன.",
+     "quote_scope": "section",
+     "covers": []
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s20",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "தெய்வம் உணாவே மா மரம் புள் பறை / செய்தி யாழின் பகுதியொடு தொகைஇ / அவ் வகை பிறவும் கரு என மொழிப.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "20",
+     "quote_scope": "sutra",
+     "covers": [
+      "deity",
+      "food",
+      "tree",
+      "bird",
+      "drum",
+      "yazh"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 20 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s21",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "எந் நில மருங்கின் பூவும் புள்ளும் / அந் நிலம் பொழுதொடு வாரா ஆயினும் / வந்த நிலத்தின் பயத்த ஆகும்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "21",
+     "quote_scope": "sutra",
+     "covers": [
+      "flower",
+      "bird"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 21 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [
+     {
+      "value": "karupporul.*",
+      "reason": "Tolkappiyam 20 names the categories (தெய்வம், உணா, மா மரம், புள், பறை, செய்தி, யாழின் பகுதி, பிறவும்) but not the items listed under them here (முருகன், வேங்கை, கிளி…). The 13-category split and every specific item still rest on the section-level secondary source, so there is no per-value primary quote yet for people, village, water, animal, pan and work (flower and bird are covered by sutra 21)."
+     }
+    ],
+    "questions": [
+     {
+      "value": "karupporul.*",
+      "question": "Does this 13-category split come from a named commentary (நம்பியகப்பொருள், இலக்கணவிளக்கம்) or from the secondary source's own summary? Sutra 20 names six categories plus 'பிறவும்'."
+     }
+    ]
+   }
   },
   "uripporul": {
    "ta": "ஊடலும் ஊடல் நிமித்தமும்",
@@ -381,9 +792,34 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "ஊடலும் ஊடல் நிமித்தமும்"
+     "quote": "ஊடலும் ஊடல் நிமித்தமும்",
+     "quote_scope": "value",
+     "covers": [
+      "ta"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s16",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "புணர்தல் பிரிதல் இருத்தல் இரங்கல் / ஊடல் அவற்றின் நிமித்தம் என்றிவை / தேரும் காலை திணைக்கு உரிப்பொருளே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "16",
+     "quote_scope": "sutra",
+     "covers": [
+      "ta"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 16 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [],
+    "questions": []
+   }
   }
  },
  "neytal": {
@@ -410,7 +846,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "கடலும் கடல் சார்ந்த இடமும்"
+     "quote": "கடலும் கடல் சார்ந்த இடமும்",
+     "quote_scope": "value",
+     "covers": [
+      "nilam"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -421,7 +861,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "ஆறு பெரும்பொழுதுகள்"
+     "quote": "ஆறு பெரும்பொழுதுகள்",
+     "quote_scope": "section",
+     "covers": [
+      "perumpozhudhu"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -432,9 +876,61 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "எற்பாடு"
+     "quote": "எற்பாடு",
+     "quote_scope": "value",
+     "covers": [
+      "sirupozhudhu"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s5",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "மாயோன் மேய காடு உறை உலகமும் / சேயோன் மேய மை வரை உலகமும் / வேந்தன் மேய தீம் புனல் உலகமும் / வருணன் மேய பெரு மணல் உலகமும் / முல்லை குறிஞ்சி மருதம் நெய்தல் எனச் / சொல்லிய முறையான் சொல்லவும் படுமே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "5",
+     "quote_scope": "sutra",
+     "covers": [
+      "nilam"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 5 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s10",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "எற்பாடு, / நெய்தல் ஆதல் மெய் பெறத் தோன்றும்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "10",
+     "quote_scope": "sutra",
+     "covers": [
+      "sirupozhudhu"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 10 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [
+     {
+      "value": "perumpozhudhu",
+      "reason": "As with marutam: sutras 9-12 do not give neytal all six seasons. The list comes from the secondary source."
+     }
+    ],
+    "questions": [
+     {
+      "value": "nilam",
+      "question": "Sutra 5 words the neytal land as 'வருணன் மேய பெரு மணல் உலகம்'; the value above is the secondary source's phrasing."
+     }
+    ]
+   }
   },
   "karupporul": {
    "deity": [
@@ -495,9 +991,65 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன."
+     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன.",
+     "quote_scope": "section",
+     "covers": []
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s20",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "தெய்வம் உணாவே மா மரம் புள் பறை / செய்தி யாழின் பகுதியொடு தொகைஇ / அவ் வகை பிறவும் கரு என மொழிப.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "20",
+     "quote_scope": "sutra",
+     "covers": [
+      "deity",
+      "food",
+      "tree",
+      "bird",
+      "drum",
+      "yazh"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 20 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s21",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "எந் நில மருங்கின் பூவும் புள்ளும் / அந் நிலம் பொழுதொடு வாரா ஆயினும் / வந்த நிலத்தின் பயத்த ஆகும்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "21",
+     "quote_scope": "sutra",
+     "covers": [
+      "flower",
+      "bird"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 21 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [
+     {
+      "value": "karupporul.*",
+      "reason": "Tolkappiyam 20 names the categories (தெய்வம், உணா, மா மரம், புள், பறை, செய்தி, யாழின் பகுதி, பிறவும்) but not the items listed under them here (முருகன், வேங்கை, கிளி…). The 13-category split and every specific item still rest on the section-level secondary source, so there is no per-value primary quote yet for people, village, water, animal, pan and work (flower and bird are covered by sutra 21)."
+     }
+    ],
+    "questions": [
+     {
+      "value": "karupporul.*",
+      "question": "Does this 13-category split come from a named commentary (நம்பியகப்பொருள், இலக்கணவிளக்கம்) or from the secondary source's own summary? Sutra 20 names six categories plus 'பிறவும்'."
+     }
+    ]
+   }
   },
   "uripporul": {
    "ta": "இரங்கலும் இரங்கல் நிமித்தமும்",
@@ -511,9 +1063,34 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "இரங்கலும் இரங்கல் நிமித்தமும்"
+     "quote": "இரங்கலும் இரங்கல் நிமித்தமும்",
+     "quote_scope": "value",
+     "covers": [
+      "ta"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s16",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "புணர்தல் பிரிதல் இருத்தல் இரங்கல் / ஊடல் அவற்றின் நிமித்தம் என்றிவை / தேரும் காலை திணைக்கு உரிப்பொருளே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "16",
+     "quote_scope": "sutra",
+     "covers": [
+      "ta"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 16 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [],
+    "questions": []
+   }
   }
  },
  "palai": {
@@ -537,7 +1114,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "குறிஞ்சியும் முல்லையும் தம் இயல்பில் இருந்து மாறிய நிலை"
+     "quote": "குறிஞ்சியும் முல்லையும் தம் இயல்பில் இருந்து மாறிய நிலை",
+     "quote_scope": "value",
+     "covers": [
+      "nilam"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -548,7 +1129,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "இளவேனிற்காலம்"
+     "quote": "இளவேனிற்காலம்",
+     "quote_scope": "value",
+     "covers": [
+      "perumpozhudhu"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -559,7 +1144,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "முதுவேனிற்காலம்"
+     "quote": "முதுவேனிற்காலம்",
+     "quote_scope": "value",
+     "covers": [
+      "perumpozhudhu"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -570,7 +1159,11 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "பின்பனிக்காலம்"
+     "quote": "பின்பனிக்காலம்",
+     "quote_scope": "value",
+     "covers": [
+      "perumpozhudhu"
+     ]
     },
     {
      "source_id": "arangameena_2021_03_07",
@@ -581,9 +1174,50 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "நண்பகல்"
+     "quote": "நண்பகல்",
+     "quote_scope": "value",
+     "covers": [
+      "sirupozhudhu"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s13",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "இரு வகைப் பிரிவும் நிலை பெறத் தோன்றலும் / உரியது ஆகும் என்மனார் புலவர்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "13",
+     "quote_scope": "sutra",
+     "covers": [],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 13 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [
+     {
+      "value": "nilam",
+      "reason": "In this chapter Tolkappiyam does not give பாலை a land of its own: sutra 13 says both kinds of separation may arise in any land. The value above describes a transformation of kurinji/mullai, which needs a later grammar work to cite."
+     },
+     {
+      "value": "perumpozhudhu",
+      "reason": "No season is assigned to பாலை in sutras 4-13; the list comes from the secondary source."
+     },
+     {
+      "value": "sirupozhudhu",
+      "reason": "No time of day is assigned to பாலை in sutras 4-13; the list comes from the secondary source."
+     }
+    ],
+    "questions": [
+     {
+      "value": "nilam",
+      "question": "Which text defines பாலை as 'தம் இயல்பில் இருந்து மாறிய நிலை'? Sutra 13 is about separation arising anywhere, not about a changed landscape."
+     }
+    ]
+   }
   },
   "karupporul": {
    "deity": [
@@ -644,9 +1278,65 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன."
+     "quote": "ஒவ்வொரு நிலத்தையும் சார்ந்து - அங்கு வாழும் உயிரினங்கள், பொருள்கள் யாவும் கருப்பொருள்கள் எனப்பட்டன.",
+     "quote_scope": "section",
+     "covers": []
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s20",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "தெய்வம் உணாவே மா மரம் புள் பறை / செய்தி யாழின் பகுதியொடு தொகைஇ / அவ் வகை பிறவும் கரு என மொழிப.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "20",
+     "quote_scope": "sutra",
+     "covers": [
+      "deity",
+      "food",
+      "tree",
+      "bird",
+      "drum",
+      "yazh"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 20 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s21",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "எந் நில மருங்கின் பூவும் புள்ளும் / அந் நிலம் பொழுதொடு வாரா ஆயினும் / வந்த நிலத்தின் பயத்த ஆகும்.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "21",
+     "quote_scope": "sutra",
+     "covers": [
+      "flower",
+      "bird"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 21 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [
+     {
+      "value": "karupporul.*",
+      "reason": "Tolkappiyam 20 names the categories (தெய்வம், உணா, மா மரம், புள், பறை, செய்தி, யாழின் பகுதி, பிறவும்) but not the items listed under them here (முருகன், வேங்கை, கிளி…). The 13-category split and every specific item still rest on the section-level secondary source, so there is no per-value primary quote yet for people, village, water, animal, pan and work (flower and bird are covered by sutra 21)."
+     }
+    ],
+    "questions": [
+     {
+      "value": "karupporul.*",
+      "question": "Does this 13-category split come from a named commentary (நம்பியகப்பொருள், இலக்கணவிளக்கம்) or from the secondary source's own summary? Sutra 20 names six categories plus 'பிறவும்'."
+     }
+    ]
+   }
   },
   "uripporul": {
    "ta": "பிரிதலும் பிரிதல் நிமித்தமும்",
@@ -660,9 +1350,34 @@
      "transcription_checked": true,
      "source_reviewed": false,
      "verification_note": "Transcribed from the supplied source; not yet checked against a Tolkappiyam edition.",
-     "quote": "பிரிதலும் பிரிதல் நிமித்தமும்"
+     "quote": "பிரிதலும் பிரிதல் நிமித்தமும்",
+     "quote_scope": "value",
+     "covers": [
+      "ta"
+     ]
+    },
+    {
+     "source_id": "tolkappiyam_akattinaiyiyal_s16",
+     "title": "தொல்காப்பியம் — பொருளதிகாரம், அகத்திணையியல்",
+     "url": "https://ta.wikisource.org/?curid=1377",
+     "quote": "புணர்தல் பிரிதல் இருத்தல் இரங்கல் / ஊடல் அவற்றின் நிமித்தம் என்றிவை / தேரும் காலை திணைக்கு உரிப்பொருளே.",
+     "retrieved": "2026-12-08",
+     "source_type": "primary_text_transcription",
+     "edition": "ta.wikisource.org transcription of தொல்காப்பியம் பொருளதிகாரம் அகத்திணையியல், pageid 1377, revision 1394119 (2021-09-19); the page names no printed edition",
+     "sutra": "16",
+     "quote_scope": "sutra",
+     "covers": [
+      "ta"
+     ],
+     "transcription_checked": true,
+     "source_reviewed": false,
+     "verification_note": "Exact text of sutra 16 as transcribed on the cited page. Not yet checked against a printed Tolkappiyam edition; no Tamil reviewer sign-off."
     }
-   ]
+   ],
+   "review": {
+    "gaps": [],
+    "questions": []
+   }
   }
  }
 }

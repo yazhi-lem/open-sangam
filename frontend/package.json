@@ -10,7 +10,7 @@
     "prebuild": "node scripts/build-articles.mjs",
     "build": "vite build",
     "lint": "eslint . && node scripts/check-tamil-tracking.mjs",
-    "test": "node --test src/data/*.test.js",
+    "test": "node --test \"src/**/*.test.js\"",
     "preview": "vite preview"
   },
   "dependencies": {

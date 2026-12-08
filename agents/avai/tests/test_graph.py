@@ -1,13 +1,29 @@
+import json
+from pathlib import Path
+
 from avai.tools.graph import query_knowledge_graph
+
+# The expected counts come from the shipped graph, not from a literal: hardcoding
+# 279/1358 made every legitimate graph rebuild a test edit (#180), and a stale
+# meta block is the thing worth catching, not a number someone forgot to bump.
+GRAPH_FILE = Path(__file__).resolve().parents[3] / "data" / "knowledge" / "graph.json"
+
+
+def shipped_graph() -> dict:
+    return json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
 
 
 def test_query_with_no_args_returns_meta():
-    # Snapshot of data/knowledge/graph.json (39 poem nodes: 18 Sangam works,
-    # 18 Pathinenkilkkanakku, 3 epics harvested from Tamil Wikisource).
-    # Regenerating the graph means updating these two numbers with it.
+    graph = shipped_graph()
     meta = query_knowledge_graph()
-    assert meta["nodes"] == 279
-    assert meta["edges"] == 1358
+
+    # The tool must surface the file's own meta block...
+    assert meta == graph["meta"]
+    # ...and that meta must describe the graph it ships with, or readers of the
+    # meta (health endpoints, the manifest) are told the wrong size.
+    assert meta["nodes"] == len(graph["nodes"])
+    assert meta["edges"] == len(graph["edges"])
+    assert meta["nodes"] > 0 and meta["edges"] > 0
 
 
 def test_query_by_node_id():

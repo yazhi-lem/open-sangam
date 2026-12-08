@@ -571,37 +571,43 @@ def test_compare_flags_conventions_vanishing(corpus):
 
 
 # --------------------------------------------------------------------------- #
-# Per-poem content changes are warnings, not failures — unless verses are lost
+# Verse text: a same-count edit is a hard failure. Any other per-poem content
+# change stays a warning — unless verses are lost.
 # --------------------------------------------------------------------------- #
 
 
-def test_content_change_with_same_verse_count_is_a_warning_not_a_failure(corpus, tmp_path, capsys):
+def test_a_verse_text_change_with_holding_counts_is_a_hard_failure(corpus, tmp_path, capsys):
+    """The #180 regression: same poem, same verse count, different words.
+
+    This used to be a warning, which is exactly how a re-scrape replaced four
+    mullaippattu verses and exited 0. Counts cannot see it; the text hash can.
+    """
     before = manifest_for(corpus)
 
-    # Same three verses in natrinai, one verse text edited.
     path = corpus["texts"] / "natrinai" / "natrinai.json"
     records = json.loads(path.read_text(encoding="utf-8"))
     records[0]["sangamTamil"] = "திருத்திய வரி"
     path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
 
     after = manifest_for(corpus)
-    assert m.compare_manifests(before, after) == []
-    warnings = m.manifest_warnings(before, after)
-    assert len(warnings) == 1
-    assert "natrinai" in warnings[0] and "3 -> 3" in warnings[0]
+    problems = m.compare_manifests(before, after)
+    assert any("natrinai" in p and "verse text changed" in p for p in problems)
+    # One cause, one report: no soft warning for the same poem on top.
+    assert m.manifest_warnings(before, after) == []
 
     before_path = tmp_path / "before.json"
     after_path = tmp_path / "after.json"
     m.write_manifest(before, before_path)
     m.write_manifest(after, after_path)
 
-    assert m.main(["--compare", str(before_path), str(after_path)]) == 0
+    assert m.main(["--compare", str(before_path), str(after_path)]) == 1
     out = capsys.readouterr().out
-    assert "WARNING: poem 'natrinai' content changed" in out
-    assert "OK: no regression" in out
+    assert "REGRESSION" in out and "verse text changed" in out
+    assert "regenerate data/pipeline/manifest.json" in out
 
 
 def test_content_change_with_growing_verse_count_is_a_warning(corpus):
+    """Growth changes the text hash by definition, so it must not hard-fail."""
     before = manifest_for(corpus)
     write_poem(
         corpus["texts"],
@@ -724,8 +730,14 @@ def write_annotations(path, records: int = 1, **counts: int) -> None:
                     }
                     word[field] = "annotated"
                     words.append(word)
+        # The line text stays the verse text: `lines` is derived from
+        # `sangamTamil` by the normalizer, so a fixture where the two disagree
+        # would be a record the pipeline cannot produce (and would read as a
+        # verse-text change to the manifest).
         record["lines"] = (
-            [{"lineNumber": 1, "text": "சொல்", "words": words}] if words else []
+            [{"lineNumber": 1, "text": record.get("sangamTamil") or "", "words": words}]
+            if words
+            else []
         )
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
@@ -914,3 +926,104 @@ def test_manifest_counts_parked_annotations_as_present(corpus):
 
     assert after["annotationsPerPoem"]["natrinai"]["etymology"] == 2
     assert m.compare_manifests(before, after) == []
+
+
+# --------------------------------------------------------------------------- #
+# Per-poem verse text (#180)
+# --------------------------------------------------------------------------- #
+
+
+def write_poem_texts(texts, poem, texts_by_id):
+    poem_dir = texts / poem
+    poem_dir.mkdir(parents=True, exist_ok=True)
+    records = [
+        {
+            "id": record_id,
+            "poem": poem,
+            "number": index,
+            "sangamTamil": text,
+            "verified": False,
+            "lines": [{"lineNumber": 1, "text": line, "words": []} for line in text.splitlines()],
+        }
+        for index, (record_id, text) in enumerate(sorted(texts_by_id.items()), start=1)
+    ]
+    path = poem_dir / f"{poem}.json"
+    path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def test_verse_text_hash_is_order_insensitive(tmp_path):
+    a = tmp_path / "a"
+    b = tmp_path / "b"
+    write_poem_texts(a, "p", {"p_01": "one", "p_02": "two"})
+    write_poem_texts(b, "p", {"p_01": "one", "p_02": "two"})
+
+    assert m.build_manifest(a, tmp_path)["verseTextSha256PerPoem"] == (
+        m.build_manifest(b, tmp_path)["verseTextSha256PerPoem"]
+    )
+
+
+def test_verse_text_hash_changes_when_a_verse_rewritten(tmp_path):
+    before_dir = tmp_path / "before"
+    after_dir = tmp_path / "after"
+    write_poem_texts(before_dir, "p", {"p_01": "one", "p_02": "two"})
+    write_poem_texts(after_dir, "p", {"p_01": "one", "p_02": "TWO"})
+
+    before = m.build_manifest(before_dir, tmp_path)
+    after = m.build_manifest(after_dir, tmp_path)
+
+    assert before["versesPerPoem"] == after["versesPerPoem"]  # counts hold
+    assert before["verseTextSha256PerPoem"] != after["verseTextSha256PerPoem"]
+
+
+def test_a_text_change_with_holding_counts_is_a_hard_failure(tmp_path):
+    before_dir = tmp_path / "before"
+    after_dir = tmp_path / "after"
+    write_poem_texts(before_dir, "p", {"p_01": "one", "p_02": "two"})
+    write_poem_texts(after_dir, "p", {"p_01": "one", "p_02": "TWO"})
+
+    before = m.build_manifest(before_dir, tmp_path)
+    after = m.build_manifest(after_dir, tmp_path)
+
+    problems = m.compare_manifests(before, after)
+    assert any("verse text" in problem for problem in problems)
+    # The same cause must not also be reported as a soft warning.
+    assert not any("content changed" in warning for warning in m.manifest_warnings(before, after))
+
+
+def test_a_metadata_only_change_is_still_only_a_warning(tmp_path):
+    """An added annotation is editorial work, not a text change: keep it soft."""
+    before_dir = tmp_path / "before"
+    after_dir = tmp_path / "after"
+    write_poem_texts(before_dir, "p", {"p_01": "one"})
+    write_poem_texts(after_dir, "p", {"p_01": "one"})
+
+    # Same text, but the stored file differs (an annotation run touched it).
+    path = after_dir / "p" / "p.json"
+    records = json.loads(path.read_text(encoding="utf-8"))
+    records[0]["lines"][0]["words"] = [{"form": "one", "root": "r", "gloss": None}]
+    path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+
+    before = m.build_manifest(before_dir, tmp_path)
+    after = m.build_manifest(after_dir, tmp_path)
+
+    assert m.compare_manifests(before, after) == []
+    assert any("content changed" in warning for warning in m.manifest_warnings(before, after))
+
+
+def test_an_old_baseline_without_the_text_hash_is_unknown_not_a_regression(tmp_path):
+    """A baseline written before this field existed must still compare cleanly."""
+    texts = tmp_path / "texts"
+    write_poem_texts(texts, "p", {"p_01": "one"})
+    after = m.build_manifest(texts, tmp_path)
+
+    before = {k: v for k, v in after.items() if k != "verseTextSha256PerPoem"}
+
+    assert m.compare_manifests(before, after) == []
+    assert m.manifest_warnings(before, after) == []
+
+
+def test_the_committed_baseline_carries_the_text_hash():
+    baseline = json.loads(m.DEFAULT_OUT.read_text(encoding="utf-8"))
+    assert baseline["verseTextSha256PerPoem"]
+    assert set(baseline["verseTextSha256PerPoem"]) == set(baseline["versesPerPoem"])

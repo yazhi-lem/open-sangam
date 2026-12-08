@@ -21,7 +21,9 @@ Key environment variables include:
 
 *   `VITE_AVAI_API_URL`: The base URL for the `avai/agents` backend (e.g., `http://localhost:8080`). This is crucial for connecting the frontend chat interface to the AI Pulavar agents.
 *   `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, etc.: Firebase configuration details.
-*   `VITE_GEMINI_API_KEY`: API key for direct Gemini AI calls (if any, beyond the `avai/agents` service).
+*   Never put a model or service key in a `VITE_*` variable: Vite inlines
+    every one into the public bundle. Model calls go through `avai/agents`
+    (or the Firebase Functions proxy); only its URL belongs here.
 
 Example `.env.local` file content:
 
@@ -33,7 +35,6 @@ VITE_FIREBASE_PROJECT_ID="YOUR_FIREBASE_PROJECT_ID"
 VITE_FIREBASE_STORAGE_BUCKET="YOUR_FIREBASE_STORAGE_BUCKET"
 VITE_FIREBASE_MESSAGING_SENDER_ID="YOUR_FIREBASE_MESSAGING_SENDER_ID"
 VITE_FIREBASE_APP_ID="YOUR_FIREBASE_APP_ID"
-VITE_GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 ```
 
 Ensure your `avai/agents` backend is running and accessible at the configured `VITE_AVAI_API_URL`.

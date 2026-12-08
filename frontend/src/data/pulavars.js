@@ -1,10 +1,21 @@
 /**
- * pulavars.js — Metadata and persona specifications for the Sangam Avai Pulavar Agents.
+ * pulavars.js — display-only extras for the Sangam Avai poets.
+ *
+ * The roster is NOT here. Which poets exist, their canonical names and their
+ * workflows come from `GET /avai/capabilities` (agents/avai/health.py), merged
+ * onto these extras by `data/pulavarRoster.js`. This file only carries what a
+ * backend has no business owning: an emblem, a palette, presentation copy and
+ * starter prompts. An id missing from this map still renders — the merge fills
+ * neutral defaults — and an entry here that the backend does not serve is never
+ * shown.
+ *
+ * `nameTa` / `nameEn` are fallbacks for the offline display roster only; the
+ * backend's `tamil_name` / `english_name` always win when capabilities load.
  */
 
-export const PULAVAR_AGENTS = [
-  {
-    id: 'nakkirar',
+/** Presentation extras, keyed by poet id. Not a roster: see the module doc. */
+export const PULAVAR_DISPLAY = {
+  nakkirar: {
     nameTa: 'நக்கீரர்',
     nameEn: 'Nakkirar',
     titleTa: 'தலைமைப் புலவர் & சங்கத் தலைவர்',
@@ -17,7 +28,6 @@ export const PULAVAR_AGENTS = [
     imageUrl: '/avatars/nakkirar.png',
     tinai: 'அனைத்துத் திணைகள்',
     tinaiEn: 'All 5 Tiṇai',
-    workflow: 'general',
     tag: 'தலைமை • Convener',
     accentColor: '#d97706',
     borderLight: 'border-amber-500/30',
@@ -37,8 +47,7 @@ export const PULAVAR_AGENTS = [
       },
     ],
   },
-  {
-    id: 'avvaiyar',
+  avvaiyar: {
     nameTa: 'ஔவையார்',
     nameEn: 'Avvaiyar',
     titleTa: 'தத்துவ & வாழ்வியல் புலவர்',
@@ -51,7 +60,6 @@ export const PULAVAR_AGENTS = [
     imageUrl: '/avatars/avvaiyar.png',
     tinai: 'புறம் & அறம்',
     tinaiEn: 'Puram & Ethics',
-    workflow: 'qa',
     tag: 'வினா-விடை • Q&A',
     accentColor: '#059669',
     borderLight: 'border-emerald-500/30',
@@ -71,8 +79,7 @@ export const PULAVAR_AGENTS = [
       },
     ],
   },
-  {
-    id: 'kapilar',
+  kapilar: {
     nameTa: 'கபிலர்',
     nameEn: 'Kapilar',
     titleTa: 'குறிஞ்சிக் கோ & பாடல் தேடல்',
@@ -85,7 +92,6 @@ export const PULAVAR_AGENTS = [
     imageUrl: '/avatars/kapilar.png',
     tinai: 'குறிஞ்சி & முல்லை',
     tinaiEn: 'Kurinji (Mountain) & Mullai',
-    workflow: 'search',
     tag: 'பாடல் தேடல் • Discovery',
     accentColor: '#2563eb',
     borderLight: 'border-blue-500/30',
@@ -105,8 +111,7 @@ export const PULAVAR_AGENTS = [
       },
     ],
   },
-  {
-    id: 'tholkappiyar',
+  tholkappiyar: {
     nameTa: 'தொல்காப்பியர்',
     nameEn: 'Tholkappiyar',
     titleTa: 'பேரிலக்கண ஆசிரியர் & ஆய்வாளர்',
@@ -119,7 +124,6 @@ export const PULAVAR_AGENTS = [
     imageUrl: '/avatars/tholkappiyar.png',
     tinai: 'இலக்கண மரபுகள்',
     tinaiEn: 'Grammar & Poetics',
-    workflow: 'scenario',
     tag: 'சூழல் ஆய்வு • Structure',
     accentColor: '#7c3aed',
     borderLight: 'border-purple-500/30',
@@ -139,8 +143,7 @@ export const PULAVAR_AGENTS = [
       },
     ],
   },
-  {
-    id: 'paranar',
+  paranar: {
     nameTa: 'பரணர்',
     nameEn: 'Paranar',
     titleTa: 'வரலாற்றுச் சித்தர் & காட்சி வடிவாளர்',
@@ -153,7 +156,6 @@ export const PULAVAR_AGENTS = [
     imageUrl: '/avatars/paranar.png',
     tinai: 'வரலாறு / காட்சி',
     tinaiEn: 'Historical Imagery & Seashore',
-    workflow: 'imagery',
     tag: 'காட்சி • Visualizer',
     accentColor: '#db2777',
     borderLight: 'border-pink-500/30',
@@ -173,8 +175,17 @@ export const PULAVAR_AGENTS = [
       },
     ],
   },
-  {
-    id: 'swarm',
+}
+
+/**
+ * The அவை mode, not a poet: sending no pulavar lets the backend's
+ * classify_message pick one. Kept apart so it can never be merged into the
+ * poet roster.
+ */
+export const ASSEMBLY_ID = 'swarm'
+
+export const ASSEMBLY_DISPLAY = {
+  swarm: {
     nameTa: 'சங்க அவை',
     nameEn: 'Sangam Avai Swarm',
     titleTa: 'ஒருங்கிணைந்த புலவர் பேரவை',
@@ -187,7 +198,6 @@ export const PULAVAR_AGENTS = [
     imageUrl: '/avatars/sangam_swarm.png',
     tinai: 'முழுச் சங்கம்',
     tinaiEn: 'Entire Sangam Corpus',
-    workflow: 'qa',
     tag: 'முழுப் பேரவை • Swarm',
     accentColor: '#ea580c',
     borderLight: 'border-orange-500/30',
@@ -207,7 +217,7 @@ export const PULAVAR_AGENTS = [
       },
     ],
   },
-]
+}
 
 export const TINAI_FILTER_OPTIONS = [
   { id: '', labelTa: 'அனைத்துத் திணைகள்', labelEn: 'All Tiṇai' },

@@ -48,6 +48,35 @@ wholesale — that's fine, because `raw/` only ever holds a scrape of the source
 site, never AI output. If the source page hasn't changed, the re-fetch is a
 no-op in substance.
 
+**A scrape may not replace the stored verse text (#180).** `raw/` is disposable,
+but `normalize_all` rebuilds every record from it, so a page that dropped a
+line, renumbered a verse or swapped a line for a lacuna marker would silently
+overwrite what the corpus holds. Before writing anything, the run compares each
+fresh record's verse text (`sangamTamil` / `lines`) with the record stored in
+`normalized/` — which is the authority, because `raw/` is not kept. On any
+difference it **refuses the run, writes nothing, and prints a short diff per
+record**:
+
+```text
+refusing to rebuild: the scrape disagrees with the stored verse text for 1 record(s); nothing was written.
+mullaippattu_15 (9 → 10 line(s)):
+  line 1: "யின்றுயில் வதியுநற் காணா டுயருழந்து" → "........................... காணாள், துயர் …"
+  + line 10: "அஞ்செவி நிறைய ஆலின................"
+```
+
+`--allow-text-change` is the operator saying they have read that diff; the run
+then proceeds and the merge keeps every annotation it can still place (see
+`merge_word_annotations`). All pages are buffered before the first write, so a
+refusal is all-or-nothing rather than half a poem.
+
+> **Pending decision — Project Madurai versus sangathamizh.com.** The committed
+> mullaippattu corpus is not the site text: `fa8f7bda` repaired it from Project
+> Madurai, and a plain re-scrape disagrees on sections 11, 14, 15 and 16 (three
+> gain a lacuna line, and `_15` loses a Project Madurai line to a site
+> fragment). Until a reviewer rules on which edition is authoritative, the
+> **committed corpus stands** and the scrape is refused. Do not reach for
+> `--allow-text-change` to make the diff go away.
+
 ### `scraper/scrape_projectmadurai.py` — Fill idyll gaps
 
 ```bash
@@ -237,6 +266,23 @@ The second grep is the same stopgap for the **annotation** queue: `annotationsNe
 also has no command and no reader surface yet, so the flag lives only in the data until
 someone looks for it.
 
+**Section line ranges are renumbered after a text change (#180).** A section's
+`lineStart`/`lineEnd` come from the heading the site prints, and those headings
+are frequently stale by exactly the lines a correction added or removed — the
+mullaippattu dry run produced four sections that overlapped their predecessor.
+`repair_line_ranges()` walks the sections in order and re-anchors each one after
+the previous one ends, preserving each section's line count, so
+`validate_corpus` keeps reporting no new overlap. A poem whose ranges are
+already contiguous is left byte-identical, which is what keeps a re-normalize of
+an unchanged corpus a no-op. If the repair would move a record carrying
+`verified`, it **refuses with `LineRangeError` instead**: a sign-off covers one
+text at one place, and renumbering around it would revoke it as a side effect.
+Re-read the verse, clear `verified` by hand if the citation really moved, then
+re-run. The refusal prints as exit **2** (it is a `CorpusWriteError`, like the
+scrape refusals), never an uncaught traceback, and it guarantees no writes for
+**that poem** — under `--poem all`, poems normalized before it are already on
+disk, the same per-work honesty as the scrape writers above.
+
 **The scrape writers merge too (#172).** `scrape_pathinen.write_work()`,
 `scrape_wikisource.write_work()` and `scrape_pathinen_minor.write_package()`
 rebuild `normalized/` from a fresh parse, so all three now put every record
@@ -244,6 +290,12 @@ through `merge_generated_fields()` before writing it
 (`normalizer/corpus_write.py`). Sign-offs, `poet`, translations,
 `culturalNotes`, provenance and word annotations survive a re-scrape, and a
 changed word list parks what it cannot place exactly as a re-normalize does.
+
+They also apply the same **verse-text refusal (#180)** through
+`corpus_write.check_text_changes()`: a fresh record whose text differs from the
+stored one stops the run before anything is written, naming each record with a
+short diff. `--allow-text-change` accepts the reviewed diff. This is separate
+from `--allow-orphan-drop`, which is about records that disappeared.
 
 Those writers also refuse rather than erase:
 
@@ -312,6 +364,16 @@ Policy, in order:
 Idempotent: a second run reports 0 changes. After a run, rebuild the derived
 data with `python -m knowledge.build_graph` and
 `python -m knowledge.export_obsidian`.
+
+`--write` rewrites `data/library/poet-aliases.json` **only when the alias table
+itself changed (#180)**. It used to restamp `updated` with today's date and
+re-emit `stats` in a different key order on every run, which churned a curated
+file and moved `poetAliasesSha256` in the manifest for no reason — and the
+guard cannot see that, because it only reads the alias hash when the poet count
+drops. The comparison is on `aliases`, not `stats`: the stats describe the
+corpus as scanned, and the run that rewrites `poet` fields legitimately changes
+what the next scan sees, so judging the write by them would make every run after
+a real rewrite write again.
 
 ### Machine-drafted fields — generation pipeline
 
@@ -531,8 +593,9 @@ per poem, total verses, distinct poets, per-poem poet coverage
 `lines[].words` and anything parked in `etymologyStale`), graph
 nodes/edges, the sha256 of the two curated inputs — `data/knowledge/conventions.json`
 and `data/library/poet-aliases.json` — the sha256 of the generated
-`tinai_context.json` and `graph.json`, and the sha256 of every normalized poem
-file. Written atomically (`.tmp` + `os.replace`).
+`tinai_context.json` and `graph.json`, the sha256 of every normalized poem
+file, and `verseTextSha256PerPoem`, a hash of each poem's verse texts alone.
+Written atomically (`.tmp` + `os.replace`).
 
 Hashes are taken with CRLF folded to LF, so the baseline reproduces on a Windows
 checkout and on CI alike. Every path argument — `--out`, `--texts`, `--knowledge`
@@ -543,6 +606,7 @@ means the same thing from `backend/python/` as from the repo root.
 `--compare` exits **1** when:
 
 - a poem loses verses or disappears
+- **a poem's verse text changed while its verse count held** (see below)
 - `totalVerses`, `poets`, `graph.nodes` or `graph.edges` drops
 - a poem loses poet attribution (`poetCoveragePerPoem.withPoet`), even when
   `poets` holds — see below
@@ -552,11 +616,38 @@ means the same thing from `backend/python/` as from the repo root.
 - `conventions.json` changes hash (it is curated, not generated)
 - the two files carry different manifest `schema` versions
 
-A poem whose verse count held or grew while its content hash changed prints a
-**WARNING** and still exits **0** — editorial work, not data loss. Same for a
-generated knowledge file whose hash moved while the corpus counts did not. Exit
-`2` is usage or I/O: a bad path, a missing `graph.json`, or an empty corpus —
-the guard refuses to write a plausible-looking empty baseline.
+**Verse text is fingerprinted separately, and a same-count text change is a
+hard failure (#180).** `verseTextSha256PerPoem` hashes each poem's verse texts
+(sorted, so a pure reordering does not read as a change). `normalizedFiles`
+cannot do this job: it moves for an added annotation, a reordered key or a new
+translation, so it can only ever be a soft signal. The text hash moves for one
+cause — the words changed — and that is the change a re-scrape causes. A poem
+whose verse count *grew* is exempt, because growth changes the hash by
+definition and growth is allowed.
+
+**Blessing a legitimate text change.** Regenerate the baseline in the same
+change that accepts the new text:
+
+```bash
+cd backend/python
+python -m pipeline.manifest --out data/pipeline/manifest.json
+```
+
+That is the whole procedure, and it is deliberately explicit: the old baseline
+then describes the old text, and comparing across it fails until someone
+commits the new one alongside the corpus edit and a reviewer sees both in the
+diff. A baseline written before this field existed carries no hash; an absent
+hash is *unknown*, not a change, so an older manifest still compares cleanly.
+
+**This replaces the per-poem content WARNING for text, and keeps it for
+everything else.** A metadata-only edit — an annotation run, a `urai`
+correction, a reordered key — still prints `poem '<id>' content changed` and
+exits **0**, because that is editorial work on a record whose words did not
+move. When the text hash already failed, the warning is suppressed for that
+poem so one cause is not reported twice. Same for a generated knowledge file
+whose hash moved while the corpus counts did not. Exit `2` is usage or I/O: a
+bad path, a missing `graph.json`, or an empty corpus — the guard refuses to
+write a plausible-looking empty baseline.
 
 **`poets` dropping is a WARNING when `poet-aliases.json` moved with it.** The
 count is derived, not scraped: `normalizer.canonicalize_poets --write` merges two
@@ -612,6 +703,21 @@ fails until you do.
 
 CI wiring (`corpus-and-python` running `--compare`) is still a follow-up; today
 the guard is run by hand and by that test.
+
+### Still unprotected — read before trusting a full re-run
+
+The verse-text refusal in §2 covers `scrape_poem`, `scrape_pathinen`,
+`scrape_wikisource` and `scrape_pathinen_minor`. Three paths still lose or move
+data without asking, and a full pipeline re-run will exercise all three:
+
+| Path | What it still does |
+|---|---|
+| `scraper/scrape_projectmadurai.py` | Edits stored records in place. A **replaced** line loses that line's annotations without parking them in `etymologyStale`, and a retargeted line range changes the citation **without revoking `verified`**. It is also the script that produced the repair the mullaippattu scrape now disagrees with, so running it after an allowed text change re-repairs the text and moves the citation again. |
+| The `*_urai.py` family | Writes `urai` prose back into `normalized/` without the merge, so a concurrent or earlier re-normalize can overwrite the draft it just produced. |
+| `ai/extract_etymology.py` | Fills word fields in place. Re-annotating a word that the source has since dropped does **not** clear its `etymologyStale` queue or the `annotationsNeedReview` flag; only a human or a return of the word does. |
+
+Known and accepted for now; each needs its own change, and none of them should
+be run to "fix" a diff the guard just refused.
 
 ## 3. Environment — use a dedicated `backend/python/.venv`
 
