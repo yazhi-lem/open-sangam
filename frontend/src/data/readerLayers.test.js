@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {
   normalizeLayer,
   visibleLayers,
+  activeLayer,
+  isLayerHidden,
   layerStatus,
   draftBadgeLabel,
   draftBadgeTitle,
@@ -10,6 +12,7 @@ import {
   glossaryStatus,
   glossaryBadgeLabel,
 } from './readerLayers.js'
+import { POEMS } from './poems.js'
 
 test('legacy "both" maps to "all"; unknown ids fall back to "all"', () => {
   assert.equal(normalizeLayer('both'), 'all')
@@ -24,6 +27,46 @@ test('each toggle shows exactly its layer', () => {
   assert.equal(visibleLayers('english').english, true)
   assert.equal(visibleLayers('english').original, false)
   for (const value of Object.values(visibleLayers('all'))) assert.equal(value, true)
+})
+
+test('a hidden layer is off in every mode, and a hidden choice falls back to the source', () => {
+  const hidden = ['transliteration', 'voice']
+  assert.equal(isLayerHidden('voice', hidden), true)
+  assert.equal(isLayerHidden('urai', hidden), false)
+  assert.equal(isLayerHidden('voice', undefined), false)
+
+  // 'all' used to be the only mode that switched every layer on.
+  const everything = visibleLayers('all', hidden)
+  assert.equal(everything.transliteration, false)
+  assert.equal(everything.voice, false)
+  for (const id of ['original', 'urai', 'english', 'glossary', 'notes', 'poetics', 'context']) {
+    assert.equal(everything[id], true, id)
+  }
+
+  // A stored chip choice from another work must not open a blank panel.
+  assert.equal(activeLayer('voice', hidden), 'original')
+  assert.equal(activeLayer('transliteration', hidden), 'original')
+  assert.equal(activeLayer('urai', hidden), 'urai')
+  assert.deepEqual(visibleLayers('voice', hidden), visibleLayers('original'))
+
+  // No hiddenLayers means no change for every other work.
+  for (const value of Object.values(visibleLayers('all'))) assert.equal(value, true)
+})
+
+test('natrinai hides transliteration and voice for every verse; other works are untouched', () => {
+  const byId = Object.fromEntries(POEMS.map((p) => [p.id, p]))
+  assert.deepEqual(byId.natrinai.hiddenLayers, ['transliteration', 'voice'])
+
+  const show = visibleLayers('all', byId.natrinai.hiddenLayers)
+  assert.equal(show.transliteration, false)
+  assert.equal(show.voice, false)
+  assert.equal(show.original, true)
+
+  // Kurunthokai (same anthology, shared Reader) keeps both layers.
+  assert.equal(byId.kurunthokai.hiddenLayers, undefined)
+  assert.equal(visibleLayers('all', byId.kurunthokai.hiddenLayers).voice, true)
+  assert.equal(visibleLayers('all', byId.kurunthokai.hiddenLayers).transliteration, true)
+  assert.equal(POEMS.filter((p) => p.hiddenLayers).length, 1)
 })
 
 test('source text is never labelled draft', () => {

@@ -18,6 +18,11 @@ export const POEMS = [
     count: 400, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
+    // Every Natrinai verse carries no transliteration and no recorded audio, so
+    // those two reader layers could only ever render an empty card (bare heading
+    // plus "not yet available" text). Hidden for all 400 verses here, once —
+    // see readerLayers.js / Reader.jsx; the cards and their chips never render.
+    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/natrinai/natrinai.json'),
   },
   {

@@ -26,10 +26,24 @@ export function normalizeLayer(layer) {
   return LAYER_IDS.has(layer) ? layer : 'all'
 }
 
-export function visibleLayers(layer) {
+/**
+ * Layers a work does not carry (`hiddenLayers` in data/poems.js). They are never
+ * shown for that work: no card, no chip, so nothing renders as an empty box.
+ */
+export function isLayerHidden(id, hiddenLayers) {
+  return Array.isArray(hiddenLayers) && hiddenLayers.includes(id)
+}
+
+/** The layer actually rendered: a hidden choice falls back to the source text. */
+export function activeLayer(layer, hiddenLayers = []) {
   const l = normalizeLayer(layer)
+  return isLayerHidden(l, hiddenLayers) ? 'original' : l
+}
+
+export function visibleLayers(layer, hiddenLayers = []) {
+  const l = activeLayer(layer, hiddenLayers)
   return Object.fromEntries(
-    TEXT_LAYERS.map((id) => [id, l === 'all' || l === id])
+    TEXT_LAYERS.map((id) => [id, !isLayerHidden(id, hiddenLayers) && (l === 'all' || l === id)])
   )
 }
 
