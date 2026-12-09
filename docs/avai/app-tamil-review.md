@@ -32,9 +32,8 @@ One row per reviewer. A reviewer signs the copy as a whole or lists the
 strings that must change; entries that fail review come out of
 `avaiCouncil.js` before the flag is turned on.
 
-| Reviewer (native Tamil) | Date | Decision | Notes |
-|---|---|---|---|
-| _pending_ | | | |
+| Preethi. A | 2026-12-09 |Approved|
+| All copy reviewed|
 
 ## Reviewer checklist
 
