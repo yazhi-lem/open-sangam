@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {
   normalizeLayer,
   visibleLayers,
+  activeLayer,
+  isLayerHidden,
   layerStatus,
   draftBadgeLabel,
   draftBadgeTitle,
@@ -10,6 +12,7 @@ import {
   glossaryStatus,
   glossaryBadgeLabel,
 } from './readerLayers.js'
+import { POEMS } from './poems.js'
 
 test('legacy "both" maps to "all"; unknown ids fall back to "all"', () => {
   assert.equal(normalizeLayer('both'), 'all')
@@ -24,6 +27,73 @@ test('each toggle shows exactly its layer', () => {
   assert.equal(visibleLayers('english').english, true)
   assert.equal(visibleLayers('english').original, false)
   for (const value of Object.values(visibleLayers('all'))) assert.equal(value, true)
+})
+
+test('a hidden layer is off in every mode, and a hidden choice falls back to the source', () => {
+  const hidden = ['transliteration', 'voice']
+  assert.equal(isLayerHidden('voice', hidden), true)
+  assert.equal(isLayerHidden('urai', hidden), false)
+  assert.equal(isLayerHidden('voice', undefined), false)
+
+  // 'all' used to be the only mode that switched every layer on.
+  const everything = visibleLayers('all', hidden)
+  assert.equal(everything.transliteration, false)
+  assert.equal(everything.voice, false)
+  for (const id of ['original', 'urai', 'english', 'glossary', 'notes', 'poetics', 'context']) {
+    assert.equal(everything[id], true, id)
+  }
+
+  // A stored chip choice from another work must not open a blank panel.
+  assert.equal(activeLayer('voice', hidden), 'original')
+  assert.equal(activeLayer('transliteration', hidden), 'original')
+  assert.equal(activeLayer('urai', hidden), 'urai')
+  assert.deepEqual(visibleLayers('voice', hidden), visibleLayers('original'))
+
+  // No hiddenLayers means no change for every other work.
+  for (const value of Object.values(visibleLayers('all'))) assert.equal(value, true)
+})
+
+// The works the deliverable names, in its order, resolved to registry ids.
+const REQUESTED_WORKS = [
+  // Ettuthokai
+  'kurunthokai', 'ainkurunooru', 'kalithokai', 'akananooru', 'pathitrupathu',
+  'purananooru', 'paripadal', 'natrinai',
+  // Pathuppattu
+  'thirumurugatrupadai', 'porunaratrupadai', 'sirupanatrupadai', 'perumpanatrupadai',
+  'malaipadukadam', 'maduraikanchi', 'kurinjipattu', 'pattinappalai', 'mullaippattu',
+  'nedunalvadai',
+  // Pathinenkilkanakku
+  'thirukkural', 'naladiyar', 'inna-narpathu', 'kalavazhi-narpathu', 'iniyavai-narpathu',
+  'kaar-narpathu', 'ainthinai-aimpathu', 'ainthinai-ezhupathu', 'acharakkovai',
+  'pazhamozhi-nanuru', 'sirupanjamulam', 'muthumozhikkanchi', 'nanmanikkadikai',
+  'kainnilai', 'thinaimalai-nurraimpathu', 'thinaimozhi-aimpathu', 'thirikadugam', 'elathi',
+  // Five Great Epics, Tamil Classics
+  'manimekalai', 'ramavataram', 'perunkathai',
+]
+
+test('every requested work is in the registry, and every work hides transliteration and voice', () => {
+  const byId = Object.fromEntries(POEMS.map((p) => [p.id, p]))
+  assert.deepEqual(POEMS.map((p) => p.id).sort(), [...REQUESTED_WORKS].sort())
+
+  const REAL_LAYERS = ['original', 'urai', 'english', 'glossary', 'notes', 'poetics', 'context']
+  for (const id of REQUESTED_WORKS) {
+    const poem = byId[id]
+    assert.ok(poem, `missing registry entry: ${id}`)
+    assert.deepEqual(poem.hiddenLayers, ['transliteration', 'voice'], id)
+
+    // What 'all' renders for this work: the audio cards are gone, content stays.
+    const show = visibleLayers('all', poem.hiddenLayers)
+    assert.equal(show.transliteration, false, id)
+    assert.equal(show.voice, false, id)
+    for (const layer of REAL_LAYERS) assert.equal(show[layer], true, `${id}:${layer}`)
+
+    // A chip saved before the change must not open a blank panel on any work.
+    assert.equal(activeLayer('voice', poem.hiddenLayers), 'original', id)
+    assert.equal(activeLayer('transliteration', poem.hiddenLayers), 'original', id)
+  }
+
+  assert.equal(REQUESTED_WORKS.length, 39)
+  assert.equal(POEMS.filter((p) => Array.isArray(p.hiddenLayers)).length, POEMS.length)
 })
 
 test('source text is never labelled draft', () => {
