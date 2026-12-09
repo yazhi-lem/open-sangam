@@ -11,6 +11,7 @@ committed corpus.
 
 import functools
 import json
+import unicodedata
 
 import pytest
 
@@ -21,6 +22,52 @@ from avai.tools import get_collection_profile, get_verse, list_poets
 TARGETS = ("kurunthokai", "natrinai", "ainkurunooru", "purananooru")
 TINAI_KEYS = {"kurinji", "mullai", "marutam", "neytal", "palai"}
 UNKNOWN_MARKERS = collection_mod._UNKNOWN_AUTHOR_MARKERS
+EXPECTED_UNKNOWN_MARKERS = (
+    "தெரியவில்லை",
+    "தெரியாத",
+    "தெரியாது",
+    "அறியப்படவில்லை",
+    "அறியப்படாத",
+    "அறியப்படாது",
+    "கிடைக்கவில்லை",
+    "கிடைக்காத",
+    "கிடைக்காது",
+    "அறியோம்",
+)
+EXPECTED_UNKNOWN_SENTINELS = frozenset(
+    {"unknown", "unknown author", "author unknown", "unknown poet"}
+)
+TARGET_POET_COVERAGE = {
+    "kurunthokai": {
+        "withPoet": 388,
+        "explicitUnknown": 10,
+        "noPoet": 2,
+        "authorTextFields": 398,
+        "records": 400,
+    },
+    "natrinai": {
+        "withPoet": 340,
+        "explicitUnknown": 60,
+        "noPoet": 0,
+        "authorTextFields": 400,
+        "records": 400,
+    },
+    "ainkurunooru": {
+        "withPoet": 500,
+        "explicitUnknown": 0,
+        "noPoet": 0,
+        "authorTextFields": 500,
+        "records": 500,
+    },
+    "purananooru": {
+        "withPoet": 0,
+        "explicitUnknown": 0,
+        "noPoet": 400,
+        "authorTextFields": 0,
+        "records": 400,
+    },
+}
+CORPUS_POET_KIND_COUNTS = {"named": 3801, "unknown": 77, "none": 2289}
 
 
 # --------------------------------------------------------------------------- #
@@ -275,6 +322,11 @@ UNKNOWN_AUTHOR_PHRASES = (
     "ஆசிரியர் அறியப்படவில்லை.",
     "ஆசிரியர் அறியப்படவில்லை..",
     "பாடியவர் பெயர் கிடைக்கவில்லை.",
+    "ஆசிரியர் பெயர் தெரியாது.",
+    "பாடியவர் பெயர் தெரியாது",
+    "ஆசிரியர் யாரென்று அறியோம்.",
+    "பாடியவர் அறியப்படாது.",
+    "ஆசிரியர் பெயர் கிடைக்காது.",
 )
 
 
@@ -284,11 +336,73 @@ def test_all_unknown_author_phrasings_are_classified_as_unknown(phrase):
     assert collection_mod._poet_kind(phrase) != "named"
 
 
+def test_unknown_author_marker_inventory_is_exact_and_nfc():
+    assert collection_mod._UNKNOWN_AUTHOR_MARKERS == EXPECTED_UNKNOWN_MARKERS
+    assert len(set(EXPECTED_UNKNOWN_MARKERS)) == len(EXPECTED_UNKNOWN_MARKERS)
+    for marker in EXPECTED_UNKNOWN_MARKERS:
+        assert unicodedata.normalize("NFC", marker) == marker
+
+
+@pytest.mark.parametrize("marker", EXPECTED_UNKNOWN_MARKERS)
+def test_each_unknown_author_marker_is_classified_unknown(marker):
+    assert collection_mod._poet_kind(marker) == "unknown"
+    assert collection_mod._poet_kind(f"ஆசிரியர் பெயர் {marker}.") == "unknown"
+
+
+def test_english_unknown_author_sentinels_are_exact():
+    assert collection_mod._UNKNOWN_AUTHOR_SENTINELS == EXPECTED_UNKNOWN_SENTINELS
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "unknown",
+        "Unknown",
+        "UNKNOWN",
+        "unknown author",
+        "author unknown",
+        "unknown poet",
+        "unknown.",
+        "  Unknown  ",
+    ],
+)
+def test_english_unknown_author_sentinels_are_classified_unknown(value):
+    assert collection_mod._poet_kind(value) == "unknown"
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "Unknown poet name",
+        "the unknown poet",
+        "unknown-author",
+        "N/A",
+        "anonymous",
+    ],
+)
+def test_english_unknown_author_sentinels_are_not_substring_matches(value):
+    assert collection_mod._poet_kind(value) == "named"
+
+
+def test_marker_inside_a_longer_name_is_not_an_absence_suffix():
+    assert collection_mod._poet_kind("தெரியாதநம்பியார்") == "named"
+
+
+@pytest.mark.parametrize(
+    "value", ["பல புலவர்கள்", "மதுரைக் காஞ்சிப் புலவர்."]
+)
+def test_collective_and_title_like_attributions_remain_named(value):
+    assert collection_mod._poet_kind(value) == "named"
+
+
 def test_named_and_degenerate_author_values_are_not_misclassified():
     assert collection_mod._poet_kind("கபிலர்.") == "named"
     assert collection_mod._poet_kind("பரணர்") == "named"
     assert collection_mod._poet_kind("அம்மூவனார்") == "named"
+    assert collection_mod._poet_kind("திருவள்ளுவர்") == "named"
+    assert collection_mod._poet_kind("அறிவுடை நம்பியார்.") == "named"
     assert collection_mod._poet_kind(".") == "none"
+    assert collection_mod._poet_kind("..") == "none"
     assert collection_mod._poet_kind("") == "none"
     assert collection_mod._poet_kind(None) == "none"
 
@@ -353,17 +467,48 @@ def _corpus_author_strings() -> tuple[tuple[str, str], ...]:
     return tuple(values)
 
 
-def test_every_absence_shaped_author_string_in_the_corpus_is_unknown():
-    """Catch a new "author unknown" phrasing that the marker list would miss.
+@functools.lru_cache(maxsize=1)
+def _corpus_poet_kind_counts() -> dict[str, int]:
+    """Classify every normalized record, including empty author fields."""
+    counts = {"named": 0, "unknown": 0, "none": 0}
+    for path in sorted(collection_mod.DATA_TEXTS.glob("*/normalized/*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        counts[collection_mod._poet_kind(record.get("poet"))] += 1
+    return counts
 
-    Every normalized author string ending in the negative verb ``வில்லை`` is an
-    absence sentence, not a name — no legitimate poet name in the corpus uses
-    that ending. Classifying by shape rather than by the marker list is what
-    makes this a real guard: a fifth phrasing is caught even though nobody has
-    added it to ``_UNKNOWN_AUTHOR_MARKERS`` yet.
+
+def test_corpus_poet_classification_counts_are_unchanged():
+    assert _corpus_poet_kind_counts() == CORPUS_POET_KIND_COUNTS
+
+
+@pytest.mark.parametrize("work", TARGETS)
+def test_target_work_poet_counts_are_unchanged(work):
+    coverage = get_collection_profile(work)["poetIndex"]["coverage"]
+    assert coverage == TARGET_POET_COVERAGE[work]
+
+
+def _has_absence_suffix(value: str) -> bool:
+    """Independent guard predicate using the classifier's suffix policy."""
+    normalised = collection_mod._normalise_poet(value).rstrip(" .!?…")
+    return any(normalised.endswith(marker) for marker in UNKNOWN_MARKERS)
+
+
+def test_midstring_marker_is_not_an_absence_suffix_for_the_corpus_guard():
+    assert _has_absence_suffix("தெரியாதநம்பியார்") is False
+
+
+def test_every_absence_shaped_author_string_in_the_corpus_is_unknown():
+    """Catch a new absence phrasing that the suffix list would miss.
+
+    Select every normalized author string ending in any documented marker; a
+    marker inside a longer name is not an absence suffix. Every such value must
+    already be classified ``unknown``; if a future absence form is not covered,
+    this guard fails and forces a deliberate marker addition.
     """
     absence_shaped = [
-        (verse_id, value) for verse_id, value in _corpus_author_strings() if "வில்லை" in value
+        (verse_id, value)
+        for verse_id, value in _corpus_author_strings()
+        if _has_absence_suffix(value)
     ]
     assert len(absence_shaped) >= 77
     assert [
@@ -387,8 +532,7 @@ def test_no_named_author_string_in_the_corpus_carries_an_absence_marker():
     assert [
         (verse_id, value)
         for verse_id, value in _corpus_author_strings()
-        if collection_mod._poet_kind(value) == "named"
-        and any(marker in value for marker in UNKNOWN_MARKERS)
+        if collection_mod._poet_kind(value) == "named" and _has_absence_suffix(value)
     ] == []
 
 

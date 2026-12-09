@@ -51,14 +51,32 @@ _MAX_POETS = 200
 
 # Some normalized records carry an explicit "author unknown" sentence instead of
 # a null poet. That is an absence of attribution, not a poet: listing it would
-# fabricate an author. Three marker words cover the four phrasings that occur in
-# the corpus:
+# fabricate an author. The markers cover the four phrasings that occur in the
+# corpus and the common negative-verb forms a future import could introduce:
 #   ஆசிரியர் பெயர் தெரியவில்லை.   பாடியவர் பெயர் தெரியவில்லை.
 #   ஆசிரியர் அறியப்படவில்லை.      பாடியவர் பெயர் கிடைக்கவில்லை.
-# The markers are matched against real corpus author strings, so they are kept
-# deliberately narrow (no bare "பெயர்" or "unknown"): corpus-wide, no legitimate
-# poet name contains any of them.
-_UNKNOWN_AUTHOR_MARKERS = ("தெரியவில்லை", "அறியப்படவில்லை", "கிடைக்கவில்லை")
+#   தெரியாத / தெரியாது             அறியப்படாத / அறியப்படாது
+#   கிடைக்காத / கிடைக்காது         அறியோம்
+# Tamil markers match only at the end of the trimmed author string, not anywhere
+# inside it, so a legitimate name containing a marker mid-string is not rejected.
+# The English sentinels are whole-string, casefolded matches, never substrings.
+# Corpus-wide guards pin the currently classified set and record counts.
+_UNKNOWN_AUTHOR_MARKERS = (
+    "தெரியவில்லை",
+    "தெரியாத",
+    "தெரியாது",
+    "அறியப்படவில்லை",
+    "அறியப்படாத",
+    "அறியப்படாது",
+    "கிடைக்கவில்லை",
+    "கிடைக்காத",
+    "கிடைக்காது",
+    "அறியோம்",
+)
+_UNKNOWN_AUTHOR_SENTINELS = frozenset(
+    {"unknown", "unknown author", "author unknown", "unknown poet"}
+)
+_UNKNOWN_AUTHOR_TRAILING = " .!?…"
 
 _TAMIL_BY_WORK = {work_id: tamil for tamil, work_id in TAMIL_WORK_ALIASES}
 
@@ -118,12 +136,20 @@ def _normalise_poet(value: Optional[str]) -> str:
     return value.strip().rstrip(".").strip()
 
 
+def _is_unknown_author_text(normalised: str) -> bool:
+    """True when an author string is an explicit absence-of-attribution phrase."""
+    text = normalised.rstrip(_UNKNOWN_AUTHOR_TRAILING)
+    if text.casefold() in _UNKNOWN_AUTHOR_SENTINELS:
+        return True
+    return any(text.endswith(marker) for marker in _UNKNOWN_AUTHOR_MARKERS)
+
+
 def _poet_kind(value: Optional[str]) -> str:
     """Classify a raw ``poet`` value: ``named``, ``unknown`` or ``none``."""
     normalised = _normalise_poet(value)
     if not normalised:
         return "none"
-    if any(marker in normalised for marker in _UNKNOWN_AUTHOR_MARKERS):
+    if _is_unknown_author_text(normalised):
         return "unknown"
     return "named"
 
