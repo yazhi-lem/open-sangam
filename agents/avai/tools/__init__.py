@@ -1,3 +1,4 @@
+from .collection import get_collection_profile, list_poets
 from .corpus import corpus_stats, get_verse, list_poems, search_verses
 from .graph import graph_stats, query_knowledge_graph
 from .tinai import get_tinai_context, tinai_stats
@@ -11,6 +12,8 @@ __all__ = [
     "get_verse",
     "list_poems",
     "search_verses",
+    "get_collection_profile",
+    "list_poets",
     "query_knowledge_graph",
     "get_tinai_context",
     "generate_image",
