@@ -53,20 +53,47 @@ test('a hidden layer is off in every mode, and a hidden choice falls back to the
   for (const value of Object.values(visibleLayers('all'))) assert.equal(value, true)
 })
 
-test('natrinai hides transliteration and voice for every verse; other works are untouched', () => {
+// The works the deliverable names, in its order, resolved to registry ids.
+const REQUESTED_WORKS = [
+  // Ettuthokai
+  'kurunthokai', 'ainkurunooru', 'kalithokai', 'akananooru', 'pathitrupathu',
+  'purananooru', 'paripadal', 'natrinai',
+  // Pathuppattu
+  'thirumurugatrupadai', 'porunaratrupadai', 'sirupanatrupadai', 'perumpanatrupadai',
+  'malaipadukadam', 'maduraikanchi', 'kurinjipattu', 'pattinappalai', 'mullaippattu',
+  'nedunalvadai',
+  // Pathinenkilkanakku
+  'thirukkural', 'naladiyar', 'inna-narpathu', 'kalavazhi-narpathu', 'iniyavai-narpathu',
+  'kaar-narpathu', 'ainthinai-aimpathu', 'ainthinai-ezhupathu', 'acharakkovai',
+  'pazhamozhi-nanuru', 'sirupanjamulam', 'muthumozhikkanchi', 'nanmanikkadikai',
+  'kainnilai', 'thinaimalai-nurraimpathu', 'thinaimozhi-aimpathu', 'thirikadugam', 'elathi',
+  // Five Great Epics, Tamil Classics
+  'manimekalai', 'ramavataram', 'perunkathai',
+]
+
+test('every requested work is in the registry, and every work hides transliteration and voice', () => {
   const byId = Object.fromEntries(POEMS.map((p) => [p.id, p]))
-  assert.deepEqual(byId.natrinai.hiddenLayers, ['transliteration', 'voice'])
+  assert.deepEqual(POEMS.map((p) => p.id).sort(), [...REQUESTED_WORKS].sort())
 
-  const show = visibleLayers('all', byId.natrinai.hiddenLayers)
-  assert.equal(show.transliteration, false)
-  assert.equal(show.voice, false)
-  assert.equal(show.original, true)
+  const REAL_LAYERS = ['original', 'urai', 'english', 'glossary', 'notes', 'poetics', 'context']
+  for (const id of REQUESTED_WORKS) {
+    const poem = byId[id]
+    assert.ok(poem, `missing registry entry: ${id}`)
+    assert.deepEqual(poem.hiddenLayers, ['transliteration', 'voice'], id)
 
-  // Kurunthokai (same anthology, shared Reader) keeps both layers.
-  assert.equal(byId.kurunthokai.hiddenLayers, undefined)
-  assert.equal(visibleLayers('all', byId.kurunthokai.hiddenLayers).voice, true)
-  assert.equal(visibleLayers('all', byId.kurunthokai.hiddenLayers).transliteration, true)
-  assert.equal(POEMS.filter((p) => p.hiddenLayers).length, 1)
+    // What 'all' renders for this work: the audio cards are gone, content stays.
+    const show = visibleLayers('all', poem.hiddenLayers)
+    assert.equal(show.transliteration, false, id)
+    assert.equal(show.voice, false, id)
+    for (const layer of REAL_LAYERS) assert.equal(show[layer], true, `${id}:${layer}`)
+
+    // A chip saved before the change must not open a blank panel on any work.
+    assert.equal(activeLayer('voice', poem.hiddenLayers), 'original', id)
+    assert.equal(activeLayer('transliteration', poem.hiddenLayers), 'original', id)
+  }
+
+  assert.equal(REQUESTED_WORKS.length, 39)
+  assert.equal(POEMS.filter((p) => Array.isArray(p.hiddenLayers)).length, POEMS.length)
 })
 
 test('source text is never labelled draft', () => {
