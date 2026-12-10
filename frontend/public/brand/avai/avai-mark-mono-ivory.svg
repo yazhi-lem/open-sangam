@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="100" viewBox="0 0 88 100" role="img" aria-label="AVAI mark">
+  <svg x="0" y="0" width="88" height="100" viewBox="10 8 220 250">
+    <defs><mask id="avaimarkmonoivory"><rect x="0" y="0" width="240" height="270" fill="#fff" /><circle cx="120" cy="42" r="5.5" fill="#000" /></mask></defs>
+    <g mask="url(#avaimarkmonoivory)" fill="#f8f5ef" stroke="#f8f5ef">
+      <g id="avaimarkmonoivory-half">
+        <path stroke="none" d="M120 14C132 14 143 24 142 38C141 50 137 58 138 74C146 120 168 200 183 252C166 214 138 150 120 108Z" />
+        <path fill="none" stroke-width="15" stroke-linecap="round" d="M130 66C158 70 178 66 190 68" />
+        <path fill="none" stroke-width="9" stroke-linecap="round" d="M190 68C214 70 214 106 190 108C170 108 164 86 180 82C190 80 195 92 186 95" />
+      </g>
+      <use href="#avaimarkmonoivory-half" transform="translate(240 0) scale(-1 1)" />
+    </g>
+  </svg>
+</svg>

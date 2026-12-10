@@ -29,9 +29,11 @@ production and running the public demo. It complements
 | Variable `AVAI_ALLOWED_ORIGINS` | `https://sangam.yazhi.dev,https://yazhi.dev,https://chat.yazhi.dev` |
 | Variable `AVAI_RATE_LIMIT_PER_MINUTE` | `12` (demo-safe default) |
 
-The Pages workflow now sets `VITE_ENABLE_AVAI=true`. The `/avai` route only
-activates when `VITE_AVAI_API_URL` is also present, so this flag can land
-before the backend secret exists without exposing a broken page.
+The Pages workflow sets `VITE_ENABLE_AVAI=false` until the சங்க அவை app's
+Tamil copy is signed off (`docs/avai/app-tamil-review.md`); flip it to `true`
+in the PR that records the reviewer and date. The `/avai` route also needs
+`VITE_AVAI_API_URL`, so the flag can land before the backend secret exists
+without exposing a broken page.
 
 ## 3. Preflight (T-7 days)
 
@@ -67,8 +69,9 @@ curl -s localhost:8080/avai/capabilities | python -m json.tool
 3. The workflow runs tests → builds image → deploys with startup/liveness
    probes → smoke-tests health, strict readiness, and capabilities.
 4. Copy the printed service URL into the `VITE_AVAI_API_URL` repository secret.
-5. Re-run **Deploy Cloudflare Pages** so the frontend picks up the URL and
-   `VITE_ENABLE_AVAI=true`.
+5. Re-run **Deploy Cloudflare Pages** so the frontend picks up the URL. Leave
+   `VITE_ENABLE_AVAI=false` until the app's Tamil review is recorded in
+   `docs/avai/app-tamil-review.md`, then flip it in that PR.
 6. Open `https://sangam.yazhi.dev/avai` and confirm the live badge reads
    “நேரலை • 5 புலவர்கள்”.
 

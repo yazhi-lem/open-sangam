@@ -2,11 +2,10 @@
  * FloatingAvai — the floating சங்க அவை council: five specialist Pulavars in
  * one launcher that follows the reader across the app.
  *
- * The bubble shows the supplied Open Sangam logo file exactly as it is
- * (`public/brand/avai-logo.png`): it is never recoloured, redrawn, re-cropped
- * or re-typeset. The disc behind it is painted with the artwork's own
- * background colour (#0d0b09), so the square edges dissolve into the circle
- * and every original pixel of the cream mark survives untouched. The lavender
+ * The bubble shows the AVAI emblem from the brand kit
+ * (`public/brand/avai/avai-mark-bronze.svg`): Bronze sits only on Ink, so the
+ * disc behind it is near-ink (#0d0b09). The emblem is scaled uniformly
+ * (object-contain), never stretched, recoloured or redrawn. The lavender
  * glow lives outside the disc as a shadow, so it cannot alter the artwork.
  *
  * Routing is the backend's, never a frontend guess:
@@ -37,6 +36,8 @@ import {
 import useAppStore from '../../store/useAppStore'
 import LanguageText from '../ui/LanguageText'
 import Markdown from '../ui/Markdown'
+// One verse-link builder for the whole app (handles zero-padded corpus ids).
+import { verseLink } from '../../data/avaiCouncil'
 import useAvaiRoster from '../../hooks/useAvaiRoster'
 import { rosterStateCopy } from '../../i18n/avaiRosterStrings'
 import { ASSEMBLY_ID, assemblyEntry } from '../../data/pulavarRoster'
@@ -47,7 +48,7 @@ import {
   saveChat,
 } from '../../services/avaiService'
 
-const LOGO_SRC = '/brand/avai-logo.png'
+const LOGO_SRC = '/brand/avai/avai-mark-bronze.svg'
 
 /** History lives beside the /avai page's, never on top of it. */
 const STORE_SCOPE = 'float'
@@ -129,14 +130,6 @@ const COPY = {
     abstained: 'The Pulavar abstained — not enough evidence',
     locallyAnswered: 'Local corpus evidence',
   },
-}
-
-/** Same link shape the /avai page uses for a citation chip. */
-function getVerseLink(verseId) {
-  if (!verseId) return '/book'
-  const parts = String(verseId).split('_')
-  if (parts.length >= 2) return `/book/${parts[0]}/${parts[1]}`
-  return `/book/${verseId}`
 }
 
 let messageSeq = 0
@@ -346,7 +339,7 @@ export default function FloatingAvai() {
         >
           <header className="flex items-center gap-2.5 border-b border-line px-3 py-2.5">
             <span className="avai-mark-disc flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full">
-              <img src={LOGO_SRC} alt="" width="28" height="28" draggable="false" className="h-7 w-7" />
+              <img src={LOGO_SRC} alt="" width="28" height="28" draggable="false" className="h-7 w-7 object-contain" />
             </span>
             <div className="min-w-0 flex-1">
               <LanguageText
@@ -464,7 +457,7 @@ export default function FloatingAvai() {
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2">
                   <span className="avai-mark-disc flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                    <img src={LOGO_SRC} alt="" width="20" height="20" draggable="false" className="h-5 w-5" />
+                    <img src={LOGO_SRC} alt="" width="20" height="20" draggable="false" className="h-5 w-5 object-contain" />
                   </span>
                   <div className="min-w-0">
                     <LanguageText
@@ -514,7 +507,7 @@ export default function FloatingAvai() {
                 return (
                   <article key={message.id} className="flex max-w-[94%] gap-2">
                     <span className="avai-mark-disc mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                      <img src={LOGO_SRC} alt="" width="18" height="18" draggable="false" className="h-[18px] w-[18px]" />
+                      <img src={LOGO_SRC} alt="" width="18" height="18" draggable="false" className="h-[18px] w-[18px] object-contain" />
                     </span>
                     <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-line bg-surface px-3 py-2">
                       <div className="mb-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
@@ -548,7 +541,7 @@ export default function FloatingAvai() {
                             {citations.slice(0, 6).map((citation, index) => (
                               <li key={`${message.id}_${index}`}>
                                 <Link
-                                  to={getVerseLink(citation.verse_id)}
+                                  to={verseLink(citation.verse_id)}
                                   title={citation.quote ? `“${citation.quote}”` : citation.verse_id}
                                   className="inline-flex items-center gap-1 rounded-md border border-accent/40 bg-surface-alt/60 px-1.5 py-0.5 font-mono text-[10px] text-accent hover:bg-accent hover:text-on-accent focus-ring"
                                 >
@@ -617,15 +610,15 @@ export default function FloatingAvai() {
         title={copy.label}
         className="avai-fab avai-fab-disc flex h-14 w-14 items-center justify-center rounded-full focus-ring"
       >
-        {/* The supplied logo file, displayed at its own aspect ratio — never
-            recoloured, never redrawn, never cropped. */}
+        {/* The AVAI emblem at its own aspect ratio: never recoloured,
+            redrawn, cropped or stretched. */}
         <img
           src={LOGO_SRC}
           alt=""
-          width="46"
-          height="46"
+          width="38"
+          height="38"
           draggable="false"
-          className="h-[46px] w-[46px] select-none"
+          className="h-[38px] w-[38px] select-none object-contain"
         />
       </button>
     </div>

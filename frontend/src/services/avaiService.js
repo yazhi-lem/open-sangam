@@ -452,3 +452,80 @@ export function clearSavedChat(pulavarId) {
     console.error('[AvaiService] Failed to clear chat history:', err)
   }
 }
+
+/* ------------------------------------------------------------------------- */
+/* அவை discussion mode and research records.                                  */
+/*                                                                           */
+/* These wrap POST /avai/discuss (open-sangam#182) and /avai/records/*       */
+/* (open-sangam#180). Each returns `{ data, status, error }` and never throws: */
+/* a 404 means the deployed backend does not have the route yet, and the UI  */
+/* says so plainly instead of pretending.                                    */
+/* ------------------------------------------------------------------------- */
+
+async function requestJson(path, { method = 'GET', body, timeoutMs = 15000 } = {}) {
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs)
+  try {
+    const res = await fetch(`${AVAI_API_BASE}${path}`, {
+      method,
+      headers: body
+        ? { 'Content-Type': 'application/json', Accept: 'application/json' }
+        : { Accept: 'application/json' },
+      body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
+    })
+    let data = null
+    if ((res.headers.get('content-type') || '').includes('application/json')) {
+      try {
+        data = await res.json()
+      } catch {
+        data = null
+      }
+    }
+    if (!res.ok) {
+      const detail = data?.detail || data?.message || `HTTP ${res.status}`
+      return { data: null, status: res.status, error: typeof detail === 'string' ? detail : JSON.stringify(detail) }
+    }
+    return { data, status: res.status, error: null }
+  } catch (err) {
+    return { data: null, status: 0, error: err?.name === 'AbortError' ? 'timeout' : err?.message || 'network error' }
+  } finally {
+    clearTimeout(timeoutId)
+  }
+}
+
+/**
+ * Convene the அவை on a topic: நக்கீரர் opens, the pulavars argue from their
+ * own poems for 1–3 rounds, and he sums up. Several model calls, so the
+ * timeout is long.
+ *
+ * @param {{ topic: string, rounds?: number, participants?: string[] }} params
+ * @returns {Promise<{ data: { discussion: object, metadata: object } | null, status: number, error: string | null }>}
+ */
+export function discussAvai({ topic, rounds = 2, participants = null }) {
+  const body = { topic, rounds }
+  if (participants && participants.length >= 2) body.participants = participants
+  return requestJson('/avai/discuss', { method: 'POST', body, timeoutMs: 120000 })
+}
+
+/** The research record for one /avai/ask session (404 until it has an answered turn). */
+export function fetchAvaiRecord(sessionId) {
+  return requestJson(`/avai/records/${encodeURIComponent(sessionId)}`)
+}
+
+/** Download URL for a record export: `markdown`, `json` or `bibtex`. */
+export function avaiRecordExportUrl(sessionId, format) {
+  return `${AVAI_API_BASE}/avai/records/${encodeURIComponent(sessionId)}/export?format=${encodeURIComponent(format)}`
+}
+
+/** Add a researcher's note to a record, optionally on one turn or one cited verse. */
+export function annotateAvaiRecord(sessionId, { note, author, turn, verseId }) {
+  const body = { note }
+  if (author) body.author = author
+  if (turn) body.turn = turn
+  if (verseId) body.verse_id = verseId
+  return requestJson(`/avai/records/${encodeURIComponent(sessionId)}/annotations`, {
+    method: 'POST',
+    body,
+  })
+}

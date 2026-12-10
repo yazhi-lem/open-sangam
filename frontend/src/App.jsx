@@ -23,36 +23,30 @@ const FloatingAvai = AVAI_ENABLED ? lazy(() => import('./components/avai/Floatin
 
 function AppContent() {
   const location = useLocation()
-  const isAvaiPage = AVAI_ENABLED && location.pathname.startsWith('/avai')
+  const isAvaiPage = AVAI_ENABLED && (location.pathname === '/avai' || location.pathname.startsWith('/avai/'))
+
+  // The அவை is a full-screen app of its own: no site navbar, footer or 3D
+  // background, so it reads as one clean place on a phone.
+  if (isAvaiPage) {
+    return (
+      <Routes>
+        <Route path="/avai/*" element={<Suspense fallback={null}><Avai /></Suspense>} />
+      </Routes>
+    )
+  }
 
   return (
-    <div
-      className={`relative isolate flex flex-col bg-page text-primary selection:bg-accent/20 selection:text-accent ${
-        isAvaiPage ? 'h-screen overflow-hidden' : 'min-h-screen'
-      }`}
-    >
+    <div className="relative isolate flex flex-col min-h-screen bg-page text-primary selection:bg-accent/20 selection:text-accent">
       <ScrollToTop />
       <BackgroundScene />
-      <div
-        className={`relative z-10 flex flex-col flex-1 ${
-          isAvaiPage ? 'h-full overflow-hidden' : 'min-h-screen'
-        }`}
-      >
+      <div className="relative z-10 flex flex-col flex-1 min-h-screen">
         <Navbar />
         <CommandPalette />
-        <main
-          className={`flex-1 flex flex-col ${isAvaiPage ? 'min-h-0 h-0 overflow-hidden' : ''}`}
-        >
+        <main className="flex-1 flex flex-col">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/book/:poemId?/:sectionId?" element={<Book />} />
             <Route path="/reader/:poemId?" element={<Navigate to="/book" replace />} />
-            {AVAI_ENABLED && (
-              <>
-                <Route path="/avai" element={<Suspense fallback={null}><Avai /></Suspense>} />
-                <Route path="/avai/:agentId" element={<Suspense fallback={null}><Avai /></Suspense>} />
-              </>
-            )}
             <Route path="/world" element={<SangamWorldPage />} />
             <Route path="/knowledge" element={<Navigate to="/world" replace />} />
             <Route path="/graph" element={<Navigate to="/world" replace />} />
@@ -63,8 +57,8 @@ function AppContent() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        {!isAvaiPage && <Footer />}
-        {!isAvaiPage && FloatingAvai && (
+        <Footer />
+        {FloatingAvai && (
           <Suspense fallback={null}>
             <FloatingAvai />
           </Suspense>
