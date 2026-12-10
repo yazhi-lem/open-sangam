@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Columns2, Rows2, ChevronLeft, ChevronRight, Copy } from 'lucide-react'
-import { normalizeLayer, visibleLayers, activeLayer } from '../../data/readerLayers.js'
+import { normalizeLayer, visibleLayers } from '../../data/readerLayers.js'
 import { buildGlossaryMap, extractGlossaryEntries } from '../../content/processedContent.js'
 import { TINAI_WORLD } from '../../data/tinaiWorld.js'
 import useAppStore from '../../store/useAppStore'
@@ -183,10 +183,7 @@ export default function Reader({ poem, sectionId }) {
     )
   }
 
-  // Layers this work does not carry (e.g. Natrinai: no transliteration, no audio)
-  // are hidden for every verse of the work — see hiddenLayers in data/poems.js.
-  const shownLayer = activeLayer(layer, poem.hiddenLayers)
-  const show = visibleLayers(shownLayer, poem.hiddenLayers)
+  const show = visibleLayers(layer)
   const contextTinai = sec.tinai ? TINAI_WORLD[sec.tinai] : null
   const glossaryEntries = extractGlossaryEntries(sec, 60)
   const isSection = 'sectionNumber' in sec
@@ -390,7 +387,7 @@ export default function Reader({ poem, sectionId }) {
                 ))}
               </div>
 
-              <LayerToggle layer={shownLayer} hiddenLayers={poem.hiddenLayers} onChange={setLayer} />
+              <LayerToggle layer={layer} onChange={setLayer} />
             </div>
           </div>
         </div>
