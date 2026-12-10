@@ -20,6 +20,7 @@ import avai.poem_names as poem_names
 from avai.tests import poet_kind_baseline as baseline_mod
 from avai.tools import collection as collection_mod
 from avai.tools import get_collection_profile, get_verse, list_poets
+from avai.tools import graph as graph_mod
 from avai.tests.poet_kind_baseline import ABSENT_SYMBOL, CLASS_SYMBOLS
 
 TARGETS = ("kurunthokai", "natrinai", "ainkurunooru", "purananooru")
@@ -568,6 +569,23 @@ def test_provenance_labels_mark_generated_and_editorial_sources(work):
     # Agent-generated research briefs are never a source for these facts.
     for source in provenance.values():
         assert "avai-research" not in source["file"]
+
+
+def test_the_graph_is_parsed_once_and_shared():
+    """One cache for ``graph.json``, not two. (#203 review)
+
+    ``tools/graph.py`` and ``tools/collection.py`` read the same 216 KB file.
+    Collection reads it through ``graph.static_graph()``, so a stale copy cannot
+    disagree with the one the graph tool serves, and #194 has one surface to
+    remove instead of two.
+    """
+    assert graph_mod.static_graph() is graph_mod._GRAPH
+    assert not hasattr(collection_mod, "_GRAPH")
+    assert not hasattr(collection_mod, "GRAPH_FILE")
+    # The provenance block still reports the file it is cross-checked against.
+    assert get_collection_profile("kurunthokai")["provenance"]["graph"]["file"] == (
+        "data/knowledge/graph.json"
+    )
 
 
 def test_missing_metadata_is_reported_not_raised(monkeypatch):

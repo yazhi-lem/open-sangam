@@ -14,6 +14,17 @@ GRAPH_FILE = Path(__file__).resolve().parents[3] / "data" / "knowledge" / "graph
 _GRAPH = json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
 
 
+def static_graph() -> dict:
+    """Return the ``graph.json`` payload parsed at import.
+
+    The one cache for the whole package. ``tools/collection.py`` cross-checks the
+    same file for its provenance block, so it reads through here instead of
+    parsing a second copy: two caches are two staleness surfaces, and one file
+    parsed twice is what #194 exists to remove.
+    """
+    return _GRAPH
+
+
 def _merged_nodes_edges() -> tuple[list[dict], list[dict]]:
     growth = interaction_graph.snapshot()
     return _GRAPH["nodes"] + growth["nodes"], _GRAPH["edges"] + growth["edges"]

@@ -18,7 +18,9 @@ are read for cross-checking only. A disagreement with the derived count is
 exposed in ``consistency`` instead of being silently accepted. Each generated
 artefact reports three separate facts — ``exists``, ``readable`` and
 ``available`` — so provenance and the consistency check can never disagree
-about the same file.
+about the same file. ``graph.json`` is read through ``tools.graph``'s single
+import-time cache instead of a second copy, so the two modules cannot disagree
+about whether the graph loaded (#194 keeps one surface to remove, not two).
 
 No routing, prompt, citation-validator, gate or API behaviour is wired to these
 tools here; Phase 2A only makes the data reachable and testable.
@@ -38,10 +40,10 @@ from ..poem_names import (
     resolve_work,
 )
 from .corpus import DATA_TEXTS, _VERSE_INDEX
+from .graph import static_graph
 
 DATA_ROOT = Path(__file__).resolve().parents[3] / "data"
 MANIFEST_FILE = DATA_ROOT / "pipeline" / "manifest.json"
-GRAPH_FILE = DATA_ROOT / "knowledge" / "graph.json"
 FACTS_FILE = DATA_ROOT / "knowledge" / "collection_facts.json"
 
 # How many poets the profile summarises. ``list_poets`` returns the full index,
@@ -116,7 +118,6 @@ def _load_json(path: Path) -> dict:
 
 
 _MANIFEST = _load_json(MANIFEST_FILE)
-_GRAPH = _load_json(GRAPH_FILE)
 _EDITORIAL = _load_json(FACTS_FILE)
 
 
@@ -160,8 +161,8 @@ def _poet_kind(value: Optional[str]) -> str:
 
 def _unresolved(poem: str) -> dict:
     return {
-        "error": f"தொகுப்பு கண்டுபிடிக்கப்படவில்லை: {poem!r}",
-        "reason": "ambiguous_alias" if is_ambiguous("work", poem) else "unresolved_argument",
+        "error": f"தொகுப்பைக் கண்டுபிடிக்க முடியவில்லை: {poem!r}",
+        "reason": "ambiguous_alias" if is_ambiguous(poem) else "unresolved_argument",
         "expected": list(CANONICAL_WORK_IDS),
     }
 
@@ -440,7 +441,11 @@ def _source_checks(
     )
 
     graph_node = next(
-        (node for node in (_GRAPH.get("nodes") or []) if node.get("id") == f"poem:{work}"),
+        (
+            node
+            for node in (static_graph().get("nodes") or [])
+            if node.get("id") == f"poem:{work}"
+        ),
         None,
     )
     graph_weight = graph_node.get("weight") if graph_node else None
@@ -578,7 +583,7 @@ def get_collection_profile(poem: str) -> dict:
             "graph": {
                 "file": "data/knowledge/graph.json",
                 "derivation": "generated",
-                "available": bool(_GRAPH),
+                "available": bool(static_graph()),
             },
             "editorial": {
                 "file": "data/knowledge/collection_facts.json",
