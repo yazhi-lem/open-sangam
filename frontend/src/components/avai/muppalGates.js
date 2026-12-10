@@ -38,6 +38,21 @@ export const MUPPAL_GATES = [
 /** Shown when a gate is neither pass nor fail. Never silently a pass. */
 export const UNKNOWN_LABEL = { ta: 'தெரியவில்லை', en: 'unknown' }
 
+/**
+ * The verdict's Tamil words, in one place: the site-wide launcher
+ * (`MuppalVerdict.jsx`, bilingual) and the அவை app's own renderer
+ * (`app/parts.jsx`, Tamil only) both read these, so the two surfaces cannot
+ * drift into different words for the same state. No new Tamil is introduced
+ * here; these are the strings the launcher already shipped.
+ */
+export const MUPPAL_LABELS_TA = {
+  label: 'முப்பால் தேர்வு',
+  failedBanner: 'இந்த விடை முப்பால் தேர்வில் தேரவில்லை',
+  pass: 'தேர்ந்தது',
+  fail: 'தேரவில்லை',
+  unknown: UNKNOWN_LABEL.ta,
+}
+
 function isPlainObject(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 }

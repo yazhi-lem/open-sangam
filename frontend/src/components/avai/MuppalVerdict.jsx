@@ -17,7 +17,7 @@
 import { CircleHelp, CircleX, ShieldCheck } from 'lucide-react'
 import LanguageText from '../ui/LanguageText'
 import useAppStore from '../../store/useAppStore'
-import { UNKNOWN_LABEL, normalizeGates } from './muppalGates.js'
+import { MUPPAL_LABELS_TA, UNKNOWN_LABEL, normalizeGates } from './muppalGates.js'
 
 const STATE_STYLE = {
   pass: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
@@ -28,13 +28,8 @@ const STATE_STYLE = {
 const STATE_ICON = { pass: ShieldCheck, fail: CircleX, unknown: CircleHelp }
 
 const COPY = {
-  ta: {
-    label: 'முப்பால் தேர்வு',
-    failedBanner: 'இந்த விடை முப்பால் தேர்வில் தேரவில்லை',
-    pass: 'தேர்ந்தது',
-    fail: 'தேரவில்லை',
-    unknown: UNKNOWN_LABEL.ta,
-  },
+  // Shared with the அவை app's Tamil-only renderer (app/parts.jsx).
+  ta: MUPPAL_LABELS_TA,
   en: {
     label: 'Muppal verdict',
     failedBanner: 'This answer did not pass the muppal harness',

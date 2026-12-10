@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { councilMember, verseLabel, verseLink } from '../../../data/avaiCouncil'
 import { useTheme } from '../../../hooks/useTheme'
+import { MUPPAL_LABELS_TA, normalizeGates } from '../muppalGates'
 
 /**
  * The AVAI emblem. Brand kit pairing: Bronze only on Ink, Deep Bronze on Cream.
@@ -116,5 +117,60 @@ export function Composer({ value, onChange, onSubmit, placeholder, sendLabel, di
         </button>
       </div>
     </form>
+  )
+}
+
+/**
+ * The முப்பால் verdict on one answer, in the app's own Tamil and CSS.
+ *
+ * It reads the same `muppalGates.js` projection as the site-wide launcher
+ * (`components/avai/MuppalVerdict.jsx`) but draws with `av-*` classes instead
+ * of Tailwind, because everything inside `.avai-app` is Tamil-only and branded
+ * by `avai.css`. The rules it must not break are the launcher's: a failed gate
+ * is always visible and never softened, and a gate with no data reads
+ * "தெரியவில்லை", never "தேர்ந்தது". No verdict at all draws nothing, so a
+ * saved thread from before this existed, or an offline fallback, is unchanged.
+ */
+export function MuppalVerdict({ verdict }) {
+  const gates = normalizeGates(verdict)
+  if (!gates) return null
+
+  const failed = gates.filter((gate) => gate.state === 'fail')
+  const labels = MUPPAL_LABELS_TA
+
+  return (
+    <section className="av-verdict" data-state={failed.length > 0 ? 'fail' : 'pass'} aria-label={labels.label}>
+      {failed.length > 0 && <p className="av-verdict-banner">{labels.failedBanner}</p>}
+      <ul className="av-gates">
+        {gates.map((gate) => {
+          const stateLabel = labels[gate.state]
+          const score = gate.score === null ? null : `${Math.round(gate.score * 100)}%`
+          return (
+            <li
+              key={gate.key}
+              className="av-gate"
+              data-gate={gate.key}
+              data-state={gate.state}
+              // The score only lives in the tooltip otherwise, so it goes into
+              // the accessible name too; the visible text stays small.
+              title={score === null ? stateLabel : `${stateLabel} · ${score}`}
+              aria-label={score === null ? `${gate.ta} · ${stateLabel}` : `${gate.ta} · ${stateLabel} · ${score}`}
+            >
+              <span lang="ta">{gate.ta}</span>
+              <span className="av-gate-state">{stateLabel}</span>
+            </li>
+          )
+        })}
+        <li className="av-gate-label">{labels.label}</li>
+      </ul>
+      {/* The gate's own Tamil reason, always shown for a failure. */}
+      {failed.some((gate) => gate.reasons.length > 0) && (
+        <ul className="av-verdict-reasons">
+          {failed.map((gate) =>
+            gate.reasons.map((reason, index) => <li key={`${gate.key}-${index}`}>{reason}</li>),
+          )}
+        </ul>
+      )}
+    </section>
   )
 }

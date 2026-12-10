@@ -13,9 +13,8 @@ import Markdown from '../../ui/Markdown'
 import { askAvaiAgent } from '../../../services/avaiService'
 import { COPY, COUNCIL, COUNCIL_IDS, TOPIC_GROUPS, councilMember } from '../../../data/avaiCouncil'
 import { recordAskTurn } from '../../../data/avaiJournal'
-import MuppalVerdict from '../MuppalVerdict'
 import { muppalSummary } from '../muppalGates'
-import { Composer, Emblem, Typing, VerseChips } from './parts'
+import { Composer, Emblem, MuppalVerdict, Typing, VerseChips } from './parts'
 
 const T = COPY.ask
 const THREAD_KEY = 'open_sangam_avai_app_thread:'
