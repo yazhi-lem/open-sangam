@@ -46,8 +46,12 @@ FACTS_FILE = DATA_ROOT / "knowledge" / "collection_facts.json"
 
 # How many poets the profile summarises. ``list_poets`` returns the full index,
 # capped at ``_MAX_POETS`` per call so one tool result cannot flood a context.
+# ``_DEFAULT_POET_LIMIT`` is also the fallback when a caller supplies a limit the
+# function cannot use: a model may pass ``null`` or a non-numeric string, and a
+# tool must answer rather than raise mid-conversation.
 _PROFILE_TOP_POETS = 10
 _MAX_POETS = 200
+_DEFAULT_POET_LIMIT = 50
 
 # Some normalized records carry an explicit "author unknown" sentence instead of
 # a null poet. That is an absence of attribution, not a poet: listing it would
@@ -247,6 +251,103 @@ def _corpus_facts(work: str) -> dict:
     }
 
 
+# The locator a work may carry instead of a verse number. A work is only given a
+# scheme when *every* record agrees, so a mixed work degrades to ``none`` rather
+# than picking whichever field happened to appear first.
+_NUMBERING_SCHEMES = (
+    ("verse", ("number",)),
+    ("line_range", ("lineStart", "lineEnd")),
+    ("section", ("sectionNumber",)),
+)
+
+# An editorial range is trusted only when the entry carries this exact review
+# status. Anything else, including ``unreviewed`` and ``pending_signoff``, leaves
+# the boundaries unverified.
+_REVIEWED_STATUS = "reviewed"
+
+
+def _reviewed_range(entry: dict, editorial_available: bool) -> Optional[dict]:
+    """Return an explicitly reviewed verse range, or ``None``.
+
+    A range is only usable when BOTH hold:
+
+    1. the editorial entry carries an explicit reviewed sign-off status, and
+    2. the range is well formed: integer ``min``/``max``, ``1 <= min <= max``.
+
+    An unsigned or malformed range must never be presented as verified, so every
+    other case returns ``None`` and the caller keeps ``boundaryCheck`` unknown.
+    ``bool`` is rejected explicitly: it is an ``int`` subclass, and ``True`` is
+    not a verse number.
+    """
+    if not editorial_available:
+        return None
+    if entry.get("reviewStatus") != _REVIEWED_STATUS:
+        return None
+    reviewed = entry.get("reviewedNumberRange")
+    if not isinstance(reviewed, dict):
+        return None
+    low, high = reviewed.get("min"), reviewed.get("max")
+    for value in (low, high):
+        if not isinstance(value, int) or isinstance(value, bool):
+            return None
+    if low < 1 or high < low:
+        return None
+    return {"min": low, "max": high}
+
+
+def _numbering_facts(records: list, reviewed: Optional[dict]) -> dict:
+    """Describe how a work is numbered, without asserting unverified boundaries.
+
+    ``observedRange`` is what this corpus happens to hold — an observation, not
+    an authority. ``missingNumbers`` (returned separately) only ever describes
+    gaps *between* the observed minimum and maximum, so a lost first or last
+    verse is invisible there. That is why ``boundaryCheck`` stays ``unknown``
+    unless an editorial entry supplies a reviewed range: nothing in the corpus
+    alone can prove which verses were meant to exist.
+
+    Args:
+        records: the normalized records of one work.
+        reviewed: the reviewed range from ``_reviewed_range``, or ``None``.
+    """
+    if not records:
+        return {
+            "scheme": "none",
+            "available": False,
+            "reason": "no_records",
+            "observedRange": None,
+            "boundaryCheck": "unknown",
+            "reviewedRange": None,
+        }
+
+    scheme = "none"
+    for candidate, fields in _NUMBERING_SCHEMES:
+        if all(all(isinstance(record.get(f), int) for f in fields) for record in records):
+            scheme = candidate
+            break
+
+    numbers = sorted(
+        record["number"] for record in records if isinstance(record.get("number"), int)
+    )
+    observed = {"min": numbers[0], "max": numbers[-1]} if numbers else None
+
+    boundary = "unknown"
+    if reviewed is not None and observed is not None:
+        boundary = (
+            "verified"
+            if observed["min"] == reviewed["min"] and observed["max"] == reviewed["max"]
+            else "discrepancy"
+        )
+
+    return {
+        "scheme": scheme,
+        "available": scheme != "none",
+        "reason": None if scheme != "none" else "no_numbering_field",
+        "observedRange": observed,
+        "boundaryCheck": boundary,
+        "reviewedRange": reviewed,
+    }
+
+
 def _poet_facts(work: str) -> tuple[dict, list[dict]]:
     """Return ``(poetIndex, full_poet_list)`` derived from the records."""
     records = _RECORDS_BY_WORK.get(work, [])
@@ -408,6 +509,9 @@ def get_collection_profile(poem: str) -> dict:
         "not_curated" if not editorial_available else "unreviewed"
     )
 
+    reviewed_range = _reviewed_range(editorial_entry, editorial_available)
+    numbering = _numbering_facts(_RECORDS_BY_WORK.get(work, []), reviewed_range)
+
     package = _datapackage_state(work)
     combined = _combined_state(work)
     checks = _source_checks(work, corpus, poet_index["coverage"], package, combined)
@@ -433,6 +537,7 @@ def get_collection_profile(poem: str) -> dict:
         "corpusCount": corpus["corpusCount"],
         "numberRange": corpus["numberRange"],
         "missingNumbers": corpus["missingNumbers"],
+        "numbering": numbering,
         "canonicalCount": canonical_count,
         "countSource": count_source,
         "reviewStatus": review_status,
@@ -494,13 +599,20 @@ def list_poets(poem: str, limit: int = 50) -> dict:
 
     Args:
         poem: work name in Tamil, Romanised or English, e.g. "புறநானூறு".
-        limit: maximum number of poets to return (1-200, clamped).
+        limit: maximum number of poets to return. Values above 200 are clamped to
+            200 and values below 1 to 1; ``None``, a non-numeric string, or any
+            other unusable value falls back to ``_DEFAULT_POET_LIMIT`` instead of
+            raising, so a malformed tool argument cannot break an answer.
     """
     work = resolve_work(poem)
     if work is None:
         return _unresolved(poem)
 
-    limit = max(1, min(int(limit), _MAX_POETS))
+    try:
+        requested = int(limit)
+    except (TypeError, ValueError):
+        requested = _DEFAULT_POET_LIMIT
+    limit = max(1, min(requested, _MAX_POETS))
     poet_index, poets = _poet_facts(work)
     return {
         "poem": work,

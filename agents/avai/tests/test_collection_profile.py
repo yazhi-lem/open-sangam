@@ -11,13 +11,16 @@ committed corpus.
 
 import functools
 import json
+import re
 import unicodedata
 
 import pytest
 
 import avai.poem_names as poem_names
+from avai.tests import poet_kind_baseline as baseline_mod
 from avai.tools import collection as collection_mod
 from avai.tools import get_collection_profile, get_verse, list_poets
+from avai.tests.poet_kind_baseline import ABSENT_SYMBOL, CLASS_SYMBOLS
 
 TARGETS = ("kurunthokai", "natrinai", "ainkurunooru", "purananooru")
 TINAI_KEYS = {"kurinji", "mullai", "marutam", "neytal", "palai"}
@@ -67,7 +70,71 @@ TARGET_POET_COVERAGE = {
         "records": 400,
     },
 }
-CORPUS_POET_KIND_COUNTS = {"named": 3801, "unknown": 77, "none": 2289}
+# Growth-safe classification baseline. An aggregate whole-corpus count (the
+# previous shape of this guard) fails whenever the corpus legitimately grows —
+# a new work, a backfilled verse, or verse 320 returning all change the total.
+#
+# These are per-work FLOORS on each class. A floor detects every transition of an
+# existing record (named->unknown, unknown->named, named->none, unknown->none,
+# none->named, none->unknown) because each transition lowers the class it leaves.
+# Additions only raise a class, so new records and new works stay green. A work
+# absent from this map is not checked.
+#
+# When a corpus change is intentional, update the affected entry in the same PR —
+# the same convention `pipeline/manifest.json` already follows for its baseline.
+PINNED_WORK_POET_COUNTS = {
+    "acharakkovai": {"named": 0, "unknown": 0, "none": 97},
+    "ainkurunooru": {"named": 500, "unknown": 0, "none": 0},
+    "ainthinai-aimpathu": {"named": 0, "unknown": 0, "none": 49},
+    "ainthinai-ezhupathu": {"named": 0, "unknown": 0, "none": 65},
+    "akananooru": {"named": 397, "unknown": 3, "none": 0},
+    "elathi": {"named": 0, "unknown": 0, "none": 80},
+    "iniyavai-narpathu": {"named": 0, "unknown": 0, "none": 40},
+    "inna-narpathu": {"named": 0, "unknown": 0, "none": 40},
+    "kaar-narpathu": {"named": 0, "unknown": 0, "none": 40},
+    "kainnilai": {"named": 0, "unknown": 0, "none": 60},
+    "kalavazhi-narpathu": {"named": 0, "unknown": 0, "none": 40},
+    "kalithokai": {"named": 149, "unknown": 0, "none": 0},
+    "kurinjipattu": {"named": 25, "unknown": 0, "none": 0},
+    "kurunthokai": {"named": 388, "unknown": 10, "none": 2},
+    "maduraikanchi": {"named": 63, "unknown": 0, "none": 0},
+    "malaipadukadam": {"named": 45, "unknown": 0, "none": 0},
+    "manimekalai": {"named": 0, "unknown": 0, "none": 31},
+    "mullaippattu": {"named": 18, "unknown": 0, "none": 0},
+    "muthumozhikkanchi": {"named": 0, "unknown": 0, "none": 100},
+    "naladiyar": {"named": 400, "unknown": 0, "none": 0},
+    "nanmanikkadikai": {"named": 0, "unknown": 0, "none": 106},
+    "natrinai": {"named": 340, "unknown": 60, "none": 0},
+    "nedunalvadai": {"named": 17, "unknown": 0, "none": 0},
+    "paripadal": {"named": 19, "unknown": 4, "none": 0},
+    "pathitrupathu": {"named": 80, "unknown": 0, "none": 0},
+    "pattinappalai": {"named": 30, "unknown": 0, "none": 0},
+    "pazhamozhi-nanuru": {"named": 0, "unknown": 0, "none": 395},
+    "perumpanatrupadai": {"named": 0, "unknown": 0, "none": 41},
+    "perunkathai": {"named": 0, "unknown": 0, "none": 99},
+    "porunaratrupadai": {"named": 0, "unknown": 0, "none": 21},
+    "purananooru": {"named": 0, "unknown": 0, "none": 400},
+    "ramavataram": {"named": 0, "unknown": 0, "none": 125},
+    "sirupanatrupadai": {"named": 0, "unknown": 0, "none": 25},
+    "sirupanjamulam": {"named": 0, "unknown": 0, "none": 98},
+    "thinaimalai-nurraimpathu": {"named": 0, "unknown": 0, "none": 153},
+    "thinaimozhi-aimpathu": {"named": 0, "unknown": 0, "none": 50},
+    "thirikadugam": {"named": 0, "unknown": 0, "none": 100},
+    "thirukkural": {"named": 1330, "unknown": 0, "none": 0},
+    "thirumurugatrupadai": {"named": 0, "unknown": 0, "none": 32},
+}
+
+# Second guard: correctness for records the floors cannot see (i.e. NEW records).
+# An author string containing an absence verb root is never a poet, whatever its
+# ending — this catches `தெரியாது`, `அறியோம்` and `யாரும் அறியார்`, which the
+# suffix marker list in collection.py does not cover. An author string with no
+# Tamil script at all is never a Tamil poet either (`N/A`, `na`, `-`).
+ABSENCE_VERB_ROOTS = ("தெரிய", "அறிய", "கிடைக்க")
+TAMIL_SCRIPT_RE = re.compile("[\u0B80-\u0BFF]")
+
+# Deliberate escape hatch: a genuine name that contains an absence root must be
+# added here with a citation, never silently exempted.
+KNOWN_NAME_CONTAINS_ABSENCE_ROOT: frozenset[str] = frozenset()
 
 
 # --------------------------------------------------------------------------- #
@@ -261,6 +328,219 @@ def test_list_poets_respects_limit_and_orders_by_count():
     counts = [entry["count"] for entry in full["poets"]]
     assert counts == sorted(counts, reverse=True)
     assert list_poets("kurunthokai", limit=0)["poets"]  # clamped to at least one
+
+
+@pytest.mark.parametrize(
+    "bad_limit",
+    [None, "notanumber", "", [50], {}, True, float("nan")],
+)
+def test_list_poets_falls_back_when_the_limit_is_unusable(bad_limit):
+    """A malformed limit must degrade to the default, never raise.
+
+    A model can pass ``null`` or a non-numeric string; raising here would surface
+    as a tool error mid-answer. ``True`` and ``nan`` are the awkward ones: both
+    would coerce to a number (``1`` / raise) without the guard.
+    """
+    result = list_poets("kurunthokai", limit=bad_limit)
+    assert 1 <= len(result["poets"]) <= collection_mod._MAX_POETS
+
+
+@pytest.mark.parametrize(
+    "good_limit,expected",
+    [(1, 1), (3, 3), ("50", 50), (3.7, 3), (-5, 1), (0, 1), (10_000, 200), (10**9, 200)],
+)
+def test_list_poets_clamps_numeric_limits(good_limit, expected):
+    assert len(list_poets("kurunthokai", limit=good_limit)["poets"]) == expected
+
+
+def test_list_poets_never_returns_more_than_it_has():
+    listed = list_poets("purananooru", limit=10_000)
+    assert listed["distinct"] == 0
+    assert listed["poets"] == []
+
+
+# --------------------------------------------------------------------------- #
+# Numbering scheme and honest boundary reporting
+# --------------------------------------------------------------------------- #
+
+# The three numbering schemes present in the corpus. The epics matter: they are
+# section-numbered and carry NO line range, so "no integer verse number" alone
+# must never be read as line numbering.
+LINE_NUMBERED_WORKS = (
+    "kurinjipattu",
+    "maduraikanchi",
+    "malaipadukadam",
+    "mullaippattu",
+    "nedunalvadai",
+    "pattinappalai",
+    "perumpanatrupadai",
+    "porunaratrupadai",
+    "sirupanatrupadai",
+    "thirumurugatrupadai",
+)
+SECTION_NUMBERED_WORKS = ("manimekalai", "perunkathai", "ramavataram")
+
+
+def test_numbering_scheme_taxonomy_is_exhaustive():
+    """Every work resolves to one of three schemes; the split is 26 / 10 / 3."""
+    schemes = {work: get_collection_profile(work)["numbering"]["scheme"] for work in poem_names.CANONICAL_WORK_IDS}
+    by_scheme = {
+        scheme: sorted(work for work, value in schemes.items() if value == scheme)
+        for scheme in ("verse", "line_range", "section", "none")
+    }
+    assert len(by_scheme["verse"]) == 26
+    assert by_scheme["line_range"] == sorted(LINE_NUMBERED_WORKS)
+    assert by_scheme["section"] == sorted(SECTION_NUMBERED_WORKS)
+    assert by_scheme["none"] == [], "no committed work should be unnumbered"
+
+
+@pytest.mark.parametrize("work", SECTION_NUMBERED_WORKS)
+def test_section_numbered_epics_are_not_reported_as_line_numbered(work):
+    """These carry sectionNumber only — labelling them line_range would be a lie."""
+    numbering = get_collection_profile(work)["numbering"]
+    assert numbering["scheme"] == "section"
+    assert numbering["available"] is True
+    assert numbering["observedRange"] is None
+
+
+@pytest.mark.parametrize("work", LINE_NUMBERED_WORKS)
+def test_line_numbered_idylls_report_line_range(work):
+    numbering = get_collection_profile(work)["numbering"]
+    assert numbering["scheme"] == "line_range"
+    assert numbering["available"] is True
+    assert numbering["observedRange"] is None
+
+
+@pytest.mark.parametrize("work", TARGETS)
+def test_verse_numbered_works_report_an_observed_number_range(work):
+    numbering = get_collection_profile(work)["numbering"]
+    assert numbering["scheme"] == "verse"
+    assert numbering["observedRange"] == get_collection_profile(work)["numberRange"]
+
+
+def test_mixed_locator_fields_degrade_to_none():
+    """A work whose records disagree must not borrow a scheme from one record."""
+    records = [{"lineStart": 1, "lineEnd": 2}, {"number": 7}]
+    numbering = collection_mod._numbering_facts(records, None)
+    assert numbering["scheme"] == "none"
+    assert numbering["available"] is False
+    assert numbering["reason"] == "no_numbering_field"
+
+
+def test_partial_line_range_on_every_record_is_line_range():
+    """A consistent shared locator is enough; a record may carry extra fields."""
+    records = [{"number": 1, "lineStart": 1, "lineEnd": 2}, {"lineStart": 5, "lineEnd": 9}]
+    assert collection_mod._numbering_facts(records, None)["scheme"] == "line_range"
+
+
+def test_scheme_precedence_is_verse_then_line_range_then_section():
+    """When several locators agree on every record, the first in order wins."""
+    both = [
+        {"number": 1, "lineStart": 1, "lineEnd": 2, "sectionNumber": 1},
+        {"number": 2, "lineStart": 3, "lineEnd": 4, "sectionNumber": 2},
+    ]
+    assert collection_mod._numbering_facts(both, None)["scheme"] == "verse"
+    no_verse = [
+        {"lineStart": 1, "lineEnd": 2, "sectionNumber": 1},
+        {"lineStart": 3, "lineEnd": 4, "sectionNumber": 2},
+    ]
+    assert collection_mod._numbering_facts(no_verse, None)["scheme"] == "line_range"
+
+
+def test_empty_work_reports_no_records():
+    numbering = collection_mod._numbering_facts([], None)
+    assert numbering == {
+        "scheme": "none",
+        "available": False,
+        "reason": "no_records",
+        "observedRange": None,
+        "boundaryCheck": "unknown",
+        "reviewedRange": None,
+    }
+
+
+@pytest.mark.parametrize("work", poem_names.CANONICAL_WORK_IDS)
+def test_boundaries_are_unknown_until_an_explicit_review_exists(work):
+    """No committed work has a reviewed range, so nothing may claim verification."""
+    numbering = get_collection_profile(work)["numbering"]
+    assert numbering["boundaryCheck"] == "unknown"
+    assert numbering["reviewedRange"] is None
+
+
+def _set_editorial(monkeypatch, entry):
+    monkeypatch.setattr(
+        collection_mod, "_EDITORIAL", {"works": {"kurunthokai": entry}}
+    )
+
+
+def test_reviewed_range_is_used_when_status_and_range_both_present(monkeypatch):
+    _set_editorial(
+        monkeypatch,
+        {"reviewStatus": "reviewed", "reviewedNumberRange": {"min": 1, "max": 401}},
+    )
+    numbering = get_collection_profile("kurunthokai")["numbering"]
+    assert numbering["reviewedRange"] == {"min": 1, "max": 401}
+    assert numbering["boundaryCheck"] == "verified"
+
+
+@pytest.mark.parametrize(
+    "status",
+    ["unreviewed", "pending_signoff", "not_curated", None, "reviewed_ish"],
+)
+def test_range_without_an_explicit_review_status_is_not_trusted(monkeypatch, status):
+    """A range alone proves nothing: the sign-off status gates it."""
+    _set_editorial(
+        monkeypatch,
+        {"reviewStatus": status, "reviewedNumberRange": {"min": 1, "max": 401}},
+    )
+    numbering = get_collection_profile("kurunthokai")["numbering"]
+    assert numbering["boundaryCheck"] == "unknown"
+    assert numbering["reviewedRange"] is None
+
+
+@pytest.mark.parametrize(
+    "bad_range",
+    [
+        None,
+        [],
+        "1-401",
+        {},
+        {"min": 1},
+        {"max": 401},
+        {"min": 0, "max": 401},
+        {"min": 401, "max": 1},
+        {"min": "1", "max": "401"},
+        {"min": True, "max": 401},
+    ],
+)
+def test_malformed_reviewed_range_is_rejected(monkeypatch, bad_range):
+    """An invalid range must leave the boundaries unverified, not crash."""
+    _set_editorial(monkeypatch, {"reviewStatus": "reviewed", "reviewedNumberRange": bad_range})
+    numbering = get_collection_profile("kurunthokai")["numbering"]
+    assert numbering["boundaryCheck"] == "unknown"
+    assert numbering["reviewedRange"] is None
+
+
+def test_missing_boundary_verse_is_a_discrepancy_against_a_reviewed_range(monkeypatch):
+    """The blind spot this block exists for: min/max cannot see a lost first verse."""
+    _set_editorial(
+        monkeypatch,
+        {"reviewStatus": "reviewed", "reviewedNumberRange": {"min": 1, "max": 401}},
+    )
+    records = collection_mod._RECORDS_BY_WORK["kurunthokai"]
+    without_first = [record for record in records if record.get("number") != 1]
+    monkeypatch.setitem(collection_mod._RECORDS_BY_WORK, "kurunthokai", without_first)
+
+    profile = get_collection_profile("kurunthokai")
+    assert profile["missingNumbers"] == [320], "interior-gap semantics must not change"
+    assert profile["numbering"]["observedRange"]["min"] == 2
+    assert profile["numbering"]["boundaryCheck"] == "discrepancy"
+
+
+def test_missing_numbers_semantics_are_unchanged():
+    assert get_collection_profile("kurunthokai")["missingNumbers"] == [320]
+    assert get_collection_profile("kurunthokai")["numberRange"] == {"min": 1, "max": 401}
+    assert get_collection_profile("natrinai")["missingNumbers"] == []
 
 
 # --------------------------------------------------------------------------- #
@@ -468,17 +748,372 @@ def _corpus_author_strings() -> tuple[tuple[str, str], ...]:
 
 
 @functools.lru_cache(maxsize=1)
-def _corpus_poet_kind_counts() -> dict[str, int]:
-    """Classify every normalized record, including empty author fields."""
-    counts = {"named": 0, "unknown": 0, "none": 0}
-    for path in sorted(collection_mod.DATA_TEXTS.glob("*/normalized/*.json")):
-        record = json.loads(path.read_text(encoding="utf-8"))
-        counts[collection_mod._poet_kind(record.get("poet"))] += 1
+def _corpus_poet_kind_counts_by_work() -> dict[str, dict[str, int]]:
+    """Classify every normalized record per work, including empty author fields."""
+    counts: dict[str, dict[str, int]] = {}
+    for work, records in collection_mod._RECORDS_BY_WORK.items():
+        bucket = {"named": 0, "unknown": 0, "none": 0}
+        for record in records:
+            bucket[collection_mod._poet_kind(record.get("poet"))] += 1
+        counts[work] = bucket
     return counts
 
 
-def test_corpus_poet_classification_counts_are_unchanged():
-    assert _corpus_poet_kind_counts() == CORPUS_POET_KIND_COUNTS
+def _count_drops(
+    pinned: dict[str, dict[str, int]], current: dict[str, dict[str, int]]
+) -> list[tuple[str, str, int, int]]:
+    """Return ``(work, kind, pinned, current)`` for every class that fell.
+
+    A fall means a record left that class: either it was reclassified or it was
+    removed. Only works present in ``pinned`` are judged, so adding a work is
+    never a failure; additions to an existing work only raise a class.
+    """
+    drops = []
+    for work, expected in pinned.items():
+        actual = current.get(work)
+        if actual is None:
+            drops.append((work, "(missing work)", 0, 0))
+            continue
+        for kind, floor in expected.items():
+            if actual.get(kind, 0) < floor:
+                drops.append((work, kind, floor, actual.get(kind, 0)))
+    return drops
+
+
+def _named_author_violations(records: list) -> list[tuple[str, str, str]]:
+    """Return ``(verse id, value, reason)`` for author strings wrongly named.
+
+    Independent of the marker list by construction: clause 1 keys on a verb root
+    regardless of ending, clause 2 keys on the absence of Tamil script. Either
+    way a new record cannot arrive classified as a poet.
+    """
+    violations = []
+    for record in records:
+        value = record.get("poet")
+        if not value or not str(value).strip():
+            continue
+        if collection_mod._poet_kind(value) != "named":
+            continue
+        text = collection_mod._normalise_poet(value)
+        if any(root in text for root in ABSENCE_VERB_ROOTS):
+            if text not in KNOWN_NAME_CONTAINS_ABSENCE_ROOT:
+                violations.append((record.get("id"), str(value), "absence_verb_root"))
+        elif not TAMIL_SCRIPT_RE.search(text):
+            violations.append((record.get("id"), str(value), "no_tamil_script"))
+    return violations
+
+
+def test_existing_work_poet_counts_never_decrease():
+    """The committed corpus must sit on or above every pinned floor."""
+    drops = _count_drops(PINNED_WORK_POET_COUNTS, _corpus_poet_kind_counts_by_work())
+    assert drops == [], f"poet classification regressed: {drops}"
+
+
+@pytest.mark.parametrize(
+    "moved_from,moved_to",
+    [
+        ("named", "unknown"),
+        ("unknown", "named"),
+        ("named", "none"),
+        ("unknown", "none"),
+        ("none", "named"),
+        ("none", "unknown"),
+    ],
+)
+def test_guard_detects_every_reclassification_of_an_existing_record(moved_from, moved_to):
+    """All six class transitions must fail, including `none -> named`.
+
+    `none -> named` is the case a two-clause named/unknown guard misses: neither
+    floor falls when a record that had no poet gains one. The `none` floor is
+    what catches it.
+    """
+    work = "kurunthokai"
+    current = dict(_corpus_poet_kind_counts_by_work())
+    moved = dict(current[work])
+    moved[moved_from] -= 1
+    moved[moved_to] += 1
+    current[work] = moved
+    assert _count_drops(PINNED_WORK_POET_COUNTS, current) != []
+
+
+def test_guard_permits_new_records_in_an_existing_work():
+    work = "kurunthokai"
+    current = dict(_corpus_poet_kind_counts_by_work())
+    for kind in ("named", "unknown", "none"):
+        grown = dict(current[work])
+        grown[kind] += 1
+        current[work] = grown
+        assert _count_drops(PINNED_WORK_POET_COUNTS, current) == []
+
+
+def test_guard_permits_a_new_work():
+    current = dict(_corpus_poet_kind_counts_by_work())
+    current["a_future_work"] = {"named": 5, "unknown": 999, "none": 0}
+    assert _count_drops(PINNED_WORK_POET_COUNTS, current) == []
+
+
+def test_guard_reports_a_vanished_work():
+    current = dict(_corpus_poet_kind_counts_by_work())
+    current.pop("kurunthokai")
+    assert ("kurunthokai", "(missing work)", 0, 0) in _count_drops(
+        PINNED_WORK_POET_COUNTS, current
+    )
+
+
+def test_no_named_author_string_hides_an_absence_or_lost_script():
+    """Guard 2 over the whole corpus: currently zero violations."""
+    violations = []
+    for records in collection_mod._RECORDS_BY_WORK.values():
+        violations.extend(_named_author_violations(records))
+    assert violations == [], f"new author strings classified as poets: {violations[:5]}"
+
+
+@pytest.mark.parametrize(
+    "value,reason",
+    [
+        ("யாரும் அறியார்", "absence_verb_root"),
+        ("தெரியாது", "absence_verb_root"),
+        ("அறியோம்", "absence_verb_root"),
+        ("யாரும் கிடைக்கார்", "absence_verb_root"),
+        ("N/A", "no_tamil_script"),
+        ("na", "no_tamil_script"),
+        ("-", "no_tamil_script"),
+    ],
+)
+def test_guard_2_flags_corrupt_new_author_strings(value, reason):
+    """These are exactly the #195 gaps: the guard holds the line without fixing them."""
+    record = {"id": "synthetic_001", "poet": value}
+    violations = _named_author_violations([record])
+    if violations:
+        assert violations == [("synthetic_001", value, reason)]
+    else:
+        # Classified as `unknown` already, so it cannot leak as a poet.
+        assert collection_mod._poet_kind(value) == "unknown"
+
+
+def test_guard_2_accepts_ordinary_poet_names():
+    for value in ("கபிலர்", "பரணர்", "அறிவுடை நம்பியார்.", "திருவள்ளுவர்"):
+        assert _named_author_violations([{"id": "x", "poet": value}]) == []
+
+
+# --------------------------------------------------------------------------- #
+# Identity guard — per-position classification baseline (Design C)
+#
+# The count floors above catch a reclassification only while no other record
+# compensates for it. These tests pin the stronger guard: one character per verse
+# number, compared position by position, so growth cannot hide a change.
+# --------------------------------------------------------------------------- #
+
+GUARD_WORK = "kurunthokai"
+
+
+def _reject(vector, index, symbol):
+    return vector[:index] + symbol + vector[index + 1:]
+
+
+def _position_of(vector, symbol):
+    return vector.index(symbol)
+
+
+def test_baseline_matches_the_committed_corpus():
+    """The committed baseline and the corpus must agree, position by position."""
+    current = baseline_mod.build_vectors(collection_mod._RECORDS_BY_WORK)
+    assert baseline_mod.vector_violations(baseline_mod.POET_KIND_VECTORS, current) == []
+    assert current == baseline_mod.POET_KIND_VECTORS
+
+
+def test_baseline_covers_every_committed_work():
+    assert set(baseline_mod.POET_KIND_VECTORS) == set(collection_mod._RECORDS_BY_WORK)
+    assert set(baseline_mod.POET_KIND_VECTORS) == set(poem_names.CANONICAL_WORK_IDS)
+    alphabet = {char for vector in baseline_mod.POET_KIND_VECTORS.values() for char in vector}
+    assert alphabet <= baseline_mod.ALLOWED_SYMBOLS
+
+
+@pytest.mark.parametrize(
+    "moved_from,moved_to",
+    [("none", "named"), ("none", "unknown"), ("named", "unknown"), ("unknown", "none")],
+)
+def test_compensated_reclassification_is_caught_by_the_identity_guard(moved_from, moved_to):
+    """The adversarial case: a reclassification hidden behind compensating growth.
+
+    Step 1 records that the count floors are fooled — this is the documented
+    limitation, asserted so nobody later believes the floors are sufficient.
+    Step 2 proves the identity guard still sees the existing record change.
+    """
+    baseline = baseline_mod.POET_KIND_VECTORS[GUARD_WORK]
+    index = _position_of(baseline, CLASS_SYMBOLS[moved_from])
+
+    # 1. Count floors: move one record, then restore its class with a new record.
+    counts = {work: dict(kinds) for work, kinds in _corpus_poet_kind_counts_by_work().items()}
+    counts[GUARD_WORK][moved_from] -= 1
+    counts[GUARD_WORK][moved_to] += 1
+    counts[GUARD_WORK][moved_from] += 1  # the compensating arrival
+    assert _count_drops(PINNED_WORK_POET_COUNTS, counts) == [], (
+        "count floors are expected to miss this; the identity guard is what catches it"
+    )
+
+    # 2. Identity guard: the existing position changed, the arrival lands on a new one.
+    tampered = _reject(baseline, index, CLASS_SYMBOLS[moved_to])
+    tampered += CLASS_SYMBOLS[moved_from]
+    assert baseline_mod.vector_violations(
+        {GUARD_WORK: baseline}, {GUARD_WORK: tampered}
+    ) == [(GUARD_WORK, index + 1, "reclassified")]
+
+
+def test_identity_guard_permits_pure_growth():
+    baseline = baseline_mod.POET_KIND_VECTORS[GUARD_WORK]
+    for symbol in (CLASS_SYMBOLS["named"], CLASS_SYMBOLS["unknown"], CLASS_SYMBOLS["none"]):
+        grown = baseline + symbol
+        assert baseline_mod.vector_violations({GUARD_WORK: baseline}, {GUARD_WORK: grown}) == []
+
+
+def test_identity_guard_permits_a_brand_new_work():
+    current = dict(baseline_mod.POET_KIND_VECTORS)
+    current["a_future_work"] = "NNNuu0.0N"
+    assert baseline_mod.vector_violations(baseline_mod.POET_KIND_VECTORS, current) == []
+
+
+def test_identity_guard_permits_backfilling_an_absent_number():
+    """kurunthokai verse 320 is an absent position; filling it is growth, not a change."""
+    baseline = baseline_mod.POET_KIND_VECTORS[GUARD_WORK]
+    index = _position_of(baseline, ABSENT_SYMBOL)
+    assert index + 1 == 320
+    filled = _reject(baseline, index, CLASS_SYMBOLS["named"])
+    assert baseline_mod.vector_violations({GUARD_WORK: baseline}, {GUARD_WORK: filled}) == []
+
+
+def test_identity_guard_detects_a_deleted_record():
+    baseline = baseline_mod.POET_KIND_VECTORS[GUARD_WORK]
+    index = _position_of(baseline, CLASS_SYMBOLS["named"])
+    emptied = _reject(baseline, index, ABSENT_SYMBOL)
+    assert baseline_mod.vector_violations(
+        {GUARD_WORK: baseline}, {GUARD_WORK: emptied}
+    ) == [(GUARD_WORK, index + 1, "deleted")]
+
+
+def test_identity_guard_detects_a_work_whose_vector_shrank():
+    baseline = baseline_mod.POET_KIND_VECTORS[GUARD_WORK]
+    shrunk = baseline[:-1]
+    violations = baseline_mod.vector_violations({GUARD_WORK: baseline}, {GUARD_WORK: shrunk})
+    assert violations == [(GUARD_WORK, len(shrunk) + 1, "work_shrank")]
+
+
+def test_identity_guard_detects_a_vanished_work():
+    baseline = baseline_mod.POET_KIND_VECTORS[GUARD_WORK]
+    assert baseline_mod.vector_violations({GUARD_WORK: baseline}, {}) == [
+        (GUARD_WORK, 0, "work_vanished")
+    ]
+
+
+def test_build_vectors_is_deterministic_and_order_independent():
+    """Same records in any order must give the same vectors."""
+    forwards = baseline_mod.build_vectors(collection_mod._RECORDS_BY_WORK)
+    shuffled = {
+        work: list(reversed(records)) for work, records in collection_mod._RECORDS_BY_WORK.items()
+    }
+    assert baseline_mod.build_vectors(shuffled) == forwards
+    assert baseline_mod.build_vectors(collection_mod._RECORDS_BY_WORK) == forwards
+    assert forwards == baseline_mod.POET_KIND_VECTORS
+
+
+def test_build_vectors_uses_the_verse_number_not_the_id_prefix():
+    """Several works store an id prefix that differs from the work id."""
+    records = {"ainthinai-aimpathu": [{"id": "ainthinaiaimpathu_002", "poet": "கபிலர்"}]}
+    assert baseline_mod.build_vectors(records) == {"ainthinai-aimpathu": ".N"}
+
+
+@pytest.mark.parametrize("bad_id", ["no_suffix", "work_", "work_abc", "", None])
+def test_build_vectors_fails_loudly_on_a_malformed_id(bad_id):
+    with pytest.raises(ValueError, match="numeric suffix"):
+        baseline_mod.build_vectors({"w": [{"id": bad_id, "poet": "கபிலர்"}]})
+
+
+def test_build_vectors_fails_loudly_on_a_duplicate_verse_number():
+    records = {"w": [{"id": "w_001", "poet": "கபிலர்"}, {"id": "x_001", "poet": "பரணர்"}]}
+    with pytest.raises(ValueError, match="duplicate verse number"):
+        baseline_mod.build_vectors(records)
+
+
+@pytest.mark.parametrize("bad_id", ["w_0", "w_000", "w_0000"])
+def test_build_vectors_rejects_a_verse_number_of_zero(bad_id):
+    """A work containing only verse number 0 must be rejected, not indexed.
+
+    ``vector[number - 1]`` would write index ``-1``: with no other record that
+    raises ``IndexError``, and alongside real verses it would silently absorb the
+    record onto the last position.
+    """
+    with pytest.raises(ValueError, match="below 1"):
+        baseline_mod.build_vectors({"w": [{"id": bad_id, "poet": "கபிலர்"}]})
+
+
+def test_build_vectors_rejects_zero_alongside_a_real_verse():
+    records = {
+        "w": [
+            {"id": "w_000", "poet": "கபிலர்"},
+            {"id": "w_003", "poet": "பரணர்"},
+        ]
+    }
+    with pytest.raises(ValueError, match="below 1"):
+        baseline_mod.build_vectors(records)
+
+
+@pytest.mark.parametrize("bad_id", ["w_-3", "w_-001"])
+def test_build_vectors_rejects_a_negative_verse_number_as_a_malformed_id(bad_id):
+    """``\\d+`` cannot match a sign, so negative numbers never reach the range check."""
+    with pytest.raises(ValueError, match="numeric suffix"):
+        baseline_mod.build_vectors({"w": [{"id": bad_id, "poet": "கபிலர்"}]})
+
+
+def test_vector_indexing_is_one_based_for_verse_one_top_verse_and_a_gap():
+    """Pin the 1-based contract: index ``i`` holds verse ``i + 1``.
+
+    Uses ``kurunthokai`` because it has both ends populated and a real gap in the
+    middle, so the three boundary facts are provable from committed data. Records
+    are looked up by verse number, not by formatted id, so zero-padding changes
+    cannot make this pass by accident.
+    """
+    baseline = baseline_mod.POET_KIND_VECTORS[GUARD_WORK]
+    by_number = {
+        int(str(record["id"]).rsplit("_", 1)[1]): record
+        for record in collection_mod._RECORDS_BY_WORK[GUARD_WORK]
+    }
+    highest = max(by_number)
+
+    assert len(baseline) == highest, "one symbol per verse number, no off-by-one"
+    assert 1 in by_number, "verse 1 must exist for the low boundary to be meaningful"
+
+    # verse 1 -> index 0
+    assert baseline[0] == CLASS_SYMBOLS[collection_mod._poet_kind(by_number[1].get("poet"))]
+    # highest verse -> index -1
+    assert baseline[-1] == CLASS_SYMBOLS[collection_mod._poet_kind(by_number[highest].get("poet"))]
+    # a missing verse -> '.' at its own index, and it is the only absent position
+    assert 320 not in by_number
+    assert baseline[319] == ABSENT_SYMBOL
+    assert [index + 1 for index, char in enumerate(baseline) if char == ABSENT_SYMBOL] == [320]
+
+    # every other record still sits exactly at its own verse number
+    mismatches = [
+        number
+        for number, record in by_number.items()
+        if baseline[number - 1] != CLASS_SYMBOLS[collection_mod._poet_kind(record.get("poet"))]
+    ]
+    assert mismatches == []
+
+
+def test_regenerate_reproduces_the_committed_baseline():
+    """The committed literal must load back to the same vectors, exactly.
+
+    ``regenerate()` emits Python source, so evaluating it is the only exact round
+    trip: a hand-edited or stale baseline block fails here rather than silently
+    disagreeing with the corpus.
+    """
+    namespace: dict[str, object] = {}
+    exec(baseline_mod.regenerate(), namespace)  # noqa: S102 - our own generated literal
+    assert namespace["POET_KIND_VECTORS"] == baseline_mod.POET_KIND_VECTORS
+
+
+def test_regenerate_output_is_stable_across_calls():
+    assert baseline_mod.regenerate() == baseline_mod.regenerate()
 
 
 @pytest.mark.parametrize("work", TARGETS)
