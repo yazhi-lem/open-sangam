@@ -12,7 +12,10 @@ committed corpus.
 import functools
 import json
 import re
+import subprocess
+import sys
 import unicodedata
+from pathlib import Path
 
 import pytest
 
@@ -20,8 +23,40 @@ import avai.poem_names as poem_names
 from avai.tests import poet_kind_baseline as baseline_mod
 from avai.tools import collection as collection_mod
 from avai.tools import get_collection_profile, get_verse, list_poets
-from avai.tools import graph as graph_mod
 from avai.tests.poet_kind_baseline import ABSENT_SYMBOL, CLASS_SYMBOLS
+
+AGENTS_ROOT = Path(__file__).resolve().parents[2]
+
+# Runs in a fresh interpreter: every ``Path.read_text`` the package performs while
+# it is imported is counted, so the number below is a measurement, not an
+# inference from module structure.
+_READ_COUNTER = """
+import collections, json, pathlib
+reads = collections.Counter()
+_orig = pathlib.Path.read_text
+def _counting(self, *args, **kwargs):
+    reads[self.name] += 1
+    return _orig(self, *args, **kwargs)
+pathlib.Path.read_text = _counting
+import avai.tools  # noqa: F401
+pathlib.Path.read_text = _orig
+print("READS:" + json.dumps(reads))
+"""
+
+
+def _import_time_read_counts() -> dict:
+    """Count every file ``avai.tools`` reads while it is being imported."""
+    completed = subprocess.run(
+        [sys.executable, "-c", _READ_COUNTER],
+        cwd=AGENTS_ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    line = next(
+        l for l in completed.stdout.splitlines() if l.startswith("READS:")
+    )
+    return json.loads(line[len("READS:"):])
 
 TARGETS = ("kurunthokai", "natrinai", "ainkurunooru", "purananooru")
 TINAI_KEYS = {"kurinji", "mullai", "marutam", "neytal", "palai"}
@@ -571,15 +606,17 @@ def test_provenance_labels_mark_generated_and_editorial_sources(work):
         assert "avai-research" not in source["file"]
 
 
-def test_the_graph_is_parsed_once_and_shared():
-    """One cache for ``graph.json``, not two. (#203 review)
+def test_graph_json_is_not_parsed_twice_at_import():
+    """One parse of the 216 KB graph at import, never two. (#203 review F7)
 
-    ``tools/graph.py`` and ``tools/collection.py`` read the same 216 KB file.
-    Collection reads it through ``graph.static_graph()``, so a stale copy cannot
-    disagree with the one the graph tool serves, and #194 has one surface to
-    remove instead of two.
+    ``tools/graph.py`` and ``tools/collection.py`` read the same file. Collection
+    reads it through the graph tool's cache, so there is one copy instead of two.
+    The bound is ``<= 1`` rather than ``== 1`` on purpose: a call-time loader that
+    performs no import-time read (the shape #194 wants) satisfies it too, while a
+    second private read in the same package fails it.
     """
-    assert graph_mod.static_graph() is graph_mod._GRAPH
+    reads = _import_time_read_counts()
+    assert reads["graph.json"] <= 1, f"graph.json read {reads['graph.json']}x at import"
     assert not hasattr(collection_mod, "_GRAPH")
     assert not hasattr(collection_mod, "GRAPH_FILE")
     # The provenance block still reports the file it is cross-checked against.

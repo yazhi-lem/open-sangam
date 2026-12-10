@@ -215,11 +215,13 @@ def is_ambiguous(value: Optional[str]) -> bool:
     return bool(key) and key in WORK_COLLISIONS
 
 
+# The declared public surface: what production code and the drift tests import.
+# ``ROMANISED_WORK_ALIASES`` and ``WORK_ALIASES`` stay module-level data feeding
+# the resolver, but are not declared: ``resolve_work`` is the promise that a
+# romanised spelling resolves, not the table it happens to use.
 __all__ = [
     "CANONICAL_WORK_IDS",
     "TAMIL_WORK_ALIASES",
-    "ROMANISED_WORK_ALIASES",
-    "WORK_ALIASES",
     "WORK_COLLISIONS",
     "normalize_name",
     "resolve_work",
