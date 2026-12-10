@@ -49,8 +49,8 @@ _VERSE_REF_RE = re.compile(
 # Work aliases
 #
 # CANONICAL_WORK_IDS mirrors the directories under data/texts/*/normalized.
-# tests/test_bilingual_arguments.py compares it against the filesystem, so a
-# work added or removed without updating this table fails CI.
+# tests/test_poem_names.py compares it against the filesystem, so a work added or
+# removed without updating this table fails CI.
 # --------------------------------------------------------------------------- #
 
 CANONICAL_WORK_IDS: tuple[str, ...] = (
@@ -97,8 +97,9 @@ CANONICAL_WORK_IDS: tuple[str, ...] = (
 
 # Tamil display names, curated for the 18 Sangam works only. They agree with
 # both existing maps (agents/avai/grounding.py POEM_NAMES, Tamil -> id, and
-# agents/avai/citation_validator.py _POEM_TA, id -> Tamil); the integrity test
-# asserts that agreement so the three sources cannot drift.
+# agents/avai/citation_validator.py _POEM_TA, id -> Tamil);
+# tests/test_poem_names.py::test_the_three_tamil_work_maps_agree asserts that
+# agreement, so the three sources cannot drift.
 TAMIL_WORK_ALIASES: tuple[tuple[str, str], ...] = (
     ("குறுந்தொகை", "kurunthokai"),
     ("புறநானூறு", "purananooru"),

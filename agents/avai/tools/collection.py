@@ -301,7 +301,14 @@ def _numbering_facts(records: list, reviewed: Optional[dict]) -> dict:
     ``observedRange`` is what this corpus happens to hold — an observation, not
     an authority. ``missingNumbers`` (returned separately) only ever describes
     gaps *between* the observed minimum and maximum, so a lost first or last
-    verse is invisible there. That is why ``boundaryCheck`` stays ``unknown``
+    verse is invisible there.
+
+    The observed range is derived from ``record["number"]`` only. The ten
+    line-numbered idylls and the three section-numbered epics therefore report
+    ``observedRange: None`` and ``missingNumbers: []`` because **verse numbering
+    was not measured for them at all** — not because they have no gaps.
+    ``scheme`` is what distinguishes the two readings; do not treat an empty
+    ``missingNumbers`` as evidence of completeness. That is why ``boundaryCheck`` stays ``unknown``
     unless an editorial entry supplies a reviewed range: nothing in the corpus
     alone can prove which verses were meant to exist.
 

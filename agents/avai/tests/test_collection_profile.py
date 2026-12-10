@@ -332,17 +332,27 @@ def test_list_poets_respects_limit_and_orders_by_count():
 
 @pytest.mark.parametrize(
     "bad_limit",
-    [None, "notanumber", "", [50], {}, True, float("nan")],
+    [None, "notanumber", "", [50], {}, float("nan")],
 )
-def test_list_poets_falls_back_when_the_limit_is_unusable(bad_limit):
-    """A malformed limit must degrade to the default, never raise.
+def test_list_poets_falls_back_to_the_documented_default(bad_limit):
+    """A malformed limit must degrade to the default value, never raise.
 
-    A model can pass ``null`` or a non-numeric string; raising here would surface
-    as a tool error mid-answer. ``True`` and ``nan`` are the awkward ones: both
-    would coerce to a number (``1`` / raise) without the guard.
+    Asserting the exact count matters: a regression that clamped unusable limits
+    to 1 (or to anything else inside the range) would still satisfy a
+    ``1 <= len <= 200`` assertion. ``kurunthokai`` has 240 distinct poets, so the
+    default of 50 is observable.
     """
     result = list_poets("kurunthokai", limit=bad_limit)
-    assert 1 <= len(result["poets"]) <= collection_mod._MAX_POETS
+    assert len(result["poets"]) == collection_mod._DEFAULT_POET_LIMIT
+
+
+def test_list_poets_treats_true_as_a_numeric_limit_of_one():
+    """``True`` is an ``int`` subclass, so it coerces to 1 rather than falling back.
+
+    Documented behaviour, pinned separately so the fallback test above keeps its
+    single meaning.
+    """
+    assert len(list_poets("kurunthokai", limit=True)["poets"]) == 1
 
 
 @pytest.mark.parametrize(
@@ -1101,19 +1111,30 @@ def test_vector_indexing_is_one_based_for_verse_one_top_verse_and_a_gap():
 
 
 def test_regenerate_reproduces_the_committed_baseline():
-    """The committed literal must load back to the same vectors, exactly.
+    """The committed literal must equal a fresh build from the corpus.
 
-    ``regenerate()` emits Python source, so evaluating it is the only exact round
-    trip: a hand-edited or stale baseline block fails here rather than silently
-    disagreeing with the corpus.
+    ``regenerate()`` reads the corpus, so this test fails when the committed
+    block is stale or hand-edited. Comparing ``regenerate()`` against the literal
+    it just formatted would be a tautology — that is why the corpus is passed in.
     """
     namespace: dict[str, object] = {}
-    exec(baseline_mod.regenerate(), namespace)  # noqa: S102 - our own generated literal
+    exec(baseline_mod.regenerate(collection_mod._RECORDS_BY_WORK), namespace)  # noqa: S102
     assert namespace["POET_KIND_VECTORS"] == baseline_mod.POET_KIND_VECTORS
 
 
+def test_regenerate_detects_a_stale_committed_baseline(monkeypatch):
+    """Prove the test above can fail: stale vectors must not round-trip."""
+    stale = dict(baseline_mod.POET_KIND_VECTORS)
+    stale["kurunthokai"] = "." + stale["kurunthokai"][1:]
+    monkeypatch.setattr(baseline_mod, "POET_KIND_VECTORS", stale)
+    namespace: dict[str, object] = {}
+    exec(baseline_mod.regenerate(collection_mod._RECORDS_BY_WORK), namespace)  # noqa: S102
+    assert namespace["POET_KIND_VECTORS"] != stale
+
+
 def test_regenerate_output_is_stable_across_calls():
-    assert baseline_mod.regenerate() == baseline_mod.regenerate()
+    corpus = collection_mod._RECORDS_BY_WORK
+    assert baseline_mod.regenerate(corpus) == baseline_mod.regenerate(corpus)
 
 
 @pytest.mark.parametrize("work", TARGETS)

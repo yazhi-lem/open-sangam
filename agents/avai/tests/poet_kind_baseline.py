@@ -241,8 +241,8 @@ POET_KIND_VECTORS: dict[str, str] = {
 }
 
 
-def regenerate() -> str:
-    """Render the current corpus as a ``POET_KIND_VECTORS`` literal."""
+def render(vectors: Mapping[str, str]) -> str:
+    """Format vectors as a ``POET_KIND_VECTORS`` literal. Pure, no I/O."""
 
     def literal(vector: str) -> str:
         if len(set(vector)) == 1:
@@ -252,9 +252,22 @@ def regenerate() -> str:
             "\n".join(f'        "{chunk}"' for chunk in chunks)
         )
 
-    lines = [f'    "{work}": {literal(vector)},' for work, vector in POET_KIND_VECTORS.items()]
+    lines = [f'    "{work}": {literal(vector)},' for work, vector in vectors.items()]
     return "POET_KIND_VECTORS = {\n" + "\n".join(lines) + "\n}"
 
 
+def regenerate(records_by_work: Mapping[str, list[dict]]) -> str:
+    """Rebuild the baseline literal from the corpus, then format it.
+
+    The vectors are computed from ``records_by_work`` rather than read from
+    ``POET_KIND_VECTORS``: a regenerator that re-formats the committed literal
+    would print the stale vectors back after a corpus change and never fix
+    anything. Callers must pass the live corpus — see ``__main__`` below.
+    """
+    return render(build_vectors(records_by_work))
+
+
 if __name__ == "__main__":
-    print(regenerate())
+    from avai.tools.collection import _RECORDS_BY_WORK
+
+    print(regenerate(_RECORDS_BY_WORK))
