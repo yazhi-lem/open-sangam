@@ -9,15 +9,6 @@ export const COLLECTIONS = {
   'tamil-classics': { ta: 'தமிழ்ச் செவ்வியல்', en: 'Tamil Classics', desc: 'Classical epics and major works outside the Sangam anthologies, navigated by kāṇṭam → paṭalam or chapter.' },
 }
 
-// `hiddenLayers` — reader layers a work does not carry. Every work below sets
-// ['transliteration', 'voice']: no record in data/texts stores a transliteration
-// or a recorded recitation (0 of 12,000+), so those two layers could only ever
-// render an empty card (bare heading plus "not yet available", and Play/Pause/Stop
-// wired to a silent TTS). readerLayers.js forces a hidden layer off in every mode
-// and LayerToggle drops its chip; see also Reader.jsx. Hiding is per work, so it
-// holds for every verse of that work without touching the records themselves.
-// Only the state layer (மூலம்) and the real content layers are left: original
-// text, urai, English, glossary, notes, poetics, context.
 export const POEMS = [
   // ── Eight Anthologies ──────────────────────────────────────────────────
   {
@@ -27,7 +18,6 @@ export const POEMS = [
     count: 400, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/natrinai/natrinai.json'),
   },
   {
@@ -37,7 +27,6 @@ export const POEMS = [
     count: 400, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/kurunthokai/kurunthokai.json'),
   },
   {
@@ -47,7 +36,6 @@ export const POEMS = [
     count: 500, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/ainkurunooru/ainkurunooru.json'),
   },
   {
@@ -57,7 +45,6 @@ export const POEMS = [
     count: 149, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/kalithokai/kalithokai.json'),
   },
   {
@@ -67,7 +54,6 @@ export const POEMS = [
     count: 220, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/akananooru/akananooru.json'),
   },
   {
@@ -77,7 +63,6 @@ export const POEMS = [
     count: 80, unit: 'poems',
     tinai: ['puram'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/pathitrupathu/pathitrupathu.json'),
   },
   {
@@ -87,7 +72,6 @@ export const POEMS = [
     count: 400, unit: 'poems',
     tinai: ['puram'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/purananooru/purananooru.json'),
   },
   {
@@ -97,7 +81,6 @@ export const POEMS = [
     count: 23, unit: 'poems',
     tinai: ['kurinji', 'marutam'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/paripadal/paripadal.json'),
   },
 
@@ -108,7 +91,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 317, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/thirumurugatrupadai/thirumurugatrupadai.json'),
   },
   {
@@ -117,7 +99,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 248, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/porunaratrupadai/porunaratrupadai.json'),
   },
   {
@@ -126,7 +107,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 269, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/sirupanatrupadai/sirupanatrupadai.json'),
   },
   {
@@ -135,7 +115,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 500, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/perumpanatrupadai/perumpanatrupadai.json'),
   },
   {
@@ -144,7 +123,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 583, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/malaipadukadam/malaipadukadam.json'),
   },
   {
@@ -153,7 +131,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 782, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     // Launch lines (1-100) load first; the rest of the poem streams in afterwards (see Book.jsx).
     loader: () => import('virtual:poem-slice/maduraikanchi-launch'),
     loadRest: () => import('virtual:poem-slice/maduraikanchi-rest'),
@@ -164,7 +141,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 261, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/kurinjipattu/kurinjipattu.json'),
   },
   {
@@ -173,7 +149,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 301, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/pattinappalai/pattinappalai.json'),
   },
   {
@@ -182,7 +157,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 103, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/mullaippattu/mullaippattu.json'),
   },
   {
@@ -192,7 +166,6 @@ export const POEMS = [
     count: 1330, unit: 'couplets',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/thirukkural/thirukkural.json'),
   },
   {
@@ -202,7 +175,6 @@ export const POEMS = [
     count: 400, unit: 'quatrains',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/naladiyar/naladiyar.json'),
   },
   {
@@ -212,7 +184,6 @@ export const POEMS = [
     count: 40, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/inna-narpathu/inna-narpathu.json'),
   },
   {
@@ -222,7 +193,6 @@ export const POEMS = [
     count: 40, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/kalavazhi-narpathu/kalavazhi-narpathu.json'),
   },
   {
@@ -232,7 +202,6 @@ export const POEMS = [
     count: 40, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/iniyavai-narpathu/iniyavai-narpathu.json'),
   },
   {
@@ -242,7 +211,6 @@ export const POEMS = [
     count: 40, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/kaar-narpathu/kaar-narpathu.json'),
   },
   {
@@ -252,7 +220,6 @@ export const POEMS = [
     count: 49, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/ainthinai-aimpathu/ainthinai-aimpathu.json'),
   },
   {
@@ -262,7 +229,6 @@ export const POEMS = [
     count: 65, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/ainthinai-ezhupathu/ainthinai-ezhupathu.json'),
   },
   {
@@ -272,7 +238,6 @@ export const POEMS = [
     count: 97, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/acharakkovai/acharakkovai.json'),
   },
   {
@@ -282,7 +247,6 @@ export const POEMS = [
     count: 395, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/pazhamozhi-nanuru/pazhamozhi-nanuru.json'),
   },
   {
@@ -292,7 +256,6 @@ export const POEMS = [
     count: 98, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/sirupanjamulam/sirupanjamulam.json'),
   },
   {
@@ -302,7 +265,6 @@ export const POEMS = [
     count: 100, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/muthumozhikkanchi/muthumozhikkanchi.json'),
   },
   {
@@ -312,7 +274,6 @@ export const POEMS = [
     count: 106, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/nanmanikkadikai/nanmanikkadikai.json'),
   },
   {
@@ -322,7 +283,6 @@ export const POEMS = [
     count: 60, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/kainnilai/kainnilai.json'),
   },
   {
@@ -332,7 +292,6 @@ export const POEMS = [
     count: 153, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/thinaimalai-nurraimpathu/thinaimalai-nurraimpathu.json'),
   },
   {
@@ -342,7 +301,6 @@ export const POEMS = [
     count: 50, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/thinaimozhi-aimpathu/thinaimozhi-aimpathu.json'),
   },
   {
@@ -352,7 +310,6 @@ export const POEMS = [
     count: 100, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/thirikadugam/thirikadugam.json'),
   },
   {
@@ -362,7 +319,6 @@ export const POEMS = [
     count: 80, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/elathi/elathi.json'),
   },
   {
@@ -371,7 +327,6 @@ export const POEMS = [
     collection: '10paddu',
     count: 188, unit: 'lines',
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/nedunalvadai/nedunalvadai.json'),
   },
 
@@ -385,7 +340,6 @@ export const POEMS = [
     count: 30, unit: 'cantos',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/manimekalai/manimekalai.json'),
   },
   {
@@ -396,7 +350,6 @@ export const POEMS = [
     count: 10553, unit: 'verses',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/ramavataram/ramavataram.json'),
   },
   {
@@ -407,7 +360,6 @@ export const POEMS = [
     count: 99, unit: 'chapters',
     tinai: [],
     available: true,
-    hiddenLayers: ['transliteration', 'voice'],
     loader: () => import('@data/texts/perunkathai/perunkathai.json'),
   },
 ]
