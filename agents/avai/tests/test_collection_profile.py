@@ -616,7 +616,8 @@ def test_graph_json_is_not_parsed_twice_at_import():
     second private read in the same package fails it.
     """
     reads = _import_time_read_counts()
-    assert reads["graph.json"] <= 1, f"graph.json read {reads['graph.json']}x at import"
+    count = reads.get("graph.json", 0)
+    assert count <= 1, f"graph.json read {count}x at import"
     assert not hasattr(collection_mod, "_GRAPH")
     assert not hasattr(collection_mod, "GRAPH_FILE")
     # The provenance block still reports the file it is cross-checked against.
