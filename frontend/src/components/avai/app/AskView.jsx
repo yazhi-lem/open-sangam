@@ -13,6 +13,8 @@ import Markdown from '../../ui/Markdown'
 import { askAvaiAgent } from '../../../services/avaiService'
 import { COPY, COUNCIL, COUNCIL_IDS, TOPIC_GROUPS, councilMember } from '../../../data/avaiCouncil'
 import { recordAskTurn } from '../../../data/avaiJournal'
+import MuppalVerdict from '../MuppalVerdict'
+import { muppalSummary } from '../muppalGates'
 import { Composer, Emblem, Typing, VerseChips } from './parts'
 
 const T = COPY.ask
@@ -102,6 +104,9 @@ function Thread({ poet, onJournalChange }) {
       citations: (response.citations || []).map((c) => c.verse_id).filter(Boolean),
       abstained: Boolean(response.is_abstained),
       fallback: Boolean(response.isFallback),
+      // Only the gate states are kept, never the harness `evidence`: the thread
+      // is written to localStorage on every turn.
+      verdict: muppalSummary(response),
     }
     const sessionId = response.isFallback ? withUser.sessionId : response.session_id || withUser.sessionId
     update({ sessionId, messages: [...withUser.messages, reply] })
@@ -169,6 +174,7 @@ function Thread({ poet, onJournalChange }) {
                       {m.abstained && <span className="av-small">{T.abstained}</span>}
                     </div>
                     <Markdown text={m.text} />
+                    <MuppalVerdict verdict={m.verdict} />
                     <VerseChips ids={m.citations} />
                   </div>
                 </div>
