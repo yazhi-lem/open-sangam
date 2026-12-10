@@ -18,7 +18,10 @@ are read for cross-checking only. A disagreement with the derived count is
 exposed in ``consistency`` instead of being silently accepted. Each generated
 artefact reports three separate facts — ``exists``, ``readable`` and
 ``available`` — so provenance and the consistency check can never disagree
-about the same file. ``graph.json`` is read through ``tools.graph``'s single
+about the same file. ``consistency`` also keeps *agreement* apart from
+*coverage*: ``consistent`` means the checks that ran agree, ``complete`` means
+all of them ran, and ``verdict`` is the two together. A source that cannot be
+read is reported as ``partial``, never as a clean bill of health. ``graph.json`` is read through ``tools.graph``'s single
 import-time cache instead of a second copy, so the two modules cannot disagree
 about whether the graph loaded (#194 keeps one surface to remove, not two).
 
@@ -29,6 +32,7 @@ tools here; Phase 2A only makes the data reachable and testable.
 from __future__ import annotations
 
 import json
+import logging
 from collections import Counter
 from pathlib import Path
 from typing import Optional
@@ -45,6 +49,8 @@ from .graph import static_graph
 DATA_ROOT = Path(__file__).resolve().parents[3] / "data"
 MANIFEST_FILE = DATA_ROOT / "pipeline" / "manifest.json"
 FACTS_FILE = DATA_ROOT / "knowledge" / "collection_facts.json"
+
+logger = logging.getLogger(__name__)
 
 # How many poets the profile summarises. ``list_poets`` returns the full index,
 # capped at ``_MAX_POETS`` per call so one tool result cannot flood a context.
@@ -109,11 +115,14 @@ def _load_json(path: Path) -> dict:
     """Read a JSON file, returning ``{}`` when it is missing or unreadable.
 
     A broken optional metadata source must never take the service down; the
-    profile reports it as unavailable instead.
+    profile reports it as unavailable instead. The failure is *logged*: a silently
+    empty manifest leaves two of the six consistency checks unrun, and an operator
+    should learn that from the log rather than from a caller noticing.
     """
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("collection metadata unreadable: %s (%s)", path, exc)
         return {}
 
 
@@ -313,6 +322,14 @@ def _numbering_facts(records: list, reviewed: Optional[dict]) -> dict:
     unless an editorial entry supplies a reviewed range: nothing in the corpus
     alone can prove which verses were meant to exist.
 
+    The same asymmetry makes ``boundaryCheck`` structurally unreachable for those
+    thirteen works. ``verified``/``discrepancy`` need an ``observedRange``, and the
+    observation is ``record["number"]`` only, so a fully reviewed range for a
+    ``line_range`` or ``section`` work stays ``unknown`` no matter who signs it
+    off. Editorial review alone cannot clear those boundaries; extending the
+    observation to ``lineStart``/``lineEnd``/``sectionNumber`` is the work that
+    would.
+
     Args:
         records: the normalized records of one work.
         reviewed: the reviewed range from ``_reviewed_range``, or ``None``.
@@ -329,7 +346,15 @@ def _numbering_facts(records: list, reviewed: Optional[dict]) -> dict:
 
     scheme = "none"
     for candidate, fields in _NUMBERING_SCHEMES:
-        if all(all(isinstance(record.get(f), int) for f in fields) for record in records):
+        # ``bool`` is an ``int`` subclass: ``True`` must not read as a locator,
+        # the same trap ``_reviewed_range`` guards against.
+        if all(
+            all(
+                isinstance(record.get(f), int) and not isinstance(record.get(f), bool)
+                for f in fields
+            )
+            for record in records
+        ):
             scheme = candidate
             break
 
@@ -541,6 +566,7 @@ def get_collection_profile(poem: str) -> dict:
         }
     )
     discrepancies = [check for check in checks if check["status"] == "discrepancy"]
+    unavailable = [check["source"] for check in checks if check["status"] == "unavailable"]
 
     return {
         "poem": work,
@@ -593,9 +619,17 @@ def get_collection_profile(poem: str) -> dict:
             },
         },
         "consistency": {
+            # ``consistent`` answers "do the checks that ran agree?"; ``complete``
+            # answers "did every check run?". Collapsing the two is how "all six
+            # cross-checks agree" gets reported when only four ran — which is what
+            # a runtime image without ``data/pipeline/`` would see.
+            "verdict": "inconsistent" if discrepancies
+            else ("partial" if unavailable else "consistent"),
             "consistent": not discrepancies,
+            "complete": not unavailable,
             "checks": checks,
             "discrepancies": discrepancies,
+            "unavailable": unavailable,
         },
     }
 
@@ -612,9 +646,12 @@ def list_poets(poem: str, limit: int = 50) -> dict:
     Args:
         poem: work name in Tamil, Romanised or English, e.g. "புறநானூறு".
         limit: maximum number of poets to return. Values above 200 are clamped to
-            200 and values below 1 to 1; ``None``, a non-numeric string, or any
-            other unusable value falls back to ``_DEFAULT_POET_LIMIT`` instead of
-            raising, so a malformed tool argument cannot break an answer.
+            200 and values below 1 to 1; ``None``, a non-numeric string, infinity
+            or any other unusable value falls back to ``_DEFAULT_POET_LIMIT``
+            instead of raising, so a malformed tool argument cannot break an
+            answer. There is no cursor, so a work with more than 200 distinct
+            poets (kurunthokai has 240) cannot have its tail listed; the result
+            says ``truncated`` rather than implying the list is complete.
     """
     work = resolve_work(poem)
     if work is None:
@@ -622,7 +659,9 @@ def list_poets(poem: str, limit: int = 50) -> dict:
 
     try:
         requested = int(limit)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
+        # ``int(float("inf"))`` raises OverflowError, and ``json.loads`` accepts
+        # ``Infinity``/``1e999``, so an "unusable" limit really can arrive here.
         requested = _DEFAULT_POET_LIMIT
     limit = max(1, min(requested, _MAX_POETS))
     poet_index, poets = _poet_facts(work)
@@ -633,6 +672,7 @@ def list_poets(poem: str, limit: int = 50) -> dict:
         "reason": poet_index["reason"],
         "coverage": poet_index["coverage"],
         "distinct": poet_index["distinct"],
+        "truncated": len(poets) > limit,
         "poets": poets[:limit],
     }
 

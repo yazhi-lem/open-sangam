@@ -21,6 +21,10 @@ RUN pip install -r /tmp/requirements-runtime.txt
 
 COPY data/texts /app/data/texts
 COPY data/knowledge /app/data/knowledge
+# pipeline/manifest.json backs two of the six consistency checks in
+# tools/collection.py. Without it they report "unavailable" in the image, so the
+# tools see a manifest the repository has and the deployment silently does not.
+COPY data/pipeline /app/data/pipeline
 COPY agents/avai /app/agents/avai
 
 # Runtime artifacts (agent_artifacts.jsonl, interaction_graph.json) are written

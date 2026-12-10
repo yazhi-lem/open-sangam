@@ -242,7 +242,13 @@ POET_KIND_VECTORS: dict[str, str] = {
 
 
 def render(vectors: Mapping[str, str]) -> str:
-    """Format vectors as a ``POET_KIND_VECTORS`` literal. Pure, no I/O."""
+    """Format vectors as the annotated ``POET_KIND_VECTORS`` literal.
+
+    Pure, no I/O. The annotation is part of the emitted text because it is part of
+    the committed block: without it, pasting the regenerated output over the
+    module silently drops ``: dict[str, str]`` and the documented refresh is no
+    longer byte-reproducible.
+    """
 
     def literal(vector: str) -> str:
         if len(set(vector)) == 1:
@@ -253,7 +259,7 @@ def render(vectors: Mapping[str, str]) -> str:
         )
 
     lines = [f'    "{work}": {literal(vector)},' for work, vector in vectors.items()]
-    return "POET_KIND_VECTORS = {\n" + "\n".join(lines) + "\n}"
+    return "POET_KIND_VECTORS: dict[str, str] = {\n" + "\n".join(lines) + "\n}"
 
 
 def regenerate(records_by_work: Mapping[str, list[dict]]) -> str:

@@ -368,7 +368,7 @@ def test_list_poets_respects_limit_and_orders_by_count():
 
 @pytest.mark.parametrize(
     "bad_limit",
-    [None, "notanumber", "", [50], {}, float("nan")],
+    [None, "notanumber", "", [50], {}, float("nan"), float("inf"), float("-inf")],
 )
 def test_list_poets_falls_back_to_the_documented_default(bad_limit):
     """A malformed limit must degrade to the default value, never raise.
@@ -380,6 +380,19 @@ def test_list_poets_falls_back_to_the_documented_default(bad_limit):
     """
     result = list_poets("kurunthokai", limit=bad_limit)
     assert len(result["poets"]) == collection_mod._DEFAULT_POET_LIMIT
+
+
+def test_list_poets_says_when_the_tail_is_unreachable():
+    """A capped list must not read as the full list. (#203 review S1)
+
+    ``kurunthokai`` has 240 distinct poets and the cap is 200, so 40 are
+    unaddressable; there is no cursor, so the answer has to say so.
+    """
+    assert list_poets("kurunthokai", limit=5)["truncated"] is True
+    assert list_poets("kurunthokai", limit=10_000)["truncated"] is True
+    assert list_poets("kurunthokai")["distinct"] > collection_mod._MAX_POETS
+    # A work with no attribution is empty, not truncated.
+    assert list_poets("purananooru")["truncated"] is False
 
 
 def test_list_poets_treats_true_as_a_numeric_limit_of_one():
@@ -624,6 +637,28 @@ def test_graph_json_is_not_parsed_twice_at_import():
     assert get_collection_profile("kurunthokai")["provenance"]["graph"]["file"] == (
         "data/knowledge/graph.json"
     )
+
+
+def test_a_source_that_cannot_be_read_makes_the_verdict_partial(monkeypatch):
+    """Agreement and coverage are separate facts. (#203 review M1)
+
+    The runtime image ships no ``data/pipeline/``, so the manifest is absent in
+    production. Two checks then cannot run, and a bare ``consistent: true`` would
+    read as "all six cross-checks agree" when four did.
+    """
+    monkeypatch.setattr(collection_mod, "_MANIFEST", {})
+    consistency = get_collection_profile("kurunthokai")["consistency"]
+    assert consistency["verdict"] == "partial"
+    assert consistency["complete"] is False
+    assert consistency["consistent"] is True, "the checks that ran still agree"
+    assert set(consistency["unavailable"]) == {"manifest", "manifest_poet_coverage"}
+
+
+def test_every_check_running_is_reported_as_complete():
+    consistency = get_collection_profile("kurunthokai")["consistency"]
+    assert consistency["verdict"] == "consistent"
+    assert consistency["complete"] is True
+    assert consistency["unavailable"] == []
 
 
 def test_missing_metadata_is_reported_not_raised(monkeypatch):
@@ -1186,6 +1221,23 @@ def test_regenerate_detects_a_stale_committed_baseline(monkeypatch):
     namespace: dict[str, object] = {}
     exec(baseline_mod.regenerate(collection_mod._RECORDS_BY_WORK), namespace)  # noqa: S102
     assert namespace["POET_KIND_VECTORS"] != stale
+
+
+def test_regeneration_reproduces_the_committed_block_byte_for_byte():
+    """The documented refresh must be paste-able, not merely value-equal. (#203 S3)
+
+    ``render()`` emits the type annotation, so the regenerated block appears
+    verbatim in the module. This is the claim the docstring makes about refreshing
+    the baseline, and a values-only comparison cannot see a dropped annotation.
+    """
+    source = Path(baseline_mod.__file__).read_text(encoding="utf-8")
+    assert baseline_mod.regenerate(collection_mod._RECORDS_BY_WORK) in source
+
+
+def test_numbering_scheme_does_not_accept_boolean_locators():
+    """``True`` is an ``int``; it must not read as a line locator. (#203 nit)"""
+    records = [{"lineStart": True, "lineEnd": True}]
+    assert collection_mod._numbering_facts(records, None)["scheme"] == "none"
 
 
 def test_regenerate_output_is_stable_across_calls():
