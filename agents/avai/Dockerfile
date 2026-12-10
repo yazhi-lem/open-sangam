@@ -24,7 +24,7 @@ COPY data/knowledge /app/data/knowledge
 # pipeline/manifest.json backs two of the six consistency checks in
 # tools/collection.py. Without it they report "unavailable" in the image, so the
 # tools see a manifest the repository has and the deployment silently does not.
-COPY data/pipeline /app/data/pipeline
+COPY data/pipeline/manifest.json /app/data/pipeline/manifest.json
 COPY agents/avai /app/agents/avai
 
 # Runtime artifacts (agent_artifacts.jsonl, interaction_graph.json) are written

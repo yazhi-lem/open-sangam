@@ -117,7 +117,8 @@ def _load_json(path: Path) -> dict:
     A broken optional metadata source must never take the service down; the
     profile reports it as unavailable instead. The failure is *logged*: a silently
     empty manifest leaves two of the six consistency checks unrun, and an operator
-    should learn that from the log rather than from a caller noticing.
+    should learn that from the log rather than from a caller noticing. The line is
+    emitted once per import, not once per request: this reads at import by design.
     """
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -421,6 +422,30 @@ def _poet_facts(work: str) -> tuple[dict, list[dict]]:
     return poet_index, poets
 
 
+def _artifact_reason(state: dict) -> str:
+    """Why a field read from an artefact cannot be used.
+
+    ``absent`` is a deployment problem, ``unreadable`` a damaged file, and
+    ``missing_field`` a file that parsed but carries no value to compare.
+    """
+    if not state["exists"]:
+        return "absent"
+    if not state["readable"]:
+        return "unreadable"
+    return "missing_field"
+
+
+def _comparison(value, expected, *, missing_reason: str) -> tuple[str, Optional[str]]:
+    """Return ``(status, reason)`` for one cross-check.
+
+    ``reason`` is ``None`` for a check that ran, so a caller can read
+    "``reason`` is not None" as "this source did not get compared".
+    """
+    if value is None:
+        return "unavailable", missing_reason
+    return ("match" if value == expected else "discrepancy"), None
+
+
 def _source_checks(
     work: str, corpus: dict, coverage: dict, package: dict, combined: dict
 ) -> list[dict]:
@@ -436,83 +461,103 @@ def _source_checks(
       classified with the same markers, are compared with the normalized
       records' ``withPoet``. This is what proves normalisation did not lose or
       invent attributions.
+
+    Every check carries a ``reason`` when it cannot compare, because a bare
+    ``unavailable`` cannot separate the two cases that matter: a deployment that
+    lost ``data/pipeline/`` and a corpus whose datapackage has no ``stats`` both
+    read as "unavailable" today. ``absent``/``unreadable``/``missing_field`` name
+    the cause; a source that is absent *by design* (no editorial entry yet) is
+    ``status: absent`` and does not make the profile incomplete.
     """
     checks: list[dict] = []
 
+    def check(
+        source: str, file: str, field: str, value, expected, reason: str
+    ) -> dict:
+        """One cross-check: status, and the reason when it could not compare."""
+        status, why = _comparison(value, expected, missing_reason=reason)
+        return {
+            "source": source,
+            "file": file,
+            "field": field,
+            "value": value,
+            "expected": expected,
+            "status": status,
+            "reason": why,
+        }
+
     manifest_counts = (_MANIFEST.get("versesPerPoem") or {}).get(work)
     checks.append(
-        {
-            "source": "manifest",
-            "file": "data/pipeline/manifest.json",
-            "field": f"versesPerPoem.{work}",
-            "value": manifest_counts,
-            "expected": corpus["corpusCount"],
-            "status": "unavailable" if manifest_counts is None
-            else ("match" if manifest_counts == corpus["corpusCount"] else "discrepancy"),
-        }
+        check(
+            "manifest",
+            "data/pipeline/manifest.json",
+            f"versesPerPoem.{work}",
+            manifest_counts,
+            corpus["corpusCount"],
+            "missing_field" if _MANIFEST else "absent",
+        )
     )
 
-    package_records = package["records"]
     checks.append(
-        {
-            "source": "datapackage",
-            "file": f"data/texts/{work}/datapackage.json",
-            "field": "stats.records",
-            "value": package_records,
-            "expected": corpus["corpusCount"],
-            "status": "unavailable" if package_records is None
-            else ("match" if package_records == corpus["corpusCount"] else "discrepancy"),
-        }
+        check(
+            "datapackage",
+            f"data/texts/{work}/datapackage.json",
+            "stats.records",
+            package["records"],
+            corpus["corpusCount"],
+            _artifact_reason(package),
+        )
     )
 
+    graph_payload = static_graph()
     graph_node = next(
         (
             node
-            for node in (static_graph().get("nodes") or [])
+            for node in (graph_payload.get("nodes") or [])
             if node.get("id") == f"poem:{work}"
         ),
         None,
     )
     graph_weight = graph_node.get("weight") if graph_node else None
     checks.append(
-        {
-            "source": "graph",
-            "file": "data/knowledge/graph.json",
-            "field": f"poem:{work}.weight",
-            "value": graph_weight,
-            "expected": corpus["corpusCount"],
-            "status": "unavailable" if graph_weight is None
-            else ("match" if graph_weight == corpus["corpusCount"] else "discrepancy"),
-        }
+        check(
+            "graph",
+            "data/knowledge/graph.json",
+            f"poem:{work}.weight",
+            graph_weight,
+            corpus["corpusCount"],
+            "missing_field" if graph_payload else "absent",
+        )
     )
 
     counts = combined["poetCounts"]
     ledger = ((_MANIFEST.get("poetCoveragePerPoem") or {}).get(work) or {})
     manifest_with = ledger.get("withPoet")
     combined_raw = counts["rawAuthorText"] if counts else None
+    if not _MANIFEST:
+        ledger_reason = "absent"
+    else:
+        ledger_reason = "unreadable" if not combined["readable"] else "missing_field"
     checks.append(
-        {
-            "source": "manifest_poet_coverage",
-            "file": "data/pipeline/manifest.json",
-            "field": f"poetCoveragePerPoem.{work}.withPoet",
-            "value": manifest_with,
-            "expected": combined_raw,
-            "status": "unavailable" if manifest_with is None or combined_raw is None
-            else ("match" if manifest_with == combined_raw else "discrepancy"),
-        }
+        check(
+            "manifest_poet_coverage",
+            "data/pipeline/manifest.json",
+            f"poetCoveragePerPoem.{work}.withPoet",
+            manifest_with if combined_raw is not None else None,
+            combined_raw,
+            ledger_reason,
+        )
     )
 
-    combined_named = counts["named"] if counts else None
     checks.append(
-        {
-            "source": "combined_poet_attribution",
-            "file": f"data/texts/{work}/{work}.json",
-            "field": "poet (named attributions)",
-            "value": combined_named,
-            "expected": coverage["withPoet"],
-            "status": "unavailable" if combined_named is None
-            else ("match" if combined_named == coverage["withPoet"] else "discrepancy"),
-        }
+        check(
+            "combined_poet_attribution",
+            f"data/texts/{work}/{work}.json",
+            "poet (named attributions)",
+            counts["named"] if counts else None,
+            coverage["withPoet"],
+            _artifact_reason(combined),
+        )
     )
     return checks
 
@@ -552,9 +597,18 @@ def get_collection_profile(poem: str) -> dict:
     package = _datapackage_state(work)
     combined = _combined_state(work)
     checks = _source_checks(work, corpus, poet_index["coverage"], package, combined)
-    editorial_status = "match" if editorial_available else "unavailable"
-    if canonical_count is not None and count_source is None:
-        editorial_status = "discrepancy"
+    if not _EDITORIAL:
+        # The file itself is missing or unreadable: a deployment problem.
+        editorial_status, editorial_reason = "unavailable", "absent"
+    elif not editorial_available:
+        # Not curated yet is the *expected* state for 35 of 39 works (#197). It
+        # is reported, but it must not make the profile look broken.
+        editorial_status, editorial_reason = "absent", "not_curated"
+    else:
+        editorial_status = "match"
+        editorial_reason = None
+        if canonical_count is not None and count_source is None:
+            editorial_status = "discrepancy"
     checks.append(
         {
             "source": "editorial",
@@ -563,10 +617,20 @@ def get_collection_profile(poem: str) -> dict:
             "value": canonical_count,
             "expected": None,
             "status": editorial_status,
+            "reason": editorial_reason,
         }
     )
     discrepancies = [check for check in checks if check["status"] == "discrepancy"]
-    unavailable = [check["source"] for check in checks if check["status"] == "unavailable"]
+    unavailable = [
+        {"source": check["source"], "reason": check["reason"]}
+        for check in checks
+        if check["status"] == "unavailable"
+    ]
+    absent = [
+        {"source": check["source"], "reason": check["reason"]}
+        for check in checks
+        if check["status"] == "absent"
+    ]
 
     return {
         "poem": work,
@@ -626,10 +690,14 @@ def get_collection_profile(poem: str) -> dict:
             "verdict": "inconsistent" if discrepancies
             else ("partial" if unavailable else "consistent"),
             "consistent": not discrepancies,
+            # A source that is absent *by design* is reported under ``absent`` and
+            # does not make the profile incomplete; ``unavailable`` (with its
+            # reason) is reserved for a source that should have been usable.
             "complete": not unavailable,
             "checks": checks,
             "discrepancies": discrepancies,
             "unavailable": unavailable,
+            "absent": absent,
         },
     }
 

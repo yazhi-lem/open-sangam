@@ -651,7 +651,29 @@ def test_a_source_that_cannot_be_read_makes_the_verdict_partial(monkeypatch):
     assert consistency["verdict"] == "partial"
     assert consistency["complete"] is False
     assert consistency["consistent"] is True, "the checks that ran still agree"
-    assert set(consistency["unavailable"]) == {"manifest", "manifest_poet_coverage"}
+    assert consistency["unavailable"] == [
+        {"source": "manifest", "reason": "absent"},
+        {"source": "manifest_poet_coverage", "reason": "absent"},
+    ]
+
+
+def test_a_damaged_file_is_distinguishable_from_a_missing_one(monkeypatch, tmp_path):
+    """The reason, not just the source, must survive. (#203 review B2)
+
+    A lost ``data/pipeline/`` and a datapackage that never carried ``stats`` used
+    to read identically. They do not any more: ``absent`` vs ``unreadable`` vs
+    ``missing_field`` name the cause.
+    """
+    _write_datapackage(tmp_path, "{")
+    monkeypatch.setattr(collection_mod, "DATA_TEXTS", tmp_path)
+    damaged = get_collection_profile("kurunthokai")["consistency"]
+    assert {"source": "datapackage", "reason": "unreadable"} in damaged["unavailable"]
+
+    monkeypatch.setattr(
+        collection_mod, "DATA_TEXTS", collection_mod.DATA_TEXTS.parents[0] / "nope"
+    )
+    missing = get_collection_profile("kurunthokai")["consistency"]
+    assert {"source": "datapackage", "reason": "absent"} in missing["unavailable"]
 
 
 def test_every_check_running_is_reported_as_complete():
@@ -659,6 +681,94 @@ def test_every_check_running_is_reported_as_complete():
     assert consistency["verdict"] == "consistent"
     assert consistency["complete"] is True
     assert consistency["unavailable"] == []
+    assert consistency["absent"] == []
+
+
+SIX_SOURCES = {
+    "manifest",
+    "datapackage",
+    "graph",
+    "manifest_poet_coverage",
+    "combined_poet_attribution",
+    "editorial",
+}
+UNAVAILABLE_REASONS = {"absent", "unreadable", "missing_field"}
+
+
+@pytest.fixture(scope="module")
+def consistency_by_work() -> dict:
+    """One profile per work, built once: 39 works x two reads is not cheap."""
+    return {
+        work: get_collection_profile(work)["consistency"]
+        for work in poem_names.CANONICAL_WORK_IDS
+    }
+
+
+@pytest.mark.parametrize("work", poem_names.CANONICAL_WORK_IDS)
+def test_consistency_is_coherent_for_every_work(work, consistency_by_work):
+    """The three fields must agree with each other on all 39 works. (#203 B3)
+
+    A regression that made every work ``partial``, dropped a check from
+    ``checks``, or reported ``complete`` while a source was unusable passes the
+    single-work test above; this one is parametrised over the whole corpus.
+    """
+    consistency = consistency_by_work[work]
+    checks = consistency["checks"]
+    statuses = {check["source"]: check["status"] for check in checks}
+    unavailable = consistency["unavailable"]
+
+    assert set(statuses) == SIX_SOURCES, work
+    assert set(statuses.values()) <= {"match", "discrepancy", "unavailable", "absent"}
+    assert all(set(entry) == {"source", "reason"} for entry in unavailable), work
+    assert all(entry["reason"] in UNAVAILABLE_REASONS for entry in unavailable), work
+    assert [entry["source"] for entry in unavailable] == [
+        check["source"] for check in checks if check["status"] == "unavailable"
+    ], work
+    # A reason belongs to a check that could not run, and to no other.
+    for check in checks:
+        assert (check["reason"] is None) is (check["status"] in {"match", "discrepancy"}), (
+            work,
+            check["source"],
+        )
+
+    assert consistency["complete"] is (not unavailable), work
+    assert consistency["consistent"] is (not consistency["discrepancies"]), work
+    expected = (
+        "inconsistent"
+        if consistency["discrepancies"]
+        else ("partial" if unavailable else "consistent")
+    )
+    assert consistency["verdict"] == expected, work
+
+
+def test_the_committed_corpus_is_only_partly_complete(consistency_by_work):
+    """Pin the real completeness split, so prose cannot outrun the data. (#203 B1)
+
+    On the committed tree 19 datapackages are metadata-only (no ``stats`` block,
+    so ``stats.records`` cannot be compared), which is the only thing that still
+    makes a profile incomplete. 35 works have no editorial entry; that is #197's
+    job, reported as ``absent`` and not counted against completeness, so 20 of 39
+    works are complete. These numbers move when the pipeline writes ``stats`` or
+    #197 lands: update them with the data, never to make the suite pass.
+    """
+    profiles = consistency_by_work
+    assert sum(1 for c in profiles.values() if c["complete"]) == 20
+    assert sum(
+        1 for c in profiles.values() if any(e["source"] == "editorial" for e in c["absent"])
+    ) == 35
+    assert all(c["verdict"] != "inconsistent" for c in profiles.values())
+    missing_field = [
+        entry
+        for c in profiles.values()
+        for entry in c["unavailable"]
+        if entry["reason"] == "missing_field"
+    ]
+    assert len(missing_field) == 19, "19 datapackages carry no stats.records"
+    # An uncurated work is reported, but it is not a defect in the data layer.
+    assert all(
+        [entry["source"] for entry in c["absent"]] in ([], ["editorial"])
+        for c in profiles.values()
+    )
 
 
 def test_missing_metadata_is_reported_not_raised(monkeypatch):
