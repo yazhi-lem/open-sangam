@@ -51,8 +51,10 @@ health and capabilities endpoints.
 ## 3. Design principle
 
 A **language pack** is data plus a few small adapters. The engine never
-branches on `if language == "ta"`. Tamil becomes the first pack, `ta-sangam`,
-and its output must be byte-identical to v1 before any English work lands.
+branches on `if language == "ta"`. Tamil becomes the first pack, `ta_sangam`,
+and its output must be byte-identical to v1 before any English work lands. No
+test guards that today: the parity snapshot test is new work in phase 1, written
+and green on `main` before the first file moves.
 
 ## 4. Pack layout
 
@@ -213,6 +215,27 @@ source whose own terms allow redistribution, and record the edition in
 
 Wikisource: take only the transcribed public-domain text, not editorial notes.
 
+### 7.1 Named editions
+
+Each work is ingested from one named edition, recorded in its
+`datapackage.json` and reviewed before ingest, so the English pack starts from
+reviewed sources rather than a scrape. Gutenberg numbers and front matter were
+checked on 2026-12-11.
+
+| Work | Edition | Transcription | Status |
+|---|---|---|---|
+| Dickinson, *Poems* (1890), Second Series (1891) | Ed. Mabel Loomis Todd and T. W. Higginson, Roberts Brothers, Boston | Gutenberg #12242 (three series in one), #2678 (First Series) | Title pages name both editors; Second Series preface dated Amherst, August 1891 |
+| Dickinson, Third Series (1896) | Ed. Mabel Loomis Todd, Roberts Brothers | Gutenberg #12241 | Check the title page at ingest |
+| Puttenham, *The Arte of English Poesie* | 1589, London, printed by Richard Field | Gutenberg #16420 | Front matter reproduces the 1589 imprint |
+| Blake, *Songs of Innocence and of Experience* | 1901 reprint, R. Brimley Johnson, London (Astolat Press, Guildford) | Gutenberg #1934 | A reprint, not the 1789/1794 illuminated plates; compare against plate facsimiles at review. #574 (*Poems of William Blake*) and #21160 to be checked at ingest |
+| Johnson, *Lives of the English Poets* | Ed. Henry Morley, Cassell's National Library, 1889–91 | Gutenberg #4678, #5098, #5101 and the other volumes of the set | One volume is not the whole work (#4678 holds 20 lives); list every volume at ingest |
+| Shakespeare, Sonnets | 1609 Quarto (Thorpe) | To choose | Gutenberg #1041 and #100 name no source edition, so they are not accepted as the reviewed source. Pick a transcription that names the 1609 Quarto, or ask Folger for permission |
+| Shakespeare, plays | 1623 First Folio, or the 1864 Globe edition for modern line numbers | To choose | Same rule as the Sonnets |
+| Chaucer, Milton, Wheatley (bench) | Skeat's Oxford Chaucer (1894–97); *Paradise Lost* (1674); *Poems on Various Subjects* (1773) | To choose at phase 5 | |
+
+A reviewer signs each row off (`source_reviewed`, `reviewed_by`, `reviewed_on`)
+the same way `MupporulSource` does for the Tamil sutra map.
+
 Network: this project's cloud sessions cannot reach gutenberg.org (it is not on
 the environment's allowlist). Ingestion runs from a maintainer's machine, or the
 host is added to the allowlist, before phase 2.
@@ -252,7 +275,7 @@ release.
 | Phase | What lands | Exit check |
 |---|---|---|
 | 0 | This doc, reviewed | Valav confirms the council and the pack seam |
-| 1 | Pack seam: move Tamil strings, frame, style gate, evals into `packs/ta_sangam/`; engine reads `pack.yaml`. One PR per area. Starts after #181–#183 merge. | All existing tests pass unchanged; a snapshot test shows prompts, routing, gate results, and `/avai/ask` output are identical for the v1 eval set |
+| 1 | First PR (new work): a parity snapshot test that records prompts, routing, gate results, and `/avai/ask` output for the v1 eval set on current `main`. Then the pack seam: move Tamil strings, frame, style gate, evals into `packs/ta_sangam/`; engine reads `pack.yaml`. One PR per area. Starts after #181–#183 merge. | The snapshot test exists and is green before the first move; every move PR keeps it and all existing tests passing unchanged |
 | 2 | English corpus: ingest scripts, `datapackage.json` per work, schema fields `text` and `edition`, early-modern tokenizer | Schema CI green; every record names its edition and licence; corpus stats published |
 | 3 | English council: five personas, routing, frame and register gates, messages | `/avai/ask` with `pack=en_poets` answers with valid citations on the gold set; zero cross-pack citations |
 | 4 | Evals and review: gold set, robustness, evalset, model eval per pack, scholar sign-off | Gold-set pass rate at or above v1's; reviewer named and signed off |
@@ -278,3 +301,4 @@ classical literature) should need only phases 2–4.
 - Project Gutenberg, permissions and trademark: https://gutenberg.org/policy/permission.html
 - William Blake Archive, conditions of use: https://terpconnect.umd.edu/~mgk/blake/conditions.html
 - Folger Shakespeare, terms of use: https://shakespeare.folger.edu/terms-of-use
+- Gutenberg editions checked: https://gutenberg.org/ebooks/12242, https://www.gutenberg.org/ebooks/12241, https://gutenberg.org/ebooks/2678, https://www.gutenberg.org/ebooks/16420, https://www.gutenberg.org/ebooks/1934, https://gutenberg.org/ebooks/4678, https://www.gutenberg.org/ebooks/1041, https://www.gutenberg.org/ebooks/100
