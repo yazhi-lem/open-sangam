@@ -1,0 +1,18 @@
+{
+  "name": "avai-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Android shell for the அவை app (frontend /avai), built with Capacitor.",
+  "scripts": {
+    "web": "node scripts/build-web.mjs",
+    "sync": "cap sync android",
+    "apk:debug": "npm run web && cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}
