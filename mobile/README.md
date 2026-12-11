@@ -39,8 +39,9 @@ cannot go on Play and cannot be updated by a release build. For a release:
    `keytool -genkeypair -v -keystore avai-release.jks -alias avai -keyalg RSA -keysize 4096 -validity 10000`
 2. Add the repository secrets `AVAI_KEYSTORE_BASE64` (`base64 -w0 avai-release.jks`),
    `AVAI_KEYSTORE_PASSWORD`, `AVAI_KEY_ALIAS`, `AVAI_KEY_PASSWORD`.
-3. The workflow then also uploads `avai-release-…` with a signed
-   `app-release.apk` and `app-release.aab` (the bundle is what Play takes).
+3. Runs on `main` and manual runs then also upload `avai-release-…` with a
+   signed `app-release.apk` and `app-release.aab` (the bundle is what Play
+   takes). Pull request runs never see the keystore and build debug only.
 
 The keystore is read from the environment only (`android/app/build.gradle`);
 never commit it.
