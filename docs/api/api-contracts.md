@@ -118,6 +118,57 @@ tiṇai data cannot load. Deployments also set `AVAI_STRICT_READINESS=1`, which
 makes a missing model API key a hard readiness failure. `/avai/capabilities`
 is safe to cache briefly and never includes secrets.
 
+## Research records
+
+One record per `session_id`, written after each answered `/avai/ask` turn
+(`agents/avai/store/records.py`). The same optional bearer token as
+`/avai/ask` applies. The session id is the record's capability: anyone holding
+it can read, export and annotate that record.
+
+Listing is operator-only, because `user_id` is caller-supplied and a public list
+would let anyone read another user's questions by naming their id. The list
+route needs `AVAI_RECORDS_ADMIN_TOKEN` sent as `X-Avai-Admin-Token` (its own
+header, since `Authorization` carries `AVAI_API_TOKEN`). With the variable
+unset the route answers `404`; a missing or wrong token gets `403`. The `/avai`
+app never calls it. `anonymous` is never listable.
+
+```
+GET  /avai/records?user_id=…&limit=50      → {"records": [header…]}   operator token; 404 unset, 403 wrong, 400 anonymous
+GET  /avai/records/{session_id}            → record                   404 if none
+GET  /avai/records/{session_id}/export?format=json|markdown|bibtex
+POST /avai/records/{session_id}/annotations → 201 annotation           400 invalid, 404 if none
+```
+
+Record:
+
+```json
+{
+  "record_id": "avai-20261206-3f2a9c1b",
+  "session_id": "uuid",
+  "user_id": "string",
+  "topic": "first question of the session",
+  "created_at": "ISO-8601", "updated_at": "ISO-8601",
+  "url": "https://sangam.yazhi.dev/avai/records/{session_id}",
+  "cite_as": "Open Sangam · Yazhi. (2026). சங்க அவை research record …",
+  "summary": {
+    "turn_count": 2, "answered_turns": 2, "abstained_turns": 0,
+    "pulavars": ["kapilar", "paranar"], "cited_verse_count": 1,
+    "works": [{"poem": "kurunthokai", "count": 1}],
+    "tinai": [{"tinai": "kurinji", "count": 1}]
+  },
+  "turns": [{"seq": 1, "question": "…", "pulavar": "kapilar", "workflow": "search",
+             "answer": "…", "is_abstained": false, "evidence_status": "verified",
+             "citations": [], "model": "…", "created_at": "…"}],
+  "cited_verses": [{"verse_id": "kurunthokai_100", "poem": "kurunthokai",
+                    "tinai": "kurinji", "poet": "…", "quote": "…", "turns": [1]}],
+  "annotations": [{"id": 1, "turn": null, "verse_id": "kurunthokai_100",
+                   "author": "ra", "note": "…", "created_at": "…"}]
+}
+```
+
+Annotation request: `{"note": "1–4000 chars", "author": "optional", "turn":
+"optional 1-based turn", "verse_id": "optional, must be cited in the record"}`.
+
 ---
 
 ## Firestore Collections

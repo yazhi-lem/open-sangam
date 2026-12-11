@@ -1,21 +1,13 @@
 """Research records: one durable, citable, annotatable record per session.
 
-No LLM and no API: the store is exercised directly. Each test gets its own
-SQLite file, so the suite never touches data/generated/avai_records.sqlite3.
+No LLM and no API: the store is exercised directly. tests/conftest.py gives
+each test its own SQLite file. The HTTP routes are in test_records_api.py.
 """
 
 import pytest
 
 from avai.store import records
 
-
-@pytest.fixture(autouse=True)
-def _isolated_records(tmp_path, monkeypatch):
-    monkeypatch.setenv("AVAI_RECORDS_DATABASE_URL", f"sqlite:///{tmp_path / 'records.sqlite3'}")
-    monkeypatch.delenv("AVAI_RECORDS", raising=False)
-    records.reset_engine()
-    yield
-    records.reset_engine()
 
 CITATION = {
     "verse_id": "kurunthokai_100",

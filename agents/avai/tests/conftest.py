@@ -10,11 +10,15 @@ gitignored and ``git status`` stays clean.
 Both call sites read their module-level path constant at call time, so
 patching the attribute (never importing the constant) is the seam. A test that
 genuinely needs the real store must opt out explicitly and say why.
+
+``store.records`` is the third runtime store: ``_capture_artifact`` also appends
+the turn to the session's research record. It resolves its database URL at call
+time, so the seam is ``AVAI_RECORDS_DATABASE_URL`` plus a dropped engine.
 """
 
 import pytest
 
-from avai.store import artifacts, interaction_graph
+from avai.store import artifacts, interaction_graph, records
 
 
 @pytest.fixture(autouse=True)
@@ -33,4 +37,10 @@ def _isolated_runtime_store(tmp_path, monkeypatch):
     monkeypatch.setattr(
         interaction_graph, "_INTERACTION_GRAPH", interaction_graph._empty_graph()
     )
+    monkeypatch.setenv(
+        "AVAI_RECORDS_DATABASE_URL", f"sqlite:///{tmp_path / 'avai_records.sqlite3'}"
+    )
+    monkeypatch.delenv("AVAI_RECORDS", raising=False)
+    records.reset_engine()
     yield
+    records.reset_engine()
