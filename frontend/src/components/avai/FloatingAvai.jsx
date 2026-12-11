@@ -38,6 +38,8 @@ import LanguageText from '../ui/LanguageText'
 import Markdown from '../ui/Markdown'
 // One verse-link builder for the whole app (handles zero-padded corpus ids).
 import { verseLink } from '../../data/avaiCouncil'
+import MuppalVerdict from './MuppalVerdict'
+import { muppalSummary } from './muppalGates.js'
 import useAvaiRoster from '../../hooks/useAvaiRoster'
 import { rosterStateCopy } from '../../i18n/avaiRosterStrings'
 import { ASSEMBLY_ID, assemblyEntry } from '../../data/pulavarRoster'
@@ -273,6 +275,8 @@ export default function FloatingAvai() {
           abstentionReason: response?.abstention_reason || null,
           evidenceStatus: response?.evidence_status || 'unsupported',
           isFallback: Boolean(response?.isFallback),
+          // Only the gate states are kept — never the harness `evidence`.
+          verdict: muppalSummary(response),
           timestamp: new Date().toISOString(),
         })
       } catch {
@@ -530,6 +534,8 @@ export default function FloatingAvai() {
                       )}
 
                       <Markdown text={message.text} className="text-xs leading-relaxed" />
+
+                      <MuppalVerdict verdict={message.verdict} className="mt-2" />
 
                       {citations.length > 0 && (
                         <div className="mt-2 border-t border-line pt-1.5">

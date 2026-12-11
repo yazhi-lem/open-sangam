@@ -786,3 +786,69 @@ textarea.av-field {
     padding-inline: calc((100% - 32rem) / 2);
   }
 }
+
+/* ---- muppal verdict ---------------------------------------------------- */
+
+/* The முப்பால் verdict on one answer. Tamil only, brand tokens only: the
+   site-wide launcher's Tailwind version is not used inside `.avai-app`. */
+.av-verdict {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--av-line);
+}
+
+.av-verdict-banner {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--av-danger);
+}
+
+.av-gates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.av-gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--av-line);
+  border-radius: 999px;
+  background: var(--av-raised);
+  font-size: 0.68rem;
+}
+
+/* A failed gate is never hidden or softened, so it carries the danger colour
+   and a solid border rather than a muted one. */
+.av-gate[data-state='fail'] {
+  border-color: var(--av-danger);
+  color: var(--av-danger);
+}
+
+.av-gate[data-state='unknown'] {
+  border-style: dashed;
+  color: var(--av-muted);
+}
+
+.av-gate-state {
+  opacity: 0.85;
+}
+
+.av-gate-label {
+  font-size: 0.62rem;
+  color: var(--av-muted);
+}
+
+.av-verdict-reasons {
+  margin: 0.35rem 0 0;
+  padding-inline-start: 1.1rem;
+  font-size: 0.68rem;
+  color: var(--av-muted);
+}
