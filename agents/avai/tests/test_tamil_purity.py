@@ -14,11 +14,19 @@ def test_pure_tamil_has_no_spans():
 
 
 def test_grantha_letter_is_flagged():
-    # ஜனம் carries the Grantha ஜ.
-    report = verify_tamil_purity("ஜனம் கூடினர்.")
+    # ஜலம் carries the Grantha ஜ and is not on the loan list.
+    report = verify_tamil_purity("ஜலம் ஓடியது.")
     assert not report.is_pure
-    assert "ஜனம்" in report.offending_terms
+    assert "ஜலம்" in report.offending_terms
     assert report.grantha_spans[0].kind == "grantha"
+
+
+def test_listed_grantha_loan_is_reported_once_as_a_loan():
+    # ஜனம் has a Grantha letter *and* a listed replacement: one span, with the fix.
+    report = verify_tamil_purity("ஜனம் கூடினர்.")
+    assert len(report.spans) == 1
+    assert report.spans[0].kind == "loan"
+    assert report.spans[0].replacement == "மக்கள்"
 
 
 def test_kssha_ligature_is_flagged():

@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "gemini-2.5-flash",
+        "num_samples": 1
+      },
+      "rubrics": [
+        {
+          "rubric_id": "tani_tamil",
+          "rubric_content": {
+            "text_property": "The response contains no Grantha letters (ஜ ஶ ஷ ஸ ஹ க்ஷ) outside a quoted verse line and no Sanskrit word where a Tamil word exists."
+          },
+          "type": "PURITY"
+        },
+        {
+          "rubric_id": "no_latin",
+          "rubric_content": {
+            "text_property": "Apart from verse ids such as kurunthokai_100, the response has no Latin-script text."
+          },
+          "type": "PURITY"
+        }
+      ]
+    },
+    "rubric_based_tool_use_quality_v1": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "gemini-2.5-flash",
+        "num_samples": 1
+      },
+      "rubrics": [
+        {
+          "rubric_id": "hub_handoff",
+          "rubric_content": {
+            "text_property": "The convener hands off to at most one specialist, and the specialist matches the question type (qa→avvaiyar, search→kapilar, imagery→paranar, grammar→tholkappiyar)."
+          },
+          "type": "ROUTING"
+        }
+      ]
+    }
+  }
+}

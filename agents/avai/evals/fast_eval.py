@@ -8,6 +8,8 @@ Runs the deterministic gates that should block every PR:
 4. Robustness dataset integrity (150 cases)
 5. Intent routing matrix
 6. Safety guards
+7. முப்பால் harness acceptance (gold passes, red-team fails with Tamil reasons)
+8. Structured ``adk eval`` set shape, routing, and reference purity
 
 Usage (from agents/):
     python -m avai.evals.fast_eval
@@ -34,7 +36,9 @@ from ..swarm import poets
 from ..tools.corpus import get_verse, list_poems, search_verses
 from ..tools.graph import query_knowledge_graph
 from ..tools.tinai import get_tinai_context
+from .adk_evalset import check_evalset
 from .eval_pulavar_citations import evaluate_gold_set
+from .harness_acceptance import evaluate_harness_acceptance
 
 AGENT_IDS = {"nakkirar", "avvaiyar", "kapilar", "tholkappiyar", "paranar"}
 ROBUSTNESS_FILE = Path(__file__).resolve().parent / "robustness_v0.jsonl"
@@ -194,6 +198,19 @@ def _check_safety() -> str:
     return f"{len(SAFETY_BLOCKED)} blocked, {len(SAFETY_ALLOWED)} allowed, output redaction"
 
 
+def _check_harness_acceptance() -> str:
+    report = evaluate_harness_acceptance()
+    assert not report["failures"], report["failures"]
+    return f"{report['gold']} gold pass, {report['red_team']} red-team fail with Tamil reasons"
+
+
+def _check_adk_evalset() -> str:
+    report = check_evalset()
+    return f"{report['cases']} cases: " + ", ".join(
+        f"{name} {count}" for name, count in sorted(report["per_category"].items())
+    )
+
+
 def run_fast_eval(verbose: bool = True) -> dict:
     checks = [
         _run("agent_contracts", _check_agents),
@@ -203,6 +220,8 @@ def run_fast_eval(verbose: bool = True) -> dict:
         _run("citation_gold_set", _check_citations),
         _run("robustness_dataset", _check_robustness_dataset),
         _run("safety_guards", _check_safety),
+        _run("harness_acceptance", _check_harness_acceptance),
+        _run("adk_evalset", _check_adk_evalset),
     ]
     passed = all(check.passed for check in checks)
     report = {
