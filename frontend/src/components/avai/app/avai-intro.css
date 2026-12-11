@@ -1,0 +1,372 @@
+/*
+ * The 30-second அவை introduction (AvaiIntro.jsx).
+ *
+ * Always on Ink, whatever the theme: a dark stage with Cream words and Bronze
+ * line art, the brand kit's one place for Bronze. The palette below is the
+ * app's dark set from avai.css, so the shared buttons pick it up.
+ *
+ * Base styles are each drawing's finished state; animations run from the
+ * start state with `both` fill. So with motion reduced (animation: none) the
+ * reader sees every drawing whole, and nothing is ever left half-drawn.
+ * Tamil is never letter-spaced.
+ */
+
+.av-intro {
+  --av-ground: #0a0a0a;
+  --av-raised: #161616;
+  --av-line: #2b2823;
+  --av-text: #f8f5ef;
+  --av-muted: #cbc9c4;
+  --av-accent: #c49a38;
+  --av-on-accent: #0a0a0a;
+  --av-accent-soft: #2a2216;
+  --av-focus: #d3b36a;
+
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--av-ground);
+  color: var(--av-text);
+  padding: calc(env(safe-area-inset-top) + 0.6rem) 0.9rem calc(env(safe-area-inset-bottom) + 0.8rem);
+}
+
+.av-intro :focus-visible {
+  outline: 2px solid var(--av-focus);
+  outline-offset: 2px;
+}
+
+.av-intro-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.av-intro-progress {
+  flex: 1;
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.av-intro-progress li {
+  flex: 1;
+}
+
+/* A tall tap target around a thin bar: a track, and the fill over it. */
+.av-intro-progress button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1.6rem;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.av-intro-progress button::before,
+.av-intro-progress button span {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.65rem;
+  height: 0.3rem;
+  border-radius: 999px;
+}
+
+.av-intro-progress button::before {
+  background: var(--av-line);
+}
+
+.av-intro-progress button span {
+  display: block;
+  background: var(--av-accent);
+  transform-origin: left center;
+}
+
+.av-intro-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+.av-intro-art {
+  flex: none;
+  width: 100%;
+  max-height: min(40dvh, 13rem);
+}
+
+.av-intro-caption {
+  width: 100%;
+  text-align: center;
+  min-height: 7.5rem;
+}
+
+.av-intro-caption .av-lead {
+  margin-bottom: 0;
+}
+
+.av-intro-count {
+  margin: 0 0 0.2rem;
+}
+
+.av-intro-rules {
+  margin: 0.4rem auto 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+  text-align: start;
+  max-width: 26rem;
+}
+
+.av-intro-rules li {
+  counter-increment: rule;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--av-line);
+}
+
+.av-intro-rules li::before {
+  content: counter(rule);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--av-accent);
+  color: var(--av-accent);
+  font-size: 0.7rem;
+}
+
+.av-intro-controls {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 0.6rem;
+}
+
+.av-intro-controls .av-btn {
+  white-space: nowrap;
+}
+
+.av-intro-controls .av-icon-btn {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.av-intro-controls .av-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.av-intro-play {
+  border-color: var(--av-accent);
+  color: var(--av-accent);
+}
+
+/* ---- the line art ------------------------------------------------------ */
+
+.av-intro-art text {
+  text-anchor: middle;
+  font-family: var(--av-font-head);
+  fill: var(--av-text);
+}
+
+.ai-letter {
+  font-size: 20px;
+  fill: var(--av-accent) !important;
+}
+
+.ai-word {
+  font-size: 46px;
+  font-weight: 600;
+}
+
+.ai-mark {
+  font-size: 12px;
+  fill: var(--av-muted) !important;
+}
+
+.ai-line,
+.ai-ring,
+.ai-icon,
+.ai-tick,
+.ai-ink {
+  fill: none;
+  stroke: var(--av-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ai-ring {
+  stroke: var(--av-line);
+  stroke-width: 1.5;
+}
+
+.ai-ink {
+  stroke: var(--av-muted);
+  stroke-width: 2.5;
+}
+
+.ai-tick {
+  stroke-width: 4;
+}
+
+.ai-leaf {
+  fill: var(--av-accent-soft);
+  stroke: var(--av-accent);
+  stroke-width: 1;
+}
+
+.ai-hole {
+  fill: var(--av-ground);
+  stroke: var(--av-accent);
+  stroke-width: 0.8;
+}
+
+.ai-seat {
+  fill: var(--av-accent-soft);
+  stroke: var(--av-accent);
+  stroke-width: 2;
+}
+
+.av-intro-art .ai-seat-letter {
+  font-weight: 600;
+  fill: var(--av-accent);
+}
+
+.ai-voice {
+  fill: var(--av-accent);
+}
+
+/* ---- motion ------------------------------------------------------------ */
+
+.ai-draw,
+.ai-pop,
+.ai-rise,
+.ai-fade,
+.ai-slide,
+.ai-draw-all > *,
+.ai-gather {
+  animation-delay: var(--d, 0s);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ai-draw {
+  stroke-dasharray: 1;
+  animation-name: ai-draw;
+  animation-duration: 1.2s;
+}
+
+.ai-draw-all > * {
+  stroke-dasharray: 240;
+  animation-name: ai-draw-long;
+  animation-duration: 1.4s;
+}
+
+.ai-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: ai-pop;
+  animation-duration: 0.6s;
+}
+
+.ai-rise {
+  animation-name: ai-rise;
+  animation-duration: 0.8s;
+}
+
+.av-intro-art .ai-rise {
+  transform-box: fill-box;
+}
+
+.ai-fade {
+  animation-name: ai-fade;
+  animation-duration: 0.8s;
+}
+
+.ai-slide {
+  animation-name: ai-slide;
+  animation-duration: 0.7s;
+}
+
+.ai-gather {
+  animation-name: ai-gather;
+  animation-duration: 3.2s;
+  animation-timing-function: ease-in-out;
+}
+
+.av-intro-stage[data-paused='true'] *,
+.av-intro-stage[data-paused='true'] *::before {
+  animation-play-state: paused !important;
+}
+
+@keyframes ai-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ai-draw-long {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ai-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ai-rise {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ai-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ai-slide {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Each voice appears on its ring, then gathers to the convener. */
+@keyframes ai-gather {
+  0% { opacity: 0; transform: none; }
+  15% { opacity: 1; transform: none; }
+  60% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-intro *,
+  .av-intro *::before {
+    animation: none !important;
+  }
+}
