@@ -20,6 +20,7 @@ import time
 from datetime import datetime, timezone
 
 from . import config, persistence, rate_limit
+from .store import records as research_records
 from .routing import PULAVAR_TO_DEFAULT_WORKFLOW, WORKFLOW_TO_PULAVAR
 from .store import interaction_graph
 from .tools.corpus import corpus_stats
@@ -255,6 +256,7 @@ def capabilities(*, limiter=None) -> dict:
             "handoffs": {p["id"]: p["handoffs"] for p in poets},
         },
         "session_persistence": persistence.describe(),
+        "research_records": research_records.describe(),
         "corpus": {
             "verses": corpus["verses"],
             "poems": corpus["poems"],

@@ -293,6 +293,29 @@ Without Redis the limiter falls back to a per-instance window. `/avai/capabiliti
 reports the actual session and rate-limit backends, including whether Redis
 is configured.
 
+### Research records
+
+Every answered `/avai/ask` turn is also appended to a research record for its
+session (`store/records.py`): the topic (first question), each pulavar's
+answer, the validated citations, and researcher annotations. A record has a
+citable id (`avai-YYYYMMDD-<session prefix>`) and exports to JSON, Markdown
+(with YAML front matter, Obsidian-ready) and BibTeX.
+
+```bash
+curl localhost:8080/avai/records/$SESSION_ID
+curl "localhost:8080/avai/records/$SESSION_ID/export?format=markdown"
+curl -X POST localhost:8080/avai/records/$SESSION_ID/annotations \
+  -H "Content-Type: application/json" \
+  -d '{"note": "ஒப்பிடுக: நற்றிணை", "author": "ra", "verse_id": "kurunthokai_100"}'
+curl "localhost:8080/avai/records?user_id=researcher-1"
+```
+
+Storage uses `AVAI_RECORDS_DATABASE_URL`, else `AVAI_DATABASE_URL`, else a
+local SQLite file in `data/generated/`. Cloud Run disk is ephemeral, so set a
+database URL in production; `/avai/capabilities` reports `research_records.durable`.
+The summary is derived from validated citations only; nothing is generated.
+`AVAI_RECORDS=off` turns recording off.
+
 ### Production health & capability discovery
 
 | Endpoint | Purpose |

@@ -146,11 +146,23 @@ class DiscussResponse(BaseModel):
     metadata: DiscussMetadata
 
 
+class AnnotationRequest(BaseModel):
+    """A researcher note on a research record, one of its turns, or a cited verse."""
+
+    note: str = Field(..., min_length=1, max_length=4000)
+    author: str | None = Field(default=None, max_length=128)
+    turn: int | None = Field(default=None, ge=1, description="1-based turn number.")
+    verse_id: str | None = Field(
+        default=None, max_length=64, description="Must be a verse cited in the record."
+    )
+
+
 class ErrorResponse(BaseModel):
     message: str
 
 
 __all__ = [
+    "AnnotationRequest",
     "Workflow",
     "AskContext",
     "AskRequest",
