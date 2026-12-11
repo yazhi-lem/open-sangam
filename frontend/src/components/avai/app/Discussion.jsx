@@ -10,7 +10,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { BookMarked, MessageCircle, RotateCcw } from 'lucide-react'
+import { BookMarked, MessageCircle, Play, RotateCcw } from 'lucide-react'
 import Markdown from '../../ui/Markdown'
 import { discussAvai } from '../../../services/avaiService'
 import {
@@ -101,7 +101,7 @@ export function DiscussionTranscript({ discussion }) {
   )
 }
 
-export default function DiscussView({ onJournalChange }) {
+export default function DiscussView({ onJournalChange, onPlayIntro }) {
   const [params, setParams] = useSearchParams()
   const [topic, setTopic] = useState(() => params.get('topic') || '')
   const [rounds, setRounds] = useState(2)
@@ -207,6 +207,14 @@ export default function DiscussView({ onJournalChange }) {
         <div className="av-column" lang="ta">
           <h1 className="av-h1">{T.title}</h1>
           <p className="av-lead">{T.lead}</p>
+          {onPlayIntro && (
+            <p style={{ margin: '0 0 1rem' }}>
+              <button type="button" className="av-chip" onClick={onPlayIntro}>
+                <Play size={16} aria-hidden="true" />
+                {COPY.intro.open}
+              </button>
+            </p>
+          )}
 
           {phase === 'error' && (
             <div className="av-notice" data-tone={errorKind === 'notOpen' ? undefined : 'error'} role="alert" style={{ marginBottom: '1rem' }}>

@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { BookMarked, ChevronRight, MessageCircle, Users } from 'lucide-react'
+import { BookMarked, ChevronRight, MessageCircle, Play, Users } from 'lucide-react'
 import { COPY, COUNCIL, COUNCIL_IDS, TOPIC_GROUPS } from '../../../data/avaiCouncil'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import { Emblem } from './parts'
@@ -73,7 +73,7 @@ function TopicSheet({ topic, onClose }) {
   )
 }
 
-export default function HomeView({ entries, onReplayGuide }) {
+export default function HomeView({ entries, onReplayGuide, onPlayIntro }) {
   const [groupId, setGroupId] = useState(TOPIC_GROUPS[0].id)
   const [openTopic, setOpenTopic] = useState(null)
   const closeTopic = useCallback(() => setOpenTopic(null), [])
@@ -144,7 +144,11 @@ export default function HomeView({ entries, onReplayGuide }) {
         </>
       )}
 
-      <p style={{ marginTop: '1.6rem', textAlign: 'center' }}>
+      <p className="av-row" style={{ marginTop: '1.6rem', justifyContent: 'center' }}>
+        <button type="button" className="av-chip" onClick={onPlayIntro}>
+          <Play size={16} aria-hidden="true" />
+          {COPY.intro.open}
+        </button>
         <button type="button" className="av-chip" onClick={onReplayGuide}>
           {T.guide}
         </button>

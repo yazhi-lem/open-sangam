@@ -9,12 +9,14 @@
  *   /avai/records[/:id]      பதிவுகள் — journal + GET /avai/records/{id}
  * `/avai/<poetId>` (the old per-poet URL) redirects to `/avai/ask/<poetId>`.
  *
- * First visit shows a three-step guide. The page also swaps in the AVAI web
+ * First visit shows a three-step guide. The first visit to /avai/discuss plays
+ * the 30-second introduction (Tamil, the Sangam era, the அவை's rules) before
+ * the reader convenes anything; home and the discuss view can replay it. The page also swaps in the AVAI web
  * manifest and icon, so "add to home screen" installs the அவை as its own app.
  * Brand: AVAI brand kit (public/brand/avai/, components/avai/app/avai.css).
  */
 import { useCallback, useEffect, useState } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { BookMarked, House, Library, MessageCircle, Moon, Sun, Users } from 'lucide-react'
 import '@fontsource/baloo-thambi-2/400.css'
 import '@fontsource/baloo-thambi-2/600.css'
@@ -25,18 +27,29 @@ import { listEntries } from '../data/avaiJournal'
 import { useTheme } from '../hooks/useTheme'
 import { AvaiMark } from '../components/avai/app/parts'
 import Onboarding from '../components/avai/app/Onboarding'
+import AvaiIntro from '../components/avai/app/AvaiIntro'
 import HomeView from '../components/avai/app/HomeView'
 import AskView from '../components/avai/app/AskView'
 import DiscussView from '../components/avai/app/Discussion'
 import { RecordDetail, RecordsList } from '../components/avai/app/Records'
 
 const ONBOARDED_KEY = 'open_sangam_avai_onboarded_v1'
+const INTRO_SEEN_KEY = 'open_sangam_avai_intro_seen_v1'
 
-function readOnboarded() {
+/** A seen-once flag; without storage, count it as seen so nothing nags. */
+function readFlag(key) {
   try {
-    return localStorage.getItem(ONBOARDED_KEY) === '1'
+    return localStorage.getItem(key) === '1'
   } catch {
     return true
+  }
+}
+
+function writeFlag(key) {
+  try {
+    localStorage.setItem(key, '1')
+  } catch {
+    // private mode: it shows again next visit, which is harmless
   }
 }
 
@@ -135,22 +148,35 @@ function LegacyPoet() {
 export default function Avai() {
   useAppIdentity()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [entries, setEntries] = useState(() => listEntries(localStorage))
-  const [guideOpen, setGuideOpen] = useState(() => !readOnboarded())
+  const [guideOpen, setGuideOpen] = useState(() => !readFlag(ONBOARDED_KEY))
+  const [introSeen, setIntroSeen] = useState(() => readFlag(INTRO_SEEN_KEY))
+  const [introReplay, setIntroReplay] = useState(false)
   const refresh = useCallback(() => setEntries(listEntries(localStorage)), [])
 
   const finishGuide = useCallback(
     (to) => {
-      try {
-        localStorage.setItem(ONBOARDED_KEY, '1')
-      } catch {
-        // private mode: the guide shows again next visit, which is harmless
-      }
+      writeFlag(ONBOARDED_KEY)
       setGuideOpen(false)
       if (to) navigate(to)
     },
     [navigate],
   )
+
+  // The introduction plays by itself once, on the way into a first discussion.
+  const onDiscuss = pathname.replace(/\/+$/, '').endsWith('/avai/discuss')
+  const introOpen = introReplay || (onDiscuss && !introSeen && !guideOpen)
+  const playIntro = useCallback(() => setIntroReplay(true), [])
+  const closeIntro = useCallback(() => {
+    writeFlag(INTRO_SEEN_KEY)
+    setIntroSeen(true)
+    setIntroReplay(false)
+  }, [])
+  const startFromIntro = useCallback(() => {
+    closeIntro()
+    navigate('/avai/discuss')
+  }, [closeIntro, navigate])
 
   return (
     <div className="avai-app">
@@ -161,13 +187,13 @@ export default function Avai() {
             index
             element={
               <div className="av-scroll">
-                <HomeView entries={entries} onReplayGuide={() => setGuideOpen(true)} />
+                <HomeView entries={entries} onReplayGuide={() => setGuideOpen(true)} onPlayIntro={playIntro} />
               </div>
             }
           />
           <Route path="ask" element={<AskView onJournalChange={refresh} />} />
           <Route path="ask/:poetId" element={<AskView onJournalChange={refresh} />} />
-          <Route path="discuss" element={<DiscussView onJournalChange={refresh} />} />
+          <Route path="discuss" element={<DiscussView onJournalChange={refresh} onPlayIntro={playIntro} />} />
           <Route
             path="records"
             element={
@@ -189,6 +215,7 @@ export default function Avai() {
       </div>
       <TabBar />
       {guideOpen && <Onboarding onDone={finishGuide} />}
+      {introOpen && !guideOpen && <AvaiIntro onClose={closeIntro} onStart={startFromIntro} />}
     </div>
   )
 }
