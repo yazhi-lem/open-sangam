@@ -159,19 +159,32 @@ def write_stored(tree: Path, kind: str, records: list[dict]) -> Path:
     return norm
 
 
-def run_writer(kind: str, records: list[dict], *, allow_orphan_drop: bool = False) -> None:
+def run_writer(
+    kind: str,
+    records: list[dict],
+    *,
+    allow_orphan_drop: bool = False,
+    allow_text_change: bool = False,
+) -> None:
     if kind == "pathinen":
         scrape_pathinen.write_work(
-            "thirukkural", records, allow_orphan_drop=allow_orphan_drop
+            "thirukkural",
+            records,
+            allow_orphan_drop=allow_orphan_drop,
+            allow_text_change=allow_text_change,
         )
     elif kind == "wikisource":
         scrape_wikisource.write_work(
             "manimekalai", WIKI_WORK, records, [], False,
             allow_orphan_drop=allow_orphan_drop,
+            allow_text_change=allow_text_change,
         )
     else:
         scrape_pathinen_minor.write_package(
-            MINOR_WORK, records, allow_orphan_drop=allow_orphan_drop
+            MINOR_WORK,
+            records,
+            allow_orphan_drop=allow_orphan_drop,
+            allow_text_change=allow_text_change,
         )
 
 
@@ -218,7 +231,7 @@ def test_writer_keeps_every_curated_field_on_an_unchanged_scrape(tree, kind):
 def test_writer_keeps_matched_annotations_when_a_word_is_inserted(tree, kind):
     write_stored(tree, kind, [stored_record()])
 
-    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")])
+    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")], allow_text_change=True)
 
     result = load_written(tree, kind, "thirukkural_0001")
     assert [w["gloss"] for w in result["lines"][0]["words"]] == ["g1", "g2", None]
@@ -230,7 +243,7 @@ def test_writer_keeps_matched_annotations_when_a_word_is_inserted(tree, kind):
 def test_writer_parks_the_annotation_of_a_removed_word(tree, kind):
     write_stored(tree, kind, [stored_record()])
 
-    run_writer(kind, [fresh_record(text="ஒன்று")])
+    run_writer(kind, [fresh_record(text="ஒன்று")], allow_text_change=True)
 
     result = load_written(tree, kind, "thirukkural_0001")
     assert [w["gloss"] for w in result["lines"][0]["words"]] == ["g1"]
@@ -261,7 +274,7 @@ def test_writer_recovers_a_parked_annotation_when_the_word_returns(tree, kind):
 def test_writer_revokes_a_sign_off_when_the_citation_changes(tree, kind):
     write_stored(tree, kind, [stored_record()])
 
-    run_writer(kind, [fresh_record(text="ஒன்று மாறியது")])
+    run_writer(kind, [fresh_record(text="ஒன்று மாறியது")], allow_text_change=True)
 
     result = load_written(tree, kind, "thirukkural_0001")
     assert result["verified"] is False
@@ -439,7 +452,7 @@ def test_writer_aborts_on_a_corrupt_stored_record(tree, kind):
 @pytest.mark.parametrize("kind", KINDS)
 def test_writer_restores_every_file_when_a_replace_fails(tree, kind, monkeypatch):
     write_stored(tree, kind, [stored_record()])
-    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")])
+    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")], allow_text_change=True)
     before = snapshot(work_dir(tree, kind))
 
     real_replace = corpus_write.os.replace
@@ -453,7 +466,7 @@ def test_writer_restores_every_file_when_a_replace_fails(tree, kind, monkeypatch
 
     monkeypatch.setattr(corpus_write.os, "replace", flaky_replace)
     with pytest.raises(OSError):
-        run_writer(kind, [fresh_record(text="முற்றிலும் வேறு")])
+        run_writer(kind, [fresh_record(text="முற்றிலும் வேறு")], allow_text_change=True)
 
     assert snapshot(work_dir(tree, kind)) == before
     assert not list(work_dir(tree, kind).rglob("*.tmp"))
@@ -463,9 +476,9 @@ def test_writer_restores_every_file_when_a_replace_fails(tree, kind, monkeypatch
 def test_writer_is_byte_stable_across_two_runs(tree, kind):
     write_stored(tree, kind, [stored_record()])
 
-    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")])
+    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")], allow_text_change=True)
     first = snapshot(work_dir(tree, kind))
-    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")])
+    run_writer(kind, [fresh_record(text="ஒன்று இரண்டு மூன்று")], allow_text_change=True)
     second = snapshot(work_dir(tree, kind))
 
     assert first == second
@@ -831,3 +844,82 @@ def test_minor_cli_drops_a_bare_orphan_only_with_the_flag(tree, monkeypatch):
         == 0
     )
     assert not (norm / "nanmanikkadikai_002.json").exists()
+
+
+# --------------------------------------------------------------------------- #
+# Verse text is not replaced without an explicit review (#180)
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_refuses_and_writes_nothing_when_the_verse_text_changed(tree, kind):
+    """A source correction must be read, not silently applied over the corpus."""
+    norm = write_stored(tree, kind, [stored_record()])
+    before = snapshot(tree)
+
+    with pytest.raises(corpus_write.TextChangeError) as excinfo:
+        run_writer(kind, [fresh_record(text="மாறிய வரி")])
+
+    assert "thirukkural_0001" in str(excinfo.value)
+    assert corpus_write.verse_text(stored_record()) in str(excinfo.value)
+    assert "மாறிய வரி" in str(excinfo.value)
+    assert snapshot(tree) == before
+    assert norm.exists()
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_applies_a_reviewed_text_change_when_allowed(tree, kind):
+    write_stored(tree, kind, [stored_record()])
+
+    run_writer(kind, [fresh_record(text="மாறிய வரி")], allow_text_change=True)
+
+    written = load_written(tree, kind, "thirukkural_0001")
+    assert written["sangamTamil"] == "மாறிய வரி"
+    # The annotations still travel with the words that survived (#176).
+    assert written["lines"][0]["text"] == "மாறிய வரி"
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_keeps_annotations_of_surviving_words_through_a_text_change(tree, kind):
+    write_stored(tree, kind, [stored_record()])
+
+    # "இரண்டு" survives the rewrite; "ஒன்று" does not.
+    run_writer(
+        kind,
+        [fresh_record(text="மூன்று இரண்டு")],
+        allow_text_change=True,
+    )
+
+    written = load_written(tree, kind, "thirukkural_0001")
+    words = {w["form"]: w for w in written["lines"][0]["words"]}
+    assert words["இரண்டு"]["etymology"] == "e2"
+    assert words["இரண்டு"]["root"] == "r2"
+    # The word the source dropped is parked, never erased.
+    parked = {entry["form"] for entry in written.get("etymologyStale") or []}
+    assert "ஒன்று" in parked
+    assert written.get("annotationsNeedReview") is True
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_writer_reports_every_changed_record(tree, kind):
+    write_stored(
+        tree,
+        kind,
+        [
+            stored_record(record_id="thirukkural_0001"),
+            stored_record(record_id="thirukkural_0002", number=2),
+        ],
+    )
+
+    with pytest.raises(corpus_write.TextChangeError) as excinfo:
+        run_writer(
+            kind,
+            [
+                fresh_record(record_id="thirukkural_0001", text="புதிய ஒன்று"),
+                fresh_record(record_id="thirukkural_0002", number=2, text="புதிய இரண்டு"),
+            ],
+        )
+
+    message = str(excinfo.value)
+    assert "thirukkural_0001" in message
+    assert "thirukkural_0002" in message

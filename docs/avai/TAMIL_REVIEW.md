@@ -1,0 +1,211 @@
+# சங்க அவை — native Tamil copy review
+
+**Status: unsigned. The development is not published with this copy.**
+
+The அவை app (`/avai`) speaks Tamil only. Every string below was written by a
+developer and none of it has been signed off by a native speaker. Until a
+reviewer signs, `.github/workflows/deploy-cloudflare-pages.yml` keeps
+`VITE_ENABLE_AVAI: 'false'`, so the Cloudflare Pages deploy does not publish
+`/avai`. `frontend/src/data/avaiTamilReview.test.js` fails if this document
+stops listing a visible string, or if the deploy is re-enabled while
+`Reviewer` is empty.
+
+Reviewer: (unfilled)
+Signed: (unfilled)
+
+## Scope
+
+Every word the app itself writes lives in one file:
+`frontend/src/data/avaiCouncil.js`. The table below is generated from that
+file, so a string the app no longer shows is not listed here, and a string
+that changed is listed with the text on `main` today.
+
+- **139 strings**, 4 topic groups, 14 topics.
+- 7 rows are functions (`stepOf`, `thinking`, `empty`,
+  `respondsTo`, `round`, `turns`, `verses`). Each is shown as rendered with the
+  arguments `(1, 3)`; the Tamil around the substituted value is what needs
+  review, and a function row's "Current text" is that rendering, not a
+  template.
+
+Out of scope, shown as the API sends it: gate reasons, record ids, cite-as
+lines, and model answers. `frontend/src/components/avai/FloatingAvai.jsx`
+carries its own bilingual copy for the launcher on the rest of the site; it
+falls back to English, so it never shows a Tamil draft alone, and it needs its
+own review.
+
+## Copy that changed before this review
+
+These landed in `main` in #184. They are still **unsigned**: a change is not a
+sign-off, and each row below still appears in the table with its new text.
+
+| Before | Now | Why |
+|---|---|---|
+| `முன்பு` (Back) | `பின்செல்` | `முன்பு` reads as "previously", not the Back action of a stepper |
+| `3 இல் 1` | `படி 1 / 3` | the locative form read as "one out of three" |
+| `உரை (.md)` (markdown export) | `எழுத்து (.md)` | `உரை` is the project's word for the prose commentary layer |
+
+## Strings
+
+| # | Key | Current text | Concern |
+|---:|---|---|---|
+| 1 | `COPY.appName` | சங்க அவை | — |
+| 2 | `COPY.appShort` | அவை | — |
+| 3 | `COPY.home` | திறந்த சங்கம் | Screen-reader label only (aria-label on the library link); never drawn as text. |
+| 4 | `COPY.tabs.home` | முகப்பு | — |
+| 5 | `COPY.tabs.ask` | கேள் | — |
+| 6 | `COPY.tabs.discuss` | அவை | — |
+| 7 | `COPY.tabs.records` | பதிவுகள் | — |
+| 8 | `COPY.theme.dark` | இருள் தோற்றம் | — |
+| 9 | `COPY.theme.light` | ஒளித் தோற்றம் | — |
+| 10 | `COPY.status.checking` | அவையின் நிலை பார்க்கப்படுகிறது | — |
+| 11 | `COPY.status.live` | அவை கூடியுள்ளது | — |
+| 12 | `COPY.status.offline` | அவை இப்போது கூடவில்லை | — |
+| 13 | `COPY.onboarding.steps[0].title` | சங்க அவைக்கு வருக | — |
+| 14 | `COPY.onboarding.steps[0].body` | நக்கீரர் தலைமையில் ஔவையார், கபிலர், பரணர், தொல்காப்பியர் கூடும் அவை இது. இங்குச் சொல்லப்படும் ஒவ்வொரு கருத்துக்கும் சங்கப் பாடலே சான்று. | — |
+| 15 | `COPY.onboarding.steps[1].title` | புலவர்களை அறிந்துகொள்ளுங்கள் | — |
+| 16 | `COPY.onboarding.steps[1].body` | ஒவ்வொருவரும் தம் பாடல்களிலிருந்தே பேசுவர். சான்று இல்லையேல் விலகி நிற்பர்; புனைந்து சொல்லார். | — |
+| 17 | `COPY.onboarding.steps[2].title` | எப்படித் தொடங்கலாம்? | — |
+| 18 | `COPY.onboarding.steps[2].body` | மூன்று வழிகள் உண்டு. எதையும் எப்போதும் மாற்றிக்கொள்ளலாம். | — |
+| 19 | `COPY.onboarding.paths.ask.title` | ஒரு புலவரிடம் கேளுங்கள் | — |
+| 20 | `COPY.onboarding.paths.ask.body` | ஒரு வினா, ஒரு புலவர், சான்றுடன் விடை. | — |
+| 21 | `COPY.onboarding.paths.discuss.title` | அவையைக் கூட்டுங்கள் | — |
+| 22 | `COPY.onboarding.paths.discuss.body` | ஒரு தலைப்பை முன்வையுங்கள்; புலவர்கள் தம்முள் உரையாடுவர், நக்கீரர் தொகுத்துரைப்பார். | Lands with a semicolon where the other two paths use a full stop; check the register matches. |
+| 23 | `COPY.onboarding.paths.records.title` | பதிவுகளைப் பாருங்கள் | — |
+| 24 | `COPY.onboarding.paths.records.body` | ஒவ்வொரு அவையும் சான்றுகளுடன் சேமிக்கப்படும்; குறிப்பு எழுதலாம், பதிவிறக்கலாம். | — |
+| 25 | `COPY.onboarding.next` | அடுத்து | — |
+| 26 | `COPY.onboarding.back` | பின்செல் | — |
+| 27 | `COPY.onboarding.skip` | நேராக அவைக்குச் செல் | — |
+| 28 | `COPY.onboarding.stepOf` | படி 1 / 3 | — |
+| 29 | `COPY.homeView.greeting` | இன்று எதைப் பற்றிப் பேசலாம்? | — |
+| 30 | `COPY.homeView.lead` | ஒரு தலைப்பைத் தொடுங்கள், அல்லது உங்கள் சொற்களில் எழுதுங்கள். | — |
+| 31 | `COPY.homeView.council` | அவையோர் | — |
+| 32 | `COPY.homeView.topics` | தலைப்புகள் | — |
+| 33 | `COPY.homeView.askOne` | புலவரிடம் கேள் | — |
+| 34 | `COPY.homeView.convene` | அவையைக் கூட்டு | — |
+| 35 | `COPY.homeView.recent` | அண்மைப் பதிவுகள் | — |
+| 36 | `COPY.homeView.allRecords` | எல்லாப் பதிவுகளும் | — |
+| 37 | `COPY.homeView.guide` | வழிகாட்டியை மீண்டும் காண் | — |
+| 38 | `COPY.ask.title` | புலவரிடம் கேள் | — |
+| 39 | `COPY.ask.choose` | யாரிடம் கேட்கலாம்? | — |
+| 40 | `COPY.ask.placeholder` | உங்கள் வினாவை எழுதுங்கள்… | — |
+| 41 | `COPY.ask.send` | வினவு | — |
+| 42 | `COPY.ask.thinking` | 1 சான்று தேடுகிறார்… | — |
+| 43 | `COPY.ask.empty` | 1 உங்கள் வினாவுக்குக் காத்திருக்கிறார். | — |
+| 44 | `COPY.ask.tryThese` | இவற்றில் ஒன்றைக் கேட்கலாம் | — |
+| 45 | `COPY.ask.abstained` | சான்று போதாமையால் விடை தவிர்க்கப்பட்டது | — |
+| 46 | `COPY.ask.cited` | சான்றுகள் | — |
+| 47 | `COPY.ask.newThread` | புதிய உரையாடல் | — |
+| 48 | `COPY.ask.toRecord` | பதிவாகக் காண் | — |
+| 49 | `COPY.ask.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | — |
+| 50 | `COPY.discuss.title` | அவையைக் கூட்டு | — |
+| 51 | `COPY.discuss.lead` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம் பாடல்களைச் சான்றாகக் காட்டி உரையாடுவர். | — |
+| 52 | `COPY.discuss.placeholder` | அவை முன் வைக்கும் தலைப்பு… | — |
+| 53 | `COPY.discuss.rounds` | சுற்றுகள் | — |
+| 54 | `COPY.discuss.roundsHint[0]` | தொடக்க உரை மட்டும் | — |
+| 55 | `COPY.discuss.roundsHint[1]` | ஒரு மறுமொழிச் சுற்று | — |
+| 56 | `COPY.discuss.roundsHint[2]` | இரண்டு மறுமொழிச் சுற்றுகள் | — |
+| 57 | `COPY.discuss.members` | அவையோர் | — |
+| 58 | `COPY.discuss.membersHint` | குறைந்தது இருவர் வேண்டும் | — |
+| 59 | `COPY.discuss.start` | அவையைக் கூட்டு | — |
+| 60 | `COPY.discuss.convening` | நக்கீரர் அவையைக் கூட்டுகிறார்… | — |
+| 61 | `COPY.discuss.patience` | ஒவ்வொரு புலவரும் தம் பாடல்களில் சான்று தேடுகிறார். இது ஓரிரு மணித்துளிகள் ஆகலாம். | — |
+| 62 | `COPY.discuss.notOpen` | அவை கூடும் முறை இன்னும் இங்குத் திறக்கப்படவில்லை. அதுவரை ஒரு புலவரிடம் கேட்கலாம். | — |
+| 63 | `COPY.discuss.failed` | அவை கூட இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள். | — |
+| 64 | `COPY.discuss.allSilent` | எந்தப் புலவரும் சான்றுடன் பேச இயலவில்லை. தலைப்பை வேறு சொற்களில் முன்வையுங்கள். | — |
+| 65 | `COPY.discuss.setAside` | ஒதுக்கப்பட்டது | — |
+| 66 | `COPY.discuss.respondsTo` | 1 உரைக்கு மறுமொழி | — |
+| 67 | `COPY.discuss.round` | சுற்று 1 | — |
+| 68 | `COPY.discuss.citedAll` | அவையில் காட்டிய பாடல்கள் | — |
+| 69 | `COPY.discuss.again` | புதிய தலைப்பு | — |
+| 70 | `COPY.discuss.saved` | இந்த அவை பதிவுகளில் சேமிக்கப்பட்டது | — |
+| 71 | `COPY.discuss.openRecord` | பதிவைத் திற | — |
+| 72 | `COPY.records.title` | ஆய்வுப் பதிவுகள் | `ஆய்வுப் பதிவுகள்` here, `பதிவுகள்` in the tab bar and in COPY.records.back: one thing under two names. |
+| 73 | `COPY.records.lead` | ஒவ்வொரு வினாவும் அவையும் சான்றுகளுடன் இங்குச் சேரும். | — |
+| 74 | `COPY.records.empty` | இன்னும் பதிவு இல்லை. ஒரு வினா கேளுங்கள் அல்லது அவையைக் கூட்டுங்கள். | — |
+| 75 | `COPY.records.kindAsk` | வினா | — |
+| 76 | `COPY.records.kindDiscuss` | அவை | — |
+| 77 | `COPY.records.local` | பதிவுகள் இந்தக் கருவியிலேயே சேமிக்கப்படுகின்றன. | — |
+| 78 | `COPY.records.turns` | 1 உரைகள் | The sample for `(n)` renders "1 உரைகள்": the classifier stays plural with the numeral one. Same for COPY.records.verses. Number agreement is a native-reviewer decision. |
+| 79 | `COPY.records.verses` | 1 பாடல்கள் | See COPY.records.turns: "1 பாடல்கள்" keeps the plural after ஒன்று. |
+| 80 | `COPY.records.download` | பதிவிறக்கு | — |
+| 81 | `COPY.records.formats.markdown` | எழுத்து (.md) | — |
+| 82 | `COPY.records.formats.json` | தரவு (.json) | — |
+| 83 | `COPY.records.formats.bibtex` | நூற்பட்டியல் (.bib) | — |
+| 84 | `COPY.records.citeAs` | இப்படிச் சுட்டுக | — |
+| 85 | `COPY.records.copy` | படியெடு | — |
+| 86 | `COPY.records.copied` | படியெடுத்தாயிற்று | — |
+| 87 | `COPY.records.notes` | குறிப்புகள் | — |
+| 88 | `COPY.records.noNotes` | இன்னும் குறிப்பு இல்லை. | — |
+| 89 | `COPY.records.notePlaceholder` | உங்கள் குறிப்பு… | — |
+| 90 | `COPY.records.noteAuthor` | உங்கள் பெயர் (விருப்பம்) | — |
+| 91 | `COPY.records.noteVerse` | எந்தப் பாடல் பற்றி? (விருப்பம்) | — |
+| 92 | `COPY.records.addNote` | குறிப்பைச் சேர் | — |
+| 93 | `COPY.records.noteFailed` | குறிப்பைச் சேர்க்க இயலவில்லை. | — |
+| 94 | `COPY.records.noServerCopy` | அவையின் நிலையான பதிவு இன்னும் கிடைக்கவில்லை. இந்தக் கருவியில் சேமித்த படியைக் காட்டுகிறோம். | — |
+| 95 | `COPY.records.remove` | இந்தக் கருவியிலிருந்து நீக்கு | — |
+| 96 | `COPY.records.back` | பதிவுகள் | — |
+| 97 | `COPY.records.question` | வினா | — |
+| 98 | `COPY.records.answer` | விடை | — |
+| 99 | `COPY.records.notFound` | இந்தப் பதிவு கிடைக்கவில்லை. | — |
+| 100 | `COUNCIL.nakkirar.name` | நக்கீரர் | — |
+| 101 | `COUNCIL.nakkirar.role` | அவைத் தலைவர் | — |
+| 102 | `COUNCIL.avvaiyar.name` | ஔவையார் | — |
+| 103 | `COUNCIL.avvaiyar.role` | அறமும் வாழ்வும் | — |
+| 104 | `COUNCIL.kapilar.name` | கபிலர் | — |
+| 105 | `COUNCIL.kapilar.role` | குறிஞ்சியும் இயற்கையும் | — |
+| 106 | `COUNCIL.paranar.name` | பரணர் | — |
+| 107 | `COUNCIL.paranar.role` | வரலாறும் காட்சியும் | — |
+| 108 | `COUNCIL.tholkappiyar.name` | தொல்காப்பியர் | — |
+| 109 | `COUNCIL.tholkappiyar.role` | இலக்கணமும் மரபும் | — |
+| 110 | `TOPIC_GROUPS[0].title` | அகம் | — |
+| 111 | `TOPIC_GROUPS[0].hint` | காதலும் பிரிவும் | — |
+| 112 | `TOPIC_GROUPS[0].topics[0].text` | முல்லையில் காத்திருத்தல்: தலைவி எப்படி ஆற்றியிருக்கிறாள்? | — |
+| 113 | `TOPIC_GROUPS[0].topics[1].text` | குறிஞ்சியில் களவுக் காதல்: இரவுக் குறியும் அதன் அச்சமும் | — |
+| 114 | `TOPIC_GROUPS[0].topics[2].text` | நெய்தலில் இரங்கல்: கடலும் கானலும் துயரைப் பேசுவது எப்படி? | — |
+| 115 | `TOPIC_GROUPS[0].topics[3].text` | பாலையில் பிரிவு: வெம்மையும் வழியும் சொல்லும் பொருள் | — |
+| 116 | `TOPIC_GROUPS[0].topics[4].text` | மருதத்தில் ஊடல்: தலைவியின் சினம் எப்படி வெளிப்படுகிறது? | — |
+| 117 | `TOPIC_GROUPS[1].title` | புறம் | — |
+| 118 | `TOPIC_GROUPS[1].hint` | கொடையும் மறமும் | — |
+| 119 | `TOPIC_GROUPS[1].topics[0].text` | கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு | — |
+| 120 | `TOPIC_GROUPS[1].topics[1].text` | பதிற்றுப்பத்து: சேர மன்னரைக் கபிலரும் பரணரும் பாடிய முறை | — |
+| 121 | `TOPIC_GROUPS[1].topics[2].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | — |
+| 122 | `TOPIC_GROUPS[2].title` | இயற்கை | — |
+| 123 | `TOPIC_GROUPS[2].hint` | நிலமும் கருப்பொருளும் | — |
+| 124 | `TOPIC_GROUPS[2].topics[0].text` | மழையும் அருவியும்: குறிஞ்சி மலையில் கார் காலம் | — |
+| 125 | `TOPIC_GROUPS[2].topics[1].text` | யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை | — |
+| 126 | `TOPIC_GROUPS[2].topics[2].text` | நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை | — |
+| 127 | `TOPIC_GROUPS[3].title` | இலக்கணம் | — |
+| 128 | `TOPIC_GROUPS[3].hint` | பொருளும் கூற்றும் | — |
+| 129 | `TOPIC_GROUPS[3].topics[0].text` | முதல், கரு, உரி: ஒரு பாடலை எப்படிப் பிரித்துப் பார்ப்பது? | — |
+| 130 | `TOPIC_GROUPS[3].topics[1].text` | தோழியின் கூற்று: அகப்பாடல்களில் அவள் ஆற்றும் பங்கு | — |
+| 131 | `TOPIC_GROUPS[3].topics[2].text` | உள்ளுறையும் இறைச்சியும்: மறைத்துச் சொல்லும் நுட்பம் | — |
+| 132 | `STAGE_LABELS.opening` | தொடக்க உரை | — |
+| 133 | `STAGE_LABELS.challenge` | மறுமொழிச் சுற்று | — |
+| 134 | `STAGE_LABELS.summary` | நக்கீரர் தொகுப்புரை | — |
+| 135 | `REJECTION_LABELS.no_own_evidence` | தம் பாடல்களில் சான்று கிட்டவில்லை | — |
+| 136 | `REJECTION_LABELS.abstained` | சான்று போதாமையால் விலகி நின்றார் | — |
+| 137 | `REJECTION_LABELS.harness_rejected` | முப்பால் நெறி இந்த உரையை ஏற்கவில்லை | — |
+| 138 | `REJECTION_LABELS.not_own_poems` | தம் பாடலைச் சான்றாகக் காட்டவில்லை | — |
+| 139 | `REJECTION_LABELS.speaker_error` | இம்முறை பேச இயலவில்லை | — |
+
+## Sign-off
+
+Fill both fields, replace the rows whose wording changed, and set
+`VITE_ENABLE_AVAI: 'true'` in the deploy workflow in the same pull request.
+
+- Reviewer: (unfilled)
+- Signed: (unfilled)
+
+## Reviewer checklist
+
+- [ ] Register is consistent: formal product Tamil, no mixing of நீ/நீங்கள்.
+- [ ] Sandhi joins and வல்லினம் மிகும் doubling are correct (மரம் + கிளை →
+      மரக்கிளை; அதைக் கேட்டேன்).
+- [ ] No English-calque word order; verb-final sentences read naturally.
+- [ ] Poet names, work names and tiṇai terms match the corpus
+      (`data/texts/`, `frontend/src/data/poems.js`).
+- [ ] No visible raw verse id except the monospace technical id allowed by
+      `docs/LANGUAGE_POLICY.md`.
+- [ ] Every topic points at a poet whose own poems cover it.
+      `avaiCouncil.test.js` only checks that the poet is on the council, not
+      that they have poems on that tiṇai.

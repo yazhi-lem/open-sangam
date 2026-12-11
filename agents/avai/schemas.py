@@ -1,5 +1,5 @@
 from typing import List, Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 class KaruElements(BaseModel):
     flora: List[str] = Field(description="Plants, trees, or flowers mentioned in the verse")
@@ -12,7 +12,32 @@ class MupporulSource(BaseModel):
     url: Optional[str] = Field(default=None, description="Source URL when available")
     quote: Optional[str] = Field(default=None, description="Exact line or table entry used for this value")
     retrieved: Optional[str] = Field(default=None, description="Date the source was read, ISO-8601")
-    source_type: str = Field(default="secondary", description="primary, secondary, corpus_verse, or secondary_blog")
+    source_type: str = Field(
+        default="secondary",
+        description=(
+            "primary, primary_text_transcription (a digital transcription, not a printed "
+            "edition), secondary, corpus_verse, or secondary_blog"
+        ),
+    )
+    edition: Optional[str] = Field(
+        default=None,
+        description="Which edition or transcription this text comes from, including its revision",
+    )
+    sutra: Optional[str] = Field(
+        default=None,
+        description="Sutra number(s) as numbered in the cited edition, e.g. '4' or '11-12'",
+    )
+    quote_scope: str = Field(
+        default="section",
+        description=(
+            "What the quote covers: 'value' (this exact value), 'sutra' (the whole sutra), "
+            "or 'section' (a passage covering several values)"
+        ),
+    )
+    covers: List[str] = Field(
+        default_factory=list,
+        description="Value names this source substantiates, e.g. ['nilam'] or ['deity', 'food']",
+    )
     transcription_checked: bool = Field(
         default=False, description="True when the value was transcribed from the named source"
     )
@@ -20,7 +45,38 @@ class MupporulSource(BaseModel):
         default=False,
         description="True only after a scholar has checked the value against a primary edition (Tolkappiyam)",
     )
+    reviewed_by: Optional[str] = Field(
+        default=None, description="Name of the reviewer who signed this source off"
+    )
+    reviewed_on: Optional[str] = Field(
+        default=None, description="Date of that sign-off, ISO-8601"
+    )
     verification_note: Optional[str] = Field(default=None, description="What has and has not been checked")
+
+    @model_validator(mode="after")
+    def _reviewed_sources_name_their_reviewer(self):
+        """`source_reviewed: true` must be checkable, not a claim.
+
+        A reviewed source has to name who reviewed it, when, and which edition
+        it was checked against. Without that, flipping the flag would be an
+        unsourced assertion — the exact thing this field exists to prevent.
+        """
+        if self.source_reviewed:
+            missing = [
+                name
+                for name, value in (
+                    ("reviewed_by", self.reviewed_by),
+                    ("reviewed_on", self.reviewed_on),
+                    ("edition or sutra", self.edition or self.sutra),
+                )
+                if not value
+            ]
+            if missing:
+                raise ValueError(
+                    "source_reviewed=True needs " + ", ".join(missing)
+                    + f" (source_id={self.source_id!r})"
+                )
+        return self
 
 class MudhalPorul(BaseModel):
     nilam: str = Field(description="Landscape of the tiṇai")
@@ -132,3 +188,71 @@ class PulavarAnswer(BaseModel):
     abstention_message_ta: Optional[str] = Field(default=None, description="Tamil explanation for abstention")
     confidence_score: float = Field(default=1.0, description="Deterministic confidence score between 0.0 and 1.0")
 
+
+
+# --------------------------------------------------------------------------- #
+# அவை discussion mode (discussion.py). The convener நக்கீரர் puts a topic to
+# the council; each pulavar answers from their own poems, they challenge each
+# other over rounds, and நக்கீரர் closes with a summary. Every turn is a
+# PulavarAnswer that went through the same validator and முப்பால் harness as
+# POST /avai/ask.
+# --------------------------------------------------------------------------- #
+
+DiscussionStage = Literal["opening", "challenge", "summary"]
+
+# Why a turn was not accepted. "none" means the turn stands.
+TurnRejection = Literal[
+    "none",
+    "no_own_evidence",  # retrieval found nothing in this pulavar's own poems
+    "abstained",  # the validator abstained (fabricated source, injection, ...)
+    "harness_rejected",  # the முப்பால் harness failed a non-abstained answer
+    "not_own_poems",  # cited no verse of their own, or a verse not yet in the avai
+    "speaker_error",  # the model call failed
+]
+
+
+class DiscussionEvidence(BaseModel):
+    """One retrieved corpus line put in front of a pulavar for this turn."""
+
+    source_id: str = Field(description="'<verse_id>:<line>' or '<verse_id>:urai'")
+    verse_id: str
+    poem: Optional[str] = None
+    poet: Optional[str] = None
+    tinai: Optional[str] = None
+    text: str
+
+
+class DiscussionTurn(BaseModel):
+    round: int = Field(description="1 for the opening round; the summary is rounds + 1")
+    stage: DiscussionStage
+    pulavar: str
+    responds_to: Optional[str] = Field(
+        default=None, description="The pulavar whose earlier turn this one challenges"
+    )
+    answer: PulavarAnswer = Field(
+        description="The public answer: the validated text, or a safe abstention when rejected"
+    )
+    accepted: bool
+    rejection: TurnRejection = "none"
+    cited_verse_ids: List[str] = Field(
+        default_factory=list, description="Valid verse ids this turn cites (empty when rejected)"
+    )
+    evidence: List[DiscussionEvidence] = Field(default_factory=list)
+    muppal: Optional[dict] = Field(
+        default=None, description="HarnessResult.to_dict() for the turn, when it reached the harness"
+    )
+
+
+class AvaiDiscussion(BaseModel):
+    topic: str
+    convener: str = "nakkirar"
+    participants: List[str]
+    rounds: int
+    turns: List[DiscussionTurn] = Field(default_factory=list)
+    summary: DiscussionTurn
+    cited_verse_ids: List[str] = Field(
+        default_factory=list, description="Every verse cited by an accepted turn, in first-cited order"
+    )
+    is_abstained: bool = Field(
+        default=False, description="True when no turn and no summary could be accepted"
+    )

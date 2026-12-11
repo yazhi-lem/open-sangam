@@ -12,8 +12,6 @@ import Card from '../ui/Card'
 import Toast from '../ui/Toast'
 import LoadingSpinner from '../ui/LoadingSpinner'
 import WordGlossary from './WordGlossary'
-import AudioPlayer from './AudioPlayer'
-import VoiceLayer from './VoiceLayer'
 import ClickableVerse from './ClickableVerse'
 import DraftBadge from './DraftBadge'
 import LayerToggle from './LayerToggle'
@@ -422,25 +420,6 @@ export default function Reader({ poem, sectionId }) {
                     <InlineVoiceButton text={sec.sangamTamil} />
                   </div>
                   <ClickableVerse text={sec.sangamTamil} onWordClick={handleWordClick} fontSize={fontSize} />
-                </Card>
-              )}
-
-              {show.transliteration && (
-                <Card variant="default" className="space-y-2 p-4 sm:p-6">
-                  <p className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('ஒலிபெயர்ப்பு', 'Transliteration')}</p>
-                  {sec.transliteration ? (
-                    <p className="whitespace-pre-wrap text-base leading-relaxed text-primary">{sec.transliteration}</p>
-                  ) : (
-                    <p className="text-sm text-faint italic">{L('இந்தப் பாடலுக்கு ஒலிபெயர்ப்பு இன்னும் இல்லை.', 'Transliteration is not yet available for this verse.')}</p>
-                  )}
-                </Card>
-              )}
-
-              {show.voice && (
-                <Card variant="default" className="space-y-2 p-4 sm:p-6">
-                  <p className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('ஒலிவாசிப்பு', 'Voice')}</p>
-                  <VoiceLayer text={sec.sangamTamil} />
-                  {sec.audioUrl && <AudioPlayer audioUrl={sec.audioUrl} label="Scholar recording" />}
                 </Card>
               )}
 

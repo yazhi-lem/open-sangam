@@ -571,5 +571,7 @@ p, h1, h2, h3, h4, span, blockquote, li {
 
 
 /* Strict interface language: never show the other language's tagged text. */
-html[data-ui-language="ta"] [lang="en"] { display: none !important; }
-html[data-ui-language="en"] [lang="ta"] { display: none !important; }
+/* The சங்க அவை app (/avai) is Tamil-only and has no language toggle of its own,
+   so it is exempt: hiding its [lang="ta"] text left an empty screen. */
+html[data-ui-language="ta"] [lang="en"]:not(.avai-app, .avai-app *) { display: none !important; }
+html[data-ui-language="en"] [lang="ta"]:not(.avai-app, .avai-app *) { display: none !important; }

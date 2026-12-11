@@ -1,23 +1,24 @@
 /**
- * readerLayers.js — nine-layer scholarly reader model.
+ * readerLayers.js — seven-layer scholarly reader model.
  *
- * Layer ids are stable. `sangam` and `both` are legacy ids mapped forward.
+ * Layer ids are stable. `sangam` and `both` are legacy ids mapped forward; ids
+ * of layers that no longer exist (e.g. the dropped `transliteration` and
+ * `voice`) also fall back to 'all', so a preference saved by an older build
+ * can never strand the reader on a layer with no card.
  */
 
 export const LAYER_OPTIONS = [
   { id: 'original', label: 'மூலம்', hint: 'Original Sangam Tamil' },
-  { id: 'transliteration', label: 'ஒலிபெயர்ப்பு', hint: 'Roman transliteration' },
   { id: 'urai', label: 'உரை', hint: 'Modern Tamil prose commentary' },
   { id: 'english', label: 'English', hint: 'English translation' },
   { id: 'glossary', label: 'சொல்லகராதி', hint: 'Word glossary and etymology' },
   { id: 'notes', label: 'குறிப்புகள்', hint: 'Editorial and cultural notes' },
   { id: 'poetics', label: 'யாப்பியல்', hint: 'Metre, tiṇai and poetics' },
   { id: 'context', label: 'சூழல்', hint: 'Landscape, people and daily life' },
-  { id: 'voice', label: 'ஒலிவாசிப்பு', hint: 'Spoken recitation' },
-  { id: 'all', label: 'அனைத்தும்', hint: 'All nine layers' },
+  { id: 'all', label: 'அனைத்தும்', hint: 'All seven layers' },
 ]
 
-const TEXT_LAYERS = ['original', 'transliteration', 'urai', 'english', 'glossary', 'notes', 'poetics', 'context', 'voice']
+const TEXT_LAYERS = ['original', 'urai', 'english', 'glossary', 'notes', 'poetics', 'context']
 const LAYER_IDS = new Set(LAYER_OPTIONS.map((l) => l.id))
 
 export function normalizeLayer(layer) {

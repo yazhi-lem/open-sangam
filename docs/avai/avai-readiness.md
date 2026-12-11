@@ -3,7 +3,7 @@
 Status: current
 Owner: open-sangam maintainers
 Scope: the சங்க அவை agent council served by `POST /avai/ask` and the ADK path (`adk run` / `adk web`). The reader, library, and corpus pipeline are out of scope.
-Verified: 2026-12-01 against `main@c4928af2`
+Verified: 2026-12-01 against `main@c4928af2`; frontend rows re-checked 2026-12-08 against the open Track E PRs (#188, #189, #190, #191)
 
 Download: [avai-readiness.pdf](avai-readiness.pdf)
 
@@ -17,14 +17,15 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 |---|---|---|
 | Council and routing | ✅ | Five poets, hub-and-spoke default, mesh opt-in (`SANGAM_AVAI_TOPOLOGY=mesh`), REST and ADK share `agents/avai/routing.py` |
 | REST door | ✅ | `POST /avai/ask` returns citations, claims, abstention, `muppal`, and `pulavar_answer` |
+| Discussion mode | 🔶 code | `POST /avai/discuss`: நக்கீரர் convenes, pulavars answer from their own poems over 1–3 rounds, cited summary; every turn validated and gated; prompts await native review; REST only (no ADK door yet) |
 | ADK door | ✅ | `after_model` buffers streaming chunks; `after_agent` is the fallback; rejected answers become `harness_rejected` abstentions |
 | Citation contract | ✅ | `PulavarCitationValidator` rejects fabricated, mismatched, and unsupported claims and abstains explicitly |
 | Track D harness | ✅ code | அறம், பொருள், இன்பம் gates; `muppal.overall`; both doors enforce; each failed check carries a Tamil reason naming the word or missing element (draft wording) |
-| Track C data | ✅ code, ⚠️ source | All five tiṇai have `mudhalporul`, `karupporul` (13 categories), and `uripporul`; source is a secondary Tamil page. Every value is now mapped to a candidate sutra in `data/knowledge/tolkappiyam_refs.json` with a status; reviewer checklist in [tinai-sutra-review.md](tinai-sutra-review.md) |
+| Track C data | ✅ code, ⚠️ source | All five tiṇai have `mudhalporul`, `karupporul` (13 categories), and `uripporul`; values cite Tolkappiyam sutras where the text states them (#192) |
 | Track B purity | ✅ code, ⚠️ review | Instruction states the three markers with examples from the gate's own lexicon; 63 curated loans (stem + inflection ending only, so names built on a stem pass) and 6 allowed terms in `data/knowledge/tani_tamil_lexicon.json`; verified verse quotes are shielded. No entry is native-reviewed yet |
 | Corpus | ✅ | 6,167 verses / 39 works; graph: 279 nodes, 1,358 edges |
 | Operations | 🔶 partial | Health/readiness/capabilities/metrics, CORS, optional auth, rate limiter, request trace ids |
-| Verification | ✅ | 396 tests pass (PR #183); live `adk run` and `adk web` Dev UI + `/run_sse` smoke; CI green |
+| Verification | ✅ | 442 tests pass; live `adk run` and `adk web` Dev UI + `/run_sse` smoke; CI green |
 
 ## What is not ready
 
@@ -32,8 +33,8 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 |---|---|---|
 | B1/B4 — native sign-off | Instruction and loan list are in place; no entry in the lexicon is native-reviewed, and the rule wording is an AI draft | #156 |
 | Tamil gate reasons — review | Reasons are filled and tested (`avai/reasons_ta.py`); the wording needs native review | #157 |
-| C1 source quality | Sutra mapping prepared, but most sutra texts/numbers are unconfirmed, 113 karupporul and season values need a non-Tolkappiyam primary source, and பாலை's land needs a decision | #155 |
-| Frontend de-duplication | The frontend still carries its own routing table and does not read `/avai/capabilities`; it also does not render `muppal`/`mupporul` | #158 |
+| C1 source quality | Values now cite Tolkappiyam sutras (exact quote, number, edition) where the text states them, and declare the rest as gaps; the sutras come from one digital transcription with no printed edition named, and no native Tamil review has happened | #155 |
+| Frontend de-duplication | #188 (E1) and #189 (E2) merged: the workflow and the poet roster now come from `/avai/capabilities`, and the JS routing table and hardcoded list are gone. Still open: #190 (E3), native review of the fallback Tamil; and #191 (E4), a draft that renders `muppal`. `mupporul` is still not rendered | #158 |
 | Formal ADK evalset — live run | `avai/evals/avai_v1.evalset.json` (13 cases: routing, citation, abstention, purity, mupporul) and `test_config.json` exist and are checked offline; no live `adk eval` run yet (needs provider and judge keys) | #157 |
 | Silent failure logging | Some Avai failures still lack structured logs | #150 |
 | Injected HTML sanitisation | If Avai renders user/model HTML, `dangerouslySetInnerHTML` paths need sanitising | #149 |
@@ -46,9 +47,9 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 |---|---|---|
 | A — orchestration | 4/4 | none |
 | B — தனித்தமிழ் | B1–B4 code done; B3 = reject and name | native review |
-| C — முப்பொருள் | C1–C4 code done | primary-source mapping and native review |
+| C — முப்பொருள் | C1–C4 code done; sutra-level citations recorded | native review; printed-edition check of the sutra numbers |
 | D — முப்பால் | D1–D5 code done; Tamil reasons; acceptance set (5 gold, 7 red-team) in `fast_eval` | live `adk eval` run, native review of reasons |
-| E — frontend | 0/4 | router de-duplication, capabilities, Tamil strings, `muppal` UI |
+| E — frontend | E1, E2 in review; E3 awaiting native review; E4 draft | merge the stack, native review of the fallback Tamil, `mupporul` UI |
 
 **Readiness**: engineering demo/beta **yes**; production/sovereign/child-safe
 **no**.

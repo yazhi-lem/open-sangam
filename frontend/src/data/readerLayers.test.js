@@ -17,8 +17,16 @@ test('legacy "both" maps to "all"; unknown ids fall back to "all"', () => {
   assert.equal(normalizeLayer('urai'), 'urai')
 })
 
+test('the dropped transliteration and voice layers fall back to "all"', () => {
+  // A preference saved by an older build must not open a layer with no card.
+  assert.equal(normalizeLayer('transliteration'), 'all')
+  assert.equal(normalizeLayer('voice'), 'all')
+  assert.deepEqual(visibleLayers('voice'), visibleLayers('all'))
+  assert.deepEqual(visibleLayers('transliteration'), visibleLayers('all'))
+})
+
 test('each toggle shows exactly its layer', () => {
-  assert.deepEqual(visibleLayers('original'), { original: true, transliteration: false, urai: false, english: false, glossary: false, notes: false, poetics: false, context: false, voice: false })
+  assert.deepEqual(visibleLayers('original'), { original: true, urai: false, english: false, glossary: false, notes: false, poetics: false, context: false })
   assert.equal(visibleLayers('urai').urai, true)
   assert.equal(visibleLayers('urai').original, false)
   assert.equal(visibleLayers('english').english, true)

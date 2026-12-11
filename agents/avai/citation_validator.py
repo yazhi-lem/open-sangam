@@ -658,6 +658,22 @@ class PulavarCitationValidator:
         if supported_claims:
             clean_answer_lines = [c.claim_text for c in supported_claims]
             final_answer_text = "\n".join(clean_answer_lines)
+            # Keep the footnote definitions the kept claims point at. Without
+            # them the approved text cites "[^1]" with nothing behind it, and
+            # validating it again (the REST door re-checks what the ADK
+            # callback approved) reads that as a fabricated reference.
+            footnotes = parsed.get("raw_footnotes") or {}
+            kept_keys = [
+                key
+                for line in clean_answer_lines
+                for key in _INLINE_CITATION_REGEX.findall(line)
+                if key in footnotes
+            ]
+            kept_keys = list(dict.fromkeys(kept_keys))
+            if kept_keys:
+                final_answer_text += "\n\n" + "\n".join(
+                    f"[^{key}]: {footnotes[key]}" for key in kept_keys
+                )
             overall_status: EvidenceStatus = "verified" if not has_unsupported_claim else "partially_verified"
             return PulavarAnswer(
                 answer_text=final_answer_text,

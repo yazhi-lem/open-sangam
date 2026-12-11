@@ -1,9 +1,15 @@
 """Track C data contract: ஐந்திணை முப்பொருள்.
 
-The supplied source is a secondary Tamil blog page, transcribed with its URL and
-a section-level quote; per-value quotes and the Tolkappiyam citation are pending
-#155. These tests lock the shape and ensure a cited answer gets the three
-elements attached before the பொருள் gate runs.
+Each tiṇai carries two kinds of source: a secondary Tamil blog page (the value
+lists, transcribed with its URL and quote) and Tolkappiyam sutras quoted line by
+line from a named transcription. Which value is covered by which source, and
+which values are still gaps, is enforced by
+``backend/python/tests/test_mupporul_citations.py``; these tests lock the shape
+and ensure a cited answer gets the three elements attached before the பொருள்
+gate runs.
+
+Nothing here is marked reviewed: the native Tamil sign-off in #155 has not
+happened, and ``agents/avai/tests/test_mupporul_sources.py`` keeps it that way.
 """
 
 import pytest
@@ -61,14 +67,30 @@ def test_every_source_is_attributed(tinai):
     for section in ("mudhalporul", "karupporul", "uripporul"):
         for source in _sources(context[section]):
             assert source["source_id"]
-            assert source["url"].startswith("https://arangameena.blogspot.com/")
-            assert source["quote"].strip()
-            assert source["retrieved"]
+            assert source["url"].startswith("https://"), source["source_id"]
+            assert source["quote"].strip(), source["source_id"]
+            assert source["retrieved"], source["source_id"]
             assert source["transcription_checked"] is True
+            assert source["quote_scope"] in {"value", "sutra", "section"}, source["source_id"]
             assert source["source_reviewed"] is False, (
-                "flip source_reviewed only after the Tolkappiyam citation and "
-                "native review in #155 land"
+                "flip source_reviewed only after a reviewer, a date and an "
+                "edition are recorded (see docs/avai/mupporul-review-packet.md)"
             )
+
+
+@pytest.mark.parametrize("tinai", TINAIS)
+def test_the_secondary_blog_and_a_primary_text_are_both_attributed(tinai):
+    """The value lists come from the blog; the sutra lines from Tolkappiyam."""
+    context = get_tinai_context(tinai)
+    for section in ("mudhalporul", "karupporul", "uripporul"):
+        sources = _sources(context[section])
+        types = {source.get("source_type") for source in sources}
+        assert "secondary_blog" in types, (tinai, section)
+        assert "primary_text_transcription" in types, (tinai, section)
+        for source in sources:
+            if source.get("source_type") == "primary_text_transcription":
+                assert source.get("sutra"), (tinai, section)
+                assert source.get("edition"), (tinai, section)
 
 
 def test_cited_answer_gets_mupporul_attached():

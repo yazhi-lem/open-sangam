@@ -1,0 +1,19 @@
+{
+  "name": "சங்க அவை",
+  "short_name": "அவை",
+  "description": "சங்கப் புலவர்கள் கூடும் அவை. ஒவ்வொரு சொல்லுக்கும் சங்கப் பாடலே சான்று.",
+  "lang": "ta",
+  "dir": "ltr",
+  "id": "/avai",
+  "start_url": "/avai",
+  "scope": "/avai",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/brand/avai/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/avai/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/avai/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

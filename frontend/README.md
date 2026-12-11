@@ -21,7 +21,9 @@ Key environment variables include:
 
 *   `VITE_AVAI_API_URL`: The base URL for the `avai/agents` backend (e.g., `http://localhost:8080`). This is crucial for connecting the frontend chat interface to the AI Pulavar agents.
 *   `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, etc.: Firebase configuration details.
-*   `VITE_GEMINI_API_KEY`: API key for direct Gemini AI calls (if any, beyond the `avai/agents` service).
+*   Never put a model or service key in a `VITE_*` variable: Vite inlines
+    every one into the public bundle. Model calls go through `avai/agents`
+    (or the Firebase Functions proxy); only its URL belongs here.
 
 Example `.env.local` file content:
 
@@ -33,7 +35,6 @@ VITE_FIREBASE_PROJECT_ID="YOUR_FIREBASE_PROJECT_ID"
 VITE_FIREBASE_STORAGE_BUCKET="YOUR_FIREBASE_STORAGE_BUCKET"
 VITE_FIREBASE_MESSAGING_SENDER_ID="YOUR_FIREBASE_MESSAGING_SENDER_ID"
 VITE_FIREBASE_APP_ID="YOUR_FIREBASE_APP_ID"
-VITE_GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 ```
 
 Ensure your `avai/agents` backend is running and accessible at the configured `VITE_AVAI_API_URL`.
@@ -59,14 +60,49 @@ overwrites the /avai page's conversations. Names, roles, workflows and suggested
 prompts come from `src/data/pulavars.js`; the panel adds only emblems (no
 portraits, no emoji faces) and short role labels.
 
-The bubble shows `public/brand/avai-logo.png` **exactly as supplied**: do not
-recolour it, redraw it, re-typeset it, or crop it. The disc behind it is painted
-with the artwork's own background colour (`#0d0b09`, set in `index.css`), so the
-logo's square edges are invisible inside the circle and every original pixel of
-the cream mark is kept. The lavender glow is a box-shadow outside the artwork, so
-it can never tint the logo itself.
+The bubble shows the AVAI emblem from the brand kit,
+`public/brand/avai/avai-mark-bronze.svg`. Bronze sits only on Ink, so the disc
+behind it is near-ink (`#0d0b09`, set in `index.css`). Scale the emblem
+uniformly (`object-contain`); never recolour, redraw, stretch or crop it. The
+lavender glow is a box-shadow outside the artwork, so it never tints the mark.
 
 The panel stays dark in both app themes (an olai leaf against lamplight). It
 re-declares the theme tokens on its own scope, and repeats Tailwind's `@theme`
 aliases there too — those are substituted at `:root`, so without the repetition
 the page's ink colour would land on the dark chamber.
+
+## சங்க அவை app (/avai)
+
+`/avai` is a full-screen, mobile-first app of its own: no site navbar, footer or
+3D background. `src/pages/Avai.jsx` is the shell (header, bottom tab bar, routes);
+the views live in `src/components/avai/app/`:
+
+| Route | View | Backend |
+|---|---|---|
+| `/avai` | முகப்பு: greeting, the five poets, grouped topics, latest records | — |
+| `/avai/ask/:poetId` | கேள்: one poet, one thread | `POST /avai/ask` |
+| `/avai/discuss` | அவை: convene the council, read the transcript | `POST /avai/discuss` (open-sangam#182) |
+| `/avai/records[/:id]` | பதிவுகள்: research records, exports, notes | `GET/POST /avai/records/*` (open-sangam#180) |
+
+- **Guided.** The first visit shows a three-step guide (`Onboarding.jsx`) that ends
+  on a choice of ask, convene or records. A topic opens a sheet: convene the அவை
+  or ask the poet it suits.
+- **Pure Tamil.** All of the app's own copy is in `src/data/avaiCouncil.js`;
+  `avaiCouncil.test.js` fails on any Latin letter there. Backend data (a record
+  id, a cite-as line) is shown as it comes; ids are monospace. The app is exempt
+  from the site's English-mode hide rule (`index.css`), since it has no toggle. Dates are digits (month names
+  would be loans). All wording is a draft for a native reviewer.
+- **Honest states.** A 404 from `/avai/discuss` says the council is not open yet
+  and offers asking one poet. A turn the validator or முப்பால் harness set aside
+  stays in the transcript, dimmed, with its reason.
+- **Records.** Every answered ask turn and every discussion goes into a journal
+  on the device (`src/data/avaiJournal.js`). An ask session's record page loads
+  the durable server record when it exists (cite-as, md/json/bib export, notes)
+  and otherwise shows the device copy. A discussion exports from the device copy.
+- **Installable.** While `/avai` is open, the page points the manifest at
+  `public/avai.webmanifest` and the icons at `public/brand/avai/`, so "add to
+  home screen" installs the அவை as its own app.
+- **Brand.** AVAI brand kit: Ink `#0a0a0a`, Cream `#f8f5ef`, Bronze `#c49a38`
+  (only on Ink), Deep Bronze `#5C422D` (on Cream), Gold `#d3b36a` focus. Tokens
+  are scoped to `.avai-app` in `avai.css`. Body in Baloo Thambi 2, headings in
+  Noto Serif Tamil.

@@ -2,11 +2,10 @@
  * FloatingAvai — the floating சங்க அவை council: five specialist Pulavars in
  * one launcher that follows the reader across the app.
  *
- * The bubble shows the supplied Open Sangam logo file exactly as it is
- * (`public/brand/avai-logo.png`): it is never recoloured, redrawn, re-cropped
- * or re-typeset. The disc behind it is painted with the artwork's own
- * background colour (#0d0b09), so the square edges dissolve into the circle
- * and every original pixel of the cream mark survives untouched. The lavender
+ * The bubble shows the AVAI emblem from the brand kit
+ * (`public/brand/avai/avai-mark-bronze.svg`): Bronze sits only on Ink, so the
+ * disc behind it is near-ink (#0d0b09). The emblem is scaled uniformly
+ * (object-contain), never stretched, recoloured or redrawn. The lavender
  * glow lives outside the disc as a shadow, so it cannot alter the artwork.
  *
  * Routing is the backend's, never a frontend guess:
@@ -18,7 +17,7 @@
  * Both paths share `askAvaiAgent`, the same client and prompt contract the
  * /avai page uses, and keep one session id per council mode.
  */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -37,7 +36,11 @@ import {
 import useAppStore from '../../store/useAppStore'
 import LanguageText from '../ui/LanguageText'
 import Markdown from '../ui/Markdown'
-import { PULAVAR_AGENTS } from '../../data/pulavars'
+// One verse-link builder for the whole app (handles zero-padded corpus ids).
+import { verseLink } from '../../data/avaiCouncil'
+import useAvaiRoster from '../../hooks/useAvaiRoster'
+import { rosterStateCopy } from '../../i18n/avaiRosterStrings'
+import { ASSEMBLY_ID, assemblyEntry } from '../../data/pulavarRoster'
 import {
   askAvaiAgent,
   clearSavedChat,
@@ -45,33 +48,32 @@ import {
   saveChat,
 } from '../../services/avaiService'
 
-const LOGO_SRC = '/brand/avai-logo.png'
+const LOGO_SRC = '/brand/avai/avai-mark-bronze.svg'
 
 /** History lives beside the /avai page's, never on top of it. */
 const STORE_SCOPE = 'float'
 
-/** The sixth mode: no pulavar sent, the backend's intent router decides. */
-const ASSEMBLY_ID = 'swarm'
-
-/** Council order: the five Pulavars, then the whole assembly. */
-const COUNCIL_IDS = ['nakkirar', 'avvaiyar', 'kapilar', 'tholkappiyar', 'paranar', ASSEMBLY_ID]
+/**
+ * The council roster is read from GET /avai/capabilities (useAvaiRoster), not
+ * listed here: `assemblyEntry()` is the அவை mode and the poets arrive in the
+ * order the backend serves them. Adding a poet in agents/avai/health.py adds a
+ * card here with no JS edit.
+ */
 
 /**
- * UI-only presentation layer. Names, titles, workflows and suggested prompts
- * all come from `data/pulavars.js` — the single source of truth shared with the
- * /avai page — so no agent is described twice. Deliberately no avatar images or
- * emoji portraits: each Pulavar gets an emblem, never a face.
+ * Emblems are icons, so they cannot come from data. Keyed by poet id with a
+ * neutral fallback: a poet the backend adds still gets a card.
  */
-const PROFILES = {
-  nakkirar: { Icon: Crown, roleTa: 'தலைமை வழிகாட்டி', roleEn: 'Chief Literary Guide' },
-  avvaiyar: { Icon: BookOpen, roleTa: 'தமிழ் அறிவு வல்லுநர்', roleEn: 'Tamil Knowledge' },
-  kapilar: { Icon: Compass, roleTa: 'இலக்கிய ஆய்வுத் தேடல்', roleEn: 'Literary Research' },
-  tholkappiyar: { Icon: ScrollText, roleTa: 'இலக்கண வல்லுநர்', roleEn: 'Grammar' },
-  paranar: { Icon: Palette, roleTa: 'காட்சி உருவகம்', roleEn: 'Imagery' },
-  swarm: { Icon: Landmark, roleTa: 'அனைத்துப் புலவர்கள்', roleEn: 'All Pulavars' },
+const EMBLEMS = {
+  nakkirar: Crown,
+  avvaiyar: BookOpen,
+  kapilar: Compass,
+  tholkappiyar: ScrollText,
+  paranar: Palette,
+  [ASSEMBLY_ID]: Landmark,
 }
 
-const AGENT_BY_ID = Object.fromEntries(PULAVAR_AGENTS.map((agent) => [agent.id, agent]))
+const DEFAULT_EMBLEM = Quote
 
 /** Backend `routing_reason` codes (agents/avai/api/app.py) → readable labels. */
 const ROUTE_LABELS = {
@@ -93,6 +95,7 @@ const COPY = {
     subtitle: 'ஐந்து புலவர்கள் • ஒரே அவை',
     fullPage: 'முழுப் பக்கத்தைத் திற',
     council: 'புலவரைத் தேர்ந்தெடுங்கள்',
+
     assemblyHint: 'அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும்',
     placeholder: 'உங்கள் வினாவை எழுதுங்கள்…',
     send: 'வினவு',
@@ -113,6 +116,7 @@ const COPY = {
     subtitle: 'Five Pulavars • One Assembly',
     fullPage: 'Open the full page',
     council: 'Choose a Pulavar',
+
     assemblyHint: 'Assembly — the platform picks the poet your question needs',
     placeholder: 'Write your question…',
     send: 'Ask',
@@ -128,14 +132,6 @@ const COPY = {
   },
 }
 
-/** Same link shape the /avai page uses for a citation chip. */
-function getVerseLink(verseId) {
-  if (!verseId) return '/book'
-  const parts = String(verseId).split('_')
-  if (parts.length >= 2) return `/book/${parts[0]}/${parts[1]}`
-  return `/book/${verseId}`
-}
-
 let messageSeq = 0
 function nextMessageId(prefix) {
   messageSeq += 1
@@ -146,10 +142,10 @@ function storageKey(agentId) {
   return `${STORE_SCOPE}:${agentId}`
 }
 
-/** One saved thread per council mode, read once on mount. */
-function loadThreads() {
+/** One saved thread per council mode, read for whichever ids the roster names. */
+function loadThreads(ids) {
   const loaded = {}
-  for (const id of COUNCIL_IDS) {
+  for (const id of ids) {
     const saved = getSavedChat(storageKey(id))
     loaded[id] = Array.isArray(saved.messages) ? saved.messages : []
   }
@@ -161,9 +157,24 @@ export default function FloatingAvai() {
   const isTa = language === 'ta'
   const copy = isTa ? COPY.ta : COPY.en
 
+  const { status: rosterStatus, poets } = useAvaiRoster()
+  // Loading / offline / empty copy is shared with /avai and the research desk.
+  const rosterState = rosterStateCopy(rosterStatus)
+
+  /** Backend order, then the அவை mode. Never a literal list of ids. */
+  const councilIds = useMemo(
+    () => [...poets.map((poet) => poet.id), ASSEMBLY_ID],
+    [poets],
+  )
+
+  const agentById = useMemo(
+    () => Object.fromEntries([...poets, assemblyEntry()].map((agent) => [agent.id, agent])),
+    [poets],
+  )
+
   const [open, setOpen] = useState(false)
   const [activeId, setActiveId] = useState(ASSEMBLY_ID)
-  const [threads, setThreads] = useState(loadThreads)
+  const [liveThreads, setLiveThreads] = useState({})
   const [sessions, setSessions] = useState({})
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -173,9 +184,17 @@ export default function FloatingAvai() {
   const logRef = useRef(null)
   const cardRefs = useRef({})
 
+  // Saved threads for the council the backend describes, with this session's
+  // turns layered on top — no effect has to synchronise the two.
+  const savedThreads = useMemo(() => loadThreads(councilIds), [councilIds])
+  const threads = useMemo(
+    () => ({ ...savedThreads, ...liveThreads }),
+    [savedThreads, liveThreads],
+  )
+
   const messages = threads[activeId] || []
-  const activeAgent = AGENT_BY_ID[activeId]
-  const activeProfile = PROFILES[activeId]
+  const activeAgent = agentById[activeId]
+  const ActiveIcon = EMBLEMS[activeId] || DEFAULT_EMBLEM
   const isAssembly = activeId === ASSEMBLY_ID
 
   const closePanel = useCallback(() => {
@@ -215,14 +234,14 @@ export default function FloatingAvai() {
       const userMessage = { id: nextMessageId('user'), role: 'user', text, pulavarId: targetId }
       const withUser = [...(threads[targetId] || []), userMessage]
 
-      setThreads((prev) => ({ ...prev, [targetId]: withUser }))
+      setLiveThreads((prev) => ({ ...prev, [targetId]: withUser }))
       saveChat(targetKey, withUser)
       setInput('')
       setIsLoading(true)
 
       const appendAgent = (agentMessage) => {
         const withAgent = [...withUser, agentMessage]
-        setThreads((prev) => ({ ...prev, [targetId]: withAgent }))
+        setLiveThreads((prev) => ({ ...prev, [targetId]: withAgent }))
         saveChat(targetKey, withAgent)
       }
 
@@ -277,7 +296,7 @@ export default function FloatingAvai() {
 
   const startNewChat = () => {
     clearSavedChat(storageKey(activeId))
-    setThreads((prev) => ({ ...prev, [activeId]: [] }))
+    setLiveThreads((prev) => ({ ...prev, [activeId]: [] }))
     setSessions((prev) => ({ ...prev, [activeId]: null }))
     inputRef.current?.focus()
   }
@@ -293,11 +312,11 @@ export default function FloatingAvai() {
   // group with a roving tabindex should.
   const onCouncilKeyDown = (event) => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
-    if (!step) return
+    if (!step || councilIds.length === 0) return
     event.preventDefault()
-    const focusedId = COUNCIL_IDS.find((id) => cardRefs.current[id] === document.activeElement)
-    const index = COUNCIL_IDS.indexOf(focusedId || activeId)
-    const nextId = COUNCIL_IDS[(index + step + COUNCIL_IDS.length) % COUNCIL_IDS.length]
+    const focusedId = councilIds.find((id) => cardRefs.current[id] === document.activeElement)
+    const index = councilIds.indexOf(focusedId || activeId)
+    const nextId = councilIds[(index + step + councilIds.length) % councilIds.length]
     setActiveId(nextId)
     cardRefs.current[nextId]?.focus()
   }
@@ -309,7 +328,6 @@ export default function FloatingAvai() {
   }
 
   const suggestions = (activeAgent?.suggestedPrompts || []).slice(0, 3)
-  const ActiveIcon = activeProfile.Icon
 
   return (
     <div className="avai-assistant fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
@@ -321,7 +339,7 @@ export default function FloatingAvai() {
         >
           <header className="flex items-center gap-2.5 border-b border-line px-3 py-2.5">
             <span className="avai-mark-disc flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full">
-              <img src={LOGO_SRC} alt="" width="28" height="28" draggable="false" className="h-7 w-7" />
+              <img src={LOGO_SRC} alt="" width="28" height="28" draggable="false" className="h-7 w-7 object-contain" />
             </span>
             <div className="min-w-0 flex-1">
               <LanguageText
@@ -373,10 +391,9 @@ export default function FloatingAvai() {
             onKeyDown={onCouncilKeyDown}
             className="grid shrink-0 grid-cols-2 gap-1.5 border-b border-line px-2.5 py-2 sm:grid-cols-3"
           >
-            {COUNCIL_IDS.map((id) => {
-              const agent = AGENT_BY_ID[id]
-              const profile = PROFILES[id]
-              const Icon = profile.Icon
+            {councilIds.map((id) => {
+              const agent = agentById[id]
+              const Icon = EMBLEMS[id] || DEFAULT_EMBLEM
               const selected = id === activeId
               return (
                 <button
@@ -389,8 +406,8 @@ export default function FloatingAvai() {
                   aria-checked={selected}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActiveId(id)}
-                  title={`${agent?.nameEn} — ${profile.roleEn}`}
-                  aria-label={`${agent?.nameTa}, ${agent?.nameEn} — ${isTa ? profile.roleTa : profile.roleEn}`}
+                  title={`${agent?.nameEn} — ${agent?.roleEn}`}
+                  aria-label={`${agent?.nameTa}, ${agent?.nameEn} — ${isTa ? agent?.roleTa : agent?.roleEn}`}
                   className="avai-agent-card flex min-w-0 flex-col items-start gap-0.5 rounded-xl border px-2 py-1.5 text-left focus-ring"
                 >
                   {/* Proper names stay in their own script, like the /avai page's
@@ -408,14 +425,20 @@ export default function FloatingAvai() {
                     {agent?.nameEn}
                   </span>
                   <LanguageText
-                    ta={profile.roleTa}
-                    en={profile.roleEn}
+                    ta={agent?.roleTa}
+                    en={agent?.roleEn}
                     className="line-clamp-1 w-full text-[10px] leading-snug text-faint"
                   />
                 </button>
               )
             })}
           </div>
+
+          {rosterState && (
+            <p className="shrink-0 border-b border-line px-3 py-1.5 text-[10px] leading-snug text-faint">
+              <LanguageText ta={rosterState.ta} en={rosterState.en} />
+            </p>
+          )}
 
           <div
             ref={logRef}
@@ -434,7 +457,7 @@ export default function FloatingAvai() {
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2">
                   <span className="avai-mark-disc flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                    <img src={LOGO_SRC} alt="" width="20" height="20" draggable="false" className="h-5 w-5" />
+                    <img src={LOGO_SRC} alt="" width="20" height="20" draggable="false" className="h-5 w-5 object-contain" />
                   </span>
                   <div className="min-w-0">
                     <LanguageText
@@ -477,14 +500,14 @@ export default function FloatingAvai() {
                   )
                 }
 
-                const answeredBy = AGENT_BY_ID[message.pulavarId]
+                const answeredBy = agentById[message.pulavarId]
                 const reason = message.routingReason ? routeLabel(message.routingReason) : null
                 const citations = message.citations || []
 
                 return (
                   <article key={message.id} className="flex max-w-[94%] gap-2">
                     <span className="avai-mark-disc mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                      <img src={LOGO_SRC} alt="" width="18" height="18" draggable="false" className="h-[18px] w-[18px]" />
+                      <img src={LOGO_SRC} alt="" width="18" height="18" draggable="false" className="h-[18px] w-[18px] object-contain" />
                     </span>
                     <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-line bg-surface px-3 py-2">
                       <div className="mb-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
@@ -518,7 +541,7 @@ export default function FloatingAvai() {
                             {citations.slice(0, 6).map((citation, index) => (
                               <li key={`${message.id}_${index}`}>
                                 <Link
-                                  to={getVerseLink(citation.verse_id)}
+                                  to={verseLink(citation.verse_id)}
                                   title={citation.quote ? `“${citation.quote}”` : citation.verse_id}
                                   className="inline-flex items-center gap-1 rounded-md border border-accent/40 bg-surface-alt/60 px-1.5 py-0.5 font-mono text-[10px] text-accent hover:bg-accent hover:text-on-accent focus-ring"
                                 >
@@ -550,7 +573,7 @@ export default function FloatingAvai() {
               <ActiveIcon size={11} className="text-accent" aria-hidden="true" />
               <LanguageText ta={activeAgent?.nameTa} en={activeAgent?.nameEn} />
               <span className="text-faint/70">·</span>
-              <LanguageText ta={activeProfile.roleTa} en={activeProfile.roleEn} className="font-normal" />
+              <LanguageText ta={activeAgent?.roleTa} en={activeAgent?.roleEn} className="font-normal" />
             </p>
             <div className="flex items-end gap-2">
               <textarea
@@ -587,15 +610,15 @@ export default function FloatingAvai() {
         title={copy.label}
         className="avai-fab avai-fab-disc flex h-14 w-14 items-center justify-center rounded-full focus-ring"
       >
-        {/* The supplied logo file, displayed at its own aspect ratio — never
-            recoloured, never redrawn, never cropped. */}
+        {/* The AVAI emblem at its own aspect ratio: never recoloured,
+            redrawn, cropped or stretched. */}
         <img
           src={LOGO_SRC}
           alt=""
-          width="46"
-          height="46"
+          width="38"
+          height="38"
           draggable="false"
-          className="h-[46px] w-[46px] select-none"
+          className="h-[38px] w-[38px] select-none object-contain"
         />
       </button>
     </div>
