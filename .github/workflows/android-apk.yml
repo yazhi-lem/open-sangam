@@ -111,8 +111,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      # Never decode the release keystore for a pull_request run: a same-repo
+      # PR executes this branch's Gradle code, so handing it the keystore and
+      # its passwords would let the PR exfiltrate the signing identity.
+      # Release artifacts are built only on push to main / workflow_dispatch.
       - name: Check release signing secrets
         id: signing
+        if: github.event_name != 'pull_request'
         env:
           AVAI_KEYSTORE_BASE64: ${{ secrets.AVAI_KEYSTORE_BASE64 }}
         run: |
