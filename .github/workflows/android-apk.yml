@@ -60,13 +60,15 @@ jobs:
             frontend/package-lock.json
             mobile/package-lock.json
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
 
-      - uses: android-actions/setup-android@v3
-
+      # The runner image ships the Android SDK (ANDROID_HOME) with licences
+      # accepted; Gradle fetches any missing platform itself.
+      # android-actions/setup-android@v3 fails on it (asks for the removed
+      # 'tools' package).
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Install dependencies
