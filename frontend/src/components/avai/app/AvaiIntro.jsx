@@ -16,7 +16,7 @@
  * Skippable at any moment (button or Escape), pausable, seekable by scene,
  * and replayable at the end. All words come from COPY.intro in avaiCouncil.js.
  */
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Users } from 'lucide-react'
 import { COPY, COUNCIL, CONVENER_ID, DISCUSSANT_IDS } from '../../../data/avaiCouncil'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
@@ -189,14 +189,18 @@ function SceneSummary() {
   )
 }
 
+// The clock re-renders the dialog every frame; memo keeps the scene art (the
+// biggest tree) from re-rendering with it. Its only prop, `marks`, is a
+// stable array from COPY, so each scene renders once per entry.
 const ART = {
-  tamil: SceneTamil,
-  sangam: SceneSangam,
-  tinai: SceneTinai,
-  council: SceneCouncil,
-  rules: SceneRules,
-  summary: SceneSummary,
+  tamil: memo(SceneTamil),
+  sangam: memo(SceneSangam),
+  tinai: memo(SceneTinai),
+  council: memo(SceneCouncil),
+  rules: memo(SceneRules),
+  summary: memo(SceneSummary),
 }
+const NO_MARKS = []
 
 export default function AvaiIntro({ onClose, onStart }) {
   const [elapsed, setElapsed] = useState(0)
@@ -263,7 +267,7 @@ export default function AvaiIntro({ onClose, onStart }) {
 
       <div className="av-intro-stage" data-paused={isPlaying ? undefined : 'true'}>
         <svg viewBox="0 0 360 240" className="av-intro-art" aria-hidden="true" focusable="false">
-          <Art key={sceneId} marks={current.marks || []} />
+          <Art key={sceneId} marks={current.marks || NO_MARKS} />
         </svg>
 
         <div className="av-intro-caption" aria-live="polite">
