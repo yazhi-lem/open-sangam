@@ -49,7 +49,7 @@ jobs:
           VITE_AVAI_API_URL: ${{ secrets.VITE_AVAI_API_URL }}
           # Launch flag: show /avai in the production nav/router.
           # Held off until the app's Tamil has a named native reviewer
-          # (docs/avai/app-tamil-review.md). Flip to 'true' in the PR that
+          # (docs/avai/TAMIL_REVIEW.md). Flip to 'true' in the PR that
           # records the sign-off.
           VITE_ENABLE_AVAI: 'false'
         run: npm run build
