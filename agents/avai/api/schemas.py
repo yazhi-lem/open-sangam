@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 
 from ..schemas import (
     AbstentionReason,
+    AvaiDiscussion,
     EvidenceStatus,
     PulavarAnswer,
     PulavarCitation,
@@ -109,6 +110,42 @@ class AskResponse(BaseModel):
     muppal: Optional[MuppalVerdict] = None
 
 
+DiscussionPulavar = Literal["avvaiyar", "kapilar", "paranar", "tholkappiyar"]
+
+
+class DiscussRequest(BaseModel):
+    """Put a topic to the அவை: நக்கீரர் convenes, the pulavars argue, he sums up."""
+
+    topic: str = Field(..., min_length=1, max_length=500)
+    rounds: int = Field(
+        default=2,
+        ge=1,
+        le=3,
+        description="1 = opening statements only; each extra round is one challenge round.",
+    )
+    participants: list[DiscussionPulavar] | None = Field(
+        default=None,
+        min_length=2,
+        description="Defaults to avvaiyar, kapilar, paranar, tholkappiyar.",
+    )
+
+
+class DiscussMetadata(BaseModel):
+    model: str
+    elapsed_ms: int
+    timestamp: str
+    model_calls: int = 0
+    token_in: int = 0
+    token_out: int = 0
+    cost_usd: float = 0.0
+    cost_inr: float = 0.0
+
+
+class DiscussResponse(BaseModel):
+    discussion: AvaiDiscussion
+    metadata: DiscussMetadata
+
+
 class ErrorResponse(BaseModel):
     message: str
 
@@ -122,6 +159,9 @@ __all__ = [
     "AskResponse",
     "MuppalGateVerdict",
     "MuppalVerdict",
+    "DiscussRequest",
+    "DiscussMetadata",
+    "DiscussResponse",
     "ErrorResponse",
     "EvidenceStatus",
     "AbstentionReason",

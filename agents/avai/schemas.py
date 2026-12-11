@@ -188,3 +188,71 @@ class PulavarAnswer(BaseModel):
     abstention_message_ta: Optional[str] = Field(default=None, description="Tamil explanation for abstention")
     confidence_score: float = Field(default=1.0, description="Deterministic confidence score between 0.0 and 1.0")
 
+
+
+# --------------------------------------------------------------------------- #
+# அவை discussion mode (discussion.py). The convener நக்கீரர் puts a topic to
+# the council; each pulavar answers from their own poems, they challenge each
+# other over rounds, and நக்கீரர் closes with a summary. Every turn is a
+# PulavarAnswer that went through the same validator and முப்பால் harness as
+# POST /avai/ask.
+# --------------------------------------------------------------------------- #
+
+DiscussionStage = Literal["opening", "challenge", "summary"]
+
+# Why a turn was not accepted. "none" means the turn stands.
+TurnRejection = Literal[
+    "none",
+    "no_own_evidence",  # retrieval found nothing in this pulavar's own poems
+    "abstained",  # the validator abstained (fabricated source, injection, ...)
+    "harness_rejected",  # the முப்பால் harness failed a non-abstained answer
+    "not_own_poems",  # cited no verse of their own, or a verse not yet in the avai
+    "speaker_error",  # the model call failed
+]
+
+
+class DiscussionEvidence(BaseModel):
+    """One retrieved corpus line put in front of a pulavar for this turn."""
+
+    source_id: str = Field(description="'<verse_id>:<line>' or '<verse_id>:urai'")
+    verse_id: str
+    poem: Optional[str] = None
+    poet: Optional[str] = None
+    tinai: Optional[str] = None
+    text: str
+
+
+class DiscussionTurn(BaseModel):
+    round: int = Field(description="1 for the opening round; the summary is rounds + 1")
+    stage: DiscussionStage
+    pulavar: str
+    responds_to: Optional[str] = Field(
+        default=None, description="The pulavar whose earlier turn this one challenges"
+    )
+    answer: PulavarAnswer = Field(
+        description="The public answer: the validated text, or a safe abstention when rejected"
+    )
+    accepted: bool
+    rejection: TurnRejection = "none"
+    cited_verse_ids: List[str] = Field(
+        default_factory=list, description="Valid verse ids this turn cites (empty when rejected)"
+    )
+    evidence: List[DiscussionEvidence] = Field(default_factory=list)
+    muppal: Optional[dict] = Field(
+        default=None, description="HarnessResult.to_dict() for the turn, when it reached the harness"
+    )
+
+
+class AvaiDiscussion(BaseModel):
+    topic: str
+    convener: str = "nakkirar"
+    participants: List[str]
+    rounds: int
+    turns: List[DiscussionTurn] = Field(default_factory=list)
+    summary: DiscussionTurn
+    cited_verse_ids: List[str] = Field(
+        default_factory=list, description="Every verse cited by an accepted turn, in first-cited order"
+    )
+    is_abstained: bool = Field(
+        default=False, description="True when no turn and no summary could be accepted"
+    )
