@@ -122,11 +122,18 @@ is safe to cache briefly and never includes secrets.
 
 One record per `session_id`, written after each answered `/avai/ask` turn
 (`agents/avai/store/records.py`). The same optional bearer token as
-`/avai/ask` applies. The session id is the record's capability; listing needs a
-`user_id` other than `anonymous`.
+`/avai/ask` applies. The session id is the record's capability: anyone holding
+it can read, export and annotate that record.
+
+Listing is operator-only, because `user_id` is caller-supplied and a public list
+would let anyone read another user's questions by naming their id. The list
+route needs `AVAI_RECORDS_ADMIN_TOKEN` sent as `X-Avai-Admin-Token` (its own
+header, since `Authorization` carries `AVAI_API_TOKEN`). With the variable
+unset the route answers `404`; a missing or wrong token gets `403`. The `/avai`
+app never calls it. `anonymous` is never listable.
 
 ```
-GET  /avai/records?user_id=…&limit=50      → {"records": [header…]}   400 for anonymous
+GET  /avai/records?user_id=…&limit=50      → {"records": [header…]}   operator token; 404 unset, 403 wrong, 400 anonymous
 GET  /avai/records/{session_id}            → record                   404 if none
 GET  /avai/records/{session_id}/export?format=json|markdown|bibtex
 POST /avai/records/{session_id}/annotations → 201 annotation           400 invalid, 404 if none

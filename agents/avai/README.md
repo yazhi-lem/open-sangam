@@ -307,7 +307,8 @@ curl "localhost:8080/avai/records/$SESSION_ID/export?format=markdown"
 curl -X POST localhost:8080/avai/records/$SESSION_ID/annotations \
   -H "Content-Type: application/json" \
   -d '{"note": "ஒப்பிடுக: நற்றிணை", "author": "ra", "verse_id": "kurunthokai_100"}'
-curl "localhost:8080/avai/records?user_id=researcher-1"
+# operator only: needs AVAI_RECORDS_ADMIN_TOKEN set on the server (404 otherwise)
+curl "localhost:8080/avai/records?user_id=researcher-1" -H "X-Avai-Admin-Token: $AVAI_RECORDS_ADMIN_TOKEN"
 ```
 
 Storage uses `AVAI_RECORDS_DATABASE_URL`, else `AVAI_DATABASE_URL`, else a

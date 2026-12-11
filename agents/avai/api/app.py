@@ -2,6 +2,7 @@
 agent swarm, built for the chat.yazhi.dev integration.
 """
 
+import hmac
 import logging
 import os
 import re
@@ -619,9 +620,13 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
 # --- research records -------------------------------------------------------
 # One citable record per session (store/records.py). Reads and writes go through
 # the same optional bearer token as /avai/ask: records hold user questions.
-# The session id is an unguessable uuid4 and acts as the record capability;
-# listing is by user_id, and "anonymous" is never listable because every
-# caller who omits user_id shares it.
+# The session id is an unguessable uuid4 and acts as the record capability.
+# Listing by user_id is operator-only: user_id is caller-supplied, so a public
+# list route would let anyone read another user's questions by naming their id.
+# It needs AVAI_RECORDS_ADMIN_TOKEN in the X-Avai-Admin-Token header (its own
+# header, because Authorization already carries AVAI_API_TOKEN) and is a 404
+# when that variable is unset. "anonymous" is never listable: every caller who
+# omits user_id shares it.
 
 _EXPORT_MEDIA = {
     "json": "application/json",
@@ -637,6 +642,17 @@ def _require_records(http_request: Request) -> None:
         raise HTTPException(status_code=404, detail="Research records are disabled.")
 
 
+def _require_records_admin(http_request: Request) -> None:
+    expected = os.getenv("AVAI_RECORDS_ADMIN_TOKEN")
+    if not expected:
+        # Unconfigured means the route does not exist for this deploy.
+        raise HTTPException(status_code=404, detail="Not Found")
+    provided = http_request.headers.get("x-avai-admin-token", "")
+    if not hmac.compare_digest(provided, expected):
+        telemetry.inc("avai_auth_failures_total", route=http_request.url.path)
+        raise HTTPException(status_code=403, detail="Listing records needs the operator token.")
+
+
 def _load_record(session_id: str) -> dict:
     try:
         return records.get_record(session_id)
@@ -649,6 +665,7 @@ async def list_research_records(
     http_request: Request, user_id: str, limit: int = 50
 ) -> dict:
     _require_records(http_request)
+    _require_records_admin(http_request)
     if not user_id.strip() or user_id == "anonymous":
         raise HTTPException(
             status_code=400,

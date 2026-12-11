@@ -53,9 +53,28 @@ def test_ask_writes_a_research_record(answered):
     assert [v["verse_id"] for v in body["cited_verses"]] == ["kurunthokai_100"]
 
 
-def test_api_list_requires_a_real_user(answered):
-    assert client.get("/avai/records", params={"user_id": "anonymous"}).status_code == 400
+def test_api_list_is_absent_without_an_admin_token(answered, monkeypatch):
+    """Unauthenticated listing would expose anyone's questions by user_id."""
+    monkeypatch.delenv("AVAI_RECORDS_ADMIN_TOKEN", raising=False)
     resp = client.get("/avai/records", params={"user_id": "researcher-1"})
+    assert resp.status_code == 404
+    assert answered not in resp.text
+
+
+def test_api_list_rejects_a_wrong_admin_token(answered, monkeypatch):
+    monkeypatch.setenv("AVAI_RECORDS_ADMIN_TOKEN", "op-secret")
+    for headers in ({}, {"X-Avai-Admin-Token": "guess"}):
+        resp = client.get("/avai/records", params={"user_id": "researcher-1"}, headers=headers)
+        assert resp.status_code == 403
+        assert answered not in resp.text
+
+
+def test_api_list_with_admin_token_is_scoped_and_skips_anonymous(answered, monkeypatch):
+    monkeypatch.setenv("AVAI_RECORDS_ADMIN_TOKEN", "op-secret")
+    admin = {"X-Avai-Admin-Token": "op-secret"}
+    anon = client.get("/avai/records", params={"user_id": "anonymous"}, headers=admin)
+    assert anon.status_code == 400
+    resp = client.get("/avai/records", params={"user_id": "researcher-1"}, headers=admin)
     assert [r["session_id"] for r in resp.json()["records"]] == [answered]
 
 
