@@ -1,9 +1,15 @@
 """Knowledge-graph tool: query data/knowledge/graph.json (nodes/edges),
 merged live with the usage-driven interaction graph (store/interaction_graph.py)
 so agents see graph growth from real traffic immediately, not just on disk.
+
+The shipped file is read through one cache (:func:`graph_state`) whose key is the
+file's own (mtime_ns, size), so a regenerated graph is visible without a restart
+and every reader — these tools and ``tools/collection.py``'s provenance block —
+describes the same bytes (#194).
 """
 
 import json
+import logging
 from pathlib import Path
 from typing import Optional
 
@@ -11,23 +17,76 @@ from ..store import interaction_graph
 
 GRAPH_FILE = Path(__file__).resolve().parents[3] / "data" / "knowledge" / "graph.json"
 
-_GRAPH = json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
+logger = logging.getLogger(__name__)
+
+# One cache for the whole package. ``payload`` is replaced only when the file
+# on disk changes; a missing or damaged file leaves ``readable`` false so the
+# provenance block can report why the graph cannot be used.
+_GRAPH_CACHE: dict = {"key": None, "readable": False, "payload": {}}
+
+
+def _parse_graph() -> tuple[bool, dict]:
+    """Read ``graph.json``, returning ``(readable, payload)`` and logging failure."""
+    try:
+        payload = json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("graph artefact unreadable: %s (%s)", GRAPH_FILE, exc)
+        return False, {}
+    if not isinstance(payload, dict):
+        return False, {}
+    return True, payload
+
+
+def graph_state() -> dict:
+    """Report ``exists`` / ``readable`` / ``available`` for ``graph.json``.
+
+    ``available`` is true only when the file parses *and* carries the ``nodes``
+    and ``edges`` lists every reader of this module indexes, so a damaged graph
+    is never described as available while a check calls it unusable. A file
+    that is present but empty is reported as ``exists`` and ``readable`` but
+    not ``available``, which is a different fact from a missing one.
+
+    The read is guarded by the file's (mtime_ns, size): the payload is re-parsed
+    only when the file changes, so a long-running process picks up a
+    regeneration and a per-request caller does not pay for a parse (#194).
+    """
+    try:
+        stat = GRAPH_FILE.stat()
+    except OSError:
+        _GRAPH_CACHE.update(key=None, readable=False, payload={})
+        return {"exists": False, "readable": False, "available": False, "payload": {}}
+
+    key = (stat.st_mtime_ns, stat.st_size)
+    if _GRAPH_CACHE["key"] != key:
+        readable, payload = _parse_graph()
+        _GRAPH_CACHE.update(key=key, readable=readable, payload=payload)
+
+    payload = _GRAPH_CACHE["payload"]
+    return {
+        "exists": True,
+        "readable": _GRAPH_CACHE["readable"],
+        "available": _GRAPH_CACHE["readable"]
+        and isinstance(payload.get("nodes"), list)
+        and isinstance(payload.get("edges"), list),
+        "payload": payload,
+    }
 
 
 def static_graph() -> dict:
-    """Return the ``graph.json`` payload parsed at import.
+    """Return the ``graph.json`` payload, re-read only when the file changes.
 
     The one cache for the whole package. ``tools/collection.py`` cross-checks the
     same file for its provenance block, so it reads through here instead of
     parsing a second copy: two caches are two staleness surfaces, and one file
     parsed twice is what #194 exists to remove.
     """
-    return _GRAPH
+    return graph_state()["payload"]
 
 
 def _merged_nodes_edges() -> tuple[list[dict], list[dict]]:
+    payload = static_graph()
     growth = interaction_graph.snapshot()
-    return _GRAPH["nodes"] + growth["nodes"], _GRAPH["edges"] + growth["edges"]
+    return payload.get("nodes", []) + growth["nodes"], payload.get("edges", []) + growth["edges"]
 
 
 def graph_stats() -> dict:
@@ -36,10 +95,11 @@ def graph_stats() -> dict:
     Live interaction-graph growth is added separately by the health module so
     this function stays a pure read of the shipped dataset.
     """
+    payload = static_graph()
     return {
-        "nodes": len(_GRAPH.get("nodes", [])),
-        "edges": len(_GRAPH.get("edges", [])),
-        "meta": _GRAPH.get("meta", {}),
+        "nodes": len(payload.get("nodes", [])),
+        "edges": len(payload.get("edges", [])),
+        "meta": payload.get("meta", {}),
     }
 
 
@@ -66,4 +126,4 @@ def query_knowledge_graph(
             filtered_edges = [e for e in filtered_edges if e.get("rel") == edge_type]
         return {"nodes": filtered_nodes, "edges": filtered_edges}
 
-    return _GRAPH["meta"]
+    return static_graph().get("meta", {})

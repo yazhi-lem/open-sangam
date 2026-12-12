@@ -22,10 +22,15 @@ import pytest
 import avai.poem_names as poem_names
 from avai.tests import poet_kind_baseline as baseline_mod
 from avai.tools import collection as collection_mod
+from avai.tools import graph as graph_mod
 from avai.tools import get_collection_profile, get_verse, list_poets
 from avai.tests.poet_kind_baseline import ABSENT_SYMBOL, CLASS_SYMBOLS
 
 AGENTS_ROOT = Path(__file__).resolve().parents[2]
+
+# A path no test writes. Used where a case needs the manifest to be *missing*,
+# which is what a runtime image without ``data/pipeline/`` actually ships.
+MISSING_MANIFEST = AGENTS_ROOT.parent / "data" / "pipeline" / "no-such-manifest.json"
 
 # Runs in a fresh interpreter: every ``Path.read_text`` the package performs while
 # it is imported is counted, so the number below is a measurement, not an
@@ -646,7 +651,7 @@ def test_a_source_that_cannot_be_read_makes_the_verdict_partial(monkeypatch):
     production. Two checks then cannot run, and a bare ``consistent: true`` would
     read as "all six cross-checks agree" when four did.
     """
-    monkeypatch.setattr(collection_mod, "_MANIFEST", {})
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", MISSING_MANIFEST)
     consistency = get_collection_profile("kurunthokai")["consistency"]
     assert consistency["verdict"] == "partial"
     assert consistency["complete"] is False
@@ -772,7 +777,7 @@ def test_the_committed_corpus_is_only_partly_complete(consistency_by_work):
 
 
 def test_missing_metadata_is_reported_not_raised(monkeypatch):
-    monkeypatch.setattr(collection_mod, "_MANIFEST", {})
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", MISSING_MANIFEST)
     monkeypatch.setattr(collection_mod, "_EDITORIAL", {})
     profile = get_collection_profile("kurunthokai")
     assert profile["corpusCount"] == 400
@@ -1562,10 +1567,12 @@ def test_combined_provenance_cannot_contradict_its_check(monkeypatch, tmp_path, 
 # --------------------------------------------------------------------------- #
 
 
-def test_wrong_manifest_count_is_reported_as_a_discrepancy(monkeypatch):
+def test_wrong_manifest_count_is_reported_as_a_discrepancy(monkeypatch, tmp_path):
     manifest = json.loads(collection_mod.MANIFEST_FILE.read_text(encoding="utf-8"))
     manifest["versesPerPoem"]["kurunthokai"] = 399
-    monkeypatch.setattr(collection_mod, "_MANIFEST", manifest)
+    written = tmp_path / "manifest.json"
+    written.write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
 
     profile = get_collection_profile("kurunthokai")
     assert profile["corpusCount"] == 400
@@ -1576,3 +1583,127 @@ def test_wrong_manifest_count_is_reported_as_a_discrepancy(monkeypatch):
     assert discrepancy["value"] == 399
     assert discrepancy["expected"] == 400
     assert discrepancy["status"] == "discrepancy"
+
+
+# --------------------------------------------------------------------------- #
+# #194 — a regenerated artefact must be visible without a restart
+# --------------------------------------------------------------------------- #
+
+
+def _checks(profile) -> dict:
+    return {check["source"]: check for check in profile["consistency"]["checks"]}
+
+
+def test_a_regenerated_manifest_is_visible_to_a_second_call(monkeypatch, tmp_path):
+    """The import-time copy is exactly the bug: a later call must see the new file.
+
+    The two payloads differ in length as well as in content, so the (mtime, size)
+    cache key changes whether or not the filesystem clock is coarse.
+    """
+    written = tmp_path / "manifest.json"
+    written.write_text(json.dumps({"versesPerPoem": {"kurunthokai": 400}}), encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+
+    first = get_collection_profile("kurunthokai")
+    assert first["provenance"]["manifest"]["available"] is True
+    assert _checks(first)["manifest"]["value"] == 400
+    assert _checks(first)["manifest"]["status"] == "match"
+
+    written.write_text(
+        json.dumps(
+            {
+                "versesPerPoem": {"kurunthokai": 399},
+                "poetCoveragePerPoem": {"kurunthokai": {"withPoet": 0}},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    second = get_collection_profile("kurunthokai")
+    assert _checks(second)["manifest"]["value"] == 399, "a regeneration was invisible"
+    assert _checks(second)["manifest"]["status"] == "discrepancy"
+
+
+def test_a_regenerated_graph_is_visible_to_a_second_call(monkeypatch, tmp_path):
+    written = tmp_path / "graph.json"
+    written.write_text(
+        json.dumps({"nodes": [{"id": "poem:kurunthokai", "weight": 400}], "edges": []}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    first = get_collection_profile("kurunthokai")
+    assert first["provenance"]["graph"]["available"] is True
+    assert _checks(first)["graph"]["value"] == 400
+
+    written.write_text(
+        json.dumps({"nodes": [{"id": "poem:kurunthokai", "weight": 399}], "edges": []}),
+        encoding="utf-8",
+    )
+
+    second = get_collection_profile("kurunthokai")
+    assert _checks(second)["graph"]["value"] == 399, "a regeneration was invisible"
+    assert _checks(second)["graph"]["status"] == "discrepancy"
+
+
+def test_an_empty_manifest_is_not_reported_as_a_missing_one(monkeypatch, tmp_path):
+    """``bool({})`` was false, so an empty file read as absent (#194)."""
+    written = tmp_path / "manifest.json"
+    written.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+
+    empty = get_collection_profile("kurunthokai")["provenance"]["manifest"]
+    assert (empty["exists"], empty["readable"], empty["available"]) == (True, True, False)
+
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", MISSING_MANIFEST)
+    missing = get_collection_profile("kurunthokai")["provenance"]["manifest"]
+    assert (missing["exists"], missing["readable"], missing["available"]) == (
+        False,
+        False,
+        False,
+    )
+
+
+@pytest.mark.parametrize("content", [None, "", "{", "[]", "null", "{}"])
+def test_a_manifest_that_cannot_be_used_never_claims_to_be_available(
+    monkeypatch, tmp_path, content
+):
+    if content is not None:
+        written = tmp_path / "manifest.json"
+        written.write_text(content, encoding="utf-8")
+    else:
+        written = MISSING_MANIFEST
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+
+    profile = get_collection_profile("kurunthokai")
+    provenance = profile["provenance"]["manifest"]
+    assert provenance["available"] is False
+    assert _checks(profile)["manifest"]["status"] == "unavailable"
+
+
+@pytest.mark.parametrize("content", [None, "", "{", "[]", "null"])
+def test_a_graph_that_cannot_be_used_never_claims_to_be_available(
+    monkeypatch, tmp_path, content
+):
+    if content is not None:
+        written = tmp_path / "graph.json"
+        written.write_text(content, encoding="utf-8")
+    else:
+        written = tmp_path / "no-such-graph.json"
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    profile = get_collection_profile("kurunthokai")
+    provenance = profile["provenance"]["graph"]
+    assert (provenance["exists"], provenance["readable"], provenance["available"]) == (
+        content is not None,
+        False,
+        False,
+    )
+    assert _checks(profile)["graph"]["status"] == "unavailable"
+
+
+def test_manifest_and_graph_report_the_same_contract_as_the_datapackage():
+    """All four generated artefacts expose one shape, not two (#194)."""
+    provenance = get_collection_profile("kurunthokai")["provenance"]
+    for source in ("manifest", "datapackage", "combined", "graph"):
+        assert {"exists", "readable", "available"} <= set(provenance[source]), source

@@ -18,12 +18,16 @@ are read for cross-checking only. A disagreement with the derived count is
 exposed in ``consistency`` instead of being silently accepted. Each generated
 artefact reports three separate facts — ``exists``, ``readable`` and
 ``available`` — so provenance and the consistency check can never disagree
-about the same file. ``consistency`` also keeps *agreement* apart from
+about the same file. All three are evaluated at call time under an
+(mtime, size)-guarded cache rather than frozen at import, so a pipeline
+regeneration is visible to a long-running process and an empty-but-present file
+is no longer reported as missing (#194). ``graph.json`` is read through
+``tools.graph``'s single cache instead of a second copy, so the two modules
+cannot disagree about whether the graph loaded.
+``consistency`` also keeps *agreement* apart from
 *coverage*: ``consistent`` means the checks that ran agree, ``complete`` means
 all of them ran, and ``verdict`` is the two together. A source that cannot be
-read is reported as ``partial``, never as a clean bill of health. ``graph.json`` is read through ``tools.graph``'s single
-import-time cache instead of a second copy, so the two modules cannot disagree
-about whether the graph loaded (#194 keeps one surface to remove, not two).
+read is reported as ``partial``, never as a clean bill of health.
 
 No routing, prompt, citation-validator, gate or API behaviour is wired to these
 tools here; Phase 2A only makes the data reachable and testable.
@@ -44,7 +48,7 @@ from ..poem_names import (
     resolve_work,
 )
 from .corpus import DATA_TEXTS, _VERSE_INDEX
-from .graph import static_graph
+from .graph import graph_state
 
 DATA_ROOT = Path(__file__).resolve().parents[3] / "data"
 MANIFEST_FILE = DATA_ROOT / "pipeline" / "manifest.json"
@@ -112,13 +116,17 @@ def _display(work: str) -> dict:
 
 
 def _load_json(path: Path) -> dict:
-    """Read a JSON file, returning ``{}`` when it is missing or unreadable.
+    """Read a hand-owned JSON file, returning ``{}`` when it is missing or unreadable.
 
     A broken optional metadata source must never take the service down; the
     profile reports it as unavailable instead. The failure is *logged*: a silently
-    empty manifest leaves two of the six consistency checks unrun, and an operator
-    should learn that from the log rather than from a caller noticing. The line is
-    emitted once per import, not once per request: this reads at import by design.
+    empty facts file leaves the editorial checks unrun, and an operator should
+    learn that from the log rather than from a caller noticing.
+
+    Only the hand-owned file (``collection_facts.json``) is read this way, once at
+    import: nothing regenerates it, so a later read could only see a human edit
+    that a restart is the honest way to pick up. Generated artefacts go through
+    :func:`_artifact_state` instead, which re-checks the file on every call.
     """
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -127,7 +135,6 @@ def _load_json(path: Path) -> dict:
         return {}
 
 
-_MANIFEST = _load_json(MANIFEST_FILE)
 _EDITORIAL = _load_json(FACTS_FILE)
 
 
@@ -177,6 +184,35 @@ def _unresolved(poem: str) -> dict:
     }
 
 
+# Generated artefacts are re-read whenever their (mtime_ns, size) changes, so a
+# provenance block describes the file that is on disk now, not the one that was
+# there at import time (#194).
+_ARTIFACT_CACHE: dict[Path, dict] = {}
+
+
+def _parse_artifact(path: Path, expected_type: type) -> tuple[bool, Optional[dict]]:
+    """Read one generated artefact, returning ``(readable, payload)``.
+
+    ``readable`` means the file parsed as JSON of the expected top-level type;
+    the failure is logged once per change so a damaged file is observable
+    instead of merely absent (#150).
+    """
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        logger.warning("collection artefact unreadable: %s (%s)", path, exc)
+        return False, None
+    if not isinstance(payload, expected_type):
+        logger.warning(
+            "collection artefact has the wrong top-level type: %s (%s, expected %s)",
+            path,
+            type(payload).__name__,
+            expected_type.__name__,
+        )
+        return False, None
+    return True, payload
+
+
 def _artifact_state(path: Path, expected_type: type) -> dict:
     """Report three independent facts about a generated JSON artefact.
 
@@ -188,16 +224,45 @@ def _artifact_state(path: Path, expected_type: type) -> dict:
     missing file means the pipeline never ran, a malformed one means it ran
     badly. Collapsing the two into a single boolean is what let the provenance
     block and the consistency check disagree about the same file.
+
+    The parse is cached under the file's own ``(mtime_ns, size)`` rather than
+    under the import time, so a regenerated file is visible to a long-running
+    process. The key re-checks on every call: a rewritten file changes one of
+    the two, and a same-size rewrite within the same nanosecond is not a case
+    this repository's pipeline can produce.
     """
-    if not path.exists():
-        return {"exists": False, "readable": False, "payload": None}
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {"exists": True, "readable": False, "payload": None}
-    if not isinstance(payload, expected_type):
-        return {"exists": True, "readable": False, "payload": None}
-    return {"exists": True, "readable": True, "payload": payload}
+        stat = path.stat()
+    except OSError:
+        _ARTIFACT_CACHE.pop(path, None)
+        return {"exists": False, "readable": False, "payload": None}
+
+    key = (stat.st_mtime_ns, stat.st_size)
+    cached = _ARTIFACT_CACHE.get(path)
+    if cached is None or cached["key"] != key:
+        readable, payload = _parse_artifact(path, expected_type)
+        cached = {"key": key, "readable": readable, "payload": payload}
+        _ARTIFACT_CACHE[path] = cached
+
+    return {"exists": True, "readable": cached["readable"], "payload": cached["payload"]}
+
+
+def _manifest_state() -> dict:
+    """Manifest state, with ``available`` meaning *usable by the checks*.
+
+    ``available`` is true only when the file parses *and* is non-empty, which is
+    exactly the condition the two manifest checks use to decide
+    ``missing_field`` from ``absent``: provenance and the check read one value,
+    so they cannot contradict each other. A present-but-empty manifest now
+    reports ``exists``/``readable`` as true and ``available`` as false, instead
+    of being indistinguishable from a missing one.
+    """
+    state = _artifact_state(MANIFEST_FILE, dict)
+    payload = state["payload"] or {}
+    state["versesPerPoem"] = payload.get("versesPerPoem") or {}
+    state["poetCoveragePerPoem"] = payload.get("poetCoveragePerPoem") or {}
+    state["available"] = state["readable"] and bool(payload)
+    return state
 
 
 def _datapackage_state(work: str) -> dict:
@@ -447,7 +512,13 @@ def _comparison(value, expected, *, missing_reason: str) -> tuple[str, Optional[
 
 
 def _source_checks(
-    work: str, corpus: dict, coverage: dict, package: dict, combined: dict
+    work: str,
+    corpus: dict,
+    coverage: dict,
+    package: dict,
+    combined: dict,
+    manifest: dict,
+    graph: dict,
 ) -> list[dict]:
     """Cross-check the derived facts against the generated artefacts.
 
@@ -486,7 +557,7 @@ def _source_checks(
             "reason": why,
         }
 
-    manifest_counts = (_MANIFEST.get("versesPerPoem") or {}).get(work)
+    manifest_counts = manifest["versesPerPoem"].get(work)
     checks.append(
         check(
             "manifest",
@@ -494,7 +565,7 @@ def _source_checks(
             f"versesPerPoem.{work}",
             manifest_counts,
             corpus["corpusCount"],
-            "missing_field" if _MANIFEST else "absent",
+            "missing_field" if manifest["available"] else "absent",
         )
     )
 
@@ -509,7 +580,7 @@ def _source_checks(
         )
     )
 
-    graph_payload = static_graph()
+    graph_payload = graph["payload"]
     graph_node = next(
         (
             node
@@ -526,15 +597,15 @@ def _source_checks(
             f"poem:{work}.weight",
             graph_weight,
             corpus["corpusCount"],
-            "missing_field" if graph_payload else "absent",
+            "missing_field" if graph["available"] else "absent",
         )
     )
 
     counts = combined["poetCounts"]
-    ledger = ((_MANIFEST.get("poetCoveragePerPoem") or {}).get(work) or {})
+    ledger = manifest["poetCoveragePerPoem"].get(work) or {}
     manifest_with = ledger.get("withPoet")
     combined_raw = counts["rawAuthorText"] if counts else None
-    if not _MANIFEST:
+    if not manifest["available"]:
         ledger_reason = "absent"
     else:
         ledger_reason = "unreadable" if not combined["readable"] else "missing_field"
@@ -596,7 +667,13 @@ def get_collection_profile(poem: str) -> dict:
 
     package = _datapackage_state(work)
     combined = _combined_state(work)
-    checks = _source_checks(work, corpus, poet_index["coverage"], package, combined)
+    # One snapshot per call: the checks and the provenance block below must
+    # describe the same read, so they cannot disagree about the same file.
+    manifest = _manifest_state()
+    graph = graph_state()
+    checks = _source_checks(
+        work, corpus, poet_index["coverage"], package, combined, manifest, graph
+    )
     if not _EDITORIAL:
         # The file itself is missing or unreadable: a deployment problem.
         editorial_status, editorial_reason = "unavailable", "absent"
@@ -654,7 +731,9 @@ def get_collection_profile(poem: str) -> dict:
             "manifest": {
                 "file": "data/pipeline/manifest.json",
                 "derivation": "generated",
-                "available": bool(_MANIFEST),
+                "exists": manifest["exists"],
+                "readable": manifest["readable"],
+                "available": manifest["available"],
             },
             "datapackage": {
                 "file": f"data/texts/{work}/datapackage.json",
@@ -673,7 +752,9 @@ def get_collection_profile(poem: str) -> dict:
             "graph": {
                 "file": "data/knowledge/graph.json",
                 "derivation": "generated",
-                "available": bool(static_graph()),
+                "exists": graph["exists"],
+                "readable": graph["readable"],
+                "available": graph["available"],
             },
             "editorial": {
                 "file": "data/knowledge/collection_facts.json",
