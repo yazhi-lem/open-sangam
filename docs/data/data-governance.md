@@ -45,3 +45,52 @@ any one of them must never destroy what an earlier run already produced.
 
 - Do not use AI translations as authoritative academic citations without scholar verification.
 - Do not scrape this platform's data for commercial AI training without explicit permission.
+
+## 7. Editorial Facts vs Corpus Facts
+
+Two kinds of collection fact are kept apart, because they answer different
+questions:
+
+- **Corpus facts** — how many records this repository holds, its numbering range
+  and gaps, its tiṇai distribution, its poet coverage — are derived from
+  `data/texts/<work>/normalized/` on every call. They describe the held corpus.
+- **Editorial facts** — the canonical literary total of a work and the
+  documented edition behind it — live only in
+  `data/knowledge/collection_facts.json`, a hand-owned file. `manifest.json`,
+  `graph.json` and `datapackage.json` are pipeline outputs and must never carry
+  them.
+
+A corpus count is never presented as a canonical count: filling one from
+`corpusCount` would silently bless missing verses. `agents/avai/tools/collection.py`
+derives the review status from the evidence in the entry, so the file cannot
+declare a sign-off it has not received:
+
+| Status | Meaning |
+|---|---|
+| `not_curated` | No entry for the work. |
+| `unreviewed` | An entry exists but records no total and no source. |
+| `source_recorded` | `canonicalCount`, `countSource` and `countSourceUrl` recorded from a documented edition, with any divergence from `corpusCount` explained; no named reviewer yet. |
+| `reviewed` | The above plus `reviewer` and `reviewedOn`. |
+
+The tooling enforces these rules:
+
+- `canonicalCount` is non-null only where `countSource` names a documented
+  edition and `countSourceUrl` links to it. A total without a document, or a
+  document without a total, is a consistency discrepancy.
+- A record is not a poem. Some source pages print `பாடல் கிடைக்கவில்லை` where a
+  verse was lost, and that placeholder is stored verbatim to keep the numbering
+  honest. `corpusCount` counts records; `heldTexts` counts actual verses; the
+  difference is listed in `placeholderNumbers`. Reporting `corpusCount` as
+  "poems we hold" overstates the corpus.
+- When `canonicalCount` differs from `corpusCount`, or when placeholder records
+  exist, `divergenceNote` must explain the difference. Kurunthokai is the live
+  real-gap case: canonical 401, 400 held, verse 320 missing from the corpus
+  source. Ainkurunooru and Purananuru are the placeholder cases: 500/400
+  records, 498/398 texts.
+- A declared `reviewStatus` that disagrees with the derived one is reported as a
+  stale declaration, and a reviewed verse range is trusted only when a named
+  reviewer and date are present.
+
+Recording a documented total is not a sign-off. A total moves to `reviewed` only
+when a named native reviewer signs it in the native-review PR for the owning
+issue (#197).

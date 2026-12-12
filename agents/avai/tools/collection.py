@@ -10,8 +10,11 @@ apart:
   themselves are recomputed from that index on every call.
 * **Editorial facts** — a canonical literary total and its provenance — live
   only in ``data/knowledge/collection_facts.json``, a hand-owned file.
-  ``canonicalCount`` is ``null`` until an authorised reviewer supplies a
-  source; a corpus count is never presented as a canonical count.
+  ``canonicalCount`` is ``null`` until a documented edition supplies the total;
+  a corpus count is never presented as a canonical count. The file records the
+  evidence (edition, link, any divergence note, reviewer, date) and this module
+  derives the review status from it, so an entry cannot declare a sign-off it
+  has not received (see ``_editorial_state``).
 
 Generated artefacts (``manifest.json``, ``graph.json``, ``datapackage.json``)
 are read for cross-checking only. A disagreement with the derived count is
@@ -242,7 +245,32 @@ def _combined_state(work: str) -> dict:
     return state
 
 
+# Some source pages print a sentence where a verse was lost, and normalisation
+# stores it verbatim. A record like that exists but carries no poem: counting it
+# as held text would overstate the corpus by exactly the verses it is missing.
+# The whole ``sangamTamil`` field must match, so a real verse *line* that happens
+# to contain the words is never reclassified (kurunthokai 201 ends with a poet
+# line, not one of these sentences).
+_PLACEHOLDER_TEXTS = frozenset(
+    {"பாடல் கிடைக்கவில்லை", "பாடல் கிடைக்காது", "பாடல் கிடைத்தில", "பாடல் கிடைக்காத பாடல்"}
+)
+
+
+def _is_placeholder(record: dict) -> bool:
+    """True when the record's whole verse text is a "poem not available" sentence."""
+    text = (record.get("sangamTamil") or "").strip().rstrip(".!")
+    return text in _PLACEHOLDER_TEXTS
+
+
 def _corpus_facts(work: str) -> dict:
+    """Count what this repository holds, separating records from poems.
+
+    ``corpusCount`` is the number of records. ``heldTexts`` is how many of them
+    carry an actual verse: a placeholder record keeps the numbering honest while
+    admitting the poem is absent, so the two counts differ exactly where text is
+    missing. A caller that reports ``corpusCount`` as "poems we have" overstates
+    the corpus by ``len(placeholderNumbers)``.
+    """
     records = _RECORDS_BY_WORK.get(work, [])
     numbers = sorted(
         record["number"] for record in records if isinstance(record.get("number"), int)
@@ -253,9 +281,16 @@ def _corpus_facts(work: str) -> dict:
         if numbers
         else []
     )
+    placeholders = sorted(
+        record["number"]
+        for record in records
+        if isinstance(record.get("number"), int) and _is_placeholder(record)
+    )
     tinai_counts = Counter(record.get("tinai") or "unknown" for record in records)
     return {
         "corpusCount": len(records),
+        "heldTexts": len(records) - len(placeholders),
+        "placeholderNumbers": placeholders,
         "numberRange": {"min": numbers[0], "max": numbers[-1]} if numbers else None,
         "missingNumbers": missing,
         "tinaiCounts": {key: tinai_counts[key] for key in sorted(tinai_counts)},
@@ -271,30 +306,146 @@ _NUMBERING_SCHEMES = (
     ("section", ("sectionNumber",)),
 )
 
-# An editorial range is trusted only when the entry carries this exact review
-# status. Anything else, including ``unreviewed`` and ``pending_signoff``, leaves
-# the boundaries unverified.
-_REVIEWED_STATUS = "reviewed"
+# Editorial review states. ``reviewed`` is the only state in which a canonical
+# total counts as signed off, and it needs a named reviewer *and* a date, so the
+# file cannot declare a sign-off it has not received. The status is derived by
+# ``_editorial_state`` and never read back from the file as authority (#197).
+_REVIEW_STATUSES = ("not_curated", "unreviewed", "source_recorded", "reviewed")
 
 
-def _reviewed_range(entry: dict, editorial_available: bool) -> Optional[dict]:
+def _editorial_state(work: str, corpus: dict) -> dict:
+    """Derive the editorial block and the review state for one work.
+
+    The curated file records *evidence*; this function decides what the evidence
+    is worth. Three things are returned for a caller:
+
+    * ``canonical`` — the literary total, its documented source, and the
+      divergence from this repository's ``corpusCount``. ``delta`` is
+      ``canonicalCount - corpusCount``, so a positive value means the corpus
+      holds fewer poems than the literature, not that the total is wrong.
+    * ``review`` — the derived status, the status the file declares, and the
+      blockers still standing between the two. An unsigned but documented total
+      is ``source_recorded``: citable, and explicitly not yet signed off.
+    * ``reason`` — set only when the entry is *inconsistent* (a total without a
+      document, a source without a total, an unexplained divergence, or a
+      declaration that disagrees with the derived status). Being unsigned is a
+      review task, not a data defect, so it is never reported here.
+
+    ``reviewed`` requires all of: an integer ``canonicalCount``, a
+    ``countSource`` naming a documented edition, a ``countSourceUrl`` linking to
+    it, a named ``reviewer`` and a ``reviewedOn`` date.
+
+    A note is required whenever the numbers do not tell the whole story — a real
+    gap (``delta != 0``) *or* placeholder records, where the record count matches
+    the canon while the text does not.
+    """
+    entry = ((_EDITORIAL.get("works") or {}).get(work) or {})
+    available = bool(entry)
+
+    canonical_count = entry.get("canonicalCount")
+    # ``bool`` is an ``int`` subclass: ``True`` must never read as a total.
+    has_total = isinstance(canonical_count, int) and not isinstance(canonical_count, bool)
+    source = entry.get("countSource") or None
+    source_url = entry.get("countSourceUrl") or None
+    note = entry.get("divergenceNote") or None
+    # A whitespace-only value is not a name or a date; strip before judging it.
+    reviewer = (entry.get("reviewer") or "").strip() or None
+    reviewed_on = (entry.get("reviewedOn") or "").strip() or None
+    declared = entry.get("reviewStatus")
+
+    signed = bool(reviewer) and bool(reviewed_on)
+    documented = has_total and bool(source) and bool(source_url)
+    delta = canonical_count - corpus["corpusCount"] if has_total else None
+    # Records that carry no poem. With a placeholder the record count can equal
+    # the canonical total while the edition is still holding text we lack, so a
+    # count match alone is not the whole story.
+    content_gap = bool(corpus["placeholderNumbers"])
+    unexplained = note is None and (bool(delta) or content_gap)
+
+    if not available:
+        status = "not_curated"
+    elif documented and signed:
+        status = "reviewed"
+    elif has_total or source:
+        status = "source_recorded"
+    else:
+        status = "unreviewed"
+
+    blockers: list[str] = []
+    if available:
+        if not has_total:
+            blockers.append("canonical_count_missing")
+        if has_total and not source:
+            blockers.append("count_source_missing")
+        if source and not source_url:
+            blockers.append("count_source_url_missing")
+        if has_total and unexplained:
+            blockers.append("divergence_unexplained")
+        if not reviewer:
+            blockers.append("reviewer_missing")
+        if not reviewed_on:
+            blockers.append("reviewed_on_missing")
+
+    reason = None
+    if available:
+        if has_total != bool(source):
+            reason = "incomplete_editorial_pair"
+        elif has_total and not source_url:
+            # The total must be traceable to a document, not just labelled with
+            # one. The link is what makes "names a documented edition" checkable.
+            reason = "count_source_url_missing"
+        elif has_total and unexplained:
+            reason = "divergence_unexplained"
+        elif declared not in _REVIEW_STATUSES:
+            reason = "unknown_review_status"
+        elif declared != status:
+            reason = "review_status_stale"
+
+    return {
+        "available": available,
+        "entry": entry,
+        "canonical": {
+            "count": canonical_count if has_total else None,
+            "delta": delta,
+            "heldTexts": corpus["heldTexts"],
+            "source": source,
+            "sourceUrl": source_url,
+            # ``explained`` follows the note, not the size of the gap: a lost
+            # verse with no explanation is still unexplained.
+            "explained": None if not has_total else not unexplained,
+            "note": note,
+        },
+        "review": {
+            "status": status,
+            "declaredStatus": declared,
+            "signed": signed,
+            "reviewer": reviewer,
+            "reviewedOn": reviewed_on,
+            "blockers": blockers,
+        },
+        "reason": reason,
+    }
+
+
+def _reviewed_range(state: dict) -> Optional[dict]:
     """Return an explicitly reviewed verse range, or ``None``.
 
-    A range is only usable when BOTH hold:
+    A range is only usable when all three hold:
 
-    1. the editorial entry carries an explicit reviewed sign-off status, and
-    2. the range is well formed: integer ``min``/``max``, ``1 <= min <= max``.
+    1. the editorial entry exists,
+    2. it is *signed off*: a named reviewer and a review date. The previous gate
+       accepted the file's own ``reviewStatus: "reviewed"`` string, which let an
+       entry vouch for itself; sign-off evidence is now required (#197), and
+    3. the range is well formed: integer ``min``/``max``, ``1 <= min <= max``.
 
     An unsigned or malformed range must never be presented as verified, so every
     other case returns ``None`` and the caller keeps ``boundaryCheck`` unknown.
     ``bool`` is rejected explicitly: it is an ``int`` subclass, and ``True`` is
     not a verse number.
     """
-    if not editorial_available:
+    if not state["available"] or not state["review"]["signed"]:
         return None
-    if entry.get("reviewStatus") != _REVIEWED_STATUS:
-        return None
-    reviewed = entry.get("reviewedNumberRange")
+    reviewed = state["entry"].get("reviewedNumberRange")
     if not isinstance(reviewed, dict):
         return None
     low, high = reviewed.get("min"), reviewed.get("max")
@@ -568,10 +719,14 @@ def get_collection_profile(poem: str) -> dict:
     Use this for collection-level questions (poem counts, numbering gaps, the
     set of tiṇais in a work, poet coverage) instead of an individual verse
     lookup. ``corpusCount`` is what this repository actually holds;
-    ``canonicalCount`` is the literary total and stays ``null`` until a
-    reviewed source records it. Never present one as the other. When poet
-    attribution is absent the profile says so explicitly rather than returning
-    an empty list that could be mistaken for "no poets".
+    ``canonicalCount`` is the literary total, ``null`` unless a documented
+    edition supplies it, and never copied from ``corpusCount``. Never present
+    one as the other: ``canonical`` carries the source, the link and the
+    explanation of any gap, and ``review`` carries the derived ``reviewStatus``
+    (``not_curated``, ``unreviewed``, ``source_recorded`` or ``reviewed``) with
+    the blockers still standing before a sign-off. When poet attribution is
+    absent the profile says so explicitly rather than returning an empty list
+    that could be mistaken for "no poets".
 
     Args:
         poem: work name in Tamil, Romanised or English, e.g. "குறுந்தொகை".
@@ -582,16 +737,13 @@ def get_collection_profile(poem: str) -> dict:
 
     corpus = _corpus_facts(work)
     poet_index, _ = _poet_facts(work)
-    editorial_entry = ((_EDITORIAL.get("works") or {}).get(work) or {})
-    editorial_available = bool(editorial_entry)
+    editorial = _editorial_state(work, corpus)
+    editorial_entry = editorial["entry"]
+    editorial_available = editorial["available"]
+    canonical = editorial["canonical"]
+    review = editorial["review"]
 
-    canonical_count = editorial_entry.get("canonicalCount")
-    count_source = editorial_entry.get("countSource")
-    review_status = editorial_entry.get("reviewStatus") or (
-        "not_curated" if not editorial_available else "unreviewed"
-    )
-
-    reviewed_range = _reviewed_range(editorial_entry, editorial_available)
+    reviewed_range = _reviewed_range(editorial)
     numbering = _numbering_facts(_RECORDS_BY_WORK.get(work, []), reviewed_range)
 
     package = _datapackage_state(work)
@@ -605,16 +757,18 @@ def get_collection_profile(poem: str) -> dict:
         # is reported, but it must not make the profile look broken.
         editorial_status, editorial_reason = "absent", "not_curated"
     else:
-        editorial_status = "match"
-        editorial_reason = None
-        if canonical_count is not None and count_source is None:
-            editorial_status = "discrepancy"
+        # ``reason`` is set only for a real data problem: a total without a
+        # document, a document without a total, an unexplained divergence, or a
+        # declaration that disagrees with the derived status. An unsigned total
+        # is a review task, and it is reported in ``review.blockers`` instead.
+        editorial_status = "discrepancy" if editorial["reason"] else "match"
+        editorial_reason = editorial["reason"]
     checks.append(
         {
             "source": "editorial",
             "file": "data/knowledge/collection_facts.json",
             "field": f"works.{work}",
-            "value": canonical_count,
+            "value": canonical["count"],
             "expected": None,
             "status": editorial_status,
             "reason": editorial_reason,
@@ -637,12 +791,17 @@ def get_collection_profile(poem: str) -> dict:
         "display": _display(work),
         "collection": editorial_entry.get("collection"),
         "corpusCount": corpus["corpusCount"],
+        "heldTexts": corpus["heldTexts"],
+        "placeholderNumbers": corpus["placeholderNumbers"],
         "numberRange": corpus["numberRange"],
         "missingNumbers": corpus["missingNumbers"],
         "numbering": numbering,
-        "canonicalCount": canonical_count,
-        "countSource": count_source,
-        "reviewStatus": review_status,
+        "canonicalCount": canonical["count"],
+        "countSource": canonical["source"],
+        "countSourceUrl": canonical["sourceUrl"],
+        "reviewStatus": review["status"],
+        "canonical": canonical,
+        "review": review,
         "tinaiCounts": corpus["tinaiCounts"],
         "poetIndex": poet_index,
         "provenance": {
@@ -650,6 +809,7 @@ def get_collection_profile(poem: str) -> dict:
                 "file": f"data/texts/{work}/normalized/",
                 "derivation": "corpus_derived",
                 "records": corpus["corpusCount"],
+                "heldTexts": corpus["heldTexts"],
             },
             "manifest": {
                 "file": "data/pipeline/manifest.json",
