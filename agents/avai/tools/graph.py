@@ -2,9 +2,10 @@
 merged live with the usage-driven interaction graph (store/interaction_graph.py)
 so agents see graph growth from real traffic immediately, not just on disk.
 
-The shipped file is read through one cache (:func:`graph_state`) whose key is the
-file's own (mtime_ns, size), so a regenerated graph is visible without a restart
-and every reader — these tools and ``tools/collection.py``'s provenance block —
+The shipped file is read through one cache (:func:`graph_state`) whose key is
+the file's identity — inode, change time, mtime and size, see
+:mod:`.artifact_cache` — so a regenerated graph is visible without a restart and
+every reader — these tools and ``tools/collection.py``'s provenance block —
 describes the same bytes (#194).
 """
 
@@ -14,6 +15,7 @@ from pathlib import Path
 from typing import Optional
 
 from ..store import interaction_graph
+from .artifact_cache import artifact_key
 
 GRAPH_FILE = Path(__file__).resolve().parents[3] / "data" / "knowledge" / "graph.json"
 
@@ -46,9 +48,12 @@ def graph_state() -> dict:
     that is present but empty is reported as ``exists`` and ``readable`` but
     not ``available``, which is a different fact from a missing one.
 
-    The read is guarded by the file's (mtime_ns, size): the payload is re-parsed
-    only when the file changes, so a long-running process picks up a
-    regeneration and a per-request caller does not pay for a parse (#194).
+    The read is guarded by :func:`artifact_key` — inode, change time, mtime and
+    size: the payload is re-parsed only when the file changes, so a long-running
+    process picks up a regeneration and a per-request caller does not pay for a
+    parse (#194). Inode and change time are in the key because a replacement of
+    identical size with preserved timestamps (``os.replace``, ``cp -p``) is
+    invisible on mtime and size alone.
     """
     try:
         stat = GRAPH_FILE.stat()
@@ -61,7 +66,7 @@ def graph_state() -> dict:
         _GRAPH_CACHE.update(key=None, readable=False, payload={}, warned=True)
         return {"exists": False, "readable": False, "available": False, "payload": {}}
 
-    key = (stat.st_mtime_ns, stat.st_size)
+    key = artifact_key(stat)
     if _GRAPH_CACHE["key"] != key:
         readable, payload = _parse_graph()
         _GRAPH_CACHE.update(key=key, readable=readable, payload=payload, warned=False)

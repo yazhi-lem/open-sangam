@@ -18,8 +18,9 @@ are read for cross-checking only. A disagreement with the derived count is
 exposed in ``consistency`` instead of being silently accepted. Each generated
 artefact reports three separate facts — ``exists``, ``readable`` and
 ``available`` — so provenance and the consistency check can never disagree
-about the same file. All three are evaluated at call time under an
-(mtime, size)-guarded cache rather than frozen at import, so a pipeline
+about the same file. All three are evaluated at call time under a guarded
+cache keyed on the file's inode, change time, mtime and size
+(:mod:`.artifact_cache`) rather than frozen at import, so a pipeline
 regeneration is visible to a long-running process and an empty-but-present file
 is no longer reported as missing (#194). ``graph.json`` is read through
 ``tools.graph``'s single cache instead of a second copy, so the two modules
@@ -50,6 +51,7 @@ from ..poem_names import (
     is_ambiguous,
     resolve_work,
 )
+from .artifact_cache import artifact_key
 from .corpus import DATA_TEXTS, _VERSE_INDEX
 from .graph import graph_state
 
@@ -228,11 +230,13 @@ def _artifact_state(path: Path, expected_type: type) -> dict:
     badly. Collapsing the two into a single boolean is what let the provenance
     block and the consistency check disagree about the same file.
 
-    The parse is cached under the file's own ``(mtime_ns, size)`` rather than
-    under the import time, so a regenerated file is visible to a long-running
-    process. The key re-checks on every call: a rewritten file changes one of
-    the two, and a same-size rewrite within the same nanosecond is not a case
-    this repository's pipeline can produce.
+    The parse is cached under :func:`artifact_key` — inode, change time, mtime
+    and size — rather than under the import time, so a regenerated file is
+    visible to a long-running process. The key is re-checked on every call.
+    Inode and change time are in the key because a replacement of identical
+    size with preserved timestamps (``os.replace``, ``cp -p``, an image layer)
+    is invisible on mtime and size alone; :mod:`.artifact_cache` states the one
+    case that metadata cannot see.
     """
     try:
         stat = path.stat()
@@ -240,7 +244,7 @@ def _artifact_state(path: Path, expected_type: type) -> dict:
         _ARTIFACT_CACHE.pop(path, None)
         return {"exists": False, "readable": False, "payload": None}
 
-    key = (stat.st_mtime_ns, stat.st_size)
+    key = artifact_key(stat)
     cached = _ARTIFACT_CACHE.get(path)
     if cached is None or cached["key"] != key:
         readable, payload = _parse_artifact(path, expected_type)
@@ -253,10 +257,11 @@ def _artifact_state(path: Path, expected_type: type) -> dict:
 def _manifest_state() -> dict:
     """Manifest state, with ``available`` meaning *usable by the checks*.
 
-    ``available`` — the file parsed and is non-empty. This is *file-level*
-    usability, and it exists only to choose a check's ``missing_field`` versus
-    ``absent`` reason; the ``available`` a caller sees in ``provenance`` comes
-    from the check itself, so the two can never contradict each other.
+    ``available`` — the file parsed and is non-empty. A present-but-empty
+    manifest is therefore not available, but it is still ``exists`` and
+    ``readable``: provenance answers ``available`` from the check itself, so the
+    two cannot contradict each other, and a caller can tell the three states
+    apart.
     """
     state = _artifact_state(MANIFEST_FILE, dict)
     payload = state["payload"] or {}
@@ -267,17 +272,14 @@ def _manifest_state() -> dict:
 
 
 def _datapackage_state(work: str) -> dict:
-    """Datapackage state, with ``available`` meaning *usable by the check*.
+    """Datapackage state; ``records`` is the field the consistency check reads.
 
-    ``available`` is true only when the file parses *and* carries the
-    ``stats.records`` field the consistency check compares. Provenance reports
-    this same value, so a present-but-corrupt datapackage cannot be described
-    as available while the check calls it unavailable.
+    ``records`` is ``None`` when the file is unreadable, which is exactly what
+    the check compares; provenance takes ``available`` from the check itself.
     """
     state = _artifact_state(DATA_TEXTS / work / "datapackage.json", dict)
     records = ((state["payload"] or {}).get("stats") or {}).get("records")
     state["records"] = records
-    state["available"] = records is not None
     return state
 
 
@@ -300,11 +302,10 @@ def _combined_poet_counts(records: list) -> dict:
 
 
 def _combined_state(work: str) -> dict:
-    """Combined-file state, with ``available`` meaning *usable by the check*."""
+    """Combined-file state; ``poetCounts`` is the field the check reads."""
     state = _artifact_state(DATA_TEXTS / work / f"{work}.json", list)
     counts = _combined_poet_counts(state["payload"]) if state["readable"] else None
     state["poetCounts"] = counts
-    state["available"] = counts is not None
     return state
 
 
@@ -566,7 +567,9 @@ def _source_checks(
             f"versesPerPoem.{work}",
             manifest_counts,
             corpus["corpusCount"],
-            "missing_field" if manifest["available"] else "absent",
+            # The vocabulary the datapackage check already used: missing,
+            # damaged and merely silent about this work are three problems.
+            _artifact_reason(manifest),
         )
     )
 
@@ -607,7 +610,7 @@ def _source_checks(
     manifest_with = ledger.get("withPoet")
     combined_raw = counts["rawAuthorText"] if counts else None
     if not manifest["available"]:
-        ledger_reason = "absent"
+        ledger_reason = _artifact_reason(manifest)
     else:
         ledger_reason = "unreadable" if not combined["readable"] else "missing_field"
     checks.append(

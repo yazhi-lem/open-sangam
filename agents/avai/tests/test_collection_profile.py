@@ -11,6 +11,7 @@ committed corpus.
 
 import functools
 import json
+import os
 import re
 import subprocess
 import sys
@@ -1780,3 +1781,188 @@ def test_graph_provenance_cannot_contradict_its_check(monkeypatch, tmp_path, con
     provenance = profile["provenance"]["graph"]
     check = _checks(profile)["graph"]
     assert provenance["available"] is (check["status"] != "unavailable")
+
+
+# --------------------------------------------------------------------------- #
+# #194 follow-up — the cache identity must survive a same-size replacement
+# --------------------------------------------------------------------------- #
+#
+# The first shape of the cache keyed on (mtime_ns, size) only. On a filesystem
+# whose timestamp does not advance between two writes, a replacement of equal
+# size was invisible and the old payload kept being served. These tests pin the
+# identity, not just the freshness happy path.
+
+MANIFEST_400 = {"versesPerPoem": {"kurunthokai": 400}}
+MANIFEST_399 = {"versesPerPoem": {"kurunthokai": 399}}
+
+
+def _adopt_metadata(path, like) -> None:
+    """Give ``path`` the same timestamps as ``like`` (cp -p / rsync -a / tar -p)."""
+    os.utime(path, ns=(like.st_atime_ns, like.st_mtime_ns))
+
+
+def _manifest_check(profile) -> dict:
+    return _checks(profile)["manifest"]
+
+
+def test_an_atomic_replacement_with_the_same_size_and_mtime_is_seen(monkeypatch, tmp_path):
+    """The pipeline's manifest writer replaces the file via os.replace.
+
+    A replacement of identical size whose timestamps were preserved (a copy, an
+    image layer, a restore) must still be read. The inode is the only fact that
+    distinguishes it, so the cache identity has to include one.
+    """
+    written = tmp_path / "manifest.json"
+    written.write_text(json.dumps(MANIFEST_400), encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+
+    assert _manifest_check(get_collection_profile("kurunthokai"))["value"] == 400
+    before = written.stat()
+
+    replacement = tmp_path / "manifest.replacement"
+    replacement.write_text(json.dumps(MANIFEST_399), encoding="utf-8")
+    _adopt_metadata(replacement, before)
+    os.replace(replacement, written)
+
+    after = written.stat()
+    assert after.st_size == before.st_size, "the test must not change the size"
+    assert after.st_mtime_ns == before.st_mtime_ns, "the test must not change mtime"
+    assert after.st_ino != before.st_ino, "os.replace should give a new inode"
+
+    assert _manifest_check(get_collection_profile("kurunthokai"))["value"] == 399
+
+
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="Windows st_ctime is the creation time, so an in-place rewrite that "
+    "restores mtime is invisible to metadata there; see the module docstring.",
+)
+def test_a_same_size_in_place_rewrite_with_a_restored_mtime_is_seen(monkeypatch, tmp_path):
+    """POSIX records a change time, so a write changes the identity even when
+    the caller puts the old mtime back."""
+    written = tmp_path / "manifest.json"
+    written.write_text(json.dumps(MANIFEST_400), encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+
+    assert _manifest_check(get_collection_profile("kurunthokai"))["value"] == 400
+    before = written.stat()
+
+    written.write_text(json.dumps(MANIFEST_399), encoding="utf-8")
+    _adopt_metadata(written, before)
+    after = written.stat()
+    assert after.st_ino == before.st_ino and after.st_size == before.st_size
+    assert after.st_mtime_ns == before.st_mtime_ns
+
+    assert _manifest_check(get_collection_profile("kurunthokai"))["value"] == 399
+
+
+def test_the_cache_identity_includes_inode_and_change_time():
+    """One key function for every consumer, and it must carry the facts that a
+    same-size replacement can change: the inode and the change time."""
+    from types import SimpleNamespace as Stat
+
+    from avai.tools.artifact_cache import artifact_key
+
+    base = dict(st_ino=11, st_ctime_ns=22, st_mtime_ns=33, st_size=44)
+    assert artifact_key(Stat(**base)) == (11, 22, 33, 44)
+
+    for changed in ("st_ino", "st_ctime_ns", "st_mtime_ns", "st_size"):
+        other = dict(base, **{changed: base[changed] + 1})
+        assert artifact_key(Stat(**other)) != artifact_key(Stat(**base)), changed
+
+
+def test_the_cache_identity_degrades_where_those_facts_are_absent():
+    """Not every filesystem reports an inode (FAT, some network shares) and C
+    thickets without ``st_ctime_ns`` exist; the key must still work."""
+    from types import SimpleNamespace as Stat
+
+    from avai.tools.artifact_cache import artifact_key
+
+    no_inode = Stat(st_ino=0, st_ctime_ns=0, st_mtime_ns=33, st_size=44)
+    assert artifact_key(no_inode) == (0, 0, 33, 44)
+    older = Stat(st_mtime_ns=33, st_size=44)  # no st_ino / st_ctime_ns at all
+    assert artifact_key(older) == (0, 0, 33, 44)
+
+
+def test_a_cached_read_does_not_re_read_the_file(monkeypatch, tmp_path):
+    """The cache has to stay a cache: the second call must not parse again."""
+    written = tmp_path / "manifest.json"
+    written.write_text(json.dumps(MANIFEST_400), encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+
+    parsed = []
+    real = collection_mod._parse_artifact
+
+    def counting(path, expected_type):
+        parsed.append(path)
+        return real(path, expected_type)
+
+    monkeypatch.setattr(collection_mod, "_parse_artifact", counting)
+    for _ in range(3):
+        assert _manifest_check(get_collection_profile("kurunthokai"))["value"] == 400
+
+    assert parsed.count(written) == 1, f"manifest parsed {parsed.count(written)}x for 3 calls"
+
+
+def test_deleting_and_recreating_an_artifact_invalidates_the_cache(monkeypatch, tmp_path):
+    written = tmp_path / "manifest.json"
+    written.write_text(json.dumps(MANIFEST_400), encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+    assert _manifest_check(get_collection_profile("kurunthokai"))["value"] == 400
+
+    written.unlink()
+    missing = get_collection_profile("kurunthokai")
+    assert missing["provenance"]["manifest"]["exists"] is False
+    assert _manifest_check(missing)["status"] == "unavailable"
+
+    written.write_text(json.dumps(MANIFEST_399), encoding="utf-8")
+    recreated = get_collection_profile("kurunthokai")
+    assert recreated["provenance"]["manifest"]["exists"] is True
+    assert _manifest_check(recreated)["value"] == 399
+
+
+def test_a_change_during_the_call_cannot_split_provenance_from_the_check(
+    monkeypatch, tmp_path
+):
+    """Provenance and the consistency check must describe one read. The file is
+    rewritten the moment it has been parsed: a second read would see 999."""
+    written = tmp_path / "manifest.json"
+    written.write_text(json.dumps(MANIFEST_400), encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+
+    real = collection_mod._parse_artifact
+
+    def rewrite_after_parse(path, expected_type):
+        readable, payload = real(path, expected_type)
+        if path == written:
+            written.write_text(json.dumps({"versesPerPoem": {"kurunthokai": 999}}), encoding="utf-8")
+        return readable, payload
+
+    monkeypatch.setattr(collection_mod, "_parse_artifact", rewrite_after_parse)
+
+    profile = get_collection_profile("kurunthokai")
+    check = _manifest_check(profile)
+    assert check["value"] == 400, "the profile mixed two reads of the manifest"
+    assert profile["provenance"]["manifest"]["available"] is (
+        check["status"] != "unavailable"
+    ), "provenance and the check disagreed about the same file"
+
+
+@pytest.mark.parametrize("content", ["{}", "{", "[]", None])
+def test_missing_empty_and_malformed_manifests_keep_their_state(monkeypatch, tmp_path, content):
+    """The identity change must not disturb the states that already worked."""
+    if content is None:
+        path = MISSING_MANIFEST
+    else:
+        path = tmp_path / "manifest.json"
+        path.write_text(content, encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", path)
+
+    profile = get_collection_profile("kurunthokai")
+    provenance = profile["provenance"]["manifest"]
+    check = _manifest_check(profile)
+    assert provenance["exists"] is (content is not None)
+    assert provenance["readable"] is (content == "{}")
+    assert provenance["available"] is False
+    assert check["status"] == "unavailable"
+    assert profile["consistency"]["consistent"] is True, "nothing disagreed, a source was unusable"

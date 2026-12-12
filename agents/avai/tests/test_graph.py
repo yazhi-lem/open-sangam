@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 from avai.tools.graph import query_knowledge_graph
@@ -92,3 +93,51 @@ def test_a_missing_graph_is_reported_and_logged(monkeypatch, tmp_path, caplog):
     assert (state["exists"], state["readable"], state["available"]) == (False, False, False)
     assert state["payload"] == {}
     assert len([r for r in caplog.records if "absent" in r.message]) == 1, "warn once, not per call"
+
+
+def test_an_atomic_graph_replacement_of_the_same_size_is_seen(monkeypatch, tmp_path):
+    """#194 follow-up: the graph cache must key on more than mtime and size.
+
+    A regenerated graph replaces the file via os.replace. When the replacement
+    has the same byte length and preserved timestamps, only the inode says it
+    changed.
+    """
+    from avai.tools import graph as graph_mod
+
+    written = tmp_path / "graph.json"
+    first = {"nodes": [{"id": "poem:kurunthokai", "weight": 400}], "edges": []}
+    second = {"nodes": [{"id": "poem:kurunthokai", "weight": 399}], "edges": []}
+    written.write_text(json.dumps(first), encoding="utf-8")
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+    assert graph_mod.static_graph()["nodes"][0]["weight"] == 400
+    before = written.stat()
+
+    replacement = tmp_path / "graph.replacement"
+    replacement.write_text(json.dumps(second), encoding="utf-8")
+    os.utime(replacement, ns=(before.st_atime_ns, before.st_mtime_ns))
+    os.replace(replacement, written)
+
+    after = written.stat()
+    assert (after.st_size, after.st_mtime_ns) == (before.st_size, before.st_mtime_ns)
+    assert after.st_ino != before.st_ino
+    assert graph_mod.static_graph()["nodes"][0]["weight"] == 399
+
+
+def test_a_cached_graph_is_not_re_parsed(monkeypatch, tmp_path):
+    from avai.tools import graph as graph_mod
+
+    written = tmp_path / "graph.json"
+    written.write_text(json.dumps({"nodes": [], "edges": []}), encoding="utf-8")
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    parses = []
+    real = graph_mod._parse_graph
+
+    def counting():
+        parses.append(1)
+        return real()
+
+    monkeypatch.setattr(graph_mod, "_parse_graph", counting)
+    for _ in range(3):
+        graph_mod.static_graph()
+    assert len(parses) == 1, f"graph parsed {len(parses)}x for 3 calls"
