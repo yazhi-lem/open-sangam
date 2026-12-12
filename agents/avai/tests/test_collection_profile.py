@@ -428,7 +428,14 @@ def test_editorial_metadata_is_not_in_generated_artefacts():
             assert field not in stats
             assert field not in package
 
-        graph = collection_mod.static_graph()
+        # Read the file, not a module-level helper: the graph tools are being
+        # reworked in #217 (``static_graph`` is going away), and this test is
+        # about the artefact content, not about how the tools load it.
+        graph = json.loads(
+            (collection_mod.DATA_ROOT / "knowledge" / "graph.json").read_text(
+                encoding="utf-8"
+            )
+        )
         graph_node = next(
             (n for n in graph.get("nodes", []) if n.get("id") == f"poem:{work}"), None
         )
