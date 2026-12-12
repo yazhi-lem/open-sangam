@@ -2,8 +2,9 @@
   "name": "avai-mobile",
   "private": true,
   "version": "0.1.0",
-  "description": "Android shell for the அவை app (frontend /avai), built with Capacitor.",
+  "description": "Android shell for the \u0b85\u0bb5\u0bc8 app (frontend /avai), built with Capacitor.",
   "scripts": {
+    "test": "node --test scripts/avaiReviewGate.test.mjs",
     "web": "node scripts/build-web.mjs",
     "sync": "cap sync android",
     "apk:debug": "npm run web && cap sync android && cd android && ./gradlew assembleDebug"

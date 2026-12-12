@@ -3,24 +3,43 @@
 **Status: unsigned. The development is not published with this copy.**
 
 The அவை app (`/avai`) speaks Tamil only. Every string below was written by a
-developer and none of it has been signed off by a native speaker. Until a
-reviewer signs, `.github/workflows/deploy-cloudflare-pages.yml` keeps
-`VITE_ENABLE_AVAI: 'false'`, so the Cloudflare Pages deploy does not publish
-`/avai`. `frontend/src/data/avaiTamilReview.test.js` fails if this document
-stops listing a visible string, or if the deploy is re-enabled while
-`Reviewer` is empty.
+developer and none of it has been signed off by a native speaker. Two builds
+read this one worksheet, so they cannot disagree about whether the copy is
+signed:
+
+- **The site.** `.github/workflows/deploy-cloudflare-pages.yml` keeps
+  `VITE_ENABLE_AVAI: 'false'` while `Reviewer` is empty, so Cloudflare Pages
+  does not publish `/avai`.
+- **The Android shell.** `mobile/scripts/avaiReviewGate.mjs` reads these same
+  two fields and builds the APK with அவை switched off when they are unfilled.
+  It used to hardcode the flag to `'true'` (#214) — which is how an APK could
+  ship this copy while the site was gated.
+
+`frontend/src/data/avaiTamilReview.test.js` fails if this document stops
+listing a visible string, and `mobile/scripts/avaiReviewGate.test.mjs` fails if
+a placeholder reviewer, a missing date or an environment variable can switch
+the APK gate on.
 
 Reviewer: (unfilled)
 Signed: (unfilled)
 
+Every other Tamil surface awaiting sign-off — the lexicon, the gate reasons,
+the canonical totals, the edition ruling — is indexed in
+[`native-review.md`](native-review.md) with its owner and its file.
+
 ## Scope
 
-Every word the app itself writes lives in one file:
-`frontend/src/data/avaiCouncil.js`. The table below is generated from that
-file, so a string the app no longer shows is not listed here, and a string
-that changed is listed with the text on `main` today.
+Two surfaces carry Tamil. The app's own copy lives in one file,
+`frontend/src/data/avaiCouncil.js`; the table in § Strings is generated from
+it, so a string the app no longer shows is not listed and a changed string is
+listed with the text on `main` today. The rest of the surface — the launcher,
+the முப்பால் verdict labels, the fallback prose, the roster states and the page
+title — was **unlisted until #214** and is listed by hand in § App surface
+strings.
 
-- **171 strings**, 4 topic groups, 14 topics.
+- **171 strings** in `avaiCouncil.js`, 4 topic groups, 14 topics.
+- **+46 strings** elsewhere on the `/avai` surface (§ App surface strings).
+  **217 in total**, none of them signed.
 - 8 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
   `respondsTo`, `round`, `turns`, `verses`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs
@@ -28,10 +47,10 @@ that changed is listed with the text on `main` today.
   template.
 
 Out of scope, shown as the API sends it: gate reasons, record ids, cite-as
-lines, and model answers. `frontend/src/components/avai/FloatingAvai.jsx`
-carries its own bilingual copy for the launcher on the rest of the site; it
-falls back to English, so it never shows a Tamil draft alone, and it needs its
-own review.
+lines, and model answers. The launcher on the rest of the site
+(`FloatingAvai.jsx`) keeps a bilingual `en` fallback, so it never shows a Tamil
+draft to an English reader — but its `ta` copy is listed below and unreviewed
+like everything else here.
 
 ## Copy that changed before this review
 
@@ -219,6 +238,66 @@ sign-off, and each row below still appears in the table with its new text.
 | 169 | `REJECTION_LABELS.harness_rejected` | முப்பால் நெறி இந்த உரையை ஏற்கவில்லை | — |
 | 170 | `REJECTION_LABELS.not_own_poems` | தம் பாடலைச் சான்றாகக் காட்டவில்லை | — |
 | 171 | `REJECTION_LABELS.speaker_error` | இம்முறை பேச இயலவில்லை | — |
+
+## App surface strings
+
+Hand-listed 2026-12-11 (#214) from the `/avai` surface outside
+`avaiCouncil.js`. These are the strings the worksheet said did not exist: until
+this section was added, a reviewer reading only § Strings would have signed the
+app while the launcher, the verdict labels and every fallback message stayed
+unreviewed. None of them is signed.
+
+The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
+அ ஔ — as glyphs, not as copy, so they are not listed one by one.
+
+| # | Key | Current text | Concern |
+|---:|---|---|---|
+| 172 | `ROUTE_LABELS.explicit_pulavar_selected.ta` | நேரடித் தேர்வு | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்த பணிப்பாதை | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 174 | `ROUTE_LABELS.greeting_or_meta.ta` | வாழ்த்து / தகவல் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 175 | `ROUTE_LABELS.verse_search_intent.ta` | பாடல் தேடல் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 176 | `ROUTE_LABELS.imagery_intent.ta` | காட்சி உருவகம் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 177 | `ROUTE_LABELS.qa_commentary_intent.ta` | விளக்க உரை | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 178 | `ROUTE_LABELS.default_convener.ta` | தலைமைப் புலவர் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 179 | `COPY.ta.label` | சங்க அவையுடன் உரையாடு | Floating launcher; bilingual, falls back to English. |
+| 180 | `COPY.ta.close` | உரையாடலை மூடு | Floating launcher; bilingual, falls back to English. |
+| 181 | `COPY.ta.title` | அவை – சங்க இலக்கிய AI | Floating launcher; bilingual, falls back to English. |
+| 182 | `COPY.ta.subtitle` | ஐந்து புலவர்கள் • ஒரே அவை | Floating launcher; bilingual, falls back to English. |
+| 183 | `COPY.ta.fullPage` | முழுப் பக்கத்தைத் திற | Floating launcher; bilingual, falls back to English. |
+| 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | Floating launcher; bilingual, falls back to English. |
+| 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
+| 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | Floating launcher; bilingual, falls back to English. |
+| 187 | `COPY.ta.offline` | சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
+| 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | Floating launcher; bilingual, falls back to English. |
+| 189 | `COPY.ta.empty` | இந்த அவையில் உங்கள் வினாவைத் தொடங்குங்கள். | Floating launcher; bilingual, falls back to English. |
+| 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | Floating launcher; bilingual, falls back to English. |
+| 191 | `COPY.ta.abstained` | சான்று போதாததால் புலவர் விடை தவிர்த்தார் | Floating launcher; bilingual, falls back to English. |
+| 192 | `COPY.ta.locallyAnswered` | உள்ளூர் நூலகச் சான்று | Floating launcher; bilingual, falls back to English. |
+| 193 | `MUPPAL_GATES[0].ta` | அறம் | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 194 | `MUPPAL_GATES[0].questionTa` | உண்மையும் நேர்மையும் | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 195 | `MUPPAL_GATES[1].questionTa` | பொருண்மை நிறைவு | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 196 | `MUPPAL_GATES[2].ta` | இன்பம் | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 197 | `MUPPAL_GATES[2].questionTa` | இயல்பான நடை | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 198 | `UNKNOWN_LABEL.ta` | தெரியவில்லை | `document.title` only; never drawn in the page. |
+| 199 | `MUPPAL_LABELS_TA.label` | முப்பால் தேர்வு | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 200 | `MUPPAL_LABELS_TA.failedBanner` | இந்த விடை முப்பால் தேர்வில் தேரவில்லை | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 201 | `MUPPAL_LABELS_TA.pass` | தேர்ந்தது | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 202 | `MUPPAL_LABELS_TA.fail` | தேரவில்லை | முப்பால் verdict; shown on every answer, including a failed gate. |
+| 203 | `AVAI_FALLBACK_STRINGS.backendError.title` | ⚠️ **சேவையகப் பிழை • Backend Error (HTTP {status})** | Production fallback prose for a deployed visitor. |
+| 204 | `AVAI_FALLBACK_STRINGS.backendError.body` | மன்னிக்கவும், சங்க அவை சேவையகம் கோரிக்கையைச் செயலாக்கும்போது பிழையைத் தந்துள்ளது (HTTP {status}). | Production fallback prose for a deployed visitor. |
+| 205 | `AVAI_FALLBACK_STRINGS.backendError.detail` | **பிழை விளக்கம் / Error Details:** `{detail}` | Production fallback prose for a deployed visitor. |
+| 206 | `AVAI_FALLBACK_STRINGS.backendUnreachable.title` | ⚠️ **அவை சேவையகம் இணைப்பிலில்லை • Avai Backend Unreachable** | Developer-only: renders under `import.meta.env.DEV`. |
+| 207 | `AVAI_FALLBACK_STRINGS.backendUnreachable.body` | மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் தொடர்புகொள்ள முடியவில்லை. நேரலைப் புலவர் உரையாடலைப் பெற, சேவையகம் இயங்குவதை உறுதிசெய்யவும். | Developer-only: renders under `import.meta.env.DEV`. |
+| 208 | `AVAI_FALLBACK_STRINGS.backendUnreachable.howToTitle` | **சேவையகத்தை இயக்கும் முறை / How to start the backend:** | Developer-only: renders under `import.meta.env.DEV`. |
+| 209 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1` | 1. `agents/` அடைவிலிருந்து சேவையகத்தை இயக்கவும்: | Developer-only: renders under `import.meta.env.DEV`. |
+| 210 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1Alternative` | (அல்லது `./start_open_sangam.sh` கோப்பை இயக்கவும்) | Developer-only: renders under `import.meta.env.DEV`. |
+| 211 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step2` | 2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் வினவவும்**. | Developer-only: renders under `import.meta.env.DEV`. |
+| 212 | `AVAI_FALLBACK_STRINGS.poetsResting.title` | ⚠️ **புலவர்கள் இப்போது ஓய்வில் உள்ளனர் • The poets are resting** | Production fallback prose for a deployed visitor. |
+| 213 | `AVAI_FALLBACK_STRINGS.poetsResting.body` | மன்னிக்கவும், சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவவும். | Production fallback prose for a deployed visitor. |
+| 214 | `ROSTER_STATE_COPY.loading.ta` | புலவர்களை ஏற்றுகிறது… | Roster state; one file for three surfaces. |
+| 215 | `ROSTER_STATE_COPY.offline.ta` | புலவர் விவரங்கள் காட்சிக்கு மட்டும் — அவைச் சேவையகம் இணைப்பில் இல்லை | Roster state; one file for three surfaces. |
+| 216 | `ROSTER_STATE_COPY.empty.ta` | அவைச் சேவையகம் இணைப்பில் உள்ளது, ஆனால் புலவர் பட்டியல் காலியாக வந்தது | Roster state; one file for three surfaces. |
+| 217 | `document.title` | ${COPY.appName} · திறந்த சங்கம் | `document.title` only; never drawn in the page. |
 
 ## Sign-off
 
