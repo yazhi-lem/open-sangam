@@ -183,8 +183,10 @@ def test_kurunthokai_profile():
     assert profile["corpusCount"] == 400
     assert profile["numberRange"] == {"min": 1, "max": 401}
     assert profile["missingNumbers"] == [320]
-    assert profile["canonicalCount"] is None
-    assert profile["reviewStatus"] == "unreviewed"
+    # Canonical 401, held 400: the one verse the corpus source omits (#197).
+    assert profile["canonicalCount"] == 401
+    assert profile["canonical"]["delta"] == 1
+    assert profile["canonical"]["note"], "the gap must be explained, not just stated"
     assert profile["collection"] == "8thokai"
     assert profile["display"]["ta"] == "குறுந்தொகை"
 
@@ -194,7 +196,8 @@ def test_natrinai_profile():
     assert profile["corpusCount"] == 400
     assert profile["numberRange"] == {"min": 1, "max": 400}
     assert profile["missingNumbers"] == []
-    assert profile["canonicalCount"] is None
+    assert profile["canonicalCount"] == 400
+    assert profile["canonical"]["delta"] == 0
 
 
 def test_ainkurunooru_tinai_counts():
@@ -214,6 +217,77 @@ def test_ainkurunooru_tinai_counts():
 def test_tinai_counts_are_corpus_derived(work):
     profile = get_collection_profile(work)
     assert sum(profile["tinaiCounts"].values()) == profile["corpusCount"]
+
+
+# --------------------------------------------------------------------------- #
+# A record is not a poem: placeholder records hold the numbering, not the text
+# --------------------------------------------------------------------------- #
+
+# The records whose whole verse text is a "poem not available" sentence. A new
+# one must be added here deliberately — and, if the phrasing is new, to
+# ``_PLACEHOLDER_TEXTS`` so it stays classified.
+PLACEHOLDER_RECORDS = {
+    "kurunthokai": [],
+    "natrinai": [],
+    "ainkurunooru": [129, 130],
+    "purananooru": [267, 268],
+}
+
+
+@pytest.mark.parametrize("work", TARGETS)
+def test_placeholder_records_are_counted_apart_from_held_text(work):
+    """A placeholder keeps the record, not the poem: 500 records, 498 texts."""
+    profile = get_collection_profile(work)
+    assert profile["placeholderNumbers"] == PLACEHOLDER_RECORDS[work]
+    assert profile["heldTexts"] == profile["corpusCount"] - len(
+        profile["placeholderNumbers"]
+    )
+    assert profile["canonical"]["heldTexts"] == profile["heldTexts"]
+
+
+@pytest.mark.parametrize("work", TARGETS)
+def test_the_whole_corpus_placeholders_are_the_pinned_set(work):
+    """Corpus-wide guard: a placeholder must be a whole-field sentence match."""
+    records = collection_mod._RECORDS_BY_WORK[work]
+    found = sorted(
+        record["number"] for record in records if collection_mod._is_placeholder(record)
+    )
+    assert found == PLACEHOLDER_RECORDS[work]
+
+
+def test_a_real_verse_mentioning_absence_is_not_a_placeholder():
+    """Kurunthokai 201 ends with a poet line, not with a placeholder sentence.
+
+    That is why the classifier matches the *whole* verse field: a substring rule
+    would drop a real poem from ``heldTexts``.
+    """
+    verse = get_verse("kurunthokai_201")
+    assert "கிடைக்கவில்லை" in verse["sangamTamil"]
+    assert verse["number"] not in get_collection_profile("kurunthokai")["placeholderNumbers"]
+    assert get_collection_profile("kurunthokai")["heldTexts"] == 400
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "பாடல் கிடைக்கவில்லை",
+        "பாடல் கிடைக்கவில்லை!",
+        "  பாடல் கிடைக்கவில்லை.  ",
+        "பாடல் கிடைத்தில",
+        "பாடல் கிடைக்காத பாடல்",
+        "பாடல் கிடைக்காது",
+    ],
+)
+def test_placeholder_phrasings_are_recognised(value):
+    assert collection_mod._is_placeholder({"sangamTamil": value})
+
+
+@pytest.mark.parametrize(
+    "value",
+    [None, "", "செங்களம் படக் கொன்ற அவுணர்த் தேய்த்த\n- திப்புத் தோளார்."],
+)
+def test_filled_or_empty_text_is_not_a_placeholder(value):
+    assert not collection_mod._is_placeholder({"sangamTamil": value})
 
 
 # --------------------------------------------------------------------------- #
@@ -291,31 +365,88 @@ def test_poet_checks_compare_like_with_like(work):
 # --------------------------------------------------------------------------- #
 
 @pytest.mark.parametrize("work", TARGETS)
-def test_canonical_count_stays_null_without_a_reviewed_source(work):
+def test_canonical_totals_are_recorded_with_a_documented_edition(work):
+    """A non-null total must name a document this repository can point at."""
     profile = get_collection_profile(work)
-    assert profile["canonicalCount"] is None
-    assert profile["countSource"] is None
-    assert profile["reviewStatus"] == "unreviewed"
+    assert isinstance(profile["canonicalCount"], int), work
+    assert profile["countSource"], work
+    assert profile["countSource"] == profile["canonical"]["source"]
+    assert profile["countSourceUrl"].startswith("https://"), work
 
 
-def test_curated_file_contains_no_canonical_totals_yet():
+@pytest.mark.parametrize("work", TARGETS)
+def test_canonical_count_is_not_copied_from_the_corpus(work):
+    """The total is cited from the edition, never derived from ``corpusCount``.
+
+    Kurunthokai is the load-bearing case: canonical 401 against 400 held. If the
+    total were derived, the two numbers would be equal and the missing verse
+    would be silently blessed.
+    """
+    profile = get_collection_profile(work)
+    if work == "kurunthokai":
+        assert profile["canonicalCount"] != profile["corpusCount"]
+    assert profile["canonical"]["explained"] is True
     facts = json.loads(collection_mod.FACTS_FILE.read_text(encoding="utf-8"))
+    assert facts["works"][work]["countSourceUrl"].startswith("https://")
+
+
+def test_curated_file_records_every_target_work():
+    facts = json.loads(collection_mod.FACTS_FILE.read_text(encoding="utf-8"))
+    assert facts["schemaVersion"] == 2
     for work in TARGETS:
-        entry = facts["works"][work]
-        assert entry["canonicalCount"] is None
-        assert entry["countSource"] is None
-        assert entry["reviewStatus"] == "unreviewed"
+        assert work in facts["works"], work
+        assert set(facts["works"][work]) >= {
+            "canonicalCount",
+            "countSource",
+            "countSourceUrl",
+            "reviewStatus",
+            "reviewer",
+            "reviewedOn",
+        }
+
+
+@pytest.mark.parametrize("work", TARGETS)
+def test_unsigned_totals_are_not_reported_as_reviewed(work):
+    """Recording a source is not a sign-off. Until a named reviewer signs, the
+    derived status stays ``source_recorded`` and says what is still missing."""
+    review = get_collection_profile(work)["review"]
+    assert review["status"] == "source_recorded"
+    assert review["signed"] is False
+    assert review["reviewer"] is None
+    assert review["reviewedOn"] is None
+    assert review["blockers"] == ["reviewer_missing", "reviewed_on_missing"]
 
 
 def test_editorial_metadata_is_not_in_generated_artefacts():
-    """Editorial fields live only in the curated file, never in datapackage.json."""
+    """Editorial fields live only in the curated file, never in a pipeline artefact."""
     for work in TARGETS:
         package = json.loads(
             (collection_mod.DATA_TEXTS / work / "datapackage.json").read_text(encoding="utf-8")
         )
         stats = package.get("stats") or {}
-        assert "canonicalCount" not in stats
-        assert "reviewStatus" not in stats
+        for field in ("canonicalCount", "countSource", "reviewStatus", "reviewer"):
+            assert field not in stats
+            assert field not in package
+
+        graph = collection_mod.static_graph()
+        graph_node = next(
+            (n for n in graph.get("nodes", []) if n.get("id") == f"poem:{work}"), None
+        )
+        assert graph_node is not None
+
+        manifest = json.loads(collection_mod.MANIFEST_FILE.read_text(encoding="utf-8"))
+        # Editorial entries never appear in a pipeline output, in any shape.
+        for artefact in (manifest, graph):
+            blob = json.dumps(artefact, ensure_ascii=False)
+            for field in (
+                "canonicalCount",
+                "countSource",
+                "countSourceUrl",
+                "divergenceNote",
+                "reviewStatus",
+                "reviewedOn",
+            ):
+                assert field not in blob, field
 
 
 # --------------------------------------------------------------------------- #
@@ -532,14 +663,28 @@ def _set_editorial(monkeypatch, entry):
     )
 
 
-def test_reviewed_range_is_used_when_status_and_range_both_present(monkeypatch):
-    _set_editorial(
-        monkeypatch,
-        {"reviewStatus": "reviewed", "reviewedNumberRange": {"min": 1, "max": 401}},
-    )
-    numbering = get_collection_profile("kurunthokai")["numbering"]
-    assert numbering["reviewedRange"] == {"min": 1, "max": 401}
-    assert numbering["boundaryCheck"] == "verified"
+def _signed_entry(**overrides) -> dict:
+    """A complete, signed editorial entry, for tests that are not about gaps."""
+    entry = {
+        "canonicalCount": 401,
+        "countSource": "Documented edition",
+        "countSourceUrl": "https://example.org/edition",
+        "divergenceNote": "The edition carries verse 320; this corpus does not.",
+        "reviewStatus": "reviewed",
+        "reviewer": "Named native reviewer",
+        "reviewedOn": "2026-12-11",
+    }
+    entry.update(overrides)
+    return entry
+
+
+def test_reviewed_range_is_used_when_signed_with_a_range(monkeypatch):
+    _set_editorial(monkeypatch, _signed_entry(reviewedNumberRange={"min": 1, "max": 401}))
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["status"] == "reviewed"
+    assert profile["review"]["blockers"] == []
+    assert profile["numbering"]["reviewedRange"] == {"min": 1, "max": 401}
+    assert profile["numbering"]["boundaryCheck"] == "verified"
 
 
 @pytest.mark.parametrize(
@@ -555,6 +700,40 @@ def test_range_without_an_explicit_review_status_is_not_trusted(monkeypatch, sta
     numbering = get_collection_profile("kurunthokai")["numbering"]
     assert numbering["boundaryCheck"] == "unknown"
     assert numbering["reviewedRange"] is None
+
+
+def test_self_declared_reviewed_status_does_not_verify_a_range(monkeypatch):
+    """#197: the file cannot vouch for itself. ``reviewStatus: "reviewed"``
+    without a named reviewer and a date is a stale declaration, not evidence."""
+    _set_editorial(
+        monkeypatch,
+        {"reviewStatus": "reviewed", "reviewedNumberRange": {"min": 1, "max": 401}},
+    )
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["signed"] is False
+    assert profile["review"]["status"] == "unreviewed"
+    assert profile["numbering"]["reviewedRange"] is None
+    assert profile["numbering"]["boundaryCheck"] == "unknown"
+
+
+@pytest.mark.parametrize(
+    "signoff",
+    [
+        {"reviewer": "Named native reviewer", "reviewedOn": None},
+        {"reviewer": None, "reviewedOn": "2026-12-11"},
+        {"reviewer": "   ", "reviewedOn": "2026-12-11"},
+    ],
+)
+def test_half_a_signoff_is_not_a_signoff(monkeypatch, signoff):
+    entry = _signed_entry(reviewedNumberRange={"min": 1, "max": 401}, **signoff)
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["signed"] is False
+    assert profile["review"]["status"] == "source_recorded"
+    assert "reviewer_missing" in profile["review"]["blockers"] or (
+        "reviewed_on_missing" in profile["review"]["blockers"]
+    )
+    assert profile["numbering"]["reviewedRange"] is None
 
 
 @pytest.mark.parametrize(
@@ -574,7 +753,7 @@ def test_range_without_an_explicit_review_status_is_not_trusted(monkeypatch, sta
 )
 def test_malformed_reviewed_range_is_rejected(monkeypatch, bad_range):
     """An invalid range must leave the boundaries unverified, not crash."""
-    _set_editorial(monkeypatch, {"reviewStatus": "reviewed", "reviewedNumberRange": bad_range})
+    _set_editorial(monkeypatch, _signed_entry(reviewedNumberRange=bad_range))
     numbering = get_collection_profile("kurunthokai")["numbering"]
     assert numbering["boundaryCheck"] == "unknown"
     assert numbering["reviewedRange"] is None
@@ -582,10 +761,7 @@ def test_malformed_reviewed_range_is_rejected(monkeypatch, bad_range):
 
 def test_missing_boundary_verse_is_a_discrepancy_against_a_reviewed_range(monkeypatch):
     """The blind spot this block exists for: min/max cannot see a lost first verse."""
-    _set_editorial(
-        monkeypatch,
-        {"reviewStatus": "reviewed", "reviewedNumberRange": {"min": 1, "max": 401}},
-    )
+    _set_editorial(monkeypatch, _signed_entry(reviewedNumberRange={"min": 1, "max": 401}))
     records = collection_mod._RECORDS_BY_WORK["kurunthokai"]
     without_first = [record for record in records if record.get("number") != 1]
     monkeypatch.setitem(collection_mod._RECORDS_BY_WORK, "kurunthokai", without_first)
@@ -783,6 +959,10 @@ def test_missing_metadata_is_reported_not_raised(monkeypatch):
     assert statuses["editorial"] == "unavailable"
 
 
+def _editorial_check(profile: dict) -> dict:
+    return {c["source"]: c for c in profile["consistency"]["checks"]}["editorial"]
+
+
 def test_canonical_count_without_source_is_flagged(monkeypatch):
     monkeypatch.setitem(
         collection_mod._EDITORIAL,
@@ -791,10 +971,102 @@ def test_canonical_count_without_source_is_flagged(monkeypatch):
     )
     profile = get_collection_profile("kurunthokai")
     assert profile["canonicalCount"] == 401
+    assert profile["reviewStatus"] == "source_recorded"
     assert profile["consistency"]["consistent"] is False
+    assert _editorial_check(profile)["reason"] == "incomplete_editorial_pair"
     assert any(
         check["source"] == "editorial" for check in profile["consistency"]["discrepancies"]
     )
+
+
+def test_a_source_without_a_total_is_flagged(monkeypatch):
+    _set_editorial(
+        monkeypatch,
+        {"countSource": "Documented edition", "countSourceUrl": "https://example.org/e"},
+    )
+    profile = get_collection_profile("kurunthokai")
+    assert profile["canonicalCount"] is None
+    assert profile["consistency"]["consistent"] is False
+    assert _editorial_check(profile)["reason"] == "incomplete_editorial_pair"
+
+
+def test_a_total_without_a_link_is_flagged(monkeypatch):
+    """Naming an edition in prose is not enough: the link makes it checkable."""
+    _set_editorial(
+        monkeypatch,
+        {"canonicalCount": 401, "countSource": "Documented edition", "divergenceNote": "one"},
+    )
+    profile = get_collection_profile("kurunthokai")
+    assert "count_source_url_missing" in profile["review"]["blockers"]
+    assert profile["consistency"]["consistent"] is False
+    assert _editorial_check(profile)["reason"] == "count_source_url_missing"
+
+
+def test_an_unexplained_divergence_is_flagged(monkeypatch):
+    """Canonical 401 against 400 held must explain the missing verse (#197)."""
+    entry = _signed_entry(divergenceNote=None)
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+    assert profile["canonical"]["delta"] == 1
+    assert profile["canonical"]["explained"] is False
+    assert "divergence_unexplained" in profile["review"]["blockers"]
+    assert _editorial_check(profile)["reason"] == "divergence_unexplained"
+
+
+def test_a_divergence_note_is_not_needed_when_the_counts_agree(monkeypatch):
+    entry = _signed_entry(canonicalCount=400, divergenceNote=None)
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+    assert profile["canonical"]["delta"] == 0
+    assert profile["canonical"]["explained"] is True
+    assert profile["review"]["blockers"] == []
+
+
+@pytest.mark.parametrize("work", ["ainkurunooru", "purananooru"])
+def test_placeholder_works_hold_fewer_poems_than_the_canon(work):
+    """The count can match while the text does not — so both are reported."""
+    profile = get_collection_profile(work)
+    assert profile["canonicalCount"] == profile["corpusCount"]
+    assert profile["heldTexts"] < profile["canonicalCount"]
+    assert profile["canonical"]["note"], work
+
+
+def test_placeholder_records_require_a_note_even_when_counts_match(monkeypatch):
+    monkeypatch.setattr(
+        collection_mod,
+        "_EDITORIAL",
+        {"works": {"ainkurunooru": _signed_entry(canonicalCount=500, divergenceNote=None)}},
+    )
+    profile = get_collection_profile("ainkurunooru")
+    assert profile["canonical"]["delta"] == 0
+    assert profile["placeholderNumbers"] == [129, 130]
+    assert profile["canonical"]["explained"] is False
+    assert _editorial_check(profile)["reason"] == "divergence_unexplained"
+
+
+def test_a_stale_or_unknown_declared_status_is_flagged(monkeypatch):
+    """The file may not declare a state the evidence does not support."""
+    _set_editorial(monkeypatch, _signed_entry(reviewStatus="unreviewed"))
+    profile = get_collection_profile("kurunthokai")
+    assert profile["reviewStatus"] == "reviewed"
+    assert profile["review"]["declaredStatus"] == "unreviewed"
+    assert _editorial_check(profile)["reason"] == "review_status_stale"
+
+    _set_editorial(monkeypatch, _signed_entry(reviewStatus="approved"))
+    profile = get_collection_profile("kurunthokai")
+    assert _editorial_check(profile)["reason"] == "unknown_review_status"
+
+
+@pytest.mark.parametrize("work", TARGETS)
+def test_no_committed_work_declares_an_unsupported_signoff(work):
+    """The committed file and the tool must agree on all four works (#197)."""
+    profile = get_collection_profile(work)
+    review = profile["review"]
+    assert review["declaredStatus"] == review["status"], work
+    assert profile["consistency"]["consistent"] is True, profile["consistency"]["discrepancies"]
+    for check in profile["consistency"]["checks"]:
+        if check["source"] == "editorial":
+            assert check["status"] == "match", check
 
 
 def test_profiles_are_deterministic():
