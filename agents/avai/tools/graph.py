@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 # One cache for the whole package. ``payload`` is replaced only when the file
 # on disk changes; a missing or damaged file leaves ``readable`` false so the
 # provenance block can report why the graph cannot be used.
-_GRAPH_CACHE: dict = {"key": None, "readable": False, "payload": {}}
+_GRAPH_CACHE: dict = {"key": None, "readable": False, "payload": {}, "warned": False}
 
 
 def _parse_graph() -> tuple[bool, dict]:
@@ -52,14 +52,19 @@ def graph_state() -> dict:
     """
     try:
         stat = GRAPH_FILE.stat()
-    except OSError:
-        _GRAPH_CACHE.update(key=None, readable=False, payload={})
+    except OSError as exc:
+        # A missing graph is a deployment problem, not a per-request event: warn
+        # once on the transition so an operator sees it in the log without every
+        # caller emitting the same line (#150).
+        if not _GRAPH_CACHE["warned"]:
+            logger.warning("graph artefact absent: %s (%s)", GRAPH_FILE, exc)
+        _GRAPH_CACHE.update(key=None, readable=False, payload={}, warned=True)
         return {"exists": False, "readable": False, "available": False, "payload": {}}
 
     key = (stat.st_mtime_ns, stat.st_size)
     if _GRAPH_CACHE["key"] != key:
         readable, payload = _parse_graph()
-        _GRAPH_CACHE.update(key=key, readable=readable, payload=payload)
+        _GRAPH_CACHE.update(key=key, readable=readable, payload=payload, warned=False)
 
     payload = _GRAPH_CACHE["payload"]
     return {

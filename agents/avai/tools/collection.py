@@ -23,11 +23,14 @@ about the same file. All three are evaluated at call time under an
 regeneration is visible to a long-running process and an empty-but-present file
 is no longer reported as missing (#194). ``graph.json`` is read through
 ``tools.graph``'s single cache instead of a second copy, so the two modules
-cannot disagree about whether the graph loaded.
-``consistency`` also keeps *agreement* apart from
-*coverage*: ``consistent`` means the checks that ran agree, ``complete`` means
-all of them ran, and ``verdict`` is the two together. A source that cannot be
-read is reported as ``partial``, never as a clean bill of health.
+cannot disagree about whether the graph loaded. ``available`` in provenance is
+derived from the cross-check itself, not from a separate read, so "available"
+and "the check ran" are the same statement.
+
+``consistency`` also keeps *agreement* apart from *coverage*: ``consistent``
+means the checks that ran agree, ``complete`` means all of them ran, and
+``verdict`` is the two together. A source that cannot be read is reported as
+``partial``, never as a clean bill of health.
 
 No routing, prompt, citation-validator, gate or API behaviour is wired to these
 tools here; Phase 2A only makes the data reachable and testable.
@@ -250,12 +253,10 @@ def _artifact_state(path: Path, expected_type: type) -> dict:
 def _manifest_state() -> dict:
     """Manifest state, with ``available`` meaning *usable by the checks*.
 
-    ``available`` is true only when the file parses *and* is non-empty, which is
-    exactly the condition the two manifest checks use to decide
-    ``missing_field`` from ``absent``: provenance and the check read one value,
-    so they cannot contradict each other. A present-but-empty manifest now
-    reports ``exists``/``readable`` as true and ``available`` as false, instead
-    of being indistinguishable from a missing one.
+    ``available`` — the file parsed and is non-empty. This is *file-level*
+    usability, and it exists only to choose a check's ``missing_field`` versus
+    ``absent`` reason; the ``available`` a caller sees in ``provenance`` comes
+    from the check itself, so the two can never contradict each other.
     """
     state = _artifact_state(MANIFEST_FILE, dict)
     payload = state["payload"] or {}
@@ -674,6 +675,19 @@ def get_collection_profile(poem: str) -> dict:
     checks = _source_checks(
         work, corpus, poet_index["coverage"], package, combined, manifest, graph
     )
+    checked = {check["source"]: check for check in checks}
+
+    def _available(source: str) -> bool:
+        """True when the artefact could actually be compared for this work.
+
+        Provenance and the consistency block must never contradict each other
+        about the same file (#194), and the only way to guarantee that is to
+        answer both from one place. A readable manifest that carries no entry
+        for this work, or a well-formed graph with no ``poem:<work>`` node, is
+        therefore *not* available — that is the same rule the datapackage and
+        combined artefacts already followed.
+        """
+        return checked[source]["status"] != "unavailable"
     if not _EDITORIAL:
         # The file itself is missing or unreadable: a deployment problem.
         editorial_status, editorial_reason = "unavailable", "absent"
@@ -733,28 +747,28 @@ def get_collection_profile(poem: str) -> dict:
                 "derivation": "generated",
                 "exists": manifest["exists"],
                 "readable": manifest["readable"],
-                "available": manifest["available"],
+                "available": _available("manifest"),
             },
             "datapackage": {
                 "file": f"data/texts/{work}/datapackage.json",
                 "derivation": "generated",
                 "exists": package["exists"],
                 "readable": package["readable"],
-                "available": package["available"],
+                "available": _available("datapackage"),
             },
             "combined": {
                 "file": f"data/texts/{work}/{work}.json",
                 "derivation": "generated",
                 "exists": combined["exists"],
                 "readable": combined["readable"],
-                "available": combined["available"],
+                "available": _available("combined_poet_attribution"),
             },
             "graph": {
                 "file": "data/knowledge/graph.json",
                 "derivation": "generated",
                 "exists": graph["exists"],
                 "readable": graph["readable"],
-                "available": graph["available"],
+                "available": _available("graph"),
             },
             "editorial": {
                 "file": "data/knowledge/collection_facts.json",

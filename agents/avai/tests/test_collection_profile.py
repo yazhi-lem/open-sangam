@@ -1702,8 +1702,81 @@ def test_a_graph_that_cannot_be_used_never_claims_to_be_available(
     assert _checks(profile)["graph"]["status"] == "unavailable"
 
 
-def test_manifest_and_graph_report_the_same_contract_as_the_datapackage():
-    """All four generated artefacts expose one shape, not two (#194)."""
-    provenance = get_collection_profile("kurunthokai")["provenance"]
-    for source in ("manifest", "datapackage", "combined", "graph"):
-        assert {"exists", "readable", "available"} <= set(provenance[source]), source
+def test_every_generated_artefact_agrees_with_its_own_check():
+    """One rule for all four: available ⟺ the cross-check could compare (#194).
+
+    Reading the answer from the check is what makes the invariant hold for the
+    cases that used to slip through — a readable manifest with no entry for this
+    work, or a well-formed graph with no ``poem:<work>`` node.
+    """
+    profile = get_collection_profile("kurunthokai")
+    checked = _checks(profile)
+    pairs = {
+        "manifest": "manifest",
+        "datapackage": "datapackage",
+        "combined": "combined_poet_attribution",
+        "graph": "graph",
+    }
+    for source, check_source in pairs.items():
+        provenance = profile["provenance"][source]
+        assert {"exists", "readable", "available"} <= set(provenance), source
+        assert provenance["available"] is (
+            checked[check_source]["status"] != "unavailable"
+        ), source
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        None,
+        "",
+        "{",
+        "[]",
+        "null",
+        "{}",
+        # Readable and non-empty, but carries no entry for this work: the case
+        # where a file-level `available` would contradict the check.
+        '{"versesPerPoem": {"natrinai": 400}}',
+        '{"versesPerPoem": {"kurunthokai": 400}}',
+    ],
+)
+def test_manifest_provenance_cannot_contradict_its_check(
+    monkeypatch, tmp_path, content
+):
+    if content is None:
+        written = MISSING_MANIFEST
+    else:
+        written = tmp_path / "manifest.json"
+        written.write_text(content, encoding="utf-8")
+    monkeypatch.setattr(collection_mod, "MANIFEST_FILE", written)
+
+    profile = get_collection_profile("kurunthokai")
+    provenance = profile["provenance"]["manifest"]
+    check = _checks(profile)["manifest"]
+    assert provenance["available"] is (check["status"] != "unavailable")
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        None,
+        "",
+        "{",
+        "[]",
+        "null",
+        "{}",
+        # Readable and well-formed, but no node for this work.
+        '{"nodes": [{"id": "poem:natrinai", "weight": 400}], "edges": []}',
+        '{"nodes": [{"id": "poem:kurunthokai", "weight": 400}], "edges": []}',
+    ],
+)
+def test_graph_provenance_cannot_contradict_its_check(monkeypatch, tmp_path, content):
+    written = tmp_path / "graph.json"
+    if content is not None:
+        written.write_text(content, encoding="utf-8")
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    profile = get_collection_profile("kurunthokai")
+    provenance = profile["provenance"]["graph"]
+    check = _checks(profile)["graph"]
+    assert provenance["available"] is (check["status"] != "unavailable")

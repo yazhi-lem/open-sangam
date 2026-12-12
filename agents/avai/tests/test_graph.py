@@ -47,3 +47,48 @@ def test_query_by_edge_type():
     result = query_knowledge_graph(edge_type="HAS_TINAI")
     assert len(result["edges"]) > 0
     assert all(e["rel"] == "HAS_TINAI" for e in result["edges"])
+
+
+def test_a_regenerated_graph_is_visible_to_the_graph_tools(monkeypatch, tmp_path):
+    """The graph is one cache, re-read when the file changes (#194).
+
+    Reading ``static_graph()`` at import would leave every tool — query, stats,
+    health — serving the first graph of the process lifetime.
+    """
+    from avai.tools import graph as graph_mod
+    from avai.tools.graph import graph_stats, query_knowledge_graph
+
+    written = tmp_path / "graph.json"
+    first = {"nodes": [{"id": "tinai:kurinji", "type": "tinai"}], "edges": [], "meta": {"nodes": 1}}
+    written.write_text(json.dumps(first), encoding="utf-8")
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    assert graph_stats()["nodes"] == 1
+    assert query_knowledge_graph(node_id="tinai:kurinji")["node"]["id"] == "tinai:kurinji"
+
+    second = {
+        "nodes": [{"id": "tinai:mullai", "type": "tinai"}],
+        "edges": [],
+        "meta": {"nodes": 1, "revision": 2},
+    }
+    written.write_text(json.dumps(second), encoding="utf-8")
+
+    assert graph_stats()["meta"]["revision"] == 2, "the tool layer held a stale graph"
+    assert query_knowledge_graph(node_id="tinai:mullai")["node"] is not None
+    assert query_knowledge_graph(node_id="tinai:kurinji")["node"] is None
+
+
+def test_a_missing_graph_is_reported_and_logged(monkeypatch, tmp_path, caplog):
+    """A missing graph is a deployment fault, not a crash at import (#150, #194)."""
+    from avai.tools import graph as graph_mod
+
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", tmp_path / "no-such-graph.json")
+    monkeypatch.setitem(graph_mod._GRAPH_CACHE, "warned", False)
+
+    with caplog.at_level("WARNING"):
+        state = graph_mod.graph_state()
+        graph_mod.graph_state()
+
+    assert (state["exists"], state["readable"], state["available"]) == (False, False, False)
+    assert state["payload"] == {}
+    assert len([r for r in caplog.records if "absent" in r.message]) == 1, "warn once, not per call"
