@@ -31,6 +31,19 @@ _INLINE_CITATION_REGEX = re.compile(r"\[\^?(\d+|[a-z0-9_-]+)\]", re.IGNORECASE)
 _FOOTNOTE_DEF_REGEX = re.compile(
     r"^\[\^?(\d+|[a-z0-9_-]+)\]:\s*(.+)$", re.MULTILINE
 )
+
+
+def _footnote_reference_only(target: str) -> str:
+    """Return the verse ids a footnote target names, without trailing prose.
+
+    Footnotes are references (``[^1]: kurunthokai_100``). A model that writes a
+    sentence after the id would otherwise have that sentence appended to the
+    delivered answer without ever being validated as a claim; keeping only the
+    ids preserves the reference and drops the unvalidated prose.
+    """
+    text = target if isinstance(target, str) else ""
+    ids = _VERSE_ID_REGEX.findall(text)
+    return ", ".join(dict.fromkeys(ids))
 _PUNCTUATION_STRIP_REGEX = re.compile(r"[\s\.,;:!?\"'“”‘’—–\(\)\[\]{}]+")
 
 # Known prompt injection signatures
@@ -322,12 +335,76 @@ def _verse_terms(verse: dict) -> set[str]:
     return _content_terms(" ".join(parts))
 
 
+# An explicit tiṇai *classification*, not the mere occurrence of a tiṇai word:
+#   forward  — "குறிஞ்சித் திணையைச் சேர்ந்தது", "குறிஞ்சி திணை"
+#   reverse  — "திணை: குறிஞ்சி", "திணை குறிஞ்சி"
+# The Tamil cluster between the term and "திணை" is the case suffix (த்/ப்),
+# at most three code points. A word that merely appears in the poem
+# (malipadukadam_17's urai says "முருகன் குறிஞ்சிக்கடவுள்") does not match, and
+# the five akam names are the whole vocabulary: no puram classification is
+# invented here.
+#
+# The match is a classification only when it is not a request *about* the
+# concept ("குறிஞ்சி திணை பற்றிக் கூறுக", "…திணையை விளக்குக"). The negative
+# lookahead allows the case suffix and a separator before the concept marker;
+# it does not weaken an assertion ("…திணையைச் சேர்ந்தது") or a question
+# ("…திணையைச் சேர்ந்ததா"), neither of which carries a concept marker.
+_TINAI_CONCEPT_MARKERS = r"(?:பற்றி|குறித்து|விளக்க|கூற|விவரி|சொல்|எழுத|தருக)"
+
+_TINAI_ASSERTION_RE = re.compile(
+    "|".join(
+        [
+            rf"{re.escape(term)}[^\s]{{0,3}}\s+திணை"
+            rf"(?!\S{{0,6}}\s*{_TINAI_CONCEPT_MARKERS})"
+            for term in _TINAI_TA.values()
+        ]
+        + [
+            rf"திணை[\s:：\-–—]{{0,4}}{re.escape(term)}"
+            rf"(?!\S{{0,6}}\s*{_TINAI_CONCEPT_MARKERS})"
+            for term in _TINAI_TA.values()
+        ]
+    )
+)
+
+_UNRECORDED_TINAI_VALUES = frozenset({"", "unknown"})
+
+
+def _asserts_tinai_classification(text: str) -> bool:
+    """True when the text classifies a tiṇai ("<term> திணை" / "திணை: <term>")."""
+    return bool(_TINAI_ASSERTION_RE.search(normalize_tamil_text(text or "")))
+
+
+def _verse_tinai_unrecorded(verse: dict) -> bool:
+    """True when the corpus records no tiṇai for this verse."""
+    return (verse.get("tinai") or "").strip().lower() in _UNRECORDED_TINAI_VALUES
+
+
+def _asserts_unrecorded_thinai(claim_text: str, verse: dict) -> bool:
+    """True when a claim classifies a poem whose own tiṇai is not recorded.
+
+    The corpus is the authority: when it records no tiṇai for the cited verse
+    (``unknown`` or absent), an explicit classification is an unsupported
+    factual claim, however often the landscape word occurs in the poem. Records
+    with a recorded tiṇai are judged by the existing checks; this guard exists
+    only to keep an absence of evidence from being read as a classification.
+    """
+    return _verse_tinai_unrecorded(verse) and _asserts_tinai_classification(claim_text)
+
+
 def check_claim_grounding(claim_text: str, verse: dict) -> tuple[bool, str | None]:
     """True when a Tamil claim shares content with the verse it cites.
 
     Claims without Tamil content words (English-only, or only meta words)
-    are not judged here and return True.
+    are not judged here and return True. An explicit tiṇai classification is
+    rejected when the cited poem records no tiṇai, even if the poem's text
+    happens to contain the same landscape word (see
+    ``_asserts_unrecorded_thinai``).
     """
+    if _asserts_unrecorded_thinai(claim_text, verse):
+        return False, (
+            f"Claim classifies {verse.get('id')} as a tiṇai, but the corpus "
+            "records none for it; a classification cannot be inferred from its text"
+        )
     claim_terms = _content_terms(claim_text)
     if not claim_terms:
         return True, None
@@ -423,6 +500,9 @@ class PulavarCitationValidator:
         5. Quoted texts and poet attributions must match the corpus.
         6. Unsupported or fabricated claims cause abstention.
         7. Model proposes; Python decides.
+        8. A claim that classifies a tiṇai is unsupported when any source it
+           cites records no tiṇai, regardless of the other citations, their
+           order, or whether the classification is phrased as a question.
         """
         # Step 0: Unicode Integrity Check
         if not check_unicode_integrity(user_query) or not check_unicode_integrity(raw_model_output):
@@ -500,6 +580,11 @@ class PulavarCitationValidator:
             for item in candidate_sources:
                 if item in footnotes:
                     target = footnotes[item]
+                    # A hand-written or JSON ``raw_footnotes`` map can carry a
+                    # non-string target; treat it as an empty (hence invalid)
+                    # reference rather than crashing the validator.
+                    if not isinstance(target, str):
+                        target = ""
                     vids = _VERSE_ID_REGEX.findall(target)
                     resolved_sources.extend(vids if vids else [target])
                 else:
@@ -511,6 +596,21 @@ class PulavarCitationValidator:
 
             # Check if this assertion requires citations (factual claims)
             is_factual = self._is_factual_claim(claim_text)
+
+            # Claim-level classification guard (A/B). The guard is evaluated
+            # over the *complete* resolved set for this claim, not per citation:
+            # a claim that classifies a tiṇai is unsupported if any source it
+            # cites records none, whatever other sources it also cites and in
+            # whichever order they appear. It is also applied to non-factual
+            # clause forms — a classification question asserts the same
+            # classification and gets the same decision.
+            verified_sources = {sid: verify_source(sid) for sid in resolved_sources}
+            unsupported_classification = _asserts_tinai_classification(
+                claim_text
+            ) and any(
+                is_valid and _verse_tinai_unrecorded(verse)
+                for is_valid, verse, _ in verified_sources.values()
+            )
 
             for idx, src_id in enumerate(resolved_sources):
                 cite_key = f"c_{src_id}_{idx}"
@@ -529,8 +629,8 @@ class PulavarCitationValidator:
                             hint_poet = poet_key
                             break
 
-                # Verify source in corpus
-                is_valid_src, verse, err_msg = verify_source(src_id)
+                # Verify source in corpus (resolved once per claim above)
+                is_valid_src, verse, err_msg = verified_sources[src_id]
                 if not is_valid_src:
                     has_fabricated_source = True
                     cit = PulavarCitation(
@@ -552,9 +652,16 @@ class PulavarCitationValidator:
                 if not quote_ok:
                     has_quote_mismatch = True
 
-                grounded, grounding_err = (
-                    check_claim_grounding(claim_text, verse) if is_factual else (True, None)
-                )
+                if unsupported_classification:
+                    grounded, grounding_err = False, (
+                        "Claim classifies a tiṇai, but a source it cites records none"
+                    )
+                else:
+                    grounded, grounding_err = (
+                        check_claim_grounding(claim_text, verse)
+                        if is_factual
+                        else (True, None)
+                    )
 
                 is_citation_valid = is_valid_src and poet_ok and quote_ok and grounded
                 val_notes = []
@@ -598,6 +705,12 @@ class PulavarCitationValidator:
             elif valid_cites:
                 status = "verified"
                 is_supported = True
+            elif unsupported_classification:
+                # A non-factual clause form (e.g. a classification question) is
+                # still an unsupported classification, and is never delivered.
+                has_unsupported_claim = True
+                status = "unsupported"
+                is_supported = False
             else:
                 # Non-factual conversational sentence
                 status = "verified"
@@ -670,10 +783,17 @@ class PulavarCitationValidator:
                 if key in footnotes
             ]
             kept_keys = list(dict.fromkeys(kept_keys))
-            if kept_keys:
-                final_answer_text += "\n\n" + "\n".join(
-                    f"[^{key}]: {footnotes[key]}" for key in kept_keys
-                )
+            # A footnote definition is a reference, not a second answer body.
+            # Prose after the verse id was never validated as a claim, so it is
+            # dropped here: the reference is kept (revalidation needs it) and
+            # unvalidated text cannot reach the user through a footnote.
+            definitions = []
+            for key in kept_keys:
+                reference = _footnote_reference_only(footnotes[key])
+                if reference:
+                    definitions.append(f"[^{key}]: {reference}")
+            if definitions:
+                final_answer_text += "\n\n" + "\n".join(definitions)
             overall_status: EvidenceStatus = "verified" if not has_unsupported_claim else "partially_verified"
             return PulavarAnswer(
                 answer_text=final_answer_text,

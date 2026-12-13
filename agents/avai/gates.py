@@ -28,6 +28,11 @@ from .schemas import PulavarAnswer
 # The validator only reaches these statuses when the answer is safe to show.
 _ACCEPTED_EVIDENCE_STATUSES = frozenset({"verified", "partially_verified"})
 
+# The corpus' own sentinel for "no tiṇai recorded" (Purananooru: 398/400 records).
+# Only this literal is exempted from the mupporul requirement: a missing or blank
+# field is missing metadata, never this sentinel, and must not be read as it.
+_UNRECORDED_TINAI = frozenset({"unknown"})
+
 # --------------------------------------------------------------------------- #
 # இன்பம் (inbam) tunables — lenient by design; this gate flags, it does not
 # rewrite. Calque detection is the flagged LLM-judge stage from the plan, not
@@ -165,6 +170,24 @@ def aram_gate(
     )
 
 
+def _cited_tinais(answer: PulavarAnswer) -> set[str]:
+    """Tiṇai values carried by the answer's valid citations, normalised.
+
+    Read from the verified source metadata, never from the answer text: the
+    corpus is the authority on which tiṇai (if any) a poem belongs to. A
+    non-string value is never coerced: it normalises to the blank string, which
+    cannot match the ``unknown`` sentinel, so a malformed record can never earn
+    the not-applicable exemption.
+    """
+    tinais: set[str] = set()
+    for citation in answer.citations:
+        if not citation.is_valid or citation.source is None:
+            continue
+        value = getattr(citation.source, "tinai", None)
+        tinais.add(value.strip().lower() if isinstance(value, str) else "")
+    return tinais
+
+
 def porul_gate(answer: PulavarAnswer) -> GateResult:
     """பொருள் gate — does the answer carry the three-fold subject matter?
 
@@ -172,6 +195,13 @@ def porul_gate(answer: PulavarAnswer) -> GateResult:
     gate checks that all three elements are present and each carries a source.
     An abstention is already the safe outcome; a greeting or other non-factual
     reply with no citations has nothing to substantiate and passes.
+
+    When every cited poem's tiṇai is the corpus' ``unknown`` sentinel, mupporul
+    cannot be derived and is **not applicable** rather than missing: the gate
+    passes with ``status: thinai_not_recorded`` instead of failing a correct,
+    cited answer. That is a data gap, not an answer defect, and it is never a
+    licence to assert a tiṇai — அறம் still rejects a claim the cited text does
+    not support, and this gate cannot invent the missing classification.
     """
     checks: list[tuple[str, bool]] = []
     evidence: dict[str, object] = {}
@@ -195,6 +225,25 @@ def porul_gate(answer: PulavarAnswer) -> GateResult:
         )
 
     mupporul = answer.mupporul
+    cited_tinais = _cited_tinais(answer)
+    thinai_not_recorded = bool(cited_tinais) and cited_tinais <= _UNRECORDED_TINAI
+
+    if mupporul is None and thinai_not_recorded:
+        evidence["status"] = "thinai_not_recorded"
+        evidence["tinai"] = None
+        evidence["tinais"] = sorted(cited_tinais)
+        evidence["checks"] = {
+            "thinai_not_recorded": True,
+            "citations_present": bool(answer.citations),
+        }
+        return GateResult(
+            gate=MuppalGate.PORUL,
+            passed=True,
+            score=1.0,
+            reasons=(),
+            evidence=evidence,
+        )
+
     checks.append(("mupporul_present", mupporul is not None))
     if mupporul is None:
         evidence["status"] = "missing_mupporul"

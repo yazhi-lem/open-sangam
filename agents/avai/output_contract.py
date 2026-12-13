@@ -105,6 +105,12 @@ def attach_mupporul(answer: PulavarAnswer) -> PulavarAnswer:
     The validator already verified the citation against the corpus; its
     ``source.tinai`` is therefore the authoritative key into the Track C data.
     Multiple tiṇais in one answer are left unresolved rather than guessing.
+
+    A poem whose tiṇai the corpus does not record (``unknown``) yields no
+    mupporul here, and that is correct: nothing may be invented. ``porul_gate``
+    then reports ``thinai_not_recorded`` as *not applicable* instead of failing
+    the answer, and அறம் still rejects any tiṇai the cited text does not
+    support.
     """
     if answer.is_abstained or answer.mupporul is not None:
         return answer

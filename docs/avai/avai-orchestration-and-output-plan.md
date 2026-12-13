@@ -160,6 +160,20 @@ verify, no abstention fired, and the text is Grantha-free.
 **D3. பொருள் gate.** Verify `Mupporul` is present, all three elements non-empty, and
 each carries at least one verified citation. Reads C1 data; cannot ship before it.
 
+Mupporul is required when the cited poem's tiṇai is recorded. When the corpus
+records no tiṇai for every cited poem (the `unknown` sentinel — 398 of 400
+Purananooru records), no mupporul is derivable, so the gate reports
+`status: thinai_not_recorded` and passes as *not applicable* rather than
+inventing one; the answer is still delivered, and the absence is visible in the
+harness evidence. That exemption is not a licence to classify: a claim that
+explicitly asserts a tiṇai for a poem whose tiṇai is unrecorded is rejected by
+the citation validator (the existing `insufficient_evidence` abstention), even
+when the poem's own text mentions the landscape word, when another citation in
+the same claim names a poem of that tiṇai, or when the classification is phrased
+as a question. A tiṇai word appearing in
+a poem is not evidence of its classification, and no tiṇai is ever inferred from
+the text or from corpus metadata that is absent.
+
 **D4. இன்பம் gate.** Start deterministic: Tamil-ratio, no calque patterns, sentence
 length, no repeated n-grams. Optional second stage: a cheap LLM judge on register
 and readability, kept behind a flag so the harness never becomes a second
