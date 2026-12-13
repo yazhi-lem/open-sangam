@@ -1,0 +1,40 @@
+# அவை — native review index
+
+**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184) · **Verified: 2026-12-11 against `2c8c9ade`**
+**Scope:** the one entry point for every Tamil surface in அவை that is waiting for a native-speaker sign-off.
+
+Nothing in this repository is signed. One named reviewer fills the field in each
+row; the row names the exact file to open, so there is no second worksheet to
+find. Code cannot sign any of them.
+
+| Surface | File the reviewer edits | Sign-off field | Owning issue | Opened by |
+|---|---|---|---|---|
+| App copy — 171 strings | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § Strings | `Reviewer:` / `Signed:` | #214 | valav-lem |
+| App surface — 46 strings (launcher, முப்பால் verdict, fallbacks, roster, page title) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings | same two fields | #214 | valav-lem |
+| Pure-Tamil lexicon — 63 loans, 6 allowed, **0 `reviewed`** | `data/knowledge/tani_tamil_lexicon.json` → `review`, per-entry `reviewed` | `reviewer`, `signed_off` | #156 (B4) | PREETHI2107 |
+| Gate reason strings — 23 (5 அறம் · 10 பொருள் · 3 இன்பம் templates, 5 status names) | `agents/avai/reasons_ta.py` | sign-off record in the PR that flips them | #156 | PREETHI2107 |
+| Canonical collection totals — 4 works (kurunthokai 401 · natrinai 400 · ainkurunooru 500 · purananooru 400) cited from documented editions, `reviewStatus: source_recorded`, no reviewer yet — lands with #219, merge it first | `data/knowledge/collection_facts.json` | `countSource`, `reviewStatus`, `reviewer` / `reviewedOn` | #197 | parottaaah |
+| முப்பொருள் values + sutra citations — 53 `source_reviewed: false` | `data/knowledge/conventions.json`, [`mupporul-review-packet.md`](mupporul-review-packet.md) | `source_reviewed` | #155 (closed; review outstanding) | PREETHI2107 |
+| mullaippattu edition — 4 records differ | `data/texts/mullaippattu/` plus a written ruling in [`../data/pipeline-scripts.md`](../data/pipeline-scripts.md) | the ruling itself | #187 | PREETHI2107 |
+| Model answers — 100-answer citation sample | not a file: the review table lives on the issue | cited-answer rate per answer | #200 | valav-lem |
+
+## What the gates do today
+
+- **Site:** `.github/workflows/deploy-cloudflare-pages.yml` holds
+  `VITE_ENABLE_AVAI: 'false'` while `TAMIL_REVIEW.md` has no `Reviewer`.
+- **Android:** `mobile/scripts/avaiReviewGate.mjs` reads those same two fields
+  and builds the APK with அவை off. It cannot be forced on by an environment
+  variable, and it does not read a second sign-off file.
+- **Tests that hold the line:**
+  `frontend/src/data/avaiTamilReview.test.js` (every Tamil literal is listed;
+  the site stays gated while unsigned) and
+  `mobile/scripts/avaiReviewGate.test.mjs` (the APK gate itself).
+
+## Order that unblocks the most
+
+1. **#197 + முப்பொருள் + #187** — data first: these change what an answer is
+   allowed to say, not how the app draws it.
+2. **#156 B4 + the reason templates** — one PR, per-entry `reviewed: true`.
+3. **#214 app copy** — fill `Reviewer:`/`Signed:` in `TAMIL_REVIEW.md`, then
+   flip the site flag **and** the APK gate in that same PR, so there is one
+   revert point.

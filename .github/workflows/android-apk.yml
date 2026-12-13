@@ -1,9 +1,11 @@
 name: Android APK (Avai)
 
-# Builds the அவை Android app: frontend/ with the Avai switch on, wrapped by
-# Capacitor (mobile/), opening straight at /avai. Uploads a debug APK as a
-# run artifact. Builds a signed release APK too when the keystore secrets
-# exist (see mobile/README.md). Nothing here deploys the site.
+# Builds the அவை Android app: frontend/ wrapped by Capacitor (mobile/), opening
+# straight at /avai. Whether அவை is switched on is decided by
+# mobile/scripts/avaiReviewGate.mjs from the native sign-off in
+# docs/avai/TAMIL_REVIEW.md — an unsigned tree builds a shell without the app.
+# Uploads a debug APK as a run artifact. Builds a signed release APK too when
+# the keystore secrets exist (see mobile/README.md). Nothing here deploys the site.
 #
 # Secrets (repository settings → Secrets and variables → Actions):
 #   VITE_AVAI_API_URL          the deployed Avai API; without it the APK runs
@@ -76,7 +78,15 @@ jobs:
           npm ci --prefix frontend
           npm ci --prefix mobile
 
-      - name: Build the web app with Avai on
+      # The gate must be green before a build may rely on it: a control whose
+      # test never runs is an assertion, not a control (#214).
+      - name: Test the Tamil review gate
+        working-directory: mobile
+        run: npm test
+
+      # Whether அவை is switched on is decided by mobile/scripts/avaiReviewGate.mjs
+      # from the native sign-off in docs/avai/TAMIL_REVIEW.md, not here.
+      - name: Build the web app (Avai follows the Tamil sign-off)
         working-directory: mobile
         env:
           VITE_AVAI_API_URL: ${{ inputs.api_url || secrets.VITE_AVAI_API_URL }}
