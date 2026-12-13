@@ -270,12 +270,17 @@ def test_a_real_verse_mentioning_absence_is_not_a_placeholder():
 @pytest.mark.parametrize(
     "value",
     [
+        # sangathamizh spelling, with the பாடல் prefix (in use: 4 corpus records).
         "பாடல் கிடைக்கவில்லை",
         "பாடல் கிடைக்கவில்லை!",
         "  பாடல் கிடைக்கவில்லை.  ",
         "பாடல் கிடைத்தில",
         "பாடல் கிடைக்காத பாடல்",
         "பாடல் கிடைக்காது",
+        # The cited editions' own spelling, without the prefix (#219 audit).
+        "கிடைக்காத பாடல்",  # pmuni0028, ainkurunooru 129-130
+        "கிடைத்தில",  # pmuni0057, purananooru 267-268
+        " கிடைத்தில ",
     ],
 )
 def test_placeholder_phrasings_are_recognised(value):
@@ -284,10 +289,34 @@ def test_placeholder_phrasings_are_recognised(value):
 
 @pytest.mark.parametrize(
     "value",
-    [None, "", "செங்களம் படக் கொன்ற அவுணர்த் தேய்த்த\n- திப்புத் தோளார்."],
+    [
+        None,
+        "",
+        "செங்களம் படக் கொன்ற அவுணர்த் தேய்த்த\n- திப்புத் தோளார்.",
+        # A real verse may *contain* the words; only the whole field counts.
+        "கிடைக்கவில்லை எனக் கூறி வருந்தும் தலைவி",
+        # A lost-poem sentence with a further clause is a new phrasing, not this
+        # one: it must be added deliberately rather than silently swept in.
+        "பாடல் கிடைக்கவில்லை எனினும் உரை கிடைக்கும்",
+    ],
 )
 def test_filled_or_empty_text_is_not_a_placeholder(value):
     assert not collection_mod._is_placeholder({"sangamTamil": value})
+
+
+@pytest.mark.parametrize("value", [None, [], {"text": "பாடல் கிடைக்கவில்லை"}, 7])
+def test_a_non_string_verse_field_is_never_a_placeholder(value):
+    """Missing or malformed text is a record defect, not a lost poem."""
+    assert not collection_mod._is_placeholder({"sangamTamil": value})
+
+
+@pytest.mark.parametrize("work", TARGETS)
+def test_placeholder_matching_is_independent_of_the_padal_prefix(work):
+    """Both source spellings classify, so re-ingesting from either cannot inflate
+    ``heldTexts`` by silently counting a lost poem as held (audit finding 1)."""
+    record = collection_mod._RECORDS_BY_WORK[work][0]
+    for spelling in ("பாடல் கிடைக்கவில்லை", "கிடைக்கவில்லை", "கிடைத்தில", "பாடல் கிடைத்தில"):
+        assert collection_mod._is_placeholder({**record, "sangamTamil": spelling}), spelling
 
 
 # --------------------------------------------------------------------------- #
@@ -664,9 +693,12 @@ def test_boundaries_are_unknown_until_an_explicit_review_exists(work):
     assert numbering["reviewedRange"] is None
 
 
-def _set_editorial(monkeypatch, entry):
+def _set_editorial(monkeypatch, entry, work: str = "kurunthokai", schema_version: int = 2):
+    """Install a one-entry editorial file, with the schema the tool implements."""
     monkeypatch.setattr(
-        collection_mod, "_EDITORIAL", {"works": {"kurunthokai": entry}}
+        collection_mod,
+        "_EDITORIAL",
+        {"schemaVersion": schema_version, "works": {work: entry}},
     )
 
 
@@ -1038,11 +1070,45 @@ def test_placeholder_works_hold_fewer_poems_than_the_canon(work):
     assert profile["canonical"]["note"], work
 
 
+@pytest.mark.parametrize("work", ["ainkurunooru", "purananooru"])
+def test_records_delta_hides_a_gap_that_texts_delta_shows(work):
+    """A placeholder keeps its record, so ``recordsDelta`` cannot see the gap.
+
+    The audit's finding 6: 500 - 500 = 0 reads as "nothing is missing" next to
+    two absent poems. ``textsDelta`` is the number to quote.
+    """
+    profile = get_collection_profile(work)
+    canonical = profile["canonical"]
+    assert canonical["recordsDelta"] == 0
+    assert canonical["textsDelta"] == len(profile["placeholderNumbers"]) == 2
+    assert canonical["delta"] == canonical["recordsDelta"], "delta stays the records alias"
+    assert canonical["explained"] is True
+
+
+def test_a_real_gap_is_reported_by_both_deltas():
+    canonical = get_collection_profile("kurunthokai")["canonical"]
+    assert canonical["recordsDelta"] == 1
+    assert canonical["textsDelta"] == 1
+
+
+def test_a_fragment_counts_as_held_text_but_not_as_complete():
+    """Natrinai 385 survives only up to its lost half and is still held.
+
+    So ``heldTexts`` means "text in full or in part" (audit finding 4), and the
+    profile must not be read as a count of complete poems.
+    """
+    profile = get_collection_profile("natrinai")
+    verse = get_verse("natrinai_385")
+    assert verse["sangamTamil"].rstrip().endswith("ஆசிரியர் அறியப்படவில்லை.")
+    assert 385 not in profile["placeholderNumbers"]
+    assert profile["heldTexts"] == profile["corpusCount"] == 400
+
+
 def test_placeholder_records_require_a_note_even_when_counts_match(monkeypatch):
-    monkeypatch.setattr(
-        collection_mod,
-        "_EDITORIAL",
-        {"works": {"ainkurunooru": _signed_entry(canonicalCount=500, divergenceNote=None)}},
+    _set_editorial(
+        monkeypatch,
+        _signed_entry(canonicalCount=500, divergenceNote=None),
+        work="ainkurunooru",
     )
     profile = get_collection_profile("ainkurunooru")
     assert profile["canonical"]["delta"] == 0
@@ -1062,6 +1128,260 @@ def test_a_stale_or_unknown_declared_status_is_flagged(monkeypatch):
     _set_editorial(monkeypatch, _signed_entry(reviewStatus="approved"))
     profile = get_collection_profile("kurunthokai")
     assert _editorial_check(profile)["reason"] == "unknown_review_status"
+
+
+def test_a_missing_declared_status_is_missing_not_unknown(monkeypatch):
+    """Absent and invalid are different defects and must read differently."""
+    entry = _signed_entry()
+    entry.pop("reviewStatus")
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+    assert profile["reviewStatus"] == "reviewed"
+    assert profile["review"]["declaredStatus"] is None
+    assert "review_status_missing" in profile["review"]["blockers"]
+    assert _editorial_check(profile)["reason"] == "review_status_missing"
+
+
+def test_a_bare_source_url_is_an_incomplete_pair(monkeypatch):
+    """A link with nothing linked to it is half a fact, not a curated one."""
+    _set_editorial(monkeypatch, {"countSourceUrl": "https://example.org/e"})
+    profile = get_collection_profile("kurunthokai")
+    assert profile["reviewStatus"] == "unreviewed"
+    assert _editorial_check(profile)["reason"] == "incomplete_editorial_pair"
+    assert profile["consistency"]["consistent"] is False
+
+
+def test_a_signoff_needs_three_fields_updated_together(monkeypatch):
+    """Audit finding 2: filling ``reviewer`` and ``reviewedOn`` is not enough.
+
+    The declared status must move with them, or the entry says two things at
+    once. Reporting that is the contract, not an accident of ordering.
+    """
+    _set_editorial(monkeypatch, _signed_entry(reviewStatus="source_recorded"))
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["signed"] is True  # the evidence is complete
+    assert profile["reviewStatus"] == "reviewed"  # derivation follows the evidence
+    assert profile["review"]["declaredStatus"] == "source_recorded"
+    assert "review_status_stale" in profile["review"]["blockers"]
+    assert _editorial_check(profile)["reason"] == "review_status_stale"
+    assert profile["consistency"]["consistent"] is False
+
+
+def test_the_complete_three_field_signoff_is_the_clean_one(monkeypatch):
+    _set_editorial(monkeypatch, _signed_entry(reviewedNumberRange={"min": 1, "max": 401}))
+    profile = get_collection_profile("kurunthokai")
+    assert profile["reviewStatus"] == "reviewed"
+    assert profile["review"]["blockers"] == []
+    assert profile["review"]["signoffFields"] == ["reviewer", "reviewedOn", "reviewStatus"]
+    assert profile["consistency"]["consistent"] is True
+    assert profile["numbering"]["boundaryCheck"] == "verified"
+
+
+def test_the_facts_file_names_the_same_signoff_fields_and_status_vocabulary():
+    """The documented contract and the tool may not drift apart (audit finding 7)."""
+    facts = json.loads(collection_mod.FACTS_FILE.read_text(encoding="utf-8"))
+    policy = facts["reviewPolicy"]
+    assert tuple(policy["signoffFields"]) == collection_mod._SIGNOFF_FIELDS
+    assert policy["reviewedOnFormat"] == "YYYY-MM-DD"
+    assert set(policy["statuses"]) == set(collection_mod._REVIEW_STATUSES)
+    assert facts["schemaVersion"] == collection_mod._EDITORIAL_SCHEMA_VERSION
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "TBD",
+        "11/12/2026",
+        "2026-1-1",
+        "20261212",
+        "2026-02-30",
+        "2026-13-01",
+        "2026-12-32",
+        "2026-12-11T00:00:00",
+        "soon",
+    ],
+)
+def test_an_impossible_review_date_is_not_a_signoff(monkeypatch, value):
+    """Audit finding 3: a non-date must not close the review gate."""
+    entry = _signed_entry(
+        reviewedOn=value, reviewedNumberRange={"min": 1, "max": 401}
+    )
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["signed"] is False
+    assert profile["review"]["reviewedOnValid"] is False
+    assert profile["review"]["reviewedOn"] == value.strip()
+    assert "reviewed_on_invalid" in profile["review"]["blockers"]
+    assert "reviewed_on_missing" not in profile["review"]["blockers"]
+    assert profile["reviewStatus"] == "source_recorded"
+    assert _editorial_check(profile)["reason"] == "reviewed_on_invalid"
+    assert profile["numbering"]["reviewedRange"] is None
+    assert profile["numbering"]["boundaryCheck"] == "unknown"
+
+
+@pytest.mark.parametrize("value", ["2026-12-11", " 2026-12-11 ", "2024-02-29"])
+def test_a_real_calendar_date_is_a_signoff(monkeypatch, value):
+    _set_editorial(monkeypatch, _signed_entry(reviewedOn=value))
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["signed"] is True
+    assert profile["review"]["reviewedOnValid"] is True
+    assert profile["reviewStatus"] == "reviewed"
+
+
+def test_a_leap_day_is_only_a_date_in_a_leap_year():
+    assert collection_mod._parse_review_date("2024-02-29") == "2024-02-29"
+    assert collection_mod._parse_review_date("2026-02-29") is None
+    assert collection_mod._parse_review_date("2025-02-29") is None
+
+
+def test_an_unsupported_schema_version_is_a_discrepancy_not_a_guess(monkeypatch):
+    _set_editorial(monkeypatch, _signed_entry(), schema_version=3)
+    profile = get_collection_profile("kurunthokai")
+    assert _editorial_check(profile)["reason"] == "unsupported_schema_version"
+    assert "unsupported_schema_version" in profile["review"]["blockers"]
+    assert profile["consistency"]["consistent"] is False
+
+
+def test_the_canonical_total_does_not_move_when_the_corpus_does(monkeypatch):
+    """Stronger than "not copied": shrink the corpus, the cited total must hold."""
+    baseline = get_collection_profile("ainkurunooru")
+    records = collection_mod._RECORDS_BY_WORK["ainkurunooru"]
+    monkeypatch.setitem(
+        collection_mod._RECORDS_BY_WORK,
+        "ainkurunooru",
+        [record for record in records if record.get("number") != 1],
+    )
+    shrunk = get_collection_profile("ainkurunooru")
+    assert shrunk["corpusCount"] == baseline["corpusCount"] - 1
+    assert shrunk["heldTexts"] == baseline["heldTexts"] - 1
+    assert shrunk["canonicalCount"] == baseline["canonicalCount"] == 500
+    assert shrunk["canonical"]["textsDelta"] == 3
+
+
+# --------------------------------------------------------------------------- #
+# Hand-edited metadata: malformed types and whitespace are never evidence
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    "value", [7, 20261211, ["Named native reviewer"], {"name": "Named native reviewer"}]
+)
+def test_a_wrongly_typed_reviewer_is_flagged_not_crashed(monkeypatch, value):
+    """Audit D1: a non-string reviewer must not take the tool down.
+
+    It is present but unreadable, so it gets its own blocker rather than reading
+    as "no reviewer yet" — and ``signed`` stays false either way.
+    """
+    _set_editorial(monkeypatch, _signed_entry(reviewer=value))
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["reviewer"] is None
+    assert profile["review"]["signed"] is False
+    assert "reviewer_invalid" in profile["review"]["blockers"]
+    assert "reviewer_missing" not in profile["review"]["blockers"]
+    assert profile["reviewStatus"] == "source_recorded"
+
+
+@pytest.mark.parametrize(
+    "value", [7, 20261211, ["2026-12-11"], {"date": "2026-12-11"}]
+)
+def test_a_wrongly_typed_review_date_is_flagged_not_crashed(monkeypatch, value):
+    """Audit D1: a non-string date is a defect, not a pending signature."""
+    entry = _signed_entry(reviewedOn=value, reviewedNumberRange={"min": 1, "max": 401})
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["reviewedOn"] == value  # echoed so the defect is visible
+    assert profile["review"]["reviewedOnValid"] is False
+    assert profile["review"]["signed"] is False
+    assert "reviewed_on_invalid" in profile["review"]["blockers"]
+    assert "reviewed_on_missing" not in profile["review"]["blockers"]
+    assert profile["numbering"]["reviewedRange"] is None
+
+
+def test_a_whitespace_only_count_source_does_not_document_a_total(monkeypatch):
+    """Audit D2: one space is not a "documented edition"."""
+    _set_editorial(monkeypatch, _signed_entry(countSource="   "))
+    profile = get_collection_profile("kurunthokai")
+    assert profile["canonical"]["source"] is None
+    assert "count_source_missing" in profile["review"]["blockers"]
+    assert _editorial_check(profile)["reason"] == "incomplete_editorial_pair"
+
+
+def test_a_whitespace_only_source_url_is_not_a_link(monkeypatch):
+    """Audit D2: one space is not the link that makes a total checkable."""
+    _set_editorial(monkeypatch, _signed_entry(countSourceUrl="   "))
+    profile = get_collection_profile("kurunthokai")
+    assert profile["canonical"]["sourceUrl"] is None
+    assert "count_source_url_missing" in profile["review"]["blockers"]
+    assert _editorial_check(profile)["reason"] == "count_source_url_missing"
+
+
+def test_a_whitespace_only_note_does_not_explain_a_real_gap(monkeypatch):
+    """Audit D2: the #197 gap gate cannot be satisfied by typing a space."""
+    entry = _signed_entry(divergenceNote="   ", reviewStatus="source_recorded")
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+    assert profile["canonical"]["recordsDelta"] == 1
+    assert profile["canonical"]["note"] is None
+    assert profile["canonical"]["explained"] is False
+    assert "divergence_unexplained" in profile["review"]["blockers"]
+    assert _editorial_check(profile)["reason"] == "divergence_unexplained"
+
+
+def test_a_whitespace_only_note_does_not_explain_placeholder_records(monkeypatch):
+    """The same gate applies where the record count matches and the text does not."""
+    entry = _signed_entry(canonicalCount=500, divergenceNote="   ", reviewStatus="source_recorded")
+    _set_editorial(monkeypatch, entry, work="ainkurunooru")
+    profile = get_collection_profile("ainkurunooru")
+    assert profile["canonical"]["textsDelta"] == 2
+    assert profile["canonical"]["explained"] is False
+    assert _editorial_check(profile)["reason"] == "divergence_unexplained"
+
+
+@pytest.mark.parametrize("declared", ["unreviewed", "reviewed"], ids=["unreviewed", "reviewed"])
+def test_a_signed_range_without_a_canonical_total_is_not_verified(monkeypatch, declared):
+    """Audit D4: a signature over an entry with no total documents nothing.
+
+    The signature is well formed, but a range is only verified on an entry the
+    tool reports as ``reviewed`` — which requires a cited, linked total.
+    """
+    entry = {
+        "reviewer": "Named native reviewer",
+        "reviewedOn": "2026-12-11",
+        "reviewStatus": declared,
+        "reviewedNumberRange": {"min": 1, "max": 401},
+    }
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+    assert profile["review"]["signed"] is True
+    assert profile["reviewStatus"] == "unreviewed"
+    assert "canonical_count_missing" in profile["review"]["blockers"]
+    assert profile["numbering"]["reviewedRange"] is None
+    assert profile["numbering"]["boundaryCheck"] == "unknown"
+
+
+def test_reviewed_is_documentary_evidence_not_a_consistency_verdict(monkeypatch):
+    """F3: ``reviewed`` may coexist with ``consistent: false``.
+
+    The two signals answer different questions and must stay separate: a
+    complete, signed entry is ``reviewed`` even when a count gap is unexplained,
+    because the gap is a corpus/data problem, not a missing signature. Pinning
+    this stops a future "derive status from consistency" change from silently
+    altering what ``reviewed`` means for every consumer.
+    """
+    entry = _signed_entry(divergenceNote=None, reviewedNumberRange={"min": 1, "max": 401})
+    _set_editorial(monkeypatch, entry)
+    profile = get_collection_profile("kurunthokai")
+
+    # Documentary evidence and sign-off are complete...
+    assert profile["reviewStatus"] == "reviewed"
+    assert profile["review"]["signed"] is True
+    assert profile["review"]["blockers"] == ["divergence_unexplained"]
+
+    # ...while corpus agreement is a separate, failing signal.
+    assert profile["canonical"]["explained"] is False
+    assert profile["consistency"]["consistent"] is False
+    assert _editorial_check(profile)["reason"] == "divergence_unexplained"
+    assert _editorial_check(profile)["status"] == "discrepancy"
 
 
 @pytest.mark.parametrize("work", TARGETS)

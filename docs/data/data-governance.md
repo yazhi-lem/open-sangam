@@ -69,28 +69,86 @@ declare a sign-off it has not received:
 |---|---|
 | `not_curated` | No entry for the work. |
 | `unreviewed` | An entry exists but records no total and no source. |
-| `source_recorded` | `canonicalCount`, `countSource` and `countSourceUrl` recorded from a documented edition, with any divergence from `corpusCount` explained; no named reviewer yet. |
-| `reviewed` | The above plus `reviewer` and `reviewedOn`. |
+| `source_recorded` | `canonicalCount`, `countSource` and `countSourceUrl` recorded from a documented edition, with any divergence from the held corpus (`corpusCount`/`heldTexts`) explained; no complete, valid sign-off yet. |
+| `reviewed` | Evidence complete: the `source_recorded` fields plus `reviewer` and a real `reviewedOn` date. A clean entry also declares exactly this status; see below. |
 
 The tooling enforces these rules:
 
 - `canonicalCount` is non-null only where `countSource` names a documented
-  edition and `countSourceUrl` links to it. A total without a document, or a
-  document without a total, is a consistency discrepancy.
+  edition and `countSourceUrl` links to it. A total without a document, a
+  document without a total and a `countSourceUrl` with nothing linked to it are
+  consistency discrepancies.
 - A record is not a poem. Some source pages print `பாடல் கிடைக்கவில்லை` where a
   verse was lost, and that placeholder is stored verbatim to keep the numbering
-  honest. `corpusCount` counts records; `heldTexts` counts actual verses; the
-  difference is listed in `placeholderNumbers`. Reporting `corpusCount` as
-  "poems we hold" overstates the corpus.
-- When `canonicalCount` differs from `corpusCount`, or when placeholder records
-  exist, `divergenceNote` must explain the difference. Kurunthokai is the live
-  real-gap case: canonical 401, 400 held, verse 320 missing from the corpus
-  source. Ainkurunooru and Purananuru are the placeholder cases: 500/400
-  records, 498/398 texts.
-- A declared `reviewStatus` that disagrees with the derived one is reported as a
-  stale declaration, and a reviewed verse range is trusted only when a named
-  reviewer and date are present.
+  honest. `corpusCount` counts records; `heldTexts` counts records that carry
+  verse text **in full or in part**; the difference is listed in
+  `placeholderNumbers`. Reporting `corpusCount` as "poems we hold" overstates the
+  corpus, and reporting `heldTexts` as "complete poems" overstates completeness:
+  natrinai 385 survives only up to its lost second half and still counts as
+  held. `poetIndex.coverage` is counted over records, placeholders included, so
+  it can exceed `heldTexts`; quote `heldTexts` when the question is poems.
+- The placeholders are matched whole-field and prefix-insensitively, because the
+  two sources spell the sentence differently: sangathamizh writes
+  `பாடல் கிடைக்கவில்லை`, while the cited editions print `கிடைக்காத பாடல்`
+  (pmuni0028) and `கிடைத்தில` (pmuni0057). `கிடைத்தில` is the e-text's own
+  spelling, not standard Tamil; it is quoted verbatim, not corrected here.
+- A gap is reported two ways. `canonical.recordsDelta` is
+  `canonicalCount - corpusCount`; `canonical.textsDelta` is
+  `canonicalCount - heldTexts`. The second is the number to quote as "poems we
+  lack", because a lost verse that keeps a record still shows `recordsDelta: 0`
+  — as it does for ainkurunooru and purananooru here.
+- When either delta is non-zero, or when placeholder records exist,
+  `divergenceNote` must explain the difference. Kurunthokai is the live real-gap
+  case: 400 held against 401 numbered, verse 320 missing from the corpus source.
+  Ainkurunooru and Purananuru are the placeholder cases: 500/400 records,
+  498/398 held texts.
+- A contested total is recorded as the cited edition's figure and named as
+  contested, never as settled fact. Kurunthokai is the live case: the cited
+  e-text numbers the work to 401, the traditional colophon count is 400, and
+  some editors treat the 401st poem as a later addition. Recording 401 asserts
+  what the edition numbers, not that the canon is 401.
+- An entry that declares a `schemaVersion` this tool does not implement is
+  reported as `unsupported_schema_version` rather than parsed on a guess, and a
+  declared `reviewStatus` that disagrees with the derived one is reported as a
+  stale declaration.
 
 Recording a documented total is not a sign-off. A total moves to `reviewed` only
 when a named native reviewer signs it in the native-review PR for the owning
 issue (#197).
+
+The status the profile reports is **derived from the evidence, not read from the
+declaration**: a documented total with a named reviewer and a real date is
+reported `reviewed` even if the entry declares something else, and that
+contradiction is reported as `review_status_stale` (a missing declaration as
+`review_status_missing`, an unreadable date as `reviewed_on_invalid`) and makes
+the profile inconsistent. A **clean** sign-off is therefore **three fields
+updated together** — `reviewer`, `reviewedOn` and the matching `reviewStatus` —
+which is why `signoffFields` in `collection_facts.json` lists all three. Filling
+the name and date but leaving `reviewStatus` at `source_recorded` is reported as
+`review_status_stale`, exactly as a status declared ahead of the evidence is.
+
+### `reviewStatus` is not a consistency verdict
+
+`reviewStatus` and `consistency` answer different questions and are independent
+signals:
+
+- `reviewStatus` (with the `review` block) reports whether the **documentary
+evidence is complete and signed**: a canonical total, the edition it comes from,
+the link to it, a named reviewer and a real review date.
+- `consistency` reports whether the **held corpus agrees** with that documented
+information: record counts against the artefacts, numbering boundaries, and
+whether any divergence is explained.
+
+A `reviewed` entry can therefore report `consistent: false` with reason
+`divergence_unexplained` — for example when a signed total diverges from the
+held corpus and no note names the missing verse. Consumers must not read
+`reviewed` as proof that corpus data is consistent: report a total as signed and
+citable only after checking `consistency` and `canonical.explained` as well.
+
+`reviewedOn` must be a real `YYYY-MM-DD` calendar date: a placeholder such as
+`TBD`, a locale format such as `11/12/2026`, an impossible date such as
+`2026-02-30`, a timestamp and a value of the wrong type are reported as
+`reviewed_on_invalid` and never treated as a pending signature. Likewise, a
+reviewed verse range is trusted only on an entry the tool reports as `reviewed`:
+documented (total, edition and link) **and** signed, whatever the declaration
+says. A signature over an entry with no canonical total verifies no boundaries.
