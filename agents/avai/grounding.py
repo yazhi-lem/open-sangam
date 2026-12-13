@@ -17,31 +17,29 @@ import re
 from google.adk.plugins.base_plugin import BasePlugin
 from google.genai import types
 
-from .tools.corpus import get_verse
+from .poem_names import REFERENCE_REFUSED, TAMIL_WORK_ALIASES, resolve_reference
+from .tools.corpus import get_verse, get_verse_by_number
 
-POEM_NAMES = {
-    "குறுந்தொகை": "kurunthokai",
-    "புறநானூறு": "purananooru",
-    "நற்றிணை": "natrinai",
-    "அகநானூறு": "akananooru",
-    "கலித்தொகை": "kalithokai",
-    "பதிற்றுப்பத்து": "pathitrupathu",
-    "பரிபாடல்": "paripadal",
-    "ஐங்குறுநூறு": "ainkurunooru",
-    "மதுரைக்காஞ்சி": "maduraikanchi",
-    "முல்லைப்பாட்டு": "mullaippattu",
-    "நெடுநல்வாடை": "nedunalvadai",
-    "பட்டினப்பாலை": "pattinappalai",
-    "பொருநராற்றுப்படை": "porunaratrupadai",
-    "சிறுபாணாற்றுப்படை": "sirupanatrupadai",
-    "பெரும்பாணாற்றுப்படை": "perumpanatrupadai",
-    "திருமுருகாற்றுப்படை": "thirumurugatrupadai",
-    "குறிஞ்சிப்பாட்டு": "kurinjipattu",
-    "மலைபடுகடாம்": "malaipadukadam",
-}
+# Compatibility alias for the table this module used to own. Grounding now
+# resolves through ``poem_names``, so restating the table here would be exactly
+# the drift the refactor removed; this mapping is *derived* from the
+# authoritative ``TAMIL_WORK_ALIASES`` instead of duplicated, and keeps
+# ``from avai.grounding import POEM_NAMES`` working for a caller that still reads
+# it. Same 18 curated Sangam spellings, same order, Tamil name -> canonical id.
+POEM_NAMES = dict(TAMIL_WORK_ALIASES)
+
 
 _TAMIL_DIGITS = str.maketrans("௦௧௨௩௪௫௬௭௮௯", "0123456789")
-_LATIN_VERSE_RE = re.compile(r"\b([a-z][a-z0-9]+)_(\d{1,4})\b", re.I)
+# A canonical id is at most 28 characters ("thinaimalai-nurraimpathu_999");
+# ``fullmatch`` is only ever run on a run this long, so the scan stays linear.
+_MAX_ID_RUN = 40
+
+# Id-shaped runs: the characters a canonical id is written with. Splitting the
+# question into these leaves the pattern below bounded to one run, which is what
+# keeps it linear — matching it against the whole question backtracks
+# quadratically on a long hyphenated run (60 KB of "ab-ab-…" used to take ~15 s).
+_ID_RUN_RE = re.compile(r"[A-Za-z0-9_-]+")
+_LATIN_VERSE_RE = re.compile(r"([a-z][a-z0-9]*(?:-[a-z0-9]+)*)_(\d{1,4})", re.I)
 _TAMIL_SCRIPT_RE = re.compile(r"[\u0B80-\u0BFF]")
 
 
@@ -50,17 +48,48 @@ def _normalise_digits(text: str) -> str:
 
 
 def extract_verse_id(text: str) -> str | None:
-    """Return a canonical verse id from a Tamil or English query, if present."""
-    normalized = _normalise_digits(text or "")
-    match = _LATIN_VERSE_RE.search(normalized)
-    if match:
-        return f"{match.group(1).lower()}_{int(match.group(2))}"
+    """Return a canonical verse id from a Tamil or English query, if present.
 
-    for tamil_name, poem_id in POEM_NAMES.items():
-        match = re.search(re.escape(tamil_name) + r"\s*[_\-–—]?\s*(\d{1,4})", normalized)
-        if match:
-            return f"{poem_id}_{int(match.group(1))}"
-    return None
+    Returns the *actual stored* verse id, or ``None`` when no such record
+    exists — never a reconstructed ``<work>_<number>`` string. Canonical ids and
+    natural-language references are both resolved through the corpus index, so
+    Tamil, romanised, hyphenated and collection names use one policy.
+
+    Both readings of the text are always consulted, and every distinct verse they
+    name is collected: a question that cites two distinct verses gets no hint
+    (one verse would be picked arbitrarily), whether it cites them as ids, as
+    names, or one of each — "kurunthokai_100 and புறநானூறு 1" is two verses, so it
+    gets no hint. The same verse cited twice still resolves, and a token that
+    names no record is ignored, so "see version_2, poem kurunthokai_100" still
+    resolves the poem. ``poem_names.resolve_reference`` is tri-state, so an
+    explicitly refused reading (an alias that means two works) is distinguishable
+    from a text that names nothing: the refused one injects no hint at all.
+    """
+    normalized = _normalise_digits(text or "")
+    resolved = set()
+    for run in _ID_RUN_RE.findall(normalized):
+        match = _LATIN_VERSE_RE.fullmatch(run) if len(run) <= _MAX_ID_RUN else None
+        if match is None:
+            continue
+        verse = get_verse_by_number(match.group(1).lower(), int(match.group(2)))
+        if "error" not in verse:
+            resolved.add(verse["id"])
+
+    natural = resolve_reference(text)
+    if natural.state == REFERENCE_REFUSED and not natural.references:
+        # The text names a spelling known to mean more than one work, so no
+        # candidate is trustworthy and no hint is injected.
+        return None
+    for reference in natural.references:
+        verse = get_verse_by_number(
+            reference.work_id, reference.number, reference.scheme
+        )
+        if "error" not in verse:
+            resolved.add(verse["id"])
+
+    if len(resolved) > 1:
+        return None
+    return next(iter(resolved)) if resolved else None
 
 
 def _evidence_hint(verse_id: str) -> str | None:
