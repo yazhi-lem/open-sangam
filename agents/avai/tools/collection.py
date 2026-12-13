@@ -10,8 +10,11 @@ apart:
   themselves are recomputed from that index on every call.
 * **Editorial facts** — a canonical literary total and its provenance — live
   only in ``data/knowledge/collection_facts.json``, a hand-owned file.
-  ``canonicalCount`` is ``null`` until an authorised reviewer supplies a
-  source; a corpus count is never presented as a canonical count.
+  ``canonicalCount`` is ``null`` until a documented edition supplies the total;
+  a corpus count is never presented as a canonical count. The file records the
+  evidence (edition, link, any divergence note, reviewer, date) and this module
+  derives the review status from it, so an entry cannot declare a sign-off it
+  has not received (see ``_editorial_state``).
 
 Generated artefacts (``manifest.json``, ``graph.json``, ``datapackage.json``)
 are read for cross-checking only. A disagreement with the derived count is
@@ -41,7 +44,9 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from typing import Optional
 
@@ -309,7 +314,69 @@ def _combined_state(work: str) -> dict:
     return state
 
 
+# Some source pages print a sentence where a verse was lost, and normalisation
+# stores it verbatim. A record like that exists but carries no poem: counting it
+# as held text would overstate the corpus by exactly the verses it is missing.
+# The whole ``sangamTamil`` field must match, so a real verse *line* that happens
+# to contain the words is never reclassified (kurunthokai 201 ends with a poet
+# line, not one of these sentences).
+#
+# The sentence is spelled differently in the two places text enters this corpus,
+# so matching on one spelling alone silently overcounts held poems:
+#
+# * sangathamizh.com (the scrape behind ``data/texts``) writes it with the
+#   ``பாடல்`` prefix — ``பாடல் கிடைக்கவில்லை``. In use: ainkurunooru 129-130 and
+#   purananooru 267-268, four records.
+# * the cited Project Madurai editions print it without that prefix:
+#   ``கிடைக்காத பாடல்`` (pmuni0028, verses 129-130) and ``கிடைத்தில``
+#   (pmuni0057, verse pair 267-268). ``கிடைத்தில`` is the e-text's own spelling,
+#   not standard Tamil; it is matched verbatim, not endorsed.
+#
+# Accepted forms are therefore stored without the ``பாடல்`` prefix and the prefix
+# is stripped before matching, so a corpus scraped from either source classifies.
+# ``கிடைக்காது`` was in the original vocabulary and is kept unchanged: dropping a
+# recognised spelling is a widening of behaviour nobody asked for. It occurs in
+# neither the corpus nor the cited editions today.
+_PLACEHOLDER_TEXTS = frozenset(
+    {
+        "கிடைக்கவில்லை",  # sangathamizh, prefix stripped (in use: 4 records)
+        "கிடைக்காத பாடல்",  # pmuni0028, verbatim (verses 129-130)
+        "கிடைத்தில",  # pmuni0057, verbatim (verses 267-268)
+        "கிடைக்காது",  # unused today; kept for corpus compatibility
+    }
+)
+_PLACEHOLDER_PREFIX = "பாடல் "
+
+
+def _is_placeholder(record: dict) -> bool:
+    """True when the record's whole verse text is a "poem not available" sentence.
+
+    Matching is on the whole field, after removing trailing sentence punctuation
+    and an optional leading ``பாடல்``, so the count does not depend on which
+    source spelling the scraper happened to store. A non-string field is never a
+    placeholder: missing text is reported as missing, not as a lost poem.
+    """
+    text = record.get("sangamTamil")
+    if not isinstance(text, str):
+        return False
+    text = text.strip().rstrip(".!").strip()
+    if text.startswith(_PLACEHOLDER_PREFIX):
+        text = text[len(_PLACEHOLDER_PREFIX) :].strip()
+    return text in _PLACEHOLDER_TEXTS
+
+
 def _corpus_facts(work: str) -> dict:
+    """Count what this repository holds, separating records from poems.
+
+    ``corpusCount`` is the number of records. ``heldTexts`` is how many of them
+    carry verse text **in full or in part**: a placeholder record keeps the
+    numbering honest while admitting the poem is absent, so the two counts
+    differ exactly where no text at all was held. A verse that survives only
+    halfway counts as held — natrinai 385 is stored up to its lost second half
+    and is still a held text — so ``heldTexts`` is not a count of *complete*
+    poems either. A caller that reports ``corpusCount`` as "poems we have"
+    overstates the corpus by ``len(placeholderNumbers)``.
+    """
     records = _RECORDS_BY_WORK.get(work, [])
     numbers = sorted(
         record["number"] for record in records if isinstance(record.get("number"), int)
@@ -320,9 +387,16 @@ def _corpus_facts(work: str) -> dict:
         if numbers
         else []
     )
+    placeholders = sorted(
+        record["number"]
+        for record in records
+        if isinstance(record.get("number"), int) and _is_placeholder(record)
+    )
     tinai_counts = Counter(record.get("tinai") or "unknown" for record in records)
     return {
         "corpusCount": len(records),
+        "heldTexts": len(records) - len(placeholders),
+        "placeholderNumbers": placeholders,
         "numberRange": {"min": numbers[0], "max": numbers[-1]} if numbers else None,
         "missingNumbers": missing,
         "tinaiCounts": {key: tinai_counts[key] for key in sorted(tinai_counts)},
@@ -338,30 +412,273 @@ _NUMBERING_SCHEMES = (
     ("section", ("sectionNumber",)),
 )
 
-# An editorial range is trusted only when the entry carries this exact review
-# status. Anything else, including ``unreviewed`` and ``pending_signoff``, leaves
-# the boundaries unverified.
-_REVIEWED_STATUS = "reviewed"
+# Editorial review states. ``reviewed`` is the only state in which a canonical
+# total counts as signed off, and it needs a named reviewer *and* a well-formed
+# ISO date, so the file cannot declare a sign-off it has not received. The status
+# is derived by ``_editorial_state`` and never read back from the file as
+# authority (#197). A sign-off is three fields — ``reviewer``, ``reviewedOn`` and
+# ``reviewStatus`` — because the declared status must agree with the evidence it
+# declares; see ``reviewPolicy.rules`` in the facts file.
+_REVIEW_STATUSES = ("not_curated", "unreviewed", "source_recorded", "reviewed")
+_SIGNOFF_FIELDS = ("reviewer", "reviewedOn", "reviewStatus")
+
+# The hand-owned file declares its own shape. An entry that claims a schema this
+# module does not implement is reported as a discrepancy rather than parsed on a
+# guess: a later version may move the same field names to a different place.
+_EDITORIAL_SCHEMA_VERSION = 2
+
+# ``reviewedOn`` is an audit date, so it is validated as one. ``date.fromisoformat``
+# alone is too permissive for this purpose (it accepts compact forms such as
+# ``20261211``), so the textual shape is pinned before the calendar check.
+_REVIEW_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def _reviewed_range(entry: dict, editorial_available: bool) -> Optional[dict]:
+def _parse_review_date(value: Optional[str]) -> Optional[str]:
+    """Return ``value`` when it is a real ``YYYY-MM-DD`` calendar date, else ``None``.
+
+    A placeholder such as ``"TBD"``, a locale format such as ``"11/12/2026"``, a
+    well-shaped but impossible date such as ``"2026-02-30"`` and a timestamp all
+    fail. The gate is an audit trail; a string nobody can check is not one.
+    """
+    if not value or not _REVIEW_DATE_RE.match(value):
+        return None
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return None
+
+
+def _clean_text(value) -> Optional[str]:
+    """Return a trimmed, non-empty string, or ``None`` when there is no text.
+
+    The curated file is hand-edited, so a value can arrive missing, whitespace
+    only, or with the wrong type (``20261211`` instead of ``"20261211"``). None
+    of those is content. A non-string is not coerced into text either: silently
+    stringifying an object would present malformed metadata as if it were read.
+    """
+    if not isinstance(value, str):
+        return None
+    return value.strip() or None
+
+
+def _is_malformed(value) -> bool:
+    """True when a field was written with a type the file format does not allow.
+
+    ``None`` and strings are judged by ``_clean_text``; anything else (a number,
+    a list, an object) is a data defect with its own blocker, so it stays visible
+    instead of reading as "not filled in yet".
+    """
+    return value is not None and not isinstance(value, str)
+
+
+def _editorial_state(work: str, corpus: dict) -> dict:
+    """Derive the editorial block and the review state for one work.
+
+    The curated file records *evidence*; this function decides what the evidence
+    is worth. Three things are returned for a caller:
+
+    * ``canonical`` — the literary total, its documented source, and the
+      divergence from this repository's counts. ``recordsDelta`` is
+      ``canonicalCount - corpusCount`` (records) and ``textsDelta`` is
+      ``canonicalCount - heldTexts`` (records that carry some verse text). A
+      positive value means the corpus holds fewer than the literature, not that
+      the total is wrong. ``textsDelta`` is the number to quote as "poems we
+      lack": ``recordsDelta`` is zero for a work whose lost verses still keep a
+      record, which is exactly the case the placeholder count exists for.
+      ``delta`` is kept as a documented alias of ``recordsDelta``.
+    * ``review`` — the derived status, the status the file declares, and the
+      blockers still standing between the two. An unsigned but documented total
+      is ``source_recorded``: citable, and explicitly not yet signed off.
+    * ``reason`` — set only when the entry is *inconsistent* (an unsupported
+      schema, a total without a document, a source without a total, an
+      unexplained divergence, an unreadable review date, or a declaration that
+      disagrees with the derived status). Being unsigned is a review task, not a
+      data defect, so it is never reported here.
+
+    The reported status is **derived from the evidence, never declared**: an
+    integer ``canonicalCount``, a ``countSource`` naming a documented edition, a
+    ``countSourceUrl`` linking to it, a named ``reviewer`` and a ``reviewedOn``
+    that is a real ``YYYY-MM-DD`` calendar date. A missing, whitespace-only or
+    wrongly typed citation, note, reviewer or date is reported as absent or
+    malformed; it never reads as content.
+
+    A *clean* sign-off is therefore **three fields** — ``reviewer``, ``reviewedOn``
+    and ``reviewStatus`` — where the declared status is the one the evidence
+    yields. Filling only the first two leaves the file declaring
+    ``source_recorded`` while the evidence says ``reviewed``, which is reported
+    as ``review_status_stale``: the declaration may no more lag the evidence than
+    it may lead it, because an entry whose prose and evidence disagree is not one
+    a reviewer can sign as a unit.
+
+    A note is required whenever the numbers do not tell the whole story — a real
+    gap (``recordsDelta`` or ``textsDelta``) *or* placeholder records, where the
+    record count matches the canon while the text does not.
+    """
+    entry = ((_EDITORIAL.get("works") or {}).get(work) or {})
+    available = bool(entry)
+    schema_version = _EDITORIAL.get("schemaVersion")
+    schema_supported = schema_version == _EDITORIAL_SCHEMA_VERSION
+
+    canonical_count = entry.get("canonicalCount")
+    # ``bool`` is an ``int`` subclass: ``True`` must never read as a total.
+    has_total = isinstance(canonical_count, int) and not isinstance(canonical_count, bool)
+    # Strip before judging: a whitespace-only citation, link or note is absent,
+    # not evidence. Without this one space satisfies "names a documented edition",
+    # "links to it" and "the divergence is explained" alike. A non-string is not
+    # coerced either — malformed metadata must stay visible, not become text.
+    source = _clean_text(entry.get("countSource"))
+    source_url = _clean_text(entry.get("countSourceUrl"))
+    note = _clean_text(entry.get("divergenceNote"))
+    raw_reviewer = entry.get("reviewer")
+    reviewer = _clean_text(raw_reviewer)
+    raw_date = entry.get("reviewedOn")
+    reviewed_on_raw = _clean_text(raw_date)
+    reviewed_on = _parse_review_date(reviewed_on_raw)
+    # Absent or whitespace-only is "unsigned"; present but unreadable (junk string
+    # or a value of the wrong type) is a defect and must not pass as pending.
+    date_invalid = reviewed_on is None and (
+        reviewed_on_raw is not None or _is_malformed(raw_date)
+    )
+    # Echo a malformed value so the defect is visible; absent and blank report
+    # nothing, because nothing was written there.
+    reviewed_on_reported = (
+        reviewed_on_raw
+        if reviewed_on_raw is not None
+        else (raw_date if _is_malformed(raw_date) else None)
+    )
+    declared = entry.get("reviewStatus")
+
+    signed = bool(reviewer) and reviewed_on is not None
+    documented = has_total and bool(source) and bool(source_url)
+    records_delta = canonical_count - corpus["corpusCount"] if has_total else None
+    texts_delta = canonical_count - corpus["heldTexts"] if has_total else None
+    # Records that carry no poem. With a placeholder the record count can equal
+    # the canonical total while the edition is still holding text we lack, so a
+    # count match alone is not the whole story.
+    content_gap = bool(corpus["placeholderNumbers"])
+    unexplained = note is None and (
+        bool(records_delta) or bool(texts_delta) or content_gap
+    )
+    # A total and the document it comes from are one fact in two fields, so half
+    # the pair is a defect whichever half is absent. A bare ``countSourceUrl`` is
+    # half of a pair too: a link with nothing linked to it.
+    incomplete_pair = has_total != bool(source) or (bool(source_url) and not source)
+
+    if not available:
+        status = "not_curated"
+    elif documented and signed:
+        status = "reviewed"
+    elif has_total or source:
+        status = "source_recorded"
+    else:
+        status = "unreviewed"
+
+    blockers: list[str] = []
+    if available:
+        if not schema_supported:
+            blockers.append("unsupported_schema_version")
+        if not has_total:
+            blockers.append("canonical_count_missing")
+        if has_total and not source:
+            blockers.append("count_source_missing")
+        if source and not source_url:
+            blockers.append("count_source_url_missing")
+        if has_total and unexplained:
+            blockers.append("divergence_unexplained")
+        if reviewer is None:
+            blockers.append(
+                "reviewer_invalid" if _is_malformed(raw_reviewer) else "reviewer_missing"
+            )
+        if reviewed_on_raw is None and not _is_malformed(raw_date):
+            blockers.append("reviewed_on_missing")
+        elif date_invalid:
+            blockers.append("reviewed_on_invalid")
+        if declared is None:
+            blockers.append("review_status_missing")
+        elif declared != status:
+            blockers.append("review_status_stale")
+
+    reason = None
+    if available:
+        if not schema_supported:
+            reason = "unsupported_schema_version"
+        elif incomplete_pair:
+            reason = "incomplete_editorial_pair"
+        elif has_total and not source_url:
+            # The total must be traceable to a document, not just labelled with
+            # one. The link is what makes "names a documented edition" checkable.
+            reason = "count_source_url_missing"
+        elif has_total and unexplained:
+            reason = "divergence_unexplained"
+        elif date_invalid:
+            # A date that is present but impossible is a data defect, not a
+            # pending signature: it would otherwise pass as a sign-off.
+            reason = "reviewed_on_invalid"
+        elif declared is None:
+            reason = "review_status_missing"
+        elif declared not in _REVIEW_STATUSES:
+            reason = "unknown_review_status"
+        elif declared != status:
+            reason = "review_status_stale"
+
+    return {
+        "available": available,
+        "entry": entry,
+        "canonical": {
+            "count": canonical_count if has_total else None,
+            "recordsDelta": records_delta,
+            "textsDelta": texts_delta,
+            # Documented alias, not a third quantity: callers written against the
+            # first cut of this block read the records delta under ``delta``.
+            "delta": records_delta,
+            "heldTexts": corpus["heldTexts"],
+            "source": source,
+            "sourceUrl": source_url,
+            # ``explained`` follows the note, not the size of the gap: a lost
+            # verse with no explanation is still unexplained.
+            "explained": None if not has_total else not unexplained,
+            "note": note,
+        },
+        "review": {
+            "status": status,
+            "declaredStatus": declared,
+            "signed": signed,
+            "signoffFields": list(_SIGNOFF_FIELDS),
+            "reviewer": reviewer,
+            # The raw value is reported so a bad entry is visible, even when its
+            # type is wrong; ``signed`` and ``reviewedOnValid`` are what a caller
+            # may rely on.
+            "reviewedOn": reviewed_on_reported,
+            "reviewedOnValid": reviewed_on is not None,
+            "blockers": blockers,
+        },
+        "reason": reason,
+    }
+
+
+def _reviewed_range(state: dict) -> Optional[dict]:
     """Return an explicitly reviewed verse range, or ``None``.
 
-    A range is only usable when BOTH hold:
+    A range is only usable when all three hold:
 
-    1. the editorial entry carries an explicit reviewed sign-off status, and
-    2. the range is well formed: integer ``min``/``max``, ``1 <= min <= max``.
+    1. the editorial entry exists,
+    2. its *derived* status is ``reviewed``: the entry carries a canonical total,
+       a cited edition, the link to it, a named reviewer and a real
+       ``YYYY-MM-DD`` review date. The previous gate accepted the file's own
+       ``reviewStatus: "reviewed"`` string, which let an entry vouch for itself;
+       sign-off evidence is now required (#197). A signature over an entry with
+       no total or no document is not a reviewed entry, so its range is not
+       trusted either, and
+    3. the range is well formed: integer ``min``/``max``, ``1 <= min <= max``.
 
     An unsigned or malformed range must never be presented as verified, so every
     other case returns ``None`` and the caller keeps ``boundaryCheck`` unknown.
     ``bool`` is rejected explicitly: it is an ``int`` subclass, and ``True`` is
     not a verse number.
     """
-    if not editorial_available:
+    if not state["available"] or state["review"]["status"] != "reviewed":
         return None
-    if entry.get("reviewStatus") != _REVIEWED_STATUS:
-        return None
-    reviewed = entry.get("reviewedNumberRange")
+    reviewed = state["entry"].get("reviewedNumberRange")
     if not isinstance(reviewed, dict):
         return None
     low, high = reviewed.get("min"), reviewed.get("max")
@@ -642,11 +959,28 @@ def get_collection_profile(poem: str) -> dict:
 
     Use this for collection-level questions (poem counts, numbering gaps, the
     set of tiṇais in a work, poet coverage) instead of an individual verse
-    lookup. ``corpusCount`` is what this repository actually holds;
-    ``canonicalCount`` is the literary total and stays ``null`` until a
-    reviewed source records it. Never present one as the other. When poet
+    lookup. ``corpusCount`` is what this repository actually holds as records;
+    ``heldTexts`` is how many of them carry verse text in full or in part (a
+    placeholder record worth nothing, a fragmentary verse worth one);
+    ``canonicalCount`` is the literary total, ``null`` unless a documented
+    edition supplies it, and never copied from ``corpusCount``. Never present
+    one as the other: ``canonical`` carries the source, the link, the
+    ``recordsDelta``/``textsDelta`` pair and the explanation of any gap, and
+    ``review`` carries the derived ``reviewStatus`` (``not_curated``,
+    ``unreviewed``, ``source_recorded`` or ``reviewed``) with the blockers still
+    standing before a sign-off. ``reviewed`` needs three fields — ``reviewer``,
+    ``reviewedOn`` (``YYYY-MM-DD``) and a ``reviewStatus`` that agrees with the
+    evidence — so recording a total is never the same act as signing it.
+    ``reviewStatus`` is not a consistency verdict: ``reviewed`` means the
+    documentary evidence and sign-off are complete, while ``consistency`` says
+    whether the held corpus agrees with it. A ``reviewed`` work can still be
+    ``consistent: false`` — an unexplained divergence is the live case — so a
+    caller must read both before presenting a total as verified. When poet
     attribution is absent the profile says so explicitly rather than returning
     an empty list that could be mistaken for "no poets".
+
+    ``poetIndex.coverage`` is counted over *records*, placeholders included, so
+    it can legitimately exceed ``heldTexts``; quote ``heldTexts`` for "poems".
 
     Args:
         poem: work name in Tamil, Romanised or English, e.g. "குறுந்தொகை".
@@ -657,16 +991,13 @@ def get_collection_profile(poem: str) -> dict:
 
     corpus = _corpus_facts(work)
     poet_index, _ = _poet_facts(work)
-    editorial_entry = ((_EDITORIAL.get("works") or {}).get(work) or {})
-    editorial_available = bool(editorial_entry)
+    editorial = _editorial_state(work, corpus)
+    editorial_entry = editorial["entry"]
+    editorial_available = editorial["available"]
+    canonical = editorial["canonical"]
+    review = editorial["review"]
 
-    canonical_count = editorial_entry.get("canonicalCount")
-    count_source = editorial_entry.get("countSource")
-    review_status = editorial_entry.get("reviewStatus") or (
-        "not_curated" if not editorial_available else "unreviewed"
-    )
-
-    reviewed_range = _reviewed_range(editorial_entry, editorial_available)
+    reviewed_range = _reviewed_range(editorial)
     numbering = _numbering_facts(_RECORDS_BY_WORK.get(work, []), reviewed_range)
 
     package = _datapackage_state(work)
@@ -699,16 +1030,18 @@ def get_collection_profile(poem: str) -> dict:
         # is reported, but it must not make the profile look broken.
         editorial_status, editorial_reason = "absent", "not_curated"
     else:
-        editorial_status = "match"
-        editorial_reason = None
-        if canonical_count is not None and count_source is None:
-            editorial_status = "discrepancy"
+        # ``reason`` is set only for a real data problem: a total without a
+        # document, a document without a total, an unexplained divergence, or a
+        # declaration that disagrees with the derived status. An unsigned total
+        # is a review task, and it is reported in ``review.blockers`` instead.
+        editorial_status = "discrepancy" if editorial["reason"] else "match"
+        editorial_reason = editorial["reason"]
     checks.append(
         {
             "source": "editorial",
             "file": "data/knowledge/collection_facts.json",
             "field": f"works.{work}",
-            "value": canonical_count,
+            "value": canonical["count"],
             "expected": None,
             "status": editorial_status,
             "reason": editorial_reason,
@@ -731,12 +1064,17 @@ def get_collection_profile(poem: str) -> dict:
         "display": _display(work),
         "collection": editorial_entry.get("collection"),
         "corpusCount": corpus["corpusCount"],
+        "heldTexts": corpus["heldTexts"],
+        "placeholderNumbers": corpus["placeholderNumbers"],
         "numberRange": corpus["numberRange"],
         "missingNumbers": corpus["missingNumbers"],
         "numbering": numbering,
-        "canonicalCount": canonical_count,
-        "countSource": count_source,
-        "reviewStatus": review_status,
+        "canonicalCount": canonical["count"],
+        "countSource": canonical["source"],
+        "countSourceUrl": canonical["sourceUrl"],
+        "reviewStatus": review["status"],
+        "canonical": canonical,
+        "review": review,
         "tinaiCounts": corpus["tinaiCounts"],
         "poetIndex": poet_index,
         "provenance": {
@@ -744,6 +1082,7 @@ def get_collection_profile(poem: str) -> dict:
                 "file": f"data/texts/{work}/normalized/",
                 "derivation": "corpus_derived",
                 "records": corpus["corpusCount"],
+                "heldTexts": corpus["heldTexts"],
             },
             "manifest": {
                 "file": "data/pipeline/manifest.json",
