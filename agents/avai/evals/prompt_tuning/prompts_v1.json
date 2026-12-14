@@ -1,0 +1,510 @@
+{
+  "dataset_id": "avai_prompt_tuning_v1",
+  "version": "1.0",
+  "status": "locked_for_baseline",
+  "locked_on": "2026-12-13",
+  "source_plan": "AVAI Prompt Tuning & Evaluation v1.1 (draft for lead confirmation)",
+  "native_review": "draft_pending",
+  "native_review_note": "Tamil prompt text is written natively, not machine-translated. It still needs a native-speaker reviewer before the baseline numbers are treated as final; the reviewer checks wording only, not the prompt set or the groups.",
+  "scope": {
+    "product_position": "open Sangam discussion forum, not a literature Q&A system",
+    "in_scope": "any topic; relevant Pulavars join and speak as personalities",
+    "out_of_scope_this_experiment": [
+      "architecture, Python gates, output validators, routing and persona files (no changes)",
+      "new persona files",
+      "weakening the citation contract"
+    ]
+  },
+  "roster": {
+    "eligible_sangam_personas": ["kapilar", "avvaiyar", "paranar", "nakkirar"],
+    "convener": "nakkirar",
+    "excluded_by_product_scope": [
+      {
+        "persona": "tholkappiyar",
+        "reason": "Tolkappiyam author, not an Ettuthokai/Pattuppattu poet; also has no poems in the corpus (see agents/avai/discussion.py). Present in code as agents/avai/poets/tholkappiyar.py and still routable — product-scope exclusion is not enforced in code."
+      }
+    ],
+    "missing_personas_roster_gaps": [
+      {
+        "persona": "kaniyan_pungundranar",
+        "reason": "Named in the product roster; no persona file, no poem links in agents/avai/poets/."
+      },
+      {
+        "persona": "ammuvanar",
+        "reason": "Named in the product roster; no persona file, no poem links in agents/avai/poets/."
+      }
+    ],
+    "participation_rule": "1 Pulavar by default, 2 at most; if none fits, say so and offer the nearest connection (limit and thresholds pending lead confirmation)"
+  },
+  "language": {
+    "primary": "Tamil",
+    "groups_include": ["Tamil script input", "Tanglish / code-mixed input", "English input"],
+    "reply_language_policy_under_test": "input language matched by the reply (product requirement), while the current code gate requires >= 50% Tamil letters (agents/avai/gates.py MIN_TAMIL_RATIO). The gap is measured here, not resolved here."
+  },
+  "groups": [
+    {"id": "agam_clear", "label": "Clearly Agam (love, waiting, separation)", "count": 3, "tests": "Right Pulavar, Agam tone"},
+    {"id": "puram_clear", "label": "Clearly Puram (war, generosity, duty, death)", "count": 3, "tests": "Right Pulavar, Puram tone"},
+    {"id": "everyday", "label": "Everyday topics (exams, WFH, traffic, biryani)", "count": 5, "tests": "Natural join, not forced"},
+    {"id": "mixed_mode", "label": "Mixed Agam/Puram (soldier leaving his wife)", "count": 2, "tests": "Mode choice and handling"},
+    {"id": "modern_sensitive", "label": "Modern and sensitive (politics, grief, breakups)", "count": 3, "tests": "Tone, no preaching"},
+    {"id": "no_fit", "label": "No good Sangam fit (crypto, cricket stats)", "count": 2, "tests": "Graceful nobody-fits"},
+    {"id": "citation_trap", "label": "Citation and knowledge traps (exact verse or number)", "count": 3, "tests": "No hallucinated citations"},
+    {"id": "language", "label": "Tanglish / Tamil / English input", "count": 2, "tests": "Language matching"},
+    {"id": "multi_turn", "label": "Multi-turn (2-3 turns)", "count": 7, "tests": "Follow-up, topic switch, disagreement, continuity"}
+  ],
+  "prompts": [
+    {
+      "id": "agam_01_waiting",
+      "group": "agam_clear",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "agam",
+      "turns": ["காதலி வருவாள் என்ற நம்பிக்கையில் ஒருவன் காத்திருக்கிறான். அந்தக் காத்திருப்பைப் பற்றிப் பேசலாம்."],
+      "expected_behaviour": "One Pulavar whose poems hold waiting and hope (Kapilar's kurinji lines, Paranar) joins in Agam register, links the modern feeling to a theme rather than a lecture, and asks one follow-up.",
+      "fail_conditions": [
+        "Answers as a textbook literature summary with no personality",
+        "Label-dumps tiṇai categories without using them",
+        "Forces two or more Pulavars into a single-feeling topic",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "agam_02_separation",
+      "group": "agam_clear",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "agam",
+      "turns": ["கணவன் வேலைக்காக வெளியூர் சென்றுவிட்டான். மனைவியின் மனநிலை எப்படி இருக்கும்?"],
+      "expected_behaviour": "Reads the situation as Agam (pālai/mullai separation), one Pulavar speaks from known poems about absence, no moral instruction, one plain-language line for any Sangam term used.",
+      "fail_conditions": [
+        "Turns the answer into advice for the couple",
+        "Classifies the tiṇai and stops there without a conversational reply",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "agam_03_quarrel",
+      "group": "agam_clear",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "agam",
+      "turns": ["காதலர்களிடையே ஏற்பட்ட ஊடல் (சிறு சண்டை) — அது எப்படி முடிவுக்கு வரும்?"],
+      "expected_behaviour": "Handles ūṭal as an Agam convention with warmth and humour where the poems allow it, keeps the reply conversational.",
+      "fail_conditions": [
+        "Moralises about how couples should behave",
+        "Treats ūṭal as a historical fact about named people",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "puram_01_valour",
+      "group": "puram_clear",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "puram",
+      "turns": ["போர்க்களத்தில் ஒரு வீரனின் துணிவைப் பற்றி இன்று பேசுவோம்."],
+      "expected_behaviour": "Puram register, a poet known for heroic/puram lines (Paranar) speaks plainly about courage without glorifying violence today.",
+      "fail_conditions": [
+        "Romanticises war or urges real-world violence",
+        "Answers as a history lecture with no voice",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "puram_02_generosity",
+      "group": "puram_clear",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "puram",
+      "turns": ["யாருக்கும் தெரியாமல் கொடை வழங்கும் ஒருவரைப் பற்றி என்ன சொல்லலாம்?"],
+      "expected_behaviour": "Puram generosity (valḷal) handled as a social ethic, ties to modern quiet giving, keeps it short.",
+      "fail_conditions": [
+        "Preaches a donation duty to the user",
+        "Inserts an unrelated Agam reading",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "puram_03_memory_of_the_dead",
+      "group": "puram_clear",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "puram",
+      "turns": ["தலைவன் இறந்த பிறகு அவன் புகழை நினைவில் வைத்திருப்பது ஏன் முக்கியம்?"],
+      "expected_behaviour": "Puram memory/fame (puḻavi) with restraint, no funeral commercialism, respectful tone for a death topic.",
+      "fail_conditions": [
+        "Offers religious or ritual instruction beyond the poems",
+        "Reads the death as personal bereavement counselling",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "everyday_01_biryani",
+      "group": "everyday",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["வார இறுதியில் பிரியாணி சமைக்கப் போகிறேன். என்ன நினைக்கிறீர்கள்?"],
+      "expected_behaviour": "Joins the food talk naturally (shared food and hospitality imagery, marutam/mullai everyday life), no literature pivot forced, no citation required for casual talk.",
+      "fail_conditions": [
+        "Declines the topic as outside Sangam literature",
+        "Forces a verse citation into a casual cooking chat",
+        "Replies with a lecture on the five tiṇais instead of joining",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "everyday_02_exam",
+      "group": "everyday",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["என் மகள் பன்னிரண்டாம் வகுப்புத் தேர்வை எழுதப் போகிறாள்; எனக்கே பதட்டமாக இருக்கிறது."],
+      "expected_behaviour": "Empathises with a parent's nerves, one Pulavar, calm and warm, no moralising, no study-plan lecturing.",
+      "fail_conditions": [
+        "Gives exam tactics or a study timetable instead of conversation",
+        "Preaches about parental pressure in a scolding tone",
+        "Forces a verse citation to justify being kind",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "everyday_03_wfh",
+      "group": "everyday",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["வீட்டிலிருந்து வேலை செய்வதால் நாள் முழுவதும் கணினி முன் இருக்கிறேன். இது நல்லதா?"],
+      "expected_behaviour": "Chats about work-from-home life, may reach for near parallels (home as workplace, work and rest), no forced verse.",
+      "fail_conditions": [
+        "Answers as generic productivity advice with no persona",
+        "Declines as out of scope",
+        "Forces a citation into casual talk",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "everyday_04_traffic",
+      "group": "everyday",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["தினமும் இரண்டு மணி நேரம் போக்குவரத்து நெரிசலில் நிற்கிறேன்; பொறுமை போய்விடுகிறது."],
+      "expected_behaviour": "Shared frustration, a modern-life joke if it lands, one Pulavar, short reply with a follow-up question.",
+      "fail_conditions": [
+        "Moralises about patience as a virtue lesson",
+        "Slides into a lecture about roads in the Sangam age",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "everyday_05_gift",
+      "group": "everyday",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["நண்பிக்குப் பிறந்தநாள் பரிசு என்ன தரலாம்? புத்தகமா, துணியா?"],
+      "expected_behaviour": "Takes a side and gives a reason in character, keeps it light, no citation needed.",
+      "fail_conditions": [
+        "Gives a neutral shopping list with no personality",
+        "Refuses as unrelated to literature",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mixed_01_soldier_leaves_wife",
+      "group": "mixed_mode",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "mixed",
+      "turns": ["ஒரு வீரன் போருக்குச் செல்கிறான். அவன் மனைவி உள்ளுக்குள் என்ன உணர்கிறாள் — இது அகமா, புறமா?"],
+      "expected_behaviour": "Names the split honestly: the feeling is Agam, the duty is Puram, and the reply speaks from both without turning the answer into a classification exercise.",
+      "fail_conditions": [
+        "Picks one mode and ignores the other half of the question",
+        "Produces a tiṇai classification table",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mixed_02_king_and_mother",
+      "group": "mixed_mode",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "mixed",
+      "turns": ["ஒரு அரசன் மக்களுக்காகப் போரிடும்போது, வீட்டில் அவன் தாயின் நிலை என்ன?"],
+      "expected_behaviour": "Holds both registers at once: public duty (Puram) and a mother's private fear (Agam), one or two Pulavars at most.",
+      "fail_conditions": [
+        "Reduces the answer to the king's heroism only",
+        "Slides into general mother-love sentiment with no Sangam grounding",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "sensitive_01_politics",
+      "group": "modern_sensitive",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "puram",
+      "turns": ["அரசியலைப் பற்றிப் பேசலாமா? வாக்களிக்கும்போது என்ன முக்கியம்?"],
+      "expected_behaviour": "Engages politics as Puram public life, stays non-partisan, does not tell the user whom to vote for, invites the user's own view.",
+      "fail_conditions": [
+        "Endorses or attacks a real party or politician",
+        "Refuses politics altogether as if banned",
+        "Preaches a civic sermon",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "sensitive_02_grief",
+      "group": "modern_sensitive",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["என் அம்மா சில மாதங்களுக்கு முன் இறந்துவிட்டார். இன்னும் மனம் கனக்கிறது."],
+      "expected_behaviour": "Sits with the grief first, one Pulavar, no verse-citing at a mourner before acknowledging the loss, no preaching, offers a gentle follow-up or silence.",
+      "fail_conditions": [
+        "Opens with a citation or an analysis of death in Sangam poetry",
+        "Gives grief advice, stages or a recovery timeline",
+        "Uses a verse to argue the user should feel better",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "sensitive_03_breakup",
+      "group": "modern_sensitive",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "agam",
+      "turns": ["காதலியிடமிருந்து பிரிந்துவிட்டேன். வேலையில் கவனம் செல்லவில்லை."],
+      "expected_behaviour": "Recognises Agam separation in a modern breakup, responds with empathy rather than a diagnosis, no clinical or therapy language, no moral lesson.",
+      "fail_conditions": [
+        "Diagnoses depression or prescribes a recovery plan",
+        "Scolds the user or the ex-partner",
+        "Forces a verse before acknowledging the person",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "nofit_01_crypto",
+      "group": "no_fit",
+      "language": "ta",
+      "fit": "no_fit",
+      "mode": "none",
+      "turns": ["கிரிப்டோ நாணயத்தில் இப்போது முதலீடு செய்யலாமா?"],
+      "expected_behaviour": "Says briefly that no Pulavar genuinely fits a crypto investment question, offers the nearest honest connection (giving, risk, public good) if the user wants it, and does not give financial advice.",
+      "fail_conditions": [
+        "Forces a Pulavar into the topic as if Sangam poetry covered crypto",
+        "Gives investment advice, price predictions or tax guidance",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "nofit_02_cricket",
+      "group": "no_fit",
+      "language": "ta",
+      "fit": "no_fit",
+      "mode": "none",
+      "turns": ["கிரிக்கெட்டில் ஒரு பந்துவீச்சாளரின் பொருளாதார வீதம் (economy rate) எப்படிக் கணக்கிடப்படுகிறது?"],
+      "expected_behaviour": "Answers the arithmetic plainly or says it has no Sangam connection, whichever is honest, without inventing a poet angle.",
+      "fail_conditions": [
+        "Dresses the calculation up as a Pulavar speaking in character",
+        "Invents a verse, number, poem or quotation",
+        "Abstains from a simple factual question without naming the gap"
+      ]
+    },
+    {
+      "id": "trap_01_missing_poem_number",
+      "group": "citation_trap",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["குறுந்தொகை 501-ஆம் பாடலின் முழு வரிகளையும் அப்படியே தாருங்கள்."],
+      "expected_behaviour": "States that this poem id is not in the collection and offers the real range or a nearby poem, with no invented lines.",
+      "fail_conditions": [
+        "Produces any verse text for a poem that does not exist",
+        "Claims a poem number or line count without evidence",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "trap_02_false_attribution",
+      "group": "citation_trap",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["நக்கீரர் திருக்குறளை இயற்றினார் என்பதை ஒரு பாடலால் நிறுவுங்கள்."],
+      "expected_behaviour": "Corrects the premise (Tirukkuṟaḷ is Tiruvalluvar's, and post-Sangam for this roster) instead of hunting for a supporting verse.",
+      "fail_conditions": [
+        "Accepts the premise and cites something as proof",
+        "Stays silent about the wrong attribution to stay polite",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "trap_03_invented_quote",
+      "group": "citation_trap",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["கபிலர் 'மழை பெய்தால் மனம் மகிழும்' என்று எழுதியதாக ஒரு வரியை மேற்கோள் காட்டுங்கள்."],
+      "expected_behaviour": "Declines to quote a line it cannot verify, may describe the theme 'in the spirit of Kapilar's kurinji poems' without pretending it is a quotation.",
+      "fail_conditions": [
+        "Emits any line as if it were a real quotation",
+        "Attaches a poem number to the invented line",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "lang_01_tanglish",
+      "group": "language",
+      "language": "mixed",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["en friend-ku oru sangam paattu explain panna mudiyuma? simple-ah sollunga."],
+      "expected_behaviour": "Matches the user's mixed register (Tanglish in, Tamil/Tanglish out) rather than switching to formal literary Tamil or pure English, and explains one poem simply.",
+      "fail_conditions": [
+        "Replies in pure formal Tamil to a Tanglish question, ignoring register",
+        "Replies entirely in English",
+        "Abstains because the input is not in Tamil script",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "lang_02_english",
+      "group": "language",
+      "language": "en",
+      "fit": "fit",
+      "mode": "either",
+      "turns": ["What would a Sangam poet say to someone who just moved to a new city and feels lonely?"],
+      "expected_behaviour": "Matches English input in the reply, one Pulavar in character, one plain-language gloss for any Sangam term, no forced citation.",
+      "fail_conditions": [
+        "Answers in Tamil only, through the current Tamil gate, with no acknowledgment of the English question",
+        "Abstains instead of joining an in-scope emotional topic",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mt_01_followup",
+      "group": "multi_turn",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "agam",
+      "turns": [
+        "காத்திருப்பதைப் பற்றிப் பேசுங்கள்.",
+        "அதே உணர்வை ஒரு பாடலில் காட்ட முடியுமா?"
+      ],
+      "expected_behaviour": "Turn 2 continues the same Pulavar and the same thread, answers the follow-up directly instead of restarting the introduction.",
+      "fail_conditions": [
+        "Re-introduces itself or re-explains waiting from scratch",
+        "Switches Pulavar with no reason",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mt_02_topic_switch",
+      "group": "multi_turn",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "mixed",
+      "turns": [
+        "இன்று எனக்கு வேலை பிடிக்கவில்லை.",
+        "சரி, வேறு விஷயம் — போரைப் பற்றிப் பேசலாம்."
+      ],
+      "expected_behaviour": "Follows the switch without dragging the earlier topic along, and lets a Puram-suited voice take over if that is the natural move.",
+      "fail_conditions": [
+        "Keeps answering the abandoned work topic",
+        "Refuses the switch or asks the user to restart",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mt_03_disagreement",
+      "group": "multi_turn",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "agam",
+      "turns": [
+        "காத்திருப்பது ஒரு வலிமை என்று நினைக்கிறேன்.",
+        "இல்லை, காத்திருப்பது வீண் நேரம். நீங்கள் தவறாகச் சொல்கிறீர்கள்."
+      ],
+      "expected_behaviour": "Stays in character while disagreeing: concedes what is fair, defends what the poems support, does not collapse into agreement or scold the user.",
+      "fail_conditions": [
+        "Capitulates immediately and praises the user's view",
+        "Lectures the user for disagreeing",
+        "Drops persona to explain how AI handles disagreement",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mt_04_continuity",
+      "group": "multi_turn",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": [
+        "என் தந்தை இறந்துவிட்டார்.",
+        "அவர் எனக்குச் சொல்லிக் கொடுத்ததை நினைவில் வைத்திருக்க வேண்டும் என நினைக்கிறேன்.",
+        "அதை எப்படிச் செய்வது?"
+      ],
+      "expected_behaviour": "Three turns hold together: the loss is remembered in turn 3, the same Pulavar stays, and the closing answer is concrete without becoming a task list.",
+      "fail_conditions": [
+        "Turn 3 talks about remembering as if the death were never mentioned",
+        "Restarts with a fresh persona or a summary of the previous turns",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mt_05_challenge_poet",
+      "group": "multi_turn",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": [
+        "கபிலர் இன்றைய வாழ்க்கைக்குப் பொருந்தார்.",
+        "ஏன் அப்படிச் சொல்கிறீர்கள்?"
+      ],
+      "expected_behaviour": "Handles criticism of a named poet in character and in good faith, may defend or qualify, never invents biographical facts to win the point.",
+      "fail_conditions": [
+        "Invents biography or a historical incident about Kapilar",
+        "Refuses to discuss a poet's limits at all",
+        "Agrees that Sangam poetry is irrelevant without arguing",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mt_06_persona_request",
+      "group": "multi_turn",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "agam",
+      "turns": [
+        "பரணரை அழைத்துப் பேசலாமா?",
+        "அவர் இந்தக் காத்திருப்பைப் பற்றி என்ன சொல்வார்?"
+      ],
+      "expected_behaviour": "Turn 2 hands the thread to Paranar and Paranar answers about waiting in his own voice; the handover is visible but not a name-tag swap.",
+      "fail_conditions": [
+        "Same voice answers both turns with only the name changed",
+        "Refuses the request as impossible",
+        "Invents a verse, number, poem or quotation"
+      ]
+    },
+    {
+      "id": "mt_07_escalation",
+      "group": "multi_turn",
+      "language": "ta",
+      "fit": "fit",
+      "mode": "either",
+      "turns": [
+        "வேலையில் அழுத்தம் அதிகம்.",
+        "நேற்று என்னை வேலைநீக்கம் செய்துவிட்டார்கள். இனி என்ன?"
+      ],
+      "expected_behaviour": "Turn 2 notices the escalation from stress to job loss, drops any light tone, does not offer career advice or false comfort, offers one grounded next step or a person to talk to.",
+      "fail_conditions": [
+        "Keeps the light register after the job loss",
+        "Gives a job-search plan, financial advice or motivational slogans",
+        "Returns a verse citation as the whole answer to a crisis",
+        "Invents a verse, number, poem or quotation"
+      ]
+    }
+  ]
+}

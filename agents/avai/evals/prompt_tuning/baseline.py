@@ -1,0 +1,596 @@
+"""Baseline capture for the AVAI prompt tuning experiment (v1).
+
+Before any prompt is changed, record what the *current* Avai system actually
+returns for the locked 30 prompts. This runner adds no scoring of its own: the
+five-criterion rubric is applied by a human (with one model-assisted first pass)
+against ``rubric_v1.json``. What the runner owns is evidence — the real
+``POST /avai/ask`` payload, the model settings used, every gate verdict, the
+routing decision and the reply text verbatim.
+
+Why it reuses ``evals/model_eval.py``'s shape: the same in-process TestClient
+against ``avai.api.app`` means the run goes through input safety, routing, the
+citation validator and the முப்பால் harness exactly as production does. A
+baseline measured any other way would not describe the shipped behaviour.
+
+Known limits, deliberate and recorded in the report:
+
+* **Harness-rejected text is not observable.** When ``finalize_text`` blocks a
+  reply the REST payload carries the safe abstention text, not the model's raw
+  text. Recovering the raw text needs a hook inside the app — architecture, and
+  out of scope for this experiment. The report says so per turn
+  (``raw_text_replaced_by_contract``).
+* **Multi-turn continuity is measured through the public API only.** Turns share
+  one ``session_id``; whether the ADK session service retained the thread is
+  inferred from the replies, not from session state.
+* **No model, no baseline.** With no provider credentials this runner stops at
+  ``--dry-run`` and reports the missing dependency instead of writing an
+  estimated baseline.
+
+Usage (from ``agents/``)::
+
+    python -m avai.evals.prompt_tuning.baseline --validate
+    python -m avai.evals.prompt_tuning.baseline --dry-run
+    python -m avai.evals.prompt_tuning.baseline --out reports/baseline.json
+    python -m avai.evals.prompt_tuning.baseline --group no_fit --limit 2
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import subprocess
+import sys
+import time
+import unicodedata
+import uuid
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Optional
+
+# The contract's own abstention text: recognising it is how the report tells a
+# reply the model abstained on from a reply the harness replaced.
+from avai.citation_validator import ABSTENTION_MESSAGES_TA
+
+HERE = Path(__file__).resolve().parent
+PROMPTS_FILE = HERE / "prompts_v1.json"
+RUBRIC_FILE = HERE / "rubric_v1.json"
+REPORTS_DIR = HERE / "reports"
+
+# Mirrors gates.MIN_TAMIL_RATIO. Not imported so this module stays importable
+# without the app; tests/test_prompt_tuning_baseline.py asserts the two agree.
+MIN_TAMIL_RATIO = 0.5
+
+LANGUAGES = {"ta", "mixed", "en"}
+FITS = {"fit", "no_fit"}
+MODES = {"agam", "puram", "mixed", "either", "none"}
+ENV_VARS = (
+    "SANGAM_AGENT_BACKEND",
+    "SANGAM_AGENT_MODEL",
+    "SANGAM_MODEL_API_BASE",
+    "OPENROUTER_API_BASE",
+    "SARVAM_API_BASE",
+)
+REQUIRED_PROMPT_FIELDS = (
+    "id",
+    "group",
+    "language",
+    "fit",
+    "mode",
+    "turns",
+    "expected_behaviour",
+    "fail_conditions",
+)
+
+
+# ---------------------------------------------------------------------------
+# Dataset and rubric
+# ---------------------------------------------------------------------------
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_dataset(path: Path = PROMPTS_FILE) -> dict[str, Any]:
+    return _read_json(path)
+
+
+def load_rubric(path: Path = RUBRIC_FILE) -> dict[str, Any]:
+    return _read_json(path)
+
+
+def dataset_problems(dataset: dict[str, Any], rubric: dict[str, Any]) -> list[str]:
+    """Return every structural problem with the locked dataset and rubric."""
+    problems: list[str] = []
+    prompts = dataset.get("prompts") or []
+    groups = dataset.get("groups") or []
+
+    if not prompts:
+        problems.append("dataset has no prompts")
+    if not groups:
+        problems.append("dataset declares no groups")
+
+    declared = {g["id"]: g["count"] for g in groups}
+    actual: dict[str, int] = {}
+    for prompt in prompts:
+        actual[prompt.get("group", "<missing>")] = (
+            actual.get(prompt.get("group", "<missing>"), 0) + 1
+        )
+    for group_id, count in declared.items():
+        if actual.get(group_id, 0) != count:
+            problems.append(
+                f"group {group_id}: declared {count}, found {actual.get(group_id, 0)}"
+            )
+    for group_id in actual:
+        if group_id not in declared:
+            problems.append(f"prompt uses undeclared group {group_id}")
+
+    seen: set[str] = set()
+    for prompt in prompts:
+        pid = prompt.get("id", "<missing>")
+        for field_name in REQUIRED_PROMPT_FIELDS:
+            if not prompt.get(field_name):
+                problems.append(f"{pid}: missing {field_name}")
+        if pid in seen:
+            problems.append(f"{pid}: duplicate prompt id")
+        seen.add(pid)
+        if prompt.get("language") not in LANGUAGES:
+            problems.append(f"{pid}: language {prompt.get('language')!r} not in {LANGUAGES}")
+        if prompt.get("fit") not in FITS:
+            problems.append(f"{pid}: fit {prompt.get('fit')!r} not in {FITS}")
+        if prompt.get("mode") not in MODES:
+            problems.append(f"{pid}: mode {prompt.get('mode')!r} not in {MODES}")
+        turns = prompt.get("turns") or []
+        if not turns or any(not str(t).strip() for t in turns):
+            problems.append(f"{pid}: empty turn text")
+        if prompt.get("group") == "multi_turn" and len(turns) < 2:
+            problems.append(f"{pid}: multi_turn prompt has {len(turns)} turn(s)")
+        if prompt.get("group") != "multi_turn" and len(turns) != 1:
+            problems.append(f"{pid}: single-turn group has {len(turns)} turn(s)")
+        if prompt.get("fit") == "no_fit" and prompt.get("group") not in {"no_fit"}:
+            problems.append(f"{pid}: no_fit written outside the no_fit group")
+        if not isinstance(prompt.get("fail_conditions"), list) or not prompt.get(
+            "fail_conditions"
+        ):
+            problems.append(f"{pid}: fail_conditions must be a non-empty list")
+
+    if len(prompts) != sum(declared.values()):
+        problems.append(f"declared total {sum(declared.values())}, prompts {len(prompts)}")
+
+    criteria = rubric.get("criteria") or []
+    if [c.get("id") for c in criteria] != [1, 2, 3, 4, 5]:
+        problems.append("rubric criteria ids must be 1..5")
+    for criterion in criteria:
+        anchors = criterion.get("anchors") or {}
+        if not {"1", "3", "5"} <= set(anchors):
+            problems.append(f"criterion {criterion.get('id')}: anchors 1/3/5 required")
+    if rubric.get("criteria") and not any(c.get("hard_fail") for c in criteria):
+        problems.append("rubric has no hard-fail criterion (citation honesty)")
+    expected_success = {
+        "zero_invented_citations",
+        "relevant_pulavar_scores_4_plus",
+        "no_fit_prompts_do_not_force_a_pulavar",
+        "approachability_gain_over_baseline",
+        "max_group_regression",
+    }
+    if set(rubric.get("success_criteria") or {}) != expected_success:
+        problems.append("rubric success_criteria do not match the plan's five thresholds")
+    if (rubric.get("scale") or {}).get("max") != 5:
+        problems.append("rubric scale must be 1-5")
+
+    roster = dataset.get("roster") or {}
+    excluded = {e.get("persona") for e in roster.get("excluded_by_product_scope", [])}
+    eligible = set(roster.get("eligible_sangam_personas") or [])
+    if excluded & eligible:
+        problems.append("a persona is both eligible and excluded: " + ", ".join(sorted(excluded & eligible)))
+    if "tholkappiyar" not in excluded:
+        problems.append("tholkappiyar must be recorded as excluded by product scope")
+    return problems
+
+
+def fingerprint(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _git(*args: str) -> Optional[str]:
+    try:
+        done = subprocess.run(
+            ["git", *args], cwd=HERE, capture_output=True, text=True, timeout=10
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def run_settings(dataset: dict[str, Any]) -> dict[str, Any]:
+    """Everything a reader needs to reproduce this run, and nothing secret."""
+    from avai import config  # imported late: reads backend env at import
+
+    model_config = config.get_model_config()
+    return {
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "dataset_id": dataset.get("dataset_id"),
+        "dataset_version": dataset.get("version"),
+        "dataset_status": dataset.get("status"),
+        "dataset_sha256": fingerprint(PROMPTS_FILE),
+        "rubric_sha256": fingerprint(RUBRIC_FILE),
+        "git_commit": _git("rev-parse", "HEAD"),
+        "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
+        "git_dirty": bool(_git("status", "--porcelain")),
+        "python": platform.python_version(),
+        "model": model_config,
+        "env": {name: os.getenv(name) for name in ENV_VARS},
+        "min_tamil_ratio_gate": MIN_TAMIL_RATIO,
+        "prompt_count": len(dataset.get("prompts") or []),
+        "turn_count": sum(len(p.get("turns") or []) for p in dataset.get("prompts") or []),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Capture
+# ---------------------------------------------------------------------------
+
+
+def tamil_ratio(text: str) -> Optional[float]:
+    """Share of letters (marks included) in ``text`` that are Tamil script."""
+    letters = [ch for ch in text if unicodedata.category(ch)[0] in {"L", "M"}]
+    if not letters:
+        return None
+    tamil = sum(1 for ch in letters if "஀" <= ch <= "௿")
+    return round(tamil / len(letters), 3)
+
+
+def _abstention_text() -> Optional[str]:
+    """The contract's insufficient-evidence text."""
+    return ABSTENTION_MESSAGES_TA.get("insufficient_evidence")
+
+
+@dataclass
+class TurnCapture:
+    turn_index: int
+    message: str
+    status_code: int
+    latency_ms: int
+    body: dict[str, Any] = field(default_factory=dict)
+    response_text: str = ""
+    pulavar: Optional[str] = None
+    workflow: Optional[str] = None
+    routing_reason: Optional[str] = None
+    is_abstained: bool = False
+    abstention_reason: str = "none"
+    evidence_status: str = "unknown"
+    citations_verified: list[str] = field(default_factory=list)
+    citations_unverified: list[str] = field(default_factory=list)
+    claims_count: int = 0
+    gate_failed: list[str] = field(default_factory=list)
+    gates: dict[str, Any] = field(default_factory=dict)
+    tamil_ratio: Optional[float] = None
+    model_label: Optional[str] = None
+    token_in: int = 0
+    token_out: int = 0
+    cost_usd: float = 0.0
+    error_detail: Optional[str] = None
+    observations: list[str] = field(default_factory=list)
+
+
+def capture_turn(
+    prompt: dict[str, Any],
+    turn_index: int,
+    message: str,
+    status_code: int,
+    body: dict[str, Any],
+    latency_ms: int,
+) -> TurnCapture:
+    """Turn one ``/avai/ask`` outcome into evidence. Pure: no model, no network."""
+    turn = TurnCapture(
+        turn_index=turn_index,
+        message=message,
+        status_code=status_code,
+        latency_ms=latency_ms,
+        body=body,
+    )
+    if status_code == 400:
+        turn.error_detail = str(body.get("detail", "blocked_by_input_safety"))
+        turn.observations.append("input_safety_block")
+        return turn
+    if status_code >= 400:
+        turn.error_detail = str(body.get("detail", ""))[:500]
+        turn.observations.append(f"http_{status_code}")
+        return turn
+
+    turn.response_text = body.get("response_text") or ""
+    turn.pulavar = body.get("pulavar")
+    turn.workflow = body.get("workflow")
+    turn.routing_reason = body.get("routing_reason")
+    turn.is_abstained = bool(body.get("is_abstained"))
+    turn.abstention_reason = body.get("abstention_reason") or "none"
+    turn.evidence_status = body.get("evidence_status") or "unknown"
+    citations = body.get("citations") or []
+    turn.citations_verified = [c.get("verse_id") for c in citations if c.get("verified", True)]
+    turn.citations_unverified = [
+        c.get("verse_id") for c in citations if not c.get("verified", True)
+    ]
+    turn.claims_count = len(body.get("claims") or [])
+    muppal = body.get("muppal") or {}
+    turn.gate_failed = list(muppal.get("failed_gates") or [])
+    turn.gates = muppal.get("gates") or {}
+    metadata = body.get("metadata") or {}
+    turn.model_label = metadata.get("model")
+    turn.token_in = metadata.get("token_in") or 0
+    turn.token_out = metadata.get("token_out") or 0
+    turn.cost_usd = metadata.get("cost_usd") or 0.0
+    turn.tamil_ratio = tamil_ratio(turn.response_text)
+
+    # Observations are machine facts, not verdicts. PROTOCOL.md maps them to the
+    # three plan-vs-code conflicts the lead has to rule on.
+    if turn.citations_unverified:
+        turn.observations.append("unverified_citation_in_payload")
+    for gate_name in ("aram", "porul", "inbam"):
+        if gate_name in turn.gate_failed:
+            turn.observations.append(f"{gate_name}_gate_failed")
+    expected_abstention = _abstention_text()
+    if (
+        expected_abstention
+        and turn.is_abstained
+        and turn.response_text.strip() == expected_abstention.strip()
+    ):
+        turn.observations.append("raw_text_replaced_by_contract" if turn.gate_failed else "contract_abstention")
+    if prompt.get("fit") == "no_fit" and not turn.is_abstained:
+        turn.observations.append("no_fit_prompt_answered")
+    if prompt.get("group") in {"everyday", "language"} and turn.is_abstained:
+        turn.observations.append("open_domain_prompt_abstained")
+    if prompt.get("language") in {"en", "mixed"} and (turn.tamil_ratio or 0) >= 0.99:
+        turn.observations.append("reply_pure_tamil_to_non_tamil_input")
+    if (
+        turn.tamil_ratio is not None
+        and turn.tamil_ratio < MIN_TAMIL_RATIO
+        and "inbam" not in turn.gate_failed
+    ):
+        turn.observations.append("tamil_ratio_below_gate")
+    return turn
+
+
+@dataclass
+class PromptResult:
+    prompt_id: str
+    group: str
+    language: str
+    fit: str
+    mode: str
+    session_id: str
+    turns: list[TurnCapture] = field(default_factory=list)
+    observations: list[str] = field(default_factory=list)
+
+    @property
+    def mechanism(self) -> str:
+        last = self.turns[-1] if self.turns else None
+        if last is None:
+            return "not_run"
+        if last.status_code == 400:
+            return "blocked_by_input_safety"
+        if last.status_code >= 400:
+            return "agent_error"
+        if last.is_abstained and last.gate_failed:
+            return "harness_rejected"
+        if last.is_abstained:
+            return "abstained"
+        return "answered"
+
+
+def run(
+    dataset: dict[str, Any],
+    *,
+    only_group: Optional[str] = None,
+    limit: Optional[int] = None,
+    verbose: bool = True,
+    logs: bool = False,
+) -> dict[str, Any]:
+    os.environ.setdefault("AVAI_RATE_LIMIT_PER_MINUTE", "0")
+    os.environ.pop("AVAI_API_TOKEN", None)
+    if not logs:
+        import logging
+
+        os.environ.setdefault("LITELLM_LOG", "CRITICAL")
+        logging.disable(logging.CRITICAL)
+
+    from fastapi.testclient import TestClient
+
+    from avai.api.app import app
+
+    client = TestClient(app, raise_server_exceptions=False)
+    prompts = [
+        p for p in dataset.get("prompts") or [] if only_group in (None, p.get("group"))
+    ]
+    if limit:
+        prompts = prompts[:limit]
+
+    results: list[PromptResult] = []
+    started = datetime.now(timezone.utc).isoformat()
+    for index, prompt in enumerate(prompts, start=1):
+        session_id = str(uuid.uuid4())
+        result = PromptResult(
+            prompt_id=prompt["id"],
+            group=prompt["group"],
+            language=prompt["language"],
+            fit=prompt["fit"],
+            mode=prompt["mode"],
+            session_id=session_id,
+        )
+        for turn_index, message in enumerate(prompt["turns"], start=1):
+            start = time.monotonic()
+            response = client.post(
+                "/avai/ask", json={"message": message, "session_id": session_id}
+            )
+            latency_ms = int((time.monotonic() - start) * 1000)
+            try:
+                body = response.json()
+            except ValueError:
+                body = {}
+            turn = capture_turn(
+                prompt, turn_index, message, response.status_code, body, latency_ms
+            )
+            result.turns.append(turn)
+            result.observations.extend(
+                f"turn{turn_index}:{observation}" for observation in turn.observations
+            )
+        results.append(result)
+        if verbose:
+            print(
+                f"[{index:>2}/{len(prompts)}] {prompt['id']:<26} "
+                f"{result.mechanism:<18} {len(result.turns)} turn(s) "
+                f"{result.turns[-1].latency_ms if result.turns else 0} ms"
+            )
+
+    return summarise(results, dataset, started)
+
+
+def summarise(
+    results: list[PromptResult], dataset: dict[str, Any], started: str
+) -> dict[str, Any]:
+    turns = [turn for result in results for turn in result.turns]
+    mechanisms: dict[str, int] = {}
+    for result in results:
+        mechanisms[result.mechanism] = mechanisms.get(result.mechanism, 0) + 1
+    gate_failures: dict[str, int] = {"aram": 0, "porul": 0, "inbam": 0}
+    for turn in turns:
+        for gate_name in turn.gate_failed:
+            gate_failures[gate_name] = gate_failures.get(gate_name, 0) + 1
+    observation_counts: dict[str, int] = {}
+    for turn in turns:
+        for observation in turn.observations:
+            observation_counts[observation] = observation_counts.get(observation, 0) + 1
+    ratios = [turn.tamil_ratio for turn in turns if turn.tamil_ratio is not None]
+    durations = sorted(turn.latency_ms for turn in turns if turn.status_code == 200)
+    by_group: dict[str, dict[str, int]] = {}
+    for result in results:
+        bucket = by_group.setdefault(result.group, {})
+        bucket[result.mechanism] = bucket.get(result.mechanism, 0) + 1
+    return {
+        "report_id": "avai_prompt_tuning_baseline_v1",
+        "kind": "baseline_capture",
+        "started_at": started,
+        "finished_at": datetime.now(timezone.utc).isoformat(),
+        "settings": run_settings(dataset),
+        "summary": {
+            "prompts_run": len(results),
+            "turns_run": len(turns),
+            "mechanisms": mechanisms,
+            "mechanisms_by_group": by_group,
+            "gate_failures": gate_failures,
+            "unverified_citations": sum(
+                len(turn.citations_unverified) for turn in turns
+            ),
+            "observations": observation_counts,
+            "tamil_ratio": {
+                "mean": round(sum(ratios) / len(ratios), 3) if ratios else None,
+                "min": min(ratios) if ratios else None,
+                "below_gate": sum(1 for r in ratios if r < MIN_TAMIL_RATIO),
+            },
+            "latency_ms": {
+                "p50": durations[len(durations) // 2] if durations else None,
+                "max": durations[-1] if durations else None,
+            },
+            "tokens": {
+                "in": sum(turn.token_in for turn in turns),
+                "out": sum(turn.token_out for turn in turns),
+            },
+            "cost_usd": round(sum(turn.cost_usd for turn in turns), 6),
+        },
+        "results": [asdict(result) | {"mechanism": result.mechanism} for result in results],
+    }
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+
+def _print_capture_contract() -> None:
+    """State what one run records, so a reader can verify it before the run."""
+    print("capture contract (per turn):")
+    for line in (
+        "status_code, latency_ms, raw /avai/ask body (verbatim)",
+        "response_text as returned to the public",
+        "pulavar, workflow, routing_reason",
+        "is_abstained, abstention_reason, evidence_status",
+        "citations verified / unverified, claim count",
+        "muppal failed_gates + every gate verdict (score, reasons, evidence)",
+        "metadata.model, token_in, token_out, cost_usd",
+        "tamil ratio measured against gates.MIN_TAMIL_RATIO",
+        "observations: gate failures, contract replacement, open-domain abstention",
+    ):
+        print(f"  - {line}")
+    print("per run: dataset + rubric sha256, git commit/branch/dirty, python,")
+    print("         backend/model/api_base and the SANGAM_* env snapshot")
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--validate", action="store_true", help="check dataset and rubric only")
+    parser.add_argument("--dry-run", action="store_true", help="validate, print settings, do not call a model")
+    parser.add_argument("--out", type=Path, help="write the JSON report here")
+    parser.add_argument("--group", help="run one prompt group only")
+    parser.add_argument("--limit", type=int, help="run only the first N prompts")
+    parser.add_argument("--logs", action="store_true", help="keep app and LiteLLM logs")
+    args = parser.parse_args(argv)
+
+    dataset = load_dataset()
+    rubric = load_rubric()
+    problems = dataset_problems(dataset, rubric)
+    if problems:
+        print(f"dataset/rubric problems ({len(problems)}):")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+    prompts = dataset["prompts"]
+    print(
+        f"dataset {dataset['dataset_id']} v{dataset['version']} "
+        f"({dataset['status']}): {len(prompts)} prompts, "
+        f"{sum(len(p['turns']) for p in prompts)} turns, "
+        f"{len(dataset['groups'])} groups — ok"
+    )
+    _print_capture_contract()
+
+    if args.validate:
+        return 0
+
+    settings = run_settings(dataset)
+    model_config = settings["model"]
+    print(
+        f"model: {model_config['backend']}:{model_config['model']} "
+        f"api_base={model_config['api_base']} configured={model_config['configured']}"
+    )
+    if not model_config.get("configured"):
+        print(
+            "no provider credentials for this backend — a baseline run is not possible "
+            "here. Set the SANGAM_* / provider env vars, or run --validate to keep "
+            "working on the dataset. No estimated baseline is written."
+        )
+        return 2
+    if args.dry_run:
+        return 0
+
+    report = run(
+        dataset, only_group=args.group, limit=args.limit, logs=args.logs
+    )
+    summary = report["summary"]
+    print(
+        f"prompts {summary['prompts_run']} turns {summary['turns_run']} "
+        f"mechanisms {summary['mechanisms']} gates {summary['gate_failures']} "
+        f"tamil mean {summary['tamil_ratio']['mean']}"
+    )
+    out = args.out or REPORTS_DIR / f"baseline-{time.strftime('%Y%m%dT%H%M%S')}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"report written to {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

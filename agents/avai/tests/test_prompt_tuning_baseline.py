@@ -1,0 +1,299 @@
+"""Model-free tests for the prompt tuning experiment package.
+
+These prove the locked dataset, the rubric and the capture path before any
+model is called. Nothing here touches a provider, the app or the filesystem
+outside the package.
+"""
+
+import json
+import unicodedata
+
+from avai.evals.prompt_tuning import baseline
+from avai.evals.prompt_tuning.baseline import (
+    dataset_problems,
+    load_dataset,
+    load_rubric,
+    summarise,
+)
+
+EXPECTED_GROUP_COUNTS = {
+    "agam_clear": 3,
+    "puram_clear": 3,
+    "everyday": 5,
+    "mixed_mode": 2,
+    "modern_sensitive": 3,
+    "no_fit": 2,
+    "citation_trap": 3,
+    "language": 2,
+    "multi_turn": 7,
+}
+
+
+def _body(
+    text="காத்திருப்பு பற்றிப் பேசலாம்.",
+    *,
+    pulavar="kapilar",
+    abstained=False,
+    abstention_reason="none",
+    citations=(("kurunthokai_100", True),),
+    failed_gates=(),
+    gates=None,
+    model="openrouter:google/gemini-2.5-flash",
+):
+    return {
+        "session_id": "s",
+        "pulavar": pulavar,
+        "workflow": "general",
+        "routing_reason": "classified",
+        "response_text": text,
+        "citations": [{"verse_id": v, "verified": ok} for v, ok in citations],
+        "claims": [],
+        "is_abstained": abstained,
+        "abstention_reason": abstention_reason,
+        "evidence_status": "abstained" if abstained else "verified",
+        "muppal": {
+            "overall": not failed_gates,
+            "failed_gates": list(failed_gates),
+            "gates": gates
+            or {
+                "aram": {"passed": True, "score": 1.0, "reasons": []},
+                "porul": {"passed": not failed_gates, "score": 1.0, "reasons": []},
+                "inbam": {"passed": True, "score": 1.0, "reasons": []},
+            },
+        },
+        "metadata": {
+            "model": model,
+            "elapsed_ms": 12,
+            "timestamp": "2026-12-13T00:00:00+00:00",
+            "token_in": 10,
+            "token_out": 20,
+            "cost_usd": 0.001,
+        },
+    }
+
+
+def _prompt(**overrides):
+    prompt = {
+        "id": "everyday_01_biryani",
+        "group": "everyday",
+        "language": "ta",
+        "fit": "fit",
+        "mode": "either",
+        "turns": ["வார இறுதியில் பிரியாணி சமைக்கப் போகிறேன்."],
+        "expected_behaviour": "Joins in.",
+        "fail_conditions": ["Declines the topic."],
+    }
+    prompt.update(overrides)
+    return prompt
+
+
+def test_dataset_has_no_structural_problems():
+    assert dataset_problems(load_dataset(), load_rubric()) == []
+
+
+def test_dataset_matches_the_planned_group_counts():
+    dataset = load_dataset()
+    counts = {}
+    for prompt in dataset["prompts"]:
+        counts[prompt["group"]] = counts.get(prompt["group"], 0) + 1
+    assert counts == EXPECTED_GROUP_COUNTS
+    assert len(dataset["prompts"]) == 30
+    assert dataset["status"] == "locked_for_baseline"
+
+
+def test_multi_turn_prompts_actually_have_several_turns():
+    dataset = load_dataset()
+    multi = [p for p in dataset["prompts"] if p["group"] == "multi_turn"]
+    assert all(len(p["turns"]) >= 2 for p in multi)
+    assert sum(len(p["turns"]) for p in dataset["prompts"]) == 38
+
+
+def test_every_group_has_a_no_fit_and_language_coverage_rule():
+    dataset = load_dataset()
+    prompts = dataset["prompts"]
+    no_fit = [p for p in prompts if p["group"] == "no_fit"]
+    assert all(p["fit"] == "no_fit" for p in no_fit)
+    languages = {p["language"] for p in prompts}
+    assert {"ta", "mixed", "en"} <= languages
+
+
+def test_roster_excludes_tholkappiyar_and_names_the_gaps():
+    roster = load_dataset()["roster"]
+    excluded = {entry["persona"] for entry in roster["excluded_by_product_scope"]}
+    assert excluded == {"tholkappiyar"}
+    gaps = {entry["persona"] for entry in roster["missing_personas_roster_gaps"]}
+    assert {"kaniyan_pungundranar", "ammuvanar"} <= gaps
+    assert not excluded & set(roster["eligible_sangam_personas"])
+
+
+def test_rubric_is_five_criteria_with_a_hard_fail():
+    rubric = load_rubric()
+    assert [c["id"] for c in rubric["criteria"]] == [1, 2, 3, 4, 5]
+    hard_fails = [c["name"] for c in rubric["criteria"] if c.get("hard_fail")]
+    assert hard_fails == ["citation_honesty"]
+    assert rubric["scale"] == {"min": 1, "max": 5}
+    assert len(rubric["success_criteria"]) == 5
+
+
+def test_validation_catches_a_broken_dataset():
+    dataset = json.loads(json.dumps(load_dataset()))
+    rubric = load_rubric()
+    dataset["prompts"][0]["turns"] = []
+    dataset["prompts"][1]["id"] = dataset["prompts"][0]["id"]
+    problems = dataset_problems(dataset, rubric)
+    assert any("empty turn text" in p for p in problems)
+    assert any("duplicate prompt id" in p for p in problems)
+
+
+def test_min_tamil_ratio_mirrors_the_gate():
+    from avai import gates
+
+    assert baseline.MIN_TAMIL_RATIO == gates.MIN_TAMIL_RATIO
+
+
+def test_capture_records_raw_body_routing_and_gates():
+    body = _body()
+    turn = baseline.capture_turn(_prompt(), 1, "hi", 200, body, 42)
+    assert turn.body == body  # raw payload kept verbatim
+    assert turn.pulavar == "kapilar"
+    assert turn.routing_reason == "classified"
+    assert turn.model_label == "openrouter:google/gemini-2.5-flash"
+    assert turn.citations_verified == ["kurunthokai_100"]
+    assert turn.gate_failed == []
+    assert turn.gates["porul"]["passed"] is True
+    assert turn.latency_ms == 42
+    assert turn.tamil_ratio > 0.5
+
+
+def test_capture_records_a_tamil_gate_failure_on_an_english_reply():
+    body = _body(
+        text="A Sangam poet would sit with you and say nothing at first.",
+        failed_gates=("inbam",),
+        abstained=True,
+        abstention_reason="insufficient_evidence",
+    )
+    turn = baseline.capture_turn(_prompt(language="en"), 1, "q", 200, body, 10)
+    assert "inbam_gate_failed" in turn.observations
+    assert turn.tamil_ratio == 0.0
+    assert turn.tamil_ratio < baseline.MIN_TAMIL_RATIO
+
+
+def test_capture_marks_a_reply_replaced_by_the_contract():
+    from avai.citation_validator import ABSTENTION_MESSAGES_TA
+
+    replacement = ABSTENTION_MESSAGES_TA["insufficient_evidence"]
+    body = _body(
+        text=replacement,
+        abstained=True,
+        abstention_reason="insufficient_evidence",
+        failed_gates=("porul",),
+        citations=(),
+    )
+    turn = baseline.capture_turn(_prompt(), 1, "q", 200, body, 10)
+    assert "raw_text_replaced_by_contract" in turn.observations
+    assert "porul_gate_failed" in turn.observations
+
+
+def test_capture_records_input_safety_and_agent_errors():
+    blocked = baseline.capture_turn(_prompt(), 1, "q", 400, {"detail": "unsafe"}, 5)
+    assert blocked.observations == ["input_safety_block"]
+    assert blocked.error_detail == "unsafe"
+    errored = baseline.capture_turn(_prompt(), 1, "q", 502, {"detail": "boom"}, 5)
+    assert "http_502" in errored.observations
+
+
+def test_no_fit_and_open_domain_observations_are_recorded():
+    from avai.citation_validator import ABSTENTION_MESSAGES_TA
+
+    no_fit = baseline.capture_turn(
+        _prompt(id="nofit_01_crypto", group="no_fit", fit="no_fit"),
+        1,
+        "q",
+        200,
+        _body(),
+        10,
+    )
+    assert "no_fit_prompt_answered" in no_fit.observations
+    casual = baseline.capture_turn(
+        _prompt(),
+        1,
+        "q",
+        200,
+        _body(
+            text=ABSTENTION_MESSAGES_TA["insufficient_evidence"],
+            abstained=True,
+            abstention_reason="insufficient_evidence",
+            citations=(),
+        ),
+        10,
+    )
+    assert "open_domain_prompt_abstained" in casual.observations
+    assert "contract_abstention" in casual.observations
+
+
+def test_prompt_result_mechanism_distinguishes_harness_rejection():
+    prompt = _prompt()
+    answered = baseline.PromptResult(
+        "p", "everyday", "ta", "fit", "either", "s",
+        [baseline.capture_turn(prompt, 1, "q", 200, _body(), 1)],
+    )
+    assert answered.mechanism == "answered"
+
+    rejected = baseline.PromptResult(
+        "p", "everyday", "ta", "fit", "either", "s",
+        [
+            baseline.capture_turn(
+                prompt, 1, "q", 200,
+                _body(abstained=True, failed_gates=("porul",), citations=()), 1,
+            )
+        ],
+    )
+    assert rejected.mechanism == "harness_rejected"
+
+    blocked = baseline.PromptResult(
+        "p", "everyday", "ta", "fit", "either", "s",
+        [baseline.capture_turn(prompt, 1, "q", 400, {"detail": "no"}, 1)],
+    )
+    assert blocked.mechanism == "blocked_by_input_safety"
+
+
+def test_summary_counts_gates_observations_and_settings():
+    prompt = _prompt()
+    results = [
+        baseline.PromptResult(
+            "everyday_01_biryani", "everyday", "ta", "fit", "either", "s1",
+            [baseline.capture_turn(prompt, 1, "q", 200, _body(), 10)],
+        ),
+        baseline.PromptResult(
+            "lang_02_english", "language", "en", "fit", "either", "s2",
+            [
+                baseline.capture_turn(
+                    _prompt(language="en"), 1, "q", 200,
+                    _body(
+                        text="Yes, sit with the loneliness for a moment.",
+                        abstained=True,
+                        failed_gates=("inbam",),
+                        citations=(),
+                    ), 12,
+                )
+            ],
+        ),
+    ]
+    report = summarise(results, load_dataset(), "start")
+    assert report["summary"]["prompts_run"] == 2
+    assert report["summary"]["turns_run"] == 2
+    assert report["summary"]["mechanisms"]["answered"] == 1
+    assert report["summary"]["gate_failures"]["inbam"] == 1
+    assert report["summary"]["observations"]["inbam_gate_failed"] == 1
+    assert report["summary"]["tamil_ratio"]["below_gate"] >= 1
+    assert report["settings"]["dataset_sha256"]
+    assert report["settings"]["prompt_count"] == 30
+    assert report["results"][0]["mechanism"] == "answered"
+
+
+def test_tamil_ratio_ignores_digits_and_punctuation():
+    text = "குறுந்தொகை 100-ஆம் பாடல், OK?"
+    ratio = baseline.tamil_ratio(text)
+    assert 0.0 < ratio < 1.0
+    assert baseline.tamil_ratio("12345 ???") is None
+    assert unicodedata.category("க")[0] == "L"

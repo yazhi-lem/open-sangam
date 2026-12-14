@@ -1,0 +1,3 @@
+# Generated baseline reports are evidence for one run, not docs.
+# Data lands here; add a report to git only by force-add with a reason.
+*.json
