@@ -187,8 +187,30 @@ def dataset_problems(dataset: dict[str, Any], rubric: dict[str, Any]) -> list[st
     eligible = set(roster.get("eligible_sangam_personas") or [])
     if excluded & eligible:
         problems.append("a persona is both eligible and excluded: " + ", ".join(sorted(excluded & eligible)))
-    if "tholkappiyar" not in excluded:
-        problems.append("tholkappiyar must be recorded as excluded by product scope")
+    # Plan §4: Sangam-only roster. Tolkappiyam is not an anthology poem set, and
+    # Thiruvalluvar (post-Sangam) and Bharatiyar (modern) are out by name.
+    required_exclusions = {"tholkappiyar", "thiruvalluvar", "bharathiyar"}
+    missing_exclusions = required_exclusions - excluded
+    if missing_exclusions:
+        problems.append(
+            "out-of-scope poets not recorded as excluded: "
+            + ", ".join(sorted(missing_exclusions))
+        )
+
+    # The two scoring rules the lead asked to see stated, not implied.
+    cap = rubric.get("participation_cap") or {}
+    if not str(cap.get("status", "")).startswith("proposed"):
+        problems.append("rubric participation_cap must be marked proposed/pending confirmation")
+    if 1 not in (cap.get("applies_to") or []):
+        problems.append("rubric participation_cap must apply to criterion 1")
+    criterion_one = next((c for c in criteria if c.get("id") == 1), {})
+    if "participation_cap" not in (criterion_one.get("notes") or ""):
+        problems.append("criterion 1 notes must point at the participation_cap rule")
+    if "sangam_term_gloss" not in (rubric.get("scoring_rules") or {}):
+        problems.append("scoring_rules must state the Sangam-term gloss expectation")
+    criterion_four = next((c for c in criteria if c.get("id") == 4), {})
+    if "plain-language" not in (criterion_four.get("notes") or ""):
+        problems.append("criterion 4 notes must state the one-line gloss expectation")
     return problems
 
 

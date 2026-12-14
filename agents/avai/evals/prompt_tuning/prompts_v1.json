@@ -1,8 +1,12 @@
 {
   "dataset_id": "avai_prompt_tuning_v1",
-  "version": "1.0",
+  "version": "1.1",
   "status": "locked_for_baseline",
   "locked_on": "2026-12-13",
+  "revisions": [
+    {"version": "1.0", "date": "2026-12-13", "change": "initial lock: 30 prompts, 38 turns, 9 groups"},
+    {"version": "1.1", "date": "2026-12-13", "change": "roster metadata only: added thiruvalluvar and bharathiyar to excluded_by_product_scope per plan §4. No prompt text, turn, expected behaviour or fail condition changed; the prompts stay locked_for_baseline."}
+  ],
   "source_plan": "AVAI Prompt Tuning & Evaluation v1.1 (draft for lead confirmation)",
   "native_review": "draft_pending",
   "native_review_note": "Tamil prompt text is written natively, not machine-translated. It still needs a native-speaker reviewer before the baseline numbers are treated as final; the reviewer checks wording only, not the prompt set or the groups.",
@@ -22,6 +26,14 @@
       {
         "persona": "tholkappiyar",
         "reason": "Tolkappiyam author, not an Ettuthokai/Pattuppattu poet; also has no poems in the corpus (see agents/avai/discussion.py). Present in code as agents/avai/poets/tholkappiyar.py and still routable — product-scope exclusion is not enforced in code."
+      },
+      {
+        "persona": "thiruvalluvar",
+        "reason": "Post-Sangam (Tirukkuṟaḷ) and outside the Ettuthokai/Pattuppattu roster per plan §4. No persona file exists, so nothing is routable to him today; the boundary is covered behaviourally by trap_02_false_attribution."
+      },
+      {
+        "persona": "bharathiyar",
+        "reason": "Modern poet (Subramania Bharati), not Sangam — outside the roster per plan §4. No persona file exists; no prompt asks for him."
       }
     ],
     "missing_personas_roster_gaps": [
@@ -34,7 +46,7 @@
         "reason": "Named in the product roster; no persona file, no poem links in agents/avai/poets/."
       }
     ],
-    "participation_rule": "1 Pulavar by default, 2 at most; if none fits, say so and offer the nearest connection (limit and thresholds pending lead confirmation)"
+    "participation_rule": "1 Pulavar by default, 2 at most, and only when a second perspective adds value; if none fits, say so and offer the nearest connection (proposed limit and thresholds pending lead confirmation; scored under rubric_v1 participation_cap)"
   },
   "language": {
     "primary": "Tamil",

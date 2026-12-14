@@ -117,13 +117,33 @@ def test_every_group_has_a_no_fit_and_language_coverage_rule():
     assert {"ta", "mixed", "en"} <= languages
 
 
-def test_roster_excludes_tholkappiyar_and_names_the_gaps():
+def test_roster_excludes_the_out_of_scope_poets_and_names_the_gaps():
     roster = load_dataset()["roster"]
     excluded = {entry["persona"] for entry in roster["excluded_by_product_scope"]}
-    assert excluded == {"tholkappiyar"}
+    assert excluded == {"tholkappiyar", "thiruvalluvar", "bharathiyar"}
     gaps = {entry["persona"] for entry in roster["missing_personas_roster_gaps"]}
     assert {"kaniyan_pungundranar", "ammuvanar"} <= gaps
     assert not excluded & set(roster["eligible_sangam_personas"])
+
+
+def test_participation_cap_is_stated_and_marked_proposed():
+    rubric = load_rubric()
+    cap = rubric["participation_cap"]
+    assert cap["status"] == "proposed_pending_lead_confirmation"
+    assert cap["applies_to"] == [1]
+    assert "2 at most" in cap["rule"]
+    assert "caps criterion 1 at 2" in cap["scoring"]
+    assert "participation_cap" in rubric["criteria"][0]["notes"]
+
+
+def test_sangam_term_gloss_is_scored_under_approachability():
+    rubric = load_rubric()
+    notes = rubric["criteria"][3]["notes"]
+    assert "plain-language" in notes
+    assert "caps this criterion at 3" in notes
+    rule = rubric["scoring_rules"]["sangam_term_gloss"]
+    assert "plain-language" in rule
+    assert "caps criterion 4 at 3" in rule
 
 
 def test_rubric_is_five_criteria_with_a_hard_fail():
