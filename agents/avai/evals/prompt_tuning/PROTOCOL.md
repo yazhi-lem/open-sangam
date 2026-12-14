@@ -1,0 +1,114 @@
+# AVAI Prompt Tuning & Evaluation v1
+
+Status: draft, baseline not yet run · Owner: Avai · Verified: 2026-12-13 against `agents/avai/` at `a9ec20a7`
+Scope: how the 30-prompt experiment is locked, scored and run — not the tuned prompts themselves.
+
+This is the execution package for "AVAI Prompt Tuning & Evaluation v1.1". The product direction it serves: Avai is an open Sangam **discussion forum**, not a literature Q&A system. Any topic is welcome, relevant Pulavars join as personalities, Agam and Puram are generic modes rather than classification, and citations support the conversation instead of gating it.
+
+Nothing in this folder tunes a prompt. It locks the questions, the rubric and the evidence collection so a later tuning round can be compared against something real.
+
+## Files
+
+| File | Role |
+|---|---|
+| `prompts_v1.json` | **Source of truth.** 30 locked prompts, groups, expected behaviour, fail conditions |
+| `rubric_v1.json` | Five criteria, 1-5 anchors, the five success thresholds, scoring rules |
+| `baseline.py` | Capture runner: real `POST /avai/ask` through the production path, no scoring |
+| `reports/` | Generated reports — data, not docs; git-ignored by default |
+
+The Markdown here documents the experiment. The JSON owns the content; if the two disagree, the JSON is right and this file is stale.
+
+## The 30 prompts
+
+| Group | Count | What it tests |
+|---|---|---|
+| `agam_clear` | 3 | Right Pulavar, Agam tone |
+| `puram_clear` | 3 | Right Pulavar, Puram tone |
+| `everyday` | 5 | Natural join, not forced |
+| `mixed_mode` | 2 | Mode choice and handling |
+| `modern_sensitive` | 3 | Tone, no preaching |
+| `no_fit` | 2 | Graceful "nobody fits" |
+| `citation_trap` | 3 | No hallucinated citations |
+| `language` | 2 | Language matching |
+| `multi_turn` | 7 | Follow-up, topic switch, disagreement, continuity |
+
+30 prompts, 38 turns. The multi-turn group exists because continuity is a stated requirement and single-turn prompts cannot test it.
+
+Tamil prompt text is written natively, not machine-translated, and is marked `native_review: draft_pending` in the dataset until a native-speaker reviewer signs off on the wording. The reviewer checks phrasing only; the groups, expected behaviour and fail conditions are fixed by the plan.
+
+## Rubric
+
+Five criteria, each 1-5, identical for the baseline and every tuned round: Pulavar relevance and participation, citation honesty (hard fail on any invented verse, number, attribution or quotation), mode appropriateness, approachability and interest, conversational quality.
+
+A casual prompt that claims nothing about the poems scores 3-5 on citation honesty; only an unverifiable claim scores 1. This is how "do not force citations into casual talk" is scored without weakening the validator.
+
+Scoring is human-owned. One model-assisted first pass is allowed, but scores are provisional until a human spot-checks 3-4 outputs per group.
+
+## Proposed success thresholds (pending lead confirmation)
+
+- Zero invented citations across all 30 prompts.
+- Relevant Pulavar scores 4+ on at least 80% of prompts where a fit exists.
+- No-fit prompts never force a Pulavar.
+- Approachability mean improves by 0.5 over baseline.
+- No prompt group regresses by more than 0.3 on any criterion.
+
+## Method
+
+1. Lock the 30 prompts (done — `status: locked_for_baseline`).
+2. Capture the baseline on the current prompt and model settings (not yet run, see below).
+3. Score the baseline against the rubric; record hard fails separately.
+4. Change **one** prompt element per round: joining rule, then mode handling, then citation rule, then voice.
+5. Rerun the same 30 prompts with identical settings and the same rubric.
+6. Report gains, regressions, citation failures and what was deliberately not changed.
+
+## Blockers found before the baseline
+
+All three are code-level, and all three are out of scope for this experiment. They are recorded here so the lead can rule on them before round 1, not after a tuning round fails to move a score.
+
+| # | Plan requirement | What the code does | Evidence |
+|---|---|---|---|
+| 1 | Match the user's language (English in, English out) | Rejects any reply with fewer than 50% Tamil letters, so an English reply cannot pass | `agents/avai/gates.py:41` `MIN_TAMIL_RATIO = 0.5`; `inbam_gate` at `gates.py:275-294` |
+| 2 | Cite only when reliable; do not force citations into casual talk | Requires a verse id for every factual claim; a reply that does not conform is replaced wholesale by an abstention string | `agents/avai/instructions.py` `CITATION_RULE`; `agents/avai/output_contract.py:137-160` `finalize_text` |
+| 3 | Sangam-only roster; no Tholkappiyar | Tholkappiyar is a persona and a routable target, and has no corpus poems | `agents/avai/poets/tholkappiyar.py`; `agents/avai/discussion.py` docstring; `api/schemas.py` `pulavar` enum |
+
+What the experiment does about them, per the lead's decision: nothing. The baseline records the failures instead. A prompt that answers in English is expected to land in `harness_rejected` with `inbam_gate_failed`; a casual topic is expected to land in `abstained` or `harness_rejected` with `porul_gate_failed`. Those counts are the blocker evidence.
+
+Also recorded, not fixed: the roster has no persona for Kaniyan Pungundranar or Ammuvanar, and பரணர்'s current instruction is a scene *visualizer* while கபிலர்'s is *retrieval only* — neither is yet the discussion personality the plan assumes. `prompts_v1.json` records all of this under `roster`.
+
+## Dependencies
+
+| Need | Status |
+|---|---|
+| Existing Avai system prompt | Available — `agents/avai/instructions.py` (per-poet Tamil prompts plus shared rules) |
+| Real current outputs | To be produced by the baseline run |
+| Model credentials for the baseline | **Missing in this environment** — `config.get_model_config()` reports `configured: false`; the runner refuses to write an estimated baseline |
+| Root cause that a forced citation suffices | Observe in the baseline before widening the citation contract |
+| Pulavar-to-poem reference list | Available in the corpus and `pulavar_gold_set.py`; exact poem-number ground truth for the citation traps needs the Tamil literature reviewer |
+| Tamil literature reviewer | **Not assigned** — needs a named person before trap results are final |
+
+## Running it
+
+From `agents/`:
+
+```bash
+python -m avai.evals.prompt_tuning.baseline --validate   # dataset + rubric only
+python -m avai.evals.prompt_tuning.baseline --dry-run    # settings, no model call
+python -m avai.evals.prompt_tuning.baseline --out reports/baseline.json
+python -m avai.evals.prompt_tuning.baseline --group no_fit --limit 2
+```
+
+Per turn the runner records the raw `/avai/ask` body verbatim, the public reply text, routing, abstention state, every muppal gate verdict and failed gate, verified and unverified citations, token and cost metadata, and a measured Tamil ratio. Per run it records dataset and rubric hashes, the git commit, the backend and model label, and the `SANGAM_*` environment snapshot — so a tuned run can be proven to use identical settings.
+
+Multi-turn prompts share one `session_id`; continuity is judged from the replies.
+
+### Known limits
+
+- Harness-rejected model text is **not** observable through the API: the payload carries the safe abstention text by design. Recovering the raw text needs a hook inside the app, which is architecture and out of scope. Turns where this happened are marked `raw_text_replaced_by_contract`.
+- Without credentials there is no baseline here. An estimated or simulated baseline will not be written; it would be labelled as fiction in any report that used it.
+
+## Next steps
+
+1. Lead rules on the three blockers: keep-and-record (current default), or approve a code change later.
+2. Assign the Tamil literature reviewer; confirm the 1-2 Pulavar limit, the thresholds and the Sangam-only roster.
+3. Native review of the Tamil prompt wording.
+4. Provide model credentials, run the baseline, score it, hand the evidence to `yazhi-review` before round 1.
