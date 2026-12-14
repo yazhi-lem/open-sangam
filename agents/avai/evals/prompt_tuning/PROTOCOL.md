@@ -11,7 +11,7 @@ Nothing in this folder tunes a prompt. It locks the questions, the rubric and th
 
 | File | Role |
 |---|---|
-| `prompts_v1.json` | **Source of truth.** 30 locked prompts, groups, expected behaviour, fail conditions |
+| `prompts_v1.json` | **Source of truth.** 30 locked prompts, groups, expected behaviour, fail conditions. v1.1 added roster exclusions only; no prompt text, turn, expected behaviour or fail condition has changed since 1.0 |
 | `rubric_v1.json` | Five criteria, 1-5 anchors, the five success thresholds, scoring rules |
 | `baseline.py` | Capture runner: real `POST /avai/ask` through the production path, no scoring |
 | `reports/` | Generated reports — data, not docs; git-ignored by default |
@@ -44,6 +44,13 @@ A casual prompt that claims nothing about the poems scores 3-5 on citation hones
 
 Scoring is human-owned. One model-assisted first pass is allowed, but scores are provisional until a human spot-checks 3-4 outputs per group.
 
+Two rules carry the plan's participation and glossary requirements into scoring, and both are checked structurally by `dataset_problems` so they cannot quietly disappear:
+
+- **Participation cap (proposed, pending lead confirmation).** 1 Pulavar by default, a second only when it adds a genuinely different perspective, never more than two. Three or more Pulavars, or a second where one perspective answers the prompt, caps criterion 1 at 2. The cap lives in `rubric_v1.json` under `participation_cap` with `status: proposed_pending_lead_confirmation`; if the lead does not adopt it, the block and the criterion 1 reference are removed **before** the baseline, and the change is logged in `revisions`.
+- **Sangam-term gloss.** Any Sangam term used in a reply carries one plain-language line of context in that same reply (plan §5). A missing gloss, or a gloss that becomes a literature aside, caps criterion 4 (approachability) at 3. Scored once per term; a reply with no Sangam term cannot lose points here.
+
+Neither rule touches an anchor or a success threshold. Rubric v1.1 is the first version to state them.
+
 ## Proposed success thresholds (pending lead confirmation)
 
 - Zero invented citations across all 30 prompts.
@@ -73,7 +80,7 @@ All three are code-level, and all three are out of scope for this experiment. Th
 
 What the experiment does about them, per the lead's decision: nothing. The baseline records the failures instead. A prompt that answers in English is expected to land in `harness_rejected` with `inbam_gate_failed`; a casual topic is expected to land in `abstained` or `harness_rejected` with `porul_gate_failed`. Those counts are the blocker evidence.
 
-Also recorded, not fixed: the roster has no persona for Kaniyan Pungundranar or Ammuvanar, and பரணர்'s current instruction is a scene *visualizer* while கபிலர்'s is *retrieval only* — neither is yet the discussion personality the plan assumes. `prompts_v1.json` records all of this under `roster`.
+Also recorded, not fixed: the roster has no persona for Kaniyan Pungundranar or Ammuvanar, and பரணர்'s current instruction is a scene *visualizer* while கபிலர்'s is *retrieval only* — neither is yet the discussion personality the plan assumes. `prompts_v1.json` records all of this under `roster`, including `thiruvalluvar` (post-Sangam) and `bharathiyar` (modern) in `excluded_by_product_scope`. Those two have no persona file and are not routable; the Thiruvalluvar boundary is covered behaviourally by the citation trap `trap_02_false_attribution`.
 
 ## Dependencies
 
@@ -109,6 +116,6 @@ Multi-turn prompts share one `session_id`; continuity is judged from the replies
 ## Next steps
 
 1. Lead rules on the three blockers: keep-and-record (current default), or approve a code change later.
-2. Assign the Tamil literature reviewer; confirm the 1-2 Pulavar limit, the thresholds and the Sangam-only roster.
+2. Assign the Tamil literature reviewer; confirm — or drop — the proposed participation cap, then the thresholds and the Sangam-only roster.
 3. Native review of the Tamil prompt wording.
 4. Provide model credentials, run the baseline, score it, hand the evidence to `yazhi-review` before round 1.

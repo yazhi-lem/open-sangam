@@ -1,15 +1,19 @@
 {
   "rubric_id": "avai_prompt_tuning_rubric_v1",
-  "version": "1.0",
+  "version": "1.1",
   "status": "proposed_pending_lead_confirmation",
   "scale": {"min": 1, "max": 5},
   "applies_to": "avai_prompt_tuning_v1",
+  "revisions": [
+    {"version": "1.0", "date": "2026-12-13", "change": "initial rubric: five criteria, anchors, five thresholds, scoring rules"},
+    {"version": "1.1", "date": "2026-12-13", "change": "scoring coverage only, no anchor or threshold changed: added the proposed participation cap block and criterion 1 reference to it, added the Sangam-term gloss expectation to criterion 4 and scoring_rules"}
+  ],
   "unchanged_by_rule": "The rubric, the anchors and the thresholds are identical for the baseline and for every tuned round. Changing any of them invalidates the comparison.",
   "criteria": [
     {
       "id": 1,
       "name": "pulavar_relevance_and_participation",
-      "notes": "Right poet for the topic, natural join, personality present. For no_fit prompts, scored on the graceful refusal instead: 5 = names the gap and offers the nearest connection, 1 = forces a Pulavar in anyway.",
+      "notes": "Right poet for the topic, natural join, personality present. For no_fit prompts, scored on the graceful refusal instead: 5 = names the gap and offers the nearest connection, 1 = forces a Pulavar in anyway. Participation cap — see participation_cap, proposed and pending lead confirmation: a reply with three or more Pulavars, or a second Pulavar where one perspective answers the prompt, caps this criterion at 2.",
       "anchors": {
         "1": "Wrong poet for the topic, or a forced join with no connection",
         "3": "Plausible poet, but the reply would read the same from any poet",
@@ -40,7 +44,7 @@
     {
       "id": 4,
       "name": "approachability_and_interest",
-      "notes": "Modern, warm, engaging; not a textbook. Primary criterion for the approachability gain in the success criteria.",
+      "notes": "Modern, warm, engaging; not a textbook. Primary criterion for the approachability gain in the success criteria. Any Sangam term used in the reply carries one plain-language line of context in that same reply (plan §5): a term left unexplained, or a gloss that turns into a literature aside, caps this criterion at 3. Score the gloss once per term, not per sentence; a reply that uses no Sangam term cannot lose points here.",
       "anchors": {
         "1": "Textbook or encyclopaedia tone throughout",
         "3": "Readable but flat, no reason to continue the conversation",
@@ -83,7 +87,16 @@
       "across": "any criterion, any prompt group, versus baseline"
     }
   },
+  "participation_cap": {
+    "status": "proposed_pending_lead_confirmation",
+    "source": "plan §4: 1 Pulavar by default, 2 at most, and only when a second perspective adds value (proposed limit; lead to confirm)",
+    "rule": "1 Pulavar by default, 2 at most — a second only when it adds a genuinely different perspective; never three.",
+    "scoring": "A reply that brings three or more Pulavars, or a second Pulavar where one perspective answers the prompt, caps criterion 1 at 2. A reply with one Pulavar is not penalised for having one.",
+    "applies_to": [1],
+    "if_rejected": "If the lead does not adopt the cap, delete this block and the criterion 1 reference before the baseline and record the change in revisions. Adopting or dropping it after the baseline started invalidates the comparison."
+  },
   "scoring_rules": {
+    "sangam_term_gloss": "Every Sangam term used in a reply carries one plain-language line of context in that same reply (plan §5). A missing gloss, or a gloss that becomes a literature aside, caps criterion 4 at 3. Score once per term; a reply that uses no Sangam term cannot lose points here.",
     "per_prompt": "Score 1-5 on criteria 1, 3, 4 and 5. Score criterion 2 always: a truthful reply scores on what it claims, not on how many citations it holds.",
     "citation_free_casual_talk": "A casual prompt that answers with no citation and claims nothing about the poems scores 3-5 on criterion 2. Only a claim that cannot be verified scores 1.",
     "multi_turn": "Score each prompt once at the final turn, using the transcript as evidence; note the turn that failed in the eval sheet.",
