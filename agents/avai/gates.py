@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 from typing import Mapping, Optional
 
-from .citation_validator import verify_tamil_purity
+from .citation_validator import UNRECORDED_TINAI_SENTINEL, verify_tamil_purity
 from .tani_tamil import load_lexicon
 from .harness import GateResult, MuppalGate
 from .reasons_ta import aram_reasons, inbam_reasons, porul_reasons
@@ -29,9 +29,10 @@ from .schemas import PulavarAnswer
 _ACCEPTED_EVIDENCE_STATUSES = frozenset({"verified", "partially_verified"})
 
 # The corpus' own sentinel for "no tiṇai recorded" (Purananooru: 398/400 records).
-# Only this literal is exempted from the mupporul requirement: a missing or blank
-# field is missing metadata, never this sentinel, and must not be read as it.
-_UNRECORDED_TINAI = frozenset({"unknown"})
+# Imported from the validator so the two definitions cannot drift; that module's
+# set is wider by the blank value on purpose (a missing field is missing
+# metadata, never this sentinel), which is why only the literal is exempted here.
+_UNRECORDED_TINAI = frozenset({UNRECORDED_TINAI_SENTINEL})
 
 # --------------------------------------------------------------------------- #
 # இன்பம் (inbam) tunables — lenient by design; this gate flags, it does not

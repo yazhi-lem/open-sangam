@@ -652,3 +652,283 @@ def test_a_non_string_footnote_target_abstains_without_crashing():
     assert public.is_abstained is True
     assert public.abstention_reason == "fabricated_reference"
     assert public.citations == []
+
+
+# --------------------------------------------------------------------------- #
+# Review round 2 — B: an unsupported poet attribution is not delivered
+#
+# purananooru_001 records no poet (poet: null), and every purananooru record is
+# the same. ``verify_poet_attribution`` returns True when no hint is supplied,
+# and a name outside ``_POET_NORMALIZATION`` supplies none, so an unknown name
+# for a null-poet record used to ship as ``verified``. The claim-level guard
+# reads the claim instead of the hint map.
+# --------------------------------------------------------------------------- #
+
+_PURA_POET_CLAIM = (
+    "புறநானூற்றின் கடவுள் வாழ்த்துப் பாடலான முதல் பாடலைப் பாடியவர் "
+    "பாரதம் பாடிய பெருந்தேவனார் ஆவார் [purananooru_001]."
+)
+
+
+def test_a_named_poet_for_a_null_poet_record_is_not_delivered():
+    _asserted_abstention(_door(_PURA_POET_CLAIM, _QUERY_URAI).public_answer)
+
+
+def test_an_unknown_poet_name_is_not_rescued_by_the_hint_map():
+    """The hole was names *outside* ``_POET_NORMALIZATION`` — the hint is None."""
+    claim = "இப்பாடலைப் பாடியவர் மதுரைக் கணக்காயனார் [purananooru_001]."
+    _asserted_abstention(_door(claim, _QUERY_URAI).public_answer)
+
+
+def test_a_poet_question_does_not_produce_an_attribution():
+    """Asked, not asserted: no name may be invented, in any outcome."""
+    final = _door("இப்பாடலைப் பாடியவர் யார் [purananooru_001]?", _QUERY_URAI)
+    public = final.public_answer
+
+    assert public.is_abstained is False  # a question makes no factual claim
+    assert "பெருந்தேவனார்" not in public.answer_text
+    assert "பாரதம்" not in public.answer_text
+
+
+_PURA_CONTEXT = (
+    "இப்பாடலில் சிவபெருமானின் தவக்கோலம், கொன்றை மாலை, வெள்ளைக் காளை "
+    "விவரிக்கப்படுகின்றன; "
+)
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "இப்பாடலைப் பாடிய புலவர் தெரியவில்லை",
+        "இப்பாடலைப் பாடிய புலவர் யாரெனக் கூறுக",
+    ],
+)
+def test_a_role_word_or_admission_is_not_treated_as_an_attribution(tail):
+    """The claim shares content with the poem, so only the attribution guard
+    can reject it: an admission ("not known") and a request are not
+    attributions."""
+    text = f"{_PURA_CONTEXT}{tail} [purananooru_001]."
+    public = _door(text, _QUERY_URAI).public_answer
+
+    assert public.is_abstained is False
+    assert [c.source_id for c in public.citations] == ["purananooru_001"]
+
+
+def test_the_same_claim_with_a_name_is_rejected():
+    """The control for the pair above: same content, one added attribution."""
+    text = f"{_PURA_CONTEXT}இதைப் பாடியவர் மதுரைக் கணக்காயனார் [purananooru_001]."
+    _asserted_abstention(_door(text, _QUERY_URAI).public_answer)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("இப்பாடலைப் பாடியவர் பாரதம் பாடிய பெருந்தேவனார் ஆவார்", True),
+        ("இதைப் பாடியவர் மதுரைக் கணக்காயனார்", True),
+        ("இப்பாடல் புலவர் பெருந்தேவனார் பாடியது", True),
+        ("இப்பாடலைப் பாடியவர் யார்?", False),
+        ("இப்பாடலின் பாடியவர் என்பவர் யார்", False),
+        ("சங்கப் புலவர் பற்றிக் கூறுக", False),
+        ("இப்பாடலில் சிவபெருமானின் தவக்கோலம் விவரிக்கப்படுகிறது", False),
+    ],
+)
+def test_the_poet_guard_reads_the_claim_not_the_hint_map(text, expected):
+    from avai.citation_validator import _asserts_poet_attribution
+
+    assert _asserts_poet_attribution(text) is expected
+
+
+# --------------------------------------------------------------------------- #
+# Review round 2 — P1: a classification the corpus *contradicts* is rejected
+#
+# Pre-existing, but it lived in the function this PR edits: the unrecorded guard
+# only fired when the record had no tiṇai, so a wrong classification of a
+# recorded poem passed on the poem-name overlap and shipped as ``verified``.
+# --------------------------------------------------------------------------- #
+
+_CONTRADICTED_CLAIM = "குறுந்தொகை 100-ஆம் பாடல் முல்லைத் திணையைச் சேர்ந்தது [kurunthokai_100]."
+
+
+def test_a_contradicted_classification_on_a_recorded_tinai_is_not_delivered():
+    _asserted_abstention(_door(_CONTRADICTED_CLAIM, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer)
+
+
+def test_grounding_rejects_a_contradicted_recorded_classification():
+    from avai.citation_validator import check_claim_grounding
+    from avai.tools import get_verse
+
+    ok, note = check_claim_grounding(
+        "இப்பாடல் முல்லைத் திணையைச் சேர்ந்தது", get_verse("kurunthokai_100")
+    )
+
+    assert ok is False
+    assert note and "records 'kurinji'" in note
+
+
+def test_a_contradiction_with_one_of_two_citations_is_rejected():
+    """The guard reads the complete resolved set, not the first citation."""
+    claim = (
+        "இப்பாடல் முல்லைத் திணையைச் சேர்ந்தது "
+        "[kurunthokai_100] [ainkurunooru_401]."
+    )
+    _asserted_abstention(_door(claim, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer)
+
+
+def test_a_correct_classification_through_the_grounding_api_is_still_accepted():
+    from avai.citation_validator import check_claim_grounding
+    from avai.tools import get_verse
+
+    ok, note = check_claim_grounding(
+        "இப்பாடல் குறிஞ்சித் திணையைச் சேர்ந்தது", get_verse("kurunthokai_100")
+    )
+
+    assert ok is True
+    assert note is None
+
+
+def test_the_akam_only_vocabulary_does_not_catch_a_puram_classification():
+    """Documented gap, pinned so it cannot be mistaken for coverage.
+
+    ``_TINAI_TA`` holds the five akam names; Purananooru — whose unrecorded
+    tiṇai this PR makes deliverable — is puram tiṇai. Adding
+    வெட்சி/வஞ்சி/உழிஞை/தும்பை/வாகை is a reviewed vocabulary change with a
+    Tolkappiyam source and native review, so it is deliberately out of scope.
+    The claim below shares textual content with the poem, so generic grounding
+    does not catch it either: only the missing vocabulary would.
+    """
+    claim = (
+        "இப்பாடலில் யானை, மழை, கற்பாறை விவரிக்கப்படுகின்றன; "
+        "இது வெட்சித் திணையைச் சேர்ந்தது [malaipadukadam_17]."
+    )
+    public = _door(claim, _QUERY_MALA).public_answer
+
+    assert public.is_abstained is False  # the known gap
+    assert [c.source_id for c in public.citations] == [_MAL]
+
+
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "இப்பாடல் முல்லை திணை கூறுகிறது [malaipadukadam_17].",
+        "இப்பாடல் குறிஞ்சி திணை எனக் கூறுகிறது [malaipadukadam_17].",
+        "இப்பாடல் குறிஞ்சி திணை குறிப்பிடுகிறது [malaipadukadam_17].",
+    ],
+)
+def test_an_assertion_after_the_tinai_word_is_still_a_classification(claim):
+    """P2: the bare stem "கூறு" matched inside "கூறுகிறது", so word order alone
+    decided the verdict — the same meaning escaped when the verb came second."""
+    _asserted_abstention(_door(claim, _QUERY_MULLAI_CLAIM).public_answer)
+
+
+def test_word_order_does_not_change_the_classification_verdict():
+    from avai.citation_validator import _asserted_tinai_term
+
+    assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுகிறது") == "mullai"
+    assert _asserted_tinai_term("இப்பாடல் முல்லை திணை எனக் கூறுகிறது") == "mullai"
+
+
+def test_the_unrecorded_sentinel_is_shared_with_the_gate():
+    """Nit 1: one definition, and the validator's set is wider by blank only."""
+    from avai.citation_validator import (
+        UNRECORDED_TINAI_SENTINEL,
+        _UNRECORDED_TINAI_VALUES,
+    )
+    from avai.gates import _UNRECORDED_TINAI
+
+    assert _UNRECORDED_TINAI == frozenset({UNRECORDED_TINAI_SENTINEL})
+    assert _UNRECORDED_TINAI_VALUES - _UNRECORDED_TINAI == {""}
+
+
+# --------------------------------------------------------------------------- #
+# Review note: the guards must be total over malformed corpus records
+#
+# ``_verse_tinai_unrecorded`` called ``.strip()`` on the raw field, so a JSON
+# record carrying an int or a list in ``tinai`` raised ``AttributeError`` inside
+# ``validate_answer``. The gate side already normalised a non-string to blank;
+# the validator side now does the same, so a malformed record can never crash
+# the door and can never earn the exemption.
+# --------------------------------------------------------------------------- #
+@pytest.mark.parametrize("value", [42, ["unknown"], {"a": 1}, None, "  "])
+def test_a_non_string_tinai_is_missing_metadata_and_never_crashes(value):
+    from avai.citation_validator import (
+        _recorded_tinai_mismatch,
+        _verse_tinai_unrecorded,
+    )
+
+    verse = {"id": "purananooru_001", "tinai": value}
+
+    assert _verse_tinai_unrecorded(verse) is True
+    assert _recorded_tinai_mismatch("இப்பாடல் முல்லைத் திணையைச் சேர்ந்தது", verse) is None
+
+
+@pytest.mark.parametrize("value", [42, ["புலவர்"], None])
+def test_a_non_string_poet_is_missing_metadata_and_never_crashes(value):
+    from avai.citation_validator import _verse_poet_unrecorded
+
+    assert _verse_poet_unrecorded({"id": "purananooru_001", "poet": value}) is True
+
+
+def test_a_malformed_corpus_record_does_not_crash_the_door(monkeypatch):
+    """End-to-end: the public door returns an answer either way."""
+    from avai.tools.corpus import get_verse
+    from avai.citation_validator import verify_source
+
+    verse = dict(get_verse("kurunthokai_100"))
+    verse["tinai"] = 42
+    verse["poet"] = ["கபிலர்"]
+    monkeypatch.setattr(
+        "avai.citation_validator.verify_source",
+        lambda sid: verify_source(sid) if sid != "kurunthokai_100" else (True, verse, None),
+    )
+
+    public = _door(
+        "இப்பாடல் கற்பாறை, யானை, மழை விவரிக்கப்படுகின்றன [kurunthokai_100].",
+        "குறுந்தொகை 100 பற்றிக் கூறுக.",
+    ).public_answer
+
+    # A malformed record is missing metadata, so it is not a recorded tiṇai and
+    # earns no exemption; what matters here is that no guard raised.
+    assert isinstance(public.answer_text, str)
+
+
+# --------------------------------------------------------------------------- #
+# Review note: a dropped footnote definition must take its marker with it
+#
+# ``_footnote_reference_only`` keeps verse ids only, and validation accepts a
+# target that resolves through ``verify_source`` without matching the id regex.
+# Such a definition was dropped while the inline ``[^n]`` stayed in the answer,
+# i.e. the delivered text cited a footnote that does not exist.
+# --------------------------------------------------------------------------- #
+def test_a_dropped_footnote_definition_takes_its_inline_marker_with_it(monkeypatch):
+    from avai.tools.corpus import get_verse
+
+    verse = get_verse(_MAL)
+    # A target that resolves through the corpus but carries no
+    # ``<work>_<number>`` id, so ``_footnote_reference_only`` keeps nothing.
+    monkeypatch.setattr(
+        "avai.citation_validator.verify_source",
+        lambda sid: (True, verse, None),
+    )
+    text = _FOOTNOTE_BODY + "\n\n" + "[^1]: மலைபடுகடாம் பதினேழாம் பாடல்"
+
+    public = _door(text, _QUERY_MULLAI_CLAIM).public_answer
+
+    assert public.is_abstained is False
+    assert "[^1]" not in public.answer_text
+    assert "[^1]:" not in public.answer_text
+
+
+def test_a_malformed_verse_field_contributes_no_grounding_terms(monkeypatch):
+    """``_verse_terms`` is what raised on a list-valued ``poet``; it must not."""
+    from avai.citation_validator import _verse_terms
+
+    terms = _verse_terms(
+        {
+            "id": "kurunthokai_100",
+            "sangamTamil": "கற்பாறை",
+            "poet": ["கபிலர்"],
+            "tinai": 42,
+        }
+    )
+
+    assert "கற்பாறை" in terms

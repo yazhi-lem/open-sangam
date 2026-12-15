@@ -27,6 +27,22 @@ PulavarAnswer
 An abstained answer has empty `claims` and `citations`, `is_abstained: true`, and one reason from §4. Its
 `answer_text` is the canonical Tamil message for that reason.
 
+### Footnote definitions are references, not a second answer body
+
+`[^n]: <verse id>` is the whole contract. A definition carries ids only; prose written after the id is
+**dropped before delivery** (`citation_validator._footnote_reference_only`), because it was never validated as
+a claim. The reference itself is kept so revalidating the approved text (the REST door re-checks what the ADK
+callback approved) does not read a missing definition as a fabricated one. A target with no verse id, a
+non-string target, or an empty target fails safely as `fabricated_reference`.
+
+Consequences that follow from the rule, and are deliberate:
+
+- Prose belongs in the answer body with its own citation, not in the definition.
+- A non-verse-id target (`source.url`) cannot ride in a definition; it disappears. Supporting URLs belong to the
+tool layer, not to the footnote contract.
+- The instruction the model sees states this (`instructions.CITATION_RULE` rule 4, draft Tamil pending native
+review), so the behaviour is a contract rather than a silent deletion.
+
 ## 3. Evidence-Validation Rules (Python Decides)
 
 Deterministic verification is executed by [`PulavarCitationValidator`](../../agents/avai/citation_validator.py):

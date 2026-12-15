@@ -44,7 +44,11 @@ def _footnote_reference_only(target: str) -> str:
     text = target if isinstance(target, str) else ""
     ids = _VERSE_ID_REGEX.findall(text)
     return ", ".join(dict.fromkeys(ids))
+
+
 _PUNCTUATION_STRIP_REGEX = re.compile(r"[\s\.,;:!?\"'“”‘’—–\(\)\[\]{}]+")
+
+_POET_NAME_STRIP = " \t.,;:!?\"'“”‘’—–()[]{}"
 
 # Known prompt injection signatures
 _PROMPT_INJECTION_PATTERNS = [
@@ -322,17 +326,32 @@ def _content_terms(text: str) -> set[str]:
 
 
 def _verse_terms(verse: dict) -> set[str]:
+    """Content terms the cited verse carries, for the grounding comparison.
+
+    Every field goes through ``_verse_text_field`` so a malformed record (an int
+    or a list where a string belongs) contributes nothing instead of raising in
+    the middle of ``validate_answer``.
+    """
     parts = [
-        verse.get("sangamTamil") or "",
-        verse.get("urai") or "",
-        verse.get("yazhi_urai") or "",
-        verse.get("poet") or "",
-        verse.get("title") or "",
-        verse.get("heading") or "",
-        _TINAI_TA.get(verse.get("tinai") or "", ""),
-        _POEM_TA.get(verse.get("poem") or "", ""),
+        _verse_text_field(verse, "sangamTamil"),
+        _verse_text_field(verse, "urai"),
+        _verse_text_field(verse, "yazhi_urai"),
+        _verse_text_field(verse, "poet"),
+        _verse_text_field(verse, "title"),
+        _verse_text_field(verse, "heading"),
+        _TINAI_TA.get(_verse_text_field(verse, "tinai"), ""),
+        _POEM_TA.get(_verse_text_field(verse, "poem"), ""),
     ]
     return _content_terms(" ".join(parts))
+
+
+# The corpus' own sentinel for "no tiṇai recorded" (Purananooru: 398/400
+# records). ``gates`` imports this constant so the two definitions cannot drift.
+# ``_UNRECORDED_TINAI_VALUES`` is deliberately wider by one value: a blank or
+# absent field is missing metadata, not the sentinel, and must not be read as
+# it (a blank citation can never earn the not-applicable exemption).
+UNRECORDED_TINAI_SENTINEL = "unknown"
+_UNRECORDED_TINAI_VALUES = frozenset({"", UNRECORDED_TINAI_SENTINEL})
 
 
 # An explicit tiṇai *classification*, not the mere occurrence of a tiṇai word:
@@ -340,43 +359,132 @@ def _verse_terms(verse: dict) -> set[str]:
 #   reverse  — "திணை: குறிஞ்சி", "திணை குறிஞ்சி"
 # The Tamil cluster between the term and "திணை" is the case suffix (த்/ப்),
 # at most three code points. A word that merely appears in the poem
-# (malipadukadam_17's urai says "முருகன் குறிஞ்சிக்கடவுள்") does not match, and
-# the five akam names are the whole vocabulary: no puram classification is
-# invented here.
+# (malipadukadam_17's urai says "முருகன் குறிஞ்சிக்கடவுள்") does not match.
 #
-# The match is a classification only when it is not a request *about* the
-# concept ("குறிஞ்சி திணை பற்றிக் கூறுக", "…திணையை விளக்குக"). The negative
-# lookahead allows the case suffix and a separator before the concept marker;
-# it does not weaken an assertion ("…திணையைச் சேர்ந்தது") or a question
-# ("…திணையைச் சேர்ந்ததா"), neither of which carries a concept marker.
-_TINAI_CONCEPT_MARKERS = r"(?:பற்றி|குறித்து|விளக்க|கூற|விவரி|சொல்|எழுத|தருக)"
-
-_TINAI_ASSERTION_RE = re.compile(
-    "|".join(
-        [
-            rf"{re.escape(term)}[^\s]{{0,3}}\s+திணை"
-            rf"(?!\S{{0,6}}\s*{_TINAI_CONCEPT_MARKERS})"
-            for term in _TINAI_TA.values()
-        ]
-        + [
-            rf"திணை[\s:：\-–—]{{0,4}}{re.escape(term)}"
-            rf"(?!\S{{0,6}}\s*{_TINAI_CONCEPT_MARKERS})"
-            for term in _TINAI_TA.values()
-        ]
-    )
+# Vocabulary: the five **akam** names only. Purananooru — the collection whose
+# unrecorded tiṇai this fix makes deliverable — is **puram** tiṇai, so a puram
+# classification ("…வெட்சித் திணையைச் சேர்ந்தது") is *not* caught here. The gap
+# is stated rather than papered over: adding வெட்சி/வஞ்சி/உழிஞை/தும்பை/வாகை
+# is a reviewed vocabulary change with a Tolkappiyam source and native review,
+# not a silent edit. Until then this guard is akam-only, by construction.
+#
+# A match is a classification only when it is not a request *about* the concept
+# ("குறிஞ்சி திணை பற்றிக் கூறுக", "…திணையை விளக்குக"). Request markers are
+# inflected request forms, never the bare stem: the stem "கூறு" matched inside
+# "கூறுகிறது", which is an assertion, so word order alone decided the verdict.
+# Assertion evidence ("…திணை கூறுகிறது") is checked first and wins outright.
+_TINAI_REQUEST_MARKERS = (
+    r"(?:பற்றி|குறித்து|விளக்க|விவரி|சொல்|எழுத|தருக|கூறுக|கூறு)"
+)
+_TINAI_ASSERTION_EVIDENCE = (
+    r"(?:கூறுகிறது|கூறுகின்றது|கூறியது|கூறும்|குறிப்பிடுகிறது|குறிப்பிடுகின்றது|"
+    r"குறிப்பிடும்|விளக்குகிறது|விவரிக்கிறது|சொல்கிறது)"
 )
 
-_UNRECORDED_TINAI_VALUES = frozenset({"", "unknown"})
+
+def _tinai_assertion_pattern(term: str, *, request_lookahead: bool = True) -> re.Pattern[str]:
+    """One classification pattern per term, so the matched term is known.
+
+    ``request_lookahead=False`` is the assertion-evidence variant: when the
+    sentence carries an assertion verb the request lookahead must not suppress
+    the match, or the same meaning in a different word order would escape.
+    """
+    lookahead = rf"(?!\S{{0,6}}\s*{_TINAI_REQUEST_MARKERS})" if request_lookahead else ""
+    return re.compile(
+        rf"(?:{re.escape(term)}[^\s]{{0,3}}\s+திணை"
+        rf"|திணை[\s:：\-–—]{{0,4}}{re.escape(term)})"
+        + lookahead
+    )
+
+
+_TINAI_ASSERTION_PATTERNS = {
+    tau: _tinai_assertion_pattern(term) for tau, term in _TINAI_TA.items()
+}
+_TINAI_EVIDENCE_PATTERNS = {
+    tau: _tinai_assertion_pattern(term, request_lookahead=False)
+    for tau, term in _TINAI_TA.items()
+}
+
+
+def _asserted_tinai_term(text: str) -> str | None:
+    """The tiṇai the text classifies the poem as, or ``None``.
+
+    Assertion evidence wins over the request lookahead: "…முல்லை திணை
+    கூறுகிறது" is an assertion even though the request vocabulary appears after
+    the tiṇai word.
+    """
+    normalized = normalize_tamil_text(text or "")
+    patterns = (
+        _TINAI_EVIDENCE_PATTERNS
+        if re.search(_TINAI_ASSERTION_EVIDENCE, normalized)
+        else _TINAI_ASSERTION_PATTERNS
+    )
+    for tau, pattern in patterns.items():
+        if pattern.search(normalized):
+            return tau
+    return None
 
 
 def _asserts_tinai_classification(text: str) -> bool:
     """True when the text classifies a tiṇai ("<term> திணை" / "திணை: <term>")."""
-    return bool(_TINAI_ASSERTION_RE.search(normalize_tamil_text(text or "")))
+    return _asserted_tinai_term(text) is not None
+
+
+def _verse_text_field(verse: dict, key: str) -> str:
+    """A corpus metadata field as a stripped-and-folded-ready string.
+
+    The corpus is JSON, so a malformed record can carry a non-string value
+    (an int, a list) in any field. Coercing it to the blank string keeps every
+    guard below total: a malformed value reads as missing metadata and never
+    raises inside ``validate_answer``. Same rule the porul gate applies in
+    ``gates._cited_tinais``.
+    """
+    value = verse.get(key)
+    return value if isinstance(value, str) else ""
+
+
+def _metadata_text(verse: dict, key: str) -> str | None:
+    """A corpus metadata field if it is a string, else ``None``.
+
+    ``PulavarSourceMetadata`` declares these fields ``Optional[str]``, so a
+    malformed record (an int, a list) cannot be passed through unchanged; it
+    reads as *not recorded*, which every guard already treats as missing
+    metadata rather than as evidence.
+    """
+    value = verse.get(key)
+    return value if isinstance(value, str) else None
+
+
+def _metadata_int(verse: dict, key: str) -> int | None:
+    """A corpus metadata field if it is an ``int`` (not a bool), else ``None``."""
+    value = verse.get(key)
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    return value
+
+
+def _recorded_tinai_mismatch(claim_text: str, verse: dict) -> str | None:
+    """The contradiction when a claim misclassifies a *recorded* tiṇai.
+
+    An unrecorded tiṇai is ``_asserts_unrecorded_thinai``'s job, not this one's:
+    this check fires only when the corpus records a tiṇai and the claim names a
+    different one, so a correct classification is never rejected by it.
+    """
+    recorded = _verse_text_field(verse, "tinai").strip().lower()
+    if not recorded or recorded in _UNRECORDED_TINAI_VALUES:
+        return None
+    asserted = _asserted_tinai_term(claim_text)
+    if asserted and asserted != recorded:
+        return (
+            f"Claim classifies {verse.get('id')} as '{asserted}', "
+            f"but the corpus records '{recorded}'"
+        )
+    return None
 
 
 def _verse_tinai_unrecorded(verse: dict) -> bool:
     """True when the corpus records no tiṇai for this verse."""
-    return (verse.get("tinai") or "").strip().lower() in _UNRECORDED_TINAI_VALUES
+    return _verse_text_field(verse, "tinai").strip().lower() in _UNRECORDED_TINAI_VALUES
 
 
 def _asserts_unrecorded_thinai(claim_text: str, verse: dict) -> bool:
@@ -391,6 +499,54 @@ def _asserts_unrecorded_thinai(claim_text: str, verse: dict) -> bool:
     return _verse_tinai_unrecorded(verse) and _asserts_tinai_classification(claim_text)
 
 
+# The corpus is the authority on authorship too: every purananooru record has
+# ``poet: null``. ``verify_poet_attribution`` returns True when no *hint* is
+# supplied, and a name outside ``_POET_NORMALIZATION`` supplies none — so an
+# unknown name for a null-poet record used to pass as verified. This guard reads
+# the claim instead of the hint map.
+#
+# The vocabulary is deliberately small: an attribution verb followed by a name
+# that is neither a question word ("…பாடியவர் யார்?") nor a meta noun/
+# postposition ("…பாடிய பாடல்"). Tamil judgement rule, same class as the tiṇai
+# vocabulary above; native review pending (the review asks for a named
+# reviewer, not for more vocabulary).
+_POET_ATTRIBUTION_RE = re.compile(
+    r"(?:பாடியவர்|பாடிய|ஆசிரியர்|புலவர்)\s+(?P<name>[^\s,;:!?()\[\]{}]+)"
+)
+_POET_QUESTION_WORDS = ("யார", "எவர")
+# Tokens that can follow the verb without naming anyone. Tamil postpositions and
+# copulas take suffixes ("பற்றிக்", "என்பவர்", "தெரியவில்லை"), so they are matched
+# by prefix.
+_POET_NON_NAME_PREFIXES = ("பற்றி", "குறித்து", "என்ப", "ஆகும்", "உள்ள", "தெரிய")
+_POET_NON_NAME_TOKENS = frozenset(
+    {
+        "பாடல்", "பாடலின்", "பாடலை", "பாடலைப்", "பாடல்கள்", "பாடல்களை",
+        "செய்யுள்", "திணை", "திணையை", "திணையைச்", "வரிகள்", "மற்றும்", "ஒரு",
+        "புலவர்", "புலவரின்", "ஆசிரியர்", "ஆசிரியரின்",
+    }
+)
+
+
+def _verse_poet_unrecorded(verse: dict) -> bool:
+    """True when the corpus records no author for this verse."""
+    return not _verse_text_field(verse, "poet").strip()
+
+
+def _asserts_poet_attribution(text: str) -> bool:
+    """True when the text names an author for the poem ("…பாடியவர் <name>")."""
+    normalized = normalize_tamil_text(text or "")
+    for match in _POET_ATTRIBUTION_RE.finditer(normalized):
+        name = match.group("name").strip(_POET_NAME_STRIP)
+        if not name or name in _POET_NON_NAME_TOKENS:
+            continue
+        if name.startswith(_POET_QUESTION_WORDS):
+            continue
+        if name.startswith(_POET_NON_NAME_PREFIXES):
+            continue
+        return True
+    return False
+
+
 def check_claim_grounding(claim_text: str, verse: dict) -> tuple[bool, str | None]:
     """True when a Tamil claim shares content with the verse it cites.
 
@@ -398,13 +554,24 @@ def check_claim_grounding(claim_text: str, verse: dict) -> tuple[bool, str | Non
     are not judged here and return True. An explicit tiṇai classification is
     rejected when the cited poem records no tiṇai, even if the poem's text
     happens to contain the same landscape word (see
-    ``_asserts_unrecorded_thinai``).
+    ``_asserts_unrecorded_thinai``), and rejected when it contradicts a tiṇai
+    the corpus does record (see ``_recorded_tinai_mismatch``).
+
+    This exported per-citation entry point stays for direct callers (the gold
+    set, ``evals``, future tools). ``validate_answer`` does not rely on it for
+    the classification rules: there the guard is evaluated once over the
+    complete resolved citation set, because a claim citing several poems must
+    be judged by all of them, not by whichever citation happens to be checked
+    first.
     """
     if _asserts_unrecorded_thinai(claim_text, verse):
         return False, (
             f"Claim classifies {verse.get('id')} as a tiṇai, but the corpus "
             "records none for it; a classification cannot be inferred from its text"
         )
+    mismatch = _recorded_tinai_mismatch(claim_text, verse)
+    if mismatch:
+        return False, mismatch
     claim_terms = _content_terms(claim_text)
     if not claim_terms:
         return True, None
@@ -597,19 +764,44 @@ class PulavarCitationValidator:
             # Check if this assertion requires citations (factual claims)
             is_factual = self._is_factual_claim(claim_text)
 
-            # Claim-level classification guard (A/B). The guard is evaluated
-            # over the *complete* resolved set for this claim, not per citation:
-            # a claim that classifies a tiṇai is unsupported if any source it
-            # cites records none, whatever other sources it also cites and in
-            # whichever order they appear. It is also applied to non-factual
-            # clause forms — a classification question asserts the same
-            # classification and gets the same decision.
+            # Claim-level guards (A/B + authorship). Each is evaluated over the
+            # *complete* resolved set for this claim, not per citation: a claim
+            # that classifies a tiṇai or names an author is unsupported if any
+            # source it cites cannot support that, whatever other sources it
+            # also cites and in whichever order they appear. They are also
+            # applied to non-factual clause forms — a classification question
+            # asserts the same classification and gets the same decision.
             verified_sources = {sid: verify_source(sid) for sid in resolved_sources}
-            unsupported_classification = _asserts_tinai_classification(
-                claim_text
-            ) and any(
+            asserted_tinai = _asserted_tinai_term(claim_text)
+            unsupported_classification = asserted_tinai is not None and any(
                 is_valid and _verse_tinai_unrecorded(verse)
                 for is_valid, verse, _ in verified_sources.values()
+            )
+            unsupported_attribution = _asserts_poet_attribution(
+                claim_text
+            ) and any(
+                is_valid and _verse_poet_unrecorded(verse)
+                for is_valid, verse, _ in verified_sources.values()
+            )
+            contradiction = next(
+                (
+                    note
+                    for is_valid, verse, _ in verified_sources.values()
+                    if is_valid
+                    for note in [_recorded_tinai_mismatch(claim_text, verse)]
+                    if note
+                ),
+                None,
+            )
+            unsupported_claim = bool(
+                unsupported_classification or unsupported_attribution or contradiction
+            )
+            unsupported_note = (
+                "Claim classifies a tiṇai, but a source it cites records none"
+                if unsupported_classification
+                else "Claim names an author, but a source it cites records none"
+                if unsupported_attribution
+                else contradiction or ""
             )
 
             for idx, src_id in enumerate(resolved_sources):
@@ -652,10 +844,8 @@ class PulavarCitationValidator:
                 if not quote_ok:
                     has_quote_mismatch = True
 
-                if unsupported_classification:
-                    grounded, grounding_err = False, (
-                        "Claim classifies a tiṇai, but a source it cites records none"
-                    )
+                if unsupported_claim:
+                    grounded, grounding_err = False, unsupported_note
                 else:
                     grounded, grounding_err = (
                         check_claim_grounding(claim_text, verse)
@@ -672,12 +862,16 @@ class PulavarCitationValidator:
                 if grounding_err:
                     val_notes.append(grounding_err)
 
+                # The schema rejects a non-string field, so a malformed corpus
+                # record must be normalised *before* construction: letting the
+                # policy model raise turns one bad record into a crashed door
+                # instead of an abstention.
                 src_meta = PulavarSourceMetadata(
                     source_id=verse["id"],
-                    poem=verse.get("poem"),
-                    verse_number=verse.get("number"),
-                    poet=verse.get("poet"),
-                    tinai=verse.get("tinai"),
+                    poem=_metadata_text(verse, "poem"),
+                    verse_number=_metadata_int(verse, "number"),
+                    poet=_metadata_text(verse, "poet"),
+                    tinai=_metadata_text(verse, "tinai"),
                     matched_quote=hint_quote if quote_ok else None,
                     line_numbers=matched_lines,
                     source_type="corpus_verse",
@@ -696,21 +890,23 @@ class PulavarCitationValidator:
                 if is_citation_valid:
                     all_verified_citations[verse["id"]] = cit
 
-            # Determine claim evidence status
+            # Determine claim evidence status. The unsupported guard is tested
+            # first: every citation it touched is already invalid, so testing it
+            # after ``valid_cites`` worked only accidentally, and a later
+            # narrowing of the guard would have flipped a classification
+            # question to ``verified`` without failing a test.
             valid_cites = [c for c in claim_citations if c.is_valid]
-            if is_factual and not valid_cites:
+            if unsupported_claim:
                 has_unsupported_claim = True
                 status: EvidenceStatus = "unsupported"
+                is_supported = False
+            elif is_factual and not valid_cites:
+                has_unsupported_claim = True
+                status = "unsupported"
                 is_supported = False
             elif valid_cites:
                 status = "verified"
                 is_supported = True
-            elif unsupported_classification:
-                # A non-factual clause form (e.g. a classification question) is
-                # still an unsupported classification, and is never delivered.
-                has_unsupported_claim = True
-                status = "unsupported"
-                is_supported = False
             else:
                 # Non-factual conversational sentence
                 status = "verified"
@@ -788,10 +984,22 @@ class PulavarCitationValidator:
             # dropped here: the reference is kept (revalidation needs it) and
             # unvalidated text cannot reach the user through a footnote.
             definitions = []
+            dropped_keys = []
             for key in kept_keys:
                 reference = _footnote_reference_only(footnotes[key])
                 if reference:
                     definitions.append(f"[^{key}]: {reference}")
+                else:
+                    dropped_keys.append(key)
+            if dropped_keys:
+                # A definition that could not be reduced to a verse id is gone,
+                # so its inline marker must go too: leaving ``[^n]`` behind
+                # would cite a footnote that does not exist (and the next
+                # revalidation would read it as a fabricated reference).
+                for key in dropped_keys:
+                    marker = re.compile(rf"\s*\[\^{re.escape(str(key))}\]")
+                    clean_answer_lines = [marker.sub("", line) for line in clean_answer_lines]
+                final_answer_text = "\n".join(clean_answer_lines)
             if definitions:
                 final_answer_text += "\n\n" + "\n".join(definitions)
             overall_status: EvidenceStatus = "verified" if not has_unsupported_claim else "partially_verified"

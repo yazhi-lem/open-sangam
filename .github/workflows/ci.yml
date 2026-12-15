@@ -109,5 +109,9 @@ jobs:
         working-directory: agents
         run: python -m avai.evals.fast_eval
 
+      - name: Run door-aware gold evaluation
+        working-directory: agents
+        run: python -m avai.evals.eval_pulavar_citations
+
       - name: Compile Avai package
         run: python -m compileall -q agents/avai
