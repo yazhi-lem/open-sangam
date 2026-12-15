@@ -487,3 +487,18 @@ def test_a_stored_id_is_an_exact_reference():
 
 def test_a_stored_id_respects_the_poem_filter():
     assert retrieve_passages("innanarpathu_005", poem="kurunthokai") == []
+
+
+def test_a_stored_id_plus_a_different_reference_offers_no_exact_match():
+    results = retrieve_passages("innanarpathu_005 and kurunthokai_100", limit=3)
+
+    assert results
+    assert not any(r["exact_match"] for r in results)
+
+
+def test_two_stored_ids_offer_no_exact_match():
+    results = retrieve_passages(
+        "innanarpathu_005 மற்றும் ainthinaiaimpathu_001", limit=3
+    )
+
+    assert not any(r["exact_match"] for r in results)

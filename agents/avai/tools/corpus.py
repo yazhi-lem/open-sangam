@@ -187,8 +187,8 @@ def _trim(verse: dict) -> dict:
 _STORED_ID_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*_\d{1,4}")
 
 
-def _verse_for_stored_id(text: str) -> Optional[dict]:
-    """The record a stored verse id in ``text`` names, or ``None``.
+def _stored_id_verses(text: str) -> list[dict]:
+    """The distinct corpus records whose stored ids appear in ``text``.
 
     A stored id is an exact reference, so it is looked up verbatim instead of
     being resolved as a work spelling: nine works drop the hyphen in their ids
@@ -196,11 +196,23 @@ def _verse_for_stored_id(text: str) -> Optional[dict]:
     a work name finds nothing. Only a token that is a real record in the index
     counts, so this can never point at a fabricated id.
     """
+    found: dict[str, dict] = {}
     for run in _STORED_ID_RE.findall(text or ""):
         verse = _VERSE_INDEX.get(run.lower())
         if verse is not None:
-            return verse
-    return None
+            found[verse["id"]] = verse
+    return list(found.values())
+
+
+def _verse_for_stored_id(text: str) -> Optional[dict]:
+    """The one record a stored verse id in ``text`` names, or ``None``.
+
+    ``None`` covers both "no id" and "more than one id", because two ids name
+    two verses and choosing one of them is the one-sided hint the tri-state
+    refusal exists to prevent.
+    """
+    verses = _stored_id_verses(text)
+    return verses[0] if len(verses) == 1 else None
 
 
 def get_verse(verse_id: str) -> dict:
@@ -281,7 +293,12 @@ def search_verses(
             return []
         if tinai and exact_verse.get("tinai") != tinai:
             return []
-        results.append({**_trim(exact_verse), "exact_match": True})
+        if [v for v in _stored_id_verses(query) if v["id"] != exact_verse["id"]]:
+            # A stored id for a *different* verse elsewhere in the query names a
+            # second verse, so this is a two-verse question: no exact match.
+            exact_verse = None
+        else:
+            results.append({**_trim(exact_verse), "exact_match": True})
     elif resolution.state != REFERENCE_REFUSED:
         # No "<work> <number>" reference, so the query may still *be* a stored
         # id ("innanarpathu_005"). A refusal is left alone: the text names more

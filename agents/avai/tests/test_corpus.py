@@ -569,3 +569,23 @@ def test_a_stored_id_does_not_override_a_two_verse_refusal():
     """The text names two verses; returning one as exact would be the one-sided
     hint the tri-state refusal exists to prevent."""
     assert search_verses("குறுந்தொகை 100 மற்றும் innanarpathu_005") == []
+
+
+def test_a_stored_id_plus_a_different_reference_is_not_an_exact_match():
+    """The query names two verses; one-sided exactness is what the refusal stops."""
+    results = search_verses("innanarpathu_005 and kurunthokai_100", limit=3)
+
+    assert not any(r["exact_match"] for r in results)
+
+
+def test_two_stored_ids_are_not_an_exact_match():
+    results = search_verses("innanarpathu_005 மற்றும் ainthinaiaimpathu_001", limit=3)
+
+    assert not any(r["exact_match"] for r in results)
+
+
+def test_the_same_verse_named_twice_is_still_exact():
+    results = search_verses("புறநானூறு 1 and purananooru_001", limit=2)
+
+    assert results[0]["id"] == "purananooru_001"
+    assert results[0]["exact_match"] is True

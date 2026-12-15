@@ -35,6 +35,7 @@ from typing import Any, Optional
 from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference
 from .corpus import (
     _VERSE_INDEX,
+    _stored_id_verses,
     _verse_for_stored_id,
     get_verse_by_number,
     numbering_scheme,
@@ -256,6 +257,11 @@ def retrieve_passages(
             # poem, and leave every result marked exact_match: False — a line we
             # could not locate is never answered with a section as if it matched.
             fallback_scope = work_id
+        elif [v for v in _stored_id_verses(query) if v["id"] != verse["id"]]:
+            # A stored id for a different verse elsewhere in the query names a
+            # second verse, so no one-sided exact match is offered; BM25 fills
+            # the answer the way it does for any other multi-verse question.
+            exact_passages = []
         else:
             exact_passages = [
                 passage

@@ -427,3 +427,8 @@ def test_a_hyphen_dropped_work_id_resolves():
 
 def test_an_id_next_to_a_second_verse_gets_no_one_sided_hint():
     assert extract_verse_id("குறுந்தொகை 100 மற்றும் innanarpathu_005") is None
+
+
+def test_two_stored_ids_get_no_one_sided_hint():
+    assert extract_verse_id("innanarpathu_005 and ainthinaiaimpathu_001") is None
+    assert extract_verse_id("innanarpathu_005 and kurunthokai_100") is None
