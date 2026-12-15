@@ -38,13 +38,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    sourceSets {
-        getByName("main") {
-            // assets/corpus.json, packed from ../data/texts by :packCorpus
-            assets.srcDir(rootProject.layout.buildDirectory.dir("generated/corpus/assets"))
-        }
-    }
-
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -53,6 +46,16 @@ android {
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+    }
+}
+
+// assets/corpus.json, packed from ../data/texts by the root packCorpus task
+// (wired to preBuild below). AGP 9 takes extra source dirs only through the
+// Variant API; the directory is created here so AGP can register it.
+val corpusAssets = rootProject.layout.buildDirectory.dir("generated/corpus/assets").get().asFile.apply { mkdirs() }
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addStaticSourceDirectory(corpusAssets.path)
     }
 }
 
