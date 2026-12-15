@@ -43,6 +43,10 @@ before anything is returned. The rule is **"the model proposes; Python decides"*
 plus deploy steps, are in [`avai-launch-runbook.md`](avai/avai-launch-runbook.md). Contracts are in
 [`api-contracts.md`](api/api-contracts.md).
 
+The Android client is the Capacitor shell in `mobile/` (`../mobile/README.md`), gated on native Tamil sign-off.
+A FOSS-native, offline-first alternative is specified but **not built** in
+[`avai/avai-android-reference.md`](avai/avai-android-reference.md).
+
 ## Decisions still open
 
 - Model host for the public beta, under the Yazhi sovereign-by-default policy (see `README.md`).
