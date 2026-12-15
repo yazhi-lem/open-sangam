@@ -9,8 +9,8 @@
       "source_recorded": "canonicalCount, countSource and countSourceUrl are recorded from a documented edition, and any divergence from the held corpus (corpusCount/heldTexts) is explained; no complete, valid sign-off yet (a named reviewer, a real reviewedOn and a matching reviewStatus are all required).",
       "reviewed": "Evidence complete: canonicalCount, countSource and countSourceUrl from a documented edition, a named reviewer and a real YYYY-MM-DD reviewedOn. The status the tool reports is derived from that evidence alone; a clean entry also declares reviewStatus as reviewed, and a declaration that lags, leads or is missing is reported as review_status_stale / review_status_missing."
     },
-    "reviewedOnFormat": "2026-12-15",
-    "signoffFields": ["Preethi", "2026-12-15", "reviewed"],
+    "reviewedOnFormat": "YYYY-MM-DD",
+    "signoffFields": ["reviewer", "reviewedOn", "reviewStatus"],
     "rules": [
       "A corpus count is never presented as a canonical count; canonicalCount is derived from the cited edition, not from corpusCount.",
       "canonicalCount requires countSource and countSourceUrl. A total without a document is a consistency discrepancy, and so is a document without a total or a countSourceUrl with nothing linked to it.",
