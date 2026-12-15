@@ -31,7 +31,7 @@
       "countSourceUrl": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0110.html",
       "divergenceNote": "The total for this work is edition-dependent and contested, and neither figure is presented here as universally settled: the cited e-text numbers the poems to 401, while the traditional colophon count is 400 and the 401st poem is treated by some editors as a later addition. Against the cited numbering this repository holds 400 verse texts and no placeholder records: the corpus source (sangathamizh.com) omits verse 320 entirely, which the cited edition carries under the heading '320. நெய்தல் - தலைவி கூற்று'. Verse 320 is not reconstructed here, and recording 401 does not assert that the 401st poem belongs to the original collection.",
       "reviewStatus": "reviewed",
-      "reviewer": "Preethi",
+      "reviewer": "PREETHI2107",
       "reviewedOn": "2026-12-15"
     },
     "natrinai": {
@@ -41,7 +41,7 @@
       "countSourceUrl": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0296.html",
       "divergenceNote": "Canonical 400; this repository holds 400 records and 400 held texts, so the counts agree and there are no placeholders. The cited edition records verse 385 as partly lost, and this corpus holds the surviving part; a fragment counts as held text, so it lowers the completeness of one poem, not heldTexts or the total.",
       "reviewStatus": "reviewed",
-      "reviewer": "Preethi",
+      "reviewer": "PREETHI2107",
       "reviewedOn": "2026-12-15"
     },
     "ainkurunooru": {
@@ -51,7 +51,7 @@
       "countSourceUrl": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0028.html",
       "divergenceNote": "Canonical 500; this repository holds 500 numbered records but only 498 held texts, because verses 129 and 130 are 'பாடல் கிடைக்கவில்லை' placeholders. The cited edition prints both as 'கிடைக்காத பாடல்' (poem not available), without the leading பாடல்; the tool recognises either spelling.",
       "reviewStatus": "reviewed",
-      "reviewer": "Preethi",
+      "reviewer": "PREETHI2107",
       "reviewedOn": "2026-12-15"
     },
     "purananooru": {
@@ -61,8 +61,8 @@
       "countSourceUrl": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0057.html",
       "divergenceNote": "Canonical 400; this repository holds 400 numbered records but only 398 held texts, because verses 267 and 268 are 'பாடல் கிடைக்கவில்லை' placeholders. The cited edition marks the pair as 'கிடைத்தில' (not available) in one line — the e-text's own spelling, which is not standard Tamil and is quoted verbatim rather than corrected.",
       "reviewStatus": "reviewed",
-      "reviewer": "Preethi",
+      "reviewer": "PREETHI2107",
       "reviewedOn": "2026-12-15"
-    }    
+    }
   }
 }
