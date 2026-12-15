@@ -27,6 +27,7 @@
 #   scripts/ci_local.sh --help
 #
 # Exit code: the number of failed checks; 0 only if every gate that ran passed.
+# Regression tests: scripts/tests/test_ci_local.sh
 
 set -uo pipefail
 
@@ -42,6 +43,8 @@ SKIP_INSTALL=0
 PASS=0
 FAILED=0
 PARTIAL=()
+ONLY_SET=""
+ONLY_FLAG=""
 
 # --- reporting helpers ------------------------------------------------------
 
@@ -56,6 +59,33 @@ fail() {
 }
 note() { printf '  note  %s\n' "$*"; }
 skip() { printf '  skip  %s\n' "$*"; }
+
+# reset_log <gate> — a gate starts with an empty log, so a failing check can
+# only print this run's output and never the tail of a previous run.
+reset_log() { : >"$LOGS/$1.log"; }
+
+# skipped_because <reason> <label...> — checks that cannot run after an earlier
+# failure in the same gate are reported as skipped, not silently dropped.
+skipped_because() {
+	local reason="$1"
+	local label
+	shift
+	for label in "$@"; do skip "$label — $reason"; done
+}
+
+# check_node_version <expected-major> — warn (never fail) when this machine's
+# Node major differs from the one ci.yml pins, same style as the Python note.
+check_node_version() {
+	local expected="$1"
+	local actual major
+	actual="$(node -v 2>/dev/null)"
+	[ -n "$actual" ] || return 0
+	major="${actual#v}"
+	major="${major%%.*}"
+	if [ "$major" != "$expected" ]; then
+		note "CI uses Node $expected, this machine has $actual"
+	fi
+}
 
 # check <log-file> <label> <working-dir> <command...>
 # One gate check, run the way a CI step would: working directory first, output
@@ -114,7 +144,9 @@ ensure_python() {
 }
 
 usage() {
-	sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'
+	# Print the leading comment block, stopping at the first line that is not a
+	# comment: editing the header can neither truncate the help nor leak code.
+	awk 'NR > 1 { if ($0 !~ /^#/) exit; sub(/^# ?/, ""); print }' "$0"
 }
 
 # --- argument parsing -------------------------------------------------------
@@ -146,19 +178,22 @@ while [ $# -gt 0 ]; do
 		usage
 		exit 0
 		;;
-	--only | --skip)
-		flag="$1"
-		[ $# -ge 2 ] || { printf '%s needs a gate name\n' "$flag" >&2; exit 2; }
+	--only)
+		[ $# -ge 2 ] || { printf '%s needs a gate name\n' "$1" >&2; exit 2; }
+		ONLY_FLAG="$2"
 		IFS=',' read -r -a gates <<<"$2"
 		for gate in "${gates[@]}"; do
 			require_gate "$gate"
-			if [ "$flag" = "--only" ]; then
-				for other in frontend corpus avai; do
-					[ "$other" = "$gate" ] || disable_gate "$other" "--only $gate"
-				done
-			else
-				disable_gate "$gate" "--skip $gate"
-			fi
+			ONLY_SET="$ONLY_SET $gate"
+		done
+		shift 2
+		;;
+	--skip)
+		[ $# -ge 2 ] || { printf '%s needs a gate name\n' "$1" >&2; exit 2; }
+		IFS=',' read -r -a gates <<<"$2"
+		for gate in "${gates[@]}"; do
+			require_gate "$gate"
+			disable_gate "$gate" "--skip $gate"
 		done
 		shift 2
 		;;
@@ -171,6 +206,23 @@ while [ $# -gt 0 ]; do
 	esac
 done
 
+# --only is resolved once, after parsing, so naming two gates cannot disable each
+# other: `--only frontend,corpus` used to turn both off.
+if [ -n "$ONLY_SET" ]; then
+	for gate in frontend corpus avai; do
+		case " $ONLY_SET " in
+		*" $gate "*) ;;
+		*) disable_gate "$gate" "--only $ONLY_FLAG" ;;
+		esac
+	done
+fi
+
+# Reusing installed dependencies is a skip on request, so the verdict must not
+# claim a full run: npm ci and the two Python installs are part of what CI proves.
+if [ "$SKIP_INSTALL" -eq 1 ]; then
+	PARTIAL+=("installs (--skip-install)")
+fi
+
 mkdir -p "$LOGS" || exit 1
 
 # --- gates ------------------------------------------------------------------
@@ -182,19 +234,27 @@ echo "mirrors .github/workflows/ci.yml; logs: ${LOGS#"$REPO_ROOT"/}"
 # --------------------------------------------------------------------------
 if [ "$RUN_FRONTEND" -eq 1 ]; then
 	step "Frontend (frontend) — CI job lint-and-build"
+	reset_log frontend
 	if ! command -v node >/dev/null 2>&1; then
 		fail "node is on PATH"
 		note "install Node 24 for CI parity"
+		skipped_because "node missing" "npm ci" "npm run lint" "npm test" "npm run build"
 	else
 		note "node $(node -v)"
+		check_node_version 24
+		blocked=""
 		if [ "$SKIP_INSTALL" -eq 0 ]; then
-			check "$LOGS/frontend.log" "npm ci" frontend npm ci
+			check "$LOGS/frontend.log" "npm ci" frontend npm ci || blocked="npm ci failed"
 		else
 			note "npm ci skipped (--skip-install)"
 		fi
-		check "$LOGS/frontend.log" "npm run lint" frontend npm run lint
-		check "$LOGS/frontend.log" "npm test" frontend npm test
-		check "$LOGS/frontend.log" "npm run build" frontend npm run build
+		if [ -n "$blocked" ]; then
+			skipped_because "$blocked" "npm run lint" "npm test" "npm run build"
+		else
+			check "$LOGS/frontend.log" "npm run lint" frontend npm run lint
+			check "$LOGS/frontend.log" "npm test" frontend npm test
+			check "$LOGS/frontend.log" "npm run build" frontend npm run build
+		fi
 	fi
 else
 	step "Frontend (frontend) — skipped on request"
@@ -203,22 +263,30 @@ fi
 # --------------------------------------------------------------------------
 if [ "$RUN_CORPUS" -eq 1 ]; then
 	step "Corpus and backend (corpus) — CI job corpus-and-python"
+	reset_log corpus
 	if ! command -v python >/dev/null 2>&1; then
 		fail "python is on PATH"
+		skipped_because "python missing" "python -m normalizer.validate_corpus" "python -m pytest tests -q"
+	elif ! ensure_python backend 3.11; then
+		fail "a usable Python for .ci/venv-backend"
+		skipped_because "no usable Python" "python -m normalizer.validate_corpus" "python -m pytest tests -q"
 	else
-		if ensure_python backend 3.11; then
-			if [ "$SKIP_INSTALL" -eq 0 ]; then
-				check "$LOGS/corpus.log" "pip install -r backend/python/requirements.txt" . \
-					"$PYTHON" -m pip install --disable-pip-version-check -r backend/python/requirements.txt
-			else
-				note "pip install skipped (--skip-install)"
-			fi
+		blocked=""
+		if [ "$SKIP_INSTALL" -eq 0 ]; then
+			check "$LOGS/corpus.log" "pip install -r backend/python/requirements.txt" . \
+				"$PYTHON" -m pip install --disable-pip-version-check \
+				-r backend/python/requirements.txt || blocked="pip install failed"
+		else
+			note "pip install skipped (--skip-install)"
+		fi
+		if [ -n "$blocked" ]; then
+			skipped_because "$blocked" \
+				"python -m normalizer.validate_corpus" "python -m pytest tests -q"
+		else
 			check "$LOGS/corpus.log" "python -m normalizer.validate_corpus" backend/python \
 				"$PYTHON" -m normalizer.validate_corpus
 			check "$LOGS/corpus.log" "python -m pytest tests -q" backend/python \
 				"$PYTHON" -m pytest tests -q
-		else
-			fail "a usable Python for .ci/venv-backend"
 		fi
 	fi
 else
@@ -228,24 +296,34 @@ fi
 # --------------------------------------------------------------------------
 if [ "$RUN_AVAI" -eq 1 ]; then
 	step "Avai (avai) — CI job avai-tests"
+	reset_log avai
 	if ! command -v python >/dev/null 2>&1; then
 		fail "python is on PATH"
+		skipped_because "python missing" "python -m pytest avai/tests -q" \
+			"python -m avai.evals.fast_eval" "python -m compileall -q agents/avai"
+	elif ! ensure_python avai 3.12; then
+		fail "a usable Python for .ci/venv-avai"
+		skipped_because "no usable Python" "python -m pytest avai/tests -q" \
+			"python -m avai.evals.fast_eval" "python -m compileall -q agents/avai"
 	else
-		if ensure_python avai 3.12; then
-			if [ "$SKIP_INSTALL" -eq 0 ]; then
-				check "$LOGS/avai.log" "pip install -r agents/avai/requirements.txt" . \
-					"$PYTHON" -m pip install --disable-pip-version-check -r agents/avai/requirements.txt
-			else
-				note "pip install skipped (--skip-install)"
-			fi
+		blocked=""
+		if [ "$SKIP_INSTALL" -eq 0 ]; then
+			check "$LOGS/avai.log" "pip install -r agents/avai/requirements.txt" . \
+				"$PYTHON" -m pip install --disable-pip-version-check \
+				-r agents/avai/requirements.txt || blocked="pip install failed"
+		else
+			note "pip install skipped (--skip-install)"
+		fi
+		if [ -n "$blocked" ]; then
+			skipped_because "$blocked" "python -m pytest avai/tests -q" \
+				"python -m avai.evals.fast_eval" "python -m compileall -q agents/avai"
+		else
 			check "$LOGS/avai.log" "python -m pytest avai/tests -q" agents \
 				"$PYTHON" -m pytest avai/tests -q
 			check "$LOGS/avai.log" "python -m avai.evals.fast_eval" agents \
 				"$PYTHON" -m avai.evals.fast_eval
 			check "$LOGS/avai.log" "python -m compileall -q agents/avai" . \
 				"$PYTHON" -m compileall -q agents/avai
-		else
-			fail "a usable Python for .ci/venv-avai"
 		fi
 	fi
 else
@@ -255,6 +333,10 @@ fi
 # --------------------------------------------------------------------------
 if [ "$RUN_LIVE" -eq 1 ]; then
 	step "Live smoke (live) — workflow avai-live-smoke.yml"
+	reset_log live
+	note "the workflow pins its default model (google/gemini-2.5-flash) and offers\
+ openrouter or gemini only; this run uses SANGAM_AGENT_MODEL and avai config\
+ defaults, so a green local live smoke does not prove that model works"
 	if [ -z "${SANGAM_AGENT_BACKEND:-}" ]; then
 		skip "SANGAM_AGENT_BACKEND is not set (choose openrouter, gemini or sarvam)"
 		PARTIAL+=("live (no SANGAM_AGENT_BACKEND)")
