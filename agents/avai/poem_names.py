@@ -372,6 +372,14 @@ _REFERENCE_NUMBER_RE = re.compile(r"(?<![\d,])\d[\d,]*(?![\d,])")
 # digits is not a locator — refused rather than truncated to its first digits.
 _MAX_PLAIN_NUMBER_DIGITS = 4
 
+# How much text before a number is read for its work name, and how much after it
+# is read for the line unit or the count. Both windows make ``resolve_reference``
+# linear: slicing the whole prefix per number made it quadratic in the number of
+# digit tokens (60 KB of "1 " took ~12 s). The prefix only has to hold the
+# longest work phrase plus its fillers, and the tail only the ordinal and unit.
+_REFERENCE_PREFIX_WINDOW = 200
+_REFERENCE_TAIL_WINDOW = 40
+
 # Grouping styles a number may use. Western: 1,000 / 1,000,000. Indian:
 # 1,00,000 / 12,34,567 — the final group is always three digits, which is what
 # keeps a malformed "4,00" out instead of reading it as 4.
@@ -503,8 +511,52 @@ def _number_tail(text: str, pos: int) -> str:
     ("Line", "LINES", "POEMS"), which is what the rest of the resolver already
     does through ``normalize_name``; Tamil has no case, so casefolding is a no-op
     there and both rules share this one tail.
+
+    The tail is bounded to ``_REFERENCE_TAIL_WINDOW`` characters: the ordinal, the
+    unit and one case ending fit many times over, and slicing the whole remainder
+    per number made the scan quadratic.
     """
-    return text[pos:].lstrip(_AFTER_NUMBER_PUNCT).casefold()
+    return (
+        text[pos : pos + _REFERENCE_TAIL_WINDOW]
+        .lstrip(_AFTER_NUMBER_PUNCT)
+        .casefold()
+    )
+
+
+def _prefix_window(text: str, pos: int) -> str:
+    """The bounded text before the number at ``pos``, starting on a word boundary.
+
+    A work phrase plus its fillers is a few words, so the window is generous. It
+    is advanced past the first whitespace when it does not start at the beginning
+    of the text, because a token cut in half could be read as a different
+    spelling than the one written.
+    """
+    start = max(0, pos - _REFERENCE_PREFIX_WINDOW)
+    window = text[start:pos]
+    if start and window:
+        separator = re.search(r"\s", window)
+        window = window[separator.end() :] if separator else ""
+    return window
+
+
+# A number followed by one of these dates the work or the book, it does not
+# locate a record: "நற்றிணை 2019 பதிப்பு" asks about the 2019 edition, and
+# "12-ஆம் ஆண்டு" counts years. Matched as *stems*, the same way the plural count
+# rule is: Tamil inflects the noun, not the stem ("பதிப்பு", "பதிப்பின்",
+# "பதிப்பாக"; "ஆண்டு", "ஆண்டில்", "ஆண்டின்"). "ஆண்ட" is deliberately the stem and
+# not "ஆண்டு": a bare "2019 ஆண்டு" is a date, while the stem also covers the
+# inflected forms a sentence actually uses.
+_EDITION_YEAR_STEMS = (
+    "பதிப்ப",  # பதிப்பு / பதிப்புகள் / பதிப்பின் / பதிப்பாக
+    "ஆண்ட",  # ஆண்டு / ஆண்டில் / ஆண்டின்
+    "edition",  # edition / editions
+    "year",  # year / years
+)
+
+
+def _is_edition_year(text: str, pos: int) -> bool:
+    """True when the number ending at ``pos`` names a year or an edition."""
+    return _number_tail(text, pos).startswith(_EDITION_YEAR_STEMS)
 
 
 def _is_collection_total(text: str, pos: int) -> bool:
@@ -618,6 +670,12 @@ def resolve_reference(text: Optional[str]) -> ReferenceResolution:
             # Malformed grouping or an over-long run: refuse this number rather
             # than reading a prefix out of it.
             continue
+        if _is_edition_year(normalized, match.end()):
+            # "நற்றிணை 2019 பதிப்பு", "2019 edition": the number dates the work,
+            # it does not locate a verse. Contributing no reference leaves the
+            # ask to ordinary search, instead of resolving a year as a locator
+            # that does not exist and emptying the tool.
+            continue
         line_unit = _names_a_line(normalized, match.end())
         if line_unit is _UNSUPPORTED_LINE_UNIT:
             # A line unit with an ending this module does not accept. The number
@@ -627,7 +685,9 @@ def resolve_reference(text: Optional[str]) -> ReferenceResolution:
         names_a_line = line_unit is _LINE_LOCATOR
         if not names_a_line and _is_collection_total(normalized, match.end()):
             continue
-        tokens = normalize_name(normalized[: match.start()]).split()
+        tokens = normalize_name(
+            _prefix_window(normalized, match.start())
+        ).split()
         unit_before = False
         while tokens and (
             tokens[-1] in _REFERENCE_FILLERS or tokens[-1] in _LINE_UNIT_TOKENS

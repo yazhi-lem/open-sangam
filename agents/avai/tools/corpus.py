@@ -231,6 +231,14 @@ def search_verses(
     carries the same number, and is only answered when the work stores line
     ranges; otherwise the result is empty. There is no scoped substring fallback
     here (unlike ``retrieve_passages``): an unplaceable locator returns nothing.
+
+    ``limit <= 0`` returns nothing: ask for a positive limit.
+
+    The exact-match policy is the same one ``retrieve_passages`` applies, with a
+    deliberately different fallback: this tool answers an unplaceable locator
+    with nothing, that one keeps the ask inside the named work using BM25. Both
+    are documented at their call site rather than shared, because collapsing
+    them would silently change one tool's recall.
     """
     limit = int(limit)
     if limit <= 0:

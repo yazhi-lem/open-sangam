@@ -17,16 +17,12 @@ import re
 from google.adk.plugins.base_plugin import BasePlugin
 from google.genai import types
 
-from .poem_names import REFERENCE_REFUSED, TAMIL_WORK_ALIASES, resolve_reference
+from .poem_names import REFERENCE_REFUSED, resolve_reference
 from .tools.corpus import get_verse, get_verse_by_number
 
-# Compatibility alias for the table this module used to own. Grounding now
-# resolves through ``poem_names``, so restating the table here would be exactly
-# the drift the refactor removed; this mapping is *derived* from the
-# authoritative ``TAMIL_WORK_ALIASES`` instead of duplicated, and keeps
-# ``from avai.grounding import POEM_NAMES`` working for a caller that still reads
-# it. Same 18 curated Sangam spellings, same order, Tamil name -> canonical id.
-POEM_NAMES = dict(TAMIL_WORK_ALIASES)
+# The work-name table lives in ``poem_names`` (``TAMIL_WORK_ALIASES``); the
+# ``POEM_NAMES`` compatibility copy this module used to expose had no caller in
+# the tree and was removed rather than kept as a second spelling surface.
 
 
 _TAMIL_DIGITS = str.maketrans("௦௧௨௩௪௫௬௭௮௯", "0123456789")
@@ -61,9 +57,19 @@ def extract_verse_id(text: str) -> str | None:
     names, or one of each — "kurunthokai_100 and புறநானூறு 1" is two verses, so it
     gets no hint. The same verse cited twice still resolves, and a token that
     names no record is ignored, so "see version_2, poem kurunthokai_100" still
-    resolves the poem. ``poem_names.resolve_reference`` is tri-state, so an
-    explicitly refused reading (an alias that means two works) is distinguishable
-    from a text that names nothing: the refused one injects no hint at all.
+    resolves the poem.
+
+    ``poem_names.resolve_reference`` is tri-state, and the refused state is
+    honoured in both of its directions:
+
+    * refused with *no* candidates — a spelling that means two works — injects no
+      hint at all, because no candidate is trustworthy;
+    * refused *with* candidates — two references, one of which names no record
+      ("குறுந்தொகை 100 மற்றும் குறுந்தொகை 9999") — resolves the record that does
+      exist. That is the same rule as any other token that names no record, not
+      an exception to the refusal: the refusal exists to stop a one-sided choice
+      between two *existing* verses, which resolves nothing ("…100 மற்றும்
+      …200").
     """
     normalized = _normalise_digits(text or "")
     resolved = set()

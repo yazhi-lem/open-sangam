@@ -432,42 +432,6 @@ def test_punctuation_normalization_is_nfc_and_does_not_merge_words():
 
 
 # --------------------------------------------------------------------------- #
-# POEM_NAMES compatibility
-# --------------------------------------------------------------------------- #
-
-
-def test_grounding_poem_names_stays_importable_and_equal_to_the_old_table():
-    """``grounding.POEM_NAMES`` was this module's Tamil table before the refactor.
-
-    It is now derived from ``TAMIL_WORK_ALIASES`` rather than restated, so it
-    cannot drift, and this literal copy of the pre-refactor value proves the
-    derived mapping is the same one old callers saw.
-    """
-    assert grounding.POEM_NAMES == {
-        "குறுந்தொகை": "kurunthokai",
-        "புறநானூறு": "purananooru",
-        "நற்றிணை": "natrinai",
-        "அகநானூறு": "akananooru",
-        "கலித்தொகை": "kalithokai",
-        "பதிற்றுப்பத்து": "pathitrupathu",
-        "பரிபாடல்": "paripadal",
-        "ஐங்குறுநூறு": "ainkurunooru",
-        "மதுரைக்காஞ்சி": "maduraikanchi",
-        "முல்லைப்பாட்டு": "mullaippattu",
-        "நெடுநல்வாடை": "nedunalvadai",
-        "பட்டினப்பாலை": "pattinappalai",
-        "பொருநராற்றுப்படை": "porunaratrupadai",
-        "சிறுபாணாற்றுப்படை": "sirupanatrupadai",
-        "பெரும்பாணாற்றுப்படை": "perumpanatrupadai",
-        "திருமுருகாற்றுப்படை": "thirumurugatrupadai",
-        "குறிஞ்சிப்பாட்டு": "kurinjipattu",
-        "மலைபடுகடாம்": "malaipadukadam",
-    }
-    # One source of truth: the mapping is built from the alias table, not copied.
-    assert grounding.POEM_NAMES == dict(poem_names.TAMIL_WORK_ALIASES)
-
-
-# --------------------------------------------------------------------------- #
 # F-A1 — English line units and collection totals are case-insensitive
 #
 # The two rules that read the word after a number used to compare raw text while
@@ -683,3 +647,54 @@ def test_a_wrapped_number_is_still_a_collection_total(punct, phrase):
     query = f"புறநானூறு 400{punct} {phrase}"
     assert poem_names.resolve_reference(query).state == poem_names.REFERENCE_NONE
     assert poem_names.resolve_work_reference(query) is None
+
+
+# --------------------------------------------------------------------------- #
+# F2 — a year or an edition date is not a locator
+#
+# "நற்றிணை 2019 பதிப்பு" resolved as verse 2019 of Natrinai, which does not
+# exist, so the empty-rather-than-a-different-poem rule emptied both tools on a
+# plausible question. A number followed by a year/edition noun dates the work; it
+# locates nothing.
+# --------------------------------------------------------------------------- #
+@pytest.mark.parametrize(
+    ("text", "work_id", "number"),
+    [
+        # A year/edition supplies no reference at all...
+        ("நற்றிணை 2019 பதிப்பு", None, None),
+        ("நற்றிணை 2019 பதிப்பு பற்றிச் சொல்", None, None),
+        ("நற்றிணை 2019 பதிப்பின் விவரம்", None, None),
+        ("2020 ஆம் ஆண்டு நற்றிணை பதிப்பு", None, None),
+        ("natrinai 2019 edition", None, None),
+        ("natrinai 2019 years", None, None),
+        # ...while a plain number still resolves, so the rule is narrow.
+        ("நற்றிணை 2019", "natrinai", 2019),
+        ("நற்றிணை 100", "natrinai", 100),
+    ],
+)
+def test_a_year_or_edition_supplies_no_reference(text, work_id, number):
+    resolution = poem_names.resolve_reference(text)
+    if work_id is None:
+        assert resolution.state == poem_names.REFERENCE_NONE
+        assert resolution.references == ()
+    else:
+        assert resolution.state == poem_names.REFERENCE_RESOLVED
+        assert (resolution.reference.work_id, resolution.reference.number) == (
+            work_id,
+            number,
+        )
+
+
+def test_a_year_never_becomes_a_locator_that_empties_the_tools():
+    """Regression guard for the recall cliff: the year is not a verse number."""
+    from avai.tools.corpus import search_verses
+    from avai.tools.retrieval import retrieve_passages
+
+    # Parity with the pre-resolver behaviour: a year query is ordinary text, so
+    # retrieval scores the corpus instead of returning nothing.
+    assert retrieve_passages("நற்றிணை 2019 பதிப்பு")
+    assert not any(r["exact_match"] for r in retrieve_passages("நற்றிணை 2019 பதிப்பு"))
+    # search_verses only ever did whole-query substring matching, so it answers
+    # the same thing it answered before the resolver existed: nothing, not "a
+    # different poem".
+    assert search_verses("நற்றிணை 2019 பதிப்பு பற்றிச் சொல்") == []

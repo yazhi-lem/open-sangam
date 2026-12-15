@@ -9,7 +9,7 @@ from google.genai import types
 import pytest
 
 from avai.grounding import TamilGroundingPlugin, extract_verse_id
-from avai.poem_names import TAMIL_WORK_ALIASES
+from avai.poem_names import TAMIL_WORK_ALIASES, resolve_reference
 
 
 def test_extract_verse_id_latin():
@@ -356,3 +356,49 @@ def test_grounding_sees_a_line_unit_through_wrapper_punctuation(text, expected):
 )
 def test_grounding_sees_a_collection_total_through_wrapper_punctuation(text):
     assert extract_verse_id(text) is None
+
+
+# --------------------------------------------------------------------------- #
+# F1 — the number scan is linear, not quadratic
+#
+# ``resolve_reference`` sliced and normalised the whole prefix per numeric match,
+# so a digit-heavy input cost O(n²): 60 KB of "1 " took ~12 s. Both the prefix and
+# the tail are now bounded windows.
+# --------------------------------------------------------------------------- #
+def test_a_long_digit_run_is_scanned_in_linear_time():
+    small = ("1 " * 10_000)[:20_000]
+    large = ("1 " * 20_000)[:40_000]
+
+    started = time.perf_counter()
+    assert extract_verse_id(small) is None
+    small_elapsed = time.perf_counter() - started
+    started = time.perf_counter()
+    assert extract_verse_id(large) is None
+    large_elapsed = time.perf_counter() - started
+
+    assert small_elapsed < 1.5, f"20 KB took {small_elapsed:.3f}s"
+    # Doubling the input must not more than triple the time: quadratic scanning
+    # multiplies it by four or worse.
+    assert large_elapsed < small_elapsed * 3 + 0.2, (
+        f"40 KB took {large_elapsed:.3f}s against {small_elapsed:.3f}s at 20 KB"
+    )
+
+
+def test_a_long_repeated_reference_is_scanned_in_linear_time():
+    text = ("புறநானூறு 1-ஆம் " * 4000)[:48_000]
+    started = time.perf_counter()
+    resolve_reference(text)
+    elapsed = time.perf_counter() - started
+    assert elapsed < 2.5, f"48 KB of repeated references took {elapsed:.3f}s"
+
+
+# --------------------------------------------------------------------------- #
+# F3 — the tri-state refusal is honoured in both directions
+# --------------------------------------------------------------------------- #
+def test_a_refusal_with_one_missing_record_still_resolves_the_real_one():
+    """Two references, one of which names no record: the same rule as any token
+    that names no record. The refusal exists to stop a one-sided choice between
+    two *existing* verses."""
+    assert extract_verse_id("குறுந்தொகை 100 மற்றும் குறுந்தொகை 9999") == "kurunthokai_100"
+    assert extract_verse_id("குறுந்தொகை 100 மற்றும் குறுந்தொகை 200") is None
+    assert extract_verse_id("குறுந்தொகை 100 மற்றும் நற்றிணை 1") is None

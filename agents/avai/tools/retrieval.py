@@ -211,10 +211,16 @@ def retrieve_passages(
     For exact matches ``score`` is a within-call ordering sentinel above that
     call's best BM25 score — not a globally comparable relevance value.
 
+    The exact-match policy matches ``search_verses``'s with one deliberate
+    difference: that tool answers an unplaceable locator with nothing, this one
+    keeps the ask inside the named work. Do not "unify" that fallback without
+    deciding which recall behaviour each tool should have.
+
     Args:
         query: the user's question or key words, in Tamil or English.
         poem: optional poem id to restrict to, e.g. "maduraikanchi".
-        limit: maximum number of passages (1-20).
+        limit: maximum number of passages (1-20). ``limit <= 0`` returns
+            nothing, so ask for a positive limit.
     """
     if not query or not query.strip():
         return []
