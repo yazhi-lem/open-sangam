@@ -262,6 +262,11 @@ def search_verses(
             return []
         results.append({**_trim(exact_verse), "exact_match": True})
     for verse in _VERSE_INDEX.values():
+        # The limit is an invariant of the result list, not something to check
+        # after appending: an exact match is already in ``results``, so a
+        # post-append check could return ``limit + 1``.
+        if len(results) >= limit:
+            break
         if exact_verse is not None and verse.get("id") == exact_verse.get("id"):
             continue
         if tinai and verse.get("tinai") != tinai:
@@ -276,8 +281,6 @@ def search_verses(
         haystack += " " + " ".join(str(note) for note in cultural_notes)
         if query_lower in haystack.lower():
             results.append({**_trim(verse), "exact_match": False})
-        if len(results) >= limit:
-            break
     return results
 
 

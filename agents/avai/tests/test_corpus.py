@@ -516,3 +516,34 @@ def test_wrapper_punctuation_does_not_hide_a_line_unit(query, expected):
 )
 def test_wrapper_punctuation_does_not_hide_a_collection_total(query):
     assert search_verses(query) == []
+
+
+def test_search_verses_never_returns_more_than_the_limit(monkeypatch):
+    """The limit is checked before each append, not only after it.
+
+    With an exact match already in ``results``, the loop used to reach its
+    ``len(results) >= limit`` check only *after* appending a substring hit — so
+    if the first record it iterated also matched the query text, ``limit=1``
+    returned two results. Not reachable with the current corpus (the first
+    record's text carries no reference), but the invariant belongs in the code,
+    not in the data order.
+    """
+    import avai.tools.corpus as corpus
+
+    real = dict(corpus.get_verse("kurunthokai_100"))
+    sticky = {
+        **real,
+        "id": "fabricated_999",
+        "sangamTamil": "குறுந்தொகை 100 குறித்த ஒரு வரி",
+        "urai": "",
+        "english": "",
+        "culturalNotes": [],
+    }
+    deck = {"fabricated_999": sticky, **dict(corpus._VERSE_INDEX)}
+    monkeypatch.setattr(corpus, "_VERSE_INDEX", deck)
+
+    results = corpus.search_verses("குறுந்தொகை 100", limit=1)
+
+    assert len(results) == 1
+    assert results[0]["id"] == "kurunthokai_100"
+    assert results[0]["exact_match"] is True

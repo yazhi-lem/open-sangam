@@ -555,8 +555,18 @@ _EDITION_YEAR_STEMS = (
 
 
 def _is_edition_year(text: str, pos: int) -> bool:
-    """True when the number ending at ``pos`` names a year or an edition."""
-    return _number_tail(text, pos).startswith(_EDITION_YEAR_STEMS)
+    """True when the number ending at ``pos`` names a year or an edition.
+
+    The ordinal between the number and its unit is skipped, because that is how
+    Tamil writes a year: "2019-ஆம் ஆண்டு", "2019 ஆம் ஆண்டு". Without the skip the
+    most idiomatic phrasing still resolved as verse 2019 of the named work.
+    """
+    rest = _number_tail(text, pos)
+    for ordinal in _LINE_ORDINALS:
+        if rest.startswith(ordinal):
+            rest = rest[len(ordinal) :].lstrip(_AFTER_NUMBER_PUNCT)
+            break
+    return rest.startswith(_EDITION_YEAR_STEMS)
 
 
 def _is_collection_total(text: str, pos: int) -> bool:

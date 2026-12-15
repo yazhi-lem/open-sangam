@@ -667,6 +667,13 @@ def test_a_wrapped_number_is_still_a_collection_total(punct, phrase):
         ("2020 ஆம் ஆண்டு நற்றிணை பதிப்பு", None, None),
         ("natrinai 2019 edition", None, None),
         ("natrinai 2019 years", None, None),
+        # ...including the idiomatic ordinal form, which is how Tamil writes a
+        # year: "2019-ஆம் ஆண்டு" was still answered as verse 2019.
+        ("நற்றிணை 2019-ஆம் ஆண்டு", None, None),
+        ("நற்றிணை 2019 ஆம் ஆண்டு", None, None),
+        ("நற்றிணை 2019ஆம் ஆண்டு", None, None),
+        ("நற்றிணை 2019-ஆம் ஆண்டுப் பதிப்பு", None, None),
+        ("நற்றிணை 2019-ஆம் பதிப்பு", None, None),
         # ...while a plain number still resolves, so the rule is narrow.
         ("நற்றிணை 2019", "natrinai", 2019),
         ("நற்றிணை 100", "natrinai", 100),
