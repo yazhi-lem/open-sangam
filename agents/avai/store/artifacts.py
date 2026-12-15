@@ -21,6 +21,7 @@ stays a local/deployment-scoped runtime artifact rather than checked-in data.
 
 import json
 import logging
+import os
 import threading
 import time
 import uuid
@@ -37,8 +38,47 @@ SOURCE = "avai-agent-swarm"
 # AI-generated, corpus-grounded conversational content — one tier below the
 # tier-1 primary/classical sources (e.g. thirukkural-classical).
 TIER = 2
+DEFAULT_MAX_BYTES = 50 * 1024 * 1024  # 50 MiB cap for ephemeral Cloud Run tmpfs
 
 _LOCK = threading.Lock()
+_COUNT_CACHE: tuple[tuple[str, int, int, int], int] | None = None
+
+
+def _max_bytes() -> int:
+    raw = os.getenv("AVAI_ARTIFACTS_MAX_BYTES")
+    if raw is None or not raw.strip():
+        return DEFAULT_MAX_BYTES
+    try:
+        return max(0, int(raw))
+    except ValueError:
+        return DEFAULT_MAX_BYTES
+
+
+def _trim_if_needed(path: Path, incoming_bytes: int, max_bytes: int) -> None:
+    """Trim oldest JSONL lines when appending would exceed `max_bytes`."""
+    if max_bytes <= 0 or not path.exists():
+        return
+    try:
+        current_size = path.stat().st_size
+    except OSError:
+        return
+    if current_size + incoming_bytes <= max_bytes:
+        return
+
+    target_bytes = max(0, (max_bytes // 2) - incoming_bytes)
+    lines = path.read_bytes().splitlines(keepends=True)
+    kept: list[bytes] = []
+    kept_size = 0
+    for line in reversed(lines):
+        if kept_size + len(line) > target_bytes:
+            break
+        kept.append(line)
+        kept_size += len(line)
+    kept.reverse()
+
+    tmp = path.with_suffix(".jsonl.tmp")
+    tmp.write_bytes(b"".join(kept))
+    tmp.replace(path)
 
 
 def record_artifact(
@@ -77,23 +117,37 @@ def record_artifact(
         "swaram_aksharas": aksharas,
         "akshara_count": len(aksharas),
     }
+    line = json.dumps(record, ensure_ascii=False) + "\n"
+    line_bytes = line.encode("utf-8")
     try:
         with _LOCK:
             DATASET_FILE.parent.mkdir(parents=True, exist_ok=True)
-            with DATASET_FILE.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            _trim_if_needed(DATASET_FILE, len(line_bytes), _max_bytes())
+            with DATASET_FILE.open("ab") as f:
+                f.write(line_bytes)
     except OSError:
         logger.exception("Failed to persist agent artifact %s", record["id"])
     return record
 
 
 def count_artifacts() -> int:
-    """Cheap line count for the /avai/dataset/stats endpoint. Returns 0 if the
-    dataset does not exist yet (no traffic recorded since last reset)."""
-    if not DATASET_FILE.exists():
+    """Line count for /avai/dataset/stats, cached by file identity + size + mtime."""
+    global _COUNT_CACHE
+    try:
+        st = DATASET_FILE.stat()
+    except OSError:
         return 0
-    with DATASET_FILE.open("r", encoding="utf-8") as f:
-        return sum(1 for _ in f)
+    key = (str(DATASET_FILE), st.st_ino, st.st_size, st.st_mtime_ns)
+    if _COUNT_CACHE is not None and _COUNT_CACHE[0] == key:
+        return _COUNT_CACHE[1]
+    with _LOCK:
+        try:
+            with DATASET_FILE.open("r", encoding="utf-8") as f:
+                count = sum(1 for _ in f)
+        except OSError:
+            return 0
+        _COUNT_CACHE = (key, count)
+        return count
 
 
 def iter_artifacts():

@@ -314,13 +314,21 @@ async def ask(
         reason=routing_reason,
     )
 
-    sessions.prune_expired()
+    for expired_user_id, expired_session_id in sessions.pop_expired():
+        try:
+            await _session_service.delete_session(
+                app_name=sessions.APP_NAME,
+                user_id=expired_user_id,
+                session_id=expired_session_id,
+            )
+        except Exception:
+            logger.debug("expired session eviction failed", exc_info=True)
 
     session_id = request.session_id or str(uuid.uuid4())
     user_id = request.user_id or "anonymous"
     telemetry.set_request_identity(session_id=session_id, user_id=user_id)
 
-    if not sessions.exists(session_id):
+    if not sessions.exists(session_id, user_id):
         # The in-process registry resets on deploy, but a SQL-backed ADK
         # session service may still hold the conversation. Check there before
         # creating, otherwise a restart would try to insert a duplicate id.

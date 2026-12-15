@@ -26,33 +26,42 @@ class _SessionRecord:
     last_touched: float = field(default_factory=time.time)
 
 
-_sessions: dict[str, _SessionRecord] = {}
+_sessions: dict[tuple[str, str], _SessionRecord] = {}
 
 
 def touch(session_id: str, user_id: str) -> None:
-    """Record that `session_id` was just used (creating or refreshing it)."""
-    _sessions[session_id] = _SessionRecord(user_id=user_id, last_touched=time.time())
+    """Record that `(user_id, session_id)` was just used (creating or refreshing it)."""
+    _sessions[(user_id, session_id)] = _SessionRecord(
+        user_id=user_id, last_touched=time.time()
+    )
 
 
-def exists(session_id: str) -> bool:
-    return session_id in _sessions
+def exists(session_id: str, user_id: str | None = None) -> bool:
+    """Return True if the session is tracked (scoped to `user_id` when given)."""
+    if user_id is not None:
+        return (user_id, session_id) in _sessions
+    return any(sid == session_id for _, sid in _sessions)
 
 
-def prune_expired(ttl_seconds: int = None) -> int:
-    """Drop bookkeeping for sessions idle past `ttl_seconds`; returns count pruned.
+def pop_expired(ttl_seconds: int | None = None) -> list[tuple[str, str]]:
+    """Drop and return `(user_id, session_id)` pairs idle past `ttl_seconds`.
 
     Defaults to the AVAI_SESSION_TTL_SECONDS env var (see .env.example),
     re-read on each call so tests/deployments can override it without a
-    process restart. This does not evict the underlying ADK session (no
-    public eviction API on InMemorySessionService) — it only stops
-    /avai/ask from treating a stale session id as continuable, so a pruned
-    id starts a fresh conversation on next use rather than silently
-    resuming ancient context.
+    process restart. Callers should also delete each returned pair from the
+    underlying ADK session service so `InMemorySessionService` does not leak.
     """
     if ttl_seconds is None:
         ttl_seconds = _ttl_seconds()
     now = time.time()
-    expired = [sid for sid, rec in _sessions.items() if now - rec.last_touched > ttl_seconds]
-    for sid in expired:
-        del _sessions[sid]
-    return len(expired)
+    expired = [
+        key for key, rec in _sessions.items() if now - rec.last_touched > ttl_seconds
+    ]
+    for key in expired:
+        del _sessions[key]
+    return expired
+
+
+def prune_expired(ttl_seconds: int | None = None) -> int:
+    """Drop bookkeeping for sessions idle past `ttl_seconds`; returns count pruned."""
+    return len(pop_expired(ttl_seconds))
