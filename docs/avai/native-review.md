@@ -3,9 +3,9 @@
 **Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184) · **Verified: 2026-12-11 against `2c8c9ade`**
 **Scope:** the one entry point for every Tamil surface in அவை that is waiting for a native-speaker sign-off.
 
-Nothing in this repository is signed. One named reviewer fills the field in each
-row; the row names the exact file to open, so there is no second worksheet to
-find. Code cannot sign any of them.
+Most of it is not signed yet; a row that is signed says so. One named reviewer
+fills the field in each row; the row names the exact file to open, so there is no
+second worksheet to find. Code cannot sign any of them.
 
 | Surface | File the reviewer edits | Sign-off field | Owning issue | Opened by |
 |---|---|---|---|---|
