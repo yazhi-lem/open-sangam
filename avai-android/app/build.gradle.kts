@@ -13,7 +13,12 @@ fun setting(name: String): String =
 
 android {
     namespace = "dev.yazhi.avai.app"
-    compileSdk = 37
+    // Compose 1.13 (BOM 2026.12) requires API 37.1 to compile against.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         // Sits beside the Capacitor shell (dev.yazhi.avai) until one replaces the other.
