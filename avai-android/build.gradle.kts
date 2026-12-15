@@ -1,11 +1,10 @@
 import groovy.json.JsonGenerator
 import groovy.json.JsonSlurper
 
-plugins {
-    alias(libs.plugins.kotlin.jvm) apply false
-    alias(libs.plugins.kotlin.compose) apply false
-    alias(libs.plugins.kotlin.serialization) apply false
-}
+// No plugins at the root on purpose. With AGP 9's built-in Kotlin, putting the
+// Kotlin Gradle plugin on the root classpath while AGP loads in :app makes KGP
+// unable to see AGP's classes ("Could not generate a decorated class for
+// KotlinAndroidTarget"). Each module applies what it needs.
 
 /**
  * The works the app carries. The verses are never typed into the app: this task
@@ -18,7 +17,7 @@ val bundledWorks = listOf(
 
 val corpusOut = layout.buildDirectory.dir("generated/corpus")
 
-val packCorpus by tasks.registering {
+val packCorpus = tasks.register("packCorpus") {
     group = "avai"
     description = "Packs the bundled Sangam works into assets/corpus.json."
     val textsDir = rootProject.layout.projectDirectory.dir("../data/texts")
