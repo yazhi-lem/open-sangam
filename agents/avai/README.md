@@ -151,7 +151,7 @@ python -m avai.evals.qa_smoke
 This is not yet a formal `adk eval` evalset (that needs ADK's structured
 trajectory JSON format) — see `evals/qa_smoke.py`'s docstring.
 
-### Prompt tuning and evaluation v1 — `evals/avai_eval_v1.py`
+### Prompt tuning and evaluation v1 — `eval/avai_eval_v1.py`
 
 The locked 30-prompt experiment (dataset, rubric, baseline capture) lives beside
 the other eval scripts, so nothing is hidden in an experiment bucket:
