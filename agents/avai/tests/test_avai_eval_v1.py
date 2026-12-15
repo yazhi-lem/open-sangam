@@ -1,4 +1,4 @@
-"""Model-free tests for the prompt tuning experiment package.
+"""Model-free tests for the AVAI evaluation package (v1).
 
 These prove the locked dataset, the rubric and the capture path before any
 model is called. Nothing here touches a provider, the app or the filesystem
@@ -8,8 +8,8 @@ outside the package.
 import json
 import unicodedata
 
-from avai.evals.prompt_tuning import baseline
-from avai.evals.prompt_tuning.baseline import (
+from avai.evals import avai_eval_v1 as baseline
+from avai.evals.avai_eval_v1 import (
     dataset_problems,
     load_dataset,
     load_rubric,
@@ -317,3 +317,68 @@ def test_tamil_ratio_ignores_digits_and_punctuation():
     assert 0.0 < ratio < 1.0
     assert baseline.tamil_ratio("12345 ???") is None
     assert unicodedata.category("க")[0] == "L"
+
+
+# --------------------------------------------------------------------------- #
+# Review notes: the run must not leak its environment, and a report name must be
+# unique per run
+# --------------------------------------------------------------------------- #
+def test_the_capture_environment_is_restored_after_the_run():
+    """``run()`` disables auth and rate limiting; that must not outlive it."""
+    import logging
+    import os
+
+    os.environ.pop("AVAI_RATE_LIMIT_PER_MINUTE", None)
+    os.environ.pop("AVAI_API_TOKEN", None)
+    os.environ.pop("LITELLM_LOG", None)
+    previous_disable = logging.root.manager.disable
+
+    with baseline.capture_environment(logs=False):
+        assert os.environ["AVAI_RATE_LIMIT_PER_MINUTE"] == "0"
+        assert "AVAI_API_TOKEN" not in os.environ
+        assert os.environ["LITELLM_LOG"] == "CRITICAL"
+
+    assert "AVAI_RATE_LIMIT_PER_MINUTE" not in os.environ
+    assert "LITELLM_LOG" not in os.environ
+    assert logging.root.manager.disable == previous_disable
+
+
+def test_the_capture_environment_restores_values_it_did_not_own():
+    import logging
+    import os
+
+    os.environ["AVAI_RATE_LIMIT_PER_MINUTE"] = "60"
+    os.environ["AVAI_API_TOKEN"] = "secret"
+    os.environ["LITELLM_LOG"] = "INFO"
+    previous_disable = logging.root.manager.disable
+
+    with baseline.capture_environment(logs=False):
+        # The rate limit the caller set is kept; the token is not.
+        assert os.environ["AVAI_RATE_LIMIT_PER_MINUTE"] == "60"
+        assert "AVAI_API_TOKEN" not in os.environ
+
+    assert os.environ["AVAI_RATE_LIMIT_PER_MINUTE"] == "60"
+    assert os.environ["AVAI_API_TOKEN"] == "secret"
+    assert os.environ["LITELLM_LOG"] == "INFO"
+    assert logging.root.manager.disable == previous_disable
+    for key in ("AVAI_RATE_LIMIT_PER_MINUTE", "AVAI_API_TOKEN", "LITELLM_LOG"):
+        os.environ.pop(key, None)
+
+
+def test_a_report_name_carries_the_inputs_and_the_commit():
+    """Two baselines must not overwrite each other in a git-ignored folder."""
+    name = baseline.default_report_name(
+        {
+            "dataset_sha256": "a" * 64,
+            "rubric_sha256": "b" * 64,
+            "git_commit": "c" * 40,
+        }
+    )
+
+    assert name.startswith("baseline-")
+    assert name.endswith(".json")
+    assert "aaaaaaaa" in name
+    assert "bbbbbbbb" in name
+    assert "cccccccc" in name
+    # Missing fingerprints degrade to a readable marker instead of raising.
+    assert "nodataset" in baseline.default_report_name({})

@@ -28,15 +28,20 @@ Known limits, deliberate and recorded in the report:
 
 Usage (from ``agents/``)::
 
-    python -m avai.evals.prompt_tuning.baseline --validate
-    python -m avai.evals.prompt_tuning.baseline --dry-run
-    python -m avai.evals.prompt_tuning.baseline --out reports/baseline.json
-    python -m avai.evals.prompt_tuning.baseline --group no_fit --limit 2
+    python -m avai.evals.avai_eval_v1 --validate
+    python -m avai.evals.avai_eval_v1 --dry-run
+    python -m avai.evals.avai_eval_v1 --out reports/baseline.json
+    python -m avai.evals.avai_eval_v1 --group no_fit --limit 2
+
+Files: dataset ``avai/prompts/prompts_v1.json``, rubric
+``avai/evals/rubric/rubric_v1.json``, protocol
+``avai/evals/docs/EVALUATION_V1.md``.
 """
 
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -56,12 +61,15 @@ from typing import Any, Optional
 from avai.citation_validator import ABSTENTION_MESSAGES_TA
 
 HERE = Path(__file__).resolve().parent
-PROMPTS_FILE = HERE / "prompts_v1.json"
-RUBRIC_FILE = HERE / "rubric_v1.json"
+# The locked dataset is a prompt asset, so it lives with the prompt module
+# (`avai/prompts/`), not inside the eval package; the rubric is eval material and
+# stays here.
+PROMPTS_FILE = HERE.parent / "prompts" / "prompts_v1.json"
+RUBRIC_FILE = HERE / "rubric" / "rubric_v1.json"
 REPORTS_DIR = HERE / "reports"
 
 # Mirrors gates.MIN_TAMIL_RATIO. Not imported so this module stays importable
-# without the app; tests/test_prompt_tuning_baseline.py asserts the two agree.
+# without the app; tests/test_avai_eval_v1.py asserts the two agree.
 MIN_TAMIL_RATIO = 0.5
 
 LANGUAGES = {"ta", "mixed", "en"}
@@ -226,6 +234,26 @@ def _git(*args: str) -> Optional[str]:
     except (OSError, subprocess.SubprocessError):
         return None
     return done.stdout.strip() if done.returncode == 0 else None
+
+
+def default_report_name(settings: dict[str, Any]) -> str:
+    """A filename that cannot be overwritten by a different run.
+
+    The reports folder ignores ``*.json``, so a name has to say which experiment
+    produced the file. The dataset and rubric hashes identify the locked inputs
+    and the commit identifies the code, so two baselines — a before and an after —
+    sit side by side instead of one silently replacing the other.
+    """
+    stamp = time.strftime("%Y%m%dT%H%M%S")
+
+    def short(key: str, missing: str) -> str:
+        value = settings.get(key)
+        return value[:8] if value else missing
+
+    return (
+        f"baseline-{stamp}-{short('dataset_sha256', 'nodataset')}-"
+        f"{short('rubric_sha256', 'norubric')}-{short('git_commit', 'nogit')}.json"
+    )
 
 
 def run_settings(dataset: dict[str, Any]) -> dict[str, Any]:
@@ -403,6 +431,42 @@ class PromptResult:
         return "answered"
 
 
+@contextlib.contextmanager
+def capture_environment(*, logs: bool = False):
+    """Scope the run's environment changes to the run itself.
+
+    The runner disables the API token and the rate limit because it drives the
+    app in-process, many turns per second, with no credentials to present. Doing
+    that process-wide is fine for the CLI but wrong the moment ``run()`` is called
+    from a test or another tool: it would silently turn off auth and rate limiting
+    for everything else in that process. Every key this touches is restored, and
+    so is the root logging level.
+    """
+    import logging
+
+    keys = (
+        "AVAI_RATE_LIMIT_PER_MINUTE",
+        "AVAI_API_TOKEN",
+        "LITELLM_LOG",
+    )
+    saved = {key: os.environ.get(key) for key in keys}
+    previous_disable = logging.root.manager.disable
+    try:
+        os.environ.setdefault("AVAI_RATE_LIMIT_PER_MINUTE", "0")
+        os.environ.pop("AVAI_API_TOKEN", None)
+        if not logs:
+            os.environ.setdefault("LITELLM_LOG", "CRITICAL")
+            logging.disable(logging.CRITICAL)
+        yield
+    finally:
+        for key, value in saved.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+        logging.disable(previous_disable)
+
+
 def run(
     dataset: dict[str, Any],
     *,
@@ -411,14 +475,20 @@ def run(
     verbose: bool = True,
     logs: bool = False,
 ) -> dict[str, Any]:
-    os.environ.setdefault("AVAI_RATE_LIMIT_PER_MINUTE", "0")
-    os.environ.pop("AVAI_API_TOKEN", None)
-    if not logs:
-        import logging
+    with capture_environment(logs=logs):
+        return _run_locked(
+            dataset, only_group=only_group, limit=limit, verbose=verbose
+        )
 
-        os.environ.setdefault("LITELLM_LOG", "CRITICAL")
-        logging.disable(logging.CRITICAL)
 
+def _run_locked(
+    dataset: dict[str, Any],
+    *,
+    only_group: Optional[str] = None,
+    limit: Optional[int] = None,
+    verbose: bool = True,
+) -> dict[str, Any]:
+    """``run`` inside ``capture_environment``; no environment changes of its own."""
     from fastapi.testclient import TestClient
 
     from avai.api.app import app
@@ -607,7 +677,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         f"mechanisms {summary['mechanisms']} gates {summary['gate_failures']} "
         f"tamil mean {summary['tamil_ratio']['mean']}"
     )
-    out = args.out or REPORTS_DIR / f"baseline-{time.strftime('%Y%m%dT%H%M%S')}.json"
+    out = args.out or REPORTS_DIR / default_report_name(settings)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"report written to {out}")

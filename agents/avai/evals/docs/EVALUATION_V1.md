@@ -5,16 +5,32 @@ Scope: how the 30-prompt experiment is locked, scored and run — not the tuned 
 
 This is the execution package for "AVAI Prompt Tuning & Evaluation v1.1". The product direction it serves: Avai is an open Sangam **discussion forum**, not a literature Q&A system. Any topic is welcome, relevant Pulavars join as personalities, Agam and Puram are generic modes rather than classification, and citations support the conversation instead of gating it.
 
-Nothing in this folder tunes a prompt. It locks the questions, the rubric and the evidence collection so a later tuning round can be compared against something real.
+Nothing in these files tunes a prompt. They lock the questions, the rubric and the evidence collection so a later tuning round can be compared against something real.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `prompts_v1.json` | **Source of truth.** 30 locked prompts, groups, expected behaviour, fail conditions. v1.1 added roster exclusions only; no prompt text, turn, expected behaviour or fail condition has changed since 1.0 |
-| `rubric_v1.json` | Five criteria, 1-5 anchors, the five success thresholds, scoring rules |
-| `baseline.py` | Capture runner: real `POST /avai/ask` through the production path, no scoring |
-| `reports/` | Generated reports — data, not docs; git-ignored by default |
+| [`avai/prompts/prompts_v1.json`](../../prompts/prompts_v1.json) | **Source of truth.** 30 locked prompts, groups, expected behaviour, fail conditions. v1.1 added roster exclusions only; no prompt text, turn, expected behaviour or fail condition has changed since 1.0 |
+| [`rubric/rubric_v1.json`](../rubric/rubric_v1.json) | Five criteria, 1-5 anchors, the five success thresholds, scoring rules |
+| [`avai_eval_v1.py`](../avai_eval_v1.py) | Capture runner: real `POST /avai/ask` through the production path, no scoring |
+| [`reports/`](../reports/) | Generated reports — data, not docs; git-ignored by default |
+| `docs/EVALUATION_V1.md` | This file: the protocol |
+
+### Why the files are split like this
+
+There is no `prompt_tuning/` bucket. The dataset is a prompt asset, so it sits in
+`agents/avai/prompts/` next to `prompts.py`; the rubric, the runner, the reports and this protocol live in
+the existing eval package `agents/avai/evals/` (`docs/`, `rubric/`, `reports/`). That is the same package
+as `fast_eval.py`, `eval_pulavar_citations.py` and `TAXONOMY.md` — one eval tree, not a second one.
+
+Review note: the review suggested `avai/eval/`. `agents/avai/evals/` already exists and holds every other
+eval script, so a singular `eval/` would be a second, near-identically named module (`avai.eval` beside
+`avai.evals`). The split above gives the same structure inside the package that already owns the job; say
+so if the singular directory is still wanted and it moves as one rename.
+
+The experiment's own identifiers are unchanged (`avai_prompt_tuning_v1`, `avai_prompt_tuning_rubric_v1`,
+`avai_prompt_tuning_baseline_v1`): they version the frozen content, not the paths.
 
 The Markdown here documents the experiment. The JSON owns the content; if the two disagree, the JSON is right and this file is stale.
 
@@ -98,10 +114,15 @@ Also recorded, not fixed: the roster has no persona for Kaniyan Pungundranar or 
 From `agents/`:
 
 ```bash
-python -m avai.evals.prompt_tuning.baseline --validate   # dataset + rubric only
-python -m avai.evals.prompt_tuning.baseline --dry-run    # settings, no model call
-python -m avai.evals.prompt_tuning.baseline --out reports/baseline.json
-python -m avai.evals.prompt_tuning.baseline --group no_fit --limit 2
+python -m avai.evals.avai_eval_v1 --validate   # dataset + rubric only
+python -m avai.evals.avai_eval_v1 --dry-run    # settings, no model call
+python -m avai.evals.avai_eval_v1 --out reports/baseline.json
+python -m avai.evals.avai_eval_v1 --group no_fit --limit 2
+```
+
+Without `--out`, the report lands in `agents/avai/evals/reports/` as
+`baseline-<stamp>-<dataset sha>-<rubric sha>-<commit>.json`, so a before and an after baseline cannot
+overwrite each other.
 ```
 
 Per turn the runner records the raw `/avai/ask` body verbatim, the public reply text, routing, abstention state, every muppal gate verdict and failed gate, verified and unverified citations, token and cost metadata, and a measured Tamil ratio. Per run it records dataset and rubric hashes, the git commit, the backend and model label, and the `SANGAM_*` environment snapshot — so a tuned run can be proven to use identical settings.
