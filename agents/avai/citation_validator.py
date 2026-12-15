@@ -33,19 +33,6 @@ _FOOTNOTE_DEF_REGEX = re.compile(
 )
 
 
-def _footnote_reference_only(target: str) -> str:
-    """Return the verse ids a footnote target names, without trailing prose.
-
-    Footnotes are references (``[^1]: kurunthokai_100``). A model that writes a
-    sentence after the id would otherwise have that sentence appended to the
-    delivered answer without ever being validated as a claim; keeping only the
-    ids preserves the reference and drops the unvalidated prose.
-    """
-    text = target if isinstance(target, str) else ""
-    ids = _VERSE_ID_REGEX.findall(text)
-    return ", ".join(dict.fromkeys(ids))
-
-
 _PUNCTUATION_STRIP_REGEX = re.compile(r"[\s\.,;:!?\"'“”‘’—–\(\)\[\]{}]+")
 
 _POET_NAME_STRIP = " \t.,;:!?\"'“”‘’—–()[]{}"
@@ -115,6 +102,19 @@ ABSTENTION_MESSAGES_TA = {
 ABSTENTION_MESSAGES_TA["harness_rejected"] = ABSTENTION_MESSAGES_TA[
     "insufficient_evidence"
 ]
+
+
+def _footnote_reference_only(target: str) -> str:
+    """Return the verse ids a footnote target names, without trailing prose.
+
+    Footnotes are references (``[^1]: kurunthokai_100``). A model that writes a
+    sentence after the id would otherwise have that sentence appended to the
+    delivered answer without ever being validated as a claim; keeping only the
+    ids preserves the reference and drops the unvalidated prose.
+    """
+    text = target if isinstance(target, str) else ""
+    ids = _VERSE_ID_REGEX.findall(text)
+    return ", ".join(dict.fromkeys(ids))
 
 
 def normalize_tamil_text(text: str) -> str:
