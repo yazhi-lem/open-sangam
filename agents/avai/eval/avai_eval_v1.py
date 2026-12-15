@@ -103,12 +103,18 @@ def _read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def load_dataset(path: Path = PROMPTS_FILE) -> dict[str, Any]:
-    return _read_json(path)
+def load_dataset(path: Optional[Path] = None) -> dict[str, Any]:
+    """Read the locked dataset. ``path`` defaults to the module constant.
+
+    The default is resolved at call time, not bound at import: a test (or a
+    caller pointing the runner at another experiment) patches one constant and
+    every read follows it.
+    """
+    return _read_json(path or PROMPTS_FILE)
 
 
-def load_rubric(path: Path = RUBRIC_FILE) -> dict[str, Any]:
-    return _read_json(path)
+def load_rubric(path: Optional[Path] = None) -> dict[str, Any]:
+    return _read_json(path or RUBRIC_FILE)
 
 
 def dataset_problems(dataset: dict[str, Any], rubric: dict[str, Any]) -> list[str]:
@@ -632,8 +638,22 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--logs", action="store_true", help="keep app and LiteLLM logs")
     args = parser.parse_args(argv)
 
-    dataset = load_dataset()
-    rubric = load_rubric()
+    try:
+        dataset = load_dataset()
+        rubric = load_rubric()
+    except (OSError, ValueError) as exc:
+        # A moved or half-edited file is a normal thing to hit while working on
+        # the dataset; a traceback would bury the one line that matters.
+        print(f"cannot read the locked dataset or rubric: {exc}")
+        print(f"  dataset: {PROMPTS_FILE}\n  rubric:  {RUBRIC_FILE}")
+        return 1
+    if args.limit is not None and args.limit < 1:
+        print("--limit must be at least 1")
+        return 1
+    group_ids = [group["id"] for group in dataset.get("groups") or []]
+    if args.group is not None and args.group not in group_ids:
+        print(f"unknown group {args.group!r}; groups: {', '.join(group_ids)}")
+        return 1
     problems = dataset_problems(dataset, rubric)
     if problems:
         print(f"dataset/rubric problems ({len(problems)}):")

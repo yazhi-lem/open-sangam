@@ -382,3 +382,47 @@ def test_a_report_name_carries_the_inputs_and_the_commit():
     assert "cccccccc" in name
     # Missing fingerprints degrade to a readable marker instead of raising.
     assert "nodataset" in baseline.default_report_name({})
+
+
+# --------------------------------------------------------------------------- #
+# Review round 4 — the CLI fails with a message, not a traceback, and a typo
+# cannot produce an empty "baseline"
+# --------------------------------------------------------------------------- #
+def test_a_missing_dataset_fails_with_a_message(monkeypatch, capsys):
+    from pathlib import Path
+
+    monkeypatch.setattr(baseline, "PROMPTS_FILE", Path("no_such_dataset.json"))
+
+    code = baseline.main(["--validate"])
+
+    assert code == 1
+    assert "cannot read the locked dataset or rubric" in capsys.readouterr().out
+
+
+def test_a_malformed_dataset_fails_with_a_message(monkeypatch, capsys, tmp_path):
+    bad = tmp_path / "prompts_v1.json"
+    bad.write_text("{not json", encoding="utf-8")
+    monkeypatch.setattr(baseline, "PROMPTS_FILE", bad)
+
+    code = baseline.main(["--validate"])
+
+    assert code == 1
+    assert "cannot read the locked dataset or rubric" in capsys.readouterr().out
+
+
+def test_an_unknown_group_is_rejected(capsys):
+    code = baseline.main(["--group", "no_such_group", "--validate"])
+
+    assert code == 1
+    assert "unknown group" in capsys.readouterr().out
+
+
+def test_a_non_positive_limit_is_rejected(capsys):
+    assert baseline.main(["--limit", "0", "--validate"]) == 1
+    assert baseline.main(["--limit", "-3", "--validate"]) == 1
+    assert "--limit must be at least 1" in capsys.readouterr().out
+
+
+def test_the_validate_path_still_works(capsys):
+    assert baseline.main(["--validate"]) == 0
+    assert "— ok" in capsys.readouterr().out
