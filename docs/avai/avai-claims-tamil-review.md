@@ -43,10 +43,19 @@ An **assertion evidence** verb wins over the request lookahead, because word ord
 | A-6 | `இப்பாடல் முல்லை திணை கூறுகிறது` | classification (assertion evidence) | | |
 | A-7 | `இப்பாடல் முல்லை திணை எனக் கூறுகிறது` | classification (assertion evidence) | | |
 | A-8 | `…திணையைச் சேர்ந்ததா` (a question form) | classification — rejected | | |
-| A-9 | `குறிஞ்சி திணை என்பதை விளக்குக` | may abstain (intervening word before the request marker) | | |
+| A-9 | `குறிஞ்சி திணை என்பதை விளக்குக` | request — delivered (the marker is read in the tiṇai phrase's own clause) | | |
 
 Assertion-evidence vocabulary: `கூறுகிறது`, `கூறுகின்றது`, `கூறியது`, `கூறும்`, `குறிப்பிடுகிறது`,
 `குறிப்பிடுகின்றது`, `குறிப்பிடும்`, `விளக்குகிறது`, `விவரிக்கிறது`, `சொல்கிறது`.
+
+The decision is **clause-local**: only the words between the tiṇai phrase and the end of that clause
+(24 characters, stopping at `;` `.` `!` `?` `—`) decide. An assertion verb in a different clause does not
+turn a request into a classification.
+
+| Row | Phrasing | Code says | Decision | Comment |
+|---|---|---|---|---|
+| A-10 | `இப்பாடலில் மழை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக` | request — delivered (the verb is another clause) | | |
+| A-11 | `இப்பாடல் முல்லை திணை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக` | classification (the evidence is in the same clause) | | |
 
 ## 2. Tiṇai vocabulary coverage (V-rows)
 
@@ -72,6 +81,9 @@ and not a postposition/copula prefix (`பற்றி`, `குறித்த�
 | P-4 | `இப்பாடலைப் பாடிய புலவர் தெரியவில்லை` | admission — not an attribution | | |
 | P-5 | `சங்கப் புலவர் பற்றிக் கூறுக` | not an attribution | | |
 | P-6 | `இப்பாடல் புலவர் பெருந்தேவனார் பாடியது` | attribution | | |
+| P-7 | `இதைப் பாடியவர் மதுரைக் கணக்காயனார்` where the corpus records `கபிலர்` | contradiction — rejected (the corpus records a different author) | | |
+| P-8 | `இதைப் பாடியவர் பரணனார்` where the corpus records `பரணர்` | accepted — an honorific variant sharing the name stem | | |
+| P-9 | `கபிலர் பாடிய குறுந்தொகை 100` | not an attribution — a work name is not an author | | |
 
 ## 4. Instruction copy (I-rows)
 

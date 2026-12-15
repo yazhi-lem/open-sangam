@@ -22,6 +22,7 @@ from .schemas import (
     PulavarClaim,
     PulavarSourceMetadata,
 )
+from .poem_names import resolve_work
 from .tani_tamil import is_inflection, load_lexicon, noun_class
 from .tools.corpus import _VERSE_INDEX, get_verse
 
@@ -372,7 +373,11 @@ _UNRECORDED_TINAI_VALUES = frozenset({"", UNRECORDED_TINAI_SENTINEL})
 # ("குறிஞ்சி திணை பற்றிக் கூறுக", "…திணையை விளக்குக"). Request markers are
 # inflected request forms, never the bare stem: the stem "கூறு" matched inside
 # "கூறுகிறது", which is an assertion, so word order alone decided the verdict.
-# Assertion evidence ("…திணை கூறுகிறது") is checked first and wins outright.
+# The decision is made **locally** — in the words that follow the tiṇai phrase,
+# up to the end of that clause — because a global flag let an unrelated verb
+# elsewhere in the answer ("…மழை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக") turn a
+# request into a classification. Assertion evidence wins inside the same window
+# ("…திணை எனக் கூறுகிறது"), so word order still does not decide the verdict.
 _TINAI_REQUEST_MARKERS = (
     r"(?:பற்றி|குறித்து|விளக்க|விவரி|சொல்|எழுத|தருக|கூறுக|கூறு)"
 )
@@ -380,47 +385,52 @@ _TINAI_ASSERTION_EVIDENCE = (
     r"(?:கூறுகிறது|கூறுகின்றது|கூறியது|கூறும்|குறிப்பிடுகிறது|குறிப்பிடுகின்றது|"
     r"குறிப்பிடும்|விளக்குகிறது|விவரிக்கிறது|சொல்கிறது)"
 )
+_TINAI_REQUEST_RE = re.compile(_TINAI_REQUEST_MARKERS)
+_TINAI_EVIDENCE_RE = re.compile(_TINAI_ASSERTION_EVIDENCE)
+
+# How far after the tiṇai phrase its request/assertion marker is read, and what
+# ends a clause: a marker in the next clause is about something else.
+_TINAI_LOOKAHEAD_CHARS = 24
+_TINAI_CLAUSE_END_RE = re.compile(r"[;.!?\n—–]")
 
 
-def _tinai_assertion_pattern(term: str, *, request_lookahead: bool = True) -> re.Pattern[str]:
-    """One classification pattern per term, so the matched term is known.
-
-    ``request_lookahead=False`` is the assertion-evidence variant: when the
-    sentence carries an assertion verb the request lookahead must not suppress
-    the match, or the same meaning in a different word order would escape.
-    """
-    lookahead = rf"(?!\S{{0,6}}\s*{_TINAI_REQUEST_MARKERS})" if request_lookahead else ""
+def _tinai_phrase_pattern(term: str) -> re.Pattern[str]:
+    """One base classification pattern per term, so the matched term is known."""
     return re.compile(
         rf"(?:{re.escape(term)}[^\s]{{0,3}}\s+திணை"
         rf"|திணை[\s:：\-–—]{{0,4}}{re.escape(term)})"
-        + lookahead
     )
 
 
-_TINAI_ASSERTION_PATTERNS = {
-    tau: _tinai_assertion_pattern(term) for tau, term in _TINAI_TA.items()
+_TINAI_PHRASE_PATTERNS = {
+    tau: _tinai_phrase_pattern(term) for tau, term in _TINAI_TA.items()
 }
-_TINAI_EVIDENCE_PATTERNS = {
-    tau: _tinai_assertion_pattern(term, request_lookahead=False)
-    for tau, term in _TINAI_TA.items()
-}
+
+
+def _tinai_clause_tail(normalized: str, end: int) -> str:
+    """The words after a tiṇai phrase, inside the same clause."""
+    window = normalized[end : end + _TINAI_LOOKAHEAD_CHARS]
+    boundary = _TINAI_CLAUSE_END_RE.search(window)
+    return window[: boundary.start()] if boundary else window
 
 
 def _asserted_tinai_term(text: str) -> str | None:
     """The tiṇai the text classifies the poem as, or ``None``.
 
-    Assertion evidence wins over the request lookahead: "…முல்லை திணை
-    கூறுகிறது" is an assertion even though the request vocabulary appears after
-    the tiṇai word.
+    Assertion evidence in the tiṇai phrase's own clause wins over the request
+    vocabulary: "…முல்லை திணை கூறுகிறது" and "…முல்லை திணை எனக் கூறுகிறது" are
+    the same assertion in two word orders. A request marker in that clause
+    ("…திணை பற்றிக் கூறுக") makes the phrase a request, and a marker in a
+    *different* clause is ignored.
     """
     normalized = normalize_tamil_text(text or "")
-    patterns = (
-        _TINAI_EVIDENCE_PATTERNS
-        if re.search(_TINAI_ASSERTION_EVIDENCE, normalized)
-        else _TINAI_ASSERTION_PATTERNS
-    )
-    for tau, pattern in patterns.items():
-        if pattern.search(normalized):
+    for tau, pattern in _TINAI_PHRASE_PATTERNS.items():
+        for match in pattern.finditer(normalized):
+            tail = _tinai_clause_tail(normalized, match.end())
+            if _TINAI_EVIDENCE_RE.search(tail):
+                return tau
+            if _TINAI_REQUEST_RE.search(tail):
+                continue
             return tau
     return None
 
@@ -503,21 +513,29 @@ def _asserts_unrecorded_thinai(claim_text: str, verse: dict) -> bool:
 # ``poet: null``. ``verify_poet_attribution`` returns True when no *hint* is
 # supplied, and a name outside ``_POET_NORMALIZATION`` supplies none — so an
 # unknown name for a null-poet record used to pass as verified. This guard reads
-# the claim instead of the hint map.
+# the claim instead of the hint map, for both directions: the record may have no
+# poet (the attribution is unsupported) or a different one (the attribution is
+# contradicted). The second direction is the same class the tiṇai guard closes,
+# and without it a fabricated name for a *recorded* poet still shipped as
+# ``verified`` — the guard's own failure mode, one record shape over.
 #
 # The vocabulary is deliberately small: an attribution verb followed by a name
 # that is neither a question word ("…பாடியவர் யார்?") nor a meta noun/
-# postposition ("…பாடிய பாடல்"). Tamil judgement rule, same class as the tiṇai
-# vocabulary above; native review pending (the review asks for a named
-# reviewer, not for more vocabulary).
+# postposition ("…பாடிய பாடல்") nor a work name ("…பாடிய குறுந்தொகை"). Tamil
+# judgement rule, same class as the tiṇai vocabulary above; native review
+# pending (the review asks for a named reviewer, not for more vocabulary).
 _POET_ATTRIBUTION_RE = re.compile(
     r"(?:பாடியவர்|பாடிய|ஆசிரியர்|புலவர்)\s+(?P<name>[^\s,;:!?()\[\]{}]+)"
 )
 _POET_QUESTION_WORDS = ("யார", "எவர")
 # Tokens that can follow the verb without naming anyone. Tamil postpositions and
 # copulas take suffixes ("பற்றிக்", "என்பவர்", "தெரியவில்லை"), so they are matched
-# by prefix.
-_POET_NON_NAME_PREFIXES = ("பற்றி", "குறித்து", "என்ப", "ஆகும்", "உள்ள", "தெரிய")
+# by prefix. Meta nouns ("குறிப்பு", "பெயர்") are the words a sentence about the
+# colophon uses without asserting anyone.
+_POET_NON_NAME_PREFIXES = (
+    "பற்றி", "குறித்து", "என்ப", "ஆகும்", "உள்ள", "தெரிய", "குறிப்ப", "பெயர",
+    "விவர", "தகவல",
+)
 _POET_NON_NAME_TOKENS = frozenset(
     {
         "பாடல்", "பாடலின்", "பாடலை", "பாடலைப்", "பாடல்கள்", "பாடல்களை",
@@ -532,8 +550,13 @@ def _verse_poet_unrecorded(verse: dict) -> bool:
     return not _verse_text_field(verse, "poet").strip()
 
 
-def _asserts_poet_attribution(text: str) -> bool:
-    """True when the text names an author for the poem ("…பாடியவர் <name>")."""
+def _asserted_poet_name(text: str) -> str | None:
+    """The author a claim names ("…பாடியவர் <name>"), or ``None``.
+
+    The token after the verb is the name; a question word, a meta noun and a work
+    name are not. A multi-word name is read from its first word, which the
+    comparison below tolerates ("திப்புத்" against "திப்புத்தோளார்").
+    """
     normalized = normalize_tamil_text(text or "")
     for match in _POET_ATTRIBUTION_RE.finditer(normalized):
         name = match.group("name").strip(_POET_NAME_STRIP)
@@ -543,8 +566,50 @@ def _asserts_poet_attribution(text: str) -> bool:
             continue
         if name.startswith(_POET_NON_NAME_PREFIXES):
             continue
-        return True
-    return False
+        if resolve_work(name):
+            continue
+        return name
+    return None
+
+
+def _asserts_poet_attribution(text: str) -> bool:
+    """True when the text names an author for the poem ("…பாடியவர் <name>")."""
+    return _asserted_poet_name(text) is not None
+
+
+def _poet_stem(name: str) -> str:
+    """The first three code points of a normalised poet name.
+
+    Honorific variants share the stem ("பரணர்" / "பரணனார்", "கபிலர்" /
+    "கபிலனார்") and the name map is not exhaustive, so a stem match counts as
+    agreement. Distinct poets do not share three code points in this corpus.
+    """
+    return _clean_for_match(_normalize_poet_name(name or ""))[:3]
+
+
+def _recorded_poet_mismatch(claim_text: str, verse: dict) -> str | None:
+    """The contradiction when a claim names an author the corpus contradicts.
+
+    An absent ``poet`` is ``_verse_poet_unrecorded``'s job, not this one's: this
+    check fires only when the corpus records an author and the claim names
+    someone else. Agreement is by containment (``verify_poet_attribution``, the
+    same rule the hint path uses) or by shared stem, so an unlisted honorific
+    variant is not rejected.
+    """
+    recorded = _verse_text_field(verse, "poet").strip()
+    if not recorded:
+        return None
+    asserted = _asserted_poet_name(claim_text)
+    if not asserted:
+        return None
+    if verify_poet_attribution(asserted, recorded)[0]:
+        return None
+    if _poet_stem(asserted) == _poet_stem(recorded):
+        return None
+    return (
+        f"Claim attributes {verse.get('id')} to '{asserted}', "
+        f"but the corpus records '{recorded}'"
+    )
 
 
 def check_claim_grounding(claim_text: str, verse: dict) -> tuple[bool, str | None]:
@@ -572,6 +637,9 @@ def check_claim_grounding(claim_text: str, verse: dict) -> tuple[bool, str | Non
     mismatch = _recorded_tinai_mismatch(claim_text, verse)
     if mismatch:
         return False, mismatch
+    poet_mismatch = _recorded_poet_mismatch(claim_text, verse)
+    if poet_mismatch:
+        return False, poet_mismatch
     claim_terms = _content_terms(claim_text)
     if not claim_terms:
         return True, None
@@ -793,15 +861,28 @@ class PulavarCitationValidator:
                 ),
                 None,
             )
+            poet_contradiction = next(
+                (
+                    note
+                    for is_valid, verse, _ in verified_sources.values()
+                    if is_valid
+                    for note in [_recorded_poet_mismatch(claim_text, verse)]
+                    if note
+                ),
+                None,
+            )
             unsupported_claim = bool(
-                unsupported_classification or unsupported_attribution or contradiction
+                unsupported_classification
+                or unsupported_attribution
+                or contradiction
+                or poet_contradiction
             )
             unsupported_note = (
                 "Claim classifies a tiṇai, but a source it cites records none"
                 if unsupported_classification
                 else "Claim names an author, but a source it cites records none"
                 if unsupported_attribution
-                else contradiction or ""
+                else contradiction or poet_contradiction or ""
             )
 
             for idx, src_id in enumerate(resolved_sources):

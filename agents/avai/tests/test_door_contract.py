@@ -932,3 +932,87 @@ def test_a_malformed_verse_field_contributes_no_grounding_terms(monkeypatch):
     )
 
     assert "கற்பாறை" in terms
+
+
+# --------------------------------------------------------------------------- #
+# Review round 3 — the authorship guard covers *recorded* poets too
+#
+# The blocker fix rejected an attribution only when the corpus records no poet.
+# A fabricated name for a record that does record one still shipped as
+# ``verified``, because ``verify_poet_attribution`` gets no hint for names
+# outside ``_POET_NORMALIZATION``. Same defect class, one record shape over.
+# --------------------------------------------------------------------------- #
+_FABRICATED_POET_CLAIM = (
+    "இப்பாடலில் அருவி, காந்தள், குளவி விவரிக்கப்படுகின்றன; "
+    "இதைப் பாடியவர் மதுரைக் கணக்காயனார் [kurunthokai_100]."
+)
+
+
+def test_a_fabricated_poet_on_a_recorded_poet_record_is_not_delivered():
+    """The claim shares content with the verse, so only this guard can catch it."""
+    _asserted_abstention(_door(_FABRICATED_POET_CLAIM, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer)
+
+
+def test_a_correct_poet_on_a_recorded_poet_record_is_still_delivered():
+    """Control: same claim, recorded author. ``கபிலனார்`` is an honorific form."""
+    for name in ("கபிலர்", "கபிலனார்"):
+        claim = _FABRICATED_POET_CLAIM.replace("மதுரைக் கணக்காயனார்", name)
+        public = _door(claim, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer
+
+        assert public.is_abstained is False, name
+        assert [c.source_id for c in public.citations] == ["kurunthokai_100"]
+
+
+@pytest.mark.parametrize(
+    ("text", "verse", "expected_note"),
+    [
+        # A name the corpus contradicts is a note...
+        ("இதைப் பாடியவர் மதுரைக் கணக்காயனார்", {"id": "x_1", "poet": "கபிலர்."}, True),
+        # ...while an unlisted honorific of the same poet is not.
+        ("இதைப் பாடியவர் பரணனார்", {"id": "x_1", "poet": "பரணர்"}, False),
+        ("இதைப் பாடியவர் கபிலவன்", {"id": "x_1", "poet": "கபிலர்."}, False),
+        # A work name after the verb is not an author.
+        ("கபிலர் பாடிய குறுந்தொகை 100", {"id": "x_1", "poet": "கபிலர்."}, False),
+        # A sentence about the colophon asserts no author.
+        ("இப்பாடலின் ஆசிரியர் குறிப்பு தெரியவில்லை", {"id": "x_1", "poet": "கபிலர்."}, False),
+        # An absent poet belongs to the other guard.
+        ("இதைப் பாடியவர் மதுரைக் கணக்காயனார்", {"id": "x_1", "poet": None}, False),
+    ],
+)
+def test_the_poet_contradiction_only_fires_on_a_real_contradiction(text, verse, expected_note):
+    from avai.citation_validator import _recorded_poet_mismatch
+
+    note = _recorded_poet_mismatch(text, verse)
+
+    assert (note is not None) is expected_note, note
+
+
+# --------------------------------------------------------------------------- #
+# Review round 3 — the tiṇai request/assertion decision is local to its clause
+#
+# A *global* assertion-evidence flag let any assertion verb anywhere in the
+# answer turn a concept request into a classification: "…மழை கூறுகிறது;
+# குறிஞ்சி திணை பற்றிக் கூறுக" was rejected although it is a request. The
+# decision now reads only the tiṇai phrase's own clause.
+# --------------------------------------------------------------------------- #
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "இப்பாடலில் யானை, மழை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக [malaipadukadam_17]",
+        "மழை பற்றி இப்பாடல் விளக்குகிறது; குறிஞ்சி திணை பற்றிக் கூறுக [malaipadukadam_17]",
+        "இப்பாடல் குறிஞ்சி திணை என்பதை விளக்குக [malaipadukadam_17]",
+    ],
+)
+def test_an_assertion_in_another_clause_does_not_turn_a_request_into_a_classification(claim):
+    public = _door(claim, _QUERY_MULLAI_CLAIM).public_answer
+
+    assert public.is_abstained is False
+    assert [c.source_id for c in public.citations] == [_MAL]
+
+
+def test_an_assertion_evidence_verb_still_wins_inside_the_same_clause():
+    from avai.citation_validator import _asserted_tinai_term
+
+    assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுகிறது") == "mullai"
+    assert _asserted_tinai_term("இப்பாடல் முல்லை திணை எனக் கூறுகிறது") == "mullai"
+    assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக") == "mullai"
