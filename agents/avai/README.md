@@ -159,15 +159,18 @@ the other eval scripts, so nothing is hidden in an experiment bucket:
 | File | Role |
 |---|---|
 | `prompts/prompts_v1.json` | the locked dataset (30 prompts, 38 turns) |
-| `evals/rubric/rubric_v1.json` | the five-criterion rubric and its proposed thresholds |
-| `evals/avai_eval_v1.py` | baseline capture runner |
-| `evals/docs/EVALUATION_V1.md` | protocol: method, thresholds, blockers, limits |
-| `evals/reports/` | generated baselines — data, git-ignored |
+| `eval/rubric/rubric_v1.json` | the five-criterion rubric and its proposed thresholds |
+| `eval/avai_eval_v1.py` | baseline capture runner |
+| `eval/docs/EVALUATION_V1.md` | protocol: method, thresholds, blockers, limits |
+| `eval/reports/` | generated baselines — data, git-ignored |
+
+`eval/` is the v1 prompt-tuning experiment; `evals/` (plural) keeps the
+production eval scripts (`fast_eval.py`, `eval_pulavar_citations.py`, …).
 
 ```bash
 cd agents
-python -m avai.evals.avai_eval_v1 --validate   # dataset + rubric only, no model
-python -m avai.evals.avai_eval_v1 --dry-run    # settings, still no model call
+python -m avai.eval.avai_eval_v1 --validate   # dataset + rubric only, no model
+python -m avai.eval.avai_eval_v1 --dry-run    # settings, still no model call
 ```
 
 The runner refuses to write an estimated baseline when no provider credentials

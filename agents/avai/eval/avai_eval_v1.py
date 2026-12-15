@@ -28,14 +28,14 @@ Known limits, deliberate and recorded in the report:
 
 Usage (from ``agents/``)::
 
-    python -m avai.evals.avai_eval_v1 --validate
-    python -m avai.evals.avai_eval_v1 --dry-run
-    python -m avai.evals.avai_eval_v1 --out reports/baseline.json
-    python -m avai.evals.avai_eval_v1 --group no_fit --limit 2
+    python -m avai.eval.avai_eval_v1 --validate
+    python -m avai.eval.avai_eval_v1 --dry-run
+    python -m avai.eval.avai_eval_v1 --out reports/baseline.json
+    python -m avai.eval.avai_eval_v1 --group no_fit --limit 2
 
 Files: dataset ``avai/prompts/prompts_v1.json``, rubric
-``avai/evals/rubric/rubric_v1.json``, protocol
-``avai/evals/docs/EVALUATION_V1.md``.
+``avai/eval/rubric/rubric_v1.json``, protocol
+``avai/eval/docs/EVALUATION_V1.md``.
 """
 
 from __future__ import annotations

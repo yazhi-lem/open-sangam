@@ -20,14 +20,16 @@ Nothing in these files tunes a prompt. They lock the questions, the rubric and t
 ### Why the files are split like this
 
 There is no `prompt_tuning/` bucket. The dataset is a prompt asset, so it sits in
-`agents/avai/prompts/` next to `prompts.py`; the rubric, the runner, the reports and this protocol live in
-the existing eval package `agents/avai/evals/` (`docs/`, `rubric/`, `reports/`). That is the same package
-as `fast_eval.py`, `eval_pulavar_citations.py` and `TAXONOMY.md` — one eval tree, not a second one.
+`agents/avai/prompts/` next to `prompts.py`. The experiment's own material — protocol, rubric, runner and
+reports — lives in `agents/avai/eval/`, the layout the #222 review asked for, and is importable as
+`avai.eval`.
 
-Review note: the review suggested `avai/eval/`. `agents/avai/evals/` already exists and holds every other
-eval script, so a singular `eval/` would be a second, near-identically named module (`avai.eval` beside
-`avai.evals`). The split above gives the same structure inside the package that already owns the job; say
-so if the singular directory is still wanted and it moves as one rename.
+`agents/avai/evals/` (plural) is a different thing and stays as it is: it holds the production evaluation
+scripts — `fast_eval.py`, `eval_pulavar_citations.py`, `model_eval.py`, the gold set, `TAXONOMY.md` — none of
+which belong to this experiment. Two directories with near-identical names is a wart; collapsing them is a
+separate refactor that touches every eval command and its CI step, so it is deliberately not smuggled into a
+data-only PR. Until then the rule is simple: **`eval/` = the v1 prompt-tuning experiment, `evals/` = the
+production eval scripts.**
 
 The experiment's own identifiers are unchanged (`avai_prompt_tuning_v1`, `avai_prompt_tuning_rubric_v1`,
 `avai_prompt_tuning_baseline_v1`): they version the frozen content, not the paths.
@@ -114,13 +116,13 @@ Also recorded, not fixed: the roster has no persona for Kaniyan Pungundranar or 
 From `agents/`:
 
 ```bash
-python -m avai.evals.avai_eval_v1 --validate   # dataset + rubric only
-python -m avai.evals.avai_eval_v1 --dry-run    # settings, no model call
-python -m avai.evals.avai_eval_v1 --out reports/baseline.json
-python -m avai.evals.avai_eval_v1 --group no_fit --limit 2
+python -m avai.eval.avai_eval_v1 --validate   # dataset + rubric only
+python -m avai.eval.avai_eval_v1 --dry-run    # settings, no model call
+python -m avai.eval.avai_eval_v1 --out reports/baseline.json
+python -m avai.eval.avai_eval_v1 --group no_fit --limit 2
 ```
 
-Without `--out`, the report lands in `agents/avai/evals/reports/` as
+Without `--out`, the report lands in `agents/avai/eval/reports/` as
 `baseline-<stamp>-<dataset sha>-<rubric sha>-<commit>.json`, so a before and an after baseline cannot
 overwrite each other.
 ```

@@ -8,8 +8,8 @@ outside the package.
 import json
 import unicodedata
 
-from avai.evals import avai_eval_v1 as baseline
-from avai.evals.avai_eval_v1 import (
+from avai.eval import avai_eval_v1 as baseline
+from avai.eval.avai_eval_v1 import (
     dataset_problems,
     load_dataset,
     load_rubric,
