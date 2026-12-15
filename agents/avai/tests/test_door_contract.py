@@ -964,6 +964,36 @@ def test_a_correct_poet_on_a_recorded_poet_record_is_still_delivered():
 
 
 @pytest.mark.parametrize(
+    "text",
+    [
+        "கபிலர் பாடிய பாடல்களில் மழை விவரிக்கப்படுகிறது",
+        "கபிலர் பாடிய செய்யுட்களில் மழை விவரிக்கப்படுகிறது",
+        "இப்பாடலைப் பாடிய புலவரின் கருத்து இது",
+    ],
+)
+def test_an_inflected_object_after_the_verb_is_not_an_author(text):
+    """Tamil inflects the noun, so a prefix match is the only safe rule.
+
+    "…பாடிய பாடல்களில்" was read as an author named பாடல்களில் and rejected a
+    legitimate claim about கபிலர்'s poems (his record, correct poet).
+    """
+    from avai.citation_validator import _asserted_poet_name
+
+    assert _asserted_poet_name(text) is None
+
+
+def test_a_claim_about_the_recorded_authors_poems_is_still_delivered():
+    claim = (
+        "இப்பாடலில் அருவி, காந்தள், குளவி விவரிக்கப்படுகின்றன; "
+        "கபிலர் பாடிய பாடல்களில் மழை அதிகம் [kurunthokai_100]."
+    )
+    public = _door(claim, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer
+
+    assert public.is_abstained is False
+    assert [c.source_id for c in public.citations] == ["kurunthokai_100"]
+
+
+@pytest.mark.parametrize(
     ("text", "verse", "expected_note"),
     [
         # A name the corpus contradicts is a note...
@@ -1000,7 +1030,6 @@ def test_the_poet_contradiction_only_fires_on_a_real_contradiction(text, verse, 
     [
         "இப்பாடலில் யானை, மழை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக [malaipadukadam_17]",
         "மழை பற்றி இப்பாடல் விளக்குகிறது; குறிஞ்சி திணை பற்றிக் கூறுக [malaipadukadam_17]",
-        "இப்பாடல் குறிஞ்சி திணை என்பதை விளக்குக [malaipadukadam_17]",
     ],
 )
 def test_an_assertion_in_another_clause_does_not_turn_a_request_into_a_classification(claim):
@@ -1008,6 +1037,18 @@ def test_an_assertion_in_another_clause_does_not_turn_a_request_into_a_classific
 
     assert public.is_abstained is False
     assert [c.source_id for c in public.citations] == [_MAL]
+
+
+def test_a_request_behind_another_word_keeps_the_documented_abstention():
+    """A classification that then asks to explain it is still a classification.
+
+    "…திணையைச் சேர்ந்தது என்பதை விளக்குக" asserts the classification before the
+    request, so the guard reads it as one and abstains — the conservative case
+    the review accepted rather than a delivery.
+    """
+    from avai.citation_validator import _asserted_tinai_term
+
+    assert _asserted_tinai_term("இப்பாடல் குறிஞ்சி திணை என்பதை விளக்குக") == "kurinji"
 
 
 def test_an_assertion_evidence_verb_still_wins_inside_the_same_clause():

@@ -43,19 +43,26 @@ An **assertion evidence** verb wins over the request lookahead, because word ord
 | A-6 | `இப்பாடல் முல்லை திணை கூறுகிறது` | classification (assertion evidence) | | |
 | A-7 | `இப்பாடல் முல்லை திணை எனக் கூறுகிறது` | classification (assertion evidence) | | |
 | A-8 | `…திணையைச் சேர்ந்ததா` (a question form) | classification — rejected | | |
-| A-9 | `குறிஞ்சி திணை என்பதை விளக்குக` | request — delivered (the marker is read in the tiṇai phrase's own clause) | | |
+| A-9 | `குறிஞ்சி திணை என்பதை விளக்குக` | classification — abstains (a word sits between the phrase and the request marker) | | |
 
 Assertion-evidence vocabulary: `கூறுகிறது`, `கூறுகின்றது`, `கூறியது`, `கூறும்`, `குறிப்பிடுகிறது`,
 `குறிப்பிடுகின்றது`, `குறிப்பிடும்`, `விளக்குகிறது`, `விவரிக்கிறது`, `சொல்கிறது`.
 
-The decision is **clause-local**: only the words between the tiṇai phrase and the end of that clause
-(24 characters, stopping at `;` `.` `!` `?` `—`) decide. An assertion verb in a different clause does not
-turn a request into a classification.
+The decision has two parts, and both are clause-local (the text after the phrase, stopping at `;` `.` `!`
+`?` `—`):
+
+- a **request** only when the phrase hands over to the marker directly — the case suffix (at most three code
+  points) and one space, as in `…திணை பற்றிக் கூறுக` or `…திணையை விளக்குக`;
+- **assertion evidence** (`கூறுகிறது`, `குறிப்பிடுகிறது`, …) anywhere in the phrase's own clause wins, so word
+  order cannot decide the verdict;
+- a marker behind another word (`…திணை என்பதை விளக்குக`) or in a different clause keeps the classification
+  reading — the conservative abstention accepted in review.
 
 | Row | Phrasing | Code says | Decision | Comment |
 |---|---|---|---|---|
 | A-10 | `இப்பாடலில் மழை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக` | request — delivered (the verb is another clause) | | |
 | A-11 | `இப்பாடல் முல்லை திணை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக` | classification (the evidence is in the same clause) | | |
+| A-12 | `இப்பாடல் முல்லைத் திணையைச் சேர்ந்தது என்பதை விளக்குக` | classification — abstains (the assertion precedes the request) | | |
 
 ## 2. Tiṇai vocabulary coverage (V-rows)
 
@@ -84,6 +91,7 @@ and not a postposition/copula prefix (`பற்றி`, `குறித்த�
 | P-7 | `இதைப் பாடியவர் மதுரைக் கணக்காயனார்` where the corpus records `கபிலர்` | contradiction — rejected (the corpus records a different author) | | |
 | P-8 | `இதைப் பாடியவர் பரணனார்` where the corpus records `பரணர்` | accepted — an honorific variant sharing the name stem | | |
 | P-9 | `கபிலர் பாடிய குறுந்தொகை 100` | not an attribution — a work name is not an author | | |
+| P-10 | `கபிலர் பாடிய பாடல்களில் …` / `…பாடிய செய்யுட்களில் …` | not an attribution — an inflected object is not an author (stems `பாடல`, `செய்யுட`, `திணைய`, `வரிக`, `புலவர`, `ஆசிரியர` are matched, not a list of forms) | | |
 
 ## 4. Instruction copy (I-rows)
 

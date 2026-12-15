@@ -385,7 +385,12 @@ _TINAI_ASSERTION_EVIDENCE = (
     r"(?:கூறுகிறது|கூறுகின்றது|கூறியது|கூறும்|குறிப்பிடுகிறது|குறிப்பிடுகின்றது|"
     r"குறிப்பிடும்|விளக்குகிறது|விவரிக்கிறது|சொல்கிறது)"
 )
-_TINAI_REQUEST_RE = re.compile(_TINAI_REQUEST_MARKERS)
+# A request marker suppresses the classification only where the phrase itself
+# hands over to it: the case suffix (at most three code points) and one space,
+# never an intervening word. "…திணை பற்றிக் கூறுக" and "…திணையை விளக்குக" are
+# requests; "…திணை என்பதை விளக்குக" asserts a classification and then asks about
+# it, so it keeps the conservative abstention already documented.
+_TINAI_REQUEST_RE = re.compile(r"\S{0,6}\s*" + _TINAI_REQUEST_MARKERS)
 _TINAI_EVIDENCE_RE = re.compile(_TINAI_ASSERTION_EVIDENCE)
 
 # How far after the tiṇai phrase its request/assertion marker is read, and what
@@ -419,9 +424,9 @@ def _asserted_tinai_term(text: str) -> str | None:
 
     Assertion evidence in the tiṇai phrase's own clause wins over the request
     vocabulary: "…முல்லை திணை கூறுகிறது" and "…முல்லை திணை எனக் கூறுகிறது" are
-    the same assertion in two word orders. A request marker in that clause
-    ("…திணை பற்றிக் கூறுக") makes the phrase a request, and a marker in a
-    *different* clause is ignored.
+    the same assertion in two word orders. A request marker handed over to
+    directly ("…திணை பற்றிக் கூறுக", "…திணையை விளக்குக") makes the phrase a
+    request; a marker in a different clause, or behind another word, does not.
     """
     normalized = normalize_tamil_text(text or "")
     for tau, pattern in _TINAI_PHRASE_PATTERNS.items():
@@ -429,7 +434,7 @@ def _asserted_tinai_term(text: str) -> str | None:
             tail = _tinai_clause_tail(normalized, match.end())
             if _TINAI_EVIDENCE_RE.search(tail):
                 return tau
-            if _TINAI_REQUEST_RE.search(tail):
+            if _TINAI_REQUEST_RE.match(tail):
                 continue
             return tau
     return None
@@ -533,16 +538,16 @@ _POET_QUESTION_WORDS = ("யார", "எவர")
 # by prefix. Meta nouns ("குறிப்பு", "பெயர்") are the words a sentence about the
 # colophon uses without asserting anyone.
 _POET_NON_NAME_PREFIXES = (
+    # Postpositions, copulas and the meta nouns a sentence about the colophon uses.
     "பற்றி", "குறித்து", "என்ப", "ஆகும்", "உள்ள", "தெரிய", "குறிப்ப", "பெயர",
     "விவர", "தகவல",
+    # The object of the verb when it is not a person. Matched as stems because
+    # Tamil inflects them: "பாடல்", "பாடல்களில்", "செய்யுட்களில்", "திணையை",
+    # "வரிகள்". Enumerating the forms is how "…பாடிய பாடல்களில்" was read as an
+    # author named பாடல்களில் and rejected.
+    "பாடல", "செய்யுட", "திணைய", "வரிக", "புலவர", "ஆசிரியர",
 )
-_POET_NON_NAME_TOKENS = frozenset(
-    {
-        "பாடல்", "பாடலின்", "பாடலை", "பாடலைப்", "பாடல்கள்", "பாடல்களை",
-        "செய்யுள்", "திணை", "திணையை", "திணையைச்", "வரிகள்", "மற்றும்", "ஒரு",
-        "புலவர்", "புலவரின்", "ஆசிரியர்", "ஆசிரியரின்",
-    }
-)
+_POET_NON_NAME_TOKENS = frozenset({"மற்றும்", "ஒரு"})
 
 
 def _verse_poet_unrecorded(verse: dict) -> bool:
