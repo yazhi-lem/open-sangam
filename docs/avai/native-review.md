@@ -16,6 +16,7 @@ find. Code cannot sign any of them.
 | Canonical collection totals — 4 works (kurunthokai 401 · natrinai 400 · ainkurunooru 500 · purananooru 400) cited from documented editions, `reviewStatus: source_recorded`, no reviewer yet — lands with #219, merge it first | `data/knowledge/collection_facts.json` | `countSource`, `reviewStatus`, `reviewer` / `reviewedOn` | #197 | parottaaah |
 | முப்பொருள் values + sutra citations — 53 `source_reviewed: false` | `data/knowledge/conventions.json`, [`mupporul-review-packet.md`](mupporul-review-packet.md) | `source_reviewed` | #155 (closed; review outstanding) | PREETHI2107 |
 | mullaippattu edition — 4 records differ | `data/texts/mullaippattu/` plus a written ruling in [`../data/pipeline-scripts.md`](../data/pipeline-scripts.md) | the ruling itself | #187 | PREETHI2107 |
+| Native Android app copy (`avai-android/`) — UI strings, pulavar voices, thinai cards, room presets, yaappu fault messages, model instructions | [`../../avai-android/README.md`](../../avai-android/README.md) § Tamil review lists each file | `Reviewer:` / `Signed:` in that README | — | valav-lem |
 | Model answers — 100-answer citation sample | not a file: the review table lives on the issue | cited-answer rate per answer | #200 | valav-lem |
 
 ## What the gates do today
