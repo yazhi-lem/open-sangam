@@ -1,6 +1,6 @@
 # AVAI Prompt Tuning & Evaluation v1
 
-Status: draft, baseline not yet run · Owner: Avai · Verified: 2026-12-13 against `agents/avai/` at `a9ec20a7`
+Status: draft, baseline not yet run · Owner: Avai · Verified: 2026-12-15 against `agents/avai/` at `8cda5d80`
 Scope: how the 30-prompt experiment is locked, scored and run — not the tuned prompts themselves.
 
 This is the execution package for "AVAI Prompt Tuning & Evaluation v1.1". The product direction it serves: Avai is an open Sangam **discussion forum**, not a literature Q&A system. Any topic is welcome, relevant Pulavars join as personalities, Agam and Puram are generic modes rather than classification, and citations support the conversation instead of gating it.
@@ -118,13 +118,18 @@ From `agents/`:
 ```bash
 python -m avai.eval.avai_eval_v1 --validate   # dataset + rubric only
 python -m avai.eval.avai_eval_v1 --dry-run    # settings, no model call
-python -m avai.eval.avai_eval_v1 --out reports/baseline.json
+python -m avai.eval.avai_eval_v1 --out avai/eval/reports/baseline.json
 python -m avai.eval.avai_eval_v1 --group no_fit --limit 2
 ```
 
 Without `--out`, the report lands in `agents/avai/eval/reports/` as
 `baseline-<stamp>-<dataset sha>-<rubric sha>-<commit>.json`, so a before and an after baseline cannot
-overwrite each other.
+overwrite each other. `--out` is relative to the directory you run from: from `agents/`, a bare
+`--out reports/…` writes `agents/reports/`, which is **not** git-ignored — pass `avai/eval/reports/…` or omit
+`--out`.
+
+A typo cannot produce a misleading empty baseline: an unknown `--group`, a `--limit` below 1, or a missing or
+malformed dataset exits 1 with a message instead of writing a report.
 ```
 
 Per turn the runner records the raw `/avai/ask` body verbatim, the public reply text, routing, abstention state, every muppal gate verdict and failed gate, verified and unverified citations, token and cost metadata, and a measured Tamil ratio. Per run it records dataset and rubric hashes, the git commit, the backend and model label, and the `SANGAM_*` environment snapshot — so a tuned run can be proven to use identical settings.
