@@ -153,8 +153,9 @@ trajectory JSON format) — see `evals/qa_smoke.py`'s docstring.
 
 ### Prompt tuning and evaluation v1 — `eval/avai_eval_v1.py`
 
-The locked 30-prompt experiment (dataset, rubric, baseline capture) lives beside
-the other eval scripts, so nothing is hidden in an experiment bucket:
+The locked 30-prompt experiment (dataset, rubric, baseline capture) has its own
+package, `eval/`, as the #222 review asked — no `prompt_tuning/` bucket, and the
+production eval scripts are not mixed in:
 
 | File | Role |
 |---|---|
