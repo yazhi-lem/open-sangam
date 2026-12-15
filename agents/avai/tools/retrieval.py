@@ -32,8 +32,13 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from typing import Any, Optional
 
-from ..poem_names import REFERENCE_RESOLVED, resolve_reference
-from .corpus import _VERSE_INDEX, get_verse_by_number, numbering_scheme
+from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference
+from .corpus import (
+    _VERSE_INDEX,
+    _verse_for_stored_id,
+    get_verse_by_number,
+    numbering_scheme,
+)
 
 STEM_GRAPHEMES = (2, 3)
 K1 = 1.5
@@ -193,7 +198,8 @@ def retrieve_passages(
     you do not know.
 
     When the query names a specific poem and number — "புறநானூறு 1-ஆம் பாடல்",
-    "Purananuru 1", "purananooru_001", "மதுரைக்காஞ்சி 5" — that record's passages
+    "Purananuru 1", "மதுரைக்காஞ்சி 5" — or *is* a stored verse id
+    ("purananooru_001", "innanarpathu_005"), that record's passages
     come first with ``exact_match: True`` (one slot is reserved for its ``urai``
     when the verse has more passages than ``limit``); BM25 fills the remaining
     slots (``exact_match: False``), de-duplicated by ``source_id``. The number
@@ -259,6 +265,23 @@ def retrieve_passages(
             # Reserve one slot for the commentary when the verse has more
             # passages than the caller asked for: lines alone would drop the
             # urai that explains them. The requested limit is still respected.
+            if len(exact_passages) > limit >= 2:
+                commentary = [
+                    passage for passage in exact_passages if passage["field"] == "urai"
+                ]
+                if commentary:
+                    exact_passages = exact_passages[: limit - 1] + commentary[:1]
+    elif resolution.state != REFERENCE_REFUSED:
+        # No "<work> <number>" reference, so the query may still *be* a stored
+        # id ("innanarpathu_005"). A refusal is left alone: the text names more
+        # than one verse, and one of them would be an arbitrary pick.
+        stored = _verse_for_stored_id(query)
+        if stored is not None:
+            if poem and poem != stored.get("poem"):
+                return []
+            exact_passages = [
+                passage for passage in index.passages if passage["verse_id"] == stored["id"]
+            ]
             if len(exact_passages) > limit >= 2:
                 commentary = [
                     passage for passage in exact_passages if passage["field"] == "urai"

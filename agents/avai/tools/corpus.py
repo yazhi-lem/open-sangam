@@ -2,10 +2,11 @@
 """
 
 import json
+import re
 from pathlib import Path
 from typing import Optional
 
-from ..poem_names import REFERENCE_RESOLVED, resolve_reference
+from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference
 
 DATA_TEXTS = Path(__file__).resolve().parents[3] / "data" / "texts"
 
@@ -183,6 +184,25 @@ def _trim(verse: dict) -> dict:
     return {field: verse.get(field) for field in _TRIMMED_FIELDS}
 
 
+_STORED_ID_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*_\d{1,4}")
+
+
+def _verse_for_stored_id(text: str) -> Optional[dict]:
+    """The record a stored verse id in ``text`` names, or ``None``.
+
+    A stored id is an exact reference, so it is looked up verbatim instead of
+    being resolved as a work spelling: nine works drop the hyphen in their ids
+    ("innanarpathu_005" belongs to "inna-narpathu"), and reading that prefix as
+    a work name finds nothing. Only a token that is a real record in the index
+    counts, so this can never point at a fabricated id.
+    """
+    for run in _STORED_ID_RE.findall(text or ""):
+        verse = _VERSE_INDEX.get(run.lower())
+        if verse is not None:
+            return verse
+    return None
+
+
 def get_verse(verse_id: str) -> dict:
     """சங்கப் பாடல் அடையாளத்தைக் (e.g. 'kurunthokai_100' அல்லது 'kurunthokai_40') கொண்டு முழுப் பாடலையும் தரவுத்தளத்திலிருந்து பெற்றுத் தரும் கருவி.
     """
@@ -219,7 +239,8 @@ def search_verses(
     """தமிழ் மூலப் பாடல், உரை அல்லது பொருண்மை அடிப்படையில் சங்கப் பாடல்களைத் தேடும் கருவி.
 
     A query that names a poem and number ("புறநானூறு 1", "Kurunthokai 100",
-    "purananooru_001", "மதுரைக்காஞ்சி 5") returns that record first with
+    "மதுரைக்காஞ்சி 5") — or that *is* a stored verse id ("purananooru_001",
+    "innanarpathu_005") — returns that record first with
     ``exact_match: True`` — the stored id, resolved by verse number, section
     number or line, never a reconstructed string — and substring matches follow
     with ``exact_match: False``. If the named locator does not exist, or the
@@ -261,6 +282,19 @@ def search_verses(
         if tinai and exact_verse.get("tinai") != tinai:
             return []
         results.append({**_trim(exact_verse), "exact_match": True})
+    elif resolution.state != REFERENCE_REFUSED:
+        # No "<work> <number>" reference, so the query may still *be* a stored
+        # id ("innanarpathu_005"). A refusal is left alone: the text names more
+        # than one verse, so picking one would be the one-sided hint the
+        # tri-state refusal exists to prevent.
+        stored = _verse_for_stored_id(query)
+        if stored is not None:
+            if poem and poem != stored.get("poem"):
+                return []
+            if tinai and stored.get("tinai") != tinai:
+                return []
+            exact_verse = stored
+            results.append({**_trim(stored), "exact_match": True})
     for verse in _VERSE_INDEX.values():
         # The limit is an invariant of the result list, not something to check
         # after appending: an exact match is already in ``results``, so a

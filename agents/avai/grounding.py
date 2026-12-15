@@ -27,15 +27,15 @@ from .tools.corpus import get_verse, get_verse_by_number
 
 _TAMIL_DIGITS = str.maketrans("௦௧௨௩௪௫௬௭௮௯", "0123456789")
 # A canonical id is at most 28 characters ("thinaimalai-nurraimpathu_999");
-# ``fullmatch`` is only ever run on a run this long, so the scan stays linear.
+# ``get_verse`` is only ever asked about a run this long, so the scan stays
+# linear.
 _MAX_ID_RUN = 40
 
 # Id-shaped runs: the characters a canonical id is written with. Splitting the
-# question into these leaves the pattern below bounded to one run, which is what
-# keeps it linear — matching it against the whole question backtracks
+# question into these leaves each lookup bounded to one run, which is what keeps
+# it linear — matching an id pattern against the whole question backtracks
 # quadratically on a long hyphenated run (60 KB of "ab-ab-…" used to take ~15 s).
 _ID_RUN_RE = re.compile(r"[A-Za-z0-9_-]+")
-_LATIN_VERSE_RE = re.compile(r"([a-z][a-z0-9]*(?:-[a-z0-9]+)*)_(\d{1,4})", re.I)
 _TAMIL_SCRIPT_RE = re.compile(r"[\u0B80-\u0BFF]")
 
 
@@ -74,10 +74,13 @@ def extract_verse_id(text: str) -> str | None:
     normalized = _normalise_digits(text or "")
     resolved = set()
     for run in _ID_RUN_RE.findall(normalized):
-        match = _LATIN_VERSE_RE.fullmatch(run) if len(run) <= _MAX_ID_RUN else None
-        if match is None:
+        if "_" not in run or len(run) > _MAX_ID_RUN:
             continue
-        verse = get_verse_by_number(match.group(1).lower(), int(match.group(2)))
+        # The run is read as the *stored* id it is, never rebuilt from a prefix:
+        # nine works drop the hyphen in their ids ("innanarpathu_005" belongs to
+        # "inna-narpathu"), so splitting the run and re-resolving the prefix
+        # found no record and silently dropped the hint on 872 records.
+        verse = get_verse(run.lower())
         if "error" not in verse:
             resolved.add(verse["id"])
 

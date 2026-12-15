@@ -473,3 +473,17 @@ def test_wrapper_punctuation_does_not_hide_a_line_unit(query, expected, section)
 def test_wrapper_punctuation_does_not_hide_a_collection_total(query):
     results = retrieve_passages(query, limit=3)
     assert all(r["exact_match"] is False for r in results)
+
+
+# --------------------------------------------------------------------------- #
+# Id-form references — a stored id names the record exactly
+# --------------------------------------------------------------------------- #
+def test_a_stored_id_is_an_exact_reference():
+    results = retrieve_passages("innanarpathu_005", limit=1)
+
+    assert [r["verse_id"] for r in results] == ["innanarpathu_005"]
+    assert results[0]["exact_match"] is True
+
+
+def test_a_stored_id_respects_the_poem_filter():
+    assert retrieve_passages("innanarpathu_005", poem="kurunthokai") == []

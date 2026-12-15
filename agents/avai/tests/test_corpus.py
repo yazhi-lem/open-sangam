@@ -547,3 +547,25 @@ def test_search_verses_never_returns_more_than_the_limit(monkeypatch):
     assert len(results) == 1
     assert results[0]["id"] == "kurunthokai_100"
     assert results[0]["exact_match"] is True
+
+
+# --------------------------------------------------------------------------- #
+# Id-form references — the docstring advertises "purananooru_001", and nine
+# works drop the hyphen in their ids, so the prefix alone finds nothing.
+# --------------------------------------------------------------------------- #
+def test_a_stored_id_is_an_exact_reference():
+    results = search_verses("innanarpathu_005", limit=1)
+
+    assert [r["id"] for r in results] == ["innanarpathu_005"]
+    assert results[0]["exact_match"] is True
+
+
+def test_a_stored_id_respects_the_filters():
+    assert search_verses("innanarpathu_005", poem="kurunthokai") == []
+    assert search_verses("innanarpathu_005", limit=0) == []
+
+
+def test_a_stored_id_does_not_override_a_two_verse_refusal():
+    """The text names two verses; returning one as exact would be the one-sided
+    hint the tri-state refusal exists to prevent."""
+    assert search_verses("குறுந்தொகை 100 மற்றும் innanarpathu_005") == []

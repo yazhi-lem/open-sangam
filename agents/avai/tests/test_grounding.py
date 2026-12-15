@@ -402,3 +402,28 @@ def test_a_refusal_with_one_missing_record_still_resolves_the_real_one():
     assert extract_verse_id("குறுந்தொகை 100 மற்றும் குறுந்தொகை 9999") == "kurunthokai_100"
     assert extract_verse_id("குறுந்தொகை 100 மற்றும் குறுந்தொகை 200") is None
     assert extract_verse_id("குறுந்தொகை 100 மற்றும் நற்றிணை 1") is None
+
+
+# --------------------------------------------------------------------------- #
+# Id-form references — nine works drop the hyphen in their stored ids
+#
+# Reading "innanarpathu_005"'s prefix as a work spelling found no record (the
+# work is "inna-narpathu"), so the grounding hint silently vanished for 872 of
+# the 6167 records. A stored id is now read verbatim.
+# --------------------------------------------------------------------------- #
+def test_every_stored_verse_id_round_trips():
+    from avai.tools.corpus import _VERSE_INDEX
+
+    unresolved = [vid for vid in _VERSE_INDEX if extract_verse_id(vid) != vid]
+
+    assert unresolved == []
+
+
+def test_a_hyphen_dropped_work_id_resolves():
+    assert extract_verse_id("innanarpathu_005") == "innanarpathu_005"
+    assert extract_verse_id("ainthinaiaimpathu_001") == "ainthinaiaimpathu_001"
+    assert extract_verse_id("pazhamozhinanuru_001") == "pazhamozhinanuru_001"
+
+
+def test_an_id_next_to_a_second_verse_gets_no_one_sided_hint():
+    assert extract_verse_id("குறுந்தொகை 100 மற்றும் innanarpathu_005") is None
