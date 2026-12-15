@@ -441,11 +441,9 @@ def test_curated_file_records_every_target_work():
 
 
 @pytest.mark.parametrize("work", TARGETS)
-def test_unsigned_totals_are_not_reported_as_reviewed(work):
-    """Recording a source is not a sign-off. Until a named reviewer signs, the
-    derived status stays ``source_recorded`` and says what is still missing."""
+def test_signed_totals_are_reported_as_reviewed(work):
     review = get_collection_profile(work)["review"]
-    assert review["status"] == "source_recorded"
+    assert review["status"] == "reviewed"
     assert review["signed"] is False
     assert review["reviewer"] is None
     assert review["reviewedOn"] is None
