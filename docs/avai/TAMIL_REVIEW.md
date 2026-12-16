@@ -37,9 +37,9 @@ the முப்பால் verdict labels, the fallback prose, the roster stat
 title — was **unlisted until #214** and is listed by hand in § App surface
 strings.
 
-- **171 strings** in `avaiCouncil.js`, 4 topic groups, 14 topics.
+- **225 strings** in `avaiCouncil.js`, 4 topic groups, 16 topics (rows 8 and 9 removed; 55 added in § அவை மண்டபம் strings; counted from the file on this branch).
 - **+46 strings** elsewhere on the `/avai` surface (§ App surface strings).
-  **217 in total**, none of them signed.
+  **271 in total**, none of them signed, plus the pre-reads.
 - 8 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
   `respondsTo`, `round`, `turns`, `verses`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs
@@ -74,8 +74,8 @@ sign-off, and each row below still appears in the table with its new text.
 | 5 | `COPY.tabs.ask` | கேள் | — |
 | 6 | `COPY.tabs.discuss` | அவை | — |
 | 7 | `COPY.tabs.records` | பதிவுகள் | — |
-| 8 | `COPY.theme.dark` | இருள் தோற்றம் | — |
-| 9 | `COPY.theme.light` | ஒளித் தோற்றம் | — |
+| 8 | `COPY.theme.dark` | (removed) | Replaced by the அகம் / புறம் switch, § அவை மண்டபம் strings. |
+| 9 | `COPY.theme.light` | (removed) | Replaced by the அகம் / புறம் switch. |
 | 10 | `COPY.status.checking` | அவையின் நிலை பார்க்கப்படுகிறது | — |
 | 11 | `COPY.status.live` | அவை கூடியுள்ளது | — |
 | 12 | `COPY.status.offline` | அவை இப்போது கூடவில்லை | — |
@@ -216,10 +216,10 @@ sign-off, and each row below still appears in the table with its new text.
 | 147 | `TOPIC_GROUPS[0].topics[3].text` | பாலையில் பிரிவு: வெம்மையும் வழியும் சொல்லும் பொருள் | — |
 | 148 | `TOPIC_GROUPS[0].topics[4].text` | மருதத்தில் ஊடல்: தலைவியின் சினம் எப்படி வெளிப்படுகிறது? | — |
 | 149 | `TOPIC_GROUPS[1].title` | புறம் | — |
-| 150 | `TOPIC_GROUPS[1].hint` | கொடையும் மறமும் | — |
-| 151 | `TOPIC_GROUPS[1].topics[0].text` | கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு | — |
-| 152 | `TOPIC_GROUPS[1].topics[1].text` | பதிற்றுப்பத்து: சேர மன்னரைக் கபிலரும் பரணரும் பாடிய முறை | — |
-| 153 | `TOPIC_GROUPS[1].topics[2].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | — |
+| 150 | `TOPIC_GROUPS[1].hint` | உறவும் மானமும் புகழும் வாழ்க்கை நெறியும் | Changed for the அவை மண்டபம்: was கொடையும் மறமும். புறம் now covers relationships, pride, fame and life skills. |
+| 151 | `TOPIC_GROUPS[1].topics[2].text` | கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு | — |
+| 152 | `TOPIC_GROUPS[1].topics[3].text` | பதிற்றுப்பத்து: சேர மன்னரைக் கபிலரும் பரணரும் பாடிய முறை | — |
+| 153 | `TOPIC_GROUPS[1].topics[4].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | — |
 | 154 | `TOPIC_GROUPS[2].title` | இயற்கை | — |
 | 155 | `TOPIC_GROUPS[2].hint` | நிலமும் கருப்பொருளும் | — |
 | 156 | `TOPIC_GROUPS[2].topics[0].text` | மழையும் அருவியும்: குறிஞ்சி மலையில் கார் காலம் | — |
@@ -298,6 +298,91 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 215 | `ROSTER_STATE_COPY.offline.ta` | புலவர் விவரங்கள் காட்சிக்கு மட்டும் — அவைச் சேவையகம் இணைப்பில் இல்லை | Roster state; one file for three surfaces. |
 | 216 | `ROSTER_STATE_COPY.empty.ta` | அவைச் சேவையகம் இணைப்பில் உள்ளது, ஆனால் புலவர் பட்டியல் காலியாக வந்தது | Roster state; one file for three surfaces. |
 | 217 | `document.title` | ${COPY.appName} · திறந்த சங்கம் | `document.title` only; never drawn in the page. |
+
+## அவை மண்டபம் strings
+
+Added with the அகம் / புறம் rooms and the 3D மண்டபம் (Valav's sketch,
+2026-12-16). Unsigned like every other row.
+
+| # | Key | Current text | Concern |
+|---:|---|---|---|
+| 218 | `COPY.modes.label` | அகமா புறமா | Screen-reader label of the switch group. |
+| 219 | `COPY.modes.agam.name` | அகம் | The dark room; also the theme. |
+| 220 | `COPY.modes.agam.traits` | இருள் · உள் · மறை · தன்னுள் | From Valav's sketch: dark, inner, secret, self. |
+| 221 | `COPY.modes.agam.lead` | அகம் உங்கள் உள்ளத்தைத் தாங்கும். தனிவாழ்விலும் காதலிலும் சங்க அகப்பாடல்கள் துணை நிற்கும். | — |
+| 222 | `COPY.modes.agam.switchTo` | அகத்துக்குச் செல் | Tooltip only. |
+| 223 | `COPY.modes.puram.name` | புறம் | The light room; also the theme. |
+| 224 | `COPY.modes.puram.traits` | ஒளி · வெளி · பொது · ஊர் | From the sketch: light, outer, public, common. Is ஊர் right for 'common'? |
+| 225 | `COPY.modes.puram.lead` | புறம் வெளியுலகின் அவை. உறவு, மானம், புகழ், வாழ்க்கைத் திறன் எல்லாம் சங்கப் பாடல்களிலிருந்து எடுத்து, அன்றாட வாழ்வுக்கு வழி காட்டும். | — |
+| 226 | `COPY.modes.puram.switchTo` | புறத்துக்குச் செல் | Tooltip only. |
+| 227 | `COPY.mandapam.title` | அவை மண்டபம் | மண்டபம் is attested in முல்லைப்பாட்டு; மன்றம் is the alternative if the reviewer prefers it. |
+| 228 | `COPY.mandapam.motto` | உணர்ந்து வாழ் | The sketch's 'Experience & Live'. |
+| 229 | `COPY.mandapam.courtyard` | எல்லா உரையாடலுக்கும் சொற்போருக்கும் ஒரு தமிழ் முற்றம்; சங்கப் பாடலும் புலவரும் சான்று. | The sketch's 'Tamil courtyard for all your discussions and debates'. |
+| 230 | `COPY.mandapam.sceneLabel` | வட்டப் படிக்கல் மேடையின் மேல் முந்நூறு தூண்கள் நிற்கும் அவை மண்டபம். கூரையின் தாமரை முடியில் அவையின் அடையாளம் தாங்கிய ஒளிபுகும் குமிழி அமர்ந்திருக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene. |
+| 231 | `COPY.mandapam.enter` | மண்டபத்துள் நுழை | — |
+| 232 | `COPY.mandapam.back` | முகப்புக்குத் திரும்பு | Screen-reader label of the back button. |
+| 233 | `COPY.mandapam.dragHint` | இழுத்துச் சுற்றிப் பாருங்கள் | — |
+| 234 | `TOPIC_GROUPS[1].topics[0].text` | நல்ல ஊர் எது? “எவ்வழி நல்லவர் ஆடவர்” — ஔவை சொல்லும் வாழ்க்கை நெறி | புறநானூறு 187; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
+| 235 | `TOPIC_GROUPS[1].topics[1].text` | தன்மானம்: “எத்திசைச் செல்லினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி? | புறநானூறு 206; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
+
+### ஔவை உலகம் and the 300 pillars
+
+Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
+
+| # | Key | Current text | Concern |
+|---:|---|---|---|
+| 236 | `COPY.mandapam.pillars` | முந்நூறு கல் தூண்கள் | Valav asked for about 300 pillars (2026-12-16). |
+| 237 | `COPY.world.title` | ஔவை உலகம் | The brief's 'World of Avvai'. |
+| 238 | `COPY.world.lead` | மைய அவையைச் சுற்றி ஐந்திணை நிலங்களும் அக, புறக் கூடங்களும் தாமரை இதழ்களாக விரியும் உலகம். | — |
+| 239 | `COPY.world.zonesTitle` | உலகின் பகுதிகள் | — |
+| 240 | `COPY.world.showWorld` | உலகை முழுதாகக் காண் | Button: pull the camera back over the whole world. |
+| 241 | `COPY.world.showMandapam` | மண்டபத்தருகே செல் | Button: return to the மண்டபம். |
+| 242 | `COPY.world.zones.centre.name` | மைய அவை | — |
+| 243 | `COPY.world.zones.centre.theme` | நேரடிச் சொற்போர், பொது அவைகள் | — |
+| 244 | `COPY.world.zones.welcome.name` | வரவேற்புச் சோலை | — |
+| 245 | `COPY.world.zones.welcome.theme` | வழிகாட்டல், ஓய்வு, எல்லோர்க்கும் வழி | — |
+| 246 | `COPY.world.zones.marutham.name` | மருதம் | — |
+| 247 | `COPY.world.zones.marutham.theme` | வயலும் நீரும், ஊர் வாழ்வு, ஊடல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 248 | `COPY.world.zones.neithal.name` | நெய்தல் | — |
+| 249 | `COPY.world.zones.neithal.theme` | கடற்கரை, கலம், இரங்கல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 250 | `COPY.world.zones.puram.name` | புறக் கூடம் | The brief's Agam / Puram 'galleries'; is கூடம் right? |
+| 251 | `COPY.world.zones.puram.theme` | தலைமை, கொடை, போர், புகழ் | — |
+| 252 | `COPY.world.zones.palai.name` | பாலை | — |
+| 253 | `COPY.world.zones.palai.theme` | வறண்ட வழி, பிரிதல், தாங்குதல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 254 | `COPY.world.zones.commons.name` | கற்றல் முற்றம் | — |
+| 255 | `COPY.world.zones.commons.theme` | நூலகம், கற்றல், படைப்பு | — |
+| 256 | `COPY.world.zones.kurinji.name` | குறிஞ்சி | — |
+| 257 | `COPY.world.zones.kurinji.theme` | மலை வழிகள், புணர்தல், மலைச் சூழல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 258 | `COPY.world.zones.agam.name` | அகக் கூடம் | The brief's Agam / Puram 'galleries'; is கூடம் right? |
+| 259 | `COPY.world.zones.agam.theme` | காதல், உணர்வு, உள்ளம் | — |
+| 260 | `COPY.world.zones.mullai.name` | முல்லை | — |
+| 261 | `COPY.world.zones.mullai.theme` | காடும் மேய்ச்சலும், இருத்தல், பொறுமை | Ends on the tiṇai உரிப்பொருள்; check the term. |
+
+### சங்க அறிவு நூலகம் (pre-reads)
+
+The library under the மண்டபம். Its strings are below. The pre-reads
+themselves are content, one Markdown file each in
+[`content/avai-prereads/`](../../content/avai-prereads/), one every three days.
+Each carries `reviewed: false` and shows a draft badge until the reviewer sets it
+to `true`. Review them as files:
+
+- `2026-12-16-yathum-oore.md`: புறநானூறு 192
+- `2026-12-19-sempulam.md`: குறுந்தொகை 40
+- `2026-12-22-evvazhi-nallavar.md`: புறநானூறு 187
+
+| # | Key | Current text | Concern |
+|---:|---|---|---|
+| 262 | `COPY.library.title` | சங்க அறிவு நூலகம் | — |
+| 263 | `COPY.library.lead` | மூன்று நாளுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | — |
+| 264 | `COPY.library.next` | அடுத்த முன்வாசிப்பு 1 அன்று | Rendered with a date (day.month.year). |
+| 265 | `COPY.library.minutes` | 1 மணித்துளி வாசிப்பு | மணித்துளி for minute, not the loan நிமிடம். |
+| 266 | `COPY.library.all` | எல்லா முன்வாசிப்புகளும் | — |
+| 267 | `COPY.library.empty` | இன்னும் முன்வாசிப்பு இல்லை. | — |
+| 268 | `COPY.library.back` | நூலகம் | — |
+| 269 | `COPY.library.verses` | இதில் பேசப்படும் பாடல்கள் | — |
+| 270 | `COPY.library.discuss` | இதைப் பற்றி அவையைக் கூட்டு | — |
+| 271 | `COPY.library.draft` | வரைவு: தமிழ் மீள்பார்வைக்குக் காத்திருக்கிறது | — |
+| 272 | `COPY.library.notFound` | இந்த முன்வாசிப்பு கிடைக்கவில்லை, அல்லது அதன் நாள் இன்னும் வரவில்லை. | — |
 
 ## Sign-off
 
