@@ -701,8 +701,22 @@ intended behaviour.
 `conventions.json` edit. `tests/test_manifest.py::test_committed_baseline_matches_the_tree`
 fails until you do.
 
-CI wiring (`corpus-and-python` running `--compare`) is still a follow-up; today
-the guard is run by hand and by that test.
+**CI runs the guard (#173).** The `corpus-and-python` job builds a manifest of the
+checkout and runs `--compare` against the committed baseline on every pull
+request and push that touches `data/**`, `backend/python/**` or the workflow.
+A `REGRESSION:` line names the poem or count that moved, so the fix is either to
+undo the loss or — when the change is deliberate — to regenerate the baseline in
+the same PR:
+
+```bash
+cd backend/python
+python -m pipeline.manifest --out data/pipeline/manifest.json
+```
+
+That is the same command as above; committing it next to the corpus edit is what
+lets a reviewer see both together. The step assumes the full tree: no CI job is
+a sparse checkout today, and if one is ever added without `data/` this step will
+fail rather than skip, because a guard that skips itself is not a guard.
 
 ### Still unprotected — read before trusting a full re-run
 
