@@ -18,6 +18,18 @@ import unicodedata
 import pytest
 
 import avai.poem_names as poem_names
+
+
+def _work_reference(text):
+    """The ``(work_id, number)`` pair, through the public ``resolve_reference``.
+
+    These cases used to call ``poem_names.resolve_work_reference``, a
+    compatibility wrapper no production code read. It was deleted (the module's
+    own rule: a helper with no caller is not carried), so the cases now exercise
+    the entry point ``grounding`` and the tools actually use.
+    """
+    reference = poem_names.resolve_reference(text).reference
+    return None if reference is None else (reference.work_id, reference.number)
 from avai import grounding
 from avai import citation_validator
 from avai.tools.corpus import DATA_TEXTS
@@ -56,8 +68,8 @@ def test_the_tamil_work_maps_agree():
 
     This is the drift guard the ``TAMIL_WORK_ALIASES`` comment promises: the same
     Tamil spelling must mean the same work in both places, in both directions.
-    Grounding resolves through ``poem_names.resolve_work_reference`` now, so it
-    has no second table to drift.
+    Grounding resolves through ``poem_names.resolve_reference`` now, so it has no
+    second table to drift.
     """
     validator = dict(citation_validator._POEM_TA)
 
@@ -86,13 +98,13 @@ def test_an_ambiguous_alias_is_refused(monkeypatch):
     """The collision branch must refuse, even though the live tables have none."""
     key = poem_names.normalize_name("குறுந்தொகை")
     monkeypatch.setitem(poem_names.WORK_COLLISIONS, key, ("kurunthokai", "natrinai"))
-    assert poem_names.resolve_work_reference("குறுந்தொகை 5") is None
+    assert _work_reference("குறுந்தொகை 5") is None
 
 
 def test_singular_collection_phrasing_is_a_documented_limitation():
     """Only plural totals are refused; "400 பாடல்" remains ambiguous by design."""
-    assert poem_names.resolve_work_reference("புறநானூறு 400 பாடல்") == ("purananooru", 400)
-    assert poem_names.resolve_work_reference("புறநானூறு 400 பாடல்கள்") is None
+    assert _work_reference("புறநானூறு 400 பாடல்") == ("purananooru", 400)
+    assert _work_reference("புறநானூறு 400 பாடல்கள்") is None
 
 
 @pytest.mark.parametrize(
@@ -119,8 +131,8 @@ def test_singular_collection_phrasing_is_a_documented_limitation():
         ("புறநானூறு 1 மற்றும் புறநானூறு 1", ("purananooru", 1)),
     ],
 )
-def test_resolve_work_reference_resolves_queries(query, expected):
-    assert poem_names.resolve_work_reference(query) == expected
+def test_resolve_reference_resolves_explicit_locators(query, expected):
+    assert _work_reference(query) == expected
 
 
 @pytest.mark.parametrize(
@@ -140,8 +152,8 @@ def test_resolve_work_reference_resolves_queries(query, expected):
         "",
     ],
 )
-def test_resolve_work_reference_refuses_ambiguous_or_unrelated(query):
-    assert poem_names.resolve_work_reference(query) is None
+def test_resolve_reference_refuses_ambiguous_or_unrelated(query):
+    assert _work_reference(query) is None
 
 
 @pytest.mark.parametrize("tamil,work", poem_names.TAMIL_WORK_ALIASES)
@@ -222,7 +234,7 @@ def test_unsupported_case_endings_are_refused():
 )
 def test_inflected_collection_totals_are_refused(query):
     """A count is a plural stem plus any case ending, not a verse number."""
-    assert poem_names.resolve_work_reference(query) is None
+    assert _work_reference(query) is None
 
 
 @pytest.mark.parametrize(
@@ -241,8 +253,8 @@ def test_inflected_collection_totals_are_refused(query):
         ("அகநானூற்றில் 5", ("akananooru", 5)),
     ],
 )
-def test_resolve_work_reference_accepts_case_marked_work_names(query, expected):
-    assert poem_names.resolve_work_reference(query) == expected
+def test_resolve_reference_accepts_case_marked_work_names(query, expected):
+    assert _work_reference(query) == expected
 
 
 # --------------------------------------------------------------------------- #
@@ -280,8 +292,8 @@ def test_an_explicit_line_unit_resolves_as_a_line(query, work, number):
         return
     assert resolution.state == poem_names.REFERENCE_RESOLVED
     assert resolution.reference == poem_names.WorkReference(work, number, "line_range")
-    # The compatibility wrapper returns the pair only; the scheme is the addition.
-    assert poem_names.resolve_work_reference(query) == (work, number)
+    # The pair helper returns the number; the scheme is the addition.
+    assert _work_reference(query) == (work, number)
 
 
 def test_a_line_unit_before_the_number_is_a_line_reference():
@@ -373,7 +385,7 @@ def test_a_digit_grouped_collection_total_names_no_verse(query):
     """1,000 is a quantity: read as verse 1 it pinned the wrong record."""
     resolution = poem_names.resolve_reference(query)
     assert resolution.state == poem_names.REFERENCE_NONE
-    assert poem_names.resolve_work_reference(query) is None
+    assert _work_reference(query) is None
 
 
 @pytest.mark.parametrize(
@@ -385,7 +397,7 @@ def test_a_digit_grouped_collection_total_names_no_verse(query):
     ],
 )
 def test_a_legitimate_verse_number_is_not_a_collection_total(query, expected):
-    assert poem_names.resolve_work_reference(query) == expected
+    assert _work_reference(query) == expected
 
 
 def test_a_grouped_number_is_one_number():
@@ -414,15 +426,15 @@ def test_a_grouped_number_is_one_number():
     ],
 )
 def test_surrounding_punctuation_does_not_hide_a_reference(query):
-    assert poem_names.resolve_work_reference(query) == ("kurunthokai", 100)
+    assert _work_reference(query) == ("kurunthokai", 100)
 
 
 def test_punctuation_normalization_is_nfc_and_does_not_merge_words():
     """Only outer edges are stripped: a decomposed spelling still resolves."""
     decomposed = unicodedata.normalize("NFD", "குறுந்தொகை 100")
-    assert poem_names.resolve_work_reference(decomposed) == ("kurunthokai", 100)
+    assert _work_reference(decomposed) == ("kurunthokai", 100)
     # Interior punctuation is part of the alias and is untouched.
-    assert poem_names.resolve_work_reference("inna-narpathu 5") == ("inna-narpathu", 5)
+    assert _work_reference("inna-narpathu 5") == ("inna-narpathu", 5)
     # Stripping only touches the outer edge of one candidate phrase: it never
     # joins two words into a name, and a stray bracket inside a name is still a
     # different spelling (so it stays unresolved rather than matching).
@@ -472,7 +484,7 @@ def test_english_line_units_match_in_any_case(query, work, number):
 def test_english_plural_counts_are_refused_in_any_case(query):
     resolution = poem_names.resolve_reference(query)
     assert resolution.state == poem_names.REFERENCE_NONE
-    assert poem_names.resolve_work_reference(query) is None
+    assert _work_reference(query) is None
 
 
 # --------------------------------------------------------------------------- #
@@ -522,7 +534,7 @@ def test_uncertain_line_unit_endings_are_refused(unit, ending):
     """Refused, and specifically *not* re-read as the section with that number."""
     query = f"மதுரைக்காஞ்சி 5 {unit}{ending}"
     assert poem_names.resolve_reference(query).state == poem_names.REFERENCE_NONE
-    assert poem_names.resolve_work_reference(query) is None
+    assert _work_reference(query) is None
 
 
 @pytest.mark.parametrize(
@@ -562,7 +574,7 @@ def test_a_count_shaped_phrase_never_names_a_line(query):
 def test_a_grouped_collection_total_names_no_verse(query):
     resolution = poem_names.resolve_reference(query)
     assert resolution.state == poem_names.REFERENCE_NONE
-    assert poem_names.resolve_work_reference(query) is None
+    assert _work_reference(query) is None
 
 
 @pytest.mark.parametrize(
@@ -595,11 +607,11 @@ def test_a_complete_grouped_number_stays_one_number(query, number):
 
 def test_a_trailing_comma_separates_numbers_and_never_truncates_one():
     """A comma after the number is punctuation, not grouping."""
-    assert poem_names.resolve_work_reference("குறுந்தொகை 100, பாடல்") == (
+    assert _work_reference("குறுந்தொகை 100, பாடல்") == (
         "kurunthokai",
         100,
     )
-    assert poem_names.resolve_work_reference("புறநானூறு 100, 200") is None
+    assert _work_reference("புறநானூறு 100, 200") is None
 
 
 # --------------------------------------------------------------------------- #
@@ -646,7 +658,7 @@ def test_a_wrapped_number_still_names_an_english_line(punct, word):
 def test_a_wrapped_number_is_still_a_collection_total(punct, phrase):
     query = f"புறநானூறு 400{punct} {phrase}"
     assert poem_names.resolve_reference(query).state == poem_names.REFERENCE_NONE
-    assert poem_names.resolve_work_reference(query) is None
+    assert _work_reference(query) is None
 
 
 # --------------------------------------------------------------------------- #

@@ -376,20 +376,33 @@ def test_a_long_digit_run_is_scanned_in_linear_time():
     assert extract_verse_id(large) is None
     large_elapsed = time.perf_counter() - started
 
-    assert small_elapsed < 1.5, f"20 KB took {small_elapsed:.3f}s"
-    # Doubling the input must not more than triple the time: quadratic scanning
-    # multiplies it by four or worse.
+    # The invariant is the *ratio*: doubling the input must not more than triple
+    # the time, because quadratic scanning multiplies it by four or worse. The
+    # absolute bound is deliberately loose — it only catches a catastrophic
+    # regression, and a tight wall-clock cap on a shared CI runner is a flake,
+    # not a measurement (this one was 0.44 s here against a 1.5 s cap).
     assert large_elapsed < small_elapsed * 3 + 0.2, (
         f"40 KB took {large_elapsed:.3f}s against {small_elapsed:.3f}s at 20 KB"
     )
+    assert large_elapsed < 10.0, f"40 KB took {large_elapsed:.3f}s"
 
 
 def test_a_long_repeated_reference_is_scanned_in_linear_time():
-    text = ("புறநானூறு 1-ஆம் " * 4000)[:48_000]
+    small = ("புறநானூறு 1-ஆம் " * 2000)[:24_000]
+    large = ("புறநானூறு 1-ஆம் " * 4000)[:48_000]
     started = time.perf_counter()
-    resolve_reference(text)
-    elapsed = time.perf_counter() - started
-    assert elapsed < 2.5, f"48 KB of repeated references took {elapsed:.3f}s"
+    resolve_reference(small)
+    small_elapsed = time.perf_counter() - started
+    started = time.perf_counter()
+    resolve_reference(large)
+    large_elapsed = time.perf_counter() - started
+
+    # Same rule as the digit deck above: the ratio is the invariant, the
+    # absolute bound only catches a catastrophic regression.
+    assert large_elapsed < small_elapsed * 3 + 0.2, (
+        f"48 KB took {large_elapsed:.3f}s against {small_elapsed:.3f}s at 24 KB"
+    )
+    assert large_elapsed < 10.0, f"48 KB of repeated references took {large_elapsed:.3f}s"
 
 
 # --------------------------------------------------------------------------- #

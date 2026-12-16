@@ -11,12 +11,11 @@ uses. The contract is deliberately narrow:
   ``tani_tamil``: no I/O, no network, no locale dependence, no model call.
   Resolution is a pure function of its input.
 
-Only ``resolve_work``, ``resolve_work_reference``, ``resolve_reference``,
-``is_ambiguous``, ``CANONICAL_WORK_IDS``, ``TAMIL_WORK_ALIASES`` and
-``TAMIL_CASE_ALIASES`` are consumed, by ``tools/collection.py``, the retrieval
-tools, ``grounding`` and the drift guards in ``tests/test_poem_names.py``. A
-helper that no caller reads is not carried here — it lands with the change that
-consumes it.
+Only ``resolve_work``, ``resolve_reference``, ``is_ambiguous``,
+``CANONICAL_WORK_IDS``, ``TAMIL_WORK_ALIASES`` and ``TAMIL_CASE_ALIASES`` are
+consumed, by ``tools/collection.py``, the retrieval tools, ``grounding`` and the
+drift guards in ``tests/test_poem_names.py``. A helper that no caller reads is
+not carried here — it lands with the change that consumes it.
 
 The alias tables are the single source of truth. They are lists of
 ``(alias, canonical_id)`` pairs rather than dict literals so that a duplicate
@@ -91,7 +90,7 @@ CANONICAL_WORK_IDS: tuple[str, ...] = (
 
 # Tamil display names, curated for the 18 Sangam works only. Grounding and the
 # retrieval tools resolve through this table (``resolve_work`` /
-# ``resolve_work_reference``); only agents/avai/citation_validator.py _POEM_TA
+# ``resolve_reference``); only agents/avai/citation_validator.py _POEM_TA
 # (id -> Tamil) carries the same spellings in the other direction.
 # tests/test_poem_names.py asserts the agreement, so the two directions cannot
 # drift and grounding has no second table to drift from.
@@ -449,7 +448,7 @@ def _match_work_phrase(tokens: list[str]):
 # complete forms is how "புறநானூறு 400 பாடல்களைக் கொண்டது" slipped through as
 # verse 400. The singular "பாடல்" is deliberately absent: plural marking is
 # obligatory for a count, so "400 பாடல்" is not a count phrasing (see the
-# docstring limitation in ``resolve_work_reference``).
+# limitation in ``resolve_reference``).
 _COLLECTION_TOTAL_STEMS = (
     "பாடல்கள",  # பாடல்கள் / பாடல்களை / பாடல்களின் / பாடல்களில் / பாடல்களாக
     "பாக்கள",  # பாக்கள் / பாக்களை
@@ -664,6 +663,19 @@ def resolve_reference(text: Optional[str]) -> ReferenceResolution:
     Grouped numbers are read whole: Western "1,000" and Indian "1,00,000" are one
     number each, and a malformed run is refused rather than truncated.
 
+    A *plural* count is not a verse number: "புறநானூறு 400 பாடல்கள்" (400 poems),
+    including the inflected forms a sentence uses ("பாடல்களை", "பாடல்களின்",
+    "பாடல்களாக") and plural line counts ("வரிகள்", "அடிகள்"), contributes no
+    reference. A number followed by a year/edition noun ("பதிப்ப-", "ஆண்ட-",
+    "edition", "year") dates the work rather than locating a verse, so it also
+    contributes nothing. Known limitation: a *singular* plural-looking phrase
+    ("புறநானூறு 400 பாடல்") is not refused, because plural marking is obligatory
+    for a count in Tamil, so "400 பாடல்" is not a count phrasing.
+
+    The work name may carry a case ending ("குறுந்தொகையில் 100-ஆம் பாடல்");
+    ``TAMIL_CASE_ALIASES`` lists exactly which spellings resolve. An ending that
+    is not listed stays unresolved rather than being guessed.
+
     Pure: no corpus read, no I/O, no network. The caller decides whether the
     reference exists.
     """
@@ -728,52 +740,6 @@ def resolve_reference(text: Optional[str]) -> ReferenceResolution:
     return ReferenceResolution()
 
 
-def resolve_work_reference(text: Optional[str]) -> Optional[tuple[str, int]]:
-    """Resolve an explicit "<work> <number>" reference, or return ``None``.
-
-    Accepts curated Tamil, romanised/English and canonical work names, ASCII and
-    Tamil digits, ordinal expressions (the ordinal follows the number, so it is
-    ignored), and multiword aliases. It refuses rather than guesses:
-
-    * an ambiguous alias;
-    * a *plural* collection-total phrasing such as "புறநானூறு 400 பாடல்கள்"
-      (400 poems, not verse 400) — including the inflected forms a sentence
-      uses, "பாடல்களை", "பாடல்களின்", "பாடல்களாக" and the plural line counts
-      "வரிகள்"/"அடிகள்";
-    * more than one distinct reference. This includes a bare second number after
-      a resolved reference ("புறநானூறு 100 மற்றும் 200"), which is read as the
-      same work's verse 200 and therefore refused. Identical repeated references
-      ("புறநானூறு 1 மற்றும் புறநானூறு 1") still resolve.
-    * a digit-grouped quantity ("குறுந்தொகை 1,000 பாடல்கள்", "குறுந்தொகை 2,000
-      poems", "குறுந்தொகை 1,00,000 பாடல்கள்") — one grouped number, Western or
-      Indian, followed by a count, never verse 1 or 2. A malformed run
-      ("புறநானூறு 4,00 பாடல்கள்") is refused instead of being read as its prefix.
-    * a line unit whose ending is outside the curated locator cases ("மதுரைக்காஞ்சி
-      5 வரியான பாடல்", a five-line poem) — refused rather than answered with the
-      section that carries the same number.
-
-    This compatibility wrapper returns the pair only; ``resolve_reference`` is the
-    full result, including whether the number names a line (``"line_range"``)
-    and whether the text was refused rather than reference-free.
-
-    Known limitation: a *singular* plural-looking phrase ("புறநானூறு 400 பாடல்")
-    is not refused, because plural marking is obligatory for a count in Tamil,
-    so "400 பாடல்" is not a count phrasing and the singular is left alone.
-
-    The work name may carry a case ending ("குறுந்தொகையில் 100-ஆம் பாடல்",
-    "புறநானூற்றில் 1-ஆம் பாடல்"); ``TAMIL_CASE_ALIASES`` lists exactly which
-    spellings resolve. An ending that is not listed stays unresolved rather
-    than being guessed.
-
-    Pure: no corpus read, no I/O, no network. The caller decides whether the
-    verse exists.
-    """
-    reference = resolve_reference(text).reference
-    if reference is None:
-        return None
-    return (reference.work_id, reference.number)
-
-
 # The declared public surface: what production code and the drift tests import.
 # ``ROMANISED_WORK_ALIASES`` and ``WORK_ALIASES`` stay module-level data feeding
 # the resolver, but are not declared: ``resolve_work`` is the promise that a
@@ -791,6 +757,5 @@ __all__ = [
     "normalize_name",
     "resolve_work",
     "resolve_reference",
-    "resolve_work_reference",
     "is_ambiguous",
 ]
