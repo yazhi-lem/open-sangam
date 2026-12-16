@@ -37,9 +37,9 @@ the முப்பால் verdict labels, the fallback prose, the roster stat
 title — was **unlisted until #214** and is listed by hand in § App surface
 strings.
 
-- **214 strings** in `avaiCouncil.js`, 4 topic groups, 16 topics (rows 8 and 9 removed; 44 added in § அவை மண்டபம் strings; counted from the file on this branch).
+- **225 strings** in `avaiCouncil.js`, 4 topic groups, 16 topics (rows 8 and 9 removed; 55 added in § அவை மண்டபம் strings; counted from the file on this branch).
 - **+46 strings** elsewhere on the `/avai` surface (§ App surface strings).
-  **260 in total**, none of them signed.
+  **271 in total**, none of them signed, plus the pre-reads.
 - 8 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
   `respondsTo`, `round`, `turns`, `verses`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs
@@ -357,6 +357,32 @@ Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 | 259 | `COPY.world.zones.agam.theme` | காதல், உணர்வு, உள்ளம் | — |
 | 260 | `COPY.world.zones.mullai.name` | முல்லை | — |
 | 261 | `COPY.world.zones.mullai.theme` | காடும் மேய்ச்சலும், இருத்தல், பொறுமை | Ends on the tiṇai உரிப்பொருள்; check the term. |
+
+### சங்க அறிவு நூலகம் (pre-reads)
+
+The library under the மண்டபம். Its strings are below. The pre-reads
+themselves are content, one Markdown file each in
+[`content/avai-prereads/`](../../content/avai-prereads/), one every three days.
+Each carries `reviewed: false` and shows a draft badge until the reviewer sets it
+to `true`. Review them as files:
+
+- `2026-12-16-yathum-oore.md`: புறநானூறு 192
+- `2026-12-19-sempulam.md`: குறுந்தொகை 40
+- `2026-12-22-evvazhi-nallavar.md`: புறநானூறு 187
+
+| # | Key | Current text | Concern |
+|---:|---|---|---|
+| 262 | `COPY.library.title` | சங்க அறிவு நூலகம் | — |
+| 263 | `COPY.library.lead` | மூன்று நாளுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | — |
+| 264 | `COPY.library.next` | அடுத்த முன்வாசிப்பு 1 அன்று | Rendered with a date (day.month.year). |
+| 265 | `COPY.library.minutes` | 1 மணித்துளி வாசிப்பு | மணித்துளி for minute, not the loan நிமிடம். |
+| 266 | `COPY.library.all` | எல்லா முன்வாசிப்புகளும் | — |
+| 267 | `COPY.library.empty` | இன்னும் முன்வாசிப்பு இல்லை. | — |
+| 268 | `COPY.library.back` | நூலகம் | — |
+| 269 | `COPY.library.verses` | இதில் பேசப்படும் பாடல்கள் | — |
+| 270 | `COPY.library.discuss` | இதைப் பற்றி அவையைக் கூட்டு | — |
+| 271 | `COPY.library.draft` | வரைவு: தமிழ் மீள்பார்வைக்குக் காத்திருக்கிறது | — |
+| 272 | `COPY.library.notFound` | இந்த முன்வாசிப்பு கிடைக்கவில்லை, அல்லது அதன் நாள் இன்னும் வரவில்லை. | — |
 
 ## Sign-off
 

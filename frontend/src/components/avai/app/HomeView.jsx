@@ -1,6 +1,6 @@
 /**
  * HomeView — the அவை's front room. The அவை மண்டபம் on its podium, the room
- * the reader is in (அகம் or புறம்), a greeting, the five poets as bubbles,
+ * the reader is in (அகம் or புறம்), the சங்க நூலகம் pre-reads just below it, a greeting, the five poets as bubbles,
  * topics grouped by அகம் / புறம் / இயற்கை / இலக்கணம் — opening on the room's
  * own group — and the latest records.
  * Tapping a topic opens a small sheet: ask one poet, or convene the அவை.
@@ -13,6 +13,7 @@ import { topicGroupForMode } from '../../../data/avaiMode'
 import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import MandapamStage from './mandapam/MandapamStage'
+import { LibraryShelf } from './Library'
 import { Emblem } from './parts'
 import RecordCard from './RecordCard'
 
@@ -117,6 +118,7 @@ export default function HomeView({ entries, onReplayGuide, onPlayIntro }) {
   return (
     <div className="av-column" lang="ta">
       <MandapamHero mode={mode} />
+      <LibraryShelf />
       <h1 className="av-h1">{T.greeting}</h1>
       <p className="av-lead">{T.lead}</p>
 

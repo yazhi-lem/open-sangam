@@ -8,6 +8,7 @@
  *   /avai/discuss            அவை — convene the council, POST /avai/discuss
  *   /avai/records[/:id]      பதிவுகள் — journal + GET /avai/records/{id}
  *   /avai/mandapam           மண்டப நிலை — the அவை மண்டபம் in 3D, full screen
+ *   /avai/read[/:slug]       சங்க நூலகம் — pre-reads, one every three days
  * The header's அகம் | புறம் switch is the theme: அகம் dark, புறம் light.
  * `/avai/<poetId>` (the old per-poet URL) redirects to `/avai/ask/<poetId>`.
  *
@@ -31,6 +32,7 @@ import Onboarding from '../components/avai/app/Onboarding'
 import AvaiIntro from '../components/avai/app/AvaiIntro'
 import HomeView from '../components/avai/app/HomeView'
 import MandapamView from '../components/avai/app/MandapamView'
+import { LibraryList, PrereadView } from '../components/avai/app/Library'
 import ModeSwitch from '../components/avai/app/ModeSwitch'
 import AskView from '../components/avai/app/AskView'
 import DiscussView from '../components/avai/app/Discussion'
@@ -210,6 +212,22 @@ export default function Avai() {
             }
           />
           <Route path="mandapam" element={<MandapamView />} />
+          <Route
+            path="read"
+            element={
+              <div className="av-scroll">
+                <LibraryList />
+              </div>
+            }
+          />
+          <Route
+            path="read/:slug"
+            element={
+              <div className="av-scroll">
+                <PrereadView />
+              </div>
+            }
+          />
           <Route path=":legacyId" element={<LegacyPoet />} />
         </Routes>
       </div>

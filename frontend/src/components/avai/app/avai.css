@@ -1170,3 +1170,114 @@ textarea.av-field {
   background: var(--av-ground);
   border: 1px solid var(--av-line);
 }
+
+/* சங்க அறிவு நூலகம்: pre-reads under the மண்டபம். */
+
+.av-library {
+  margin: 0 0 1.4rem;
+}
+
+.av-library .av-h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0;
+}
+
+.av-preread-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.av-preread-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--av-radius);
+  border: 1px solid var(--av-line);
+  border-left: 4px solid var(--av-accent);
+  background: var(--av-raised);
+  color: inherit;
+  text-decoration: none;
+}
+
+.av-preread-card[data-room='agam'] {
+  border-left-color: var(--av-hue-deep);
+}
+
+.dark .avai-app .av-preread-card[data-room='agam'] {
+  border-left-color: var(--av-hue-gold);
+}
+
+.av-preread-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  margin: 0;
+  font-size: 0.6rem;
+  color: var(--av-muted);
+}
+
+.av-preread-room {
+  font-weight: 600;
+  color: var(--av-accent);
+}
+
+.av-preread-title {
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.av-preread-summary {
+  font-size: 0.7rem;
+  color: var(--av-muted);
+}
+
+.av-preread-next {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.6rem 0 0;
+}
+
+.av-preread-draft {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px dashed var(--av-line);
+  margin: 0 0 0.6rem;
+}
+
+.av-preread-body h2 {
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 1.3rem 0 0.4rem;
+}
+
+.av-preread-body p,
+.av-preread-body li {
+  line-height: 1.75;
+}
+
+.av-preread-body p,
+.av-preread-body ul {
+  margin: 0 0 0.7rem;
+}
+
+.av-preread-body blockquote {
+  margin: 0.4rem 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--av-accent);
+  background: var(--av-sunk);
+  border-radius: 0 var(--av-radius-sm) var(--av-radius-sm) 0;
+  font-family: var(--av-font-head);
+}
+
+.av-preread-body blockquote p {
+  margin: 0;
+  white-space: pre-line;
+}
