@@ -455,6 +455,52 @@ def test_signed_totals_are_reported_as_reviewed(work):
     assert review["blockers"] == []
 
 
+@pytest.mark.parametrize("work", TARGETS)
+def test_the_reported_review_state_follows_the_signoff_fields(work):
+    """Recording a source is not a sign-off, and signing is not a test edit.
+
+    The derived status follows the curated ``reviewer`` / ``reviewedOn`` fields
+    in either state (#230): an entry with no named reviewer or no real
+    ``YYYY-MM-DD`` date stays ``source_recorded`` and lists what is missing,
+    and the day a native reviewer signs the same derivation must report
+    ``reviewed`` with no blocker. This reads the fields instead of assuming they
+    are still empty, so the sign-off itself cannot fail the suite.
+    """
+    facts = json.loads(collection_mod.FACTS_FILE.read_text(encoding="utf-8"))
+    entry = facts["works"][work]
+    review = get_collection_profile(work)["review"]
+
+    raw_reviewer = entry.get("reviewer")
+    raw_date = entry.get("reviewedOn")
+    reviewer = collection_mod._clean_text(raw_reviewer)
+    reviewed_on = collection_mod._parse_review_date(collection_mod._clean_text(raw_date))
+    signed = reviewer is not None and reviewed_on is not None
+
+    assert review["signed"] is signed, work
+    assert review["reviewer"] == reviewer, work
+    assert review["reviewedOnValid"] is (reviewed_on is not None), work
+    assert review["status"] == ("reviewed" if signed else "source_recorded"), work
+
+    signoff_blockers = {
+        blocker
+        for blocker in review["blockers"]
+        if blocker.startswith("reviewer_") or blocker.startswith("reviewed_on_")
+    }
+    expected = set()
+    if reviewer is None:
+        expected.add(
+            "reviewer_invalid" if collection_mod._is_malformed(raw_reviewer) else "reviewer_missing"
+        )
+    if reviewed_on is None:
+        expected.add(
+            "reviewed_on_invalid"
+            if collection_mod._clean_text(raw_date) is not None
+            or collection_mod._is_malformed(raw_date)
+            else "reviewed_on_missing"
+        )
+    assert signoff_blockers == expected, work
+
+
 def test_editorial_metadata_is_not_in_generated_artefacts():
     """Editorial fields live only in the curated file, never in a pipeline artefact."""
     for work in TARGETS:
@@ -2303,6 +2349,33 @@ def test_a_graph_that_cannot_be_used_never_claims_to_be_available(
         False,
     )
     assert _checks(profile)["graph"]["status"] == "unavailable"
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        '{"nodes": "not-a-list", "edges": []}',
+        '{"nodes": [], "edges": {"source": "poem:kurunthokai"}}',
+        '{"nodes": ["poem:kurunthokai"], "edges": [7]}',
+    ],
+)
+def test_a_graph_with_a_non_list_or_non_object_field_does_not_raise(
+    monkeypatch, tmp_path, content
+):
+    """#217 edge case: a damaged graph shape raised on every profile call (#230).
+
+    The profile is built on each request; a file that parses to something that
+    is not a graph must be reported as unavailable, not raise AttributeError
+    from the ``poem:<work>`` lookup.
+    """
+    written = tmp_path / "graph.json"
+    written.write_text(content, encoding="utf-8")
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    profile = get_collection_profile("kurunthokai")
+    assert profile["provenance"]["graph"]["available"] is False
+    assert _checks(profile)["graph"]["status"] == "unavailable"
+    assert profile["corpusCount"] == 400
 
 
 def test_every_generated_artefact_agrees_with_its_own_check():

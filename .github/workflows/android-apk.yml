@@ -4,6 +4,9 @@ name: Android APK (Avai)
 # straight at /avai. Whether அவை is switched on is decided by
 # mobile/scripts/avaiReviewGate.mjs from the native sign-off in
 # docs/avai/TAMIL_REVIEW.md — an unsigned tree builds a shell without the app.
+# That worksheet is an input to the build, so a change to it alone re-runs this
+# workflow (#230): signing the review must rebuild the APK, not wait for an
+# unrelated frontend commit.
 # Uploads a debug APK as a run artifact. Builds a signed release APK too when
 # the keystore secrets exist (see mobile/README.md). Nothing here deploys the site.
 #
@@ -22,6 +25,7 @@ on:
     paths:
       - 'mobile/**'
       - 'frontend/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
       - '.github/workflows/android-apk.yml'
   push:
     branches:
@@ -29,6 +33,7 @@ on:
     paths:
       - 'mobile/**'
       - 'frontend/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
       - '.github/workflows/android-apk.yml'
   workflow_dispatch:
     inputs:

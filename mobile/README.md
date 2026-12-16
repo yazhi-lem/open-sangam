@@ -14,8 +14,13 @@ build output is `index.html` + `assets/` + the Avai brand kit, which is what
 Nothing here deploys the site. Both builds are gated on the same native sign-off:
 the site keeps `VITE_ENABLE_AVAI` off while `docs/avai/TAMIL_REVIEW.md` has no
 `Reviewer`, and `scripts/avaiReviewGate.mjs` builds the APK with அவை switched
-off until that field is filled. Signing the worksheet is what turns it on — no
+off until that field is filled with a reviewer's name and a real `YYYY-MM-DD`
+date. Signing the worksheet is what turns it on — no
 environment variable and no code change can (see `docs/avai/native-review.md`).
+
+Because the shell always opens at `/avai` (`server.appStartPath`) and that
+route only exists when அவை is on, an unsigned build lands on the library home
+(`frontend/src/config/avaiRoute.js`) instead of Not Found.
 
 ## Get an APK
 

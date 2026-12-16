@@ -14,6 +14,12 @@
  *
  * Nobody can sign it from code. The reviewer types their name and a date into
  * the worksheet; until then a build runs with அவை switched off, and says so.
+ *
+ * The two fields are validated, not merely checked for being non-empty (#230):
+ * the reviewer must read as a person's name, and the date must be a real
+ * ``YYYY-MM-DD`` calendar date — the same rule ``data/knowledge/collection_facts.json``
+ * records for ``reviewedOn``, so "TBD", "20-12-2026", "2026-02-30" and a bare
+ * letter cannot sign a build.
  */
 import { readFileSync } from 'node:fs'
 
@@ -26,7 +32,42 @@ const OFFLINE_URL = 'https://avai-api.invalid'
 // has not signed anything, and "TBD" is not a name.
 const PLACEHOLDER = /^(?:|\(unfilled\)|_unfilled_|todo|tbd|pending|n\/a|—|-+)$/i
 
+// A reviewer is a person, so the field must read as a name: letters (Latin or
+// Tamil, with their combining marks) plus the punctuation a name can carry. A
+// single letter, digits, punctuation alone or a word that names nobody is not a
+// sign-off.
+const NAME_SHAPE = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u
+const NAMES_NOBODY = /^(?:anonymous|unknown|someone|somebody|anyone|nobody|guest|admin|system|bot|ai)$/i
+
+// An audit date, validated as one: the textual shape is pinned before the
+// calendar check, so `20261220`, `2026-1-1`, a locale format and a timestamp all
+// fail, and so does a well-shaped day that does not exist.
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/u
+
 const fieldPattern = (name) => new RegExp(`^${name}:[ \\t]*(.*)$`, 'm')
+
+/** True when ``value`` is a real ``YYYY-MM-DD`` calendar date. */
+export function isRealIsoDate(value) {
+  const match = ISO_DATE.exec(typeof value === 'string' ? value.trim() : '')
+  if (!match) return false
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  const parsed = new Date(Date.UTC(year, month - 1, day))
+  return (
+    parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() === month - 1 &&
+    parsed.getUTCDate() === day
+  )
+}
+
+/** True when ``value`` names a person: at least two letters, name characters only. */
+export function isNamedReviewer(value) {
+  const name = typeof value === 'string' ? value.trim() : ''
+  if (PLACEHOLDER.test(name) || NAMES_NOBODY.test(name)) return false
+  if (!NAME_SHAPE.test(name)) return false
+  return name.replace(/[^\p{L}\p{M}]/gu, '').length >= 2
+}
 
 /**
  * Read the sign-off fields out of the worksheet text.
@@ -35,18 +76,36 @@ const fieldPattern = (name) => new RegExp(`^${name}:[ \\t]*(.*)$`, 'm')
  * also repeats both as `- Reviewer:` checklist bullets at the end, and a build
  * must not be persuaded by a bullet a reviewer ticked.
  *
- * @returns {{signed: boolean, reviewer: string, signedOn: string, reason: string}}
+ * @returns {{signed: boolean, reviewer: string, signedOn: string, reason: string, problems: string[]}}
  *   `reason` is `signed`, `unsigned`, `document_empty` or `document_missing`.
+ *   `problems` names each unusable field (`reviewer_missing`, `reviewer_invalid`,
+ *   `reviewed_on_missing`, `reviewed_on_invalid`) so the build log can say which
+ *   field stopped the sign-off rather than only that it did.
  */
 export function readSignOff(docText) {
   const text = typeof docText === 'string' ? docText : ''
   if (!text.trim()) {
-    return { signed: false, reviewer: '', signedOn: '', reason: 'document_empty' }
+    return {
+      signed: false,
+      reviewer: '',
+      signedOn: '',
+      reason: 'document_empty',
+      problems: ['document_empty'],
+    }
   }
   const reviewer = (text.match(fieldPattern('Reviewer'))?.[1] ?? '').trim()
   const signedOn = (text.match(fieldPattern('Signed'))?.[1] ?? '').trim()
-  const filled = !PLACEHOLDER.test(reviewer) && !PLACEHOLDER.test(signedOn)
-  return { signed: filled, reviewer, signedOn, reason: filled ? 'signed' : 'unsigned' }
+
+  const problems = []
+  if (!isNamedReviewer(reviewer)) {
+    problems.push(PLACEHOLDER.test(reviewer) ? 'reviewer_missing' : 'reviewer_invalid')
+  }
+  if (!isRealIsoDate(signedOn)) {
+    problems.push(PLACEHOLDER.test(signedOn) ? 'reviewed_on_missing' : 'reviewed_on_invalid')
+  }
+
+  const signed = problems.length === 0
+  return { signed, reviewer, signedOn, reason: signed ? 'signed' : 'unsigned', problems }
 }
 
 /** Same, read from disk. A missing worksheet is a missing sign-off, not a pass. */
@@ -59,9 +118,20 @@ export function readSignOffFile(docPath = REVIEW_DOC) {
       reviewer: '',
       signedOn: '',
       reason: 'document_missing',
+      problems: ['document_missing'],
       detail: error.message,
     }
   }
+}
+
+// How each problem reads in a build log. A disabled build has to say what to
+// fix, or the next contributor re-types a nearer placeholder and learns nothing.
+const PROBLEM_TEXT = {
+  document_empty: 'the worksheet is empty',
+  reviewer_missing: 'Reviewer is empty',
+  reviewer_invalid: 'Reviewer is not a person\u2019s name',
+  reviewed_on_missing: 'Signed is empty',
+  reviewed_on_invalid: 'Signed is not a real YYYY-MM-DD date',
 }
 
 /**
@@ -90,13 +160,17 @@ export function resolveBuildConfig({ docText, docPath = REVIEW_DOC, apiUrl, env 
       signOff.reason === 'document_missing'
         ? `the worksheet ${String(docPath)} is missing`
         : 'the Tamil copy review is unsigned'
+    const problems = (signOff.problems ?? [])
+      .filter((code) => code !== 'document_missing')
+      .map((code) => PROBLEM_TEXT[code] ?? code)
     notes.push({
       level: 'warn',
       text:
         `Avai disabled for this build: ${why}` +
+        (problems.length ? ` (${problems.join('; ')})` : '') +
         ` (Reviewer: ${signOff.reviewer || 'empty'}, Signed: ${signOff.signedOn || 'empty'}).` +
-        ' A named native reviewer signs docs/avai/TAMIL_REVIEW.md; no code and no' +
-        ' environment variable can do it for them.',
+        ' A named native reviewer signs docs/avai/TAMIL_REVIEW.md with a real' +
+        ' YYYY-MM-DD date; no code and no environment variable can do it for them.',
     })
   }
 

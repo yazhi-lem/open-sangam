@@ -14,6 +14,7 @@ import ArticlesList from './pages/ArticlesList'
 import ArticleReader from './pages/ArticleReader'
 import NotFound from './pages/NotFound'
 import { AVAI_ENABLED } from './config/features'
+import { avaiFallbackPath, isAvaiPath } from './config/avaiRoute'
 
 // Avai is behind a flag (see config/features.js): its code is only fetched when enabled.
 const Avai = AVAI_ENABLED ? lazy(() => import('./pages/Avai')) : null
@@ -23,7 +24,15 @@ const FloatingAvai = AVAI_ENABLED ? lazy(() => import('./components/avai/Floatin
 
 function AppContent() {
   const location = useLocation()
-  const isAvaiPage = AVAI_ENABLED && (location.pathname === '/avai' || location.pathname.startsWith('/avai/'))
+  const isAvaiPage = AVAI_ENABLED && isAvaiPath(location.pathname)
+  // The Android shell always opens at /avai (capacitor server.appStartPath); an
+  // unsigned build has the flag off, so that path is not routed. Send it to the
+  // library home rather than letting the APK land on Not Found (#230).
+  const avaiFallback = avaiFallbackPath(location.pathname, AVAI_ENABLED)
+
+  if (avaiFallback) {
+    return <Navigate to={avaiFallback} replace />
+  }
 
   // The அவை is a full-screen app of its own: no site navbar, footer or 3D
   // background, so it reads as one clean place on a phone.

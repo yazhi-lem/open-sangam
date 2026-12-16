@@ -17,8 +17,8 @@ signed:
 
 `frontend/src/data/avaiTamilReview.test.js` fails if this document stops
 listing a visible string, and `mobile/scripts/avaiReviewGate.test.mjs` fails if
-a placeholder reviewer, a missing date or an environment variable can switch
-the APK gate on.
+a placeholder reviewer, a reviewer that is not a person's name, a date that is
+not a real `YYYY-MM-DD`, or an environment variable can switch the APK gate on.
 
 Reviewer: (unfilled)
 Signed: (unfilled)
@@ -388,6 +388,10 @@ to `true`. Review them as files:
 
 Fill both fields, replace the rows whose wording changed, and set
 `VITE_ENABLE_AVAI: 'true'` in the deploy workflow in the same pull request.
+`Reviewer:` is the reviewer's name (a person, in Latin or Tamil script — not
+`TBD` or `anonymous`), and `Signed:` is the real calendar date `YYYY-MM-DD`.
+Both are validated by the build gates, so a malformed value leaves அவை
+switched off.
 
 - Reviewer: (unfilled)
 - Signed: (unfilled)

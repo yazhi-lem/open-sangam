@@ -2,6 +2,8 @@ import json
 import os
 from pathlib import Path
 
+import pytest
+
 from avai.tools.graph import query_knowledge_graph
 
 # The expected counts come from the shipped graph, not from a literal: hardcoding
@@ -77,6 +79,60 @@ def test_a_regenerated_graph_is_visible_to_the_graph_tools(monkeypatch, tmp_path
     assert graph_stats()["meta"]["revision"] == 2, "the tool layer held a stale graph"
     assert query_knowledge_graph(node_id="tinai:mullai")["node"] is not None
     assert query_knowledge_graph(node_id="tinai:kurinji")["node"] is None
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"nodes": "not-a-list", "edges": []},
+        {"nodes": [], "edges": {"a": 1}},
+        {"nodes": {"id": "tinai:kurinji"}, "edges": None},
+        {"nodes": 7, "edges": 7},
+    ],
+)
+def test_a_graph_with_non_list_nodes_or_edges_is_reported_not_raised(
+    monkeypatch, tmp_path, payload
+):
+    """#217 edge case: a damaged shape must not raise on every request (#230).
+
+    ``graph_state`` already refuses to call such a file available; the readers
+    indexed the payload anyway and raised TypeError/AttributeError per call.
+    """
+    from avai.tools import graph as graph_mod
+
+    written = tmp_path / "graph.json"
+    written.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    state = graph_mod.graph_state()
+    assert (state["exists"], state["readable"], state["available"]) == (True, True, False)
+
+    # Every reader runs over the damaged file instead of raising.
+    assert graph_mod.graph_stats()["nodes"] == 0
+    assert graph_mod.graph_stats()["edges"] == 0
+    assert graph_mod.query_knowledge_graph(node_id="tinai:kurinji")["node"] is None
+    assert graph_mod.query_knowledge_graph(node_type="tinai")["nodes"] == []
+
+
+def test_non_object_graph_entries_are_skipped_not_indexed(monkeypatch, tmp_path):
+    """A list that carries no objects is as unusable as a field that is not a list."""
+    from avai.tools import graph as graph_mod
+
+    written = tmp_path / "graph.json"
+    written.write_text(
+        json.dumps(
+            {
+                "nodes": ["tinai:kurinji", 7, {"id": "tinai:mullai", "type": "tinai"}],
+                "edges": [None, {"source": "poem:x", "target": "tinai:mullai", "rel": "HAS_TINAI"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    assert graph_mod.graph_stats()["nodes"] == 1
+    assert graph_mod.graph_stats()["edges"] == 1
+    assert graph_mod.query_knowledge_graph(node_id="tinai:mullai")["node"]["type"] == "tinai"
 
 
 def test_a_missing_graph_is_reported_and_logged(monkeypatch, tmp_path, caplog):
