@@ -204,6 +204,24 @@ def test_committed_baseline_matches_the_tree():
     assert baseline["annotationsPerPoem"]
 
 
+def test_ci_runs_the_guard_against_the_committed_baseline():
+    """#173: a guard CI never runs is a guard that does not hold.
+
+    `corpus-and-python` must generate a manifest of the checkout and compare it
+    with `data/pipeline/manifest.json`; removing either step would let a
+    data-shrinking PR merge green again. The job runs from `backend/python`,
+    which is why the compare operand is the repo-root-relative path the module
+    resolves from the repo root.
+    """
+    workflow = m.REPO_ROOT / ".github" / "workflows" / "ci.yml"
+    text = workflow.read_text(encoding="utf-8")
+    assert "python -m pipeline.manifest --out /tmp/manifest-after.json" in text
+    assert (
+        "python -m pipeline.manifest --compare data/pipeline/manifest.json"
+        " /tmp/manifest-after.json"
+    ) in text
+
+
 def test_poet_coverage_covers_exactly_the_poems_that_exist(corpus):
     # A poem missing from the coverage map is invisible to the #175 guard, so
     # the map's key set has to track versesPerPoem exactly — in a build from a
