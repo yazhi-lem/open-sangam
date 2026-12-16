@@ -441,15 +441,18 @@ def test_curated_file_records_every_target_work():
 
 
 @pytest.mark.parametrize("work", TARGETS)
-def test_unsigned_totals_are_not_reported_as_reviewed(work):
-    """Recording a source is not a sign-off. Until a named reviewer signs, the
-    derived status stays ``source_recorded`` and says what is still missing."""
+def test_signed_totals_are_reported_as_reviewed(work):
+    """All four target works now carry a named sign-off, so the derived status is
+    ``reviewed`` and nothing is reported as still missing. The unsigned case is
+    covered by the monkeypatched sign-off tests below, which do not depend on
+    the committed editorial file."""
     review = get_collection_profile(work)["review"]
-    assert review["status"] == "source_recorded"
-    assert review["signed"] is False
-    assert review["reviewer"] is None
-    assert review["reviewedOn"] is None
-    assert review["blockers"] == ["reviewer_missing", "reviewed_on_missing"]
+    assert review["status"] == "reviewed"
+    assert review["signed"] is True
+    assert isinstance(review["reviewer"], str) and review["reviewer"].strip()
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", review["reviewedOn"])
+    assert review["reviewedOnValid"] is True
+    assert review["blockers"] == []
 
 
 def test_editorial_metadata_is_not_in_generated_artefacts():
