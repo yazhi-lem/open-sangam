@@ -180,10 +180,11 @@ claim that asserts authorship — `…பாடியவர் <name>`, `<name> 
 `…பாடியவர் என்பவர் <name> ஆவார்` — is unsupported and reuses the same
 `insufficient_evidence` abstention; a question, a request about the poet and an
 admission that the name is unknown are not attributions. When the record *does*
-name a poet, a claim naming someone else is rejected. Name extraction is narrow
-by design (a wrong extraction rejects a correct answer), so a **name-first**
-contradiction on a recorded-poet record is a stated gap, pinned by a test, not
-silent coverage.
+name a poet, a claim naming someone else is rejected — in either word order
+(`…பாடியவர் <name>` and `<name> பாடியது`) and with a copula between the verb and
+the name. Name extraction stays narrow by design, because a wrong extraction
+rejects a correct answer: the object of the verb, a pronoun and a claim that
+names nobody (`…பாடிய புலவரின் கருத்து`) are not contradictions.
 
 **D4. இன்பம் gate.** Start deterministic: Tamil-ratio, no calque patterns, sentence
 length, no repeated n-grams. Optional second stage: a cheap LLM judge on register

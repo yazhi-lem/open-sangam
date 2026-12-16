@@ -6,7 +6,7 @@ Owner: open-sangam maintainers
 Reviewer: (unfilled)
 Scope: the Tamil phrasings the claim-level guards in `agents/avai/citation_validator.py` accept or reject, plus the
 one new Tamil instruction sentence in `agents/avai/instructions.py` (rule 4)
-Verified: 2026-12-15 against `cecd1dc1` (PR #220)
+Verified: 2026-12-15 against `d8fde7e1` (PR #220)
 
 ## What this file is for
 
@@ -88,10 +88,19 @@ The guard's vocabulary is the five **akam** names only:
 
 There are two decisions, and only one of them needs the name.
 
-**Contradiction** — the cited record *does* name a poet (`kurunthokai_100` → `கபிலர்`). The name is compared with the
-corpus, so a name is extracted from the verb-first shape: an attribution verb (`பாடியவர்`, `பாடிய`, `ஆசிரியர்`,
-`புலவர்`) followed by a token that is not a question word (`யார`, `எவர`), not a meta noun (`பாடல்`, `செய்யுள்`,
-`திணை`, …) and not a postposition/copula prefix (`பற்றி`, `குறித்து`, `என்ப`, `ஆகும்`, `உள்ள`, `தெரிய`).
+**Contradiction** — the cited record *does* name a poet (`kurunthokai_100` → `கபிலர்`). The claim's name is
+compared with the corpus, so a name is read out of **both** word orders:
+
+- verb-first — an attribution verb (`பாடியவர்`, `பாடிய`, `ஆசிரியர்`, `புலவர்`) followed by a token that is not a
+  question word (`யார`, `எவர`), not a meta noun (`பாடல்`, `செய்யுள்`, `திணை`, …) and not a postposition/copula
+  prefix (`பற்றி`, `குறித்து`, `என்ப`, `ஆகும்`, `உள்ள`, `தெரிய`); **one copula token is allowed between the verb and
+  the name** (`…பாடியவர் என்பவர் <name> ஆவார்`, `…பாடியவர் யாரெனில் <name>`);
+- name-first — `<name>` immediately before `பாடியது` / `பாடினார்` / `பாடியுள்ளார்` / `பாடியவர்`, where a token
+  ending in an object, genitive or adverbial case suffix (`ை`, `ைப்`, `ின்`, `ால்`, `து`, …) or a pronoun
+  (`இவர்`, `அவர்`, `இது`, …) is not a name.
+
+A claim that names nobody (`…பாடிய புலவரின் கருத்து`, `…ஆசிரியர் குறிப்பு தெரியவில்லை`) is not a contradiction and is
+left to generic grounding.
 
 **Unsupported** — the cited record names *no* poet (`poet: null`; all 400 Purananooru records). The name is not
 needed here: *any* authorship wording is unsupported. The guard is therefore a **presence test**, so word order and
@@ -122,13 +131,11 @@ as a question is how a fabricated attribution was laundered.
 | P-14 | `இதைப் பாடியவர் யாரெனில் மதுரைக் கணக்காயனார்` (`யாரெனில்`, not a question) | attribution — rejected when the record has no poet | | |
 | P-15 | `இதைப் பாடியவர் யாரெனக் கூறுக` (a request) | not an attribution — delivered | | |
 | P-16 | `இப்பாடலைப் பாடியவர் பெயர் தெரியவில்லை` (an admission) | not an attribution — delivered | | |
-
-### Stated gap (G-rows)
-
-| Row | Question | Code says | Decision | Comment |
-|---|---|---|---|---|
-| G-1 | `இதை மதுரைக் கணக்காயனார் பாடியது` where the corpus records `கபிலர்` | **open** — delivered today, because contradiction detection reads only the verb-first shape; pinned by a test | | |
-| G-2 | Should name-first contradiction detection be added here, or as a follow-up issue? | follow-up: it needs name extraction in every word order, which is the fragile machinery this packet's P-10 rows keep narrowing | | |
+| P-17 | `இதை மதுரைக் கணக்காயனார் பாடியது` where the corpus records `கபிலர்` | contradiction — rejected (name-first) | | |
+| P-18 | `இதைப் பாடியவர் என்பவர் மதுரைக் கணக்காயனார் ஆவார்` where the corpus records `கபிலர்` | contradiction — rejected (copula slot skipped) | | |
+| P-19 | `இதைப் பாடியவர் யாரெனில் மதுரைக் கணக்காயனார்` where the corpus records `கபிலர்` | contradiction — rejected (`யாரெனில்` is not a question) | | |
+| P-20 | `இப்பாடலைப் பாடிய புலவரின் கருத்து இது` where the corpus records `கபிலர்` | not an attribution — names nobody, delivered | | |
+| P-21 | `கபிலர் பாடியது` where the corpus records `கபிலர்` | accepted — the corpus author, name-first | | |
 
 ## 4. Instruction copy (I-rows)
 
