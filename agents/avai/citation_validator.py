@@ -538,27 +538,32 @@ def _asserts_unrecorded_thinai(claim_text: str, verse: dict) -> bool:
 #
 # Two questions are asked of a claim, and they need different machinery:
 #
-# * *Contradiction* (the record **does** name a poet) needs the name, so
-#   ``_asserted_poet_name`` reads it out of the verb-first shape
-#   ("…பாடியவர் <name>").
+# * *Contradiction* (the record **does** name a poet) needs the name, so it is
+#   extracted from **both** word orders: verb-first ("…பாடியவர் <name>") and
+#   name-first ("<name> பாடியது"). Tamil states authorship both ways, and the
+#   corpus records a name, so the claim's name has to be compared with it.
 # * *Unsupported* (the record names **no** poet) does not need the name at all:
 #   any authorship talk is unsupported, whatever the word order or copula.
-#   ``_asserts_poet_attribution`` is therefore a **presence** test — "<name>
-#   பாடியது" is the most natural Tamil way to state authorship and the
-#   verb-first regex missed it — with the three phrasings that are not
-#   attributions exempted: a question (யார்), a request (…பாடியவர் யாரெனக்
-#   கூறுக) and an admission (…பெயர் தெரியவில்லை).
+#   ``_asserts_poet_attribution`` is therefore a **presence** test, with the
+#   three phrasings that are not attributions exempted: a question (யார்), a
+#   request (…பாடியவர் யாரெனக் கூறுக) and an admission (…பெயர் தெரியவில்லை).
 #
 # Name extraction stays narrow because a wrong extraction rejects a *correct*
-# answer (see ``_POET_NON_NAME_PREFIXES``). Name-first contradictions on
-# recorded-poet records are therefore a stated, pinned gap rather than silent
-# coverage — the guard would need name extraction in every word order to close
-# it, which is the machinery the review called fragile.
+# answer (see ``_POET_NON_NAME_PREFIXES``): the object of the verb and a pronoun
+# are not names, and a claim that names nobody at all ("…பாடிய புலவரின்
+# கருத்து") is not a contradiction.
 #
 # Tamil judgement rule, same class as the tiṇai vocabulary above; native review
 # pending (the review asks for a named reviewer, not for more vocabulary).
-_POET_ATTRIBUTION_RE = re.compile(
-    r"(?:பாடியவர்|பாடிய|ஆசிரியர்|புலவர்)\s+(?P<name>[^\s,;:!?()\[\]{}]+)"
+# Verb-first, with one copula slot allowed between the verb and the name:
+# "…பாடியவர் <name>" and "…பாடியவர் என்பவர் <name> ஆவார்" / "…பாடியவர் யாரெனில்
+# <name>" are the same assertion. Skipping the copula token instead of stopping
+# on it is the difference between catching the copula forms and letting them
+# through, which is what the re-review reproduced.
+_POET_VERB_FIRST_RE = re.compile(
+    r"(?:பாடியவர்|பாடிய|ஆசிரியர்|புலவர்)\s+"
+    r"(?:(?:என்ப|யாரெனில்|யாரென|ஆகும்|ஆவார்)\S*\s+)?"
+    r"(?P<name>[^\s,;:!?()\[\]{}]+)"
 )
 # Authorship vocabulary for the presence test. "பாடிய" covers பாடியது /
 # பாடியவர் / பாடியுள்ளார்; the long forms are listed so a later narrowing of the
@@ -596,6 +601,23 @@ _POET_NON_NAME_PREFIXES = (
 )
 _POET_NON_NAME_TOKENS = frozenset({"மற்றும்", "ஒரு"})
 
+# Name-first attribution: "<name> பாடியது / பாடினார் / பாடியுள்ளார் / பாடியவர்".
+# The verb forms are listed longest-first and anchored with a Tamil-letter
+# lookahead so "பாடிய" cannot match inside "பாடியதாக".
+_POET_NAME_FIRST_RE = re.compile(
+    r"(?P<name>[^\s,;:!?()\[\]{}]+)\s+"
+    r"(?:பாடியுள்ளார்|பாடியவர்|பாடினார்|பாடியது|பாடிய)(?![\u0B80-\u0BFF])"
+)
+# A token that ends in an object, genitive or adverbial case suffix is the thing
+# the verb acts on, not the person who acts: "இப்பாடலைப் பாடிய …", "…பாடலின்
+# பாடிய …". This is the name-first twin of the object stems above.
+_POET_CASE_SUFFIX_RE = re.compile(r"(?:ைப்|ைக்|ை|ின்|ில்|ால்|ாக|து|னை|க்கு)$")
+# A pronoun is not an attribution to anyone the corpus could contradict.
+_POET_PRONOUNS = frozenset({
+    "இவர்", "அவர்", "இவன்", "அவன்", "இவள்", "அவள்", "இது", "அது",
+    "இவை", "அவை", "தான்", "நான்", "நாம்", "நீ", "நீர்",
+})
+
 
 def _verse_poet_unrecorded(verse: dict) -> bool:
     """True when the corpus records no author for this verse."""
@@ -610,13 +632,38 @@ def _asserted_poet_name(text: str) -> str | None:
     comparison below tolerates ("திப்புத்" against "திப்புத்தோளார்").
     """
     normalized = normalize_tamil_text(text or "")
-    for match in _POET_ATTRIBUTION_RE.finditer(normalized):
+    for match in _POET_VERB_FIRST_RE.finditer(normalized):
         name = match.group("name").strip(_POET_NAME_STRIP)
         if not name or name in _POET_NON_NAME_TOKENS:
             continue
         if name.startswith(_POET_QUESTION_WORDS):
             continue
         if name.startswith(_POET_NON_NAME_PREFIXES):
+            continue
+        if resolve_work(name):
+            continue
+        return name
+    return None
+
+
+def _asserted_poet_name_before_verb(text: str) -> str | None:
+    """The author named *before* the verb ("<name> பாடியது"), or ``None``.
+
+    The name-first twin of ``_asserted_poet_name``, used only for the
+    contradiction direction: a claim that names someone must be compared with
+    the name the corpus records, in whichever order it names them. A pronoun,
+    the object of the verb and a meta noun are not names.
+    """
+    normalized = normalize_tamil_text(text or "")
+    for match in _POET_NAME_FIRST_RE.finditer(normalized):
+        name = match.group("name").strip(_POET_NAME_STRIP)
+        if not name or name in _POET_NON_NAME_TOKENS or name in _POET_PRONOUNS:
+            continue
+        if name.startswith(_POET_QUESTION_WORDS):
+            continue
+        if name.startswith(_POET_NON_NAME_PREFIXES):
+            continue
+        if _POET_CASE_SUFFIX_RE.search(name):
             continue
         if resolve_work(name):
             continue
@@ -665,11 +712,17 @@ def _recorded_poet_mismatch(claim_text: str, verse: dict) -> str | None:
     someone else. Agreement is by containment (``verify_poet_attribution``, the
     same rule the hint path uses) or by shared stem, so an unlisted honorific
     variant is not rejected.
+
+    The name is read from both word orders the corpus's own tests use:
+    "…பாடியவர் <name>" and "<name> பாடியது". A claim that names nobody
+    ("…பாடிய புலவரின் கருத்து") is not a contradiction and is left to grounding.
     """
     recorded = _verse_text_field(verse, "poet").strip()
     if not recorded:
         return None
-    asserted = _asserted_poet_name(claim_text)
+    asserted = _asserted_poet_name(claim_text) or _asserted_poet_name_before_verb(
+        claim_text
+    )
     if not asserted:
         return None
     if verify_poet_attribution(asserted, recorded)[0]:

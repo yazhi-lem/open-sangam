@@ -1128,18 +1128,70 @@ def test_an_honest_admission_about_a_missing_poet_is_delivered():
     assert [c.source_id for c in public.citations] == ["purananooru_001"]
 
 
-def test_a_name_first_contradiction_on_a_recorded_poet_record_is_pinned_as_open():
-    """Stated gap, not silent coverage: the contradiction guard still reads only
-    "…பாடியவர் <name>", so a name-first contradiction on a *recorded*-poet
-    record is delivered. Pinned here so a future fix has to flip this test."""
-    claim = (
-        "இப்பாடலில் அருவி, காந்தள், குளவி விவரிக்கப்படுகின்றன; "
-        "இதை மதுரைக் கணக்காயனார் பாடியது [kurunthokai_100]."
-    )
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "இதை மதுரைக் கணக்காயனார் பாடியது",
+        "இதை மதுரைக் கணக்காயனார் பாடியுள்ளார்",
+        "இதைப் பாடியவர் என்பவர் மதுரைக் கணக்காயனார் ஆவார்",
+        "இதைப் பாடியவர் யாரெனில் மதுரைக் கணக்காயனார்",
+    ],
+)
+def test_a_contradicted_poet_is_rejected_in_every_word_order(tail):
+    """The recorded-poet twin of the blocker: ``kurunthokai_100`` records
+    கபிலர், so naming anyone else is a contradiction whichever order states it.
+
+    Round 3 covered only "…பாடியவர் <name>"; the name-first and copula shapes are
+    the same claim and used to ship as ``verified``.
+    """
+    claim = f"{_FABRICATED_POET_CLAIM.split('; ')[0]}; {tail} [kurunthokai_100]."
+    _asserted_abstention(_door(claim, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer)
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        # The recorded author, in both word orders and with the honorific form.
+        "இதைப் பாடியவர் கபிலர்",
+        "கபிலர் பாடியது",
+        "இதைப் பாடியவர் கபிலனார்",
+        # A claim about the recorded author's poems names the corpus author.
+        "கபிலர் பாடிய பாடல்களில் மழை அதிகம்",
+        # A claim that names nobody is not a contradiction.
+        "இப்பாடலைப் பாடிய புலவரின் கருத்து இது",
+        "இப்பாடலின் ஆசிரியர் குறிப்பு தெரியவில்லை",
+        # A pronoun is not a name the corpus can contradict.
+        "இவர் பாடியது",
+    ],
+)
+def test_a_correct_or_name_free_attribution_is_still_delivered(tail):
+    """The controls: closing the name-first gap must not reject correct answers."""
+    claim = f"{_FABRICATED_POET_CLAIM.split('; ')[0]}; {tail} [kurunthokai_100]."
     public = _door(claim, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer
 
-    assert public.is_abstained is False  # the known gap
+    assert public.is_abstained is False
     assert [c.source_id for c in public.citations] == ["kurunthokai_100"]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected_note"),
+    [
+        ("இதை மதுரைக் கணக்காயனார் பாடியது", True),
+        ("இதை மதுரைக் கணக்காயனார் பாடியுள்ளார்", True),
+        ("இதைப் பாடியவர் என்பவர் மதுரைக் கணக்காயனார் ஆவார்", True),
+        ("இதைப் பாடியவர் யாரெனில் மதுரைக் கணக்காயனார்", True),
+        ("கபிலர் பாடியது", False),
+        ("இதைப் பாடியவர் என்பவர் கபிலர் ஆவார்", False),
+        ("இப்பாடலைப் பாடிய புலவரின் கருத்து இது", False),
+        ("இவர் பாடியது", False),
+    ],
+)
+def test_the_name_first_contradiction_reads_the_same_corpus_author(text, expected_note):
+    from avai.citation_validator import _recorded_poet_mismatch
+
+    note = _recorded_poet_mismatch(text, {"id": "x_1", "poet": "கபிலர்."})
+
+    assert (note is not None) is expected_note, note
 
 
 # --------------------------------------------------------------------------- #
