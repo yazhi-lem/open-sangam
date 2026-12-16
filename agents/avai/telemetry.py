@@ -115,6 +115,19 @@ def set_request_identity(
         ctx.pulavar = pulavar
 
 
+def request_log_fields() -> dict[str, Any]:
+    """``extra=`` fields that correlate a log line with the current request.
+
+    Empty outside an HTTP request (CLI runs, most tests), so a call site can
+    pass ``extra=request_log_fields()`` unconditionally. Ids only: never
+    prompts, answers or other user text.
+    """
+    ctx = _current.get()
+    if ctx is None:
+        return {}
+    return {"request_id": ctx.request_id, "trace_id": ctx.trace_id}
+
+
 class JsonLogFormatter(logging.Formatter):
     """Single-line JSON logs with trace correlation and no free-form payloads."""
 
@@ -135,6 +148,9 @@ class JsonLogFormatter(logging.Formatter):
         "session_id_hash",
         "user_id_hash",
         "error_code",
+        "act",
+        "graph_file",
+        "invocation_id",
     )
 
     def format(self, record: logging.LogRecord) -> str:
@@ -359,6 +375,7 @@ __all__ = [
     "observe",
     "parse_traceparent",
     "record_model_call",
+    "request_log_fields",
     "reset_metrics",
     "reset_request_context",
     "set_request_identity",

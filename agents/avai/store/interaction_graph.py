@@ -11,13 +11,21 @@ agents and callers immediately, not just on disk.
 """
 
 import json
+import logging
 import threading
 from pathlib import Path
 from typing import Any
 
+logger = logging.getLogger(__name__)
+
 GRAPH_FILE = Path(__file__).resolve().parents[3] / "data" / "generated" / "interaction_graph.json"
 
 _LOCK = threading.Lock()
+
+# True when GRAPH_FILE exists but could not be read as a graph. ``_save`` then
+# refuses to write: an empty graph over a damaged file would destroy the one
+# copy an operator can still recover (#150).
+_LOAD_FAILED = False
 
 
 def _empty_graph() -> dict[str, Any]:
@@ -33,18 +41,44 @@ def _empty_graph() -> dict[str, Any]:
 
 
 def _load() -> dict[str, Any]:
-    if GRAPH_FILE.exists():
-        try:
-            return json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            pass
-    return _empty_graph()
+    """Read the persisted graph, reporting a damaged file instead of hiding it.
+
+    A file that does not parse, or parses to something that is not a graph, is a
+    warning naming the file — not a silent reset to an empty graph. The file is
+    left in place and :func:`_save` stops writing, so the next turn cannot
+    overwrite what an operator can still recover (#150).
+    """
+    global _LOAD_FAILED
+    _LOAD_FAILED = False
+    if not GRAPH_FILE.exists():
+        return _empty_graph()
+    try:
+        payload = json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict) or not all(
+            isinstance(payload.get(field), list) for field in ("nodes", "edges")
+        ):
+            raise ValueError("expected an object with 'nodes' and 'edges' lists")
+    except (json.JSONDecodeError, OSError, ValueError) as exc:
+        _LOAD_FAILED = True
+        logger.warning(
+            "interaction graph unreadable: %s (%s); starting from an empty graph "
+            "in memory and leaving the damaged file in place",
+            GRAPH_FILE,
+            exc,
+            extra={"act": "interaction_graph_load", "graph_file": str(GRAPH_FILE)},
+        )
+        return _empty_graph()
+    return payload
 
 
 _INTERACTION_GRAPH = _load()
 
 
 def _save() -> None:
+    if _LOAD_FAILED:
+        # The loader already logged why. Writing now would replace a file we
+        # could not read with an empty graph (#150).
+        return
     GRAPH_FILE.parent.mkdir(parents=True, exist_ok=True)
     tmp = GRAPH_FILE.with_suffix(".json.tmp")
     tmp.write_text(
@@ -96,8 +130,14 @@ def record_interaction(pulavar: str, citations: list[dict[str, Any]]) -> None:
                 if tinai:
                     _upsert_edge(agent_id, f"tinai:{tinai}", "DISCUSSED")
             _save()
-    except OSError:
-        pass
+    except OSError as exc:
+        logger.warning(
+            "interaction graph write failed; this turn's citations were not saved: "
+            "%s (%s)",
+            GRAPH_FILE,
+            exc,
+            extra={"act": "interaction_graph_save", "graph_file": str(GRAPH_FILE)},
+        )
 
 
 def snapshot() -> dict[str, Any]:

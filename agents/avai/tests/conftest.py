@@ -37,6 +37,9 @@ def _isolated_runtime_store(tmp_path, monkeypatch):
     monkeypatch.setattr(
         interaction_graph, "_INTERACTION_GRAPH", interaction_graph._empty_graph()
     )
+    # The write lockout a damaged file turns on (#150): a test that loads one
+    # must not leave every later test's saves quietly skipped.
+    monkeypatch.setattr(interaction_graph, "_LOAD_FAILED", False)
     monkeypatch.setenv(
         "AVAI_RECORDS_DATABASE_URL", f"sqlite:///{tmp_path / 'avai_records.sqlite3'}"
     )
