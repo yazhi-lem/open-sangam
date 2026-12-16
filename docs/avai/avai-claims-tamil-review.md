@@ -6,7 +6,7 @@ Owner: open-sangam maintainers
 Reviewer: (unfilled)
 Scope: the Tamil phrasings the claim-level guards in `agents/avai/citation_validator.py` accept or reject, plus the
 one new Tamil instruction sentence in `agents/avai/instructions.py` (rule 4)
-Verified: 2026-12-15 against `ef6dc7be` (PR #220)
+Verified: 2026-12-15 against `cecd1dc1` (PR #220)
 
 ## What this file is for
 
@@ -28,10 +28,20 @@ what you wish the code did.
 
 A claim is treated as a tiṇai **classification** when it says `<tiṇai> திணை` (with at most the case suffix `த்`/`ப்`
 between) or `திணை: <tiṇai>`. It is treated as a **request about the concept** — and therefore delivered — when a
-request marker follows (`பற்றி`, `குறித்து`, `விளக்க`, `விவரி`, `சொல்`, `எழுத`, `தருக`, `கூறுக`, `கூறு`).
+request marker follows (`பற்றி`, `குறித்து`, `விளக்க`, `விவரி`, `சொல்`, `எழுத`, `தருக`, `கூறுக`, `கூறுங்கள்`).
+
+The request vocabulary is **imperative-only**. Two consequences, both deliberate:
+
+- the bare stem `கூறு` is **not** a request marker any more — it also reads as the noun "part", and it matched
+  inside finite verbs;
+- `கூறுக` and `தருக` only count when they end their word, so `…திணை கூறுகிறது` / `கூறுகின்றன` cannot be read as a
+  request.
+
+A request phrased with the bare stem therefore abstains. That is the conservative direction the review asked for: an
+assertion read as a request ships a false answer, a request read as an assertion only abstains.
 
 An **assertion evidence** verb wins over the request lookahead, because word order alone decided the verdict before:
-`…திணை கூறுகிறது` is an assertion even though `கூறுக` reads like a request marker.
+`…திணை கூறுகிறது` is an assertion even though it contains `கூறுக`.
 
 | Row | Phrasing | Code says | Decision | Comment |
 |---|---|---|---|---|
@@ -45,24 +55,24 @@ An **assertion evidence** verb wins over the request lookahead, because word ord
 | A-8 | `…திணையைச் சேர்ந்ததா` (a question form) | classification — rejected | | |
 | A-9 | `குறிஞ்சி திணை என்பதை விளக்குக` | classification — abstains (a word sits between the phrase and the request marker) | | |
 
-Assertion-evidence vocabulary: `கூறுகிறது`, `கூறுகின்றது`, `கூறியது`, `கூறும்`, `குறிப்பிடுகிறது`,
-`குறிப்பிடுகின்றது`, `குறிப்பிடும்`, `விளக்குகிறது`, `விவரிக்கிறது`, `சொல்கிறது`.
+Assertion-evidence vocabulary — a **root plus a finite ending**, so every person, number and tense is covered:
 
-The decision has two parts, and both are clause-local (the text after the phrase, stopping at `;` `.` `!`
-`?` `—`):
+- roots: `கூறு-`, `குறிப்பிடு-`, `விளக்கு-`, `விவரி-`, `சொல-`, `தருக-`, `எழுத-`
+- endings: `கிற`, `கின்ற`, `ிய`, `ன`, `ின`, `ும்`, `ுவ`, `ப்பட்ட`, `த்த`, `ந்த`, `ப்ப`, `க்`, `த்`
 
-- a **request** only when the phrase hands over to the marker directly — the case suffix (at most three code
-  points) and one space, as in `…திணை பற்றிக் கூறுக` or `…திணையை விளக்குக`;
-- **assertion evidence** (`கூறுகிறது`, `குறிப்பிடுகிறது`, …) anywhere in the phrase's own clause wins, so word
-  order cannot decide the verdict;
-- a marker behind another word (`…திணை என்பதை விளக்குக`) or in a different clause keeps the classification
-  reading — the conservative abstention accepted in review.
+The previous list enumerated singular forms only, so the plural `கூறுகின்றன` fell through to the request lookahead
+and a *contradicted* classification shipped as a delivered answer. Rows A-13…A-15 are that fix.
 
 | Row | Phrasing | Code says | Decision | Comment |
 |---|---|---|---|---|
 | A-10 | `இப்பாடலில் மழை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக` | request — delivered (the verb is another clause) | | |
 | A-11 | `இப்பாடல் முல்லை திணை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக` | classification (the evidence is in the same clause) | | |
 | A-12 | `இப்பாடல் முல்லைத் திணையைச் சேர்ந்தது என்பதை விளக்குக` | classification — abstains (the assertion precedes the request) | | |
+| A-13 | `இப்பாடல் முல்லை திணை கூறுகின்றன` | classification (plural evidence) — abstains | | |
+| A-14 | `இப்பாடல் முல்லை திணை கூறுகின்றார்` | classification (plural evidence) — abstains | | |
+| A-15 | `இப்பாடல் முல்லை திணை கூறினார்` | classification (past evidence) — abstains | | |
+| A-16 | `இப்பாடல் முல்லை திணை கூறு` | classification — abstains (the bare stem is not a request marker) | | |
+| A-17 | `இப்பாடல் முல்லை திணை கூறுங்கள்` | request — delivered | | |
 
 ## 2. Tiṇai vocabulary coverage (V-rows)
 
@@ -76,9 +86,23 @@ The guard's vocabulary is the five **akam** names only:
 
 ## 3. Poet attribution vocabulary (P-rows)
 
-A claim is treated as an **attribution** when an attribution verb (`பாடியவர்`, `பாடிய`, `ஆசிரியர்`, `புலவர்`) is
-followed by a token that is not a question word (`யார`, `எவர`), not a meta noun (`பாடல்`, `செய்யுள்`, `திணை`, …)
-and not a postposition/copula prefix (`பற்றி`, `குறித்து`, `என்ப`, `ஆகும்`, `உள்ள`, `தெரிய`).
+There are two decisions, and only one of them needs the name.
+
+**Contradiction** — the cited record *does* name a poet (`kurunthokai_100` → `கபிலர்`). The name is compared with the
+corpus, so a name is extracted from the verb-first shape: an attribution verb (`பாடியவர்`, `பாடிய`, `ஆசிரியர்`,
+`புலவர்`) followed by a token that is not a question word (`யார`, `எவர`), not a meta noun (`பாடல்`, `செய்யுள்`,
+`திணை`, …) and not a postposition/copula prefix (`பற்றி`, `குறித்து`, `என்ப`, `ஆகும்`, `உள்ள`, `தெரிய`).
+
+**Unsupported** — the cited record names *no* poet (`poet: null`; all 400 Purananooru records). The name is not
+needed here: *any* authorship wording is unsupported. The guard is therefore a **presence test**, so word order and
+copulas cannot decide it, and it exempts the three phrasings that are not attributions:
+
+- a **question** — `யார்`, with its case suffixes (`யாரால்`, `யாரை`, `யாருடைய`);
+- a **request** — `…புலவர் பற்றிக் கூறுக`, `…பாடியவர் யாரெனக் கூறுக`;
+- an **admission** — `தெரியவில்லை`, `அறியப்படவில்லை`, `தெரியாது`.
+
+`யாரெனில்` / `யாரென` ("if you ask who…") is deliberately **not** a question: it introduces a name, and treating it
+as a question is how a fabricated attribution was laundered.
 
 | Row | Phrasing | Code says | Decision | Comment |
 |---|---|---|---|---|
@@ -92,6 +116,19 @@ and not a postposition/copula prefix (`பற்றி`, `குறித்த�
 | P-8 | `இதைப் பாடியவர் பரணனார்` where the corpus records `பரணர்` | accepted — an honorific variant sharing the name stem | | |
 | P-9 | `கபிலர் பாடிய குறுந்தொகை 100` | not an attribution — a work name is not an author | | |
 | P-10 | `கபிலர் பாடிய பாடல்களில் …` / `…பாடிய செய்யுட்களில் …` | not an attribution — an inflected object is not an author (stems `பாடல`, `செய்யுட`, `திணைய`, `வரிக`, `புலவர`, `ஆசிரியர` are matched, not a list of forms) | | |
+| P-11 | `இதை மதுரைக் கணக்காயனார் பாடியது` (name first) | attribution — rejected when the record has no poet | | |
+| P-12 | `இதை மதுரைக் கணக்காயனார் பாடியுள்ளார்` | attribution — rejected when the record has no poet | | |
+| P-13 | `இதைப் பாடியவர் என்பவர் மதுரைக் கணக்காயனார் ஆவார்` (copula) | attribution — rejected when the record has no poet | | |
+| P-14 | `இதைப் பாடியவர் யாரெனில் மதுரைக் கணக்காயனார்` (`யாரெனில்`, not a question) | attribution — rejected when the record has no poet | | |
+| P-15 | `இதைப் பாடியவர் யாரெனக் கூறுக` (a request) | not an attribution — delivered | | |
+| P-16 | `இப்பாடலைப் பாடியவர் பெயர் தெரியவில்லை` (an admission) | not an attribution — delivered | | |
+
+### Stated gap (G-rows)
+
+| Row | Question | Code says | Decision | Comment |
+|---|---|---|---|---|
+| G-1 | `இதை மதுரைக் கணக்காயனார் பாடியது` where the corpus records `கபிலர்` | **open** — delivered today, because contradiction detection reads only the verb-first shape; pinned by a test | | |
+| G-2 | Should name-first contradiction detection be added here, or as a follow-up issue? | follow-up: it needs name extraction in every word order, which is the fragile machinery this packet's P-10 rows keep narrowing | | |
 
 ## 4. Instruction copy (I-rows)
 

@@ -174,6 +174,17 @@ as a question. A tiṇai word appearing in
 a poem is not evidence of its classification, and no tiṇai is ever inferred from
 the text or from corpus metadata that is absent.
 
+Authorship is judged by the same principle, because the corpus is the authority
+there too. When a cited record names no poet (every Purananooru record), any
+claim that asserts authorship — `…பாடியவர் <name>`, `<name> பாடியது`,
+`…பாடியவர் என்பவர் <name> ஆவார்` — is unsupported and reuses the same
+`insufficient_evidence` abstention; a question, a request about the poet and an
+admission that the name is unknown are not attributions. When the record *does*
+name a poet, a claim naming someone else is rejected. Name extraction is narrow
+by design (a wrong extraction rejects a correct answer), so a **name-first**
+contradiction on a recorded-poet record is a stated gap, pinned by a test, not
+silent coverage.
+
 **D4. இன்பம் gate.** Start deterministic: Tamil-ratio, no calque patterns, sentence
 length, no repeated n-grams. Optional second stage: a cheap LLM judge on register
 and readability, kept behind a flag so the harness never becomes a second

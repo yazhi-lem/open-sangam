@@ -32,14 +32,20 @@ An abstained answer has empty `claims` and `citations`, `is_abstained: true`, an
 `[^n]: <verse id>` is the whole contract. A definition carries ids only; prose written after the id is
 **dropped before delivery** (`citation_validator._footnote_reference_only`), because it was never validated as
 a claim. The reference itself is kept so revalidating the approved text (the REST door re-checks what the ADK
-callback approved) does not read a missing definition as a fabricated one. A target with no verse id, a
-non-string target, or an empty target fails safely as `fabricated_reference`.
+callback approved) does not read a missing definition as a fabricated one.
+
+A target that yields nothing to resolve — a non-string target, an empty target, or text with no verse-id-shaped
+token such as a `source.url` — is not rescuable, so the definition is dropped and its inline `[^n]` marker goes with
+it. A target that *does* yield a verse-id-shaped token the corpus does not hold (`no_such_poem_999`) resolves to a
+fabricated source and abstains as `fabricated_reference`. Both are defined outcomes; neither ships unvalidated text.
 
 Consequences that follow from the rule, and are deliberate:
 
 - Prose belongs in the answer body with its own citation, not in the definition.
-- A non-verse-id target (`source.url`) cannot ride in a definition; it disappears. Supporting URLs belong to the
-tool layer, not to the footnote contract.
+- A target with no verse id (`source.url`, prose) cannot ride in a definition: it is dropped, marker included, rather
+than delivered as an unchecked reference. Supporting URLs belong to the tool layer, not to the footnote contract.
+- A target the corpus cannot resolve (`no_such_poem_999`) abstains as `fabricated_reference` — the same reason any
+fabricated source gets.
 - The instruction the model sees states this (`instructions.CITATION_RULE` rule 4, draft Tamil pending native
 review), so the behaviour is a contract rather than a silent deletion.
 
