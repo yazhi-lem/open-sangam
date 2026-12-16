@@ -1087,3 +1087,86 @@ textarea.av-field {
     text-overflow: ellipsis;
   }
 }
+
+/* ஔவை உலகம்: the view toggle, the zone labels over the scene, the zone list. */
+
+.av-view-toggle {
+  position: absolute;
+  top: 4.6rem;
+  left: 0.8rem;
+  z-index: 2;
+  background: var(--av-raised);
+}
+
+.av-zone-label {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--av-raised);
+  border: 1px solid var(--av-line);
+  color: var(--av-text);
+  font-family: var(--av-font-head);
+  font-size: 0.62rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.av-zone-label[data-zone='centre'] {
+  background: var(--av-accent);
+  border-color: var(--av-accent);
+  color: var(--av-on-accent);
+}
+
+.av-zones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.av-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--av-radius-sm);
+  border: 1px solid var(--av-line);
+  background: var(--av-raised);
+}
+
+.av-zone-name {
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.av-zone-theme {
+  font-size: 0.6rem;
+  color: var(--av-muted);
+}
+
+@media (min-width: 900px) {
+  .av-mandapam-panel {
+    max-height: 100%;
+    overflow-y: auto;
+    align-self: stretch;
+  }
+}
+
+.av-h3 {
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 0.78rem;
+  margin: 0.9rem 0 0.5rem;
+}
+
+/* Keep the title readable over a busy scene. */
+.av-mandapam-top > div {
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--av-radius-sm);
+  background: var(--av-ground);
+  border: 1px solid var(--av-line);
+}

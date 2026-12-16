@@ -37,9 +37,9 @@ the முப்பால் verdict labels, the fallback prose, the roster stat
 title — was **unlisted until #214** and is listed by hand in § App surface
 strings.
 
-- **188 strings** in `avaiCouncil.js`, 4 topic groups, 16 topics (rows 8 and 9 removed, 18 added in § அவை மண்டபம் strings; counted from the file on this branch).
+- **214 strings** in `avaiCouncil.js`, 4 topic groups, 16 topics (rows 8 and 9 removed; 44 added in § அவை மண்டபம் strings; counted from the file on this branch).
 - **+46 strings** elsewhere on the `/avai` surface (§ App surface strings).
-  **234 in total**, none of them signed.
+  **260 in total**, none of them signed.
 - 8 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
   `respondsTo`, `round`, `turns`, `verses`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs
@@ -318,12 +318,45 @@ Added with the அகம் / புறம் rooms and the 3D மண்டப�
 | 227 | `COPY.mandapam.title` | அவை மண்டபம் | மண்டபம் is attested in முல்லைப்பாட்டு; மன்றம் is the alternative if the reviewer prefers it. |
 | 228 | `COPY.mandapam.motto` | உணர்ந்து வாழ் | The sketch's 'Experience & Live'. |
 | 229 | `COPY.mandapam.courtyard` | எல்லா உரையாடலுக்கும் சொற்போருக்கும் ஒரு தமிழ் முற்றம்; சங்கப் பாடலும் புலவரும் சான்று. | The sketch's 'Tamil courtyard for all your discussions and debates'. |
-| 230 | `COPY.mandapam.sceneLabel` | படிநிலைக் கல் மேடையின் மேல் தூண்கள் சூழ்ந்த அவை மண்டபம். நடுவே அவையின் அடையாளம் தாங்கிய குமிழி மிதக்கிறது. | Screen-reader label of the 3D scene. |
+| 230 | `COPY.mandapam.sceneLabel` | வட்டப் படிக்கல் மேடையின் மேல் முந்நூறு தூண்கள் நிற்கும் அவை மண்டபம். கூரையின் தாமரை முடியில் அவையின் அடையாளம் தாங்கிய ஒளிபுகும் குமிழி அமர்ந்திருக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene. |
 | 231 | `COPY.mandapam.enter` | மண்டபத்துள் நுழை | — |
 | 232 | `COPY.mandapam.back` | முகப்புக்குத் திரும்பு | Screen-reader label of the back button. |
 | 233 | `COPY.mandapam.dragHint` | இழுத்துச் சுற்றிப் பாருங்கள் | — |
 | 234 | `TOPIC_GROUPS[1].topics[0].text` | நல்ல ஊர் எது? “எவ்வழி நல்லவர் ஆடவர்” — ஔவை சொல்லும் வாழ்க்கை நெறி | புறநானூறு 187; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 | 235 | `TOPIC_GROUPS[1].topics[1].text` | தன்மானம்: “எத்திசைச் செல்லினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி? | புறநானூறு 206; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
+
+### ஔவை உலகம் and the 300 pillars
+
+Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
+
+| # | Key | Current text | Concern |
+|---:|---|---|---|
+| 236 | `COPY.mandapam.pillars` | முந்நூறு கல் தூண்கள் | Valav asked for about 300 pillars (2026-12-16). |
+| 237 | `COPY.world.title` | ஔவை உலகம் | The brief's 'World of Avvai'. |
+| 238 | `COPY.world.lead` | மைய அவையைச் சுற்றி ஐந்திணை நிலங்களும் அக, புறக் கூடங்களும் தாமரை இதழ்களாக விரியும் உலகம். | — |
+| 239 | `COPY.world.zonesTitle` | உலகின் பகுதிகள் | — |
+| 240 | `COPY.world.showWorld` | உலகை முழுதாகக் காண் | Button: pull the camera back over the whole world. |
+| 241 | `COPY.world.showMandapam` | மண்டபத்தருகே செல் | Button: return to the மண்டபம். |
+| 242 | `COPY.world.zones.centre.name` | மைய அவை | — |
+| 243 | `COPY.world.zones.centre.theme` | நேரடிச் சொற்போர், பொது அவைகள் | — |
+| 244 | `COPY.world.zones.welcome.name` | வரவேற்புச் சோலை | — |
+| 245 | `COPY.world.zones.welcome.theme` | வழிகாட்டல், ஓய்வு, எல்லோர்க்கும் வழி | — |
+| 246 | `COPY.world.zones.marutham.name` | மருதம் | — |
+| 247 | `COPY.world.zones.marutham.theme` | வயலும் நீரும், ஊர் வாழ்வு, ஊடல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 248 | `COPY.world.zones.neithal.name` | நெய்தல் | — |
+| 249 | `COPY.world.zones.neithal.theme` | கடற்கரை, கலம், இரங்கல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 250 | `COPY.world.zones.puram.name` | புறக் கூடம் | The brief's Agam / Puram 'galleries'; is கூடம் right? |
+| 251 | `COPY.world.zones.puram.theme` | தலைமை, கொடை, போர், புகழ் | — |
+| 252 | `COPY.world.zones.palai.name` | பாலை | — |
+| 253 | `COPY.world.zones.palai.theme` | வறண்ட வழி, பிரிதல், தாங்குதல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 254 | `COPY.world.zones.commons.name` | கற்றல் முற்றம் | — |
+| 255 | `COPY.world.zones.commons.theme` | நூலகம், கற்றல், படைப்பு | — |
+| 256 | `COPY.world.zones.kurinji.name` | குறிஞ்சி | — |
+| 257 | `COPY.world.zones.kurinji.theme` | மலை வழிகள், புணர்தல், மலைச் சூழல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 258 | `COPY.world.zones.agam.name` | அகக் கூடம் | The brief's Agam / Puram 'galleries'; is கூடம் right? |
+| 259 | `COPY.world.zones.agam.theme` | காதல், உணர்வு, உள்ளம் | — |
+| 260 | `COPY.world.zones.mullai.name` | முல்லை | — |
+| 261 | `COPY.world.zones.mullai.theme` | காடும் மேய்ச்சலும், இருத்தல், பொறுமை | Ends on the tiṇai உரிப்பொருள்; check the term. |
 
 ## Sign-off
 

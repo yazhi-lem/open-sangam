@@ -33,7 +33,7 @@ class SceneBoundary extends Component {
   }
 }
 
-export default function MandapamStage({ mode, framing = 'compact', className = '' }) {
+export default function MandapamStage({ mode, framing = 'compact', view = 'mandapam', className = '' }) {
   const { supportsWebGL, prefersReducedMotion, tier } = useDeviceCapability()
   return (
     <div
@@ -46,7 +46,7 @@ export default function MandapamStage({ mode, framing = 'compact', className = '
       {supportsWebGL ? (
         <SceneBoundary>
           <Suspense fallback={<Still />}>
-            <MandapamScene mode={mode} tier={tier} reducedMotion={prefersReducedMotion} framing={framing} />
+            <MandapamScene mode={mode} tier={tier} reducedMotion={prefersReducedMotion} framing={framing} view={view} />
           </Suspense>
         </SceneBoundary>
       ) : (
