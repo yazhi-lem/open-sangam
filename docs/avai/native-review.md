@@ -17,7 +17,7 @@ find. Code cannot sign any of them.
 | முப்பொருள் values + sutra citations — 53 `source_reviewed: false` | `data/knowledge/conventions.json`, [`mupporul-review-packet.md`](mupporul-review-packet.md) | `source_reviewed` | #155 (closed; review outstanding) | PREETHI2107 |
 | mullaippattu edition — 4 records differ | `data/texts/mullaippattu/` plus a written ruling in [`../data/pipeline-scripts.md`](../data/pipeline-scripts.md) | the ruling itself | #187 | PREETHI2107 |
 | Model answers — 100-answer citation sample | not a file: the review table lives on the issue | cited-answer rate per answer | #200 | valav-lem |
-| Reference resolution — 70 case-marked work names, 5 locator cases, line units (`வரி`/`அடி`/`line`), ordinals, the collection-total rule, 2 tool error strings (`agents/avai/tools/corpus.py`: `பாடல் எண் தவறானது`, `பாடலைக் கண்டுபிடிக்க முடியவில்லை`) | [`avai-p1-tamil-reference-review.md`](avai-p1-tamil-reference-review.md) | per-row `Decision` + signature | #221 | parottaaah |
+| Reference resolution — 70 case-marked work names, 5 locator cases, line units (`வரி`/`அடி`/`line`), ordinals, the collection-total rule, the year/edition stems (`பதிப்ப-`/`ஆண்ட-`/`edition`/`year`), 2 tool error strings (`agents/avai/tools/corpus.py`: `பாடல் எண் தவறானது`, `பாடலைக் கண்டுபிடிக்க முடியவில்லை`) | [`avai-p1-tamil-reference-review.md`](avai-p1-tamil-reference-review.md) | per-row `Decision` + signature | #221 | parottaaah |
 
 ## What the gates do today
 

@@ -4,8 +4,8 @@ Status: provisional — **unsigned**, indexed in [`native-review.md`](native-rev
 Expires: 2027-03-31
 Owner: open-sangam maintainers
 Reviewer: (unfilled)
-Scope: the Tamil spellings AVAI P1 resolves for `<work> <number>` queries — line units, ordinal markers, line-unit case endings, and case-marked work-name spellings.
-Verified: 2026-12-13 against commit `00cd00d1` (PR #221) and `agents/avai/poem_names.py` at that commit
+Scope: the Tamil spellings AVAI P1 resolves for `<work> <number>` queries — line units, ordinal markers, line-unit case endings, case-marked work-name spellings, and the year/edition nouns that stop a date being read as a locator.
+Verified: 2026-12-15 against commit `a54b54e0` (PR #221) and `agents/avai/poem_names.py` at that commit
 
 ## What this file is for
 
@@ -51,11 +51,12 @@ stored locator. For the 13 section-numbered works the number was read as a secti
 the last section, became an id no file carries. `பதிற்றுப்பத்து`, whose numbering starts at 11, is
 the clearest case: `பதிற்றுப்பத்து 1` rebuilt `pathitrupathu_1`, which matches no record.
 
-Rules live in `agents/avai/poem_names.py` at `00cd00d1`: the five locator cases at `:176`
-(யில், யின், யை, யால், க்கு), the 20 written-out spellings at `:186`, the generated gliding forms at
-`:178`, `_REFERENCE_FILLERS` at `:400`, `_COLLECTION_TOTAL_STEMS` at `:445`, `_LINE_UNIT_TOKENS` at
-`:464` (வரி, அடி, line), `_LINE_ORDINALS` at `:469`, `_LINE_UNIT_CASE_ENDINGS` at `:531`,
-`_names_a_line` at `:534`, `resolve_reference` at `:585`.
+Rules live in `agents/avai/poem_names.py` at `a54b54e0`: the five locator cases at `:175`
+(யில், யின், யை, யால், க்கு in `_GLIDING_CASE_ENDINGS`), the 20 written-out spellings at `:185`
+(`_CONSONANT_FINAL_CASE_ALIASES`), the generated gliding forms at `:177` (`_GENERATED_CASE_ALIASES`),
+`_REFERENCE_FILLERS` at `:407`, `_COLLECTION_TOTAL_STEMS` at `:452`, `_LINE_UNIT_TOKENS` at `:471`
+(வரி, அடி, line), `_LINE_ORDINALS` at `:476`, `_EDITION_YEAR_STEMS` at `:548`, `_is_edition_year` at
+`:556`, `_LINE_UNIT_CASE_ENDINGS` at `:592`, `_names_a_line` at `:595`, `resolve_reference` at `:646`.
 
 ## The rule (verified behaviour)
 
@@ -333,6 +334,35 @@ This is the work-name counterpart of S-1/S-2, which ask the same about a line un
 | Decision | Comment |
 |---|---|
 | | |
+
+---
+
+## Item 8 — Year and edition nouns (added in round 2)
+
+`நற்றிணை 2019 பதிப்பு` resolved as **verse 2019** of நற்றிணை, which does not exist, and the
+"empty rather than a different poem" rule then emptied the tool. A number followed by a year/edition
+noun now contributes no reference at all, so the ask falls through to ordinary retrieval.
+
+The vocabulary is `_EDITION_YEAR_STEMS` (`poem_names.py:548`), matched as **stems** because Tamil
+infects the noun, and the ordinal between the number and the noun is skipped the same way the line-unit
+rule skips it:
+
+| Row | Phrase | Code says | Decision | Comment |
+|---|---|---|---|---|
+| Y-1 | `நற்றிணை 2019 பதிப்பு` (பதிப்பு / பதிப்புகள் / பதிப்பின் / பதிப்பாக) | no reference — a date, not a locator | | |
+| Y-2 | `நற்றிணை 2019-ஆம் ஆண்டு` (ஆண்டு / ஆண்டில் / ஆண்டின்) | no reference — the ordinal is skipped | | |
+| Y-3 | `நற்றிணை 2019 ஆம் ஆண்டு` · `2019ஆம் ஆண்டு` | no reference | | |
+| Y-4 | `2019 edition` · `2019 editions` · `2019 year` | no reference | | |
+| Y-5 | `நற்றிணை 2019-ஆம் ஆண்டுப் பதிப்பு` | no reference — stem matches both nouns | | |
+| Y-6 | `நற்றிணை 2019` (bare number, no year noun) | **still resolves as verse 2019** — stated limitation, because a resolver without context cannot tell a year from a locator | | |
+| Y-7 | `குறுந்தொகை 100-ஆம் பாடல்` · `குறுந்தொகை 5-ஆம் வரி` | unchanged — the ordinal skip does not touch a verse or line locator | | |
+
+Two questions for the reviewer:
+
+- Are these four stems the right ones for this product ("பதிப்பு", "ஆண்டு", "edition", "year"), or is
+  something missing that a Tamil reader would write for "published in…"?
+- Y-6 is a deliberate limitation rather than a decision. If a bare year should be refused too, it needs
+  a context rule this packet does not propose.
 
 ---
 
