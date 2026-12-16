@@ -116,7 +116,11 @@ class AsyncRateLimiter:
             try:
                 await self._redis.aclose()
             except Exception:
-                pass
+                logger.warning(
+                    "rate limiter: redis close failed; the connection is dropped "
+                    "without a clean shutdown",
+                    exc_info=True,
+                )
 
 
 def describe(limiter: AsyncRateLimiter | None = None) -> dict[str, Any]:
