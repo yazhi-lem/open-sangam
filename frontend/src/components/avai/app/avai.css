@@ -852,3 +852,238 @@ textarea.av-field {
   font-size: 0.68rem;
   color: var(--av-muted);
 }
+
+/* ---- அகம் | புறம் and the அவை மண்டபம் ---------------------------------- */
+/*
+ * அகம் is the dark room, புறம் the light one (data/avaiMode.js): the header
+ * switch writes the theme, so the tokens above already follow the room. The
+ * stage is the only place with depth; everything around it stays flat.
+ */
+
+.av-mode-switch {
+  display: inline-flex;
+  padding: 0.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--av-line);
+  background: var(--av-sunk);
+}
+
+.av-mode-btn {
+  min-height: 2rem;
+  min-width: 2.9rem;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--av-muted);
+  cursor: pointer;
+}
+
+.av-mode-btn[aria-pressed='true'] {
+  background: var(--av-accent);
+  color: var(--av-on-accent);
+}
+
+.av-scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--av-ground);
+  color: var(--av-accent);
+}
+
+.av-scene canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+.av-scene-still {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.av-hero {
+  margin: -1rem -0.8rem 1.2rem;
+  border-bottom: 1px solid var(--av-line);
+}
+
+.av-hero .av-scene {
+  height: 15rem;
+}
+
+.av-hero-text {
+  padding: 0.2rem 0.8rem 1rem;
+}
+
+.av-hero-kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--av-muted);
+}
+
+.av-hero-room {
+  margin: 0.1rem 0 0;
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--av-accent);
+}
+
+.av-hero-traits {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  color: var(--av-muted);
+}
+
+.av-hero-lead {
+  margin: 0 0 0.7rem;
+}
+
+.av-chip[data-kind='enter'] {
+  border-color: var(--av-accent);
+  color: var(--av-accent);
+}
+
+/* The full-screen மண்டப நிலை. */
+
+.av-mandapam {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.av-mandapam-scene {
+  flex: 1 0 22rem;
+}
+
+.av-mandapam-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  pointer-events: none;
+}
+
+.av-mandapam-top > * {
+  pointer-events: auto;
+}
+
+.av-mandapam-title {
+  margin: 0;
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.av-mandapam-motto {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--av-accent);
+}
+
+.av-mandapam-panel {
+  flex: none;
+  width: 100%;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 0.6rem 0.8rem 1.2rem;
+}
+
+.av-mandapam-courtyard {
+  margin: 0 0 0.7rem;
+}
+
+.av-room-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.av-room-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--av-radius);
+  border: 1px solid var(--av-line);
+  background: var(--av-raised);
+  text-align: left;
+  cursor: pointer;
+}
+
+.av-room-card[aria-pressed='true'] {
+  border-color: var(--av-accent);
+  background: var(--av-accent-soft);
+}
+
+.av-room-card-name {
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.av-room-card-traits {
+  font-size: 0.62rem;
+  color: var(--av-muted);
+}
+
+.av-mandapam-lead {
+  margin: 0 0 0.8rem;
+}
+
+.av-mandapam-hint {
+  margin: 0.8rem 0 0;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .av-hero .av-scene {
+    height: 20rem;
+  }
+
+  .av-mandapam {
+    flex-direction: row;
+    overflow: hidden;
+  }
+
+  .av-mandapam-scene {
+    flex: 1 1 auto;
+  }
+
+  .av-mandapam-panel {
+    flex: 0 0 24rem;
+    align-self: center;
+    margin: 0;
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .av-mode-btn {
+    min-width: 0;
+    padding: 0 0.5rem;
+  }
+
+  .av-header .av-status span:last-child {
+    max-width: 7.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

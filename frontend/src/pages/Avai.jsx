@@ -7,6 +7,8 @@
  *   /avai/ask[/:poetId]      கேள் — one poet, POST /avai/ask
  *   /avai/discuss            அவை — convene the council, POST /avai/discuss
  *   /avai/records[/:id]      பதிவுகள் — journal + GET /avai/records/{id}
+ *   /avai/mandapam           மண்டப நிலை — the அவை மண்டபம் in 3D, full screen
+ * The header's அகம் | புறம் switch is the theme: அகம் dark, புறம் light.
  * `/avai/<poetId>` (the old per-poet URL) redirects to `/avai/ask/<poetId>`.
  *
  * First visit shows a three-step guide. The first visit to /avai/discuss plays
@@ -17,18 +19,19 @@
  */
 import { useCallback, useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { BookMarked, House, Library, MessageCircle, Moon, Sun, Users } from 'lucide-react'
+import { BookMarked, House, Library, MessageCircle, Users } from 'lucide-react'
 import '@fontsource/baloo-thambi-2/400.css'
 import '@fontsource/baloo-thambi-2/600.css'
 import '../components/avai/app/avai.css'
 import { fetchAvaiHealth } from '../services/avaiService'
 import { COPY, COUNCIL } from '../data/avaiCouncil'
 import { listEntries } from '../data/avaiJournal'
-import { useTheme } from '../hooks/useTheme'
 import { AvaiMark } from '../components/avai/app/parts'
 import Onboarding from '../components/avai/app/Onboarding'
 import AvaiIntro from '../components/avai/app/AvaiIntro'
 import HomeView from '../components/avai/app/HomeView'
+import MandapamView from '../components/avai/app/MandapamView'
+import ModeSwitch from '../components/avai/app/ModeSwitch'
 import AskView from '../components/avai/app/AskView'
 import DiscussView from '../components/avai/app/Discussion'
 import { RecordDetail, RecordsList } from '../components/avai/app/Records'
@@ -95,8 +98,6 @@ function StatusPill() {
 }
 
 function Header() {
-  const { isDark, toggleTheme } = useTheme()
-  const themeLabel = isDark ? COPY.theme.light : COPY.theme.dark
   return (
     <header className="av-header" lang="ta">
       <Link to="/avai" className="av-brand" aria-label={COPY.appName}>
@@ -107,9 +108,7 @@ function Header() {
         </span>
       </Link>
       <span className="av-header-spacer" />
-      <button type="button" className="av-icon-btn" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
-        {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-      </button>
+      <ModeSwitch />
       <Link to="/" className="av-icon-btn" aria-label={COPY.home} title={COPY.home}>
         <Library size={18} aria-hidden="true" />
       </Link>
@@ -210,6 +209,7 @@ export default function Avai() {
               </div>
             }
           />
+          <Route path="mandapam" element={<MandapamView />} />
           <Route path=":legacyId" element={<LegacyPoet />} />
         </Routes>
       </div>

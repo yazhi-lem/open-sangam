@@ -1,17 +1,47 @@
 /**
- * HomeView — the அவை's front room. A greeting, the five poets as bubbles,
- * topics grouped by அகம் / புறம் / இயற்கை / இலக்கணம், and the latest records.
+ * HomeView — the அவை's front room. The அவை மண்டபம் on its podium, the room
+ * the reader is in (அகம் or புறம்), a greeting, the five poets as bubbles,
+ * topics grouped by அகம் / புறம் / இயற்கை / இலக்கணம் — opening on the room's
+ * own group — and the latest records.
  * Tapping a topic opens a small sheet: ask one poet, or convene the அவை.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { BookMarked, ChevronRight, MessageCircle, Play, Users } from 'lucide-react'
+import { BookMarked, ChevronRight, Maximize2, MessageCircle, Play, Users } from 'lucide-react'
 import { COPY, COUNCIL, COUNCIL_IDS, TOPIC_GROUPS } from '../../../data/avaiCouncil'
+import { topicGroupForMode } from '../../../data/avaiMode'
+import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
+import MandapamStage from './mandapam/MandapamStage'
 import { Emblem } from './parts'
 import RecordCard from './RecordCard'
 
 const T = COPY.homeView
+const M = COPY.mandapam
+
+/** The mandapam on its podium, with the room's name, traits and promise. */
+function MandapamHero({ mode }) {
+  const room = COPY.modes[mode]
+  return (
+    <section className="av-hero" data-mode={mode} aria-labelledby="av-hero-title">
+      <MandapamStage mode={mode} />
+      <div className="av-hero-text">
+        <p className="av-hero-kicker">
+          <span id="av-hero-title">{M.title}</span>
+          <span aria-hidden="true"> · </span>
+          <span>{M.motto}</span>
+        </p>
+        <p className="av-hero-room">{room.name}</p>
+        <p className="av-hero-traits">{room.traits}</p>
+        <p className="av-hero-lead">{room.lead}</p>
+        <Link to="/avai/mandapam" className="av-chip" data-kind="enter">
+          <Maximize2 size={16} aria-hidden="true" />
+          {M.enter}
+        </Link>
+      </div>
+    </section>
+  )
+}
 
 function TopicSheet({ topic, onClose }) {
   const navigate = useNavigate()
@@ -74,7 +104,11 @@ function TopicSheet({ topic, onClose }) {
 }
 
 export default function HomeView({ entries, onReplayGuide, onPlayIntro }) {
-  const [groupId, setGroupId] = useState(TOPIC_GROUPS[0].id)
+  const { mode } = useAvaiMode()
+  // A picked group holds until the reader changes room; then the room's own group leads.
+  const [picked, setPicked] = useState(null)
+  const groupId = picked && picked.mode === mode ? picked.id : topicGroupForMode(mode, TOPIC_GROUPS)
+  const setGroupId = (id) => setPicked({ mode, id })
   const [openTopic, setOpenTopic] = useState(null)
   const closeTopic = useCallback(() => setOpenTopic(null), [])
   const group = TOPIC_GROUPS.find((g) => g.id === groupId) || TOPIC_GROUPS[0]
@@ -82,6 +116,7 @@ export default function HomeView({ entries, onReplayGuide, onPlayIntro }) {
 
   return (
     <div className="av-column" lang="ta">
+      <MandapamHero mode={mode} />
       <h1 className="av-h1">{T.greeting}</h1>
       <p className="av-lead">{T.lead}</p>
 
