@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- palm-leaf strip -->
+    <path
+        android:fillColor="#F9F3E6"
+        android:pathData="M28,50 Q28,46 32,46 L76,46 Q80,46 80,50 L80,66 Q80,70 76,70 L32,70 Q28,70 28,66 Z" />
+    <!-- written lines -->
+    <path
+        android:strokeColor="#B5442A"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M36,54 L72,54 M36,58 L66,58 M36,62 L70,62" />
+    <!-- binding holes -->
+    <path
+        android:fillColor="#C28824"
+        android:pathData="M42,66 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M66,66 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+    <!-- lamp flame -->
+    <path
+        android:fillColor="#E6B86A"
+        android:pathData="M54,30 Q60,37 57,42 Q54,45 51,42 Q48,37 54,30 Z" />
+</vector>
