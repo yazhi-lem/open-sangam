@@ -10,7 +10,7 @@
  * Personas, prompts and backend workflows stay in `pulavars.js`; this file adds
  * only what the app shows: a short role, the emblem letter, and topics.
  */
-import { POEM_BY_ID } from './poems.js'
+import { POEM_TA_NAME } from './poemNames.js'
 
 /** The convener and the four who speak in a discussion (DiscussionPulavar in the API). */
 export const CONVENER_ID = 'nakkirar'
@@ -118,7 +118,7 @@ function splitVerseId(verseId) {
 export function verseLabel(verseId) {
   if (!verseId) return ''
   const { work, num } = splitVerseId(verseId)
-  const name = POEM_BY_ID[work]?.ta
+  const name = POEM_TA_NAME[work]
   if (!name) return String(verseId)
   return num ? `${name} ${num}` : name
 }
