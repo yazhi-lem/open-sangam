@@ -135,6 +135,41 @@ def test_non_object_graph_entries_are_skipped_not_indexed(monkeypatch, tmp_path)
     assert graph_mod.query_knowledge_graph(node_id="tinai:mullai")["node"]["type"] == "tinai"
 
 
+def test_graph_entries_missing_a_key_are_no_match_not_a_key_error(monkeypatch, tmp_path):
+    """#217 review: an object without id/source/target must not raise KeyError.
+
+    ``graph_state`` calls such a file available — both fields are lists of
+    objects — so the readers must read a missing key the same way they read a
+    missing node: no match, not a per-request crash.
+    """
+    from avai.tools import graph as graph_mod
+
+    written = tmp_path / "graph.json"
+    written.write_text(
+        json.dumps(
+            {
+                "nodes": [{"name": "no-id"}, {"id": "tinai:kurinji"}],
+                "edges": [{"rel": "HAS_TINAI"}, {"source": "poem:x", "rel": "HAS_TINAI"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(graph_mod, "GRAPH_FILE", written)
+
+    assert graph_mod.query_knowledge_graph(node_id="poem:kurunthokai") == {
+        "node": None,
+        "edges": [],
+    }
+    assert graph_mod.query_knowledge_graph(node_id="tinai:kurinji")["node"] == {
+        "id": "tinai:kurinji"
+    }
+    assert graph_mod.query_knowledge_graph(node_type="tinai")["nodes"] == []
+    assert graph_mod.query_knowledge_graph(edge_type="HAS_TINAI")["edges"] == [
+        {"rel": "HAS_TINAI"},
+        {"source": "poem:x", "rel": "HAS_TINAI"},
+    ]
+
+
 def test_a_missing_graph_is_reported_and_logged(monkeypatch, tmp_path, caplog):
     """A missing graph is a deployment fault, not a crash at import (#150, #194)."""
     from avai.tools import graph as graph_mod

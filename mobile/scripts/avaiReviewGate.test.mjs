@@ -99,6 +99,15 @@ test('a reviewer must be a person’s name, not any non-placeholder text', () =>
     'bot',
     'AI',
     'reviewer: TBD',
+    // Trailing punctuation cannot launder a placeholder into a name, and bare
+    // "unfilled" is the same admission as "(unfilled)".
+    'TBD.',
+    'pending.',
+    'todo.',
+    'unfilled',
+    'anonymous.',
+    // Combining marks with no letter are not a name.
+    '்்',
   ]) {
     const config = resolveBuildConfig(review({ reviewer, signed: '2026-12-20' }))
     assert.equal(config.avaiEnabled, false, `"${reviewer}" is not a named reviewer`)

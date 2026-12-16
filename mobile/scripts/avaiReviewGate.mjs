@@ -29,15 +29,20 @@ export const REVIEW_DOC = new URL('../../docs/avai/TAMIL_REVIEW.md', import.meta
 const OFFLINE_URL = 'https://avai-api.invalid'
 
 // The worksheet's own placeholders. A reviewer who leaves one of these in place
-// has not signed anything, and "TBD" is not a name.
-const PLACEHOLDER = /^(?:|\(unfilled\)|_unfilled_|todo|tbd|pending|n\/a|—|-+)$/i
+// has not signed anything, and "TBD" is not a name. Bare ``unfilled`` is here
+// too: it is the same admission as ``(unfilled)``.
+const PLACEHOLDER = /^(?:|\(unfilled\)|_unfilled_|unfilled|todo|tbd|pending|n\/a|—|-+)$/i
 
-// A reviewer is a person, so the field must read as a name: letters (Latin or
-// Tamil, with their combining marks) plus the punctuation a name can carry. A
-// single letter, digits, punctuation alone or a word that names nobody is not a
-// sign-off.
-const NAME_SHAPE = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u
+// A reviewer is a person, so the field must read as a name: it starts with a
+// letter (Latin or Tamil), then letters, combining marks and the punctuation a
+// name can carry. A single letter, digits, punctuation alone, combining marks
+// with no letter or a word that names nobody is not a sign-off.
+const NAME_SHAPE = /^\p{L}[\p{L}\p{M} .'’-]*$/u
 const NAMES_NOBODY = /^(?:anonymous|unknown|someone|somebody|anyone|nobody|guest|admin|system|bot|ai)$/i
+
+// Punctuation a placeholder can wear (``TBD.``, ``pending.``). Stripped before
+// the placeholder check only: a real name can end in an initial's full stop.
+const TRAILING_PUNCTUATION = /[.\-–—'’]+$/u
 
 // An audit date, validated as one: the textual shape is pinned before the
 // calendar check, so `20261220`, `2026-1-1`, a locale format and a timestamp all
@@ -64,9 +69,11 @@ export function isRealIsoDate(value) {
 /** True when ``value`` names a person: at least two letters, name characters only. */
 export function isNamedReviewer(value) {
   const name = typeof value === 'string' ? value.trim() : ''
-  if (PLACEHOLDER.test(name) || NAMES_NOBODY.test(name)) return false
+  const bare = name.replace(TRAILING_PUNCTUATION, '').trim()
+  if (PLACEHOLDER.test(bare) || NAMES_NOBODY.test(bare)) return false
   if (!NAME_SHAPE.test(name)) return false
-  return name.replace(/[^\p{L}\p{M}]/gu, '').length >= 2
+  // Count letters only: combining marks with no letter ("்்") are not a name.
+  return name.replace(/[^\p{L}]/gu, '').length >= 2
 }
 
 /**

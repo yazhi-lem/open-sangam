@@ -100,7 +100,8 @@ def graph_lists(payload: Optional[dict] = None) -> tuple[list[dict], list[dict]]
     a graph: :func:`graph_state` reports it ``available: false``. Every reader
     still has to index the payload, so the type is checked once here instead of
     raising ``TypeError``/``AttributeError`` on each request (#230). Entries that
-    are not objects are skipped, not indexed: a reader looks up ``node["id"]``.
+    are not objects are skipped, not indexed: a reader looks up ``node["id"]``
+    with ``.get``, so an object missing a key reads as no match, not a crash.
     """
     if payload is None:
         payload = static_graph()
@@ -148,8 +149,13 @@ def query_knowledge_graph(
     nodes, edges = _merged_nodes_edges()
 
     if node_id:
-        node = next((n for n in nodes if n["id"] == node_id), None)
-        node_edges = [e for e in edges if e["source"] == node_id or e["target"] == node_id]
+        # ``.get`` like the node_type/edge_type branch below: a dict entry that is
+        # missing ``id``/``source``/``target`` is a graph with no match for this
+        # query, not a ``KeyError`` on every request (#217 edge case, #230).
+        node = next((n for n in nodes if n.get("id") == node_id), None)
+        node_edges = [
+            e for e in edges if e.get("source") == node_id or e.get("target") == node_id
+        ]
         return {"node": node, "edges": node_edges}
 
     if node_type or edge_type:
