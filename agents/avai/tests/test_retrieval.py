@@ -7,6 +7,7 @@ import socket
 
 import pytest
 
+from avai.poem_names import TAMIL_WORK_ALIASES
 from avai.tools.retrieval import BM25Index, graphemes, retrieve_passages, tokenize
 
 
@@ -118,3 +119,386 @@ def test_retrieve_passages_builds_an_adk_function_declaration() -> None:
     for variant in (GoogleLLMVariant.GEMINI_API, GoogleLLMVariant.VERTEX_AI):
         decl = afc.build_function_declaration(func=retrieve_passages, variant=variant)
         assert decl.name == "retrieve_passages"
+
+
+# --------------------------------------------------------------------------- #
+# Exact poem/verse references must target that verse, not BM25 neighbours.
+# --------------------------------------------------------------------------- #
+
+_NAMED_VERSES = [
+    ("குறுந்தொகை 100-ஆம் பாடல்", "kurunthokai_100"),
+    ("நற்றிணை 1-ஆம் பாடல்", "natrinai_001"),
+    ("புறநானூறு 1-ஆம் பாடலைப் பற்றி", "purananooru_001"),
+    ("ஐங்குறுநூறு 129-ஆம் பாடல்", "ainkurunooru_129"),
+    ("புறநானூறு 267-ஆம் பாடல்", "purananooru_267"),
+    ("purananooru_001", "purananooru_001"),
+    # an idiomatic Tamil case-marked work name
+    ("குறுந்தொகையில் 100-ஆம் பாடல்", "kurunthokai_100"),
+    ("புறநானூற்றில் 1-ஆம் பாடல்", "purananooru_001"),
+]
+
+
+@pytest.mark.parametrize(("query", "verse_id"), _NAMED_VERSES)
+def test_a_named_verse_is_returned_first(query, verse_id):
+    results = retrieve_passages(query, limit=8)
+    assert results, query
+    assert results[0]["verse_id"] == verse_id
+    assert results[0]["exact_match"] is True
+    assert results[0]["score"] > 0
+    assert results[0]["source_id"].startswith(verse_id + ":")
+
+
+def test_named_verse_results_stay_on_that_verse():
+    results = retrieve_passages("குறுந்தொகை 100-ஆம் பாடல்", limit=8)
+    exact = [r for r in results if r["exact_match"]]
+    assert exact
+    assert {r["verse_id"] for r in exact} == {"kurunthokai_100"}
+
+
+def test_conflicting_poem_filter_returns_nothing():
+    assert retrieve_passages("புறநானூறு 1", poem="kurunthokai") == []
+
+
+def test_a_nonexistent_verse_number_returns_nothing():
+    """A verse-numbered work has a canonical index: an absent verse is absent."""
+    assert retrieve_passages("புறநானூறு 9999") == []
+
+
+def test_named_verse_respects_limit_and_provenance():
+    results = retrieve_passages("குறுந்தொகை 100", limit=3)
+    assert len(results) == 3
+    assert all(r["source_id"].startswith("kurunthokai_100:") for r in results)
+    assert all(r["score"] > 0 for r in results)
+
+
+def test_exact_reference_with_limit_one():
+    results = retrieve_passages("குறுந்தொகை 100", limit=1)
+    assert [r["source_id"] for r in results] == ["kurunthokai_100:1"]
+    assert results[0]["exact_match"] is True
+
+
+def test_exact_reference_with_limit_two_reserves_the_commentary():
+    """limit=2 must keep one source line *and* the urai that explains it."""
+    results = retrieve_passages("புறநானூறு 1", limit=2)
+    assert [r["source_id"] for r in results] == [
+        "purananooru_001:1",
+        "purananooru_001:urai",
+    ]
+    assert all(r["exact_match"] is True for r in results)
+
+
+def test_exact_reference_ordering_is_fixed():
+    """purananooru_001 has 13 source lines then its urai.
+
+    With limit=8 the last slot is reserved for the commentary, so the first
+    seven lines are followed by the urai — a fixed order, not merely a stable
+    one within one process.
+    """
+    results = retrieve_passages("புறநானூறு 1", limit=8)
+    assert [r["source_id"] for r in results] == [
+        *(f"purananooru_001:{line}" for line in range(1, 8)),
+        "purananooru_001:urai",
+    ]
+
+
+def test_no_reference_query_keeps_the_bm25_path():
+    results = retrieve_passages("அருவி", limit=5)
+    assert results
+    assert all(r["exact_match"] is False for r in results)
+
+
+# --------------------------------------------------------------------------- #
+# Nine works store record ids with the hyphen removed: the exact branch must
+# resolve (work_id, number) through the corpus, never rebuild the id string.
+# --------------------------------------------------------------------------- #
+
+
+def test_hyphen_stripped_work_ids_target_the_actual_record(
+    hyphen_stripped_works, work_locators
+):
+    from avai.tools.corpus import get_verse_by_number
+
+    assert hyphen_stripped_works, "the corpus is expected to have some"
+    for work in hyphen_stripped_works:
+        numbers = work_locators[work]
+        for number in (numbers[0], numbers[len(numbers) // 2], numbers[-1]):
+            actual = get_verse_by_number(work, number)["id"]
+            results = retrieve_passages(f"{work.replace('-', ' ')} {number}", limit=3)
+            assert results, (work, number)
+            assert results[0]["verse_id"] == actual
+            assert results[0]["exact_match"] is True
+            assert results[0]["source_id"].startswith(actual + ":")
+
+
+# --------------------------------------------------------------------------- #
+# Section- and line-numbered works: 13 of the 39 store no verse number, so the
+# number is read as a section, or as a line inside a section.
+# --------------------------------------------------------------------------- #
+
+
+def test_a_section_numbered_work_is_retrieved_by_section():
+    results = retrieve_passages("மதுரைக்காஞ்சி 5", limit=3)
+    assert results[0]["verse_id"] == "maduraikanchi_005"
+    assert results[0]["exact_match"] is True
+    assert results[0]["source_id"].startswith("maduraikanchi_005:")
+
+
+def test_a_line_reference_is_retrieved_by_the_record_that_contains_it():
+    # Maduraikkanchi has 63 sections; line 100 falls inside section 9.
+    results = retrieve_passages("மதுரைக்காஞ்சி 100", limit=2)
+    assert results[0]["verse_id"] == "maduraikanchi_009"
+    assert results[0]["exact_match"] is True
+
+
+def test_an_unplaceable_locator_stays_inside_the_named_work():
+    """No section or line 9999 exists: BM25 answers, scoped to that one work."""
+    results = retrieve_passages("முல்லைப்பாட்டு 9999 மழை", limit=4)
+    assert results
+    assert {r["poem"] for r in results} == {"mullaippattu"}
+    assert all(r["exact_match"] is False for r in results)
+
+
+def test_an_empty_poem_filter_is_no_filter():
+    results = retrieve_passages("குறுந்தொகை 100", poem="", limit=2)
+    assert results[0]["verse_id"] == "kurunthokai_100"
+    assert [r["source_id"] for r in retrieve_passages("அருவி", poem="", limit=3)] == [
+        r["source_id"] for r in retrieve_passages("அருவி", limit=3)
+    ]
+
+
+def test_an_exact_reference_reserves_a_slot_for_its_commentary():
+    results = retrieve_passages("புறநானூறு 1", limit=8)
+
+    assert len(results) == 8
+    assert any(
+        r["field"] == "urai" and r["verse_id"] == "purananooru_001" for r in results
+    )
+    assert all(r["exact_match"] is True for r in results)
+
+
+def test_limit_zero_returns_nothing():
+    assert retrieve_passages("குறுந்தொகை 100", limit=0) == []
+    assert retrieve_passages("அருவி", limit=0) == []
+
+# --------------------------------------------------------------------------- #
+# An explicit line reference, for all ten line-bearing works
+#
+# The number in "முல்லைப்பாட்டு 5-ஆம் வரி" is a *line*, and line 5 lives in a
+# different record from section 5 in every one of these works. Reading it as a
+# section returned a whole different verse with ``exact_match: True``.
+# --------------------------------------------------------------------------- #
+
+_LINE_BEARING_WORKS = (
+    "kurinjipattu",
+    "maduraikanchi",
+    "malaipadukadam",
+    "mullaippattu",
+    "nedunalvadai",
+    "pattinappalai",
+    "perumpanatrupadai",
+    "porunaratrupadai",
+    "sirupanatrupadai",
+    "thirumurugatrupadai",
+)
+
+_TAMIL_NAMES = {work: tamil for tamil, work in TAMIL_WORK_ALIASES}
+
+
+def test_the_line_bearing_works_are_the_ten_idylls(line_bearing_works):
+    assert line_bearing_works == _LINE_BEARING_WORKS
+
+
+@pytest.mark.parametrize("work", _LINE_BEARING_WORKS)
+def test_a_tamil_line_reference_returns_the_line_record(work, record_covering_line):
+    line_five = record_covering_line(work, 5)
+    results = retrieve_passages(f"{_TAMIL_NAMES[work]} 5-ஆம் வரி", limit=3)
+    assert results, work
+    assert results[0]["verse_id"] == line_five["id"]
+    assert results[0]["exact_match"] is True
+    assert results[0]["source_id"].startswith(line_five["id"] + ":")
+
+
+@pytest.mark.parametrize("work", _LINE_BEARING_WORKS)
+def test_an_english_line_reference_returns_the_line_record(work, record_covering_line):
+    line_five = record_covering_line(work, 5)
+    for query in (f"{work} 5th line", f"{work} line 5"):
+        results = retrieve_passages(query, limit=3)
+        assert results, query
+        assert results[0]["verse_id"] == line_five["id"], query
+        assert results[0]["exact_match"] is True, query
+
+
+@pytest.mark.parametrize("work", _LINE_BEARING_WORKS)
+def test_an_unplaceable_line_never_becomes_an_exact_match(work):
+    """No line 9999: BM25 answers, scoped to the work, never exact."""
+    results = retrieve_passages(f"{work} 9999th line மழை", limit=4)
+    assert results, work
+    assert {r["poem"] for r in results} == {work}
+    assert all(r["exact_match"] is False for r in results)
+
+
+def test_a_line_reference_and_a_bare_number_reach_different_records():
+    section = retrieve_passages("மதுரைக்காஞ்சி 5", limit=1)[0]
+    line = retrieve_passages("மதுரைக்காஞ்சி 5-ஆம் வரி", limit=1)[0]
+    assert (section["verse_id"], section["exact_match"]) == ("maduraikanchi_005", True)
+    assert (line["verse_id"], line["exact_match"]) == ("maduraikanchi_001", True)
+
+
+def test_a_line_unit_on_a_verse_numbered_work_is_refused():
+    """Kuṟuntokai keeps no line range, so there is nothing to pin as exact."""
+    results = retrieve_passages("குறுந்தொகை 100-ஆம் வரி", limit=2)
+    assert all(r["exact_match"] is False for r in results)
+    assert all(r["poem"] == "kurunthokai" for r in results)
+
+
+# --------------------------------------------------------------------------- #
+# Surrounding punctuation must not block the exact branch
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "(குறுந்தொகை 100)",
+        '"குறுந்தொகை 100"',
+        "‘குறுந்தொகை 100’",
+        "  குறுந்தொகை 100  ",
+        "குறுந்தொகை 100.",
+    ],
+)
+def test_a_quoted_or_bracketed_reference_still_returns_the_verse(query):
+    results = retrieve_passages(query, limit=2)
+    assert results, query
+    assert results[0]["verse_id"] == "kurunthokai_100"
+    assert results[0]["exact_match"] is True
+    assert all(r["verse_id"] == "kurunthokai_100" for r in results if r["exact_match"])
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "குறுந்தொகை 1,000 பாடல்கள்",
+        "குறுந்தொகை 2,000 poems",
+        "புறநானூறு 400 பாடல்கள்",
+    ],
+)
+def test_a_collection_total_is_never_pinned_as_a_verse(query):
+    assert all(r["exact_match"] is False for r in retrieve_passages(query, limit=4))
+
+
+# --------------------------------------------------------------------------- #
+# F-A1/F-A2/F-A3 at the passage surface
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    ("query", "expected", "section"),
+    [
+        ("Maduraikanchi 5th Line", "maduraikanchi_001", "maduraikanchi_005"),
+        ("MaDuRaIkAnChI 5Th LiNe", "maduraikanchi_001", "maduraikanchi_005"),
+        ("Mullaippattu 5TH LINE", "mullaippattu_01", "mullaippattu_05"),
+        ("KURINJIPATTU LINE 5", "kurinjipattu_01", "kurinjipattu_05"),
+    ],
+)
+def test_a_capitalised_line_unit_is_retrieved_as_a_line(query, expected, section):
+    results = retrieve_passages(query, limit=3)
+    assert results, query
+    assert results[0]["verse_id"] == expected
+    assert results[0]["exact_match"] is True
+    assert results[0]["source_id"].startswith(expected + ":")
+    # Never the section that shares this work's number (per case, not one constant).
+    assert results[0]["verse_id"] != section
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "Maduraikanchi 5 LINES",
+        "Maduraikanchi 5 Lines",
+        "புறநானூறு 400 POEMS",
+        "புறநானூறு 400 Poems",
+        "குறுந்தொகை 1,00,000 பாடல்கள்",
+        "குறுந்தொகை 1,00,000 poems",
+        "புறநானூறு 4,00 பாடல்கள்",
+        "மதுரைக்காஞ்சி 5 வரியான பாடல்",
+        "மதுரைக்காஞ்சி 5 அடியான செய்யுள்",
+    ],
+)
+def test_a_count_or_unreadable_line_is_never_an_exact_passage(query):
+    assert all(r["exact_match"] is False for r in retrieve_passages(query, limit=4))
+
+
+def test_a_refused_line_ending_is_not_the_section():
+    assert retrieve_passages("மதுரைக்காஞ்சி 5", limit=1)[0]["verse_id"] == (
+        "maduraikanchi_005"
+    )
+    refused = retrieve_passages("மதுரைக்காஞ்சி 5 வரியான பாடல்", limit=4)
+    assert all(r["exact_match"] is False for r in refused)
+    # Not merely un-flagged: the section record must not be served at all.
+    assert "maduraikanchi_005" not in {r["verse_id"] for r in refused}
+
+
+# --------------------------------------------------------------------------- #
+# Wrapper punctuation between the number and its unit/total (passage surface)
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    ("query", "expected", "section"),
+    [
+        ("மதுரைக்காஞ்சி 5» வரி", "maduraikanchi_001", "maduraikanchi_005"),
+        ("மதுரைக்காஞ்சி 5‹ அடி", "maduraikanchi_001", "maduraikanchi_005"),
+        ("Maduraikanchi 5» line", "maduraikanchi_001", "maduraikanchi_005"),
+        ("Maduraikanchi 5> LINE", "maduraikanchi_001", "maduraikanchi_005"),
+        ("Mullaippattu 5« Line", "mullaippattu_01", "mullaippattu_05"),
+    ],
+)
+def test_wrapper_punctuation_does_not_hide_a_line_unit(query, expected, section):
+    results = retrieve_passages(query, limit=2)
+    assert results, query
+    assert results[0]["verse_id"] == expected
+    assert results[0]["exact_match"] is True
+    assert results[0]["verse_id"] != section
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "புறநானூறு 400» பாடல்கள்",
+        "புறநானூறு 400> poems",
+        "புறநானூறு 400› POEMS",
+        "குறுந்தொகை 1,000« பாடல்கள்",
+    ],
+)
+def test_wrapper_punctuation_does_not_hide_a_collection_total(query):
+    results = retrieve_passages(query, limit=3)
+    assert all(r["exact_match"] is False for r in results)
+
+
+# --------------------------------------------------------------------------- #
+# Id-form references — a stored id names the record exactly
+# --------------------------------------------------------------------------- #
+def test_a_stored_id_is_an_exact_reference():
+    results = retrieve_passages("innanarpathu_005", limit=1)
+
+    assert [r["verse_id"] for r in results] == ["innanarpathu_005"]
+    assert results[0]["exact_match"] is True
+
+
+def test_a_stored_id_respects_the_poem_filter():
+    assert retrieve_passages("innanarpathu_005", poem="kurunthokai") == []
+
+
+def test_a_stored_id_plus_a_different_reference_offers_no_exact_match():
+    results = retrieve_passages("innanarpathu_005 and kurunthokai_100", limit=3)
+
+    assert results
+    assert not any(r["exact_match"] for r in results)
+
+
+def test_two_stored_ids_offer_no_exact_match():
+    results = retrieve_passages(
+        "innanarpathu_005 மற்றும் ainthinaiaimpathu_001", limit=3
+    )
+
+    assert not any(r["exact_match"] for r in results)
