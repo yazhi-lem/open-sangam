@@ -125,6 +125,13 @@ test('build-web.mjs asks the gate instead of hardcoding the flag', () => {
     /VITE_ENABLE_AVAI:\s*'true'/,
     'a hardcoded enabled flag is the hole #214 closes',
   )
+  // #215: the shell build mounts only the /avai entry — the reader, the 3D
+  // world and every poem chunk stay out of the APK.
+  assert.match(
+    source,
+    /AVAI_ONLY:\s*'1'/,
+    'build-web.mjs must build the Avai-only entry',
+  )
 })
 
 test('readSignOff reads the first top-level fields, not the checklist bullets', () => {
