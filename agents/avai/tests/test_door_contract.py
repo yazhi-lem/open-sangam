@@ -1057,3 +1057,122 @@ def test_an_assertion_evidence_verb_still_wins_inside_the_same_clause():
     assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுகிறது") == "mullai"
     assert _asserted_tinai_term("இப்பாடல் முல்லை திணை எனக் கூறுகிறது") == "mullai"
     assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக") == "mullai"
+
+
+# --------------------------------------------------------------------------- #
+# Review round 6 — the authorship guard is total over word order
+#
+# Round 2 fixed the blocker *example*: "…பாடியவர் <name>" (verb first). Tamil
+# states authorship the other way round just as often — "<name> பாடியது" is the
+# most natural form — and a copula can sit in the slot the verb-first regex
+# skipped: "…பாடியவர் என்பவர் <name> ஆவார்", "…பாடியவர் யாரெனில் <name>". All
+# four shipped as ``verified`` for ``purananooru_001`` (poet null). The unrecorded
+# guard is now a presence test over authorship wording, so word order cannot
+# decide it; name extraction stays only for the *contradiction* direction, where
+# the name itself is what gets compared.
+# --------------------------------------------------------------------------- #
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "இதை மதுரைக் கணக்காயனார் பாடியது",
+        "இதை மதுரைக் கணக்காயனார் பாடியுள்ளார்",
+        "இதைப் பாடியவர் என்பவர் மதுரைக் கணக்காயனார் ஆவார்",
+        "இதைப் பாடியவர் யாரெனில் மதுரைக் கணக்காயனார்",
+    ],
+)
+def test_a_name_first_or_copula_attribution_is_not_delivered(tail):
+    """The four phrasings the re-review reproduced, each with poem content, so
+    generic grounding cannot be what abstains: only the authorship guard can."""
+    text = f"{_PURA_CONTEXT}{tail} [purananooru_001]."
+    _asserted_abstention(_door(text, _QUERY_URAI).public_answer)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "இதை மதுரைக் கணக்காயனார் பாடியது",
+        "இதை மதுரைக் கணக்காயனார் பாடியுள்ளார்",
+        "இதைப் பாடியவர் என்பவர் மதுரைக் கணக்காயனார் ஆவார்",
+        "இதைப் பாடியவர் யாரெனில் மதுரைக் கணக்காயனார்",
+        # The verb-first form round 2 already pinned.
+        "இதைப் பாடியவர் மதுரைக் கணக்காயனார்",
+        # A question and an admission are not attributions, in any wording.
+        "இதைப் பாடியவர் யாரெனக் கூறுக",
+        "இதைப் பாடியவர் பெயர் தெரியவில்லை",
+        # A poem answer that names no one is untouched.
+        "இதில் சிவபெருமானின் தவக்கோலம் விவரிக்கப்படுகிறது",
+    ],
+)
+def test_the_unrecorded_poet_guard_reads_authorship_not_just_word_order(text):
+    from avai.citation_validator import _asserts_poet_attribution
+
+    expected = "யாரெனக் கூறுக" not in text and "தெரியவில்லை" not in text and "விவரிக்கப்படுகிறது" not in text
+    assert _asserts_poet_attribution(text) is expected
+
+
+def test_an_honest_admission_about_a_missing_poet_is_delivered():
+    """Review 2, P2: "the singer's name is not known" is the honest form of the
+    new right answer; an admission is not an attribution, so a claim that shares
+    content with the poem must ship.
+
+    Note: this already held at the reviewed head -- the claim the re-review
+    quoted failed *generic grounding* (it shared no content word with the
+    poem), not the authorship guard. The test pins the behaviour anyway, and the
+    presence rule keeps it true now that the guard reads authorship anywhere in
+    the clause rather than only after the verb.
+    """
+    text = f"{_PURA_CONTEXT}இப்பாடலைப் பாடியவர் பெயர் தெரியவில்லை [purananooru_001]."
+    public = _door(text, _QUERY_URAI).public_answer
+
+    assert public.is_abstained is False
+    assert [c.source_id for c in public.citations] == ["purananooru_001"]
+
+
+def test_a_name_first_contradiction_on_a_recorded_poet_record_is_pinned_as_open():
+    """Stated gap, not silent coverage: the contradiction guard still reads only
+    "…பாடியவர் <name>", so a name-first contradiction on a *recorded*-poet
+    record is delivered. Pinned here so a future fix has to flip this test."""
+    claim = (
+        "இப்பாடலில் அருவி, காந்தள், குளவி விவரிக்கப்படுகின்றன; "
+        "இதை மதுரைக் கணக்காயனார் பாடியது [kurunthokai_100]."
+    )
+    public = _door(claim, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer
+
+    assert public.is_abstained is False  # the known gap
+    assert [c.source_id for c in public.citations] == ["kurunthokai_100"]
+
+
+# --------------------------------------------------------------------------- #
+# Review round 6 — the tiṇai request vocabulary is imperative only
+#
+# Round 2's evidence list held singular forms only. "கூறுகின்றன" fell through to
+# the request lookahead, whose "கூறு" alternative matched inside the verb, so a
+# classification the corpus *contradicts* was delivered as ``verified``. The
+# request list is now imperative-only and the bare stem is gone; the evidence
+# vocabulary covers plural and past forms.
+# --------------------------------------------------------------------------- #
+@pytest.mark.parametrize(
+    "claim",
+    [
+        "குறுந்தொகை 100-ஆம் பாடல் முல்லை திணை கூறுகின்றன",
+        "குறுந்தொகை 100-ஆம் பாடல் முல்லை திணை கூறுகின்றார்",
+        "குறுந்தொகை 100-ஆம் பாடல் முல்லை திணை கூறினார்",
+    ],
+)
+def test_a_contradicted_classification_is_rejected_in_every_verb_form(claim):
+    """``kurunthokai_100`` records குறிஞ்சி, so a முல்லை classification of it is
+    a contradiction whichever finite verb form states it."""
+    _asserted_abstention(_door(f"{claim} [kurunthokai_100].", _QUERY_TINAI).public_answer)
+
+
+def test_the_bare_stem_is_no_longer_a_request_marker():
+    """The comment said "never the bare stem" while ``கூறு`` was still listed.
+
+    It now is a classification, which is the conservative direction: a request
+    phrased with the bare stem abstains instead of shipping.
+    """
+    from avai.citation_validator import _asserted_tinai_term
+
+    assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறு") == "mullai"
+    assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுக") is None
+    assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுங்கள்") is None

@@ -370,20 +370,32 @@ _UNRECORDED_TINAI_VALUES = frozenset({"", UNRECORDED_TINAI_SENTINEL})
 # not a silent edit. Until then this guard is akam-only, by construction.
 #
 # A match is a classification only when it is not a request *about* the concept
-# ("குறிஞ்சி திணை பற்றிக் கூறுக", "…திணையை விளக்குக"). Request markers are
-# inflected request forms, never the bare stem: the stem "கூறு" matched inside
-# "கூறுகிறது", which is an assertion, so word order alone decided the verdict.
-# The decision is made **locally** — in the words that follow the tiṇai phrase,
-# up to the end of that clause — because a global flag let an unrelated verb
-# elsewhere in the answer ("…மழை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக") turn a
-# request into a classification. Assertion evidence wins inside the same window
+# ("குறிஞ்சி திணை பற்றிக் கூறுக", "…திணையை விளக்குக"). The decision is made
+# **locally** — in the words that follow the tiṇai phrase, up to the end of that
+# clause — because a global flag let an unrelated verb elsewhere in the answer
+# ("…மழை கூறுகிறது; குறிஞ்சி திணை பற்றிக் கூறுக") turn a request into a
+# classification. Assertion evidence wins inside the same window
 # ("…திணை எனக் கூறுகிறது"), so word order still does not decide the verdict.
+#
+# The request vocabulary is **imperative only**, and the two imperative forms
+# that also sit inside finite verbs are anchored to the end of their word
+# (``கூறுக(?!Tamil letter)``, ``தருக(?!Tamil letter)``): the bare stem "கூறு" is
+# gone, because it matched inside "கூறுகிறது" — and inside "கூறுகின்றன", which
+# is how a *contradicted* classification ("…முல்லை திணை கூறுகின்றன" on a poem
+# the corpus records as குறிஞ்சி) escaped as a delivered answer. The trade is the
+# reviewed one: an assertion read as a request ships a false answer, a request
+# read as an assertion only abstains.
 _TINAI_REQUEST_MARKERS = (
-    r"(?:பற்றி|குறித்து|விளக்க|விவரி|சொல்|எழுத|தருக|கூறுக|கூறு)"
+    r"(?:பற்றி|குறித்து|விளக்க|விவரி|சொல்|எழுத|"
+    r"தருக(?![\u0B80-\u0BFF])|கூறுக(?![\u0B80-\u0BFF])|கூறுங்கள்)"
 )
+# Finite (asserting) forms. Enumerating the roots and their finite suffixes is
+# the point: the previous list held singular forms only, so the plural
+# "கூறுகின்றன" fell through to the request lookahead. Tamil judgement logic,
+# listed in docs/avai/avai-claims-tamil-review.md for native review.
 _TINAI_ASSERTION_EVIDENCE = (
-    r"(?:கூறுகிறது|கூறுகின்றது|கூறியது|கூறும்|குறிப்பிடுகிறது|குறிப்பிடுகின்றது|"
-    r"குறிப்பிடும்|விளக்குகிறது|விவரிக்கிறது|சொல்கிறது)"
+    r"(?:கூற|குறிப்பிட|விளக்க|விவரி|சொல|தருக|எழுத)[ு்கத்]*"
+    r"(?:கிற|கின்ற|ிய|ன|ின|ும்|ுவ|ப்பட்ட|த்த|ந்த|ப்ப|க்|த்)"
 )
 # A request marker suppresses the classification only where the phrase itself
 # hands over to it: the case suffix (at most three code points) and one space,
@@ -524,13 +536,48 @@ def _asserts_unrecorded_thinai(claim_text: str, verse: dict) -> bool:
 # and without it a fabricated name for a *recorded* poet still shipped as
 # ``verified`` — the guard's own failure mode, one record shape over.
 #
-# The vocabulary is deliberately small: an attribution verb followed by a name
-# that is neither a question word ("…பாடியவர் யார்?") nor a meta noun/
-# postposition ("…பாடிய பாடல்") nor a work name ("…பாடிய குறுந்தொகை"). Tamil
-# judgement rule, same class as the tiṇai vocabulary above; native review
+# Two questions are asked of a claim, and they need different machinery:
+#
+# * *Contradiction* (the record **does** name a poet) needs the name, so
+#   ``_asserted_poet_name`` reads it out of the verb-first shape
+#   ("…பாடியவர் <name>").
+# * *Unsupported* (the record names **no** poet) does not need the name at all:
+#   any authorship talk is unsupported, whatever the word order or copula.
+#   ``_asserts_poet_attribution`` is therefore a **presence** test — "<name>
+#   பாடியது" is the most natural Tamil way to state authorship and the
+#   verb-first regex missed it — with the three phrasings that are not
+#   attributions exempted: a question (யார்), a request (…பாடியவர் யாரெனக்
+#   கூறுக) and an admission (…பெயர் தெரியவில்லை).
+#
+# Name extraction stays narrow because a wrong extraction rejects a *correct*
+# answer (see ``_POET_NON_NAME_PREFIXES``). Name-first contradictions on
+# recorded-poet records are therefore a stated, pinned gap rather than silent
+# coverage — the guard would need name extraction in every word order to close
+# it, which is the machinery the review called fragile.
+#
+# Tamil judgement rule, same class as the tiṇai vocabulary above; native review
 # pending (the review asks for a named reviewer, not for more vocabulary).
 _POET_ATTRIBUTION_RE = re.compile(
     r"(?:பாடியவர்|பாடிய|ஆசிரியர்|புலவர்)\s+(?P<name>[^\s,;:!?()\[\]{}]+)"
+)
+# Authorship vocabulary for the presence test. "பாடிய" covers பாடியது /
+# பாடியவர் / பாடியுள்ளார்; the long forms are listed so a later narrowing of the
+# prefix cannot silently drop them.
+_AUTHORSHIP_VERB_RE = re.compile(r"(?:பாடிய|பாடினார்|பாடியுள்ளார்|ஆசிரியர்|புலவர்)")
+# "Not known" is the honest answer to "who wrote it", not an attribution.
+_POET_ABSENCE_RE = re.compile(
+    r"(?:தெரியவில்லை|அறியப்படவில்லை|தெரியாது|குறிப்பிடப்படவில்லை|பதிவாகவில்லை)"
+)
+# "யார்" asks who (with its case suffixes — யாரால், யாரை, யாருடைய). "யாரெனில்" /
+# "யாரென" ("if you ask who…") introduces a name, so the lookahead excludes the
+# vowel sign those forms start with: otherwise a copula would launder a
+# fabricated attribution as a question.
+_POET_QUESTION_RE = re.compile(r"யார்(?!\u0BC6)")
+# A request *about* the poet hands over to an imperative directly after the role
+# word: "…புலவர் பற்றிக் கூறுக", "…பாடியவர் யாரெனக் கூறுக".
+_POET_REQUEST_RE = re.compile(
+    r"(?:பாடியவர்|பாடிய|ஆசிரியர்|புலவர்)[^\s,;:!?]{0,3}\s*"
+    r"(?:பற்றி|குறித்து|விளக்க|விவரி|கூறுங்கள்|கூறுக(?![\u0B80-\u0BFF])|யாரெனக்)"
 )
 _POET_QUESTION_WORDS = ("யார", "எவர")
 # Tokens that can follow the verb without naming anyone. Tamil postpositions and
@@ -578,8 +625,26 @@ def _asserted_poet_name(text: str) -> str | None:
 
 
 def _asserts_poet_attribution(text: str) -> bool:
-    """True when the text names an author for the poem ("…பாடியவர் <name>")."""
-    return _asserted_poet_name(text) is not None
+    """True when the text asserts authorship, in any word order.
+
+    Used only for records whose ``poet`` is unrecorded, where *any* authorship
+    talk is unsupported: "…பாடியவர் <name>", "<name> பாடியது",
+    "…பாடியவர் என்பவர் <name> ஆவார்" and "…பாடியவர் யாரெனில் <name>" are one
+    claim. The exceptions are the three phrasings that are not attributions: a
+    question (யார்), a request ("…புலவர் பற்றிக் கூறுக") and an admission
+    ("…பெயர் தெரியவில்லை"). An answer about the poem that says nothing about
+    authorship is unaffected.
+    """
+    normalized = normalize_tamil_text(text or "")
+    if not _AUTHORSHIP_VERB_RE.search(normalized):
+        return False
+    if _POET_ABSENCE_RE.search(normalized):
+        return False
+    if _POET_QUESTION_RE.search(normalized):
+        return False
+    if _POET_REQUEST_RE.search(normalized):
+        return False
+    return True
 
 
 def _poet_stem(name: str) -> str:
