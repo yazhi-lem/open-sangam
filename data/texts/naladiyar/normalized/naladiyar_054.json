@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "துன்பம் பலநாள் உழந்தும் ஒருநாளை\nஇன்பமே காமுறுவர் ஏழையார் - இன்பம்\nஇடைதெரிந் தின்னாமை நோக்கி மனையாறு\nஅடைவொழிந்தார் ஆன்றமைந் தார்.",
-  "urai": null,
+  "urai": "அறிவுடையோர் பல நாள் துன்பத்தை அனுபவித்தாலும், ஒரு நாள் கிடைக்கும் இன்பத்தையே விரும்புகின்றனர். ஆனால், நிறைவான அறிவு பெற்ற பெரியவர்கள், இன்பத்தின் நடுவே உள்ள துன்பத்தை ஆராய்ந்து பார்த்து, இல்லற வாழ்க்கையைச் சேரும் வழியைக் கைவிட்டனர்.",
   "english": "Pleasure and pain. Though wretched men suffer afflictions many a day, yet one day's delight they eagerly desire. The men of calm and full wisdom, in pleasure's core see pain, and quit the pleasant household paths.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "துன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்புறுதல் என்பதிலிருந்து வந்தது",
+          "gloss": "துன்பம்"
         },
         {
           "form": "பலநாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல + நாள்",
+          "urichol": "தொகைநிலைத் தொடர்",
+          "etymology": "பல்மையான நாட்கள்",
+          "gloss": "பல நாட்கள்"
         },
         {
           "form": "உழந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழல்",
+          "urichol": "இடைச்சொல் / வினைஎச்சம்",
+          "etymology": "வருந்துதல்",
+          "gloss": "அனுபவித்தும் / வருந்தியும்"
         },
         {
           "form": "ஒருநாளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒரு + நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒரு நாள் காலம்",
+          "gloss": "ஒருநாளில் கிடைக்கும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இன்பமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்பம்",
+          "urichol": "பெயர்ச்சொல் (ஏகாரம் அசைநிலை)",
+          "etymology": "மகிழ்ச்சி",
+          "gloss": "இன்பத்தையே"
         },
         {
           "form": "காமுறுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காமுறு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "விரும்புதல்",
+          "gloss": "விரும்புவார்கள்"
         },
         {
           "form": "ஏழையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏழை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவு குறைந்தவர்",
+          "gloss": "அறிவுடையோர் அல்லாதார்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மகிழ்ச்சி",
+          "gloss": "இன்பம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இடைதெரிந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை + தெரி",
+          "urichol": "வினைச்சொல்",
+          "etymology": "நடுவே ஆராய்ந்து",
+          "gloss": "நடுவில் உள்ளதை ஆராய்ந்து"
         },
         {
           "form": "தின்னாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை + இன்மை",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "தீமை இல்லாத தன்மை (ஐயப்பாடு)",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "நோக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோக்கு",
+          "urichol": "வினைஎச்சம்",
+          "etymology": "பார்த்து / கருதி",
+          "gloss": "ஆராய்ந்து பார்த்து"
         },
         {
           "form": "மனையாறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனை + ஆறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல்லற வழி",
+          "gloss": "இல்லறத்தின் வழி"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "அடைவொழிந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடைவு + ஒழி",
+          "urichol": "வினைச்சொல்",
+          "etymology": "சேர்வதை நீக்கினர்",
+          "gloss": "சேர்வதை விட்டுவிலகினர்"
         },
         {
           "form": "ஆன்றமைந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆன்று + அமை",
+          "urichol": "வினைச்சொல்",
+          "etymology": "நிறைந்து அடங்கிய",
+          "gloss": "நிறைந்த அறிவுடைய"
         },
         {
           "form": "தார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தா",
+          "urichol": "வினைச்சொல் விகுதி",
+          "etymology": "பெற்றோர் / பெரியோர்",
+          "gloss": "பெரியவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "துறவு",
+      "category": "பண்பாடு",
+      "description": "இல்லற வாழ்க்கையின் இன்பங்களில் மறைந்துள்ள துன்பங்களை உணர்ந்து, துறவறத்தை மேற்கொள்வது உயர்ந்த நிலையாகப் பேசப்படுகிறது.",
+      "sourceVerse": "naladiyar_054",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:31.311938+00:00"
+  },
+  "yazhi_urai": "அறியாத மக்கள் பல நாள் கஷ்டப்பட்டாலும் ஒரு நாள் வரும் சந்தோஷத்தையே ரொம்ப விரும்புவாங்க. ஆனா, நல்ல அறிவுள்ள பெரியவங்க, அந்த இன்பத்துக்குள்ள இருக்கிற துன்பத்தைப் புரிஞ்சுகிட்டு குடும்ப வாழ்க்கையை விட்டு விலகிட்டாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:31.311938+00:00"
+  },
+  "transliteration": "tunbam palanōl ulandum orunāḷai\ninbamē kāmuruvar ēḻaiyār - inbam\nidaiderin din-nāmai nōkki manaiyāṟu\naḍaivoḻindār ānṟamain dār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:31.311938+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனவும், இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனவும் அழைக்கப்படுகிறது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:31.311938+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:31.311938+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:31.311938+00:00"
+  }
 }

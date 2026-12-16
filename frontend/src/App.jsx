@@ -4,6 +4,7 @@ import Navbar from './components/navigation/Navbar'
 import Footer from './components/navigation/Footer'
 import ScrollToTop from './components/navigation/ScrollToTop'
 import CommandPalette from './components/search/CommandPalette'
+import FloatingAvai from './components/avai/FloatingAvai'
 import BackgroundScene from './components/background/BackgroundScene'
 import Home from './pages/Home'
 import Scholars from './pages/Scholars'
@@ -61,6 +62,7 @@ function AppContent() {
           </Routes>
         </main>
         {!isAvaiPage && <Footer />}
+        {!isAvaiPage && <FloatingAvai />}
       </div>
     </div>
   )

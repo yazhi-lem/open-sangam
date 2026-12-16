@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நீருள் பிறந்து நிறம்பசிய தாயினும்\nஈரங் கிடையகத் தில்லாகும் - ஓரும்\nநிறைப்பெருஞ் செல்வத்து நின்றக் கடைத்தும்\nஅறைப்பெருங்கல் அன்னா ருடைத்து.",
-  "urai": null,
+  "urai": "நீர் நிலையில் பிறந்து பசுமையான நிறத்தைப் பெற்றிருந்தாலும், நெட்டிச் செடியின் உள் பகுதியில் ஈரப்பதம் சிறிதும் இருப்பதில்லை. அதைப் போல, நிறைந்த பெரிய செல்வத்தைப் பெற்றிருந்தாலும், சிலரின் உள்ளமானது பிளக்க முடியாத பெரிய கல்லைப் போன்ற வன்மையை உடையதாகவே இருக்கும். இது கயவர்களின் உள்ளம் செல்வத்தினால் மாறுபடுவதில்லை என்பதை உவமைப் படுத்திக் கூறுகிறது.",
   "english": "Wealth without heart. Though born in the water, and its hue appear green, the Netti's pith knows no moisture; so in the world are men of amplest wealth whose hearts are hard as stones upon the rocky mountain fell.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நீருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "நீர் + உள்",
+          "gloss": "நீருக்குள்"
         },
         {
           "form": "பிறந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிற",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பிற + த் + உ",
+          "gloss": "தோன்றி"
         },
         {
           "form": "நிறம்பசிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறம் + பசி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிறம் + பசிய",
+          "gloss": "பசுமையான நிறத்தை உடைய"
         },
         {
           "form": "தாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தாய் + இனிய + உம் / ஐயப்பாடு",
+          "gloss": "ஆனாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஈரங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஈரம்",
+          "gloss": "ஈரப்பதம்"
         },
         {
           "form": "கிடையகத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிடை + அகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கிடை + அகம்",
+          "gloss": "உட்பகுதியில்"
         },
         {
           "form": "தில்லாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல் / வினைமுற்று",
+          "etymology": "இல் + ஆகும்",
+          "gloss": "இல்லாமல் போகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஓரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஓர் + உம்",
+          "gloss": "ஆராயும் / ஒத்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நிறைப்பெருஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறை + பெருமை",
+          "urichol": "பெயரடை",
+          "etymology": "நிறைந்த + பெரிய",
+          "gloss": "நிறைந்த பெரிய"
         },
         {
           "form": "செல்வத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம் + அத்து",
+          "gloss": "செல்வத்தில்"
         },
         {
           "form": "நின்றக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று + அக்",
+          "gloss": "நிலைபெற்றிருந்த"
         },
         {
           "form": "கடைத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கடை + தும்",
+          "gloss": "காலத்திலும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அறைப்பெருங்கல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறை + பெருமை + கல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறை (பாறை) + பெருங்கல்",
+          "gloss": "பிளக்க முடியாத பெரிய பாறாங்கல்"
         },
         {
           "form": "அன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "அன்",
+          "urichol": "உவம உருபு",
+          "etymology": "அன்னா (போன்ற)",
           "gloss": null
         },
         {
           "form": "ருடைத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடைத்து",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "உடைமை + து",
+          "gloss": "உடையது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நெட்டிச் செடியின் தன்மை",
+      "category": "பண்பாடு",
+      "description": "நீரில் வளர்ந்தாலும் உட்பகுதி ஈரமற்று வறண்டிருக்கும் நெட்டிச் செடி, கயவர்களின் ஈரமில்லாத உள்ளத்திற்குச் சிறந்த உவமையாகச் சங்க இலக்கியத்தில் கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_360",
+      "references": []
+    },
+    {
+      "title": "கயமை உவமை",
+      "category": "பண்பாடு",
+      "description": "செல்வம் எத்தகைய உயர்வைத் தந்தாலும், இயல்பில் கயமையானவர்கள் பெரிய பாறையைப் போன்ற கல்நெஞ்சம் கொண்டவர்களாகவே மாறுவர் என்பதை இப்பண்பாடு விளக்குகிறது.",
+      "sourceVerse": "naladiyar_360",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.559201+00:00"
+  },
+  "yazhi_urai": "நீருக்குள் வளர்ந்தாலும் நெட்டிச் செடிக்குள் ஈரம் இருக்காது. அதுபோலத்தான், எவ்வளவுதான் பெரிய பணக்காரர்களாக இருந்தாலும், சில மோசமான மனிதர்களின் மனசு பாறாங்கல் மாதிரி ரொம்பக் கடினமானதாகவே இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.559201+00:00"
+  },
+  "transliteration": "nīruḷ piṟantu niṟampaciya tāyiṉum\nīraṅ kiṭaiyakat tillākum - ōrum\nniṟaippeṟuñ celvattu niṉṟak kaṭaittum\naṟaippeṟuṅkal aṉṉā ruṭaittu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.559201+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நான்கு அடி வெண்பாவில் மோனை, எதுகை மற்றும் இயைபு நயங்கள் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.559201+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.559201+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.559201+00:00"
+  }
 }

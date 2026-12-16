@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பாவமும் ஏனைப் பழியும் படவருவ\nசாயினும் சான்றவர் செய்கலார் - சாதல்\nஒருநாள் ஒருபொழுதைத் துன்பம் அவைபோல்\nஅருநவை ஆற்றுதல் இன்று.",
-  "urai": null,
+  "urai": "சான்றோர்கள் பாவமும் அதனால் ஏற்படும் பழியும் தமக்கு வருவனவாயினும், உயிரைவிடும் நிலை ஏற்பட்டாலும், இத்தகைய செயல்களைச் செய்ய மாட்டார்கள். சாவு என்பது ஒரு நாளின் ஒரு பொழுதில் மட்டுமே ஏற்படும் துன்பமாகும். ஆனால், பாவம் மற்றும் பழியால் ஏற்படும் கொடுமையான குற்றம் போன்ற துன்பம், அதுபோல் ஒருபோதும் தீராதது ஆகும்.",
   "english": "Dishonour worse than death. The men 'fulfilled of excellence,' though death were the alternative, do not deeds that entail sin and guilt.  Death is an affliction for one day, and for a little while. There is nothing that works irreparable ill like those (deeds).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பாவமும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாவம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழிச் சிதைவு / தமிழ் வழக்கு",
+          "gloss": "தீவினையும்"
         },
         {
           "form": "ஏனைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏனை",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "பழைய தமிழ் வேர்",
+          "gloss": "மற்றைய"
         },
         {
           "form": "பழியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழிக்கப்படுவது",
+          "gloss": "இகழ்ச்சியும்"
         },
         {
           "form": "படவருவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு + வரு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "படு - ஆகுதல்",
+          "gloss": "உண்டாகத்தக்க"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாய்",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "சாய் - கெடுதல்/இறத்தல்",
+          "gloss": "உயிர் நீங்கினாலும்"
         },
         {
           "form": "சான்றவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நிறைந்தவர்",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "செய்கலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய் + அல் + ஆர்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "செயல் மறுப்பு",
+          "gloss": "செய்ய மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "சாதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சா",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சாவு",
+          "gloss": "இறத்தல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒருநாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருநாள்",
+          "urichol": "காலப்பெயர்",
+          "etymology": "ஒன்று + நாள்",
+          "gloss": "ஒரு நாளில்"
         },
         {
           "form": "ஒருபொழுதைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருபொழுது",
+          "urichol": "காலப்பெயர்",
+          "etymology": "ஒரு + பொழுது",
+          "gloss": "ஒரு சிறு பொழுதில் ஏற்படும்"
         },
         {
           "form": "துன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்புறுவது",
+          "gloss": "துன்பம்"
         },
         {
           "form": "அவைபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவை + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "அவை + போல",
+          "gloss": "அவற்றைப் போல"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அருநவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருமை + நவை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "அரிய குற்றம்",
+          "gloss": "நீங்காத குற்றம்"
         },
         {
           "form": "ஆற்றுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "செய்தல் / தாங்குதல்",
+          "gloss": "செய்து முடித்தல்"
         },
         {
           "form": "இன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இன்மைப் பொருள்",
+          "gloss": "இல்லை (ஒப்பாகாது)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மானம்",
+      "category": "பண்பாடு",
+      "description": "உயிரைக் காட்டிலும் மானத்தையும் அறத்தையும் பெரிதாகப் போற்றும் தமிழ்ப் பண்பாட்டை இப்பாடல் வெளிப்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_295",
+      "references": []
+    },
+    {
+      "title": "சான்றவர்",
+      "category": "சொல்",
+      "description": "அறநெறி நின்று பழிபாவங்களுக்கு அஞ்சிவாழும் சான்றோர்களைக் குறிக்கும் சங்க இலக்கியச் சொல்.",
+      "sourceVerse": "naladiyar_295",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.014038+00:00"
+  },
+  "yazhi_urai": "சான்றோர்கள் உயிருக்கு ஆபத்து வந்தாலும் பாவம் தரும் செயல்களைச் செய்ய மாட்டார்கள். சாவு என்பது கொஞ்ச நேரத்துத் துன்பம்; ஆனால் பழியும் பாவமும் தரும் செயல் வாழ்நாள் முழுவதும் நீங்காத துன்பத்தைத் தரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.014038+00:00"
+  },
+  "transliteration": "pāvamum ēnaip\npaziyum paḍavaruva\nsāyinum sāṇṟavar seykalār - sātal\norunāl orupozutaith\ntunbam avaipōl\narunavai āṟṟutal iṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.014038+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. நான்கு அடிகளைக் கொண்ட இந்நேரிசை வெண்பாவில், மோனை மற்றும் எதுகை நயங்கள் செவ்வனே பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.014038+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.014038+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.014038+00:00"
+  }
 }

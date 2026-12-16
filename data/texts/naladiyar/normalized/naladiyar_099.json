@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இறப்பச் சிறிதென்னா தில்லென்னா தென்றும்\nஅறப்பயன் யார்மாட்டும் செய்க - முறைப்புதவின்\nஐயம் புகூஉம் தவசி கடிஞைபோல்\nபைய நிறைத்து விடும்.",
-  "urai": null,
+  "urai": "கொடுக்கும் பொருள் மிகவும் சிறியது என்று கருதாமலும், நம்மிடம் இல்லாதது என்று கூறாமலும், எவரிடத்தும் அறத்தின் பயனாகிய ஈகையைச் செய்ய வேண்டும். பிச்சை ஏற்போரின் கலம் முறைப்படி சென்று இரக்கும்போது சிறிது சிறிதாக நிரம்புவது போல, நாம் செய்யும் சிறிய அறமும் நாளடைவில் பெருகிவிடும்.",
   "english": "Give though you have but little. The beggar's dish is filled in time. Say not ‘ 'tis passing little,' nor ‘ ' tis nought I give;' on all confer thy boon of virtuous charity, Like the dish the mendicant presents from door to door, by frequent doles 'twill be filled full.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இறப்பச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறப்பு",
+          "urichol": "இடைச்சொல்/வினையெச்சம்",
+          "etymology": "மிகவும் என்ற பொருளில் வரும் சொல்",
+          "gloss": "மிகவும்"
         },
         {
           "form": "சிறிதென்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறியது + என்னாது",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "சிறியது என்று கருதாமல்",
+          "gloss": "சிறியது என்று கருதாமல்"
         },
         {
           "form": "தில்லென்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தில் + என்னாது",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "இல்லை என்று சொல்லாமல்",
+          "gloss": "இல்லை என்று சொல்லாமல்"
         },
         {
           "form": "தென்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்றும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எக்காலத்திலும்",
+          "gloss": "என்றும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அறப்பயன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + பயன்",
+          "urichol": "பெயரடை",
+          "etymology": "அறத்தைச் செய்வதால் கிடைக்கும் நன்மை",
+          "gloss": "அறத்தின் பயன்"
         },
         {
           "form": "யார்மாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார் + மாட்டு + உம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "எந்த மனிதரிடத்தும்",
+          "gloss": "எவரிடத்திலும்"
         },
         {
           "form": "செய்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "செய்ய வேண்டும்",
+          "gloss": "செய்ய வேண்டும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "முறைப்புதவின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முறைப்புதுவு + இன்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஐயம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐயம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிச்சை எடுத்தல் / உணவு",
+          "gloss": "பிச்சை"
         },
         {
           "form": "புகூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உள்ளே செல்லும் / புகுகின்ற",
+          "gloss": "புகுகின்ற"
         },
         {
           "form": "தவசி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவசி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தவம் செய்பவன் / துறவி",
+          "gloss": "துறவி"
         },
         {
           "form": "கடிஞைபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடிஞை + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "பிச்சைப் பாத்திரத்தைப் போல",
+          "gloss": "பாத்திரத்தைப் போல"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பைய",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மெல்ல, சிறிது சிறிதாக",
+          "gloss": "மெல்ல"
         },
         {
           "form": "நிறைத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நிரப்பி",
+          "gloss": "நிரப்பி"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "பயநிலை வினைமுற்று",
+          "etymology": "நிறைவு செய்யும்",
+          "gloss": "நிறைவு செய்யும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கடிஞை",
+      "category": "பண்பாடு",
+      "description": "துறவிகள் அல்லது பிச்சை ஏற்பவர்கள் பிச்சை வாங்குவதற்காகப் பயன்படுத்தும் ஓடுகள் அல்லது பாத்திரம் கடிஞை எனப்படும்.",
+      "sourceVerse": "naladiyar_099",
+      "references": []
+    },
+    {
+      "title": "ஐயம்",
+      "category": "பண்பாடு",
+      "description": "இங்கு 'ஐயம்' என்பது பிச்சை அல்லது துறவிகளுக்கு வழங்கும் உணவுப் பொருளைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_099",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:50.398638+00:00"
+  },
+  "yazhi_urai": "நம்மால் முடிஞ்ச உதவி ரொம்ப சின்னதுன்னோ, இல்ல நம்மகிட்ட பொருள் இல்லன்னோ சொல்லாம எல்லாருக்கும் உதவி செய்யுங்க. பிச்சைக்காரங்களோட பாத்திரம் கொஞ்சம் கொஞ்சமா சேருற மாதிரி, நாம செய்யுற சின்ன உதவியும் ஒரு நாள் பெருசா நிறைஞ்சிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:50.398638+00:00"
+  },
+  "transliteration": "Irappaṟ ciṟiteṉṉātH tillaiṉṉa teṉṟum\nAṟappayaṉ yārmāṭṭum ceyka - muṟaippuṟavin\nAyyam pukūum tavaci kaṭiñaipōl\nPaiya niṟaittu viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:50.398638+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:50.398638+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:50.398638+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:50.398638+00:00"
+  }
 }

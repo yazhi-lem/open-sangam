@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இளையான் அடக்கம் அடக்கம் கிளைபொருள்\nஇல்லான் கொடையே கொடைப்பயன் - எல்லாம்\nஒறுக்கும் மதுகை உரனுடை யாளன்\nபொறுக்கும் பொறையே பொறை.",
-  "urai": null,
+  "urai": "இளமைப் பருவத்தில் ஒருவன் செய்யும் அடக்கமே சிறந்த அடக்கமாகும். பொருள் இல்லாதவன் வழங்கும் கொடையே கொடையின் உண்மையான பயனாகும். எல்லாவற்றையும் தண்டிக்கும் வலிமையும் மன உறுதியும் உடையவன் பிறர் குற்றத்தைப் பொறுப்பதே உண்மையான பொறையாகும்.",
   "english": "Self-restraint in youth, gifts from the poor, and forbearance in the mighty are excellent. The young man's self-restraint is self-restraint. The gift of him who owns no stores of wealth is gift indeed. When wan has means and might to punish every fault, if he forbear, call him the patient man.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இளையான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இளமை",
+          "urichol": "பெயரடை / ஆண்பால் பெயர்",
+          "etymology": "இளமை + ஆன்",
+          "gloss": "இளைய பருவம் உடையவன்"
         },
         {
           "form": "அடக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடங்கு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "அடக்கு + அம்",
+          "gloss": "புலனடக்கம் அல்லது அமைதி"
         },
         {
           "form": "அடக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடங்கு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "அடக்கு + அம்",
+          "gloss": "சிறந்த அடக்கம்"
         },
         {
           "form": "கிளைபொருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிளை",
+          "urichol": "பெயr",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "உறவு அல்லது சுற்றம் சார்ந்த பொருள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இல்லான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "ஆண்பால் பெயர்",
+          "etymology": "இல் + ஆன்",
+          "gloss": "செல்வம் இல்லாதவன்"
         },
         {
           "form": "கொடையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடை",
+          "urichol": "பெயர் (ஏகாரம் அசை நிலை)",
+          "etymology": "கொடு + ஐ",
+          "gloss": "ஈகையே"
         },
         {
           "form": "கொடைப்பயன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடை",
+          "urichol": "புணர்பெயர்",
+          "etymology": "கொடை + பயன்",
+          "gloss": "ஈகையின் உண்மையான பயன்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "அடுக்குத் தொடர் / பெயர்",
+          "etymology": "எள் + லாம்",
+          "gloss": "அனைத்தும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒறுக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒறு",
+          "urichol": "வினையாலணையும் பெயர் / பெயரெச்சம்",
+          "etymology": "ஒறு + உம்கும்",
+          "gloss": "தண்டிக்கும்"
         },
         {
           "form": "மதுகை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதுகை",
+          "urichol": "பெயர்",
+          "etymology": "மதுகை",
+          "gloss": "வலிமை"
         },
         {
           "form": "உரனுடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரன்",
+          "urichol": "புணர்பெயர்",
+          "etymology": "உரன் + உடை",
+          "gloss": "மன உறுதி உடைய"
         },
         {
           "form": "யாளன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆள்",
+          "urichol": "விகுதி",
+          "etymology": "உடை + ஆளன்",
+          "gloss": "உடையவன்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பொறுக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பொறு + க்கும்",
+          "gloss": "பொறுத்துக்கொள்ளும்"
         },
         {
           "form": "பொறையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறை",
+          "urichol": "பெயர் (ஏகாரம் அசை நிலை)",
+          "etymology": "பொறை + ஏ",
+          "gloss": "பொறுமையே"
         },
         {
           "form": "பொறை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறை",
+          "urichol": "பெயர்",
+          "etymology": "பொறை",
+          "gloss": "உண்மையான பொறுமை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அடக்கம்",
+      "category": "பண்பாடு",
+      "description": "இளமைக் காலத்தில் புலன்களை அடக்கி ஆள்வது மிகச் சிறந்த அறமாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_065",
+      "references": []
+    },
+    {
+      "title": "பொறை",
+      "category": "பண்பாடு",
+      "description": "வல்லமை பெற்றவன் காட்டும் பொறுமையே போற்றத்தக்க உண்மையான பொறுமையாகும்.",
+      "sourceVerse": "naladiyar_065",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:51.003666+00:00"
+  },
+  "yazhi_urai": "இளம் வயசுல அடக்கமா இருக்கிறதுதான் உண்மையான அடக்கம். வசதி இல்லாதவன் கொடுக்குற உதவிதான் உண்மையான கொடை. தண்டிக்கிற சக்தி இருந்தும் பொறுமையா இருக்கிறவனோட பொறுமைதான் உண்மையான பொறுமை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:51.003666+00:00"
+  },
+  "transliteration": "iḷaiyān aṭakkam aṭakkam kiḷai-poruḷ\nillān koṭaiyē koṭai-payan - ellām\noṟukkum matukai uranuṭai yāḷan\npoṟukkum poṟaiyē poṟai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:51.003666+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செவ்வனே பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:51.003666+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:51.003666+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:51.003666+00:00"
+  }
 }

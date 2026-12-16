@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடல்சார்ந்தும் இன்னீர் பிறக்கும், மலைசார்ந்தும்\nஉப்பீண் டுவரி பிறத்தலால் தத்தம்\nஇனத்தனையர் அல்லர் எறிகடற்றண் சேர்ப்ப\nமனத்தனையர் மக்களென் பார்.",
-  "urai": null,
+  "urai": "அலைகள் மோதும் குளிர்ந்த கடற்கரைத் தலைவனே! கடலின் அருகில் நன்னீரும், மலையின் அருகில் உப்புநீரும் தோன்றுவதைப் போல, மக்கள் தாம் பிறந்த குலத்தின் தன்மையை மட்டும் உடையவர்கள் அல்லர்; அவர்களின் மனத்தின் தன்மையைப் பொறுத்தே அறிவுடையவராகக் கருதப்படுவர்.",
   "english": "Not environment, but mind makes the man. Though close by the sea, sweet waters oft-times spring up there; on the hill-side the waters often gush out all brine! Thus men are not as their race. — Lord of the dashing sea's cool shore! Men are as their minds.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கடல்சார்ந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடல்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு தொக்க பெயர்",
+          "etymology": "கடல் + சார்ந்தும்",
+          "gloss": "கடலைச் சார்ந்த இடத்திலும்"
         },
         {
           "form": "இன்னீர்",
-          "root": null,
+          "root": "பெயரடை / பண்புத்தொகை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இனிமையான நீரை உடையது",
+          "gloss": "சுவையான நன்னீர்"
         },
         {
           "form": "பிறக்கும்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிற",
+          "urichol": "முக்கால வினைமுற்று",
+          "etymology": "பிற + கும்",
+          "gloss": "தோன்றும்"
         },
         {
           "form": "மலைசார்ந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மலை + சார்ந்தும்",
+          "gloss": "மலையைச் சார்ந்த இடத்திலும்"
         }
       ]
     },
@@ -57,30 +57,30 @@
       "words": [
         {
           "form": "உப்பீண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உப்பு + ஈண்டு",
+          "gloss": "உப்பு மிகுந்து"
         },
         {
           "form": "டுவரி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உவரி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உவரி (உப்புநீர்)",
+          "gloss": "உப்புநீர்"
         },
         {
           "form": "பிறத்தலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிற",
+          "urichol": "காரணப் பெயர்",
+          "etymology": "பிறத்தல் + ஆல்",
+          "gloss": "தோன்றுவதால்"
         },
         {
           "form": "தத்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "தத்தம்",
+          "urichol": "அடுக்குத்தொடர் / தன்மைப் பன்மை",
+          "etymology": "தம் + தம்",
           "gloss": null
         }
       ]
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "இனத்தனையர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனம்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "இனம் + அனையர்",
+          "gloss": "தங்கள் இனத்தின் தன்மை உடையவர்கள்"
         },
         {
           "form": "அல்லர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "இறப்பு எதிர்மறை வினைமுற்று",
+          "etymology": "அல் + அர்",
+          "gloss": "அவர் அல்லர்"
         },
         {
           "form": "எறிகடற்றண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எறி கடல் தண்",
+          "urichol": "சொற்றொடர்",
+          "etymology": "எறிதல் + கடல் + தண்",
+          "gloss": "அலைகள் எறிகின்ற குளிர்ந்த கடலை உடைய"
         },
         {
           "form": "சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்ப்பு",
+          "urichol": "விளிப் பெயர்",
+          "etymology": "சேர்ப்பு + அ",
+          "gloss": "கடற்கரைத் தலைவனே"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "மனத்தனையர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "மனம் + அனையர்",
+          "gloss": "தங்கள் மனத்தின் தன்மை உடையவர்கள்"
         },
         {
           "form": "மக்களென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்கள் + என்று",
+          "gloss": "மக்கள் என்று"
         },
         {
           "form": "பார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "செயப்பாட்டு வினை / உலகியற் சொல்",
+          "etymology": "பார் (உலகம் / ஆராய்)",
+          "gloss": "அறிந்து கொள்வாயாக"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பிறப்புக்கும் மனத்திற்கும் உள்ள வேறுபாடு",
+      "category": "பண்பாடு",
+      "description": "மனிதனின் உயர்வும் தாழ்வும் அவன் பிறந்த குலத்தால் அல்ல, அவனது மனத்தின் தன்மையால் மட்டுமே நிர்ணயிக்கப்படுகிறது என்பதை இயற்கை உதாரணம் மூலம் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_245",
+      "references": []
+    },
+    {
+      "title": "கடலும் மலையும்",
+      "category": "பண்பாடு",
+      "description": "கடல் அருகில் உவர்நீர் இயல்பானது என்றாலும் நன்னீரும் ஊற்று எடுப்பதும், மலைப் பகுதியில் நன்னீர் இயல்பானது என்றாலும் உவர்நீர் தோன்றுவதும் இயற்கையின் வியத்தகு முரண்களாகக் கூறப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_245",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:30.367909+00:00"
+  },
+  "yazhi_urai": "கடலோரம் நல்ல தண்ணீரும், மலைப்பகுதியில் உப்பு தண்ணீரும் கிடைப்பதுண்டு. அதனால் மனிதர்கள் தாங்கள் பிறந்த குடும்பத்தின் குலத்தாலோ இனத்தாலோ மதிப்பிடப்பட மாட்டார்கள்; அவர்களின் மனத்தின் தரத்தை வைத்தே மக்கள் என மதிக்கப்படுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:30.367909+00:00"
+  },
+  "transliteration": "kaṭal cārntum innīr piṟakkum, malai cārntum\nuppīṇ ṭuvari piṟattalāl tattam\ninattaṉaiyar allar eṟikaṭṟaṇ cērppa\nmaṉattaṉaiyar makkaḷeṉ pār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:30.367909+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் மரபுக்கேற்ப வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:30.367909+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:30.367909+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:11.293915+00:00"
+  }
 }

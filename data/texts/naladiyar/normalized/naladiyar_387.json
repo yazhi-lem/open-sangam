@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கருங்கொள்ளும் செங்கொள்ளும் தூணிப் பதக்கென்று\nஒருங்கொப்பக் கொண்டானாம் ஊரன் - ஒருங்கொவ்வா\nநன்னுதலார்த் தோய்ந்த வரைமார்பன் நீராடாது\nஎன்னையும் தோய வரும்.",
-  "urai": null,
+  "urai": "ஊர்தான் உள்ள தலைவன், கருப்புக்கொல்லையும் செங்கொல்லையும் தூணி அளவாகவும் பதக்கு அளவாகவும் வேறுபாடு கருதாமல் ஒன்றாகக் கொண்டானாம். அதுபோல, தனக்குத் தகுதியால் ஒவ்வாத பரத்தையரைத் தழுவிய மலை போன்ற மார்பினை உடையவன், நீராடித் தூய்மை செய்துகொள்ளாமல் என்னையும் வந்து தழுவ வருகிறான் என்று தலைவி தோழியிடம் கூறுகிறாள். அவன் பரத்தையோடு கூடித் திரும்பியதால் தீட்டுடையவனாக இருக்கிறான் என்பதைக் குறிக்கிறாள்.",
   "english": "The injured wife to her confidante: 'The lord of the town has bought, it seems, black gram and red gram, a tuni and a pathakku, as if they were all the same! He, whose chest is broad as a mountain, having associated with the beautiful browed ones , — inferior to me! — unpurified, seeks my society too!'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கருங்கொள்ளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கார் + கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கருமையான கொள்ளுப் பயறு",
+          "gloss": "கருப்புக்கொல்லு"
         },
         {
           "form": "செங்கொள்ளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செம்மை + கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செம்மையான கொள்ளுப் பயறு",
+          "gloss": "செங்கொல்லு"
         },
         {
           "form": "தூணிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூணி",
+          "urichol": "அளவுப்பெயர்",
+          "etymology": "தானிய அளவைக் குறிக்கும் சொல்",
+          "gloss": "தூணி அளவை"
         },
         {
           "form": "பதக்கென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பதக்கு",
+          "urichol": "அளவுப்பெயர்",
+          "etymology": "பதக்கு என்னும் அளவை",
+          "gloss": "பதக்கு அளவாக"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஒருங்கொப்பக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருங்கு + ஒப்ப",
+          "urichol": "இடைச்சொல் / வினைச்சொல்",
+          "etymology": "ஒன்றாகப் பொருந்த",
+          "gloss": "ஒன்றாகச் சேர்த்து"
         },
         {
           "form": "கொண்டானாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொண்டான் + ஆம் (அலசல் குறிப்பு)",
+          "gloss": "வாங்கினானாம்"
         },
         {
           "form": "ஊரன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊருக்குத் தலைவன்",
+          "gloss": "ஊர்த் தலைவன்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஒருங்கொவ்வா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருங்கு + ஒவ்வா",
+          "urichol": "எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "ஒன்றாகப் பொருந்தாத",
+          "gloss": "தகுதியால் ஒவ்வாத"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நன்னுதலார்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + நுதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அழகிய நெற்றியை உடையவர்கள்",
+          "gloss": "பரத்தையரை"
         },
         {
           "form": "தோய்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புணர்ந்த, தழுவிய",
+          "gloss": "தழுவிய"
         },
         {
           "form": "வரைமார்பன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரை + மார்பன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மலை போன்ற மார்பை உடையவன்",
+          "gloss": "மலை போன்ற மார்பன்"
         },
         {
           "form": "நீராடாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர் + ஆடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீரில் குளிக்காமல்",
+          "gloss": "நீராடாமல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "என்னையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யான்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "என்னை + உம்",
+          "gloss": "என்னையும்"
         },
         {
           "form": "தோய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தழுவ",
+          "gloss": "தழுவ"
         },
         {
           "form": "வரும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "வினைமுற்று",
+          "etymology": "வருகிறான்",
+          "gloss": "வருகிறான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பரத்தையிற் பிரிந்து வருதல்",
+      "category": "பண்பாடு",
+      "description": "தலைவன் பரத்தையரிடம் சென்றுவிட்டு மீளும்போது நீராடித் தூய்மை செய்துகொண்ட பின்னரே இல்லம் புகுந்து மனைவியைத் தீண்ட வேண்டும் என்பது பண்டைத் தமிழர் ஒழுக்கமாகும்.",
+      "sourceVerse": "naladiyar_387",
+      "references": []
+    },
+    {
+      "title": "அளவுப் பெயர்கள்",
+      "category": "வரலாறு",
+      "description": "தூணி மற்றும் பதக்கு என்பவை பண்டைய கால தானிய அளவை முறைகளைக் குறிக்கும் சொற்களாகும்.",
+      "sourceVerse": "naladiyar_387",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.053771+00:00"
+  },
+  "yazhi_urai": "ஊட்டுக்காரன் கருப்புப் பயிறையும் சிவப்புப் பயிறையும் அளவு பார்க்காமல் எதையோ போல வாங்கி வந்தானாம். அதுபோல, பரத்தையரைத் தழுவிவிட்டுத் குளிக்காமல் என்னையும் வந்து தொட வருகிறான் என்று தலைவி நொந்து கொள்கிறாள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.053771+00:00"
+  },
+  "transliteration": "karuṅkoḷḷum ceṅkoḷḷum tūṇip patakkeṇṟu\noruṅkoppak koṇḍanām ūran - oruṅkovvā\nnaṇṇutalārt tōynta varaimārpan nīrādātu\nveṇṇaiyum tōya varum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.053771+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் சீராக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.053771+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.053771+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.053771+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அலகுசால் கற்பின் அறிவுநூல் கல்லா(து)\nஉலகநூ லோதுவ தெல்லாம் - கலகல\nகூஉந் துணையல்லால் கொண்டு தடுமாற்றம்\nபோஒம் துணையறிவா ரில்.",
-  "urai": null,
+  "urai": "அளவுடையதாய் நிறைந்த கல்வியையுடைய அறிவு நூல்களைக் கற்காமல் உலகியலை மட்டும் கூறும் நூல்களைக் கற்பவை யாவும், வெறும் கலகலவென்று ஒலிக்கும் ஓசை தருவதைத் தவிர்த்து, மனத்தின் அறியாமையையும் தடுமாற்றத்தையும் போக்கும் அறிவுடையவை அல்ல. ஆராய்ந்து கற்கப்படும் மெய்யறிவு நூல்களே மனிதனின் மனத்தடுமாற்றத்தைப் போக்க வல்லன. உலகியல் நூல்களை மட்டும் படிப்போர் வெறும் ஓசை நயத்தையே பெறுவர்.",
   "english": "Books of wisdom are the best. Others cannot remove confusion of mind. If men leaving works of wisdom, that contain well-weighed instruction, unstudied, devote themselves to the recitation of mere worldly literature, they will acquire a store of empty high-sounding words, but not that wisdom by means of which mental confusion (that treats unreal things as real) is removed.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அலகுசால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலகு + சால்",
+          "urichol": "பெயரடை",
+          "etymology": "அளவு நிறைவு பெற்ற",
+          "gloss": "அளவு பொருந்திய"
         },
         {
           "form": "கற்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "இடைச்சொல் / ஏழாம் வேற்றுமை உருபு",
+          "etymology": "கற்றல் என்னும் செயலிலிருந்து",
+          "gloss": "கல்வியை"
         },
         {
           "form": "அறிவுநூல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு + நூல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவைத் தரும் நூல்",
+          "gloss": "மெய்யறிவு நூல்களை"
         },
         {
           "form": "கல்லா(து)",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "செய்யுிசை அளபெடை / வினையெச்சம்",
+          "etymology": "கற்காமல்",
+          "gloss": "கற்காமல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உலகநூ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகநூல்",
+          "urichol": "பெயர்ச்சொல் (ஈற்று அயல் எழுத்து குறுகியது)",
+          "etymology": "உலகியல் சார்ந்த நூல்",
+          "gloss": "உலகியல் நூல்களை"
         },
         {
           "form": "லோதுவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ோது",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "ஓதுகின்ற",
+          "gloss": "படிக்கின்ற"
         },
         {
           "form": "தெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "து + எல்லாம்",
+          "urichol": "சுட்டுப் பெயர் + அசைச்சொல்",
+          "etymology": "அது + எல்லாம்",
+          "gloss": "அவை யாவும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கலகல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலகல",
+          "urichol": "இடுகுறிச் சொல் / ஒலிக்குறிப்பு",
+          "etymology": "ஒலிக்குறிப்புச் சொல்",
+          "gloss": "கலகலவென்று"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கூஉந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூவு",
+          "urichol": "இசைநிறை அளபெடை",
+          "etymology": "ஒலிக்கும்",
+          "gloss": "ஒலிக்கின்ற"
         },
         {
           "form": "துணையல்லால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை + அல்லால்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உதவியாக இல்லாமல்",
+          "gloss": "உதவி அல்லாமல்"
         },
         {
           "form": "கொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஏற்றுக்கொண்டு / பெற்று",
+          "gloss": "பெற்று"
         },
         {
           "form": "தடுமாற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடுமாறு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "மனக் கலக்கம்",
+          "gloss": "மனத் தடுமாற்றத்தை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "போஒம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போகு",
+          "urichol": "இசைநிறை அளபெடை",
+          "etymology": "நீக்கும்",
+          "gloss": "போக்கக்கூடிய"
         },
         {
           "form": "துணையறிவா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை + அறிவு + ஆர்",
+          "urichol": "பெயரெச்சம் / குறிப்பு",
+          "etymology": "உதவும் அறிவுடையோர்",
+          "gloss": "உதவும் அறிவுடையவர்கள்"
         },
         {
           "form": "ரில்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இல்லை என்னும் குறிப்பு வினைமுற்று",
+          "etymology": "இல்லை",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அறிவுநூல் மற்றும் உலகநூல்",
+      "category": "பண்பாடு",
+      "description": "தமிழ்ச் சமூகத்தில் ஆன்மீக மற்றும் அறநெறி சார்ந்த நூல்களை 'அறிவுநூல்' என்றும், உலகியல் விவகாரங்களை மட்டும் பேசும் நூல்களை 'உலகநூல்' என்றும் பிரித்து, அறிவுநூல்களுக்கே முதன்மை அளித்தனர்.",
+      "sourceVerse": "naladiyar_140",
+      "references": []
+    },
+    {
+      "title": "கற்க வேண்டிய கல்வி",
+      "category": "பண்பாடு",
+      "description": "வெறும் வாய்ச் சொல்லால் ஒலிக்கப்படும் வீண் கல்வியைக் காட்டிலும், மனத் தடுமாற்றத்தைப் போக்கும் ஆழமான கல்வியே சிறந்தது என்ற பண்டைய தமிழரின் கல்விக்கொள்கையை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_140",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:03.200711+00:00"
+  },
+  "yazhi_urai": "வாழ்க்கைக்கு உண்மையான வழிகாட்டும் நல்ல அறிவு நூல்களைக் கற்காமல், உலகியல் நூல்களை மட்டும் படிப்பது வெறும் சத்தத்தையே தரும். அது நம் மனத்தில் உள்ள அறியாமையையும் தடுமாற்றத்தையும் ஒருபோதும் போக்காது; உண்மையான அறிவைக் கொடுக்கும் நூல்களே நமது குழப்பத்தை நீக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:03.200711+00:00"
+  },
+  "transliteration": "alaku-cāl karpiṉ aṟivu-nūl kallā(tu)\nulaka-nūl ōtuva te-llām - kalakala\nkūūṉ tuṇai-yallāl koṇṭu taṭumāṟṟam\npōōm tuṇai-aṟivā ril.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:03.200711+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் வெண்பா விதிப்படி செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:03.200711+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:03.200711+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:03.200711+00:00"
+  }
 }

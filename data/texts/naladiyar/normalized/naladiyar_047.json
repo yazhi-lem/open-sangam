@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஊறி உவர்த்தக்க ஒன்பது வாய்ப்புலனும்\nகோதிக் குழம்பலைக்கும் கும்பத்தைப் - பேதை\nபெருந்தோளி பெய்வளாய் என்னுமீப் போர்த்த\nகருந்தோலால் கண்விளக்கப் பட்டு.",
-  "urai": null,
+  "urai": "உடம்பானது ஊறித் தள்ளுகின்ற ஒன்பது வாசல்களையும் உடையது. அசுத்தங்களை நீக்கி உள்ளேயும் வெளியேயும் குழப்பத்தை உண்டாக்கும் இந்த உடம்புக் குடத்தைப் பேதை மனிதன், பெரிய தோள்களையும் அணிந்த வளையல்களையும் உடையவளே என்று அழைக்கிறான். கண் மயங்கும்படி கருமையான தோலால் போர்த்தப்பட்ட இந்த உடம்பின் உண்மையான தன்மையை அறியாமல் மயங்குகிறான்.",
   "english": "The body disgusting. The fool will address the earthen pot (the body), from which defilement oozes, which from nine disgusting outlets scatters pollution, and in which slimy liquids move to and fro—and say, 'O thou of the rounded arms,' ‘O thou with armlets decked, ‘—because it is made bright to his eyes by a covering of black skin.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஊறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஊறுதல் செயலிலிருந்து வந்தது",
+          "gloss": "சுரந்து"
         },
         {
           "form": "உவர்த்தக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உவர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உவர் தன்மை அல்லது அசுத்தம் தந்து",
+          "gloss": "வெறுக்கத்தக்க வகையில்"
         },
         {
           "form": "ஒன்பது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்பது",
+          "urichol": "எண்ணுப்பெயர்",
+          "etymology": "9 என்னும் எண்",
+          "gloss": "ஒன்பது"
         },
         {
           "form": "வாய்ப்புலனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாய் + புலன்",
+          "urichol": "உம்மைத் தொகை",
+          "etymology": "வாய்கள் மற்றும் புலன்கள்",
+          "gloss": "வாசல்களும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கோதிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோது",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கோது நீக்குதல் / கிளறுதல்",
+          "gloss": "நீக்கி அல்லது அசைத்து"
         },
         {
           "form": "குழம்பலைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குழம்பு + அலை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "குழப்பத்தை அல்லது கபத்தை அலைக்கழிக்கும்",
+          "gloss": "அசுத்தத்தைக் கலக்கும்"
         },
         {
           "form": "கும்பத்தைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கும்பம்",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு ஏற்ற பெயர்",
+          "etymology": "கும்பம் என்றால் குடம்",
+          "gloss": "உடம்பாகிய குடத்தை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பேதை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவுடையவன் அல்லாதவன்",
+          "gloss": "அறிவற்றவன்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெருந்தோளி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிய + தோள் + இ",
+          "urichol": "பெண்பாற்பெயர்",
+          "etymology": "பெரிய தோள்களை உடையவள்",
+          "gloss": "பெரிய தோள்களை உடையவளே"
         },
         {
           "form": "பெய்வளாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெய் + வளை + ஆய்",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "வளையல் அணிந்தவள்",
+          "gloss": "வளையல் அணிந்தவளே"
         },
         {
           "form": "என்னுமீப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னுமி + ஈங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று சொல்லும் தன்மை",
+          "gloss": "என்று கூறி மயங்கும்"
         },
         {
           "form": "போர்த்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மூடுதல்",
+          "gloss": "மூடியுள்ள"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கருந்தோலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரும் + தோல்",
+          "urichol": "மூன்றாம் வேற்றுமைப் பெயர்",
+          "etymology": "கருமையான தோல்",
+          "gloss": "கருமையான தோலினால்"
         },
         {
           "form": "கண்விளக்கப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + விளக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண்களுக்கு வெளிச்சம் தருவது போல மயக்கி",
+          "gloss": "கண்கள் மயங்கும்படி"
         },
         {
           "form": "பட்டு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "செயப்பாட்டு வினை",
+          "etymology": "படுதல்",
+          "gloss": "செய்யப்பட்டுள்ளது."
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உடம்பின் தன்மை",
+      "category": "பண்பாடு",
+      "description": "மனித உடல் அசுத்தங்கள் நிறைந்த ஒரு குடம் போன்றது என்று சமண மற்றும் சங்க இலக்கியங்கள் உடலின் நிலையை நிலையாமை மற்றும் தூய்மையின்மை கோணத்தில் விளக்குகின்றன.",
+      "sourceVerse": "naladiyar_047",
+      "references": []
+    },
+    {
+      "title": "ஒன்பது வாய்ப்புலன்",
+      "category": "சொல்",
+      "description": "உடலில் உள்ள ஒன்பது துவாரங்களை (கண்கள், காதுகள், மூக்குத் துவாரங்கள், வாய், மல, ஜல வாசல்கள்) குறிப்பதாகும்.",
+      "sourceVerse": "naladiyar_047",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:21.820334+00:00"
+  },
+  "yazhi_urai": "இந்த உடல் ஒன்பது துவாரங்களைக் கொண்டு அசுத்தங்களை வெளிப்படுத்தும் ஒரு பானை போன்றது. இந்த உடம்பின் மேல் போர்த்தப்பட்டிருக்கும் கருமையான தோலால் கண்கள் ஏமாற்றமடைகின்றன. இதை அறியாத முட்டாள் மனிதன், உடம்பைப் பார்த்து 'பெரிய தோள்களை உடையவளே, வளையல் அணிந்தவளே' என்று போற்றுகிறான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:21.820334+00:00"
+  },
+  "transliteration": "ūṟi uvarthtakka oṉpatu vāyppulaṉum\nkōtik kuzhambalaikkum kumpaththap - pēthai\nperunthōḷi peyvaḷāy eṉṉumīp pōrththa\nkarunthōlāl kaṇviḷakkap paṭṭu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:21.820334+00:00"
+  },
+  "poetics": "இந்நாநாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பகுதிகளுக்கு ஏற்ப இதில் அழகுற வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:21.820334+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:21.820334+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:21.820334+00:00"
+  }
 }

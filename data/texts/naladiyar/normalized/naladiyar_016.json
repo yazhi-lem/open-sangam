@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வெறியயர் வெங்களத்து வேல்மகன் பாணி\nமுறியார் நறங்கண்ணி முன்னர்த் தயங்க\nமறிகுள குண்டன்ன மன்னா மகிழ்ச்சி\nஅறிவுடை யாளர்கண் இல்.",
-  "urai": null,
+  "urai": "வெறியாட்டு நிகழும் வெவ்விய களத்தில் வெல்வதற்குக் குறிக்கப்பட்ட ஆட்டுக்கடா, வெல்வோனின் கையில் உள்ள பூமாலை தனக்கு முன்னால் அசைய, அதனை மகிழ்ச்சியோடு உண்ணும். அது போன்ற நிலையற்ற மகிழ்ச்சி அறிவுடையோரிடம் இருக்காது; அவர்கள் வாழ்வின் நிலையாமையை உணர்ந்தவர்கள்.",
   "english": "The lamb before the sacrificer. The lamb in the ruddy slaughter-house will crop the fragrant shoots that dangle from the garland in the slayer's hand; such transient gladness of the thoughtless, youthful hour is never found amid the wise.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வெறியயர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெறி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வெறி + அயர",
+          "gloss": "வெறியாடும்"
         },
         {
           "form": "வெங்களத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெங்களம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "வெம்மை + களம்",
+          "gloss": "வெப்பமான போர்க்களம் அல்லது பலிபீடக் களம்"
         },
         {
           "form": "வேல்மகன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேல்மகன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வேல் + மகன்",
+          "gloss": "வேலினை ஏந்திய பலியிடுபவன்"
         },
         {
           "form": "பாணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கை",
+          "gloss": "கை"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "முறியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முறி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முறி + ஆர்",
+          "gloss": "தளிர்களை உடைய"
         },
         {
           "form": "நறங்கண்ணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நறங்கண்ணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நறும் + கண்ணி",
+          "gloss": "நமணமிக்க மாலை"
         },
         {
           "form": "முன்னர்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முன்னர்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "முன் + த்",
+          "gloss": "தனக்கு முன்னால்"
         },
         {
           "form": "தயங்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தயங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தயங்கு + அ",
+          "gloss": "அசைய"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "மறிகுள",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மறி + குளம் (ஐயப்பாடு)",
+          "gloss": "ஆட்டுக்குட்டியைப் போல"
         },
         {
           "form": "குண்டன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குண்டு",
+          "urichol": "உவம உருபு",
+          "etymology": "குண்டு + அன்ன",
+          "gloss": "போன்ற"
         },
         {
           "form": "மன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மன்னு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "மன்னா (நிலைபெறாத)",
+          "gloss": "நிலைபெறாத"
         },
         {
           "form": "மகிழ்ச்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மகிழ்ச்சி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மகிழ் + ச்சி",
+          "gloss": "மகிழ்ச்சி"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "அறிவுடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயரடை",
+          "etymology": "அறிவு + உடை",
+          "gloss": "அறிவைக் கொண்ட"
         },
         {
           "form": "யாளர்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆளர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆளர் + கண்",
+          "gloss": "மக்கள் இடத்து"
         },
         {
           "form": "இல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல்லை",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஆட்டுக்கடா உவமை",
+      "category": "பண்பாடு",
+      "description": "வெறியாட்டு களத்தில் பலியிடப்படும் ஆடு, தனக்கு வரவிருக்கும் மரணத்தை அறியாமல் தனக்கு முன் உள்ள மலர் மாலையைத் தின்று மகிழ்வது போல மனிதனின் இளமையும் நிலையற்றது என்பதை விளக்கும் பண்டைய உவமை முறை.",
+      "sourceVerse": "naladiyar_016",
+      "references": []
+    },
+    {
+      "title": "அறிவுடையோர் தன்மை",
+      "category": "பண்பாடு",
+      "description": "உலகப் பொருட்களின் நிலையாமையை உணர்ந்து, அழியும் இன்பங்களில் பற்று வைக்காமல் வாழ்பவர்களே அறிவுடையவர்கள் ஆவர்.",
+      "sourceVerse": "naladiyar_016",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:26.316255+00:00"
+  },
+  "yazhi_urai": "வெட்டப்படப் போகும் ஆடு, கசாப்புக்காரன் கையில் உள்ள மாலையை மகிழ்ச்சியோடு தின்பதைப் போல, இந்த இளமைக்கால மகிழ்ச்சியும் நிலையற்றது. இந்த உண்மையை அறிந்த அறிவுடையவர்கள், இத்தகைய மகிழ்ச்சியில் மயங்க மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:26.316255+00:00"
+  },
+  "transliteration": "veṟiyaṟa veṅkaḷattu vēlmakaṉ pāṇi\nmuṟiyār ṇaṟaṅkaṇṇi muṉṉart tayaṅka\nmaṟikuḷakuṇ ṭaṉṉa maṉṉā makiḻcci\naṟivuṭai yāḷarkaṇ il.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:26.316255+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் இது வெண்பா யா்ப்பில் அமைந்துள்ளது. நான்கு அடிகளைக் கொண்ட வெண்பா இது. மோனை, எதுகை மற்றும் இயைபு விதிகள் சீராகப் பின்பற்றப்பட்டு இன்னிசை வெண்பாவாக வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:26.316255+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:26.316255+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:26.316255+00:00"
+  }
 }

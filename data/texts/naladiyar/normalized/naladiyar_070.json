@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கூர்த்துநாய் கெளவிக் கொளக்கண்டும் தம்வாயால்\nபேர்த்துநாய் கெளவினார் ஈங்கில்லை - ஈர்த்தன்றிக்\nகீழ்மக்கள் கீழாய சொல்லியக்கால் சொல்பவோ\nமேன்மக்கள் தம்வாயால் மீட்டு.",
-  "urai": null,
+  "urai": "ஒரு நாய் கோபமாக வந்து கடித்தாலும், அதற்குப் பதிலாகத் தன் வாயால் அந்த நாயைக் கடித்தவர்கள் உலகில் எவரும் இல்லை. அதுபோல, கீழ்மக்கள் தகுதியற்ற தாழ்வான சொற்களைச் சொன்னால், மேன்மக்கள் அதற்குப் பதிலாகத் தம் வாயால் மீட்டுத் தாங்களும் அத்தகைய சொற்களைச் சொல்வார்களோ? சொல்ல மாட்டார்கள்.",
   "english": "Return not railing for railing. Though a dog, in range, should lay hold of them, there are none in the world who, in return, would lay hold of it with their mouth; and thus, when low men speak, not what is fitting, but low words, will high-minded men, in reply, utter such words with their mouth.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கூர்த்துநாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூர்த்து + நாய்",
+          "urichol": "வினையெச்சம் + பெயர்ச்சொல்",
+          "etymology": "கூர்தல் (மிகுதல்/கோபம் கொள்ளுதல்) என்னும் வேரிலிருந்து உருவானது.",
+          "gloss": "கோபம்கொண்டு நாய்"
         },
         {
           "form": "கெளவிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெளவு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கெளவுதல் (கடித்தல்) என்னும் வினைச்சொல்.",
+          "gloss": "கடித்து"
         },
         {
           "form": "கொளக்கண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள் + காண்",
+          "urichol": "இடைச்சொல் / முற்று",
+          "etymology": "கொண்டு பார்த்தாலும் என்னும் பொருள் தந்தது.",
+          "gloss": "பற்றிக் கொள்ளக் கண்டபோதிலும்"
         },
         {
           "form": "தம்வாயால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + வாய்",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "தமது வாய் என்னும் பொருளில் வந்தது.",
+          "gloss": "தமது வாயினால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பேர்த்துநாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேர்த்து + நாய்",
+          "urichol": "இடைச்சொல் + பெயர்ச்சொல்",
+          "etymology": "பேர்த்து (மீண்டும்/பதிலாக) என்னும் சொல்.",
+          "gloss": "பதிலாக நாய்"
         },
         {
           "form": "கெளவினார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெளவு",
+          "urichol": "வினைமுற்று",
+          "etymology": "கெளவுதல் என்பதன் படர்க்கை பலர்பால் வினைமுற்று.",
+          "gloss": "கடித்தவர்கள்"
         },
         {
           "form": "ஈங்கில்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈங்கு + இல்",
+          "urichol": "இடைச்சொல் + குறிப்பு வினைமுற்று",
+          "etymology": "இவ்விடத்தில் இல்லை.",
+          "gloss": "இங்கே இல்லை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஈர்த்தன்றிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈர்த்து + அன்றி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அதுபோல அன்றி.",
+          "gloss": "அவ்வாறன்றி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கீழ்மக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்மக்களு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாழ்ந்த குணமுடைய மக்கள்.",
+          "gloss": "குணத்தால் தாழ்ந்தவர்"
         },
         {
           "form": "கீழாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தாழ்வான தன்மை கொண்ட.",
+          "gloss": "தாழ்வான சொற்களை"
         },
         {
           "form": "சொல்லியக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "வினையெச்சம் (காரியப் பொருள்)",
+          "etymology": "சொன்னால் என்னும் பொருளில் வந்தது.",
+          "gloss": "சொன்னால்"
         },
         {
           "form": "சொல்பவோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "வினா வினைமுற்று",
+          "etymology": "சொல்வார்களோ என்னும் வினாப்பொருள் தந்தது.",
+          "gloss": "சொல்வார்களோ"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மேன்மக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேன்மக்களு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயர்ந்த குணமுடைய மக்கள்.",
+          "gloss": "சான்றோர்"
         },
         {
           "form": "தம்வாயால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + வாய்",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "தமது வாயினால்.",
+          "gloss": "தமது வாயால்"
         },
         {
           "form": "மீட்டு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மீட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மீண்டும்/பதிலாக என்னும் பொருள் தரும் சொல்.",
+          "gloss": "பதிலாகச்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கீழ்மக்கள் மற்றும் மேன்மக்கள்",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியம் மற்றும் அற இலக்கியங்களில் மக்களின் குணநலன்கள் அடிப்படையிலும் செயல்களின் அடிப்படையிலும் கீழ்மக்கள் என்றும் மேன்மக்கள் என்றும் வகைப்படுத்தப்பட்டுள்ளனர்.",
+      "sourceVerse": "naladiyar_070",
+      "references": []
+    },
+    {
+      "title": "சினம் இன்மை",
+      "category": "பண்பாடு",
+      "description": "பிறர் செய்யும் தீங்குகளுக்கு அல்லது வசவுகளுக்குக் கோபப்பட்டுத் தாமும் அதேபோல் தீமை செய்யாமல் பொறுமையாக இருப்பது பெரியோர்களின் பண்பாகும்.",
+      "sourceVerse": "naladiyar_070",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:58.598781+00:00"
+  },
+  "yazhi_urai": "நாய் கடித்தால் பதிலுக்கு நாம் அதைக் கடிக்க மாட்டோம். அதுபோல, முட்டாள்கள் நம்மைத் தሳப் பேசினாலும், நல்லவர்கள் பதிலுக்கு அவர்களைப் போலத் தாழ்வாகப் பேச மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:58.598781+00:00"
+  },
+  "transliteration": "kūrtturnāy keḷvikk-oḷakk-kaṇḍum tamvāyāl\npērttunāy keḷvinār īṅgillai — īrrtanṟik\nkīḻmakkal kīḻāya solliyakāl solpavō\nmēnmakkal tamvāyāl mīṭṭu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:58.598781+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்ட வெண்பா ஆகும். அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:58.598781+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:58.598781+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:58.598781+00:00"
+  }
 }

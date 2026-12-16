@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மற்றறிவாம் நல்வினை யாம்இளையம் என்னாது\nகைத்துண்டாம் போழ்தே கரவா - தறம்செய்ம்மின்\nமுற்றி யிருந்த கனியொழியத் தீவளியால்\nநற்காய் உதிர்தலும் உண்டு.",
-  "urai": null,
+  "urai": "நாம் இளமையாக இருக்கிறோம்; எனவே, நல்வினைகளைச் செய்வதை வயதான காலத்தில் அறிந்துகொள்ளலாம் என்று எண்ணாமல், கையில் செல்வம் உள்ளபோதே அதனை மறைத்து வைக்காமல் அறம் செய்யுங்கள். முற்றிய கனிகள் உதிர்வதுபோல, தீய காற்றினால் பழுக்காத நல்ல காய்களும் உதிர்ந்து விழுவது உண்டு; அதைப் போல இளமையிலேயே இறப்பும் வரக்கூடும். எனவே, இளமை நிலையற்றது என்பதை உணர்ந்து உடனே அறம் செய்ய வேண்டும்.",
   "english": "Against Procrastination. Say not, 'in after time we'll learn virtue, we're young;' but while wealth is yours conceal it not; do virtuous deeds. When evil tempests rage, not the ripe fruit alone, but the unripe fruit's fair promise also falls.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மற்றறிவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + அறிவாம்",
+          "urichol": "இடைச்சொல் + வினைமுற்று",
+          "etymology": "மற்று என்னும் அசைச்சொல்லும் அறிவாம் என்னும் வினைமுற்றும் சேர்ந்தது",
+          "gloss": "பின்னாலே அறிந்துகொள்ளலாம்"
         },
         {
           "form": "நல்வினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + வினை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "நல்லது ஆகிய வினை",
+          "gloss": "புண்ணியம் அல்லது அறச்செயல்"
         },
         {
           "form": "யாம்இளையம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாம் + இளையம்",
+          "urichol": "பெயர்ச்சொல் + குறிப்புவினைமுற்று",
+          "etymology": "யாம் என்னும் பன்மைக் כיபெயரும் இளமைப் பண்பைக் குறிக்கும் வினைமுற்றும்",
+          "gloss": "நாம் இளமையாக இருக்கிறோம்"
         },
         {
           "form": "என்னாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "என்று சொல்லாமல் என்னும் பொருள் தரும் எதிர்மறை வடிவம்",
+          "gloss": "என்று எண்ணாமல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கைத்துண்டாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைத்து + உண்டாம்",
+          "urichol": "பெயர்ச்சொல் + வினைமுற்று",
+          "etymology": "கையின்கண் உள்ளது உண்டாகும் பொழுது",
+          "gloss": "கையில் செல்வம் உள்ள காலத்தில்"
         },
         {
           "form": "போழ்தே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "பெயர்ச்சொல் (ஏகாரத்துடன்)",
+          "etymology": "பொழுது என்னும் சொல்லின் திரிபு",
+          "gloss": "அந்தக் காலத்திலேயே"
         },
         {
           "form": "கரவா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கர",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "மறைத்தல் என்னும் பொருளின் எதிர்மறை வடிவம்",
+          "gloss": "மறைக்காமல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தறம்செய்ம்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தறம் (அறம்) + செய்ம்மின்",
+          "urichol": "பெயர்ச்சொல் + ஏவல் வினைமுற்று",
+          "etymology": "அறத்தைச் செய்யுங்கள் என்னும் பொருளில் அமைந்தது",
+          "gloss": "அறம் செய்யுங்கள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "முற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முதிர்ந்த நிலை அடைந்து",
+          "gloss": "முதிர்ந்து"
         },
         {
           "form": "யிருந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இருந்த என்னும் பொருளில் வந்த இடைநிலை",
+          "gloss": "இருந்த"
         },
         {
           "form": "கனியொழியத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கனி + ஒழிய",
+          "urichol": "பெயர்ச்சொல் + வினையெச்சம்",
+          "etymology": "கனி நீங்கலாக",
+          "gloss": "பழுத்த கனி விலகியிருக்க"
         },
         {
           "form": "தீவளியால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ + வளி",
+          "urichol": "பெயர்ச்சொல் ( மூன்றாம் வேற்றுமை)",
+          "etymology": "தீய காற்று என்னும் பொருள்",
+          "gloss": "தீய காற்றினால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நற்காய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + காய்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "நல்ல காய்",
+          "gloss": "பழுக்காத காய்"
         },
         {
           "form": "உதிர்தலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உதிர்",
+          "urichol": "தொகுதி வினைச்சொல் + உம்",
+          "etymology": "உதிர்தல் என்னும் தொழிற்பெயருடன் உம் சேர்ந்து வந்தது",
+          "gloss": "மரத்திலிருந்து விழுவதும்"
         },
         {
           "form": "உண்டு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "உண்மை என்னும் பொருளைத் தரும் சொல்",
+          "gloss": "நிச்சயம் நிகழும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நல்வினை",
+      "category": "பண்பாடு",
+      "description": "மனிதர்கள் தம் வாழ்நாளில் செய்யும் அறச்செயல்களும் புண்ணியங்களும் நல்வினை எனப்படுகின்றன.",
+      "sourceVerse": "naladiyar_019",
+      "references": []
+    },
+    {
+      "title": "இளமை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "இளமை என்பது நிலைத்து நிற்கக்கூடியது அல்ல; எந்தக் கணத்திலும் அது அழியக்கூடியது என்ற தமிழர்களின் வாழ்வியல் மெய்யியல்.",
+      "sourceVerse": "naladiyar_019",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.039344+00:00"
+  },
+  "yazhi_urai": "இன்னும் நமக்கு இளமை இருக்கு, அப்புறமா புண்ணியம் செஞ்சிக்கலாம்னு இருக்காதீங்க. கையில பொருள் இருக்கும்போதே மறைக்காம தர்மம் செஞ்சிருங்க. பழுத்த பழம் விழுகுறது மட்டும் இல்லாம, காத்து அடிச்சா பச்சைக் காயும் விழுகுமில்லையா? அது மாதிரி எப்போ வேணாலும் உயிர் போகலாம், அதனால காலம் தாழ்த்தாம இப்பவே நல்லது செஞ்சிருங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.039344+00:00"
+  },
+  "transliteration": "maṟṟaṟivām naṟvi᭚ai yām iḷaiyam eṉṉādu\nkaittuṇḍām pōḻdē karavā - daṟam ceymmiṉ\nmuṟṟi irunda kaṉi oḻiya - tதீவளியால் (tīvaḷiyāl)\nnaṟkāy utirda-lum uṇḍu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.039344+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். இவ்வெண்பாவில் சீர்கள் வெண்டளைச் சீர்களாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.039344+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.039344+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.039344+00:00"
+  }
 }

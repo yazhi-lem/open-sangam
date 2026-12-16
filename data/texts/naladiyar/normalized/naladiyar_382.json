@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "குடநீரட் டுண்ணும் இடுக்கட் பொழுதும்\nகடனீ ரறவுண்ணும் கேளிர் வரினும்\nகடனீர்மை கையாறாக் கொள்ளு மடமொழி\nமாதர் மனைமாட்சி யாள்.",
-  "urai": null,
+  "urai": "தன் குடும்பம் வறுமை காரணமாக ஒரு குடத் தண்ணீரைக் கொண்டு சமைத்து உண்ணும் இக்கட்டான சூழ்நிலையிலும், கடலிலுள்ள நீரையே வற்றச் செய்யும் அளவுக்குத் தகுதியும் சுற்றமும் உடைய விருந்தினர்கள் வந்தால், தனது இல்லறக் கடமையைச் சோர்வின்றிச் செய்வாள் மென்மையான சொற்களைப் பேசும் பெண். அத்தகையப் பண்பைக் கொண்டவளே ஒரு வீட்டின் பெருமைக்குரிய சிறந்த மனைவியாவாள். இது இல்வாழ்க்கையின் மாண்பையும் கற்பின் பெருமையையும் விளக்கும் பாடலாகும்.",
   "english": "A true wife, in time of poverty, if friends come in enough to drink up the sea, performs her duties with kindness of speech. When in the straitened time they cook and eat with but one pot of water on the hearth,— if relatives arrive enough to drain the sea, the soft-voiced dame, the glory of her home, well fulfils each seemly duty.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "குடநீரட்",
-          "root": null,
+          "root": "பெயரெச்சம் / இரண்டாம் வேற்றுமை உருபும் பயனும் உடன்தொக்க தொகை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "குடத்தை நீரால் என்ற பொருளில் வரும்",
+          "gloss": "குட நீர்"
         },
         {
           "form": "டுண்ணும்",
-          "root": null,
+          "root": "வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உண்ணும் என்ற பொருள் தருவது",
+          "gloss": "உண்ணும்"
         },
         {
           "form": "இடுக்கட்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "துன்பம், வறுமை",
+          "gloss": "துன்பமான"
         },
         {
           "form": "பொழுதும்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காலம்",
+          "gloss": "காலத்திலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கடனீ",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கடலில் உள்ள நீர்",
+          "gloss": "கடல் நீர்"
         },
         {
           "form": "ரறவுண்ணும்",
-          "root": null,
+          "root": "ஐயப்பாடு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "கேளிர்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உறவினர், விருந்தினர்",
+          "gloss": "உறவினர்"
         },
         {
           "form": "வரினும்",
-          "root": null,
+          "root": "வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வந்தாலும்",
+          "gloss": "வந்தாலும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "கடனீர்மை",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செய்ய வேண்டிய கடமைப் பண்பு",
+          "gloss": "கடமைப் பண்பு"
         },
         {
           "form": "கையாறாக்",
-          "root": null,
+          "root": "வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செயலால், இயன்ற உதவியாக",
+          "gloss": "செயலாகக்கொண்டு"
         },
         {
           "form": "கொள்ளு",
-          "root": null,
+          "root": "வினைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஏற்றுக்கொள்ளும்",
+          "gloss": "கொள்ளும்"
         },
         {
           "form": "மடமொழி",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மென்மையான சொற்களைப் பேசுபவள்",
+          "gloss": "மெல்லியல்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "மாதர்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பெண்",
+          "gloss": "பெண்"
         },
         {
           "form": "மனைமாட்சி",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இல்லறத்தின் பெருமை",
+          "gloss": "வீட்டின் பெருமை"
         },
         {
           "form": "யாள்.",
-          "root": null,
+          "root": "விகுதி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பெண்பால் வினைமுற்று விகுதி",
+          "gloss": "ஆவாள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மனைமாட்சி",
+      "category": "பண்பாடு",
+      "description": "வறுமை நிலையிலும் விருந்தினர்களை இன்முகத்துடன் வரவேற்று உபசரிப்பது தமிழ்ப் பண்பாட்டின் உச்சமாகக் கருதப்படுகிறது.",
+      "sourceVerse": "naladiyar_382",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.914533+00:00"
+  },
+  "yazhi_urai": "வறுமையால் கஷ்டப்படும் காலத்தில் ஒரு பானை சோற்றைச் சமைத்துச் சாப்பிடும் நிலை இருந்தாலும், பெரிய அளவில் விருந்தினர்கள் வந்தாலும், இன்முகத்தோடு அவர்களை வரவேற்று உபசரிப்பவளே சிறந்த மனைவி ஆவாள். அப்படிப்பட்ட நற்பண்பு கொண்டவரே இல்லத்தின் உண்மையான விளக்காகத் திகழ்வார்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.914533+00:00"
+  },
+  "transliteration": "kuṭanīraṭ ṭuṇṇum iṭukkaṭ poḻutum\nkaṭanī raṟavuṇṇum kēḷir variḻum\nkaṭanīrmai kaiyāṟāk koḷḷu maṭamoḻi\nmādar manemāṭci yāḷ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.914533+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. மோனை, எதுகை மற்றும் இயைபு தொடை நயங்கள் இப்பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.914533+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.914533+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.914533+00:00"
+  }
 }

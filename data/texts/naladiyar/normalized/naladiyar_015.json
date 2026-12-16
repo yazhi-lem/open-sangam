@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எனக்குத்தாய் ஆகியாள் என்னைஈங் கிட்டுத்\nதனக்குத்தாய் நாடியே சென்றாள் - தனக்குத்தாய்\nஆகி யவளும் அதுவானால் தாய்த்தாய்க்கொண்டு\nஏகும் அளித்திவ் வுலகு.",
-  "urai": null,
+  "urai": "எனக்குத் தாயாக இருந்தவள் என்னை இவ்வுலகில் விட்டுவிட்டுத் தன் தாயைத் தேடி இறந்து சென்றாள். அவளுக்குத் தாயாக இருந்தவரும் அவ்வாறே இறந்து போக, தாய்க்குத் தாய் என்று இந்த உலகத்தில் தலைமுறைத் தொடர்ச்சி இடைவிடாமல் சென்று கொண்டே இருக்கிறது. இதுவே இவ்வுலகின் இயல்பும் இரக்கமற்ற தன்மையுமாகும். இளமையும் வாழ்வும் நிலையற்றவை என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Endless series of successive generations. My mother bare me, left me here, and went to seek her mother, who in the selfsame manner has gone in search; and thus in ceaseless round goes on the mother-quest. Such is the grace this world affords !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எனக்குத்தாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எனக்கு + தாய்",
+          "gloss": "எனது தாய்"
         },
         {
           "form": "ஆகியாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "ஆகி + ஆள்",
+          "gloss": "ஆனவள்"
         },
         {
           "form": "என்னைஈங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்னை + ஈங்கு",
+          "gloss": "என்னை இங்கு"
         },
         {
           "form": "கிட்டுத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கிட்டு + த்",
+          "gloss": "நெருங்கி / விட்டு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தனக்குத்தாய்",
-          "root": null,
+          "root": "தனி + கு + தாய் (ஐயப்பாடு: தன் தாய்)",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தமக்குத் தாய் என்னும் பொருளில் வந்த தொடர்",
+          "gloss": "தன் தாய்"
         },
         {
           "form": "நாடியே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடுப",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நாடி + ஏ",
+          "gloss": "தேடிக்கொண்டு"
         },
         {
           "form": "சென்றாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்லு",
+          "urichol": "வினைமுற்று",
+          "etymology": "சென் + ற் + ஆள்",
+          "gloss": "சென்றாள் (இறந்தாள்)"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தனக்குத்தாய்",
-          "root": null,
+          "root": "தனி + கு + தாய் (ஐயப்பாடு: தன் தாய்)",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தமக்குத் தாய் என்னும் பொருளில் வந்த தொடர்",
+          "gloss": "தன் தாய்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஆகி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆகு + இ",
+          "gloss": "ஆகி"
         },
         {
           "form": "யவளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவள்",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அவள் + உம்",
+          "gloss": "அந்தப் பெண்ணும்"
         },
         {
           "form": "அதுவானால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "நிபந்தனை வினை",
+          "etymology": "அது + ஆய் + ஆல்",
+          "gloss": "அவ்வாறே சென்றால்"
         },
         {
           "form": "தாய்த்தாய்க்கொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாய் + தாய் + கொண்டு",
+          "gloss": "தாய்க்குத் தாய் என்று"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஏகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏகு",
+          "urichol": "பயநிலை",
+          "etymology": "ஏகு + உம்",
+          "gloss": "செல்லும்"
         },
         {
           "form": "அளித்திவ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளி",
+          "urichol": "உரிச்சொல்",
+          "etymology": "அளித்து + இவ்",
+          "gloss": "இரக்கமுடையது / இயல்புடையது இவ்"
         },
         {
           "form": "வுலகு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உலகம்",
+          "gloss": "உலகம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இளமை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "மனித வாழ்க்கை நிலையற்றது என்பதையும், தலைமுறை தலைமுறையாக மரணம் தொடர்ந்து நிகழ்வதையும் தத்துவார்த்தமாக விளக்கும் சங்க/அற இலக்கியக் கோட்பாடு.",
+      "sourceVerse": "naladiyar_015",
+      "references": []
+    },
+    {
+      "title": "தாய்வழித் தொடர்ச்சி",
+      "category": "வரலாறு",
+      "description": "குடும்ப அமைப்பில் தாயைத் மையமாகக் கொண்டு தலைமுறைகள் சுட்டிக்காட்டப்படும் முறைமை.",
+      "sourceVerse": "naladiyar_015",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:20.533005+00:00"
+  },
+  "yazhi_urai": "பெற்ற தாய் தன் அம்மாவைத் தேடிப் போய்விட்டார்; அந்த அம்மாவும் தன் அம்மாவைத் தேடிப் போய்விட்டார். இப்படியே தலைமுறை தலைமுறையாக அனைவரும் இறந்து போவதுதான் இந்த உலகத்தின் வழியாக்கும். இளமையும் செல்வமும் நிலைக்காது என்பதை இது காட்டுகிறது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:20.533005+00:00"
+  },
+  "transliteration": "enakkuttāy ākiyāḷ ennaiyīṅ kiṭṭut\ntanakkuttāy nādiyē ceṉṟāḷ - tanakkuttāy\nāki yavaḷum atuvānāl tāyttāykkoṇṭu\nēkum aḷittiiv vulaku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:20.533005+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பிலமைந்தது. முதல் அடி முதல் இறுதி அடி வரை எதுகை மற்றும் மோனை நயங்கள் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:20.533005+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:20.533005+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:25.036947+00:00"
+  }
 }

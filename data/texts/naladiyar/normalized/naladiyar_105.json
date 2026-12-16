@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தினைத்துணைய ராகித்தந் தேசுள் அடக்கிப்\nபனைத்துணையார் வைகலும் பாடழிந்து வாழ்வர்\nநினைப்பக் கிடந்த தெவனுண்டாம் மேலை\nவினைப்பயன் அல்லால் பிற.",
-  "urai": null,
+  "urai": "முன்பு தினை அளவு சிறியவர்களாக இருந்தவர்கள் தங்கள் பெருமையை உள்ளே அடக்கிப் பனை போன்ற பெரியவர்களாக விளங்குவதும் உண்டு; முன்பு பனை போன்ற பெருமையுடையவர்கள் நாள்தோறும் புகழைக் கெடுத்துத் தினை அளவு சிறுமை அடைந்து வாழ்வதும் உண்டு. ஆழ்ந்து சிந்தித்துப் பார்த்தால், முற்பிறப்பில் செய்த வினைப்பயனைத் தவிர வேறு என்ன காரணம் இருக்க முடியும்? மனிதர்களின் உயர்வும் தாழ்வும் அவரவர் முற்பிறப்புச் செயல்களின் பயனே ஆகும்.",
   "english": "Vicissitudes of life are fate. Those who lose like stately palms, when their greatness is gone, become small asthe millet seed, hiding their glory within, —and so they pass their days. This is the fruit of deeds of former days: when you think of it, what other cause can there be?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தினைத்துணைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தினை + துணை",
+          "urichol": "பெயரடை",
+          "etymology": "தினை அளவினை உடைய",
+          "gloss": "தினை அளவு சிறிய"
         },
         {
           "form": "ராகித்தந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகித் + தந்து (ஆகிக் + தந்து)",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆகி தந்து எனப் பிரிந்து வரும்",
+          "gloss": "ஆகித் தந்து"
         },
         {
           "form": "தேசுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேசு + உள்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "ஒளி அல்லது பெருமை உள்ளே",
+          "gloss": "ஒளியினை/பெருமையை உள்ளே"
         },
         {
           "form": "அடக்கிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒடுக்கி",
+          "gloss": "அடக்கி"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பனைத்துணையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பனை + துணை + ஆர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பனை போன்ற அளவை உடையவர்கள்",
+          "gloss": "பனை அளவு பெரியவர்கள்"
         },
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "இடைச்சொல்/காலம்",
+          "etymology": "நாள்தோறும்",
+          "gloss": "நாள்தோறும்"
         },
         {
           "form": "பாடழிந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாடு + அழிந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "புகழ் கெட்டு",
+          "gloss": "புகழ் கெட்டு"
         },
         {
           "form": "வாழ்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினைமுற்று",
+          "etymology": "வாழும் வாழ்வு",
+          "gloss": "வாழ்வார்கள்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "நினைப்பக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நினை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சிந்திக்க",
+          "gloss": "எண்ணிப் பார்த்தால்"
         },
         {
           "form": "கிடந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிட",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உள்ள",
+          "gloss": "உள்ள"
         },
         {
           "form": "தெவனுண்டாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எவன் + உண்டாம்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "மேலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "பெயரடை",
+          "etymology": "முன்பு உள்ள (முற்பிறப்பு)",
+          "gloss": "முற்பிறப்பு சார்ந்த"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "வினைப்பயன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை + பயன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செயல்களின் விளைவு",
+          "gloss": "வினையின் பயன்"
         },
         {
           "form": "அல்லால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தவிர",
+          "gloss": "தவிர"
         },
         {
           "form": "பிற.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிற",
+          "urichol": "அடுக்கு/பன்மை சொல்",
+          "etymology": "வேறு எவையும்",
+          "gloss": "வேறு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பழவினை",
+      "category": "பண்பாடு",
+      "description": "முற்பிறப்பில் செய்த நல்வினைகள் அல்லது தீவினைகளின் பயனே இபிறப்பில் ஒருவரின் உயர்வாகவும் தாழ்வாகவும் அமைகிறது என்ற கருத்தை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_105",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:58.954192+00:00"
+  },
+  "yazhi_urai": "முன்னாடி ரொம்ப சின்னதா இருந்தவங்க திடீர்னு பெரிய ஆளா ஆகுறதும், பெரிய ஆளா இருந்தவங்க திடீர்னு பெருமையெல்லாம் இழந்து சின்னதா போறதும் நடக்கும். இதையெல்லாம் யோசிச்சுப் பார்த்தா, நாம முற்பிறவுல செய்த வினையின் பயன் தான்னு புரியும். இதுக்கு வேற என்ன காரணம் இருக்க முடியும்?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:58.954192+00:00"
+  },
+  "transliteration": "tinaittuṇaiyar āgittan tēsuḷ aḍakkip\npanaittuṇaiyar vaigalum pādaḷindu vāḻvar\nniṉaippak kiḍanda tevaṇuṇḍām mēlai\nviṉaippayaṉ allāl piṟa.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:58.954192+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை நயமும், இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை நயமும் கொண்டு அழகு சேர்க்கிறது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:58.954192+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:58.954192+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:58.954192+00:00"
+  }
 }

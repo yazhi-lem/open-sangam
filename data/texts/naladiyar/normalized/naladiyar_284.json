@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உண்டாய போழ்தின் உடைந்துழிக் காகம்போல்\nதொண்டரா யிரவர் தொகுபவே - வண்டாய்த்\nதிரிதரும் காலத்துத் தீதிலிரோ என்பார்\nஒருவரும் இல்வுலகத் தில்.",
-  "urai": null,
+  "urai": "செல்வம் உள்ள காலத்தில், ஒருவரின் ஆதரவை நாடி காகங்கள் கூட்டம் போன்று ஆயிரக்கணக்கான தொண்டர்கள் அவரைச் சூழ்ந்து நிற்பார்கள். ஆனால், வண்டு போல வறுமைக்காலத்தில் எங்கும் பொருள் தேடி அலையும் காலத்தே, 'உங்களுக்குத் தீது எதுவும் இல்லையோ?' என்று நலம் விசாரிப்பவர் இந்த உலகத்தில் ஒருவரும் இல்லை. செல்வம் இருக்கும்போது மொய்க்கும் கூட்டத்தினர், வறுமை வந்ததும் தம்மை மறந்து விலகிவிடுவர் என்ற உலக இயல்பை இப்பாடல் விளக்குகிறது.",
   "english": "Time-serving friends. When wealth is there, obsequious myriads will assemble, like crows around the fallen corpse. When wealth, as the beetle wheels its flight, is gone, no one in all the world will ask, ‘Is it well with you?'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உண்டாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உண் (உள்ளதான) + ஆய",
+          "gloss": "உள்ளதான / பெற்றிருந்த"
         },
         {
           "form": "போழ்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பொழுது என்பதன் திரிபு",
+          "gloss": "காலத்தில் / நேரத்தில்"
         },
         {
           "form": "உடைந்துழிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உடைதல் + உழி",
+          "gloss": "செல்வம் அழியும் காலத்தில்"
         },
         {
           "form": "காகம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காக்கை",
+          "urichol": "உவம உருபு",
+          "etymology": "காகம் + போல்",
+          "gloss": "காகத்தைப் போல"
         }
       ]
     },
@@ -57,21 +57,21 @@
       "words": [
         {
           "form": "தொண்டரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொண்டர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொண்டர் + ஆர்",
+          "gloss": "அன்புடையாராக / தொண்டர்களாக"
         },
         {
           "form": "யிரவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆயிரம்",
+          "urichol": "எண்ணுப்பெயர்",
+          "etymology": "ஆயிரம் என்பதன் சுருக்கம்",
+          "gloss": "ஆயிரக்கணக்கானவர்கள்"
         },
         {
           "form": "தொகுபவே",
-          "root": null,
+          "root": "தொகு",
           "urichol": null,
           "etymology": null,
           "gloss": null
@@ -85,10 +85,10 @@
         },
         {
           "form": "வண்டாய்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வண்டு",
+          "urichol": "உவம உருபு",
+          "etymology": "வண்டு + ஆய்",
+          "gloss": "வண்டு போல"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "திரிதரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "திரி + தரு + உம்",
+          "gloss": "சுற்றித் திரிகின்ற"
         },
         {
           "form": "காலத்துத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காலம் + அத்து",
+          "gloss": "காலத்தில்"
         },
         {
           "form": "தீதிலிரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீது",
+          "urichol": "எதிர்மறை வினா",
+          "etymology": "தீது + இலீர் + ஓ",
+          "gloss": "தீங்கு ஏதுமின்றி நன்முறையில் இருக்கிறீர்களோ"
         },
         {
           "form": "என்பார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "என் + பார்",
+          "gloss": "என்று கேட்பவர்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஒருவரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒருவர் + உம்",
+          "gloss": "ஒருவரtqம்"
         },
         {
           "form": "இல்வுலகத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இல்லாத",
+          "etymology": "இல் + உலகம்",
+          "gloss": "இல்லாத உலகத்தில்"
         },
         {
           "form": "தில்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல் + அசை",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "காகம் உவமை",
+      "category": "பண்பாடு",
+      "description": "உணவைக் கண்டதும் கூட்டம் கூடும் காகங்களைப் போல, செல்வம் உள்ளவர்களிடம் பலர் சுற்றிக்கொண்டு இருப்பதை இப்பாடல் ஒப்பிடுகிறது.",
+      "sourceVerse": "naladiyar_284",
+      "references": []
+    },
+    {
+      "title": "வண்டு உவமை",
+      "category": "பண்பாடு",
+      "description": "மலர்களைத் தேடி அலையும் வண்டுகளைப் போல், பொருள் தேடித் திரியும் நிலையற்ற மனித வாழ்க்கையை இது குறிக்கிறது.",
+      "sourceVerse": "naladiyar_284",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:40.244608+00:00"
+  },
+  "yazhi_urai": "நம்மகிட்ட பணம் இருக்கும்போது காவக்கை மாதிரி ஆயிரம்பேர் சுத்துவாங்க. ஆனா, பணம் போயி வறுமை வந்துட்டா 'உங்களுக்கு என்னாச்சு'ன்னு கேக்கக்கூட இந்த உலகத்துல ஒருத்தனும் இருக்க மாட்டான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:40.244608+00:00"
+  },
+  "transliteration": "uṇḍāya pōḻthiṉ uṭaintuḻik kākampōl\ntoṇṭarā yiravar tokupavē - vaṇṭāyt\ntiritarum kālattut thītilirō eṇbār\noruvarum ilvulakat thil.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:40.244608+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட அமைந்துள்ள நேர்த்தியான நாலடியார் செய்யுள் இது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:40.244608+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:40.244608+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:21.961586+00:00"
+  }
 }

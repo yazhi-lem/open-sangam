@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இறப்பவே தீய செயினுந்தந் நட்டார்\nபொறுத்தல் தகுவதொன் றன்றோ - நிறக்கோங்கு\nஉருவவண் டார்க்கு முயர்வரை நாட\nஒருவர் பொறையிருவர் நட்பு.",
-  "urai": null,
+  "urai": "நிறைந்த பூக்களை உடைய கோங்கு மரங்களில் அழகிய வண்டுகள் மொய்க்கும் உயர்வான மலைநாட்டின் தலைவனே! நம் நண்பர்கள் எவ்வளவோ தீய செயல்களைச் செய்தாலும், அவற்றைப் பொறுத்துக் கொள்வதே தகுதியான செயலாகும்; ஏனெனில், ஒருவருடைய பொறுப்பால்தான் இருவரின் நட்பு நிலைபெறும்.",
   "english": "Bear all things! Lord of the lofty hilly land, where the bees hum through all the flowery Gongu-glade ! — Though friends should work us surpassing ills, the only thing that is meet is forbearance: patience of one is friendship of the twain.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இறப்பவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறப்பு",
+          "urichol": "இடைச்சொல் / உவம உருபு",
+          "etymology": "அதிகமாக, மிக",
+          "gloss": "மிகவும்"
         },
         {
           "form": "தீய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தீயது என்ற சொல்லின் வடிவம்",
+          "gloss": "தீமையானவற்றை"
         },
         {
           "form": "செயினுந்தந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செயினும் + தந்து / ஐயப்பாடு",
+          "gloss": "செய்தாலும்"
         },
         {
           "form": "நட்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நண்பர்",
+          "gloss": "நண்பர்கள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பொறுத்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பொறுத்தல் என்ற செயல்",
+          "gloss": "பொறுத்துக் கொள்ளுதல்"
         },
         {
           "form": "தகுவதொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தகுவது + ஒன்று",
+          "gloss": "பொருத்தமான ஒன்று"
         },
         {
           "form": "றன்றோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று",
+          "urichol": "அசைநிலை / வினா",
+          "etymology": "அல்லவோ",
+          "gloss": "அல்லவா"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நிறக்கோங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறம் + கோங்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நிறைந்த கோங்கு மரம்",
+          "gloss": "அரும்புவிட்ட கோங்கு மரம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உருவவண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உருவு + வண்டு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அழகிய வண்டு",
+          "gloss": "அழகிய வண்டுகள்"
         },
         {
           "form": "டார்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மலர்மாலை / மொய்க்கும்",
+          "gloss": "மொய்க்கும்"
         },
         {
           "form": "முயர்வரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயர் + வரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயர்ந்த மலை",
+          "gloss": "உயர்ந்த மலை"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி",
+          "etymology": "நாட்டை உடையவனே",
+          "gloss": "மலைநாட்டின் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஒருவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவர்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "தனது நபர்",
+          "gloss": "ஒருவர்"
         },
         {
           "form": "பொறையிருவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறை + இருவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொறுமை + இருவர்",
+          "gloss": "பொறுமையால் இருவரின்"
         },
         {
           "form": "நட்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்பு",
+          "gloss": "நட்பு நிலைபெறும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பின் இலக்கணம்",
+      "category": "பண்பாடு",
+      "description": "நண்பர்கள் செய்யும் பிழைகளைப் பொறுத்துக் கொள்ளுதலே சிறந்த நட்புக்கான இலக்கணம் என்று இந்நாலடியார் பாடல் பேசுகிறது.",
+      "sourceVerse": "naladiyar_223",
+      "references": []
+    },
+    {
+      "title": "பொறையும் நட்பும்",
+      "category": "பண்பாடு",
+      "description": "இருவர் கொள்ளும் நட்பில் ஒருவராவது பொறுமையைக் கடைப்பிடித்தால் மட்டுமே அப்பண்பு நிலைக்கும் என்ற ஆழமான கருத்து கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_223",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:48.380050+00:00"
+  },
+  "yazhi_urai": "அழகான மலைநாட்டின் தலைவனே! நண்பர்கள் நமக்கு எத்தম தீமைகள் செய்தாலும் அவற்றைப் பொறுத்துக் கொள்வதுதான் சரியான முறை. ஒருவராவது பொறுமை காத்தால் மட்டும்தான் அந்த நட்பு தொடரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:48.380050+00:00"
+  },
+  "transliteration": "irappavē tīya ceyinuntan naṭṭār\nporuttal taguvaton ranṟō - niṟakkōṅu\nuruvavaṇ ḍārkku muyarvarai nāḍa\noruvar poṟaiyiruvar naṭpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:48.380050+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்டது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் (இறப்பவே - நிறக்கோங்கு / பொறுத்தல் - உருவவண் - ஒருவர் - பொறையிருவர்), முதல் எழுத்து ஒன்றிவரும் மோனையும் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:48.380050+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:48.380050+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:48.380050+00:00"
+  }
 }

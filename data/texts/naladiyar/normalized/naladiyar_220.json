@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மாணஇப் பலரோடு பன்னாள் முயங்கிப்\nபெரிணஇப் பொருட்டக்கார்க் கோடலே வேண்டும்\nபாணஇ உயிர்செகுக்கும் பாம்பொடும் இன்னா\nமாணஇஇப் பின்னைப் பிரிவு.",
-  "urai": null,
+  "urai": "பலரோடு பல நாள் பழகி, அவர்களது குணங்களை நன்றாக ஆராய்ந்து, தகுதியுடையவரை மட்டும் நட்பாகக் கொள்ள வேண்டும். நச்சுப் பற்களை உடைய பாம்போடு கூடிப் பின் பிரிவது போன்றதுதான் தகுதியற்றோருடன் பழகிப் பின் பிரிவதும். ஆதலால், பலருடன் பழகினாலும் தகுதியானவரையே நட்பாகத் தேர்ந்தெடுக்க வேண்டும்.",
   "english": "Never forsake a friend ! When men have formed an intimacy (மரீஇ) separation afterwards even from a snake which slays with its tooth (பரீஇ), causes affliction (இன்னா) therefore associate intimately with many, and for many days take them to your bosom, conform to their tastes and habits (பொரீஇ ), and hold fast the really worthy ones.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மாணஇப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மாண் என்பதன் திரிபு",
+          "gloss": "மாண்புற/நன்றாக"
         },
         {
           "form": "பலரோடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர்",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "பல + ஓடு",
+          "gloss": "பல மனிதர்களுடன்"
         },
         {
           "form": "பன்னாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல்நாள்",
+          "urichol": "காலப்பெயர்",
+          "etymology": "பல் + நாள்",
+          "gloss": "பல நாட்கள்"
         },
         {
           "form": "முயங்கிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முயங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முயங்குதல் - தழுவுதல்/பழகுதல்",
+          "gloss": "நெருங்கிப் பழகி"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பெரிணஇப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரி",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "பொருட்டக்கார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருட்டக்கார்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பொருட்டு + தக்கார்",
+          "gloss": "தகுதியுடையவரை"
         },
         {
           "form": "கோடலே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொள் + தல் + ஏ",
+          "gloss": "கொள்ளுதல்"
         },
         {
           "form": "வேண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "பயனிலை",
+          "etymology": "வேண்டுதல்",
+          "gloss": "அவசியம்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "பாணஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாண்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "உயிர்செகுக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயிர்செகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உயிர் + செகுக்கும் (கொல்லும்)",
+          "gloss": "உயிரைக் கொல்லும்"
         },
         {
           "form": "பாம்பொடும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாம்பு",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "பாம்பு + ஒடும்",
+          "gloss": "பாம்போடு கூட"
         },
         {
           "form": "இன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "இன்மை/துன்பம்",
+          "gloss": "துன்பம் தரும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "மாணஇஇப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாண்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "பின்னைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பின்னை",
+          "gloss": "அதன் பின்பு"
         },
         {
           "form": "பிரிவு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிரி",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பிரிதல்",
+          "gloss": "பிரிதல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பாராய்தல்",
+      "category": "பண்பாடு",
+      "description": "பழகுவோரின் தன்மையை ஆராய்ந்து, தகுதியானவர்களுடன் மட்டுமே நட்பு கொள்ள வேண்டும் என்ற சங்க கால நெறி.",
+      "sourceVerse": "naladiyar_220",
+      "references": []
+    },
+    {
+      "title": "பாம்புப் பிரிவு",
+      "category": "சொல்",
+      "description": "உயிர் கொல்லும் பாம்போடு பழகுவதையும், தகுதியற்றோருடன் பழகுவதையும் உவமையாகக் காட்டியுள்ளது.",
+      "sourceVerse": "naladiyar_220",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:44.566518+00:00"
+  },
+  "yazhi_urai": "நிறைய பேர்கிட்ட பல நாள் பழகி, அதுல யாரு நல்லவங்கன்னு பார்த்து அவங்களோட மட்டும் நட்பு வச்சுக்கணும். விஷப்பாம்போட பழகிப் பிரியுறது எவ்வளவு ஆபத்தோ, அதே மாதிரிதான் தகுதியில்லாதவங்க கூட பழகிப் பிரியுறதும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:44.566518+00:00"
+  },
+  "transliteration": "māṇaip palarōṭu pannāḷ muyaṅkip\nperiṇaip poruṭṭakkārk kōṭalē vēṇṭum\npāṇaip uyirsekukkum pāmpoṭum innā\nmāṇaiip pinnaip pirivū",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:44.566518+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. பாடலில் சீர்களுக்கு இடையே மோனை மற்றும் எதுகை நயங்கள் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:44.566518+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:44.566518+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:44.566518+00:00"
+  }
 }

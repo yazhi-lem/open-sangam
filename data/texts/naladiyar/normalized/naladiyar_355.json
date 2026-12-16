@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தளிர்மேலே நிற்பினும் தட்டாமற் செல்லா\nஉளிநீரார் மாதோ கயவர் - அளிநீரார்க்\nகென்னானும் செய்யார் எனைத்தானும் செய்பவே\nஇன்னாங்கு செய்வார்ப் பெறின்.",
-  "urai": null,
+  "urai": "கயவர்கள் உளியைப் போன்றவர்கள் ஆவர்; தளிர் மீது நின்றாலும் தட்டாமல் நகராது போல, எவரும் தட்டினால் ஒழிய அவர்கள் தாமாக நன்மை செய்ய மாட்டார்கள். அன்பு உடையவர்களுக்கு அவர்கள் எதையும் செய்ய மாட்டார்கள்; ஆனால், தமக்குத் தீங்கு செய்பவரைப் பெற்றால், அவர்களுக்கு எத்தகைய தீங்கினையும் செய்வார்கள்.",
   "english": "You must extort from the base what you want. The base are like the chisel, that, though it is over the bud (to be sculptured), moves not without some one to strike it. On those who are courteous these confer no boon whatever. They will do everything for those who use violent means.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தளிர்மேலே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தளிர்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "தளிர் + மேல் + ஏ",
+          "gloss": "இளந்தளிரின் மேல்"
         },
         {
           "form": "நிற்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நில் + பினும்",
+          "gloss": "நின்றாலும்"
         },
         {
           "form": "தட்டாமற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தட்டு",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "தட்டு + ஆல் + அர்",
+          "gloss": "ாமல் இல்லாமல்"
         },
         {
           "form": "செல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "செல் + ஆ",
+          "gloss": "செல்லாது (நகராது)"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உளிநீரார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உளி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உளி + நீர் + ஆர்",
+          "gloss": "உளியைப் போன்ற இயற்கையையுடையவர்"
         },
         {
           "form": "மாதோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாதோ",
+          "urichol": "அசைநிலை இடைச்சொல்",
+          "etymology": "மாது + ஓ",
+          "gloss": "அசைச்சொல்"
         },
         {
           "form": "கயவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கயவன்",
+          "urichol": "பன்மைப் பெயர்",
+          "etymology": "கயம் + அர்",
+          "gloss": "தீய குணமுடையோர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அளிநீரார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அளி + நீர் + ஆர்க்கு",
+          "gloss": "அன்பு உடையவர்களுக்கு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கென்னானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எது",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "கென் + ஆனும்",
+          "gloss": "எதையும்"
         },
         {
           "form": "செய்யார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "செய் + ஆர்",
+          "gloss": "செய்ய மாட்டார்கள்"
         },
         {
           "form": "எனைத்தானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனைத்து",
+          "urichol": "அளவுப்பெயர்",
+          "etymology": "எனைத்து + ஆனும்",
+          "gloss": "எவ்வளவு சிறிதாயினும்"
         },
         {
           "form": "செய்பவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செய் + ப + ஏ",
+          "gloss": "தியைச் செய்வார்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "இன்னாங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்னா",
+          "urichol": "குறிப்புப் பெயரடை",
+          "etymology": "இன்னா + ஆங்கு",
+          "gloss": "தீமையாக"
         },
         {
           "form": "செய்வார்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "செய் + வார் + ஐ",
+          "gloss": "செய்கிறவரை"
         },
         {
           "form": "பெறின்.",
-          "root": null,
-          "urichol": null,
+          "root": "பெறு",
+          "urichol": "வினையெச்சம் / நிபந்தனைப் பொருள்",
           "etymology": null,
-          "gloss": null
+          "gloss": "பெற்றால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உளி உவமை",
+      "category": "பண்பாடு",
+      "description": "கல் அல்லது மரத்தில் வேலை செய்யும் உளியானது, சுத்தியால் தட்டினால் மட்டுமே நகர்ந்து வேலை செய்யும். அதைப் போலக் கயவர்களும் தண்டனைக்கோ அழுத்தத்திற்கோ அன்றித் தாமாக நல்லவை செய்ய மாட்டார்கள்.",
+      "sourceVerse": "naladiyar_355",
+      "references": []
+    },
+    {
+      "title": "கயவர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "தமக்கு அன்பு செய்பவர்க்கு எளிய உதவிகளையும் செய்யாத கயவர்கள், தமக்குத் தீங்கு செய்பவர்களுக்குப் பயந்து எத்தகைய தீய செயலையும் செய்வர் என்ற கயவர்களின் உளவியல் இப்பாடலில் விளக்கப்பட்டுகிறது.",
+      "sourceVerse": "naladiyar_355",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:44.200660+00:00"
+  },
+  "yazhi_urai": "கயவர்கள் உளியைப் போல, யாராவது தட்டினாத் தான் வேலை செய்வாங்க; அன்பு காட்டுறவங்களுக்கு ஒன்னும் செய்ய மாட்டாங்க. ஆனா, தமக்குத் தீங்கு செய்றவங்களுக்கு மட்டும் எவ்வளவுக் கேடு வேணும்னாலும் செய்வாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:44.200660+00:00"
+  },
+  "transliteration": "taḷirmēlē niṟpiṇum taṭṭāmaṟ cellā\nulinīrār mātō kayavar - aḷi-nīrārk\nkennānum seyyār eṉaittāṉum seybavē\niṉṉāṅku seyvārp peṟiṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:44.200660+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:44.200660+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:44.200660+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:51.684135+00:00"
+  }
 }

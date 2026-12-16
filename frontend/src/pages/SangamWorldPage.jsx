@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BookOpen, Compass, GitBranch, Sparkles } from 'lucide-react'
-import { TINAI_LIST } from '../data/tinaiWorld'
+import { TINAI_LIST, TINAI_WORLD } from '../data/tinaiWorld'
 import { KNOWLEDGE_BY_ID } from '../data/knowledge'
 import { POEMS } from '../data/poems'
 import useAppStore from '../store/useAppStore'
@@ -10,9 +10,11 @@ import Card from '../components/ui/Card'
 import Modal from '../components/ui/Modal'
 import Reveal from '../components/motion/Reveal'
 import GraphExplorer from './GraphExplorer'
+import SangamLanguage from '../components/language/SangamLanguage'
 import ResearchDesk from '../components/world/ResearchDesk'
 import ResearchNotes from '../components/world/ResearchNotes'
 import AvaiBriefs from '../components/world/AvaiBriefs'
+import WorldStage from '../components/world/WorldStage'
 
 const StoriesSection = lazy(() => import('../components/world/StoriesSection'))
 
@@ -64,6 +66,8 @@ function TinaiDetail({ tinai, language }) {
   const poems = POEMS.filter((p) => p.tinai?.includes(tinai.id)).slice(0, 6)
   return (
     <div className="space-y-4 text-sm">
+      <WorldStage tinaiId={tinai.id} />
+
       <div className={`rounded-xl bg-gradient-to-br ${tinai.colors.primary} p-4 text-white`}>
         <p className="text-2xl" aria-hidden="true">{tinai.emoji}</p>
         <h3 className={`mt-1 text-2xl font-bold ${language === 'ta' ? 'tamil' : ''}`}>{L(tinai.ta, tinai.en)}</h3>
@@ -210,8 +214,21 @@ function KnowledgeBlock({ section, language }) {
 export default function SangamWorldPage() {
   const language = useAppStore((s) => s.language)
   const L = (ta, en) => pick(language, ta, en)
-  const [tab, setTab] = useState(() => HASH_TAB[window.location.hash] || 'overview')
-  const [detailTinai, setDetailTinai] = useState(null)
+  // `?tinai=<id>` (command palette, graph links) opens that zone's detail.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const linkedTinai = TINAI_WORLD[searchParams.get('tinai')] || null
+  const [tab, setTab] = useState(() => (linkedTinai ? 'tinai' : HASH_TAB[window.location.hash] || 'overview'))
+  const [pickedTinai, setDetailTinai] = useState(null)
+  const detailTinai = pickedTinai || linkedTinai
+  const closeDetail = () => {
+    setDetailTinai(null)
+    if (linkedTinai) {
+      setSearchParams((params) => {
+        params.delete('tinai')
+        return params
+      }, { replace: true })
+    }
+  }
 
   const peopleSections = ['age', 'akam-puram', 'tinai-porul', 'puram-tinai', 'poets', 'patrons', 'music', 'life']
     .map((id) => KNOWLEDGE_BY_ID[id])
@@ -263,6 +280,8 @@ export default function SangamWorldPage() {
               </div>
             ))}
           </div>
+
+          <SangamLanguage compact />
 
           <div className="grid gap-3 sm:grid-cols-2">
             {[
@@ -360,7 +379,7 @@ export default function SangamWorldPage() {
 
       <Modal
         open={Boolean(detailTinai)}
-        onClose={() => setDetailTinai(null)}
+        onClose={closeDetail}
         title={detailTinai ? L(detailTinai.ta, detailTinai.en) : ''}
       >
         {detailTinai && <TinaiDetail tinai={detailTinai} language={language} />}

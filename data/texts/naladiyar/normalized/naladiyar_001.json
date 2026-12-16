@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அறுசுவை யுண்டி அமர்ந்தில்லாள் ஊட்ட\nமறுசிகை நீக்கியுண் டாரும் - வறிஞராய்ச்\nசென்றிரப்பர் ஓரிடத்துக் கூழ்எனின், செல்வம்ஒன்று\nஉண்டாக வைக்கற்பாற் றன்று.",
-  "urai": null,
+  "urai": "அறுசுவை உணவினை விருப்பத்துடன் மனைவியர் ஊட்டிட, மறுமுறை கேட்கும் உணவையும் விலக்கி வயிறார உண்டவர்கள், பிற்காலத்தில் ஏழைகள হয়ে வேறு இடத்திற்குச் சென்று பிச்சை எடுப்பர். ஆதலால், செல்வம் என்பது நிலையானதாகக் கருதத்தக்க பொருள் அன்று. மனிதரின் செல்வம் எப்போது வேண்டுமானாலும் அழியக்கூடியது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Who today dine luxuriously tomorrow beg Those who ate erewhile, course after course, food of six flavours, supplied by their complaisant spouse, now roam as paupers and beg a mess of pottage here and there; if so, let wealth be counted as a thing of nought!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அறுசுவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறுசுவை",
+          "urichol": "பெயரடை",
+          "etymology": "ஆறு + சுவை",
+          "gloss": "ஆறு சுவைகள்"
         },
         {
           "form": "யுண்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உண் என்னும் வேர்ச்சொதியிலிருந்து வந்தது",
+          "gloss": "உணவு"
         },
         {
           "form": "அமர்ந்தில்லாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அமர் + இல் + ஆல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அமர்ந்து + இல் + ஆள்",
+          "gloss": "விருப்பத்துடன் மனைவியானவள்"
         },
         {
           "form": "ஊட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஊட்டு என்பதன் திரிபு",
+          "gloss": "உணவளிக்க"
         }
       ]
     },
@@ -57,38 +57,38 @@
       "words": [
         {
           "form": "மறுசிகை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறுசிகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மறு + சிகை (மறுமுறை அளிக்கும் உணவு)",
+          "gloss": "மறுமுறை தரும் உணவு"
         },
         {
           "form": "நீக்கியுண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீக்கு + உண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீக்கி + உண்டு",
+          "gloss": "வேண்டாம் என்று நீக்கிவிட்டு உண்ட"
         },
         {
           "form": "டாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உண்டாரும் என்பது ஈறு கெட்டது",
+          "gloss": "உண்டவர்களும்"
         },
         {
           "form": "-",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "-",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "வறிஞராய்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வறிஞர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வறுமை உடையவர்",
+          "gloss": "வறுமைப்பட்டவராய்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சென்றிரப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்லு + இரப்பு",
+          "urichol": "வினைமுற்று",
+          "etymology": "சென்று + இரப்பர்",
+          "gloss": "போய்ப் பிச்சை எடுப்பார்கள்"
         },
         {
           "form": "ஓரிடத்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒரு + இடம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஓர் + இடத்து",
+          "gloss": "ஒரு இடத்தில்"
         },
         {
           "form": "கூழ்எனின்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூழ் + எனின்",
+          "gloss": "கூழ் என்றாலும்"
         },
         {
           "form": "செல்வம்ஒன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம் + ஒன்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம் + ஒன்று",
+          "gloss": "செல்வம் என்று சொல்லப்படுவது"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உண்டாக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உண்டாக",
+          "gloss": "நிலைத்திருக்க"
         },
         {
           "form": "வைக்கற்பாற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வைப்பு + பால்",
+          "gloss": "மதித்து வைக்கத்தக்க"
         },
         {
           "form": "றன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தன் எதிர்மறை வினைமுற்று",
+          "gloss": "அன்று (நிலைத்ததன்று)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "செல்வம் நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "மனித வாழ்வின் செல்வம் நிலைத்ததன்று; அது எப்போது வேண்டுமானாலும் மாறலாம் என்ற பௌத்த மற்றும் சமணக் கருத்துகளின் தாக்கத்தைக் கொண்டுள்ளது.",
+      "sourceVerse": "naladiyar_001",
+      "references": []
+    },
+    {
+      "title": "அறுசுவை",
+      "category": "சொல்",
+      "description": "இனிப்பு, புளிப்பு, உப்பு, கசப்பு, கார்ப்பு, துவர்ப்பு என்ற ஆறு வகையான சுவைகளைக் குறிக்கும் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_001",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:33:59.882542+00:00"
+  },
+  "yazhi_urai": "முன்பு சுவையான உணவை ஆசையோடு சாப்பிட்டவர்கள், ஏழையாகிப் போய் எங்கோ பிச்சை எடுப்பார்கள். அதனாலே செல்வம் எப்போதுமே நிலைச்சு நிற்கும் ஒன்னு கிடையாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:33:59.882542+00:00"
+  },
+  "transliteration": "aṟuśuvai yuṇdi amarntillāḷ ūṭṭa\nmaṟuśikai nīkkiyuṇ ṭārum - vaṟiñarāyச்\nśenṟirappar ōriṭatuk kūḻeṉin, śelvamoṉṟu\nuṇḍāka vaikkaṟpāṟ ṟaṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:33:59.882542+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செவ்வனே பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:33:59.882542+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:33:59.882542+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:34.319093+00:00"
+  }
 }

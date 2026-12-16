@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெருமுத் தரையர் பெரிதுவந் தீயும்\nகருனைச்சோ றார்வர் கயவர் - கருனையைப்\nபேரும் அறியார் நனிவிரும்பு தாளாண்மை\nநீரும் அமிழ்தாய் விடும்.",
-  "urai": null,
+  "urai": "பெருமுத்தரையர் என்னும் சிற்றரசர்கள் மிகுந்த மகிழ்ச்சியுடன் வழங்கும் கறிச்சோற்றைக் கயவர்கள் உண்பர். விடாமுயற்சியின் சிறப்பை அறியாத அவர்கள், அத்தகைய கறிச்சோற்றின் பெயரைக் கூட அறிய மாட்டார்கள். ஆனால், கடின உழைப்பால் முயற்சியை விரும்பிச் செய்யும் சான்றோரின் உழைப்பால் கிடைத்த நீரும் கூட அமிழ்தாக மாறிவிடும்.",
   "english": "The scant fare of the laborious is the diet of the gods. The base feed full of rice and savoury food, that men, great lords of the triple lands, with generous gladness give; but water won with willing strenuous toil by those who know, not savoury food by name even, will turn to nectar.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெருமுத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமுத்தரையர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை + முத்தரையர்",
+          "gloss": "பெரிய முத்தரையர்"
         },
         {
           "form": "தரையர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தரையர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முத்தரையர் குடிமக்கள்/மன்னர்கள்",
+          "gloss": "முத்தரையர் என்னும் அரசர்"
         },
         {
           "form": "பெரிதுவந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிது உவர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெரிது + உவந்து",
+          "gloss": "மிகவும் மகிழ்ந்து"
         },
         {
           "form": "தீயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தரும் / வழங்கும்",
+          "gloss": "வழங்கும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கருனைச்சோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருனைச்சோறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கருனை (சேப்பங்கிழங்கு அல்லது கறி) + சோறு",
+          "gloss": "கறி கலந்த சோறு"
         },
         {
           "form": "றார்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உண்பார்கள்",
+          "gloss": "உண்பர்"
         },
         {
           "form": "கயவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கயவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பண்பில்லாதவர்",
+          "gloss": "அற்பமானவர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கருனையைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கருனை (கறி வகை)",
+          "gloss": "கருனை உணவை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பேரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெயர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெயர்",
+          "gloss": "பெயரையும்"
         },
         {
           "form": "அறியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "அறிய மாட்டார்கள்",
+          "gloss": "அறியாதவர்கள்"
         },
         {
           "form": "நனிவிரும்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "நனிவிரும்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நனி (மிக) + விரும்பு",
           "gloss": null
         },
         {
           "form": "தாளாண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாளாண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாள் (முயற்சி) + ஆண்மை",
+          "gloss": "விடாமுயற்சி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நீரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தண்ணீர்",
+          "gloss": "நீரும் கூட"
         },
         {
           "form": "அமிழ்தாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அமிழ்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அமிழ்தாக",
+          "gloss": "அமிழ்தாக"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "துணைவினை",
+          "etymology": "மாறுபடும்",
+          "gloss": "மாறிவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பெருமுத்தரையர்",
+      "category": "வரலாறு",
+      "description": "பண்டைய காலத்தில் தமிழகத்தின் ஒரு பகுதியை ஆட்சி செய்த சிற்றரசர்கள் அல்லது குறுநில மன்னர்கள்.",
+      "sourceVerse": "naladiyar_200",
+      "references": []
+    },
+    {
+      "title": "தாளாண்மை",
+      "category": "பண்பாடு",
+      "description": "முயற்சி அல்லது விடாமுயற்சியைக் குறிக்கும் ஒரு சிறந்த பண்பாட்டுச் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_200",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:58.001374+00:00"
+  },
+  "yazhi_urai": "பெருமுத்தரையர் தரும் நல்ல உணவைக் கயவர்கள் விரும்பி உண்பார்கள். உழைப்பின் பெருமையை அறியாதவர்கள் அவர்கள். ஆனால், விடாமுயற்சியால் பெறும் சாதாரண நீர்கூட அமிழ்தைப் போல இனிமையானதாகிவிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:58.001374+00:00"
+  },
+  "transliteration": "perumuth tharaiyar perithuvan thiyum\nkarunaichcho rarvar kayavar - karunaiyaip\nperum ariyaar nanivirumbu thaalaanmai\nneerum amizhthaay vidum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:58.001374+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் இப்பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:58.001374+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:58.001374+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:58.001374+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மாற்றாராய் நின்றுதம் மாறேற்பார்க்கு ஏலாமை\nஆற்றாமை என்னார் அறிவுடையார் - ஆற்றாமை\nநேர்த்தின்னா மற்றவர் செய்தக்கால் தாம்அவரைப்\nபேர்த்தின்னா செய்யாமை நன்று.",
-  "urai": null,
+  "urai": "நம்முடன் பகைவர்களாக நின்று நம்மை எதிர்ப்பவர்களுடன் சண்டையிடாமல் விலகிச் செல்வதை, அறிவுடையோர் தங்களின் வமைக்குறைவாக (இயலாமையாக) கருத மாட்டார்கள். பகைவர்கள் நமக்கு பொறுக்க முடியாத தீமைகளைச் செய்தபோதிலும், நாம் அவர்களுக்குத் திரும்பித் தீமை செய்யாமல் இருப்பதுவே மிகச்சிறந்த செயலாகும். சினம் கொள்ளாமல் பொறுமையைக் கடைப்பிடிப்பது அறிஞர்களின் நெறியாகும்.",
   "english": "Return not evil for evil. When men stand forth as our enemies, and would begin the conflict, to decline the strife is not, in the language of the wise, lack of power. Even when men have confronted and done us intolerable evils, it is good not to do them evil in return.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மாற்றாராய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாற்றார்",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "மாற்று + ஆர்",
+          "gloss": "பகைவர்களாக"
         },
         {
           "form": "நின்றுதம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று + தம்",
+          "gloss": "நிலைபெற்று தம்மை"
         },
         {
           "form": "மாறேற்பார்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாறு + ஏற்பார்க்கு",
+          "gloss": "எதிர்த்து நிற்பவர்க்கு"
         },
         {
           "form": "ஏலாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏல்",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "ஏல் + ஆமை",
+          "gloss": "ஏற்காமை / சண்டையிடாமை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஆற்றாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "ஆற்று + ஆமை",
+          "gloss": "இயலாமை / வமைக்குறைவு"
         },
         {
           "form": "என்னார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "என் + ஆர்",
+          "gloss": "என்று சொல்ல மாட்டார்கள்"
         },
         {
           "form": "அறிவுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவு + உடை + ஆர்",
+          "gloss": "அறிஞர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஆற்றாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஆற்று + ஆமை",
+          "gloss": "பொறுக்க முடியாத"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நேர்த்தின்னா",
-          "root": null,
+          "root": "புணர்ச்சி / பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நேர் (தக்க, நேர்ந்த) என்னும் சொல் தீமை என்பதோடு புணர்ந்து வந்தது.",
+          "gloss": "தக்க தீமை / நேர்ந்த தீமை"
         },
         {
           "form": "மற்றவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "மற்று + அவர்",
+          "gloss": "பகைவர்"
         },
         {
           "form": "செய்தக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய் + தக்கால்",
+          "gloss": "செய்தால்"
         },
         {
           "form": "தாம்அவரைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "pronoun",
+          "etymology": "தாம் + அவரை",
+          "gloss": "தாம் அவர்களை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பேர்த்தின்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேர்த்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பேர்த்து + இன்னா",
+          "gloss": "மீண்டும் தீமை"
         },
         {
           "form": "செய்யாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "செய் + ஆமை",
+          "gloss": "செய்யாமல் இருத்தல்"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நல் + து",
+          "gloss": "நல்லது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சினம் இன்மை",
+      "category": "பண்பாடு",
+      "description": "பகைவர்கள் நமக்குத் தீங்கு செய்தாலும் அவர்களுக்குத் தீமை செய்யாமல் பொறுமையைக் கடைப்பிடித்தல் தமிழ்ப் பண்பாட்டின் உயர்ந்த அறநெறியாகும்.",
+      "sourceVerse": "naladiyar_067",
+      "references": []
+    },
+    {
+      "title": "அறிவுடையார் செயல்",
+      "category": "சொல்",
+      "description": "எதிர்ப்பவர்களிடம் சண்டைக்குச் செல்லாமையைத் தங்களின் இயலாமையாக அறிஞர்கள் கருத மாட்டார்கள்; அதுவே அவர்களின் பக்குவத்தைக் காட்டும்.",
+      "sourceVerse": "naladiyar_067",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:55.243291+00:00"
+  },
+  "yazhi_urai": "நம்மோடு பகை கொண்டு சண்டைக்கு வருபவர்களிடம் நாம் சண்டைக்குப் போகாமல் விலகினால், அதை நம்மால் முடியவில்லை என்று அறிஞர்கள் நினைக்க மாட்டார்கள். எதிரிகள் நமக்கு எவ்வளவோ கெடுதல் செய்தாலும், நாமும் அவர்களுக்குத் திரும்பக் கெடுதல் செய்யாமல் இருப்பதே ரொம்ப நல்லது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:55.243291+00:00"
+  },
+  "transliteration": "māṟṟārāy niṉṟu tam māṟēṟpārkku ēlāmai\nāṟṟāmai eṉṉār aṟivuḍaiyār - āṟṟāmai\nnērt tiṉṉā maṟṟavar seyṯakkāl tām avaraip\npērtt tiṉṉā seyyāmai naṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:55.243291+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் சீராக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:55.243291+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:55.243291+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:33.829035+00:00"
+  }
 }

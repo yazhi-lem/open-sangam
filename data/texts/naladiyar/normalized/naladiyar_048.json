@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பண்டம் அறியார் படுசாந்தும் கோதையும்\nகண்டுபா ராட்டுவார் கண்டிலர்கொல் - மண்டிப்\nபெடைச்சேவல் வன்கழுகு பேர்த்திட்டுக் குத்தும்\nமுடைச்சாகா டச்சிற் றுழி.",
-  "urai": null,
+  "urai": "மனித உடலின் உண்மையான தன்மையை அறியாதவர்கள், அதற்குப் பூசப்படும் சந்தனக் குழம்பையும் சூட்டப்படும் மலர் மாலையையும் கண்டு வியந்து பாராட்டுகின்றனர். ஊன் நாறும் இந்த உடல் வண்டியின் அச்சு முறிந்தது போல அழியும் போது, பெடையும் சேவலுமாகிய வலிய கழுகுகள் கூட்டமாக வந்து அதனைத் தோண்டிப் புதைத்துத் தின்பதை அவர்கள் காணவில்லையோ? இப்பாடல் உடலின் தூய்மையின்மையையும் அதன் அழியும் தன்மையையும் விளக்குகிறது.",
   "english": "The body a prey to corruption. They know not what the body is; with sandal paste and flowers they make it fine. Have they not seen, I pray, the vultures and their mates in flocks with busy beaks devour the body foul when the chariot-axle is snapt?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பண்டம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்டம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழமையான சொல்",
+          "gloss": "உடல் (பொருள்)"
         },
         {
           "form": "அறியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "வினைமுற்று",
+          "etymology": "அறிதல் என்பதன் எதிர்மறை",
+          "gloss": "அறியாதவர்கள்"
         },
         {
           "form": "படுசாந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாந்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பூசப்படும் சந்தனம்",
+          "gloss": "பூசப்படும் சந்தனமும்"
         },
         {
           "form": "கோதையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாலை",
+          "gloss": "மலர் மாலையும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கண்டுபா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "பார்த்து",
+          "gloss": "பார்த்து"
         },
         {
           "form": "ராட்டுவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாராட்டு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "போற்றுதல்",
+          "gloss": "புகழ்ந்து பேசுபவர்கள்"
         },
         {
           "form": "கண்டிலர்கொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினா விடை",
+          "etymology": "கண்டிலர் + கொல்",
+          "gloss": "காணவில்லையோ"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மண்டிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மண்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நெருங்கி",
+          "gloss": "நெருங்கி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெடைச்சேவல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெடை, சேவல்",
+          "urichol": "கூட்டுப் பெயர்",
+          "etymology": "பெண், ஆண் பறவை",
+          "gloss": "பெடையும் சேவலுமாகிய"
         },
         {
           "form": "வன்கழுகு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழுகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வலிய கழுகு",
+          "gloss": "வலிய கழுகுகள்"
         },
         {
           "form": "பேர்த்திட்டுக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேர்த்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "புரட்டி",
+          "gloss": "புரட்டி"
         },
         {
           "form": "குத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குத்து",
+          "urichol": "வினைச்சொல்",
+          "etymology": "கொத்துதல்",
+          "gloss": "கொத்தித் தின்னும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "முடைச்சாகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முடை, சாகாடு",
+          "urichol": "கூட்டுப் பெயர்",
+          "etymology": "நாற்றமுடைய வண்டி",
+          "gloss": "நாற்றமடிக்கும் வண்டி போன்ற உடல்"
         },
         {
           "form": "டச்சிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அச்சு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வண்டியின் அச்சு",
+          "gloss": "வண்டி அச்சு"
         },
         {
           "form": "றுழி.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடம் / காலம்",
+          "gloss": "அழியும் போது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உடலின் தன்மை",
+      "category": "பண்பாடு",
+      "description": "உடலைச் சந்தனம், மலர் கொண்டு அழகு செய்தாலும் அது நிலையற்றது மற்றும் அழியக்கூடியது என்ற சமணக் கொள்கையை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_048",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.158289+00:00"
+  },
+  "yazhi_urai": "நம்ம உடம்பின் உண்மையான நிலையைப் புரிந்து கொள்ளாதவங்க, அதுக்கு பூசுற சந்தனத்தையும் போடுற மலர்களையும் பார்த்துப் புகழ்றாங்க. வண்டி அச்சு முறிஞ்சு விழுற மாதிரி உடல் அழியும் போது, கழுகுகள் வந்து அதைக் கொத்தித் தின்னுறதை அவங்க பார்க்கலையா?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.158289+00:00"
+  },
+  "transliteration": "paṇṭam aṟiyār paṭuṣāntum kōtaiyum\nkaṇṭupā rāṭṭuvār kaṇṭilarko l — maṇṭip\npeṭaiččeval vaṉkaḻuku pērttiṭṭuk kutśśum\nmuṭaiččākā ṭacciṟ ṟuḻi.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.158289+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நான்கு அடி வெண்பாவில் மோனை, எதுகை நயங்கள் செவ்வனே அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.158289+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.158289+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.158289+00:00"
+  }
 }

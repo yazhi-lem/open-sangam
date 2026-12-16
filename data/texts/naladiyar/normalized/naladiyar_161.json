@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பொறுப்பரென் றெண்ணிப் புரைதீர்ந்தார் மாட்டும்\nவெறுப்பன செய்யாமை வேண்டும் - வெறுத்தபின்\nஆர்க்கும் அருவி யணிமலை நன்னாட\nபேர்க்குதல் யார்க்கும் அரிது.",
-  "urai": null,
+  "urai": "குளிர்ந்த அருவிகள் விழும் அழகிய மலைநாட்டின் தலைவனே! குற்றமற்ற பெரியவர்கள் நமது பிழைகளைப் பொறுத்துக் கொள்வார்கள் என்று எண்ணி, அவர்களுக்கு மனவருத்தம் தரும் செயல்களைச் செய்யக் கூடாது. அவர்கள் நம் மீது கோபம் கொண்டால், பின்பு அவர்களின் மனமாற்றத்தைப் பெற்றெடுப்பது எவர்க்கும் இயலாத செயலாகும். ஆதலால், எத்தகையோரிடமும் வெறுப்படையச் செய்யும் செயல்களைச் செய்யாமல் காத்துக் கொள்ளுதல் வேண்டும்.",
   "english": "It is difficult to regain the forfeited favour of good men. Lord of the pleasant land whose hills resounding water-falls adorn ! — You may not even to faultless men do things that enkindle wrath; for when their wrath is once kindled, it is hard for any one to change their mood.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பொறுப்பரென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "வினைமுற்றுப் பகுதி + விகுதி",
+          "etymology": "பொறுத்தல் என்ற செயலிலிருந்து உருவானது",
+          "gloss": "பொறுத்துக் கொள்வார்கள் என்று"
         },
         {
           "form": "றெண்ணிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்ணு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எண்ணுதல் என்ற சொல்லின் திரிபு",
+          "gloss": "நினைத்து"
         },
         {
           "form": "புரைதீர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புரை",
+          "urichol": "பெயரெச்சம் / வினையாலணையும் பெயர்",
+          "etymology": "குற்றம் நீங்கியவர்கள்",
+          "gloss": "குற்றமற்ற சான்றோர்"
         },
         {
           "form": "மாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாட்டு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இடம் என்னும் பொருளில் வரும் சொல்",
+          "gloss": "இடத்திலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வெறுப்பன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெறு",
+          "urichol": "பலவின்பால் வினைமுற்றுப் பெயர்",
+          "etymology": "வெறுப்பைத் தரும் செயல்கள்",
+          "gloss": "கோபமூட்டும் காரியங்களை"
         },
         {
           "form": "செய்யாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "செய்தல் என்பதன் எதிர்மறை",
+          "gloss": "செய்யாமல் இருத்தல்"
         },
         {
           "form": "வேண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "விதிவிலக்கு வினைமுற்று",
+          "etymology": "விரும்புதல் / கடப்பாடு",
+          "gloss": "அவசியமாகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வெறுத்தபின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெறு",
+          "urichol": "கால இடைநிலை எச்சம்",
+          "etymology": "கோபம் கொண்ட பிறகு",
+          "gloss": "கோபித்த பின்னர்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஆர்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்",
+          "urichol": "பெயரடை / வினாப்பெயர்",
+          "etymology": "யார் என்னும் சொல்லின் திரிபு",
+          "gloss": "எந்த ஒருவர்க்கும்"
         },
         {
           "form": "அருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மலை உச்சியிலிருந்து விழும் நீர்",
+          "gloss": "நீரூற்று அருவி"
         },
         {
           "form": "யணிமலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அழகு பொருந்திய மலை",
+          "gloss": "அழகிய மலை"
         },
         {
           "form": "நன்னாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "நல்ல நாட்டை உடையவனே",
+          "gloss": "நல்ல மலைநாட்டின் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பேர்க்குதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேர்க்கு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "மாற்றுதல் / நீக்குதல்",
+          "gloss": "மனம் மாறுதல்"
         },
         {
           "form": "யார்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "எந்த மனிதருக்கும்",
+          "gloss": "எவர்க்கும்"
         },
         {
           "form": "அரிது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிது",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "கடினமானது",
+          "gloss": "முடியாத செயலாகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பெரியாரைப் பிழையாமை",
+      "category": "பண்பாடு",
+      "description": "குற்றமற்ற சான்றோர்களிடம் தவறு செய்தாலும் அவர்கள் பொறுத்துக் கொள்வார்கள் என்ற துணிச்சலில் அவர்களுக்குத் தீங்கு செய்யக்கூடாது என்ற அறநெறியைக் இப்பண்பாட்டுக் குறிப்பு வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_161",
+      "references": []
+    },
+    {
+      "title": "சினம் கொள்ளும் தன்மை",
+      "category": "சொல்",
+      "description": "சான்றோர்களின் சினம் எளிதில் வராது; ஆனால் ஒருமுறை சினம் கொண்டுவிட்டால் அதனை மாற்றுவது கடினம் என்ற இயல்பைப் பாடலின் மூலம் அறியலாம்.",
+      "sourceVerse": "naladiyar_161",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:38.331599+00:00"
+  },
+  "yazhi_urai": "அருவி கொட்டும் மலைநாட்டவனே! நல்லவர்கள் நம்மை மன்னிப்பார்கள் என்று நினைத்து அவர்களுக்குக் கோபம் வரும் காரியங்களைச் செய்யக்கூடாது. அவர்கள் நம் மீது ஒருமுறை கோபித்துக்கொண்டால், பிறகு அவர்களின் மனதை மாற்றுவது யாருக்கும் முடியாத காரியமாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:38.331599+00:00"
+  },
+  "transliteration": "porupparen reṇṇip puraṟīrntār māṭṭum\nveṟuppana seyyāmai vēṇḍum - veṟuttapin\nārkkum aruvi yaṇimalai naṇṇāḍa\npērkkutal yārkkum aritu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:38.331599+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் அழகாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:38.331599+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:38.331599+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:38.331599+00:00"
+  }
 }

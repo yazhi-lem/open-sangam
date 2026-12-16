@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "யானை யனைவர் நண்பெரிணஇ நாயனையார்\nகேண்மை கெழீஇக் கொளல்வேண்டும், - யானை\nஅறிந்தறிந்தும் பாகனையே கொல்லும், எறிந்தவேல்\nமெய்யதா வால்குழைக்கும் நாய்.",
-  "urai": null,
+  "urai": "யானையைப் போன்ற தன்மை உடையவர்களின் நட்பைக் கைவிட்டு, நாயைப் போன்ற தன்மை உடையவர்களின் நட்பைப் போற்றிப் பெற வேண்டும். ஏனெனில், யானையானது தன்னை வளர்த்துப் பழக்கிய பாகனையே பலமுறை அறிந்திருந்தும் கொன்றுவிடும் இயல்புடையது. ஆனால், நாய் தன் மீது எறியப்பட்ட வேல் உடலில் பட்டுத் துன்புறுத்தினாலும், தன் எஜமானைக் கண்டால் வாலை ஆட்டி அன்பு செலுத்தும்.",
   "english": "The elephant and the dog, types of false and true friends. Forsaking friendship with those who resemble the elephant, embrace and hold fast intimacy with those who are like the dog; for the elephant will slay even its keeper though it has long known him ; but the dog will wag its tail when it has in its body the javelin (hurled at it by its angry master).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "யானை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யானை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இயற்கைப் பெயர்",
+          "gloss": "யானை"
         },
         {
           "form": "யனைவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனையவர்",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அனை + அவர்",
+          "gloss": "அத்தகையவர்"
         },
         {
           "form": "நண்பெரிணஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்பு + எரிஇ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நட்பினை நீக்கி",
+          "gloss": "நட்பைக் கைவிட்டு"
         },
         {
           "form": "நாயனையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாய் + அனையார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாயைப் போன்றவர்கள்",
+          "gloss": "நாயைப் போன்ற தன்மையுடையவர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்புப் பொருள் தரும் சொல்",
+          "gloss": "நட்பு"
         },
         {
           "form": "கெழீஇக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெழீஇ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொருந்தி",
+          "gloss": "பொருந்திப் பெற்று"
         },
         {
           "form": "கொளல்வேண்டும்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள் + வேண்டும்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொள்ள வேண்டும்",
+          "gloss": "கொள்ளுதல் வேண்டும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "யானை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யானை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விலங்குப் பெயர்",
+          "gloss": "யானை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அறிந்தறிந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி + அறிதல்",
+          "urichol": "இடைச்சொல் தொடர்",
+          "etymology": "நன்கு அறிந்திருந்தும்",
+          "gloss": "பலமுறை அறிந்திருந்தும்"
         },
         {
           "form": "பாகனையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாகன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "யானைப்பாகன் + ஏ",
+          "gloss": "பாகனையே"
         },
         {
           "form": "கொல்லும்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உயிரை எடுக்கும்",
+          "gloss": "கொன்றுவிடும்"
         },
         {
           "form": "எறிந்தவேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எறிதல் + வேல்",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "எறியப்பட்ட வேல்",
+          "gloss": "எறியப்பட்ட வேற்படை"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "மெய்யதா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெய் + அது + ஆய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உடம்பிடத்தே இருக்க",
+          "gloss": "உடம்பில் பட்டுத் தங்க"
         },
         {
           "form": "வால்குழைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வால் + குழை",
+          "urichol": "வினைமுற்று",
+          "etymology": "வாலை ஆட்டி மகிழும்",
+          "gloss": "வாலை ஆட்டி அன்பு காட்டும்"
         },
         {
           "form": "நாய்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விலங்குப் பெயர்",
+          "gloss": "நாய்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பாராய்தல்",
+      "category": "பண்பாடு",
+      "description": "யார் எத்தகைய குணங்களைக் கொண்டிருந்தாலும், ஆபத்தில் கைவிடாத உண்மையான நட்பு எத்தகையது என்பதை விலங்குகளை உவமையாகக் கொண்டு ஆராய்ந்துரைக்கும் பண்பாடு நாலடியாரில் காணப்படுகிறது.",
+      "sourceVerse": "naladiyar_213",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.897762+00:00"
+  },
+  "yazhi_urai": "யானை மாதிரி இருக்கிறவங்களோட நட்பை விட்டுடணும், நாய் மாதிரி இருக்கிறவங்களோட நட்பை வச்சுக்கணும். ஏன்னா, யானை தன்னை வளர்த்த பாகனையே கொன்னுடும்; ஆனா நாய், தன்னை அடிச்சாலும் எஜமான பார்த்தா வாலாட்டிப் பழகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.897762+00:00"
+  },
+  "transliteration": "yāṉai yaṉaivar naṇpeṟi-i nāṉaiyār\nkēṇmai keḻīk koḷalvēṇṭum, - yāṉai\naṟintarintum pākaṉaiyē kollum, eṟintavēl\nmeyyatā vālkuḻaikkum nāy.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.897762+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட நாலடியார் பாடலாகும். முதல் அடியில் 'யானை' - 'நாயனையார்' என மோனையும், இரண்டாம் சீர்களில் எதுகையும் இணைந்து வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.897762+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.897762+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.897762+00:00"
+  }
 }

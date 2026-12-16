@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கருத்துணர்ந்து கற்றறிந்தார் கேண்மையெஞ் ஞான்றுங்\nகுருத்தின் கரும்புதின் ற்றறே - குருத்திற்கு\nஎதிர்செலத்தின் றன்ன தகைத்தரோ, என்றும்\nமதுர மிலாளர் தொடர்பு.",
-  "urai": null,
+  "urai": "மற்றவர்களின் மனக் கருத்தை உணர்ந்து நூல்களைக் கற்றுணர்ந்த அறிஞர்களின் நட்பு, கரும்பின் குருத்துப்பகுதியிலிருந்து நுனியை நோக்கித் தின்பது போல நாளுக்கு நாள் இனிமை தருவதாகும். மாறாக, உள்ளத்தில் இன்சொல்லும் இனிமையும் இல்லாதவர்களின் நட்பு, கரும்பின் வேர்ப்பகுதியிலிருந்து நுனியை நோக்கி எதிராகத் தின்பது போல நாளுக்கு நாள் கடினமாய் மாறுவதாகும். அறிவுடையோரின் நட்பு எப்போதும் இன்பம் தரும் என்பதைக் கரும்பின் சுவைக்கும் முறையைக் கொண்டு இப்பாடல் விளக்குகிறது.",
   "english": "Satisfying friendships. Intimacy with those who understand the real intention (of one's words), and who have acquired wisdom by learning, will at all times be like eating sweet cane from the tender shoots; but attachment to those who have no sweetness of disposition is like eating it in a direction opposite to the tender shoot (it grows harder and less sweet).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கருத்துணர்ந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருத்து + உணர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கருத்தினை அறிதல்",
+          "gloss": "மற்றவர் கருத்தை அறிந்து"
         },
         {
           "form": "கற்றறிந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல் + அறி",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கற்றுத் தெளிந்தவர்",
+          "gloss": "நூல்களைக் கற்றுணர்ந்த அறிஞர்"
         },
         {
           "form": "கேண்மையெஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை + எஞ்",
+          "urichol": "பெயர்ச்சொல் + இடைச்சொல்",
+          "etymology": "நட்பு + எப்பொழுதும்",
+          "gloss": "நட்பு எப்பொழுதும்"
         },
         {
           "form": "ஞான்றுங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஞான்று",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "காலம்",
+          "gloss": "காலத்தும் (எப்பொழுதும்)"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "குருத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குருத்து",
+          "urichol": "பெயர்ச்சொல் (ஐந்தாம் வேற்றுமை)",
+          "etymology": "கரும்பின் நுனிப்பகுதி",
+          "gloss": "கரும்பின் குருத்திலிருந்து"
         },
         {
           "form": "கரும்புதின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரும்பு + தின்",
+          "urichol": "பெயர்ச்சொல் + வினைச்சொல்",
+          "etymology": "கரும்பு தின்னுதல்",
+          "gloss": "கரும்பைத் தின்பது"
         },
         {
           "form": "ற்றறே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்று + அற்று + ஏ",
+          "urichol": "உவம உருபு",
+          "etymology": "போலவே",
+          "gloss": "போலவே"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "குருத்திற்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குருத்து",
+          "urichol": "பெயர்ச்சொல் (நான்காம் வேற்றுமை)",
+          "etymology": "குருத்து + கு",
+          "gloss": "கரும்பின் குருத்தை நோக்கி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "எதிர்செலத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எதிர் + செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எதிராகச் செல்லுதல்",
+          "gloss": "மாறான திசையில் செல்லுதல்"
         },
         {
           "form": "றன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்ன",
+          "urichol": "உவம உருபு",
+          "etymology": "போல",
+          "gloss": "போன்ற"
         },
         {
           "form": "தகைத்தரோ,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகைமை + தரோ",
+          "urichol": "குறிப்புப் பெயரச்சம்",
+          "etymology": "தன்மை உடையது",
+          "gloss": "தன்மையைக் கொண்டது"
         },
         {
           "form": "என்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்றும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எக்காலத்தும்",
+          "gloss": "எப்பொழுதும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "மதுர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதுரம்",
+          "urichol": "பெயரடை",
+          "etymology": "இனிமை",
+          "gloss": "இனிமையான"
         },
         {
           "form": "மிலாளர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இலாளர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல்லாதவர்",
+          "gloss": "இனிமை இல்லாதவர்களின்"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழக்கம்",
+          "gloss": "நட்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கரும்பு உவமை",
+      "category": "பண்பாடு",
+      "description": "கரும்பின் குருத்துப்பகுதி இனிப்பாகவும், அடிப்பகுதி நார்களைக் கொண்டும் கடினமாகவும் இருக்கும் என்பதை அடிப்படையாகக் கொண்டு சங்க இலக்கியத்தில் நட்பின் தன்மையை விளக்கப் பயன்படுத்தும் உவமையாகும்.",
+      "sourceVerse": "naladiyar_211",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:26.779508+00:00"
+  },
+  "yazhi_urai": "நல்லா படிச்சு மத்தவங்க மனசப் புரிஞ்சுகிட்டவங்களோட நட்பு, கரும்பைக் குருத்துல இருந்து நுனி வரைக்கும் கடிச்சுத் தின்னுற மாதிரி ரொம்ப இனிப்பா இருக்கும். ஆனா, மனத்துல இனிமையே இல்லாதவங்களோட நட்பு, கரும்பைக் கீழிருந்து மேல் நோக்கித் தின்னுற மாதிரி சக்கையாகிப் போயிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:26.779508+00:00"
+  },
+  "transliteration": "karuttuṇarntu kaṟṟaṟintār kēṇmaiyeñ ñāñcuṅ\nkuruttiṉ karumputiṉ ṟaṟṟē - kuruttiṟku\netirselatiṉ ṟaṉṉa takaittarō, eṉṟum\nmatura milāḷar toṭarpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:26.779508+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் சீருக்கும் இரண்டாம் சீருக்கும் இடையே மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் வகையில் எதுகை நயமும் சீர்பட அமைந்துள்ள விதியைப் பின்பற்றியுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:26.779508+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:26.779508+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:26.779508+00:00"
+  }
 }

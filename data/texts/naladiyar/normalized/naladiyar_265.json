@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நல்லார் நயவர் இருப்ப நயமிலாக்\nகல்லார்க்கொன் றாகிய காரணம் - தொல்லை\nவினைப்பய னல்லது வேனெடுங் கண்ணாய்\nநினைப்ப வருவதொன் றில்.",
-  "urai": null,
+  "urai": "நல்ல குணமும் நற்பண்பும் உடையவர்கள் வறுமையில் வாடிக் கொண்டிருக்க, எந்த நல்ல பண்பும் இல்லாத கல்லாதவர்கள் செல்வம் பெற்று வாழ்வதற்கான காரணம் என்னவென்று வேல் போன்ற நீண்ட கண்களை உடையவளே நீ சிந்தித்துப் பார். அப்படி அவர்கள் செல்வம் பெறுவதற்கு முற்பிறப்பில் செய்த தீவினையின் பயன் அல்லாமல், அறிவுள்ளவர்களால் நினைக்கத்தக்க வேறு காரணம் எதுவும் இல்லை. இதுவே ஊழ்வினையின் பயனாகும்.",
   "english": "Men fortunate who seem not to deserve it. While pleasant folk and just abide (in poverty), you ponder why men unjust and ignorant have any joy. It is fruit of 'ancient deeds', thou whose long eyes are darts :—to thoughtful mind no other cause occurs.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பவப்பெயர்",
+          "etymology": "நல் + ஆர்",
+          "gloss": "நல்லவர்கள்"
         },
         {
           "form": "நயவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நயம்",
+          "urichol": "பண்பாட்டுப் பெயர்",
+          "etymology": "நயம் + அர்",
+          "gloss": "நற்பண்புடையவர்"
         },
         {
           "form": "இருப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "செய்து என் எச்சம்",
+          "etymology": "இரு + ப",
+          "gloss": "இருக்க"
         },
         {
           "form": "நயமிலாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நயம்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "நயம் + இல் + ஆ",
+          "gloss": "பண்பில்லாத"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கல்லார்க்கொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்சம் + உம்",
+          "etymology": "கல்லார் + க்கு + ஒன்றும்",
+          "gloss": "கல்லாதவருக்கு ஒன்றும்"
         },
         {
           "form": "றாகிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஆகு + இய",
+          "gloss": "உண்டாகிய"
         },
         {
           "form": "காரணம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காரணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழி திரிபு",
+          "gloss": "காரணம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தொல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொல்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "தொல் + ஐ",
+          "gloss": "பழமையான"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வினைப்பய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வினை + பயன்",
+          "gloss": "ஊழ்வினையின் பயன்"
         },
         {
           "form": "னல்லது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்லது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அல் + து",
+          "gloss": "தவிர"
         },
         {
           "form": "வேனெடுங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வேல் + நெடுமை",
+          "gloss": "வேல் போன்ற நீண்ட"
         },
         {
           "form": "கண்ணாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "கண் + ஆய்",
+          "gloss": "கண்களை உடையவளே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "நினைப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நினை",
+          "urichol": "செய்து என் எச்சம்",
+          "etymology": "நினை + ப",
+          "gloss": "சிந்தித்துப் பார்க்க"
         },
         {
           "form": "வருவதொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வருவது + ஒன்று",
+          "gloss": "உண்டாவது ஒன்று"
         },
         {
           "form": "றில்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இல்லை குறிப்பு வினைமுற்று",
+          "etymology": "இல்",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வினைப்பயன்",
+      "category": "பண்பாடு",
+      "description": "முற்பிறப்பில் செய்த நல்வினை அல்லது தீவினையின் பயனே இவ்பிறப்பில் இன்ப துன்பங்களாக அனுபவிக்கப்படும் என்ற சமண மற்றும் தமிழ்ப் பண்பாட்டுக் கோட்பாடு.",
+      "sourceVerse": "naladiyar_265",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:03.177765+00:00"
+  },
+  "yazhi_urai": "நல்லவர்கள் கஷ்டப்பட, கெட்டவர்களும் படிக்காதவர்களும் பணக்காரர்களாக இருப்பதற்குக் காரணம் என்ன தெரியுமா? வேல் போன்ற கண்களை உடையவளே, அது முற்பிறவி வினையின் பயனே தவிர வேறு ஒன்றும் இல்லை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:03.177765+00:00"
+  },
+  "transliteration": "nallār nayavar iruppa nayamilāk\nkallārkkoṉ ṟākiya kāraṇaṁ - tollai\nviṉaippaya ṉallatup vēṉeṭuṅ kaṇṇāy\nniṉaippa varuvatoṉ ṟil.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:03.177765+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:03.177765+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:03.177765+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:03.177765+00:00"
+  }
 }

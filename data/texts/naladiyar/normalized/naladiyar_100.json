@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடிப்பிடு கண்முரசம் காதத்தோர் கேட்பர்\nஇடித்து முழங்கியதோர் யோசனையோர் கேட்பர்\nஅடுக்கிய மூவுலகும் கேட்குமே சான்றோர்\nகொடுத்தா ரெனப்படும் சொல்.",
-  "urai": null,
+  "urai": "காவலன் கட்டளையிட்ட முரசின் ஒலியைக் காத தூரத்திலுள்ளவர்கள் கேட்பார்கள். இடித்து முழங்கும் மேகத்தின் ஒலியைக் காத தூரத்தை விட அதிகமான ஒரு யோசனை தூரத்திலுள்ளவர்கள் கேட்பார்கள். ஆனால், சான்றோர் பிறருக்குக் கொடுத்தனர் என்று சொல்லப்படும் புகழோ அடுக்குக் கோடிகளாக உள்ள மூவுலகமும் கேட்கும்.",
   "english": "The fame of charitable deeds. The sound of beaten drum a katham off they'll hear; the thunder's voice through a whole yojanai will reach men's ears; the three successive worlds will hear the word that says, ‘Men excellent their gifts have given.'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கடிப்பிடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடி",
+          "urichol": "பெயரடை",
+          "etymology": "கடிபடு - கடிப்பிடு எனத் திரிந்தது",
+          "gloss": "கட்டளையிட்ட / கடுமையான"
         },
         {
           "form": "கண்முரசம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + முரசம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முரசின் கண் பகுதி",
+          "gloss": "முரசு"
         },
         {
           "form": "காதத்தோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காசம் / காதம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீட்டலளவைப்பெயர்",
+          "gloss": "காத தூரத்தில் உள்ளவர்கள்"
         },
         {
           "form": "கேட்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கேள் + பர்",
+          "gloss": "கேட்பார்கள்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "இடித்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இடி + து",
+          "gloss": "இடித்து முழங்கி"
         },
         {
           "form": "முழங்கியதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முழங்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முழங்கியது + ஓர்",
+          "gloss": "முழங்குகின்ற"
         },
         {
           "form": "யோசனையோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யோசனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீட்டலளவைப்பெயர்",
+          "gloss": "யோசனை தூரத்தில் உள்ளவர்கள்"
         },
         {
           "form": "கேட்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கேள் + பர்",
+          "gloss": "கேட்பார்கள்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "அடுக்கிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடுக்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அடுக்கு + இய",
+          "gloss": "அடுக்கப்பட்ட"
         },
         {
           "form": "மூவுலகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூன்று + உலகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மூவகை உலகம்",
+          "gloss": "மூன்று உலகங்களும்"
         },
         {
           "form": "கேட்குமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கேட்கும் + ஏ (அசைச்சொல்)",
+          "gloss": "கேட்கும்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஓர் -> சான்றோர்",
+          "gloss": "அறிவுடையோர் / பெரியோர்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "கொடுத்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொடுத்து என்பதன் வিকারம்",
+          "gloss": "கொடுத்து"
         },
         {
           "form": "ரெனப்படும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்று + எனப்படும்",
+          "gloss": "என்று சொல்லப்படும்"
         },
         {
           "form": "சொல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல்",
+          "gloss": "புகழ்ச்சிச் சொல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகைப் புகழ்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் கொடைக்குரிய புகழ் என்பது உலகனைத்தும் பரவக்கூடிய பெருமையுடையது என்பதை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_100",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:52.442926+00:00"
+  },
+  "yazhi_urai": "முரசு சத்தம் கொஞ்ச தூரத்துக்கும், இடி சத்தம் இன்னும் கொஞ்சம் தூரத்துக்கும் கேட்கும். ஆனா, நல்லவங்க மத்தவங்களுக்குக் கொடுத்தாங்கிற புகழ் இந்த உலகம் முழுசும் கேட்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:52.442926+00:00"
+  },
+  "transliteration": "kaṭippiṭu kaṇmurasam kātattōr kēṭpar\niṭittu muḻaṅkiyatōr yōsaṉaiyōr kēṭpar\naṭukkiya mūvulakum kēṭkumē sāṉṟōr\nkoṭuttā reṉappaṭum sol.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:52.442926+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:52.442926+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:52.442926+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:52.442926+00:00"
+  }
 }

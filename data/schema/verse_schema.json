@@ -97,6 +97,31 @@
       ],
       "description": "Modern Tamil prose rendering (Urai). Null until AI-generated and verified."
     },
+    "uraiMeta": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Provenance for an AI-drafted urai field, written by backend/python/ai/generate_study_layers.py. Same shape as englishMeta.",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runId": {
+          "type": "string"
+        }
+      }
+    },
     "yazhi_urai": {
       "type": [
         "string",
@@ -110,6 +135,70 @@
         "null"
       ],
       "description": "Provenance for an AI-drafted yazhi_urai field, written by backend/python/ai/translate_with_gemini.py. Same shape as englishMeta.",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runId": {
+          "type": "string"
+        }
+      }
+    },
+    "transliteration": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO-15919 Roman transliteration, one line per source line. Machine-drafted by backend/python/ai/generate_study_layers.py."
+    },
+    "transliterationMeta": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Provenance for an AI-drafted transliteration field.",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runId": {
+          "type": "string"
+        }
+      }
+    },
+    "poetics": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "யாப்பியல் note: metre, line count, மோனை / எதுகை. Machine-drafted."
+    },
+    "poeticsMeta": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Provenance for an AI-drafted poetics field.",
       "properties": {
         "provider": {
           "type": "string"
@@ -297,6 +386,31 @@
               "type": "string"
             }
           }
+        }
+      }
+    },
+    "notesMeta": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Provenance for AI-drafted culturalNotes, written by backend/python/ai/generate_study_layers.py.",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "promptVersion": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runId": {
+          "type": "string"
         }
       }
     },

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உருவும் இளமையும் ஒண்பொருளும் உட்கும்\nஒருவழி நில்லாமை கண்டும் - ஒருவழி\nஒன்றேயும் இல்லாதான் வாழ்க்கை உடம்(பு)இட்டு\nநின்றுவீழ்ந் தக்க(து) உடைத்து.",
-  "urai": null,
+  "urai": "உடலின் அழகு, இளமை, சிறந்த செல்வம், மற்றும் பிறர் அஞ்சும் பெருமை ஆகியவை நிலையாக ஒரு இடத்திலும் நிற்பதில்லை என்பதை அறிந்திருந்தும், அறம் அல்லது நல்ல செயல் எதையும் செய்யாத ஒருவனின் வாழ்க்கை, வெறும் உடல் எடுத்து நின்று, பின் உடலோடு சேர்ந்து வீழ்ந்து அழியும் தன்மை உடையதாகும். இத்தகைய வாழ்க்கை, வெறும் உடல் வாழ்வாகவே முடியும். அறநெறியைப் பின்பற்றாதவனின் செல்வம் மற்றும் இளமை பயனற்றவை.",
   "english": "A merely animal life. Beauty and youth, and glittering wealth and reverence abide not in one stay. To him who, though he sees this, does no single virtuous act in this one stage of being, life's joy stands with the body and falls with it.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உருவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உருவுதல் / வடிவம்",
+          "gloss": "வடிவம் அல்லது அழகு"
         },
         {
           "form": "இளமையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இளமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இளமைப் பருவம்",
+          "gloss": "இளமைப் பருவம்"
         },
         {
           "form": "ஒண்பொருளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒண்பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒண் + பொருள்",
+          "gloss": "சிறந்த செல்வம்"
         },
         {
           "form": "உட்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உட்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அச்சம் / பெருமிதம்",
+          "gloss": "அச்சத்திற்குரிய பெருமை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஒருவழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவழி",
+          "urichol": "இடைச்சொல் / இடப்பொருள்",
+          "etymology": "ஒரு + வழி",
+          "gloss": "ஒரு இடத்தில்"
         },
         {
           "form": "நில்லாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "நில் + ஆமை",
+          "gloss": "நிலைபெறாமை"
         },
         {
           "form": "கண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காண் + உம்",
+          "gloss": "பார்த்தும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஒருவழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவழி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஒரு + வழி",
+          "gloss": "ஒரு காலத்தில் / ஒரு சிறிதும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒன்றேயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று",
+          "urichol": "எண் பெயர்",
+          "etymology": "ஒன்று + ஏ + உம்",
+          "gloss": "ஒன்றையும்கூட"
         },
         {
           "form": "இல்லாதான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "குறிப்பு வினைமுற்றுப் பெயர்",
+          "etymology": "இல்லாதவன்",
+          "gloss": "அறம் இல்லாதவன்"
         },
         {
           "form": "வாழ்க்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "வாழ் + கை",
+          "gloss": "வாழ்க்கை முறை"
         },
         {
           "form": "உடம்(பு)இட்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடம்பு + இட்டு",
+          "gloss": "உடலைத் தாங்கி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நின்றுவீழ்ந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில் / வீழ்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று + வீழ்ந்து",
+          "gloss": "நிலைத்து நின்று வீழும்"
         },
         {
           "form": "தக்க(து)",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தக்கது",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "தகு + அ",
+          "gloss": "தகுதியான தன்மையை"
         },
         {
           "form": "உடைத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடைத்து",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "உடைமைப் பொருள்",
+          "gloss": "கொண்டுள்ளது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பழவினை",
+      "category": "பண்பாடு",
+      "description": "மனிதனின் உடலும் செல்வமும் நிலையற்றவை என்பதை உணர்ந்து, அறப்பணிகளைச் செய்ய வேண்டும் என்ற அறநெறியைப் பேசுகிறது இப்பண்பாட்டுக் குறிப்பு.",
+      "sourceVerse": "naladiyar_102",
+      "references": []
+    },
+    {
+      "title": "நிலைபேறாமை",
+      "category": "பண்பாடு",
+      "description": "உருவம், இளமை, பொருள் ஆகிய யாவும் நிலையற்றவை என்று துறவு மற்றும் அறநெறி சார்ந்த சிந்தனைகளை இப்பாடல் வெளிப்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_102",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:54.799667+00:00"
+  },
+  "yazhi_urai": "அழகும் இளமையும் செல்வமும் எப்போதும் நிலைக்காது. இதைப் பார்த்தும் நல்ல காரியம் எதையும் செய்யாதவனுடைய வாழ்க்கை, உடல் நின்றவுடன் அழியும் தன்மையது. அந்த வாழ்க்கை எந்தப் பயனும் இல்லாதது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:54.799667+00:00"
+  },
+  "transliteration": "uruvum iḷamaiyum oṇporuḷum uṭkum\noruvaḷi nillāmai kaṇṭum - oruvaḷi\noṇṟēyum illātān vāḻkkai uṭam(pu)iṭṭu\nniṉṟuvīḻn(thu) akka(thu) uṭaittu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:54.799667+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா (நேரிசை வெண்பா) யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. இரண்டாம் சீருக்கும் முதல் சீருக்கும் அல்லது பொருத்தமான சீர்களுக்கு இடையே மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:54.799667+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:54.799667+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:54.799667+00:00"
+  }
 }

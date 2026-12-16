@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஒண்கதிர் வாள்மதியும் சேர்தலால் ஓங்கிய\nஅங்கண் விசும்பின் முயலும் தொழப்படுஉம்\nகுன்றிய சீர்மைய ராயினும் சீர்பெறுவர்,\nகுன்றன்னார் கேண்மை கொளின்.",
-  "urai": null,
+  "urai": "ஒளியமைந்த கதிர்களை உடைய வெண்மையான சந்திரனுடன் பொருந்தியிருப்பதனால், உயர்ந்த அழகிய இடத்தையுடைய வானத்தில் உள்ள முயலும் உலகத்தவரால் வணங்கப்படுகின்றது. அதுபோல, மலையைப் போன்ற உயர்ந்தோரின் நட்பைப் பெற்றால், த propiosிய தகுதிக் குறைவு உடையவராயினும் சிறந்த புகழைப் பெறுவர்.",
   "english": "The hare in the moon is worshipped. Because it is in the bright-beamed moon the very hare in heaven's lofty fair expanse is worshipped. Though scant their worthiness, men obtain worth who share friendship with those firm as a hill.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஒண்கதிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒள் + கதிர்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "ஒள் (ஒளி) + கதிர் (ஒளிக்கதிர்)",
+          "gloss": "ஒளியமைந்த கதிர்"
         },
         {
           "form": "வாள்மதியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாள் + மதி",
+          "urichol": "பெயரடை + பெயர்",
+          "etymology": "வாள் (வெண்மை/ஒளி) + மதி (சந்திரன்)",
+          "gloss": "வெமையான சந்திரனும்"
         },
         {
           "form": "சேர்தலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "காரியப் பொருள் விகுதி",
+          "etymology": "சேர் + தல் + ஆல்",
+          "gloss": "சேர்ந்திருப்பதால்"
         },
         {
           "form": "ஓங்கிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓங்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஓங்கு - ஓங்கிய",
+          "gloss": "உயர்ந்த"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "அங்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம் + கண்",
+          "urichol": "இலக்கணக் குறிப்பு",
+          "etymology": "அம் (அழகு) + கண் (இடம்)",
+          "gloss": "அழகிய இடம்"
         },
         {
           "form": "விசும்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விசும்பு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "விசும்பு - விசும்பின்",
+          "gloss": "வானத்தில்"
         },
         {
           "form": "முயலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முயல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முயல் என்னும் விலங்கு",
+          "gloss": "முயலும்"
         },
         {
           "form": "தொழப்படுஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழு",
+          "urichol": "செயப்பாட்டு வினை",
+          "etymology": "தொழு + படு + உம்",
+          "gloss": "வணங்கப்படும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "குன்றிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குன்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "குன்று - குன்றிய",
+          "gloss": "குறைந்த"
         },
         {
           "form": "சீர்மைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சீர்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சீர்மை - சீர்மைய",
+          "gloss": "தகுதியை"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அயினும் / ஆயினும்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "சீர்பெறுவர்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சீர் + பெறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "சீர் (பெருமை) + பெறு (அடை)",
+          "gloss": "பெருமை பெறுவர்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "குன்றன்னார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குன்று + அனார்",
+          "urichol": "உவம உருபு",
+          "etymology": "குன்று (மலை) + அனார் (போன்றோர்)",
+          "gloss": "மலை போன்ற பெரியோர்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "கேண்மை (நட்பு)",
+          "gloss": "நட்பை"
         },
         {
           "form": "கொளின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொள் + இன்",
+          "gloss": "கொண்டால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சந்திரனின் முயல்",
+      "category": "பண்பாடு",
+      "description": "பண்டையத் தமிழர்களின் நம்பிக்கையின்படி, சந்திரனின் வட்டத்திற்குள் முயல் வடிவம் இருப்பதாகக் கருதப்பட்டு, அதுவும் உயர்வானதாக மதிக்கப்பட்டது.",
+      "sourceVerse": "naladiyar_176",
+      "references": []
+    },
+    {
+      "title": "மலை போன்றோர்",
+      "category": "பண்பாடு",
+      "description": "மலை போன்ற உறுதியும் உயபண்பும் உடைய பெரியோர்களின் நட்பு, எளியோருக்கும் பெருமை சேர்க்கும் என்ற உவமை நலம் பேசப்படுகிறது.",
+      "sourceVerse": "naladiyar_176",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:07.719910+00:00"
+  },
+  "yazhi_urai": "நிலவோடு சேர்வதால் வானத்தில் இருக்கும் முயலையும் உலகம் வணங்குகிறது. அதுபோல, பெரிய மலையைப் போன்ற நல்லவர்களின் நட்பு கிடைத்தால், சிறிய குணம் உடையவர்களும் பெருமை அடைவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:07.719910+00:00"
+  },
+  "transliteration": "oṇkatir vāḷmatiyum cērtalāl ōṅkiya\naṅkaṇ vicumpin muyalum tolapaṭu-um\nkuṇṟiya cīrmaiya rāyiṇum cīrpeṟuvar,\nkuṇṟannār kēṇmai koḷin.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:07.719910+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருதல் (மோனை) மற்றும் இரண்டாம் எழுத்து ஒன்றிவருதல் (எதுகை) ஆகிய இலக்கணங்கள் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:07.719910+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:07.719910+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:07.719910+00:00"
+  }
 }

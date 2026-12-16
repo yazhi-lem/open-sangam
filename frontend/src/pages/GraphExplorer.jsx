@@ -18,10 +18,11 @@ const TYPE_META = {
   entity: { color: '#7c3aed', ring: '#c4b5fd', ta: 'களச்சொல்', en: 'Entity' },
 }
 
-const GRAPH_W = 900
-const GRAPH_H = 700
+const GRAPH_W = 1000
+const GRAPH_H = 760
 const GRAPH_CX = GRAPH_W / 2
 const GRAPH_CY = GRAPH_H / 2
+const FOCUS_R = 62
 
 const REL_LABEL = {
   HAS_TINAI: { ta: 'இதில் அமைந்தது', en: 'is set in' },
@@ -131,28 +132,66 @@ export default function GraphExplorer({ embedded = false }) {
   }, [focusId, typeFilter, depth, adjacency, nodeById])
 
   const maxW = Math.max(1, ...neighbours.map((n) => n.weight))
-  const rad = (w, base) => base + Math.sqrt(w / maxW) * 13
+  const focusR = FOCUS_R
 
-  const placed = useMemo(() => {
-    const levels = new Map()
-    for (const item of neighbours) {
-      if (!levels.has(item.level)) levels.set(item.level, [])
-      levels.get(item.level).push(item)
+  const { placed, clusters, offset } = useMemo(() => {
+    const maxWeight = Math.max(1, ...neighbours.map((n) => n.weight))
+    const radiusOf = (item) => {
+      const t = Math.sqrt(item.weight / maxWeight)
+      return item.level === 1 ? 15 + t * 33 : 9 + t * 14
     }
+    // group by type, biggest groups first
+    const groups = {}
+    for (const item of neighbours) (groups[item.node.type] ||= []).push(item)
+    const order = Object.entries(groups).sort((a, b) => b[1].length - a[1].length)
+    const area = (list) => list.reduce((s, it) => s + radiusOf(it) ** 2, 0)
+    const total = order.reduce((s, [, list]) => s + area(list), 0) || 1
+
+    const done = [{ x: GRAPH_CX, y: GRAPH_CY, r: focusR }]
     const out = []
-    for (const [level, list] of [...levels.entries()].sort((a, b) => a[0] - b[0])) {
-      const radius = level === 1 ? 190 : 285
-      list.forEach((item, index) => {
-        const angle = (index / Math.max(1, list.length)) * Math.PI * 2 - Math.PI / 2
-        out.push({
-          ...item,
-          x: GRAPH_CX + Math.cos(angle) * radius,
-          y: GRAPH_CY + Math.sin(angle) * radius,
-        })
-      })
+    const clusterOut = []
+    let angleCursor = -Math.PI / 2
+    for (const [type, list] of order) {
+      const share = area(list) / total
+      const span = share * Math.PI * 2
+      const angle = order.length === 1 ? -Math.PI / 2 : angleCursor + span / 2
+      angleCursor += span
+      const clusterR = Math.sqrt(area(list)) * 1.1
+      const dist = focusR + 26 + clusterR * 0.85
+      const ax = GRAPH_CX + Math.cos(angle) * dist
+      const ay = GRAPH_CY + Math.sin(angle) * dist
+      const members = []
+      for (const item of [...list].sort((a, b) => radiusOf(b) - radiusOf(a))) {
+        const r = radiusOf(item)
+        let x = ax
+        let y = ay
+        // golden-angle spiral search from the anchor for the first free spot
+        for (let i = 0; i < 4000; i++) {
+          const rr = Math.sqrt(i) * 4.2
+          const th = i * 2.399963
+          x = ax + Math.cos(th) * rr
+          y = ay + Math.sin(th) * rr
+          if (done.every((d) => Math.hypot(d.x - x, d.y - y) >= d.r + r + 3)) break
+        }
+        done.push({ x, y, r })
+        const p = { ...item, x, y, r }
+        out.push(p)
+        members.push(p)
+      }
+      // enclosing halo (centroid + furthest edge)
+      const cx = members.reduce((s, m) => s + m.x, 0) / members.length
+      const cy = members.reduce((s, m) => s + m.y, 0) / members.length
+      const hr = Math.max(...members.map((m) => Math.hypot(m.x - cx, m.y - cy) + m.r)) + 10
+      clusterOut.push({ type, cx, cy, r: hr, count: members.length, angle })
     }
-    return out
-  }, [neighbours])
+    const xs = clusterOut.flatMap((c) => [c.cx - c.r, c.cx + c.r]).concat([GRAPH_CX - focusR, GRAPH_CX + focusR])
+    const ys = clusterOut.flatMap((c) => [c.cy - c.r, c.cy + c.r]).concat([GRAPH_CY - focusR, GRAPH_CY + focusR])
+    const offset = {
+      x: GRAPH_CX - (Math.min(...xs) + Math.max(...xs)) / 2,
+      y: GRAPH_CY - (Math.min(...ys) + Math.max(...ys)) / 2,
+    }
+    return { placed: out, clusters: clusterOut, offset }
+  }, [neighbours, focusR])
 
   const placedById = useMemo(
     () => Object.fromEntries(placed.map((item) => [item.node.id, item])),
@@ -309,7 +348,7 @@ export default function GraphExplorer({ embedded = false }) {
 
           <svg
             viewBox={`0 0 ${GRAPH_W} ${GRAPH_H}`}
-            className="h-auto w-full touch-none select-none"
+            className="bubble-graph h-auto w-full touch-none select-none rounded-2xl"
             role="img"
             aria-label="Knowledge graph visualization"
             onPointerDown={onPointerDown}
@@ -321,36 +360,68 @@ export default function GraphExplorer({ embedded = false }) {
               setZoom((z) => Math.max(0.5, Math.min(2.5, z + (event.deltaY > 0 ? -0.08 : 0.08))))
             }}
           >
-            <g transform={`translate(${pan.x} ${pan.y}) scale(${zoom})`}>
-              {placed.map((item) => {
-                const parent = item.parent === focusId ? null : placedById[item.parent]
-                const x1 = parent ? parent.x : GRAPH_CX
-                const y1 = parent ? parent.y : GRAPH_CY
-                const active = !hover || hover === item.node.id || item.node.id === focusId
+            <defs>
+              {Object.entries(TYPE_META).map(([type, meta]) => (
+                <radialGradient key={type} id={`bub-${type}`} cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+                  <stop offset="22%" stopColor={meta.ring} stopOpacity="0.95" />
+                  <stop offset="100%" stopColor={meta.color} stopOpacity="1" />
+                </radialGradient>
+              ))}
+              <radialGradient id="bub-gloss" cx="50%" cy="0%" r="70%">
+                <stop offset="0%" stopColor="#fff" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+              </radialGradient>
+              <filter id="bub-shadow" x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#1f1305" floodOpacity="0.22" />
+              </filter>
+            </defs>
+
+            <g style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: '0 0' }}>
+            <g transform={`translate(${offset.x} ${offset.y})`}>
+              {/* cluster halos */}
+              {clusters.map((c) => {
+                const meta = TYPE_META[c.type] || TYPE_META.karu
                 return (
-                  <line
-                    key={`e-${item.node.id}`}
-                    x1={x1}
-                    y1={y1}
-                    x2={item.x}
-                    y2={item.y}
-                    stroke={TYPE_META[item.node.type]?.color || '#999'}
-                    strokeOpacity={active ? 0.42 : 0.1}
-                    strokeWidth={1 + Math.sqrt(item.weight / maxW) * 3}
-                  />
+                  <g key={`halo-${c.type}`} className="bubble-halo">
+                    <circle cx={c.cx} cy={c.cy} r={c.r} fill={meta.color} fillOpacity="0.06" stroke={meta.color} strokeOpacity="0.28" strokeDasharray="3 6" />
+                  </g>
                 )
               })}
 
-              {placed.map((item) => {
-                const meta = TYPE_META[item.node.type] || TYPE_META.karu
-                const r = rad(item.weight, item.level === 1 ? 8 : 5)
+              {/* threads: only shown for the hovered bubble */}
+              {hover && placedById[hover] && (() => {
+                const item = placedById[hover]
+                const parent = item.parent === focusId ? null : placedById[item.parent]
+                const x1 = parent ? parent.x : GRAPH_CX
+                const y1 = parent ? parent.y : GRAPH_CY
+                const mx = (x1 + item.x) / 2 + (item.y - y1) * 0.15
+                const my = (y1 + item.y) / 2 - (item.x - x1) * 0.15
+                return (
+                  <path
+                    d={`M${x1},${y1} Q${mx},${my} ${item.x},${item.y}`}
+                    fill="none"
+                    stroke={TYPE_META[item.node.type]?.color || '#999'}
+                    strokeOpacity="0.6"
+                    strokeWidth={1.5 + Math.sqrt(item.weight / maxW) * 3}
+                    strokeLinecap="round"
+                    className="bubble-thread"
+                  />
+                )
+              })()}
+
+              {placed.map((item, index) => {
+                const { r } = item
                 const dim = hover && hover !== item.node.id
+                const label = shortLabel(item.node, language)
+                const maxChars = Math.max(3, Math.floor((r * 2 - 8) / 6.2))
+                const showInside = r >= 20
                 return (
                   <g
                     key={item.node.id}
-                    transform={`translate(${item.x},${item.y})`}
-                    className="cursor-pointer transition-opacity"
-                    opacity={dim ? 0.28 : 1}
+                    style={{ transform: `translate(${item.x}px, ${item.y}px)`, animationDelay: `${index * 18}ms` }}
+                    className="bubble-node cursor-pointer"
+                    opacity={dim ? 0.35 : 1}
                     onClick={(event) => {
                       event.stopPropagation()
                       setFocusId(item.node.id)
@@ -359,28 +430,69 @@ export default function GraphExplorer({ embedded = false }) {
                     onMouseEnter={() => setHover(item.node.id)}
                     onMouseLeave={() => setHover(null)}
                   >
-                    <title>{nodeLabel(item.node, language)}</title>
-                    <circle r={r} fill={meta.color} stroke={meta.ring} strokeWidth="2" />
-                    {item.level === 1 && (
-                      <>
-                        <text y={r + 12} textAnchor="middle" fontSize="10" fill="currentColor" className="tamil pointer-events-none">
-                          {shortLabel(item.node, language).slice(0, 18)}
-                        </text>
-                        <text y={r + 22} textAnchor="middle" fontSize="8" fill="currentColor" fillOpacity="0.6" className="pointer-events-none font-mono">
-                          {relLabel(item.rel, language)} · {item.weight}
-                        </text>
-                      </>
+                    <title>{`${nodeLabel(item.node, language)} — ${relLabel(item.rel, language)} · ${item.weight}`}</title>
+                    <g className="bubble-body">
+                      <circle r={r} fill={`url(#bub-${item.node.type})`} filter="url(#bub-shadow)" />
+                      <ellipse cx={0} cy={-r * 0.45} rx={r * 0.62} ry={r * 0.38} fill="url(#bub-gloss)" />
+                      {showInside && (
+                        <>
+                          <text y={r >= 30 ? -1 : 3} textAnchor="middle" fontSize={r >= 34 ? 12 : 10} fontWeight="700" fill="#fff" className="tamil pointer-events-none bubble-label">
+                            {label.length > maxChars ? `${label.slice(0, maxChars - 1)}…` : label}
+                          </text>
+                          {r >= 30 && (
+                            <text y={13} textAnchor="middle" fontSize="9" fill="#fff" fillOpacity="0.85" className="pointer-events-none font-mono">
+                              {item.weight}
+                            </text>
+                          )}
+                        </>
+                      )}
+                    </g>
+                    {!showInside && hover === item.node.id && (
+                      <g transform={`translate(0, ${-r - 16})`} className="pointer-events-none">
+                        <rect x={-label.length * 3.6 - 10} y={-11} width={label.length * 7.2 + 20} height={22} rx={11} fill="#1c1917" fillOpacity="0.88" />
+                        <text y={4} textAnchor="middle" fontSize="11" fill="#fff" className="tamil">{label}</text>
+                      </g>
                     )}
                   </g>
                 )
               })}
 
-              <g transform={`translate(${GRAPH_CX},${GRAPH_CY})`}>
-                <circle r={rad(focus?.weight || maxW, 22)} fill={focusMeta.color} stroke={focusMeta.ring} strokeWidth="3" />
-                <text textAnchor="middle" y="4" fontSize="12" fontWeight="700" fill="#fff" className="tamil pointer-events-none">
-                  {shortLabel(focus, language).slice(0, 16)}
+              {/* cluster pills on top */}
+              {clusters.map((c) => {
+                const meta = TYPE_META[c.type] || TYPE_META.karu
+                const lx = c.cx + Math.cos(c.angle) * (c.r + 4)
+                const ly = c.cy + Math.sin(c.angle) * (c.r + 4)
+                return (
+                  <g key={`pill-${c.type}`} className="bubble-halo pointer-events-none">
+                    <g transform={`translate(${lx},${ly})`}>
+                      {(() => {
+                        const text = `${language === 'ta' ? meta.ta : meta.en} · ${c.count}`
+                        const w = text.length * (language === 'ta' ? 8.2 : 6.6) + 30
+                        return (
+                          <>
+                            <rect x={-w / 2} y={-12} width={w} height={24} rx={12} fill="var(--color-surface, #fff)" stroke={meta.color} strokeOpacity="0.45" />
+                            <circle cx={-w / 2 + 13} cy={0} r={4} fill={meta.color} />
+                            <text x={-w / 2 + 23} y={4} fontSize="11" fontWeight="600" fill={meta.color} className="tamil">{text}</text>
+                          </>
+                        )
+                      })()}
+                    </g>
+                  </g>
+                )
+              })}
+
+              <g transform={`translate(${GRAPH_CX},${GRAPH_CY})`} className="bubble-focus">
+                <circle r={focusR + 14} fill={focusMeta.color} fillOpacity="0.12" className="bubble-pulse" />
+                <circle r={focusR} fill={`url(#bub-${focus?.type || 'tinai'})`} filter="url(#bub-shadow)" stroke="#fff" strokeOpacity="0.7" strokeWidth="3" />
+                <ellipse cx={0} cy={-focusR * 0.45} rx={focusR * 0.62} ry={focusR * 0.36} fill="url(#bub-gloss)" />
+                <text textAnchor="middle" y="2" fontSize="16" fontWeight="800" fill="#fff" className="tamil pointer-events-none bubble-label">
+                  {shortLabel(focus, language).slice(0, 14)}
+                </text>
+                <text textAnchor="middle" y="20" fontSize="10" fill="#fff" fillOpacity="0.85" className="pointer-events-none font-mono">
+                  {(adjacency[focusId] || []).length} {L('இணைப்பு', 'links')}
                 </text>
               </g>
+            </g>
             </g>
           </svg>
           <p className="px-1 text-[10px] text-faint">

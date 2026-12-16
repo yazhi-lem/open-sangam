@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெருநடை தாம்பெறினும் பெற்றி பிழையா\nதொருநடைய ராகுவர் சான்றோர் - பெருநடை\nபெற்றக் கடைத்தும் பிறங்கருவி நன்னாட\nவற்றாம் ஒருநடை கீழ்.",
-  "urai": null,
+  "urai": "பெருமைக்குரிய நிலையைத் தாமே அடைந்தாலும், உயர்ந்த குணங்கள் மாறாமல் ஒரே சீரான நடத்தை உடையவர்களாகவே சான்றோர் வாழ்வார்கள். பெருமை தரும் உயர் பதவிகளைப் பெற்றாலும், அருவிகள் பாயும் வளமான நாடுகளுக்குரியவனே, கீழ்மக்களும் தமது தாழ்ந்த இயல்பிலிருந்து மாறாமல் ஒரே சீரான கீழ்மையான நடத்தையையே பின்பற்றுவர்.",
   "english": "Promotion does not spoil the good nor improve the bad Lord of the goodly land of swelling torrents! If thoroughly worthy men gain some added dignity, their nature knows no deviation, but they go on in the same even path of virtue ; and although the base obtain promotion, his conduct too changes not, (promotion betters him not.)",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெருநடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருநடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை + நடை",
+          "gloss": "உயர்ந்த நிலை அல்லது பெருமை"
         },
         {
           "form": "தாம்பெறினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தாம் + பெறினும்",
+          "gloss": "தாமே பெற்றாலும்"
         },
         {
           "form": "பெற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெற்றி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இயல்பு",
+          "gloss": "இயல்பு அல்லது குணம்"
         },
         {
           "form": "பிழையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிழை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பிழையாமை",
+          "gloss": "தவறாத"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தொருநடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருநடை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "து + ஒருநடை",
+          "gloss": "ஒரே சீரான நடத்தையையுடைய"
         },
         {
           "form": "ராகுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஆக்கு + குவர்",
+          "gloss": "ஆவார்கள்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஓர்",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பெருநடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருநடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை + நடை",
+          "gloss": "உயர்ந்த நிலை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெற்றக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெற்று",
+          "gloss": "பெற்ற"
         },
         {
           "form": "கடைத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கடை + தும்",
+          "gloss": "காலத்திலும்"
         },
         {
           "form": "பிறங்கருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிறங்கு + அருவி",
+          "gloss": "விளங்கும் அருவிகள்"
         },
         {
           "form": "நன்னாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளிச்சொல்",
+          "etymology": "நல் + நாடு",
+          "gloss": "நல்ல நாட்டையுடையவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வற்றாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வற்றா",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வற்றாத",
+          "gloss": "குறையாத"
         },
         {
           "form": "ஒருநடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருநடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒரே + நடை",
+          "gloss": "ஒரே சீரான இயல்பு"
         },
         {
           "form": "கீழ்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழ்மை",
+          "gloss": "கீழ்மக்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றோர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த நிலையை அடைந்தாலும் சான்றோர்கள் தங்கள் நற்குணங்களை ஒருபோதும் கைவிட மாட்டார்கள் என்பதை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_343",
+      "references": []
+    },
+    {
+      "title": "கீழ்மக்களின் குணம்",
+      "category": "பண்பாடு",
+      "description": "எத்தகைய உயர் பதவிகளைப் பெற்றாலும் கீழ்மக்கள் தம் இயல்பான தீய குணங்களை மாற்றிக் கொள்ள மாட்டார்கள்.",
+      "sourceVerse": "naladiyar_343",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.580209+00:00"
+  },
+  "yazhi_urai": "சான்றோர்கள் உயர்ந்த நிலையைப் பெற்றாலும் தங்கள் நல்ல குணங்களை மாற்ற மாட்டார்கள். அதுபோலவே, கீழ்மக்களும் எங்கு சென்றாலும் தங்கள் கெட்ட இயல்பை மாற்றிக் கொள்ள மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.580209+00:00"
+  },
+  "transliteration": "perunatai tāmpēṟiṇum peṟṟi piḻaiyā\ntoruḻaiyara ākuvar cāṉṟōr - perunatai\npeṟṟak kaṭaitum piṟaṅkaruvi naṉṉāṭa\nvaṟṟām oruḻai kīḻ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.580209+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நாலடியார் பாடலாகும். இது நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செவ்வனே அமைந்த வெண்பா ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.580209+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.580209+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.580209+00:00"
+  }
 }

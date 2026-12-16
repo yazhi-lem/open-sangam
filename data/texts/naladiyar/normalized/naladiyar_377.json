@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஆமாபோல் நக்கி அவர்கைப் பொருள்கொண்டு\nசேமாபோல் குப்புறூஉஞ் சில்லைக்கண் அன்பினை\nஏமாந் தெமதென் றிருந்தார் பெறுபவே\nதாமாம் பலரால் நகை.",
-  "urai": null,
+  "urai": "காட்டுப் பசுவானது கையை நக்கிவிட்டு அதன் பொருளைக் கொள்வது போலவும், எருமை நீர்நிலைக்குள் குப்புற விழுவது போலவும் (அல்லது விலகுவது போலவும்), பொதுமகளிர் அற்பமான அன்பைக் காட்டிப் பொருளைப் பறித்துக் கொள்வர். அவர்களின் பொய்யான அன்பை மெய்யென்று நம்பி ஏமாந்தவர்கள், பலரால் சிரிக்கப்படும் நிலையைப் பெறுவார்கள். இது பொதுமகளிரின் வஞ்சக இயல்பையும், அவர்களிடம் ஏமாறுபவர்களின் நிலையாமையையும் விளக்குகிறது.",
   "english": "Ridiculous infatuation of the wanton's dupe. Those who fondly reckon upon the devoted love of the worthless wanton, that, like the wild ox, licks the hand and despoils men of their wealth, and then, like the buffalo, bounds away, shall suffer the deserved ridicule of many.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஆமாபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆமா + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "ஆமா (காட்டுப்பசு) போன்றது",
+          "gloss": "காட்டுப் பசுவைப் போல"
         },
         {
           "form": "நக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நக்குதல் செயல்",
+          "gloss": "நக்கிவிட்டு"
         },
         {
           "form": "அவர்கைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர் + கை",
+          "urichol": "பெயரடை",
+          "etymology": "அவருடைய கை",
+          "gloss": "அவர்களுடைய கையில் உள்ள"
         },
         {
           "form": "பொருள்கொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள் + கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொருளை எடுத்துக் கொள்ளுதல்",
+          "gloss": "பொருளைப் பறித்துக்கொண்டு"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "சேமாபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேமா + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "சேமா (எருமை) போன்றது",
+          "gloss": "எருமையைப் போல"
         },
         {
           "form": "குப்புறூஉஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குப்புறু",
+          "urichol": "இடைக்குறை / வினைமுற்று",
+          "etymology": "குப்புற விழுதல்",
+          "gloss": "குப்புற விழும் (அல்லது விலகும்)"
         },
         {
           "form": "சில்லைக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சில் + கண்",
+          "urichol": "பெயரடை",
+          "etymology": "சிறிய தன்மை",
+          "gloss": "அற்பமான"
         },
         {
           "form": "அன்பினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்பு",
+          "urichol": "ஐ-விகுதி பெற்ற பெயர்",
+          "etymology": "அன்பு என்ற சொல்",
+          "gloss": "அன்பை"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "ஏமாந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏமாறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஏமாறுதல்",
+          "gloss": "ஏமாந்து"
         },
         {
           "form": "தெமதென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "து + எம் + என்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "நமதென்று என்ற சொல்லின் திரிபு",
+          "gloss": "நமதென்று"
         },
         {
           "form": "றிருந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "வினைமுற்று",
+          "etymology": "இருந்தவர்கள்",
+          "gloss": "இருந்தவர்கள்"
         },
         {
           "form": "பெறுபவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினைமுற்று + ஏ",
+          "etymology": "பெறுதல்",
+          "gloss": "பெறுவார்கள்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "தாமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் + ஆம்",
+          "urichol": "அசைச்சொல்",
+          "etymology": "தாமே ஆகும்",
+          "gloss": "நிச்சயமாக"
         },
         {
           "form": "பலரால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர்",
+          "urichol": "மூன்றாம் வேற்றுமை",
+          "etymology": "பல மனிதர்களால்",
+          "gloss": "பலரால்"
         },
         {
           "form": "நகை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிரிப்பு / இகழ்ச்சி",
+          "gloss": "சிரிப்புக்குள்ளாகும் நிலை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொதுமகளிர் வஞ்சகம்",
+      "category": "பண்பாடு",
+      "description": "பொருளுக்காக மட்டும் பழகும் பொதுமகளிரின் பொய்யான அன்பை நம்பி ஏமாறும் ஆடவர்களின் நிலை சங்க இலக்கியக் காலத்தில் பழிக்கப்பட்ட ஒன்றாகும்.",
+      "sourceVerse": "naladiyar_377",
+      "references": []
+    },
+    {
+      "title": "உவமைகள்",
+      "category": "சொல்",
+      "description": "ஆமா (காட்டுப்பசு), சேமா (எருமை) போன்ற விலங்குகளின் இயல்புகள் பொதுமகளிரின் முரண்பட்ட செயல்களுக்கு உவமையாகக் கையாளப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_377",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:42.145531+00:00"
+  },
+  "yazhi_urai": "காட்டுப் பசு மாதிரி கையை நக்கிவிட்டு நம்ம பொருளைப் பறிச்சுக்கிற பொதுமகளிர், அப்புறம் எருமை மாதிரி நம்மைக் கழட்டிவிட்டுடுவாங்க. இவங்க காட்டுற கொஞ்சநஞ்ச அன்பை நம்பி 'நம்ம சொந்தம்'னு ஏமாந்து போறவங்க, ஊருல இருக்கவங்க எல்லாரும் சிரிக்கிற மாதிரி கேவலப்படுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:42.145531+00:00"
+  },
+  "transliteration": "āmāpōl nakki avarkaip poruḷkoṇṭu\ncēmāpōl kuppuṟūuñ cillaikaṇ aṉpiṉai\nēāmānt ematenṟu iruntār peṟupavē\ntāmām falarāl nakai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:42.145531+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் கொண்டு சீர்போக்கோடு அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:42.145531+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:42.145531+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:42.145531+00:00"
+  }
 }

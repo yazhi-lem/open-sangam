@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "திருமதுகை யாகத் திறனிலார் செய்யும்\nபெருமிதம் கண்டக் கடைத்தும் - எரிமண்டிக்\nகானந் தலைப்பட்ட தீப்போல் கனலுமே,\nமான முடையார் மனம்.",
-  "urai": null,
+  "urai": "செல்வத்தையே தமது வலிமையாகக் கொண்டு, நற்பண்புகள் இல்லாதவர்கள் செய்யும் செருக்கை மானம் உடையவர்கள் கண்டால், அத்தகையவர்களின் மனம் காட்டில் பரவி எரியும் தீயைப் போலக் கோபத்தால் கனன்று எழும். செல்வம் மட்டுமே கொண்டு அடையும் செருக்கு, மானம் உள்ளவர்களிடம் கடும் கோபத்தைத் தூண்டும் தன்மையது. மானம் உடையவர்களின் மனம் இயற்கையிலேயே தீயைப் போன்ற சீற்றத்தை வெளிப்படுத்தும் ஆற்றல் கொண்டது. இப்பாடல் மானத்தின் உயர்ச்சியையும், தகுதியற்றவர்களின் செருக்கைக் கண்டால் மானம் அழியாது பொங்கும் கோபத்தையும் விளக்குகிறது.",
   "english": "Honourable minds are wroth with wealthy arrogance. The mind of those possessed of honourable feeling will kindle into flame, like the fire that has caught the forest when the conflagration rages, whenever they behold the haughty acts of those who are destitute of virtuous habits, and to whom their wealth is their only strength.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "திருமதுகை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரு + மதுகை",
+          "urichol": "பெயரடை / பண்புத்தொகை",
+          "etymology": "செல்வம் + வலிமை",
+          "gloss": "செல்வத்தையே வலிமையாகக் கொண்டிருத்தல்"
         },
         {
           "form": "யாகத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "செய்து / ஆக",
+          "etymology": "ஆக என்னும் சொல்லின் திரிபு",
+          "gloss": "ஆகக் கொண்டு"
         },
         {
           "form": "திறனிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திறன் + இலார்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "திறன் (பண்பு) + இல்லாதவர்கள்",
+          "gloss": "நற்பண்புகள் இல்லாதவர்கள்"
         },
         {
           "form": "செய்யும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செய் + உம",
+          "gloss": "செய்கின்ற"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பெருமிதம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமிதம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை + இதம் (செருக்கு)",
+          "gloss": "செருக்கு அல்லது கர்வம்"
         },
         {
           "form": "கண்டக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண்டு + அக் (சாரியை)",
+          "gloss": "கண்ட பொழுது"
         },
         {
           "form": "கடைத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடைத்து",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கடை + உம்",
+          "gloss": "ஆனாலும் / பொழுதும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எரிமண்டிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எரி + மண்டி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தீ கொழுந்துவிட்டு எரிதல்",
+          "gloss": "தீப்பற்றி எரிகின்ற"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கானந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காடு",
+          "gloss": "காடு"
         },
         {
           "form": "தலைப்பட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைப்படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சேர்ந்த / பரவிய",
+          "gloss": "பற்றியமைந்த"
         },
         {
           "form": "தீப்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "நெருப்பைப் போல",
+          "gloss": "நெருப்பைப் போல"
         },
         {
           "form": "கனலுமே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கனல்",
+          "urichol": "வினைமுற்று + ஏ",
+          "etymology": "கோபத்தால் சூடாதல்",
+          "gloss": "கோபத்தால் கொதிக்கும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மான",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மானம்",
+          "urichol": "பெயரடை",
+          "etymology": "மரியாதை / சூளுரை",
+          "gloss": "மானம்"
         },
         {
           "form": "முடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உடையவர்கள்",
+          "gloss": "கொண்டவர்களின்"
         },
         {
           "form": "மனம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள்ளம்",
+          "gloss": "உள்ளம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மானம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் மானம் என்பது உயிரை விட மேலானதாகக் கருதப்பட்டது. தகுதியற்றவர்கள் காட்டும் செருக்கைச் சகித்துக்கொள்ளாத தன்மையே மானம் உடையவர்களின் இயல்பு.",
+      "sourceVerse": "naladiyar_291",
+      "references": []
+    },
+    {
+      "title": "தீ உவமை",
+      "category": "பண்பாடு",
+      "description": "காட்டுத்தீ எவ்வாறு எதையும் பற்றிக் கொண்டு வேகமாகப் பரவுகிறதோ, அவ்வாறே மானம் உடையவர்களின் கோபமும் செருக்கைக் கண்டவுடன் உடனடியாகப் பற்றிக் கொள்ளும் என்ற உவமை கையாண்டுள்ளது.",
+      "sourceVerse": "naladiyar_291",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:00.546432+00:00"
+  },
+  "yazhi_urai": "பண்பில்லாதவங்க தங்களுடைய செல்வம் ஒண்ணத்தையே பெருசா நினைச்சுக்கிட்டு திமிரா செஞ்சா, அதை பாக்குற மானம் உள்ளவங்களுடைய மனம் காட்டுல எரியுற தீ மாதிரி கோபத்துல கொதிக்கும். செல்வம் ஒண்ணத்தையே பலமா வச்சிருக்கறவங்களோட திமிரை மானம் உள்ளவங்க எப்பயும் பொறுத்துக்க மாட்டாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:00.546432+00:00"
+  },
+  "transliteration": "tirumatukai yākat tiṟanilār ceyyum\nperumitam kaṇṭak kaṭaittum - erimaṇṭik\nkānan talaippaṭṭa tīppōl kanalymē,\nmāna muṭaiyār manam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:00.546432+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்டுள்ள இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:00.546432+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:00.546432+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:00.546432+00:00"
+  }
 }

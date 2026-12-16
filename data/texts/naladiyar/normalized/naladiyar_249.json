@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கரும வரிசையால் கல்லாதார் பின்னும்\nபெருமை யுடையாரும் சேறல் - அருமரபின்\nஓதம் அரற்றும் ஒலிகடல் தண்சேர்ப்ப\nபேதைமை யன்ற தறிவு.",
-  "urai": null,
+  "urai": "ஒலிக்கும் கடலையுடைய குளிர்ந்த சேர்ப்பனே! செயல்களின் முறைமையின் பொருட்டு, கல்வி கற்காதவர்களின் பின்னே பெரிய பெருமை உடையவர்களும் செல்வது அறியாமையன்று; அதுவே சிறந்த அறிவாகும். தொன்மையான மரபினைக் கொண்ட அலைகள் ஒலிக்கின்ற கடல் சூழ்ந்த நிலத்திற்கு உரியவனே, இது அறிவுடைமையின் வெளிப்பாடாகும்.",
   "english": "It is prudent sometimes to sacrifice pride. Lord of the cool shore of the sounding sea, where from old time the billows roar!— In the course of their affairs when even great men follow after the unlearned, this is not folly but wisdom.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கரும",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருமம்",
+          "urichol": "பெயரடை",
+          "etymology": "செயல், காரியம்",
+          "gloss": "செயல்"
         },
         {
           "form": "வரிசையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரிசை",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "முறைமை, வரிசை",
+          "gloss": "முறைமையால்"
         },
         {
           "form": "கல்லாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கல்வி கற்காதவர்",
+          "gloss": "கல்வி கற்காதவர்கள்"
         },
         {
           "form": "பின்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பின்னால்",
+          "gloss": "பின்பு சென்றும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பெருமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "பெரிய தன்மை",
+          "gloss": "மேன்மை"
         },
         {
           "form": "யுடையாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "உடைப் பொருள் / உம்மை",
+          "etymology": "உடையவர் + உம்",
+          "gloss": "உடையவர்களும்"
         },
         {
           "form": "சேறல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செசல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "செல்லுதல்",
+          "gloss": "செல்லுதல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அருமரபின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருமரபு",
+          "urichol": "பெயரடை",
+          "etymology": "அரிய + மரபு",
+          "gloss": "அரிய தொன்மை மரபுடைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஓதம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓதம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடல் அலை",
+          "gloss": "அலை"
         },
         {
           "form": "அரற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஒலிக்கும்",
+          "gloss": "ஒலிக்கின்ற"
         },
         {
           "form": "ஒலிகடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒலி கடல்",
+          "urichol": "தொகைநிலைத் தொடர்",
+          "etymology": "ஒலிக்கும் கடல்",
+          "gloss": "ஒலிக்கும் கடல்"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண் சேர்ப்பன்",
+          "urichol": "விளி, நெய்தல் நிலத் தலைவன்",
+          "etymology": "குளிர்ந்த + சேர்ப்பன்",
+          "gloss": "குளிர்ந்த கடற்சேர்ப்பனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "பேதைமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "அறியாமை",
+          "gloss": "அறியாமை"
         },
         {
           "form": "யன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "அன்று + அ",
+          "gloss": "அன்று"
         },
         {
           "form": "தறிவு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "து அறிவு (சந்தி பெற்று வந்தது)",
+          "gloss": "அறிவே ஆகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அறிவுடைமை",
+      "category": "பண்பாடு",
+      "description": "காலம் கருதிச் செயற்படுவதும், தேவைப்படும் போது பெருமையை விடுத்து இணங்கிப் போவதும் அறிஞர்களின் இயல்பு என்பதை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_249",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:35.586230+00:00"
+  },
+  "yazhi_urai": "அலைகள் மோதும் குளிர்ந்த கடற்சேர்ப்பனே! ஒரு காரியத்திற்காகப் படித்தவர்கள் படிக்காதவர்களின் பின்னால் போவது முட்டாள்தனம் அல்ல; அதுவே உண்மையான அறிவு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:35.586230+00:00"
+  },
+  "transliteration": "karuma varisaiyāl kallādār pinnum\nperumai yuḍaiyārum sēṟal - arumarapin\nōtam araṟṟum olikaṭal taṇsēṟpa\npētaimai yaṇṟa taṟivu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:35.586230+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:35.586230+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:35.586230+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:35.586230+00:00"
+  }
 }

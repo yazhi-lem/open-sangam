@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கன்னனி நல்ல கடையாய மாக்களின்\nசொன்னனி தாமுணரா வாயினும் - இன்னினியே\nநிற்றல் இருத்தல் கிடத்தல் இயங்குதலேன்\nறுற்றவர்க்குத் தாமுதவ லான்.",
-  "urai": null,
+  "urai": "கற்களை விடக் கடையான மக்களுள், நாம் சொன்ன சொற்களைத் தாமே உணர்ந்து கொள்ளும் திறன் இல்லாதவர்களாக இருப்பினும், கல்லானது தன்னை நாடிச் சென்றவர்க்கு அது நிற்கும் இடத்திலும், இருக்கும் இடத்திலும், கிடக்கும் இடத்திலும், இயங்கும் இடத்திலும் உடனடியாகப் பயன்படுவதால், அத்தகைய கற்களே அத்தகைய மக்களை விட மிகவும் நல்லவையாகும்.",
   "english": "Stones and senseless men. Stones are much better than low men ; since, though those (too) are utterly without apprehension of your words, yet they (stones) are of assistance to those that employ them, inasmuch as they at once stand (where they are fixed), remain (where they are put), lie (where they are laid), and remove (when they are moved).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கன்னனி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கல் + அனி (ஐயப்பாடு)",
+          "gloss": "கற்களை விட"
         },
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரடை",
+          "etymology": "நன்மை தரும் பண்பு",
+          "gloss": "சிறந்தவை"
         },
         {
           "form": "கடையாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "பெயரடை",
+          "etymology": "கீழ்மையான",
+          "gloss": "கீழ் நிலையிலுள்ள"
         },
         {
           "form": "மாக்களின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்களை ஒத்த விலங்குகள் / மாக்கள்",
+          "gloss": "மக்களை விட"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சொன்னனி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொன்ன + அனி (ஐயப்பாடு)",
+          "gloss": "சொன்ன சொற்களை"
         },
         {
           "form": "தாமுணரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் + உணரா",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "தாம் (பன்மைப் பெயர்) + உணரா (உணராத, அறியாத)",
+          "gloss": "தாமே அறியாத"
         },
         {
           "form": "வாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இன்னினியே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இன் + இனியே",
+          "gloss": "இத்தகைய தன்மையால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நிற்றல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "நில்லுதல்",
+          "gloss": "நிற்றல்"
         },
         {
           "form": "இருத்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "இருத்தல்",
+          "gloss": "இருத்தல்"
         },
         {
           "form": "கிடத்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிட",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கிடத்தல்",
+          "gloss": "கிடத்தல்"
         },
         {
           "form": "இயங்குதலேன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயங்கு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "இயங்குதல் + ஏன் (ஐயப்பாடு)",
+          "gloss": "இயங்குதல் ஆகிய தொழில்களால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "றுற்றவர்க்குத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உற்றவர்க்கு + த்",
+          "gloss": "சார்ந்தவர்க்கு"
         },
         {
           "form": "தாமுதவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உதவு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாம் + உதவ",
+          "gloss": "தாமே உதவி செய்வதால்"
         },
         {
           "form": "லான்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "லான்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கல்லும் மாக்களும்",
+      "category": "பண்பாடு",
+      "description": "பயனற்ற அறிவிலாத மக்களைக் காட்டிலும், கட்டுமானத்திற்கும் பிற தேவைகளுக்கும் பயன்படும் சடப் பொருளாகிய கற்களே சிறந்தவை என்னும் பழங்கால ஒப்புமைப் பார்வை.",
+      "sourceVerse": "naladiyar_334",
+      "references": []
+    },
+    {
+      "title": "கடையாய மாக்கள்",
+      "category": "சொல்",
+      "description": "சமூகத்தில் அறிவிலும் ஒழுக்கத்திலும் மிகவும் தாழ்ந்த நிலையில் உள்ள மக்களைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_334",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:15.519322+00:00"
+  },
+  "yazhi_urai": "சொன்னதை விளங்கிக் கொள்ளாத முட்டாள்களை விடக் கற்கள் எவ்வளவோ மேல். ஏன்னா, கற்கள் நின்னாலும், இருந்தட்டாலும், கிடந்தட்டாலும், நகர்ந்தட்டாலும் தன்னை வச்சவங்களுக்கு ஏதாவது ஒரு வகையில உதவியா இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:15.519322+00:00"
+  },
+  "transliteration": "kannanī nalla kaṭaiyāya mākkaḷin\nsonnanī tāmuṇarā vāyinum - inninīye\nniṟtal iruttal kiṭattal iyaṅkutalēn\nṟuṟṟavarkku thāmuthava lān.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:15.519322+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் கொண்டு சீராக அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:15.519322+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:15.519322+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:41.631342+00:00"
+  }
 }

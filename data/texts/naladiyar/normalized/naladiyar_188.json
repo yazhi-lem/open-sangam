@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மெல்லிய நல்லாருள் மென்மை அதுவிறந்(து)\nஒன்னாருள் கூற்றுட்கும் உட்குடைமை - எல்லாம்\nசலவருட் சாலச் சலவே நலவருள்\nநன்மை வரம்பாய் விடல்.",
-  "urai": null,
+  "urai": "மென்மையான நல்ல பெண்களிடம் அவர்களின் மென்மையை விடவும் மிகுந்த மென்மையோடு பழக வேண்டும். பகைவர்களிடத்து இயமனும் அஞ்சத்தக்க அச்சத்தை உண்டாக்கும் திறம் கொள்ள வேண்டும். வஞ்சகரிடம் மிகுந்த வஞ்சகராய் நடந்து கொள்ள வேண்டும். நல்லவர்களிடம் நன்மைக்கு எல்லையாக விளங்க வேண்டும்.",
   "english": "Be all things to all men. With gentle fair ones use gentleness surpassing theirs; with foes display a wrath that death's self might dread; with persistent men show a persistency to match ; amongst men of good do good; let the law of life be thus laid down.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மெல்லிய",
-          "root": null,
+          "root": "மென்மை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மென்மை பண்பைக் குறிக்கும் சொல்",
+          "gloss": "மென்மையான"
         },
         {
           "form": "நல்லாருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்லார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல்லவர் + உள்",
+          "gloss": "நல்லவர்களிடையே"
         },
         {
           "form": "மென்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மென்மை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "மெல்லு என்பதிலிருந்து வந்தது",
+          "gloss": "மெல்லியல்பு"
         },
         {
           "form": "அதுவிறந்(து)",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அது + இறந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அதை கடந்து",
+          "gloss": "அதை விடக் கடந்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஒன்னாருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்னார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒவ்வாதவர் (பகைவர்)",
+          "gloss": "பகைவர்களிடையே"
         },
         {
           "form": "கூற்றுட்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்று + உட்கும்",
+          "urichol": "வினைமுற்று",
+          "etymology": "இயமனும் அஞ்சும்",
+          "gloss": "எமன் அஞ்சத்தக்க"
         },
         {
           "form": "உட்குடைமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உட்கு + உடைமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அச்சத்தை உடைய தன்மை",
+          "gloss": "அச்சத்தை ஏற்படுத்தும் தன்மை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "அடுக்குத்தொடர்/பெயர்",
+          "etymology": "அனைத்தும்",
+          "gloss": "அனைத்தும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சலவருட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சலவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வஞ்சகர்",
+          "gloss": "வஞ்சகர்களிடம்"
         },
         {
           "form": "சாலச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சால்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மிகுதி",
+          "gloss": "மிகவும்"
         },
         {
           "form": "சலவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வஞ்சகம்",
+          "gloss": "வஞ்சகராகவே"
         },
         {
           "form": "நலவருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நலவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நண்பர்/நல்லவர்",
+          "gloss": "நல்லவர்களிடம்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "நன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "நன்மை தரும் பண்பு",
+          "gloss": "நன்மையாகிய"
         },
         {
           "form": "வரம்பாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரம்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எல்லையாக",
+          "gloss": "எல்லையாக"
         },
         {
           "form": "விடல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "செயல்படுதல்",
+          "gloss": "நடந்து கொள்ளுதல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சமூக உறவுமுறை",
+      "category": "பண்பாடு",
+      "description": "பண்டைய தமிழ்ச் சமூகத்தில் மனிதர்களின் குணநலன்களுக்கு ஏற்ப நடந்து கொள்ளும் சகிப்புத்தன்மையும், சூழலுக்குத் தகுந்த தந்திரமும் அறமாகப் போற்றப்பட்டதை இது காட்டுகிறது.",
+      "sourceVerse": "naladiyar_188",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:30.311914+00:00"
+  },
+  "yazhi_urai": "நல்லவர்களிடம் ரொம்ப மென்மையாகவும், பகைவர்களிடம் ரொம்பக் கடுமையாகவும், வஞ்சகரிடம் வஞ்சகமாகவும் நடந்து கொள்ள வேண்டும். அவரவர் தன்சுல்ஃபிற்கு ஏற்ப நம்முடைய குணத்தை மாற்றிக் கொள்வதே சரியான வாழ்க்கை முறையாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:30.311914+00:00"
+  },
+  "transliteration": "melliya nallārul menmai aduviṟan(du)\nonnāruḷ kūṟuṭkum uṭquḍaimai - ellām\nsalavaruṭ sālach salavē nalavaruḷ\nnanmai varambāy viḍal.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:30.311914+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. அடியில் முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ள விதியைக் கொண்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:30.311914+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:30.311914+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:30.311914+00:00"
+  }
 }

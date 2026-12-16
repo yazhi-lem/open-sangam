@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உள்ளத்தான் நள்ளா துறுதித் தொழிலராய்க்\nகள்ளத்தான் நட்டார் கழிகேண்மை - தெள்ளிப்\nபுனற்செதும்பு நின்றலைக்கும் பூங்குன்ற நாட\nமனத்துக்கண் மாசாய் விடும்.",
-  "urai": null,
+  "urai": "பூக்கள் நிறைந்த குன்றுகளை உடைய நாடனே! மனதளவில் அன்பு கொள்ளாமல், வெளிப்படையாக நன்மை செய்பவர் போல நடித்து, வஞ்சகத்தோடு நட்பு கொள்பவர்களின் பெரிய நட்பு, உள்ளத்தில் துன்பத்தை உண்டாக்கிவிடும். தெளிந்த நீரோடையானது சேற்றைக் கிளறி அலைக்கழிக்கின்ற நாடனே, தீய நட்பின் விளைவு மனதில் குறையாகவே எஞ்சி நிற்கும். நட்டார்போல் நடித்துத் தீமை செய்வாரது நட்பு இறுதியில் மனத்திற்குத் தீங்காக முடியும்.",
   "english": "Friends from self-interest Lord of the flowery hilly land where streams wash out and carry hither and thither (precious things) from the marshy land ! — The effusive friendship of those who do not attach themselves (to us) in heart, but perform certain friendly acts merely to strengthen their own position, and who form friendships guilefully, will issue in disappointment to the minds (of those who are intimate with them).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உள்ளத்தான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்ளம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு ஏற்ற பெயர்ச்சொல்",
+          "etymology": "உள்ளம் + ஆன்",
+          "gloss": "மனதளவில்"
         },
         {
           "form": "நள்ளா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நள்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "நள் - அன்பு செய்",
+          "gloss": "அன்பு செய்யாமல்"
         },
         {
           "form": "துறுதித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துறுதி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பயன் அல்லது உறுதி",
+          "gloss": "பயன் கருதிய"
         },
         {
           "form": "தொழிலராய்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழில்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "தொழில் + ஆர் + ஆய்",
+          "gloss": "செயல் செய்பவர்களாகி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கள்ளத்தான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "களவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "களவு + ஆன்",
+          "gloss": "வஞ்சகத்தோடு"
         },
         {
           "form": "நட்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நண்பர்",
+          "gloss": "நண்பர்கள்"
         },
         {
           "form": "கழிகேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி + கேண்மை",
+          "urichol": "பெயர்தொகுதி",
+          "etymology": "பெரிய + நட்பு",
+          "gloss": "மிகுதியான நட்பு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தெள்ளிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தெளிந்த",
+          "gloss": "தெளிந்த நீரையுடைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "புனற்செதும்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புனல் + செதும்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீர் + சேறு/கழிவு",
+          "gloss": "நீரிலுள்ள சேறு"
         },
         {
           "form": "நின்றலைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில் + அலை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று + அலைக்கும்",
+          "gloss": "அலைக்கழிக்கின்ற"
         },
         {
           "form": "பூங்குன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூ + குன்றம்",
+          "urichol": "விளித்தொடர்",
+          "etymology": "பூக்கள் + குன்று",
+          "gloss": "பூக்கள் நிறைந்த மலையையுடைய"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "நாட்டை உடையவனே",
+          "gloss": "நாடனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மனத்துக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "மனம் + கண்",
+          "gloss": "மனத்திற்குள்"
         },
         {
           "form": "மாசாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாசு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மாசு + ஆய்",
+          "gloss": "குறையாகி"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "பயனிலை வினை",
+          "etymology": "விடுதல்",
+          "gloss": "முடிவடையும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வஞ்சக நட்பு",
+      "category": "பண்பாடு",
+      "description": "மனத்தில் அன்பு இல்லாமல் வெளிவேடம் பூண்டு பழகும் நட்பு இறுதியில் மனத்திற்குத் துன்பத்தையும் மாசுவையும் தரும் என்ற அறக்கருத்து வலியுறுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_128",
+      "references": []
+    },
+    {
+      "title": "கழிகேண்மை",
+      "category": "சொல்",
+      "description": "கழி என்பது பெருமையைக் குறிக்கும்; கேண்மை என்பது நட்பைக் குறிக்கும். பெரிய நட்பு அல்லது மிகுதியான நட்பு என்பது இதன் பொருள்.",
+      "sourceVerse": "naladiyar_128",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:40.165605+00:00"
+  },
+  "yazhi_urai": "அழகிய மலைநாடனே! மனசுல அன்பு இல்லாம, வெளியில மட்டும் நல்லவங்க மாதிரி நடிச்சுப் பழகுறவங்களோட நட்பு, கடைசியில நம்ம மனசுக்குத் துன்பத்தையே தரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:40.165605+00:00"
+  },
+  "transliteration": "uḷḷattāṉ naḷḷā ṟuṟutit toḻilarāyk\nkaḷḷattāṉ naṭṭār kaḻikēṇmai - teḷḷip\npuṉṟsēmpu niṉṟalaikkum pūṅkuṉṟa nāda\nmaṉattukkaṇ māsāy viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:40.165605+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:40.165605+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:40.165605+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:40.165605+00:00"
+  }
 }

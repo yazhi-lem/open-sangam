@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பழைய ரிவரென்று பன்னாட்பின் நிற்பின்\nஉழையினிய ராகுவர் சான்றோர் - விழையாதே\nகள்ளுயிர்க்கும் நெய்தற் கனைகடல் தண்சேர்ப்ப\nஎள்ளுவர் கீழா யவர்.",
-  "urai": null,
+  "urai": "குளிர்ந்த கடலை உடைய நெய்தல் நிலத்தின் தலைவனே! தேன் போன்ற நறுமணத்தைத் தரும் நெய்தல் மலர்களைக் கொண்ட கடற்சேர்ப்பனே! பல நாள்களாகப் பெரியோர்களின் பின்னால் சென்றுகொண்டிருந்தால், அவர்கள் இவரும் பழையரே என்று எண்ணித் தமக்கு அருகில் இனியவராக நடந்துகொள்வார்கள். ஆனால், கீழ்மக்கள் அப்படி விரும்பாமல், தம்மிடம் பலநாளும் பழகியவர்களை இகழ்ந்து பேசுவார்கள்.",
   "english": "No intimacy possible with the base. Lord of the resounding sea's cool shore, where the Neythal breathes honied fragrance round! The worthy, if men for many days stand waiting in their train will say 'these are old acquaintance,' and will make the place pleasant to them; the base in such circumstances feel no affection, but simply despise them.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பழைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழமை",
+          "urichol": "பெயரடை",
+          "etymology": "பழமை என்னும் பண்படியிலிருந்து திரிந்தது",
+          "gloss": "பழையவர்கள்"
         },
         {
           "form": "ரிவரென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இவர் + என்று",
+          "urichol": "புணர்ச்சி",
+          "etymology": "பழையர் + இவர் + என்று என்பது புணர்ந்தது",
+          "gloss": "இவர்கள் என்று"
         },
         {
           "form": "பன்னாட்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல நாள் பின்",
+          "urichol": "இடைச்சொல் தொடர்",
+          "etymology": "பல + நாள் + பின்",
+          "gloss": "பலநாள்கள் பின்தங்கி"
         },
         {
           "form": "நிற்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நில் + பின்",
+          "gloss": "நின்று கொண்டிருந்தால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உழையினிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழை + இனிய",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உழை (இடம்/அருகு) + இனிய",
+          "gloss": "அருகில் இனியவராக"
         },
         {
           "form": "ராகுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகுவர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "அவர் + ஆகுவர் என்பது புணர்ந்தது",
+          "gloss": "மாறுவர்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஆர் + ஓர்",
+          "gloss": "அறிவுடைய பெரியோர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விழையாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழை",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "விழை + தல் + ஆதே",
+          "gloss": "விரும்பாமல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கள்ளுயிர்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கள் + உயிர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கள் (தேன்) + உயிர்க்கும் (உண்டாக்குதல்/துளிர்த்தல்)",
+          "gloss": "தேன் வெளிப்படுத்தும்"
         },
         {
           "form": "நெய்தற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய்தல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெய்தல் நிலம்",
+          "gloss": "நெய்தல் நிலத்து"
         },
         {
           "form": "கனைகடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கனை + கடல்",
+          "urichol": "பெயரடை",
+          "etymology": "கனைத்தல் (ஒலித்தல்) + கடல்",
+          "gloss": "ஒலிக்கின்ற கடல்"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + சேர்ப்பு",
+          "urichol": "விளி",
+          "etymology": "குளிர்ந்த + சேர்ப்பன் (கடற்கரைத் தலைவன்)",
+          "gloss": "குளிர்ந்த கடற்கரைத் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "எள்ளுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எళ్ళు",
+          "urichol": "வினைமுற்று",
+          "etymology": "எள் + உவர்",
+          "gloss": "இகழ்ந்து பேசுவர்"
         },
         {
           "form": "கீழா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "பெயரடை",
+          "etymology": "கீழ்மை உடையவர்",
+          "gloss": "கீழ்மையான"
         },
         {
           "form": "யவர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "கீழாய + அவர்",
+          "gloss": "மனிதர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றோர் பண்பாடு",
+      "category": "பண்பாடு",
+      "description": "பல நாள்கள் தம்மோடு பழகித் தொண்டு செய்வோரைப் பெரியோர்கள் பழைய உறவினராகக் கருதி அன்புசெய்வர்.",
+      "sourceVerse": "naladiyar_349",
+      "references": []
+    },
+    {
+      "title": "கீழ்மக்களின் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "எவ்வளவு காலம் பழகினாலும் கீழ்மக்கள் நற்பண்புகளை உணராமல் பிறரை இகழ்ந்து பேசுவர்.",
+      "sourceVerse": "naladiyar_349",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:44.312729+00:00"
+  },
+  "yazhi_urai": "கடற்கரைத் தலைவனே, பெரியோர்களிடம் பல நாள் பழகினால் அவர்கள் நம்மைத் தங்களின் நண்பர்களாக ஏற்றுக்கொண்டு அன்பு காட்டுவார்கள். ஆனால், கீழ்மக்களிடம் எவ்வளவு காலம் பழகினாலும் அவர்கள் நம்மை மதிக்காமல் இகழ்ந்துதான் பேசுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:44.312729+00:00"
+  },
+  "transliteration": "paḻaiya rivareṉṟu paṉṉāṭpiṉ niṟpiṉ\nuḻaiyiṉiya rākuvar sāṉṟōr - viḻaiyātē\nkaḷḷuyirkkum neytaṟ kaṉaikadal taṇsērppa\neḷḷuvar kīḻā yavar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:44.312729+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:44.312729+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:44.312729+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:44.312729+00:00"
+  }
 }

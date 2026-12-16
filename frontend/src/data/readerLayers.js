@@ -33,13 +33,21 @@ export function visibleLayers(layer) {
   )
 }
 
-const META_KEY = { urai: 'uraiMeta', yazhi_urai: 'yazhi_uraiMeta', english: 'englishMeta' }
+const META_KEY = {
+  urai: 'uraiMeta',
+  yazhi_urai: 'yazhi_uraiMeta',
+  english: 'englishMeta',
+  transliteration: 'transliterationMeta',
+  poetics: 'poeticsMeta',
+  notes: 'notesMeta',
+}
 
 export function layerStatus(verse, field) {
   if (!verse) return { status: 'missing' }
   if (field === 'original' || field === 'sangam') return { status: 'source' }
-  const text = verse[field]
-  if (!text || !String(text).trim()) return { status: 'missing' }
+  const text = field === 'notes' ? verse.culturalNotes : verse[field]
+  const hasText = Array.isArray(text) ? text.length > 0 : Boolean(text && String(text).trim())
+  if (!hasText) return { status: 'missing' }
   if (verse.verified === true) return { status: 'verified' }
   const meta = verse[META_KEY[field]]
   if (meta) return { status: 'ai-draft', model: meta.model || undefined }
@@ -58,7 +66,7 @@ export function draftBadgeTitle(verse, field) {
   if (status === 'ai-draft') {
     return `Machine-drafted${model ? ` (${model})` : ''}; not yet reviewed by a Tamil scholar.`
   }
-  if (status === 'unverified') return 'Collected from the source edition; not yet reviewed by a Tamil scholar.'
+  if (status === 'unverified') return 'Collected from the source edition or generated without provenance; not yet reviewed by a Tamil scholar.'
   return undefined
 }
 

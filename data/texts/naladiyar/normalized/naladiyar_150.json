@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எற்றொன்றும் இல்லா இடத்தும் குடிப்பிறந்தார்\nஅற்றத்தற் சேர்ந்தார்க் கசைவிடத் தூற்றாவர்\nஅற்றக் கடைத்தும் அகல்யா றகழ்ந்தக்கால்\nதெற்றெனத் தெண்ணீர் படும்.",
-  "urai": null,
+  "urai": "நல்ல குடிப்பிறந்தவர்கள் தங்களிடம் ஏதுமில்லாத ஏழை நிலையிலும், தம்மை நம்பி வந்தவர்களின் தளர்ந்த காலத்திலும் அவர்களுக்குத் தகுந்த ஆதரவாகத் தூணாக நிற்பார்கள். வறண்டு போன அகன்ற ஆற்றில் குழி தோண்டினால், உடனே தெளிந்த நீர் ஊறி வருவதைப் போல இது இயல்பான செயலாகும்.",
   "english": "The noble even in poverty afford aid do those who seek it. The nobly born, even when destitute, are props in time of feebleness to the needy ones that draw nigh to them. So, when the wide river is dry, if you dig in its bed, forth with clear waters gush out.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எற்றொன்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எற்று + ஒன்றும்",
+          "urichol": "இடைச்சொல் / பெயர்ச்சொல்",
+          "etymology": "எற்று என்பது எத்தகையதும் என்னும் பொருளில் வருவது",
+          "gloss": "எதுவுமே"
         },
         {
           "form": "இல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இல்லாமைப் பொருள் தரும் வேர்ச்சொல்",
+          "gloss": "இல்லாத"
         },
         {
           "form": "இடத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இடத்து என்னும் ஏழாம் வேற்றுமை உருபேற்ற சொல்",
+          "gloss": "சூழலிலும்"
         },
         {
           "form": "குடிப்பிறந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி + பிற",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உயர்ந்த குடும்பத்தில் பிறந்தவர்",
+          "gloss": "நல்ல குடிப்பிறந்தவர்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "அற்றத்தற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வறுமை அல்லது இழைவு நிலை",
+          "gloss": "வறுமை நிலையிலும்"
         },
         {
           "form": "சேர்ந்தார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "சார்ந்தவர்கள்",
+          "gloss": "சார்ந்தவர்களுக்கு"
         },
         {
           "form": "கசைவிடத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கசைவு + இடம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தளர்ச்சி அல்லது சோர்வு தரும் காலம்",
+          "gloss": "தளர்ந்த காலத்தில்"
         },
         {
           "form": "தூற்றாவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூற்று",
+          "urichol": "வினைச்சொல்",
+          "etymology": "துணை நிற்கும் செயல்",
+          "gloss": "துணையாக நிற்பர்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "அற்றக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வ வற்றிய அல்லது அழிந்த",
+          "gloss": "வற்றிய"
         },
         {
           "form": "கடைத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடத்தும் காலத்தும் குறிக்கும் சொல்",
+          "gloss": "காலத்திலும்"
         },
         {
           "form": "அகல்யா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அகல்தல் + ஆறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அகன்ற ஆறு",
+          "gloss": "அகன்ற ஆறு"
         },
         {
           "form": "றகழ்ந்தக்கால்",
-          "root": null,
+          "root": "அகழ்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அகழ் + தல் + கால் (சந்தி மற்றும் காலப் பொருள் விகுதி)",
+          "gloss": "தோண்டினால்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "தெற்றெனத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெற்று",
+          "urichol": "உரிச்சொல்",
+          "etymology": "தெளிவாக",
+          "gloss": "விரைவாக / தெளிவாக"
         },
         {
           "form": "தெண்ணீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெண்மை + நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தெளிந்த நீர்",
+          "gloss": "தெளிந்த நீர்"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "உண்டாகும்",
+          "gloss": "வரும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த பண்பாடும் நல்ல குடும்பப் பிறப்பும் உடையவர்கள், வறுமை நிலையிலும் மற்றவர்களுக்கு உதவும் தன்மை உடையவர்கள் என்பதை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_150",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.659943+00:00"
+  },
+  "yazhi_urai": "நல்ல குடும்பத்துல பிறந்தவங்ககிட்ட ஒண்ணும் இல்லனாலும், அவங்களை நம்பி வந்தவங்களுக்குக் கஷ்ட காலத்துல உறுதுணையா இருப்பாங்க. வத்திய நதியில தோண்டினா தண்ணி வர்ற மாதிரி இவங்க உதவி கண்டிப்பா கிடைக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.659943+00:00"
+  },
+  "transliteration": "eṟṟoṇṟum illā iṟatṟum kutipiṟantār\natṟatṟatṟ cērntārk kacaiyitatṟ tūṟṟāvar\natṟak kaṭaitṟum akalyā ṟakaṉṟakkāl\nteṟṟeṇatṟ teṇṇīr paṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.659943+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. இதில் முதல் எழுத்துகள் ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்துகள் ஒன்றிவரும் எதுகையும் சீர்பட அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.659943+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.659943+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:43.887334+00:00"
+  }
 }

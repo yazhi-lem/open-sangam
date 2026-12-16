@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உள்கூர் பசியால் உழைநசைஇச் சென்றார்கட்கு\nஉள்ளூ ரிருந்துமோன் றாற்றாதான் - உள்ளூர்\nஇருந்துயிர் கொன்னே கழியாது தான்போய்\nவிருந்தினன் ஆதலே நன்று.",
-  "urai": null,
+  "urai": "மனதில் ஆழம்கொண்ட பசியால் வருந்தித் தன்பால் உதவி நாடி வந்தவர்களுக்கு, தன் ஊரிலேயே இருந்து கொண்டும் சிறிதும் உதவி செய்யாத கஞ்சன், தன் ஊரில் வீணாக உயிரை வைத்துக் கொண்டு காலத்தைக் கழிப்பதை விட, வேறு ஊருக்குச் சென்று தானும் ஒரு விருந்தினனாக மாறுவதே மிகவும் நல்லது. பிறருக்கு உதவாதவனின் வாழ்க்கை வீண் என்பதை இப்பாடல் கடுமையாகக் கண்டிக்கிறது. விருந்தோம்பலும் வறுமையுற்றவர்க்கு உதவுதலும் தமிழ்ச் சமூகத்தின் முதன்மைக் கடமையாகக் கருதப்பட்டதை இது விளக்குகிறது.",
   "english": "Let the churl become a guest of others! Although he dwells within the village, and sees the poor draw nigh with hungry soul desiring aid, he yields them none : why then in the village does he vainly pass his days? It were better he went to be a guest himself !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உள்கூர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + கூர்",
+          "urichol": "பெயரடை",
+          "etymology": "உள்ளே + மிகுதல்",
+          "gloss": "மனதில் மிகுகின்ற"
         },
         {
           "form": "பசியால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பசி",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "பசி என்னும் சொல்லின் உருபு ஏற்ற வடிவம்",
+          "gloss": "பசியால்"
         },
         {
           "form": "உழைநசைஇச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழை + நசை",
+          "urichol": "வினையெச்சம் (அளபெடை)",
+          "etymology": "இடம் விரும்பி",
+          "gloss": "உதவி விரும்பி"
         },
         {
           "form": "சென்றார்கட்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செணர்",
+          "urichol": "பெயர்ச்சொல் (நான்காம் வேற்றுமை)",
+          "etymology": "சென்றவர் + கத்து + கு",
+          "gloss": "சென்றவர்க்கு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உள்ளூ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + ஊர்",
+          "urichol": "பெயர்ச்சொல் (சந்திப் பிழையாக அடியில் வந்தது)",
+          "etymology": "தன் ஊர்",
+          "gloss": "தன் ஊரில்"
         },
         {
           "form": "ரிருந்துமோன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இருந்து + ஓன்",
+          "urichol": "வினைமுற்று",
+          "etymology": "இருந்து + அவன்",
+          "gloss": "இருந்து கொண்டு உதவாதவன்"
         },
         {
           "form": "றாற்றாதான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "செயல் செய்ய இயலாதவன்",
+          "gloss": "உதவி செய்யாதவன்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உள்ளூர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + ஊர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொந்த ஊர்",
+          "gloss": "சொந்த ஊரில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இருந்துயிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இருந்து + உயிர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இருந்து + உயிர்",
+          "gloss": "உயிரை வைத்துக்கொண்டு"
         },
         {
           "form": "கொன்னே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொன்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "வீண்",
+          "gloss": "வீணாக"
         },
         {
           "form": "கழியாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "நீங்காமல் / அழியாமல்",
+          "gloss": "வீணாகக் கழியாமல்"
         },
         {
           "form": "தான்போய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் + போ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தான் சென்று",
+          "gloss": "தானே சென்று"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "விருந்தினன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விருந்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விருந்தோம்பப் படுபவன்",
+          "gloss": "விருந்தினனாக"
         },
         {
           "form": "ஆதலே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஆகுதல் + ஏ",
+          "gloss": "மாறுவதே"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நன்மை",
+          "gloss": "மிகவும் நல்லது."
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "விருந்தோம்பல் அறம்",
+      "category": "பண்பாடு",
+      "description": "பசியால் வந்தவர்க்கு உதவாதவன் ஊரில் வாழ்வதை விட இறத்தலே நன்று என்ற நிலையை நாலடியார் வன்மையாகக் கூறுகிறது.",
+      "sourceVerse": "naladiyar_286",
+      "references": []
+    },
+    {
+      "title": "நசைஇ",
+      "category": "இலக்கணம்",
+      "description": "நசைஇ என்பது சொல்லிசை அளபெடை ஆகும். நசை என்றால் விரும்புதல் என்று பொருள்.",
+      "sourceVerse": "naladiyar_286",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:46.133139+00:00"
+  },
+  "yazhi_urai": "ஊரில் இருந்துகொண்டு பசியோடு வந்தவர்களுக்கு ஒரு கைப்பிடி உணவு கூட உதவ மாட்டான் ஒருவன். அப்படிப்பட்டவன் ஊரிலேயே சும்மா இருந்து உயிரை விடுவதை விட, ஊரைவிட்டுப் போய் வேறு எவனாவது வீட்டில் விருந்தாளியாக உட்கார்வது எவ்வளவோ மேல்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:46.133139+00:00"
+  },
+  "transliteration": "uḷkūr pasiyāl uḻainasaiic ceṉṟārkaṭku\nuḷḷū rirundumōṉ ṟāṟṟātāṉ - uḷḷūr\nirunduyir koṉṉē kaḻiyātu tāṉpōy\nvirundiṉaṉ ātalē naṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:46.133139+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. இரண்டாம் எழுத்து ஒன்றி வரும் எதுகை நயமும் (உள் - உள் / இருந்து - இருந்து), முதல் எழுத்து ஒன்றி வரும் மோனை நயமும் கொண்டு அழகுற அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:46.133139+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:46.133139+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:46.133139+00:00"
+  }
 }

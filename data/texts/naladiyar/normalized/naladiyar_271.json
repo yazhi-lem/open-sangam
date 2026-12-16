@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நட்டார்க்கும் நள்ளா தவர்க்கும் உளவரையால்\nஅட்டது பாத்துண்டல் அட்டுண்டல் - ஆட்டது\nஅடைத்திருந் துண்டொழுகும் ஆவதின் மாக்கட்கு\nஅடைக்குமாம் ஆண்டைக் கதவு.",
-  "urai": null,
+  "urai": "நண்பர்களுக்கும் பகைவர்களுக்கும் நம்மிடம் உள்ள அளவிற்கு ஏற்ப சமைத்த உணவைப் பகிர்ந்து உண்பதே உண்மையான இல்லறமாகும். மாறாக, கதவை அடைத்துக் கொண்டு தனியாக சமைத்து உண்பவர்க்கு மறுமை உலகத்தின் கதவு அடைக்கப்படும். ஈகை இல்லாத சுயநல மனிதர்களின் வாழ்வு இகழத்தக்கது என்பதை இப்பாடல் விளக்குகிறது. பகிர்வு மற்றும் விருந்தோம்பல் தமிழ்ப் பண்பாட்டின் அடிப்படையாகக் கூறப்பட்டுள்ளது.",
   "english": "Share your food with friends and foes. To the selfish heaven's gate is closed. To eat your own meal, after sharing what you have cooked, to the extent of your ability, both with those who are friends and those who are not friends, is 'cooking and eating' (= is real house keeping). To the good-for-nothing human beings whose habit of life it is to shut themselves up and eat alone what they have cooked, the door of yonder world will be shut.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நட்டார்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நள் - நட்டு + ஆர்",
+          "gloss": "நண்பர்களுக்கும்"
         },
         {
           "form": "நள்ளா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நள்",
+          "urichol": "இடைச்சொல்/எதிர்மறை",
+          "etymology": "நள் + ஆ",
+          "gloss": "நட்பு கொள்ளாத"
         },
         {
           "form": "தவர்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பகுதி விகுதி",
+          "gloss": "பகைவர்களுக்கும்"
         },
         {
           "form": "உளவரையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உளவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள் + அளவு + ஆல்",
+          "gloss": "நம்மிடம் உள்ள அளவிற்கு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அட்டது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அட்டு",
+          "urichol": "வினைப்பெயர்",
+          "etymology": "அட்டு + து",
+          "gloss": "சமைத்த உணவை"
         },
         {
           "form": "பாத்துண்டல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாகுபாடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பாகு + உண் + தல்",
+          "gloss": "பகிர்ந்து உண்பது"
         },
         {
           "form": "அட்டுண்டல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அட்டு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "அட்டு + உண் + தல்",
+          "gloss": "சமைத்து உண்பது"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஆட்டது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆட்டு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அடைத்திருந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அடைத்து + இருந்கு",
+          "gloss": "கதவை அடைத்துக் கொண்டு"
         },
         {
           "form": "துண்டொழுகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உண்டு + ஒழுகும்",
+          "gloss": "உண்டு வாழும்"
         },
         {
           "form": "ஆவதின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆவு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "மாக்கட்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மா + மக்கட் + கு",
+          "gloss": "விலங்கு போன்ற மனிதர்களுக்கு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அடைக்குமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடை",
+          "urichol": "வினைச்சொல்",
+          "etymology": "அடைக்கும் + ஆம்",
+          "gloss": "அடைக்கப்படுமாம்"
         },
         {
           "form": "ஆண்டைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆண்டு",
+          "urichol": "இடப்பெயர்",
+          "etymology": "ஆண்டு + ஐ",
+          "gloss": "அங்குள்ள (மறுமையின்)"
         },
         {
           "form": "கதவு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கதவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தனிச்சொல்",
+          "gloss": "கதவு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "விருந்தோம்பல்",
+      "category": "பண்பாடு",
+      "description": "நண்பர், பகைவர் பேதமின்றி அனைவருடனும் உணவு பகிர்ந்து உண்ணும் உயர்ந்த பண்பு சங்க காலத்திலிருந்து தமிழர்களிடம் கடைபிடிக்கப்பட்டு வருகிறது.",
+      "sourceVerse": "naladiyar_271",
+      "references": []
+    },
+    {
+      "title": "ஈயாமை",
+      "category": "பண்பாடு",
+      "description": "உணவைப் பிறருக்குக் கொடுக்காமல் தாமே தின்பது மாக்களுக்கு (விலங்குகளுக்கு) நிகரான மனிதர்களின் குணம் என்று இப்பாடல் கண்டிக்கிறது.",
+      "sourceVerse": "naladiyar_271",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:17.873288+00:00"
+  },
+  "yazhi_urai": "நண்பர்களுக்கும் பகையாளிளுக்கும் நம்மால் முடிந்தளவு உணவைப் பகிர்ந்து கொடுத்து சாப்பிட வேண்டும். அதைச் செய்யாமல், கதவை மூடிக்கிட்டு தனியாவே சாப்பிடுற சுயநலக்காரங்களுக்கு சொர்க்கத்தின் கதவு மூடப்படும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:17.873288+00:00"
+  },
+  "transliteration": "naṭṭārkkum naḷḷā tavark்கum uḷavaraiyāl\naṭṭatu pāttuṇṭal aṭṭuṇṭal - āṭṭatu\naṭaittirun tuṇṭoḷugum āvatin mākkaṭku\naṭaikkumām āṇḍaik katavu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:17.873288+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும், முதலெழுத்து ஒன்றிவரும் மோனையும் முறையாக வந்துள்ளன. ஈற்றுச்சீர் காசு என்னும் வாய்பாட்டில் முடிந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:17.873288+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:17.873288+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:17.873288+00:00"
+  }
 }

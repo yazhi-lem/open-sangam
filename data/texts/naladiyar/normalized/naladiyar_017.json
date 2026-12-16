@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பனிபடு சோலைப் பயன்மர மெல்லாம்\nகனியுதிர்ந்து வீழ்ந்தற் றிளமை - நனிபெரிதும்\nவேல்கண்ணள் என்றிவளை வெஃகன்மின் மற்றிவளும்\nகோல்கண்ண ளாகும் குனிந்து.",
-  "urai": null,
+  "urai": "பனி நனைந்த சோலையிலுள்ள பயன்தரும் மரங்களின் பழங்கள் பழுத்து உதிர்வது போல, இளமையும் நிலையாமல் அழிந்துவிடும். எனவே, வேல் போன்ற கூர்மையான கண்களை உடையவள் என்று எண்ணி இவளது இளமையை விரும்பாsவீர்கள்; இவளும் காலப்போக்கில் முதுமையடைந்து, கூன் விழுந்து, ஊன்றுகோலைக் கண்ணாகக் கொண்டு நடக்கும் நிலையை அடைவாள்.",
   "english": "Fruit only ripens to fall. Youth leads to decay. The sweet fruit from every tree that bears in the dewy grove must fall to earth. Thus youth decays. Desire not her whose eyes gleam bright as darts. Full soon she too will walk bent down, with a staff to aid her dim sight.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பனிபடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பனி + படு",
+          "urichol": "வினைத்தொகை",
+          "etymology": "பனி பொருந்திய",
+          "gloss": "பனி பொருந்திய"
         },
         {
           "form": "சோலைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சோலை",
+          "urichol": "பெயрэச்சம்",
+          "etymology": "மரங்கள் செறிந்த இடம்",
+          "gloss": "சோலையில் உள்ள"
         },
         {
           "form": "பயன்மர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன் + மரம்",
+          "urichol": "பெயரடை",
+          "etymology": "பயனைத் தரும் மரம்",
+          "gloss": "பயன் தரும் மரங்கள்"
         },
         {
           "form": "மெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மரம் + எல்லாம்",
+          "urichol": "தொகுதொகை",
+          "etymology": "மரங்கள் யாவும்",
+          "gloss": "அனைத்து மரங்களும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கனியுதிர்ந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கனி + உதிர்ந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பழம் கீழே விழுந்து",
+          "gloss": "பழங்கள் உதிர்ந்து"
         },
         {
           "form": "வீழ்ந்தற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீழ்ந்து + அற்று",
+          "urichol": "உவம உருபு",
+          "etymology": "விழுவதைப் போன்றது",
+          "gloss": "விழுவதைப் போல"
         },
         {
           "form": "றிளமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இளமை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "இளம் பருவம்",
+          "gloss": "இளமைப் பருவம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நனிபெரிதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நனி + பெரிதும்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மிகவும் மிகுதியாக",
+          "gloss": "மிகவும் அதிகமாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வேல்கண்ணள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேல் + கண் + அள்",
+          "urichol": "அன்மொழித்தொகை",
+          "etymology": "வேல் போன்ற கண் உடையவள்",
+          "gloss": "வேல் போன்ற கண்களை உடையவள்"
         },
         {
           "form": "என்றிவளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + இவளை",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "இப்படி இவளை",
+          "gloss": "என்று எண்ணி இவளை"
         },
         {
           "form": "வெஃகன்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெஃகு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "விரும்புதல்",
+          "gloss": "விரும்பாதீர்கள்"
         },
         {
           "form": "மற்றிவளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + இவளும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அசைநிலை",
+          "gloss": "இவளும் கூட"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கோல்கண்ண",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோல் + கண்",
+          "urichol": "பெயரடை",
+          "etymology": "கோலே கண்ணாக",
+          "gloss": "ஊன்றுகோலைக் கண்ணாகக்"
         },
         {
           "form": "ளாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "விளக்கக் குறிப்பு",
+          "etymology": "மாறுவாள்",
+          "gloss": "கொண்டு ஆவாள்"
         },
         {
           "form": "குனிந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குனி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வளைந்து",
+          "gloss": "உடல் வளைந்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இளமை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "மனித வாழ்வின் இளமையும் அழகும் நிலையற்றவை என்பதை மரத்திலிருந்து பழங்கள் உதிர்வதோடு ஒப்பிடும் தொல்காலச் சிந்தனை.",
+      "sourceVerse": "naladiyar_017",
+      "references": []
+    },
+    {
+      "title": "கோல்கண்ண ஆகுதல்",
+      "category": "பண்பாடு",
+      "description": "முதுமையில் கண்கள் பார்வை மங்கி, ஊன்றுகோலே கண்ணாக (வழிகாட்டியாக) மாறுவதைக் குறிக்கும் வழக்கு.",
+      "sourceVerse": "naladiyar_017",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:21.290950+00:00"
+  },
+  "yazhi_urai": "மரத்துல பழம் பழுத்து உதிர்ற மாதிரி இளமையும் சீக்கிரமே அழிஞ்சுடும். வேல் மாதிரி கண் இருக்குன்னு இந்தப் பொண்ணோட இளமையை யாரும் விரும்பாதீங்க; வயசானதும் இவளும் கூன் விழுந்து, ஊன்றுகோலோடதான் நடக்கப் போறா.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:21.290950+00:00"
+  },
+  "transliteration": "panipaḍu sōlaip payanmara mellām\nkaniyutirndu vīzhntar ṟiḷamai - naniperidum\nvēlkaṇṇaḷ enṟivaḷai veḵkaṇmin maṟṟivaḷum\nkōlkaṇṇa ḷāgum kunindu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:21.290950+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. இரண்டாம் அடியிலும் நான்காம் அடியிலும் எதுகைச் சீர்கள் பொருந்தியுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:21.290950+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:21.290950+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:21.290950+00:00"
+  }
 }

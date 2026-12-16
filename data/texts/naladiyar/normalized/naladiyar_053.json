@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இல்லம் இளமை எழில்வனப்பு மீக்கூற்றம்\nசெல்வம் வலிஎன் றிவையெல்லாம் - மெல்ல\nநிலையாமை கண்டு நெடியார் துறப்பர்\nதலையாயார் தாம்உய்யக் கொண்டு.",
-  "urai": null,
+  "urai": "வீடு, இளமை, அழகு, செருக்கு, செல்வம், வலிமை ஆகிய இவை அனைத்தும் நிலையற்றவை என்பதை மெய்யாக உணர்ந்து, உயர்ந்தோரானவர்கள் தாமும் உய்வடையும் பொருட்டுத் தாமதமின்றித் துறவு மேற்கொள்வர். நிலையாமையைக் கண்டுணர்ந்து தாமே உய்யும் நெறியைக் கடைப்பிடிப்பவரே சிறந்தவராவார். வாழ்க்கையின் அழியும் தன்மையை அறிந்தோர் உலகப் பற்றுகளை நீக்கி வீடுபேறு அடைவர்.",
   "english": "Renunciation at once. The chief of men in quite thought discern how house, and youth, and beauty's grace, and high estate, and wealth, and strength, all pass away; and thus, to save themselves, prolonging not the time, renounce all these.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இல்லம்",
-          "root": null,
+          "root": "இல்லம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வீடு என்னும் பொருள்குறித்த சொல்",
+          "gloss": "வீடு / மனை"
         },
         {
           "form": "இளமை",
-          "root": null,
+          "root": "இளம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இளமைப் பருவம்",
+          "gloss": "இளமைப் பருவம்"
         },
         {
           "form": "எழில்வனப்பு",
-          "root": null,
+          "root": "எழில் + வனப்பு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அழகு என்ற பொருளுடைய இரு சொற்களின் கூட்டு",
+          "gloss": "அழகு"
         },
         {
           "form": "மீக்கூற்றம்",
-          "root": null,
+          "root": "மீக்கூற்று",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மேம்பாடு அல்லது செருக்கு",
+          "gloss": "செருக்கு / பெருமிதம்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செல்வம்",
-          "root": null,
+          "root": "செல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பொருள் வளம்",
+          "gloss": "பொருள் வளம்"
         },
         {
           "form": "வலிஎன்",
-          "root": null,
+          "root": "வலி + என்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உடற்கட்டு அல்லது ஆற்றல்",
+          "gloss": "வலிமை என்று"
         },
         {
           "form": "றிவையெல்லாம்",
-          "root": null,
+          "root": "இவை + எல்லாம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மேற்சொன்ன அனைத்துப் பொருட்களும்",
+          "gloss": "இந்த எல்லாவற்றையும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மெல்ல",
-          "root": null,
+          "root": "மெல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மெதுவாக அல்லது இயல்பாக",
+          "gloss": "மெதுவாக / ஆராய்ந்து"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நிலையாமை",
-          "root": null,
+          "root": "நிலை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நிலைத்து நில்லாப் தன்மை",
+          "gloss": "நிலையற்ற தன்மை"
         },
         {
           "form": "கண்டு",
-          "root": null,
+          "root": "காண்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பார்த்து / அறிந்து",
+          "gloss": "அறிந்து"
         },
         {
           "form": "நெடியார்",
-          "root": null,
+          "root": "நெடி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காலம் தாழ்த்தாதவர் / அறிவுடையோர்",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "துறப்பர்",
-          "root": null,
+          "root": "துறவு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "துறத்தலைச் செய்வர்",
+          "gloss": "துறந்துவிடுவர்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தலையாயார்",
-          "root": null,
+          "root": "தலை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சிறந்தவர்கள்",
+          "gloss": "சிறந்தவர்கள்"
         },
         {
           "form": "தாம்உய்யக்",
-          "root": null,
+          "root": "தாம் + உய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தங்கள் ஆன்மா ஈடேற",
+          "gloss": "தாம் பிழைக்க / உய்ய"
         },
         {
           "form": "கொண்டு.",
-          "root": null,
+          "root": "கொள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கொண்டு என்னும் சொல்",
+          "gloss": "கொண்டு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "துறவு",
+      "category": "பண்பாடு",
+      "description": "இல்லற வாழ்க்கையின் பற்றுகளை விடுத்து, ஆன்மீக விடுதலை தேடும் துறவு நிலை பண்டையத் தமிழர் பண்பாட்டில் மிக உயர்ந்ததாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_053",
+      "references": []
+    },
+    {
+      "title": "நிலையாமை",
+      "category": "தத்துவம்",
+      "description": "உலகப் பொருட்கள் யாவும் அழிந்துபடக்கூடியவை என்ற தத்துவார்த்த சிந்தனை சமண மற்றும் பௌத்த காலகட்டத்து அற இலக்கியங்களின் முக்கியக் கருப்பொருளாகும்.",
+      "sourceVerse": "naladiyar_053",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:34.928832+00:00"
+  },
+  "yazhi_urai": "வீடு, இளமை, அழகு, செல்வம், வலிமை எல்லாமே தற்காலிகமானதுதான். இதைப் புரிஞ்சுகிட்ட நல்லவங்க, தாமதிக்காம உலகப் பற்றைவிட்டுத் துறவறம் பூண்டு தங்களை விடுவித்துக்ப்பாங்க. நிலையாமையை உணர்ந்து வாழ்றதுதான் தலையாய குணமாம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:34.928832+00:00"
+  },
+  "transliteration": "illam iḷamai eḻilvaṉappu mīkkūṟṟam\nselvam vali'eṉ ṟivaiyellām - mella\nnilaiyāmai kaṇṭu neṭiyār tuṟappar\ntalaiyāyār tāmuyyak koṇṭu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:34.928832+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகைச் நயங்கள் சீர்பட வந்துள்ளன. நாலடியார் முழுவதும் வெண்பா வகையைச் சார்ந்த நூலாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:34.928832+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:34.928832+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:34.928832+00:00"
+  }
 }

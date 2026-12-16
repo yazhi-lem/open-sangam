@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்லாக் கழிப்பர் தலையாயார் நல்லவை\nதுவ்வாக் கழிப்பர் இடைகள் கடைகள்\nஇனிதுண்ணோம் ஆரப் பெறேமியாம் என்னும்\nமுனிவினாற் கண்பா டிலர்.",
-  "urai": null,
+  "urai": "உயர்ந்தோரான தலையாய மக்கள் கல்வி கற்றுத் தமது காலத்தைக் கழிக்கின்றனர். இடைப்பட்ட மக்கள் நல்ல பொருள்களை நுகர்ந்து இன்பமடைந்து காலத்தைக் கழிக்கின்றனர். கடைப்பட்ட கீழ்மக்களோ, 'நாம் விரும்பியபடி இனிமையாக உண்ணவில்லை; மன நிறைவு பெறவில்லை' என்று கோபமும் கவலையும் கொண்டு தூக்கமின்றித் தவிக்கின்றனர்.",
   "english": "Three kinds of men; those that learn, those that enjoy, and those that complain. The men of noblest mood pass their time in learning. The middle sort pass their time in the enjoyment of good things. The last and lowest cry : 'Our food is not sweet,' 'We've not got our fill,' and in angry mood lie sleepless.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்லாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "கல் + ஆ",
+          "gloss": "கல்வி கற்காத"
         },
         {
           "form": "கழிப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "பலர்பால் வினைமுற்று",
+          "etymology": "கழி + பர்",
+          "gloss": "போக்குவார்கள்"
         },
         {
           "form": "தலையாயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "பலர்பால் பெயர்ச்சொல்",
+          "etymology": "தலை + ஆய் + ஆர்",
+          "gloss": "சிறந்தவர்கள்"
         },
         {
           "form": "நல்லவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பலவின்பால் பெயரெச்சம்",
+          "etymology": "நல் + அ + வை",
+          "gloss": "நல்ல பொருள்களை"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "துவ்வாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துவ்வு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "துவ்வு + ஆ",
+          "gloss": "நுகராத / அனுபவிக்காத"
         },
         {
           "form": "கழிப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "பலர்பால் வினைமுற்று",
+          "etymology": "கழி + பர்",
+          "gloss": "போக்குவார்கள்"
         },
         {
           "form": "இடைகள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "பலர்பால் பெயர்ச்சொல்",
+          "etymology": "இடை + கல்",
+          "gloss": "நடுத்தரமானவர்கள்"
         },
         {
           "form": "கடைகள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "பலர்பால் பெயர்ச்சொல்",
+          "etymology": "கடை + அய்",
+          "gloss": "கடைப்பட்ட கீழ்மக்கள்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "இனிதுண்ணோம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிமை + உண்",
+          "urichol": "தன்மையன்மைப் பன்மை வினைமுற்று",
+          "etymology": "இனிது + உண் + ஓம்",
+          "gloss": "இனிமையாக உண்ணவில்லை"
         },
         {
           "form": "ஆரப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆறு + அப்",
+          "gloss": "நிறைவு பெறும்படி"
         },
         {
           "form": "பெறேமியாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "தன்மையன்மைப் பன்மை வினைமுற்று",
+          "etymology": "பெறு + ஏம் + யாம்",
+          "gloss": "பெறவில்லையே யாம்"
         },
         {
           "form": "என்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என் + உம்",
+          "gloss": "என்று சொல்லும்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "முனிவினாற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முனிவு",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "முனிவு + ஆல்",
+          "gloss": "கோபத்தினால்"
         },
         {
           "form": "கண்பா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "டிலர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பலர்பால் எதிர்மறை வினைமுற்று",
+          "etymology": "இல் + அர்",
+          "gloss": "இல்லாதவர்கள் (தூங்காதவர்கள்)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மனிதர்களின் வகைகள்",
+      "category": "பண்பாடு",
+      "description": "மனிதர்களை அவர்களின் குணங்கள் மற்றும் செயல்களின் அடிப்படையில் தலையாயார், இடைப்பட்டோர், கடைகள் (கடைப்பட்டோர்) என மூன்று வகையாகப் பிரிக்கிறது இப்பாடல்.",
+      "sourceVerse": "naladiyar_366",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:17.198368+00:00"
+  },
+  "yazhi_urai": "நல்ல மனிதர்கள் படிப்பதிலேயே கவனமாக இருப்பார்கள். நடுத்தரமானவர்கள் நல்ல உணவு மற்றும் சுகங்களை அனுபவிப்பதில் காலம் கழிப்பார்கள். ஆனால் கடையானவர்களோ, 'எனக்கு நல்ல உணவு கிடைக்கவில்லை' என்று கோபப்பட்டு இரவில் தூங்காமல் அவதிப்படுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:17.198368+00:00"
+  },
+  "transliteration": "kallāk kaḻippar talaiyāyār nallavai\nduvvāk kaḻippar iṭaikaḷ kaṭaikai\niniñtuṇṇōm ārap peṟēmiyām enṉum\nmuḻiniviṉāṟ kaṇpā ṭilar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:17.198368+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் கொண்டு சீராகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:17.198368+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:17.198368+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:17.198368+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "முன்னரே சாம்நாள் முனிதக்க மூப்புள\nபின்னரும் பீடழிக்கும் நோயுள - கொன்னே\nபரவன்மின் பற்றன்மின் பாத்துண்மின் யாதும்\nகரவன்மின் கைத்துண்டாம் போழ்து.",
-  "urai": null,
+  "urai": "மனிதர்களுக்கு முன்னே மரண நாளைத் தரும் வெறுக்கத்தக்க முதுமையும், பின்னாலே பெருமையை அழிக்கக்கூடிய நோய்களும் உள்ளன. எனவே, வீணான ஆசைகளை வளர்த்துக் கொள்ளாதீர்கள்; எதிலும் பற்றுக் கொள்ளாதீர்கள். உங்களிடம் செல்வம் உள்ள காலத்தில், அதனைப் பிறருடன் பகிர்ந்து உண்ணுங்கள்; எதையும் மறைத்து வைத்துக் கொள்ளாமல் ஈந்து உதவுங்கள்.",
   "english": "Death, old age, disease stand round. Give! Before (you) are death's day and age detestable ; behind is disease that humbles pride. Discursive thoughts indulge not. Cling not to earth. Eat, sharing food; hide not your powers while wealth is in your hand.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "முன்னரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முன்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "முன் + ஏ",
+          "gloss": "காலத்தால் முன்பு"
         },
         {
           "form": "சாம்நாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாம் நாள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சாவ+நாள்",
+          "gloss": "இறக்கும் நாள்"
         },
         {
           "form": "முனிதக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முனி",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "வெறுக்கத்தக்க",
+          "gloss": "வெறுக்கத் தகுந்த"
         },
         {
           "form": "மூப்புள",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மூப்பு + உள",
+          "gloss": "முதுமை உள்ளது"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பின்னரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பின் + உம்",
+          "gloss": "பின்னேயும்"
         },
         {
           "form": "பீடழிக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பீடு அழி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெருமை+அழிக்கும்",
+          "gloss": "பெருமையைக் கெடுக்கும்"
         },
         {
           "form": "நோயுள",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நோய் + உள",
+          "gloss": "நோய்கள் உள்ளன"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கொன்னே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "வீண்",
+          "gloss": "வீணாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பரவன்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரவு",
+          "urichol": "ஏவல் வினைமுற்று எதிர்மறை",
+          "etymology": "பரவு+அன்மின்",
+          "gloss": "பரப்பாதீர்கள் / எண்ணாதீர்கள்"
         },
         {
           "form": "பற்றன்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பற்று",
+          "urichol": "ஏவல் வினைமுற்று எதிர்மறை",
+          "etymology": "பற்று+அன்மின்",
+          "gloss": "பற்றுக் கொள்ளாதீர்கள்"
         },
         {
           "form": "பாத்துண்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாகு உண்",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "பகர்ந்து+உண்மின்",
+          "gloss": "பகிர்ந்து உண்ணுங்கள்"
         },
         {
           "form": "யாதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "எதுவும்",
+          "gloss": "எதையும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "கரவன்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரவு",
+          "urichol": "ஏவல் வினைமுற்று எதிர்மறை",
+          "etymology": "மறை+அன்மின்",
+          "gloss": "மறைக்காதீர்கள்"
         },
         {
           "form": "கைத்துண்டாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைத்து உண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கையது+ஆம்",
+          "gloss": "கையில் உள்ளபொழுது"
         },
         {
           "form": "போழ்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொழுது",
+          "gloss": "காலம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகை மற்றும் செல்வம்",
+      "category": "பண்பாடு",
+      "description": "செல்வம் நிலைநிற்காதது என்பதால், அது கையில் இருக்கும்போதே பிறர்க்குக் கொடுத்து உதவுவது தமிழர்களின் உயர்ந்த பண்பாடாகக் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_092",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:40.501041+00:00"
+  },
+  "yazhi_urai": "நமக்கு முன்னால் முதுமையும், பின்னால் நோய்களும் வந்து சேரும் காலம் காத்துக் கொண்டிருக்கிறது. அதனால் வீண் ஆசை வைக்காமல், உங்களிடம் இருக்கும் பொருளைப் பிறருக்குக் கொடுத்துப் பகிர்ந்து உண்ணுங்கள். எதையும் மறைத்து வைத்துக்கொள்ளாமல் இருக்கும்போதே கொடுத்து உதவுங்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:40.501041+00:00"
+  },
+  "transliteration": "munnarē cāmnāḷ muṇitakka mūppuḷa\npiṉṉarum pīdaḷikkum nōyuḷa - koṉṉē\nparavaṉmiṉ paṟṟaṉmiṉ pāttuṇmiṉ yātum\nkaravaṉmiṉ kaittuṇdām pōḻdu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:40.501041+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. இரண்டாம் சீர்களில் எதுகை நயமும், முதல் சீர்களில் மோனை நயமும் கொண்டு அழகுறப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:40.501041+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:40.501041+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:40.501041+00:00"
+  }
 }

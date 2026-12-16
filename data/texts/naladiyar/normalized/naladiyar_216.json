@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடையாயார் நட்பிற் கமுகனையர் ஏனை\nஇடையாயார் தெங்கி னனையர் - தலையாயார்\nஎண்ணரும் பெண்ணைபோன் றிட்டஞான் றிட்டதே,\nதொன்மை யுடையார் தொடர்பு.",
-  "urai": null,
+  "urai": "கடையாய மக்களின் நட்பு கமுகமரம் போன்றது; தொடக்கத்தில் பயனற்றதாகத் தோன்றிப் பின் உதவும். இடையாய மக்களின் நட்பு தென்னைமரம் போன்றது; பழைய பயனை நினைத்து உதவும். தலையாய சான்றோரின் நட்பு பனைமரம் போன்றது; அவர்கள் தொடக்கத்தில் செய்த உதவி வாழ்நாள் முழுவதும் நினைவில் கொள்ளத்தக்கது.",
   "english": "Three grades of friends. The lowest sort of men in friendship are like the Arecanut tree. The middle sort are like the cocoa-nut tree. Attachments to the chief of men — who are old friends —is like the Palmyra tree of rare worth : what was given that first day was given once for all.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கடையாயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடை + ஆய் + ஆர்",
+          "gloss": "கீழ் மக்கள்"
         },
         {
           "form": "நட்பிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ந நட்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்பு + இன்",
+          "gloss": "நட்பில்"
         },
         {
           "form": "கமுகனையர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கமுகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கமுகு + அனையர்",
+          "gloss": "பாக்கு மரத்தைப் போன்றவர்"
         },
         {
           "form": "ஏனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏனை",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "ஏனை",
+          "gloss": "மற்றைய"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இடையாயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இடை + ஆய் + ஆர்",
+          "gloss": "இடைநிலை மக்கள்"
         },
         {
           "form": "தெங்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெங்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தெங்கு + இன்",
+          "gloss": "தென்னை மரத்தின்"
         },
         {
           "form": "னனையர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனையர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அனையர்",
+          "gloss": "போன்றவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தலையாயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தலை + ஆய் + ஆர்",
+          "gloss": "சிறந்த சான்றோர்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "எண்ணரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "பெயரடை",
+          "etymology": "எண் + அருமை + உம்",
+          "gloss": "அரிய"
         },
         {
           "form": "பெண்ணைபோன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பனை + போல்",
+          "gloss": "பனைமரத்தைப் போல"
         },
         {
           "form": "றிட்டஞான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "இட்ட + ஞான்று",
+          "gloss": "செய்த காலத்தில்"
         },
         {
           "form": "றிட்டதே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "இட்டது + ஏ",
+          "gloss": "செய்த உதவி செய்ததே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தொன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொன்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொன்மை",
+          "gloss": "பழமை"
         },
         {
           "form": "யுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "வினைச்சொல்",
+          "etymology": "உடை + ஆர்",
+          "gloss": "உடையவர்களின்"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொடர்பு",
+          "gloss": "நட்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மரங்களின் உவமைகள்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் மனிதர்களின் நட்பின் தரத்தை விளக்க கமுகு, தென்னை, பனை போன்ற மரங்களின் வளர்யியல்பும் பயனும் உவமைகளாகக் கையாளப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_216",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:32.848829+00:00"
+  },
+  "yazhi_urai": "கடைநிலை மக்களின் நட்பு பாக்கு மரம் மாதிரி, பழகப் பழகத் தெரியும். இடைநிலை மக்களின் நட்பு தென்னை மரம் மாதிரி, செய்த உதவியை எண்ணிப் பார்க்க வைக்கும். உயர்ந்தவர்களின் நட்பு பனை மரம் மாதிரி, ஆரம்பத்தில் செய்த உதவியே கடைசி வரை நிலைத்து நிற்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:32.848829+00:00"
+  },
+  "transliteration": "kaṭaiyāyār naṟpiṟ kamukaṉaiyar ēṉai\niṭaiyāyār teṅki ṉaṉaiyar - talaiyāyār\nveṇṇarum peṇṇaipōṉ ṟiṭṭa-ñāṉ ṟiṭṭatē,\ntoṉmai yuṭaiyār to-toṟpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:32.848829+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இந்நூல் நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:32.848829+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:32.848829+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:32.848829+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பாலோ டளாயநீர் பாலாகு மல்லது\nநீராய் நிறம்தெரிந்து தோன்றாதாம் - தேரின்\nசிறியார் சிறுமையும் தோன்றாதாம், நல்ல\nபெரியார் பெருமையைச் சார்ந்து.",
-  "urai": null,
+  "urai": "பாலோடு கலந்த நீர் தன் இயல்பான நீரின் தன்மையை இழந்து பாலாவதே போல், ஆராய்ந்து பார்த்தால், சிறியோரின் சிறுதன்மையும் நல்ல பெரியோர்களின் பெருமையைச் சார்ந்திருந்தால் வெளிப்பட்டுத் தோன்றாது. தீய இயல்புடைய சிறுவரும் பெரியோரின் தொடர்பால் தம் குறikகளையும் சிறுமைகளையும் மறைத்துக் கொள்வர்.",
   "english": "Water with milk seems milk. Commingled with milk water becomes milk; at least, it shows no more as water by its hue. Look close, the mean men's meanness shows not if they join themselves to greatness of the good and great.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பாலோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பால் + ஓ",
+          "gloss": "பாலோடு"
         },
         {
           "form": "டளாயநீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளாய் + நீர்",
+          "urichol": "வினைச்செறிவு / பெயர்ச்சொல்",
+          "etymology": "கலந்த நீர்",
+          "gloss": "கலந்த நீர்"
         },
         {
           "form": "பாலாகு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால் + ஆகு",
+          "urichol": "வினைமுற்று / பெயரெச்சம்",
+          "etymology": "பால் போன்று மாறுவது",
+          "gloss": "பாலாக மாறும்"
         },
         {
           "form": "மல்லது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்லது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அன்றி / அல்லாமல்",
+          "gloss": "அல்லாமல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நீராய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீர் வடிவாக",
+          "gloss": "நீராக"
         },
         {
           "form": "நிறம்தெரிந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறம் + தெரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நிறம் வேறுபட்டுத் தெரிந்து",
+          "gloss": "நிறம் அறிந்து"
         },
         {
           "form": "தோன்றாதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "வினைமுற்று",
+          "etymology": "தோன்றாது + ஆம்",
+          "gloss": "புலப்படாது"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தேரின்",
-          "root": null,
+          "root": "தேர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஆராய்ந்து பார்த்தால்",
+          "gloss": "ஆராய்ந்து பார்த்தால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சிறியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறிய",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குணம் குறைந்தவர்",
+          "gloss": "சிறியோர்"
         },
         {
           "form": "சிறுமையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குறைபாடு",
+          "gloss": "சிறுமைத் தன்மையும்"
         },
         {
           "form": "தோன்றாதாம்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "வினைமுற்று",
+          "etymology": "வெளிப்படாது",
+          "gloss": "வெளிப்படாது"
         },
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நல்ல தன்மை உடைய",
+          "gloss": "நல்ல"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பெரியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிய",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரியோர்",
+          "gloss": "பெரியோர்களின்"
         },
         {
           "form": "பெருமையைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயர்ந்த குணம்",
+          "gloss": "பெருமையை"
         },
         {
           "form": "சார்ந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சார்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொருந்தி / அடைந்து",
+          "gloss": "சார்ந்து நிற்பதால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நல்லினம் சேர்தல்",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியங்களும் அறநூல்களும் உயர்ந்தோரின் தொடர்பால் எளியோரும் உயர்வை அடைவர் என்ற கருத்தை வலியுறுத்துகின்றன.",
+      "sourceVerse": "naladiyar_177",
+      "references": []
+    },
+    {
+      "title": "பால்-நீர் உவமை",
+      "category": "சொல்",
+      "description": "நீருடன் பால் கலக்கும்போது நீரின் நிறம் மறைந்து பாலாகவே மாறுவதுபோல், நல்லவர் கூட்டத்தில் சிறியோரின் சிறுமையும் மறைந்துவிடும்.",
+      "sourceVerse": "naladiyar_177",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.515273+00:00"
+  },
+  "yazhi_urai": "பால்ல கலந்த தண்ணி பாலாவுற மாதிரி, நல்ல பெரியவங்களோட சேர்ந்தா சிறியவங்களோட குறைகளும் தெரியாம போயிடும். அதனால நல்லவர்கள் கூட்டத்துல சேர்றது ரொம்ப முக்கியம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.515273+00:00"
+  },
+  "transliteration": "pāhō ṭaḷāyanīr pāhlāku mallatu\nnīrāy niṟamterintu tōnṟātām - tērin\nciṟiyār ciṟumaiyum tōnṟātām, nalla\nperiyār perumaiyaic cārntu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.515273+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.515273+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.515273+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:49.817098+00:00"
+  }
 }

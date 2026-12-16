@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நின்றன நின்றன நில்லா எனவுணர்ந்து\nஒன்றின ஒன்றின வல்லே செயின்செய்க\nசென்றன சென்றன வாழ்நாள் செறுத்துடன்\nவந்தது வந்தது கூற்று.",
-  "urai": null,
+  "urai": "உலகில் நிலையானவை என்று நாம் கருதும் பொருட்கள் யாவும் நிலையாமல் அழியும் தன்மைய உடையவை என்பதை உணர்ந்து, அறச்செயல்களை விரைந்து செய்ய வேண்டும். நம்முடைய வாழ்நாள்கள் ஒவ்வொரு நாளும் கழிந்து செல்கின்றன; அதோடு கோபத்துடன் கூற்றுவனும் (இயமனும்) நம்மை நெருங்கி வந்துவிட்டான். எனவே, மனிதர்கள் தமக்குரிய நற்செயல்களைக் காலம் தாழ்த்தாமல் உடனே செய்தல் வேண்டும்.",
   "english": "Do your duty, knowing the instability of all things.Time flies! Death comes! The things of which you said, ‘they stand, they stand,' stand not; mark this, and perform what befits, yea! what befits, with all your power! Your days are gone, are gone! and death close pressing on is come, is come!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நின்றன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம் / பெயரெச்சம்",
+          "etymology": "நில் என்பதன் திரிபு",
+          "gloss": "நிலைபெற்றனவாகக் கருதப்பட்டவை"
         },
         {
           "form": "நின்றன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம் / பெயரெச்சம்",
+          "etymology": "நில் என்பதன் திரிபு",
+          "gloss": "நிலைபெற்றனவாகக் கருதப்பட்டவை"
         },
         {
           "form": "நில்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "நில் + ஆ",
+          "gloss": "நிலைநிற்க மாட்டா"
         },
         {
           "form": "எனவுணர்ந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "என + உணர்ந்து",
+          "gloss": "என்று அறிந்து"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "ஒன்றின",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஒன்று என்பதன் வினையாலணையும் பெயர்",
+          "gloss": "பொருந்தியவை / சேர்ந்தவை"
         },
         {
           "form": "ஒன்றின",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஒன்று என்பதன் வினையாலணையும் பெயர்",
+          "gloss": "பொருந்தியவை / சேர்ந்தவை"
         },
         {
           "form": "வல்லே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வல்",
+          "urichol": "இடைச்சொல் / உரிச்சொல்",
+          "etymology": "விரைவைக் குறிக்கும் சொல்",
+          "gloss": "விரைவாக"
         },
         {
           "form": "செயின்செய்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வியங்கோள் வினை",
+          "etymology": "செயின் + செய்க",
+          "gloss": "செய்ய வேண்டியதைச் செய்க"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "சென்றன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செல் என்பதன் கடந்த கால வினைமுற்று",
+          "gloss": "கழிந்துவிட்டன"
         },
         {
           "form": "சென்றன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செல் என்பதன் கடந்த கால வினைமுற்று",
+          "gloss": "கழிந்துவிட்டன"
         },
         {
           "form": "வாழ்நாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்நாள்",
+          "urichol": "பெயர்தொகை",
+          "etymology": "வாழ்வு + நாள்",
+          "gloss": "ஆயுள்"
         },
         {
           "form": "செறுத்துடன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செறு",
+          "urichol": "புணர்ச்சி / பெயர்ச்சொல்",
+          "etymology": "செறுப்பு (கோபம்) + உடன்",
+          "gloss": "சினத்துடன் / கோபத்துடன்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "வந்தது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "வினைமுற்று",
+          "etymology": "வா என்பதன் கடந்த காலம்",
+          "gloss": "நெருங்கிவிட்டது"
         },
         {
           "form": "வந்தது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "வினைமுற்று",
+          "etymology": "வா என்பதன் கடந்த காலம்",
+          "gloss": "நெருங்கிவிட்டது"
         },
         {
           "form": "கூற்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூற்றுவம் அல்லது மரணத்தைக் குறிக்கும் சொல்.",
+          "gloss": "இயமன் / சாக்காடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "செல்வம் நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "வாழ்வின் நிலையாமையை உணர்ந்து அறம் செய்தலே உயர்ந்த மனிதனின் கடமை என்ற சங்க கால மற்றும் சமண அறக் கோட்பாட்டை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_004",
+      "references": []
+    },
+    {
+      "title": "கூற்று",
+      "category": "சொல்",
+      "description": "உயிரைக் கவரும் இயமனை அல்லது சாவை 'கூற்று' என்று சங்க இலக்கியங்களும் அறநூல்களும் குறிப்பிடுகின்றன.",
+      "sourceVerse": "naladiyar_004",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.577645+00:00"
+  },
+  "yazhi_urai": "இந்த உலகத்தில் நிலைத்து நிற்கும் என்று நாம் நினைக்கும் எவையும் நிலைக்காது; எனவே நல்ல செயல்களை உடனே செய்ய வேண்டும். நம் ஆயுள் வேகமாகக் குறைகிறது, கூற்றுவனும் (சாவு) நம்மைத் தேடி வந்துவிட்டான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.577645+00:00"
+  },
+  "transliteration": "niṉṟaṉa niṉṟaṉa nillā eṉavuṇarntu\noṉṟiṉa oṉṟiṉa vallē ceyiṉceyka\nceṉṟaṉa ceṉṟaṉa vāṉāl ceṟuttuḍaṉ\nvantatu vantatu kūṟṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.577645+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. முதல் எழுத்துக்கள் ஒன்றி வருவது மோனை எனப்படும்; இரண்டாம் எழுத்துக்கள் ஒன்றி வருவது எதுகை எனப்படும். இவ்வமைப்புகள் இப்பாடலில் சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.577645+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.577645+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213534Z-7f4aef",
+    "generatedAt": "2026-12-07T21:35:40.225332+00:00"
+  }
 }

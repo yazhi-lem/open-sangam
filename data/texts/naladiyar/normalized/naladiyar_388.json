@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கொடியவை கூறாதி பாண. நீ கூறின்\nஅடிபைய இட்டொதுங்கிச் சென்று - துடியின்\nஇடக்கண் அனையம்யாம் ஊரற் கதனால்\nவலக்கண் அனையார்க் குரை.",
-  "urai": null,
+  "urai": "பாணனே, நீ கேட்பதற்குத் கொடிய சொற்களை என்னிடம் சொல்ல வேண்டாம்; மீறிச் சொன்னால், மெல்ல அடிவைத்து ஒதுங்கிச் சென்று அக்கொடிய சொற்களை வேறு யாருக்காவது சொல்வாயாக. துடி முரசின் இடப்பக்கத்தைப் போன்றவர்கள் யாம்; ஆதலால் ஊர்த் தலைவனாகிய அவனுக்கு வலப்பக்கம் போன்றவர்களிடம் சென்று கூறுவாயாக. தலைவனின் பரத்தைமை ஒழுகலாற்றால் வருந்திய தலைவி, பாணனிடம் இவ்வாறு கூறுகிறாள்.",
   "english": "The neglected wife ‘O minstrel, utter not cruel words, or if thou utter them, softly draw back thy step, and go to utter them to those who are like the lute's right side; for we, to the lord of the town, are as its left.'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,38 +23,38 @@
       "words": [
         {
           "form": "கொடியவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடிது",
+          "urichol": "பவப்பெயர்",
+          "etymology": "கொடுமை + அய்",
+          "gloss": "கொடிய சொற்கள்"
         },
         {
           "form": "கூறாதி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "எதிர்மறை ஏவல் வினைமுற்று",
+          "etymology": "கூறு + ஆ + தி",
+          "gloss": "சொல்லாதே"
         },
         {
           "form": "பாண.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாணன்",
+          "urichol": "விளி",
+          "etymology": "பாணன் விளி",
+          "gloss": "பாணனே"
         },
         {
           "form": "நீ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முன்னிலைப் பெயர்",
+          "gloss": "நீ"
         },
         {
           "form": "கூறின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கூறு + இன்",
+          "gloss": "சொன்னால்"
         }
       ]
     },
@@ -64,24 +64,24 @@
       "words": [
         {
           "form": "அடிபைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடிபைய",
+          "urichol": "உரிச்சொல்",
+          "etymology": "அடி + பைய",
+          "gloss": "மெல்ல அடிவைத்து"
         },
         {
           "form": "இட்டொதுங்கிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இட்டொதுங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இட்டு + ஒதுங்கி",
+          "gloss": "ஒதுங்கிச் சென்று"
         },
         {
           "form": "சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செள்/செல்லு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செல்லு + து",
+          "gloss": "சென்று"
         },
         {
           "form": "-",
@@ -92,10 +92,10 @@
         },
         {
           "form": "துடியின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துடி",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "துடி + இன்",
+          "gloss": "துடி முரசினைப் போல"
         }
       ]
     },
@@ -105,31 +105,31 @@
       "words": [
         {
           "form": "இடக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம்",
+          "urichol": "ஏழாம் வேற்றுமை",
+          "etymology": "இடம் + கண்",
+          "gloss": "இடப்பக்கம்"
         },
         {
           "form": "அனையம்யாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனை",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "அனை + யாம்",
+          "gloss": "போன்றவர்கள் யாம்"
         },
         {
           "form": "ஊரற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊரன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊர் + அன்",
+          "gloss": "ஊர்த் தலைவனின்"
         },
         {
           "form": "கதனால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கதம்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -139,30 +139,90 @@
       "words": [
         {
           "form": "வலக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வலது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வலது + கண்",
+          "gloss": "வலப்பக்கம்"
         },
         {
           "form": "அனையார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அனை + ஆர்",
+          "gloss": "போன்றவர்களுக்கு"
         },
         {
           "form": "குரை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "கூறு > குரை",
+          "gloss": "சொல்வாயாக"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "துடி முரசு",
+      "category": "பண்பாடு",
+      "description": "துடி என்பது ஒருவகைச் சிறு பறை ஆகும். இதன் இரு பக்கங்களும் வெவ்வேறு ஒலியையும் தன்மையையும் கொண்டவை.",
+      "sourceVerse": "naladiyar_388",
+      "references": []
+    },
+    {
+      "title": "பாணன்",
+      "category": "வரலாறு",
+      "description": "பண்டைய சங்க காலத்தில் தலைவனுக்கும் தலைவிக்கும் இடையே தூது செல்பவராகவும் இசைக் கலைஞராகவும் பாணர் செயல்பட்டனர்.",
+      "sourceVerse": "naladiyar_388",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:03.740920+00:00"
+  },
+  "yazhi_urai": "பாணனே, எனக்கு மனவேதனை தரும் சொற்களைச் சொல்லாதே; அப்படிச் சொல்வதாக இருந்தால், வேறு யாரிடமாவது போய்ச் சொல். நாங்கள் துடி முரசின் இடப்பக்கம் போல இருக்கிறோம்; அதனால் வலப்பக்கம் போன்றவர்களிடம் போய் உன் செய்தியைச் சொல்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:03.740920+00:00"
+  },
+  "transliteration": "koṭiyavai kūṟāti pāṇa. nī kūṟin\naṭipaiya iṭṭotuṅkiச் ceṉṟu - tuṭiyiṉ\niṭakkaṇ aṉaiyaṁyām ūṟaṟ kataṉāl\nvalakkaṇ aṉaiyāṟk kuṟai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:03.740920+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நான்கு அடி வெண்பாவில் மோனை மற்றும் எதுகைச் சொற்கள் மரபுக்கு ஏற்பப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:03.740920+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:03.740920+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:03.740920+00:00"
+  }
 }

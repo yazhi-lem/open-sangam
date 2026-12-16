@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்வி கரையில கற்பவர் நாள்சில\nமெல்ல நினைக்கின் பிணிபல - தெள்ளிதன்\nஆராய்ந் தமைவுடைய கற்பவே நீரொழியப்\nபாலுண் குருகின் தெரிந்து.",
-  "urai": null,
+  "urai": "கற்க வேண்டிய நூல்களின் எல்லை கடலளவு பெரிது, ஆனால் மனிதர்களின் ஆயுட்காளோ மிகவும் குறைவானது. இதனை ஆழமாகச் சிந்தித்துப் பார்த்தால், முதுமை மற்றும் நோய்கள் பல நம்மைச் சூழ்ந்துள்ளதை அறியலாம். எனவே, நீரை விடுத்து பாலை மட்டும் பிரித்துக் குடிப்பதாகச் சொல்லப்படும் அன்னப்பறவையைப் போல, சிறந்த நூல்களைத் தெளிவாக ஆராய்ந்து தமக்குத் தகுதியானவற்றை மட்டுமே கற்க வேண்டும்.",
   "english": "Discriminating study. Learning hath no bounds, the learners' days are few. If you think calmly diseases many wait around! With clear discrimination learn what is meet for you, like the swan that leaving the water drinks the milk.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்வி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்ச விகுதி பெற்ற பெயர்ச்சொல்",
+          "etymology": "கற்று அறிதல்",
+          "gloss": "கல்வி, நூல்கள்"
         },
         {
           "form": "கரையில",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரை இல்",
+          "urichol": "இடைச்சொல் / எதிர்மறை ஈற்றுப் பெயர்ச்சொல்",
+          "etymology": "எல்லை இல்லாதது",
+          "gloss": "எல்லையற்ற"
         },
         {
           "form": "கற்பவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கற்கும் செயல் செய்பவர்",
+          "gloss": "கற்பவர்கள்"
         },
         {
           "form": "நாள்சில",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள் சில",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாட்கள் சிலவாக உள்ள நிலை",
+          "gloss": "ஆயுட்காலம் சில நாட்களே"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மெல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெல்",
+          "urichol": "உரிச்சொல் / வினைக்குறிப்பு",
+          "etymology": "சாவகாசமாக, ஆழ்ந்து",
+          "gloss": "ஆழ்ந்து"
         },
         {
           "form": "நினைக்கின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நினை",
+          "urichol": "conditional (நிபந்தனை)",
+          "etymology": "சிந்தித்துப் பார்த்தால்",
+          "gloss": "என்று எண்ணிப் பார்த்தால்"
         },
         {
           "form": "பிணிபல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிணி பல",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நோய்கள் பல",
+          "gloss": "நோய்கள் பலவாகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தெள்ளிதன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெளி",
+          "urichol": "உரிச்சொல்",
+          "etymology": "தெளிவாக",
+          "gloss": "தெளிவாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஆராய்ந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆராய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆராய்ந்து பார்த்தல்",
+          "gloss": "ஆராய்ந்து"
         },
         {
           "form": "தமைவுடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமைவு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பொருத்தமுடைய",
+          "gloss": "தமக்குத் தகுதியானவற்றை"
         },
         {
           "form": "கற்பவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "ஏவல் / வியங்கோள்",
+          "etymology": "கற்க வேண்டும்",
+          "gloss": "கற்க வேண்டும்"
         },
         {
           "form": "நீரொழியப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர் ஒழி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீரை நீக்கிவிட்டு",
+          "gloss": "நீர் நீங்க"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "பாலுண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால் உண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பாலைக் குடிக்கின்ற",
+          "gloss": "பாலைக் குடிக்கின்ற"
         },
         {
           "form": "குருகின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குருகு",
+          "urichol": "ஐந்தாம் வேற்றுமைப் பொருள்",
+          "etymology": "பறவை (அன்னம்) போல",
+          "gloss": "அன்னப்பறவையைப் போல"
         },
         {
           "form": "தெரிந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பகுத்தறிந்து",
+          "gloss": "பகுத்தறிந்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அன்னத்தின் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "நீரோடு கலந்திருக்கும் பாலைப் பிரித்து உண்ணும் தன்மை கொண்டது அன்னப்பறவை என்று சங்க இலக்கியங்கள் கூறுகின்றன. இது பகுத்தறிந்து நல்லதைத் தேர்ந்தெடுக்கும் பண்பைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_135",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.358175+00:00"
+  },
+  "yazhi_urai": "படிக்க வேண்டிய பாடங்கள் கடல் போல பெரிசு, ஆனா நம்ம ஆயுள் ரொம்பக் கொஞ்சம்தான். இதைப் பத்தி யோசிச்சா நம்ம உடம்பைக் கெடுக்குற நோய்களும் ரொம்ப அதிகம். அதனால, தண்ணியைப் பிரிச்சுட்டு பாலை மட்டும் குடிக்கிற அன்னப்பறவை போல, நல்ல விஷயங்களை மட்டும் ஆராய்ந்து படிக்கணும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.358175+00:00"
+  },
+  "transliteration": "kalvi karaiyila karpavar nāḷsila\nmella ninaikkin piṇipala - teḷḷitan\nārāyn tamaiyuṭaiya karpavē nīroḷiyap\npāluṇ kurukin terindu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.358175+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் (கல்வி - மெல்ல / ஆராய்ந் - பாலுண்), முதல் எழுத்து ஒன்றிவரும் மோனையும் (கல்வி - கற்பவர் / நீரொழியப் - பாலுண்) அழகு சேர்க்கின்றன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.358175+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.358175+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.358175+00:00"
+  }
 }

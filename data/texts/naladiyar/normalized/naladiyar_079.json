@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இன்பம் பயந்தாங் கிழிவு தலைவரினும்\nஇன்பத்தின் பக்கம் இருந்தைக்க - இன்பம்\nஒழியாமை கண்டாலும் ஓங்கருவி நாட\nபழியாகா ஆறே தலை.",
-  "urai": null,
+  "urai": "உயர் அருவிகள் உள்ள நாட்டுக்குத் தலைவனே! இன்பத்தைத் தந்தபோதிலும் இழிவு உண்டானால், அந்த இன்பத்தின் பக்கத்தில் சேராமல் நீங்கிவிடுவாயாக. அழியாத இன்பத்தைக் கண்டபோதிலும், பழி வராத வழியைக் கடைப்பிடிப்பதே சிறந்த நெறியாகும்.",
   "english": "Forsake pleasure that brings disgrace. To avoid guilt is the chief matter. Although shameful things may present themselves. as things that yield pleasure, flee from that pleasure's side! Though thou couldst see pleasures that cease not soon, — Lord of the land of fountains high! — the guiltless way is best.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மகிழ்ச்சியைக் குறிக்கும் சொல்",
+          "gloss": "மகிழ்ச்சி"
         },
         {
           "form": "பயந்தாங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தந்தது போன்ற",
+          "gloss": "தந்தாற் போல"
         },
         {
           "form": "கிழிவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாழ்வு",
+          "gloss": "இழிவு"
         },
         {
           "form": "தலைவரினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைப்படு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உண்டாயினும்",
+          "gloss": "உண்டானாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இன்பத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இன்பம் என்பதன் ஐந்தாம் வேற்றுமை",
+          "gloss": "இன்பத்திலிருந்து"
         },
         {
           "form": "பக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இடம்",
+          "gloss": "பக்கம்"
         },
         {
           "form": "இருந்தைக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீங்கி இருப்பாயாக",
+          "gloss": "நீங்குவாயாக"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மகிழ்ச்சி",
+          "gloss": "இன்பம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒழியாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒழி",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "நீங்காமை",
+          "gloss": "அழியாமல்"
         },
         {
           "form": "கண்டாலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பார்த்தாலும்",
+          "gloss": "கண்டபோதிலும்"
         },
         {
           "form": "ஓங்கருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓங்கு + அருவி",
+          "urichol": "பெயரடை",
+          "etymology": "உயர்ந்த அருவி",
+          "gloss": "உயர்ந்த அருவி"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி",
+          "etymology": "நாட்டை உடையவனே",
+          "gloss": "நாடனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "பழியாகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழி",
+          "urichol": "பெயரடை",
+          "etymology": "பழி வராத",
+          "gloss": "பழி வராத"
         },
         {
           "form": "ஆறே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வழி",
+          "gloss": "வழியே"
         },
         {
           "form": "தலை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "உரிச்சொல்",
+          "etymology": "சிறந்தது",
+          "gloss": "சிறந்தது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொறையுடைமை",
+      "category": "பண்பாடு",
+      "description": "இன்பத்தை விடப் பழி வராமல் காத்துக்கொள்வதே உயர்ந்த பண்பாகச் சங்க இலக்கியக் காலத்தில் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_079",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:17.148872+00:00"
+  },
+  "yazhi_urai": "அருவி வளமிக்க நாடனே! இன்பம் தருவது போல் தோன்றி இழிவைத் தருமானால், அந்த இன்பத்தை விட்டு விலகிவிடு. நிரந்தர இன்பமே கிடைத்தாலும், பழி வராமல் வாழ்வதே மிகச் சிறந்த வழியாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:17.148872+00:00"
+  },
+  "transliteration": "inpam payantāṅ kiḻivu talaivariḻum\ninpattyiḻi pakkattaḻ iruntaikka - inpam\noḻiyāmai kaṇṭālum ōṅkaruvi nāṭa\npaḻiyākā āṟē talai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:17.148872+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவருதல் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவருதல் எதுகை நயமும் கொண்டு அழகுற அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:17.148872+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:17.148872+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:17.148872+00:00"
+  }
 }

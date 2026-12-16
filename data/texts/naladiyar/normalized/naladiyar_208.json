@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "முட்டிகை போல முனியாது வைகலும்\nகொட்டியுண் பாரும் குறடுபோல் கைவிடுவர்\nசுட்டுக்கோல் போல எரியும் புகுவரே\nநட்டார் எனப்படு வார்.",
-  "urai": null,
+  "urai": "நகை செய்வோர் பயன்படுத்தும் சிறிய சுத்தியலைப் போல, கோபப்படாமல் நாளும் அருகில் இருந்து உணவு உண்பவர்கள், பொன் உருக்கும் குறடு போலத் துன்ப காலத்தில் கைவிட்டுவிடுவர். ஆனால், நெருப்பில் சுடும்போதும் பொன்னோடு கூடச் செல்லும் சுட்டுக்கோலைப் போலத் துன்பத்திலும் உடனிருப்பவரே உண்மையான நண்பர்கள் என்று கருதப்படுவர். இது நட்பின் உண்மையான தன்மையை ஆராய்ந்து உரைக்கும் பாடலாகும். நட்டார் எனப்படும் தகுதியுடையவர்கள் ஆபத்தில் உதவ, பழகியவர்கள் போல நடித்துத் துரோகம் செய்ய மாட்டார்கள்.",
   "english": "Interested and disinterested friends. Even those who, like the artificer's small hammer (with slight strokes fashioning the jewel), gently (முனியாது), day by day, moulding their patron to their will, eat his food, will drop him (when poverty assails him), as the pincers do the gold put into the crucible. Those worthy to be called friends are like the artificer's rod which enters the fire with it.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "முட்டிகை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முட்டிகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொற்க்கொல்லர் பயன்படுத்தும் சிறிய சுத்தியல்",
+          "gloss": "பொற்க்கொல்லர் பயன்படுத்தும் சிறிய சுத்தியல்"
         },
         {
           "form": "போல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "ஒப்பிட்டுக் காட்டும் சொல்",
+          "gloss": "போல"
         },
         {
           "form": "முனியாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முனி",
+          "urichol": "இடைச்சொல் / எச்சம்",
+          "etymology": "கோபப்படாமல்",
+          "gloss": "கோபப்படாமல்"
         },
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "날 / நாளும்",
+          "gloss": "நாள்தறும் / தினமும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கொட்டியுண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உணவு உண்ணும் முறை",
+          "gloss": "உண்டு"
         },
         {
           "form": "பாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பார்த்து / இருந்து",
+          "gloss": "இருப்போர்"
         },
         {
           "form": "குறடுபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொன் பிடிக்கும் குறடு",
+          "gloss": "பொன் பிடிக்கும் குறடு போல"
         },
         {
           "form": "கைவிடுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைவிடு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "துறத்தல்",
+          "gloss": "கைவிட்டு விடுவார்கள்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "சுட்டுக்கோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுட்டுக்கோல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெருப்பில் வைக்கும் கோல்",
+          "gloss": "சுட்டுக்கோல்"
         },
         {
           "form": "போல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "ஒப்பிடு",
+          "gloss": "போல"
         },
         {
           "form": "எரியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எரி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீ",
+          "gloss": "நெருப்பில்"
         },
         {
           "form": "புகுவரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "உள்ளே செல்",
+          "gloss": "சென்று உதவுவாரே"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "நட்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நண்பர்",
+          "gloss": "நண்பர்கள்"
         },
         {
           "form": "எனப்படு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனப்படு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "சொல்லப்படு",
+          "gloss": "என்று சொல்லப்படும்"
         },
         {
           "form": "வார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வர்",
+          "urichol": "விகுதி / சொல்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நண்பர்களின் வகை",
+      "category": "பண்பாடு",
+      "description": "வாழ்வில் இன்ப காலத்தில் அருகில் இருப்பவர்களையும், துன்ப காலத்தில் உடன் நிற்பவர்களையும் உவமைகள் மூலம் இப்பாடல் தெளிவாகப் பிரித்துக் காட்டுகிறது.",
+      "sourceVerse": "naladiyar_208",
+      "references": []
+    },
+    {
+      "title": "பண்டையத் தொழில் உவமைகள்",
+      "category": "வரலாறு",
+      "description": "பொற்க்கொல்லர் பயன்படுத்தும் முட்டிகை (சிறிய சுத்தியல்), குறடு, சுட்டுக்கோல் ஆகியவை பண்டைய காலத் தொழில் கருவிகளாகச் சுட்டப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_208",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:18.341317+00:00"
+  },
+  "yazhi_urai": "நம்மிடம் பழகி நம் உணவைச் சாப்பிடுபவர்கள் நல்ல காலத்தில் மட்டுமே நம்முடன் இருப்பார்கள்; கஷ்ட காலம் வந்ததும் ஓடிவிடுவார்கள். ஆனால், நெருப்பிலும் நம்முடன் சேர்ந்து வரும் சுட்டுக்கோலைப் போலக் கஷ்ட காலத்திலும் உடனிருப்பவரே உண்மையான நண்பர்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:18.341317+00:00"
+  },
+  "transliteration": "muṭṭikai pōla muṉiyātu vaikalum\nkoṭṭiyuṇ pārum kuṟaṭupōl kaiviṭuvar\nsuṭṭukkōl pōla eriyum pukuvarē\nnaṭṭār eṉappaṭu vār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:18.341317+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:18.341317+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:18.341317+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:18.341317+00:00"
+  }
 }

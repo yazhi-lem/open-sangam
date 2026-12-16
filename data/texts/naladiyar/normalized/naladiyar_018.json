@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பருவம் எனைத்துள பல்லின்பால் ஏனை\nஇருசிகையும் உண்டீரோ என்று - வரிசையால்\nஉண்ணாட்டம் கொள்ளப் படுதலால் யாக்கைக்கோள்\nஎண்ணார் அறிவுடை யார்.",
-  "urai": null,
+  "urai": "உங்களுக்கு வயது என்ன, உங்கள் பற்கள் எப்படி இருக்கின்றன, இரண்டு வகையான உணவுகளையும் இன்னும் உண்ண முடிகிறதா என்று உறவினர்கள் வரிசையாக உடல் நலம் விசாரித்துத் துன்புறுத்துவர். இத்தகைய விசாரணைகளால் உடலின் நிலைத்தன்மையற்ற தன்மையை உணர்ந்த அறிவுடையவர்கள், இந்த உடலை நிலையானதாகக் கருத மாட்டார்கள். இளமையும் உடலும் நிலையற்றவை என்பதை அறிந்து, துறவு அல்லது ஆன்மீக வழியில் செல்வர்.",
   "english": "Constant anxieties about health. ’How old are you ?' 'How last your teeth ?' and, ‘Do you eat two courses yet?' men ask with kindly courtesy. By such close questions urged, the wise will learn to judge the body as a thing of nought.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பருவம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பருவம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காலத்தைக் குறிக்கும் சொல்",
+          "gloss": "வயது"
         },
         {
           "form": "எனைத்துள",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனைத்து + உள",
+          "urichol": "வினாப்பெயர் / குறிப்பு வினையெச்சம்",
+          "etymology": "எவ்வளவு உள்ளன என்ற பொருள் தரும்",
+          "gloss": "எவ்வளவு உள்ளன"
         },
         {
           "form": "பல்லின்பால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல் + பால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பற்களின் நிலை பற்றிக் கூறுவது",
+          "gloss": "பற்களின் நிலை"
         },
         {
           "form": "ஏனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏனை",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "மற்றைய, பிற என்ற பொருளில் வருவது",
+          "gloss": "மற்றைய"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இருசிகையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இருசுவை + உம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இரு வகையான சுவைகள் அல்லது உணவுகள்",
+          "gloss": "இருசுவையும் (உணவும்)"
         },
         {
           "form": "உண்டீரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண் + நீர் + ஓ",
+          "urichol": "வினைமுற்று",
+          "etymology": "உண்ணுதல் என்ற வினைச்சொல்",
+          "gloss": "உண்டீர்களோ"
         },
         {
           "form": "என்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வினவுதலைக் குறிக்கும் சொல்",
+          "gloss": "என்று கூறி"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வரிசையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரிசை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முறைப்படி",
+          "gloss": "முறைமுறையாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உண்ணாட்டம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண் + நாட்டம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உணவு அல்லது உடல் நலம் பற்றிய விசாரணை",
+          "gloss": "விசாரணை"
         },
         {
           "form": "கொள்ளப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "ஏற்படுதல்",
+          "gloss": "கொள்ளுதலால்"
         },
         {
           "form": "படுதலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "செயapாட்டு வினை",
+          "etymology": "நிகழ்வதால்",
+          "gloss": "ஏற்படுவதால்"
         },
         {
           "form": "யாக்கைக்கோள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாக்கை + கொள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடலின் நிலைபேறு",
+          "gloss": "உடலின் நிலைத்தன்மை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "எண்ணார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "மதிப்பிடாமை அல்லது நினையாமை",
+          "gloss": "நினைக்க மாட்டார்கள்"
         },
         {
           "form": "அறிவுடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு + உடை",
+          "urichol": "பெயரடை",
+          "etymology": "அறிவைக் கொண்டவர்கள்",
+          "gloss": "அறிவுடைய"
         },
         {
           "form": "யார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "வினாப் பெயர்ச்சொல்",
+          "etymology": "பழந்தமிழ் வினாச் சொல்",
+          "gloss": "யார்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உடல் நலம் விசாரித்தல்",
+      "category": "பண்பாடு",
+      "description": "வயது முதிர்ந்த காலத்தில் மற்றவர்கள் உடல் நலம் குறித்தும், உண்ணும் திறன் குறித்தும் வரிசையாக விசாரிப்பது அக்காலத்து மக்களின் சமூக வழக்கமாகும்.",
+      "sourceVerse": "naladiyar_018",
+      "references": []
+    },
+    {
+      "title": "யாக்கைக்கோள்",
+      "category": "சொல்",
+      "description": "உடலின் நிலைத்தன்மையை அல்லது உடலைக் கொண்டு செய்யும் செயல்களைக் குறிப்பதாகும்.",
+      "sourceVerse": "naladiyar_018",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:23.553706+00:00"
+  },
+  "yazhi_urai": "உங்களுக்கு வயசு என்ன, பல்லாம் எப்படி இருக்கு, இன்னும் நல்லா சாப்புடுறீங்களான்னு எல்லாரும் விசாரிப்பாங்க. இப்படி உடம்பின் நிலையைப்பற்றி விசாரிப்பதாலேயே, அறிவுள்ளவங்க இந்த உடம்பு ரொம்ப நாளைக்கு இருக்காதுன்னு புரிஞ்சுகிட்டு அதை ஒரு பொருட்டாவே நினைக்க மாட்டாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:23.553706+00:00"
+  },
+  "transliteration": "paruvam enaituḷa pallinpāl ēṉai\nirusikaiyum uṇṭīrō eṇṟu - varisaiyāl\nuṇṇāṭṭam koḷḷap paṭutalāl yākkaikōḷ\neṇṇār aṟivuṭai yār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:23.553706+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) நான்கு அடிகளைக் கொண்டுள்ளது. முதலடி முதல் ஈற்றடி வரை வெண்பாவிற்குரிய மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:23.553706+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:23.553706+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:24.272566+00:00"
+  }
 }

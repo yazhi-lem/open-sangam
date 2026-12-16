@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கொல்லை யிரும்புனத்துக் குற்றி யடைந்தபுல்\nஒல்காவே யாகும் உழவ ருழுபடைக்கு\nமெல்லியரே யாயினும் நற்சார்வு சார்ந்தார்மேல்\nசெல்லாவாம் செற்றார் சினம்.",
-  "urai": null,
+  "urai": "வீட்டுக்கு அருகில் உள்ள பெரிய புனத்தில், மரக்குற்றியின் அருகில் வளர்ந்த புல்லானது உழவர்களின் உழுபடையாகிய கலப்பையால் அழியாது தப்பும். அதுபோல, எளியவர்களாக இருப்பினும் நல்லோரின் நட்பைச் சார்ந்தவர்கள் மீது பகைவரின் சினம் செயல்படாது. வலிமை குன்றியவராக இருந்தாலும் பெரியோரைச் சார்ந்திருந்தால் தீங்கு வராது என்பதை இது விளக்குகிறது.",
   "english": "The society of the good a protection. Grass close around the stump in the field adjoining the house will not be destroyed by the ploughshare of the farmer ; [thus] though men are weak, if they get under safe protection, the wrath of their foes will not reach them.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கொல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்லை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காட்டு நிலம் அல்லது வீட்டுக்கு அருகிலுள்ள தோட்டம்",
+          "gloss": "புறக்கடைத் தோட்டம் / புனம்"
         },
         {
           "form": "யிரும்புனத்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரும்புனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இரும்பு + புனம்",
+          "gloss": "பெரிய புனத்தில்"
         },
         {
           "form": "குற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குற்றி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மரத்தின் வெட்டப்பட்ட அடிமரம்",
+          "gloss": "மரக்குற்றி"
         },
         {
           "form": "யடைந்தபுல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடைந்தபுல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அடைந்த + புல்",
+          "gloss": "சேர்ந்த புல்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "ஒல்காவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒல்கு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "தளர் / அழி",
+          "gloss": "அழியாது நிற்கும்"
         },
         {
           "form": "யாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "ஆகுதல்",
+          "gloss": "ஆகும்"
         },
         {
           "form": "உழவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உழும் தொழில் செய்வோர்",
+          "gloss": "உழவரின்"
         },
         {
           "form": "ருழுபடைக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழுபடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உழும் கருவி",
+          "gloss": "கலப்பைக்கு"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "மெல்லியரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெல்லியல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மென்மைத் தன்மை உடையவர்",
+          "gloss": "மெல்லியவராகவே"
         },
         {
           "form": "யாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "நற்சார்வு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நற்சார்வு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நன்மை + சார்வு",
+          "gloss": "நல்லவரின் தொடர்பு"
         },
         {
           "form": "சார்ந்தார்மேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சார்ந்தோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சார்ந்தவர் + மேல்",
+          "gloss": "சார்ந்தவர்கள் மீது"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "செல்லாவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "செல்லுதல்",
+          "gloss": "படிக்காது / செல்லாது"
         },
         {
           "form": "செற்றார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பகைத்தல்",
+          "gloss": "பகைவர்களின்"
         },
         {
           "form": "சினம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சினம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கோபம்",
+          "gloss": "கோபம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நல்லினம் சேர்தல்",
+      "category": "பண்பாடு",
+      "description": "",
+      "sourceVerse": "naladiyar_178",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.227799+00:00"
+  },
+  "yazhi_urai": "வயலில் மரக்குற்றி அருகே இருக்கும் புல்லை உழவனின் கலப்பை அழிக்காது. அதுபோல, எளியவர்களாக இருந்தாலும் நல்லவர்களின் துணையைப் பெற்றவர்கள் மீது பகைவர்களின் கோபம் பலிக்காது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.227799+00:00"
+  },
+  "transliteration": "kollai yirumpunaththuk kutri yadaindapul\nolkave yagum uzhavaru zhupadaikku\nmelliraye yayinum natsarvu sarndharmel\nsellavam setrar sinam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.227799+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட நாலடி வெண்பா ஆகும். முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். வெண்பாவிற்கு உரிய ஓசை மற்றும் இலக்கண விதிகளுடன் இப்பாடல் அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.227799+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.227799+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.227799+00:00"
+  }
 }

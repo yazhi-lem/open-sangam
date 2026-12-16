@@ -1,7 +1,7 @@
 /**
  * FullscreenLandscape — immersive, viewport-filling view of a Tiṇai zone's
- * terrain mesh only. No flora/fauna glyphs, water, sun, or stars — just the
- * landscape geometry, sky, and orbit controls, so it stays light enough to
+ * terrain mesh and authored zone models. No flora/fauna glyphs, water, sun, or
+ * stars — just the landscape geometry, sky, and orbit controls, so it stays light enough to
  * fill the whole screen at high detail.
  */
 import { createPortal } from 'react-dom'

@@ -29,10 +29,15 @@
    (batch pipeline, since removed; or an on-demand Cloud Function call). They are
    written with `verified: false` and an `englishMeta` provenance block recording
    the provider, model id, prompt version, timestamp, and pipeline run id, so any
-   draft can be traced to the run that produced it. No new batch drafts are generated.
-2. A designated scholar reviews the draft in the Contribution UI.
-3. On approval, `verified` is set to `true` and the reviewer's name is recorded.
-4. Revisions are versioned; no history is deleted.
+   draft can be traced to the run that produced it.
+2. The Avai study-layer studio (`backend/python/ai/generate_study_layers.py`)
+   may draft the remaining reader layers (`urai`, `yazhi_urai`,
+   `transliteration`, `poetics`, `culturalNotes`, word glosses). Those drafts
+   follow the same rule: `verified: false`, a `*Meta` provenance block, and
+   visible draft labels in the reader.
+3. A designated scholar reviews the draft in the Contribution UI.
+4. On approval, `verified` is set to `true` and the reviewer's name is recorded.
+5. Revisions are versioned; no history is deleted.
 
 Run-level provenance for the removed batch runs stays in
 `data/pipeline/translation-state.json` as a historical audit record.

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சீரியார் கேண்மை சிறந்த சிறப்பிற்றாய்\nமாரிபோல் மாண்ட பயத்ததாம் - மாரி\nவறந்தக்கால் போலுமே வாலருவி நாட\nசிறந்தக்கால் சீரிலார் நட்பு.",
-  "urai": null,
+  "urai": "தூய அருவிகளைக் கொண்ட நாட்டை உடையவனே! நல்லோரின் நட்பு உயர்ந்த சிறப்பினை உடையதாய், மழை போன்று சிறந்த பயனைத் தரும். ஆனால், பண்பில்லாத கீழ்மக்களின் நட்போ, மழை பொய்த்து வறண்ட காலத்தினைப் போன்ற தன்மையைக் கொண்டதாகும்.",
   "english": "The friendship of the excellent like rain ; of others like drought. Lord of the land of pure (white, forming) waterfalls! The friendship of the virtuous is of exceeding excellence, and yields glorious results — like (seasonable) rain; but the friendship of the vicious, even in the time of its exuberance, is as when the rain fails in the time of drought.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சீரியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சீர்",
+          "urichol": "பெயரெச்ச விகுதி பெற்ற பெயர்",
+          "etymology": "சீர் + ஆர்",
+          "gloss": "நல்லோர்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்பைக் குறிக்கும் தமிழ்ச் சொல்",
+          "gloss": "நட்பு"
         },
         {
           "form": "சிறந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிற",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சிறத்தல் என்பதன் வடிவம்",
+          "gloss": "மேலான"
         },
         {
           "form": "சிறப்பிற்றாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறப்பு",
+          "urichol": "இடைச்சொல் சேர்ந்த பெயர்",
+          "etymology": "சிறப்பு + அற்று + ஆய்",
+          "gloss": "சிறப்பினை உடையதாய்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மாரிபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாரி",
+          "urichol": "உவம உருபு",
+          "etymology": "மாரி + போல்",
+          "gloss": "மழையைப் போல"
         },
         {
           "form": "மாண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாள் / மாண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மாட்சிமைப்பட்ட",
+          "gloss": "சிறந்த"
         },
         {
           "form": "பயத்ததாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "பயன் + அதாம்",
+          "gloss": "பயனைத் தருவதாகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மாரி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாரி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மழை",
+          "gloss": "மழை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வறந்தக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வறல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வறந்து + கால்",
+          "gloss": "வறண்ட காலத்தில்"
         },
         {
           "form": "போலுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபும் அசைநிலையும்",
+          "etymology": "போல் + ஏ",
+          "gloss": "போன்றிருக்கும்"
         },
         {
           "form": "வாலருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வால் + அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வெண்மையான அருவி",
+          "gloss": "வெள்ளிய அருவி"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி",
+          "etymology": "நாட்டை உடையவனே",
+          "gloss": "நாடனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "சிறந்தக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிற",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சிறந்து + கால்",
+          "gloss": "பெருகிய காலத்தும் / மிகுதியான காலத்தும்"
         },
         {
           "form": "சீரிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சீர்",
+          "urichol": "எதிர்மறைப் பெயர்",
+          "etymology": "சீர் + இல் + ஆர்",
+          "gloss": "பண்பில்லாதவர்"
         },
         {
           "form": "நட்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்புத் தொடர்பு",
+          "gloss": "நட்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மாரி உவமை",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் மழை என்பது வள்ளன்மைக் குரியதாகவும், வறட்சி என்பது வறுமை மற்றும் பயனற்ற நிலையின் குறியீடாகவும் பார்க்கப்படுகிறது.",
+      "sourceVerse": "naladiyar_232",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.577139+00:00"
+  },
+  "yazhi_urai": "அருவி பாயும் நாடனே, நல்லவர்களின் நட்பு மழை போலப் பயன் தந்து சிறந்து விளங்கும். ஆனால், தீயவர்களின் நட்போ மழை வறண்டு போன காலத்தைப் போலப் பயனற்றதாகவே இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.577139+00:00"
+  },
+  "transliteration": "sīriyār kēṇmai ciṟanta ciṟappiṟṟāy\nmāripōl māṇḍa payattatām - māri\nvaṟantakkāl pōlumē vālaruvi nāḍa\nciṟantakkāl cīrilār naṭpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.577139+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.577139+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.577139+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.577139+00:00"
+  }
 }

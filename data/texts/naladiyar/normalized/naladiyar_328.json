@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சிறுகாலை யேதமக்குச் செல்வுழி வல்சி\nஇறுகிறுகத் தோட்கோப்புக் கொள்ளார் - இறுகிறுகிப்\nபின்னறிவாம் என்றிருக்கும் பேதையார் கைகாட்டும்\nபொன்னும் புளிவிளிங்கா யாம்.",
-  "urai": null,
+  "urai": "அறிவுடையோர் இளமைக்காலத்திலேயே மறுமை வாழ்விற்கான நற்செயல்களாகிய உணவைச் சேர்த்துக்கொள்வர்; ஆனால், பேதைகள் செல்வத்தை இறுகப் பிடித்துக்கொண்டு, பிற்காலத்தில் அறம் செய்துகொள்ளலாம் என்று இருப்பர். அவர்கள் இறக்கும் தருவாயில் அடுத்தவர்களுக்குக் கை காட்டும் பொன்னும் பொருளெல்லாம், உண்ணத் தகாத புளித்த விளாங்காயைப் போலப் பயனற்றதாக மாறிவிடும். அறம் செய்யாமல் சேர்த்து வைத்த செல்வம் இறுதியில் எவருக்கும் பயன்படாமல் வீணாகும் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The miser's death-bed. In the very earliest time (in early youth) they take not food for the journey which they must make (into another world), tying tightly the wallet on their shoulders ; but tying tightly (their treasure bags), they say, 'In after days we will learn wisdom;' the gold these idiots will indict with their hands (as legacies, when they are speechless, and in the grasp of death) will be as sour vilam fruit.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சிறுகாலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை + காலை",
+          "urichol": "பெயரடை / காலம்",
+          "etymology": "இளமைப் பருவம் அல்லது முற்பகுதி",
+          "gloss": "இளமைக் காலம்"
         },
         {
           "form": "யேதமக்குச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது + தமக்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "யார் தமக்கு",
+          "gloss": "எமக்கு / தமக்கு"
         },
         {
           "form": "செல்வுழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல் + உழி",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "செல்லும் இடம்",
+          "gloss": "செல்லும் வழியில்"
         },
         {
           "form": "வல்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வல்சி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உணவுப் பொருள்",
+          "gloss": "உணவு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இறுகிறுகத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறு",
+          "urichol": "இடையீடு / அடுக்குத்தொடர்",
+          "etymology": "இறுகுதல்",
+          "gloss": "மிகவும் இறுக்கமாக"
         },
         {
           "form": "தோட்கோப்புக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோள் + கோப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தோளில் கட்டும் பை",
+          "gloss": "தோள் பையில் கட்டுதல்"
         },
         {
           "form": "கொள்ளார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொள்ளுதல் எதிர்மறை",
+          "gloss": "சேர்த்துக்கொள்ள மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இறுகிறுகிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறுகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இறுக்கமாகப் பிடித்து",
+          "gloss": "நன்றாகப் பிடித்துக்கொண்டு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பின்னறிவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின் + அறிவு + ஆம்",
+          "urichol": "கூட்டுச் சொல்",
+          "etymology": "பிற்காலத்தில் அறிந்துகொள்வோம்",
+          "gloss": "பின்னே அறிந்துகொள்வோம்"
         },
         {
           "form": "என்றிருக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + இருக்கும்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "என்று கருதி வாழும்",
+          "gloss": "என்று சொல்லியிருக்கும்"
         },
         {
           "form": "பேதையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவற்றவர்",
+          "gloss": "அறிவிலிகள்"
         },
         {
           "form": "கைகாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைாட்டு",
+          "urichol": "வினைமுற்று / பெயரெச்சம்",
+          "etymology": "கை + காட்டு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பொன்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தங்கம்",
+          "gloss": "செல்வமும்"
         },
         {
           "form": "புளிவிளிங்கா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புளிவு + விளங்காய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புளித்த விளாம்பழம்",
+          "gloss": "புளிப்பான விளாங்காய்"
         },
         {
           "form": "யாம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாம்",
+          "urichol": "வினைமுற்று விகுதி / அசை",
+          "etymology": "ஆகும் என்னும் பொருள்",
+          "gloss": "போலாகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புளிவிளிங்காய்",
+      "category": "பண்பாடு",
+      "description": "புளிப்புச் சுவையுடைய விளாம்பழம் போன்று, பயனற்றதாக மாறும் செல்வத்தைக் குறிக்கும் உவமை.",
+      "sourceVerse": "naladiyar_328",
+      "references": []
+    },
+    {
+      "title": "செல்வுழி வல்சி",
+      "category": "சொல்",
+      "description": "மறுமை உலகிற்குச் செல்லும்போது வழிக்குத் தேவையான உணவாகிய (வல்சி) அறம் செய்தலைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_328",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:07.982987+00:00"
+  },
+  "yazhi_urai": "இளமையிலேயே சேர்த்து வைக்க வேண்டிய ஆன்மீகப் பயணத்துக்கான உணவை (அறத்தை) முட்டாள்கள் சேர்த்து வைப்பதில்லை. பிற்காலத்தில் பார்த்துக்கொள்ளலாம் என்று செல்வத்தைப் பூட்டி வைப்பவர்கள், இறுதியில் எதற்கும் உதவாமல் புளித்த விளாங்காய் போலப் பயனற்றுப் போவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:07.982987+00:00"
+  },
+  "transliteration": "sirukālai yēdamakkuc selvuzhi valsi\niṟugiṟugat thōṭkōppuk koḷḷār - iṟugiṟugip\npinnariVām enṟirukkum pēdaiyār kaikāṭṭum\nponnum puḷiviḷiṅgā yām.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:07.982987+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:07.982987+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:07.982987+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:38.595376+00:00"
+  }
 }

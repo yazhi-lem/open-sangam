@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மன்னர் திருவும் மகளிர் எழினலமும்\nதுன்னியார் துய்ப்பர் தகல்வேண்டா - துன்னிக்\nகுழைகொண்டு தாழ்ந்த குளிர்மர மெல்லாம்\nஉழைதங்கண் சென்றார்க் கொருங்கு.",
-  "urai": null,
+  "urai": "மன்னர்களின் செல்வமும், பெண்களின் அழகிய நலமும், அவர்களை அணுகிச் சார்ந்தவர்களால் அனுபவிக்கப்படும்; அதற்குத் தகுதி ஆராய்தல் தேவையில்லை. அது எப்படியெனில், தழைத்துச் செறிந்து தாழ்ந்த குளிர்ச்சியான மரங்கள் அனைத்தும், தம்மைக் கூடிச் சென்றவர்களுக்குத் தம்மின் நிழலையும் கனிகளையும் ஒருசேர வழங்குவதைப் போன்றதாகும்.",
   "english": "To those who cultivate them fruits accrue. Those who press their suit, fitness a part, enjoy the wealth of kings, and the charms of maidens fair; so all the cool (shady) trees that droop earthward with thick foliage, give room to those that thronging seek their shelter.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மன்னர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மன்னர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மன்னுதல் (நிலைபெறுதல்) என்ற செயலிலிருந்து பிறந்த சொல்",
+          "gloss": "அரசர்கள்"
         },
         {
           "form": "திருவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "திரு - செல்வம், அழகு",
+          "gloss": "செல்வமும்"
         },
         {
           "form": "மகளிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மகள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மகள் என்பதன் பன்மை",
+          "gloss": "பெண்கள்"
         },
         {
           "form": "எழினலமும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழில் + நலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எழில் (அழகு) மற்றும் நலம் சேர்ந்தது",
+          "gloss": "அழகிய நலமும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "துன்னியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்னு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்னுதல் (நெருங்குதல்) என்னும் வேரிலிருந்து வந்த வினைப்பால்காரர்",
+          "gloss": "நெருங்கிச் சார்ந்தவர்"
         },
         {
           "form": "துய்ப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துய்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "துய்த்தல் (அனுபவித்தல்)",
+          "gloss": "அனுபவிப்பார்கள்"
         },
         {
           "form": "தகல்வேண்டா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகல் + வேண்டா",
+          "urichol": "இலக்கணக் குறிப்பு / எதிர்மறை வினைமுற்று",
+          "etymology": "தகுதல் என்னும் சொல்லின் திரிபு",
+          "gloss": "பொருந்த வேண்டியதில்லை / தகுதி பார்க்கத் தேவையில்லை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "துன்னிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்னு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நெருங்கி",
+          "gloss": "நெருங்கி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "குழைகொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குழை + கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "குழை (இலை/தழை) கொண்டு",
+          "gloss": "தழைகளைத் தந்து"
         },
         {
           "form": "தாழ்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தாழ்தல் (கீழே இறங்குதல்)",
+          "gloss": "கிளைகள் தாழ்ந்த"
         },
         {
           "form": "குளிர்மர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குளிர் + மரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குளிர்ந்த மரங்கள்",
+          "gloss": "குளிர்ச்சியான மரங்கள்"
         },
         {
           "form": "மெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மரம் + எல்லாம் (மரம் திரிந்தது)",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எல்லாம் என்ற அசை",
+          "gloss": "அனைத்தும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உழைதங்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழை + தங்கண்",
+          "urichol": "இடப்பெயர்",
+          "etymology": "உழை (இடம்/பக்கம்) தங்கண் (இடம்)",
+          "gloss": "தம்மிடத்தில்"
         },
         {
           "form": "சென்றார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சென்றவர்க்கு",
+          "gloss": "சென்றவர்களுக்கு"
         },
         {
           "form": "கொருங்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருங்கு",
+          "urichol": "இடைச்சொல்/உரிச்சொல்",
+          "etymology": "ஒன்றாக, ஒருசேர",
+          "gloss": "ஒருசேர (வழங்கும்)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பெரியாரைப் பிழையாமை",
+      "category": "பண்பாடு",
+      "description": "பெரியோர்களை மற்றும் அரசர்களைச் சார்ந்திருப்பவர்களுக்கு அவர்களின் செல்வமும் ஆதரவும் இயல்பாகவே கிடைக்கும் என்ற நீதியை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_167",
+      "references": []
+    },
+    {
+      "title": "இயற்கை உவமை",
+      "category": "பண்பாடு",
+      "description": "மரங்கள் தன்னை நாடி வருபவர்களுக்கு வேறுபாடு பாராமல் நிழல் தருவது போல, பெரியவர்களும் தன்னைச் சார்ந்தோர்க்கு உதவுவர்.",
+      "sourceVerse": "naladiyar_167",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:52.533986+00:00"
+  },
+  "yazhi_urai": "மன்னர்களின் செல்வத்தையும் பெண்களின் அழகையும் அவர்களை நெருங்கிச் சேர்பவர்கள் அனுபவிக்கலாம், அதற்குத் தகுதி பார்க்கத் தேவையில்லை. அடர்ந்த நிழல்தரும் மரங்கள் தம்மைக் தேடிச் செல்லும் அனைவருக்கும் பாரபட்சமின்றி நிழல் தருவது போல இதுவாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:52.533986+00:00"
+  },
+  "transliteration": "mannar thiruvum magalir ezhinalamum\nthunniyar thuyppar thagalvendaa - thunnik\nkuzhaikondu thaazhntha kulirmara mellaam\nuzhaithangkan senraark korungu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:52.533986+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தமையால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் மற்றும் இரண்டாம் சீர்களில் எதுகை (மன்னர் - துன்னி; திருவும் - குழைகொண்டு - ஐயப்பாடு/பொருத்தமின்மை தவிர்க்கப்பட்டு சீர் அமைப்பு முறைப்படி) மற்றும் அடிதோறும் மோனை நயம் பயின்று வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:52.533986+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:52.533986+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:47.040799+00:00"
+  }
 }

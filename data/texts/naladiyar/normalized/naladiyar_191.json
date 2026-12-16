@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கோளாற்றக் கொள்ளாக் குளத்தின்கீழ்ப் பைங்கூழ்போல்\nகேளீவ துண்டு கிளைகளோ துஞ்சுப\nவாளாடு கூத்தியர் கண்போல் தடுமாறும்\nதாளாளர்க் குண்டோ  தவறு.",
-  "urai": null,
+  "urai": "நீர் நிரம்பாமல் வறண்டு போகும் குளத்தின் கீழேயுள்ள பசுமையான பயிரைப் போல, தம்மைக் சார்ந்த உறவினர்கள் உண்பது அழியும் தன்மையுடையது. வாள் ஏந்தி ஆடும் கூத்தியரின் கண்கள் போல விரைந்து இயங்கும் முயற்சி உடையவர்க்குத் தாழ்ச்சி ஏற்படுமோ? அறவே ஏற்படுவதில்லை.",
   "english": "Active independence. As for kindred that feed upon what relatives give them they will die off like green grain below a tank, which does not hold a sufficient supply (of water). Is failure possible to men of energy that are quick in movement as the eyes of those who perform the sword-dance ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கோளாற்றக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோள் + ஆற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொள்ளும் தன்மை நீங்க",
+          "gloss": "நீர் கொள்ளாதபடி"
         },
         {
           "form": "கொள்ளாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "கொள்ளாத",
+          "gloss": "ஏற்காத"
         },
         {
           "form": "குளத்தின்கீழ்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குளம் + கீழ்",
+          "urichol": "ஏழாம் வேற்றுமைத் தொகைப் புறத்துப்பிறந்த அன்மொழித்தொகை",
+          "etymology": "குளத்தின் கீழே உள்ள",
+          "gloss": "குளத்தின் கீழ்ப்பகுதியில் உள்ள"
         },
         {
           "form": "பைங்கூழ்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்மை + கூழ் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "பசிய பயிரைப் போல",
+          "gloss": "பசுமையான பயிரைப் போல"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கேளீவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள் + ஈவ",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "உறவினர் கொடுக்கும்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "துண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துண்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "உண்ணும் தன்மை",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "கிளைகளோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிளை",
+          "urichol": "பெயருருபு / வினா",
+          "etymology": "உறவினர்கள் தாம்",
+          "gloss": "உறவினர்கள்"
         },
         {
           "form": "துஞ்சுப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துஞ்சு",
+          "urichol": "வினமுற்று",
+          "etymology": "உறங்கும் / அழியும்",
+          "gloss": "அழிவர்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வாளாடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாள் + ஆடு",
+          "urichol": "வினையெச்சத் தொடர்",
+          "etymology": "வாள் ஏந்தி ஆடும்",
+          "gloss": "வாள் ஏந்தி ஆடும்"
         },
         {
           "form": "கூத்தியர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூத்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூத்தாடும் மகளிர்",
+          "gloss": "நாடகக் கணிகையர்"
         },
         {
           "form": "கண்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "கண்களைப் போல",
+          "gloss": "கண்களைப் போல"
         },
         {
           "form": "தடுமாறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடுமாறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "விரைவாக இயங்கும்",
+          "gloss": "விரைந்து இயங்கும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "தாளாளர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாளாண்மை",
+          "urichol": "நான்காம் வேற்றுமைப் பெயர்",
+          "etymology": "முயற்சி உடையவர்க்கு",
+          "gloss": "முயற்சி உடையவர்க்கு"
         },
         {
           "form": "குண்டோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு + ஓ",
+          "urichol": "வினா இடைச்சொல்",
+          "etymology": "உண்டோ என்ன",
+          "gloss": "உண்டோ"
         },
         {
           "form": "தவறு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குற்றம் / தாழ்ச்சி",
+          "gloss": "தாழ்ச்சி / கேடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தாளாண்மை",
+      "category": "பண்பாடு",
+      "description": "முயற்சி மற்றும் உழைப்புடன் செயல்படுவோருக்கு வாழ்வில் தோல்வி என்பது அறவே கிடையாது என்ற தமிழர்களின் ஆழ்ந்த நம்பிக்கை இதில் வெளிப்படுகிறது.",
+      "sourceVerse": "naladiyar_191",
+      "references": []
+    },
+    {
+      "title": "வாளாடு கூத்தியர்",
+      "category": "வரலாறு",
+      "description": "போர்க்களத்திலோ அல்லது கலையிலோ வாள் ஏந்தி ஆடும் கண்கள் போல மிக விரைவாகவும் விழிப்புணர்வுடனும் இயங்குவதைக் குறிக்கும் உவமையாகும்.",
+      "sourceVerse": "naladiyar_191",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:37.342795+00:00"
+  },
+  "yazhi_urai": "தண்ணீர் இல்லாத குளத்துக்கடியில் உள்ள பயிரைப் போல, பிறரை நம்பி வாழும் உறவினர்கள் அழிந்து போவார்கள். ஆனால், வாள்வீசி ஆடும் கூத்துக்காரர்களின் கண்களைப் போல வேகமாகச் செயல்படும் உழைப்பாளிகளுக்கு வாழ்வில் எப்போதுமே தோல்வி வராது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:37.342795+00:00"
+  },
+  "transliteration": "kōḷāṟṟak koḷḷāk kuḷattiṉkīḻp paiṅkūḻpōl\nkēḷīva tuṇṭu kiḷai-kaḷō tuñcupa\nvāḷāṭu kūttiyar kaṇpōl taṭumāṟum\ntāḷāḷaṟk kuṇṭō tavṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:37.342795+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:37.342795+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:37.342795+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:37.342795+00:00"
+  }
 }

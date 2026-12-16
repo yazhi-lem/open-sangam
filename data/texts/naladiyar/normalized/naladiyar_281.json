@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அத்திட்ட கூறை அரைச்சுற்ற வாழினும்\nபத்தெட் டுடைமை பலருள்ளும் பாடெய்தும்\nஒத்த குடிப்பிறந்தக் கண்ணுமொன் றில்லாதார்\nசெத்த பிணத்தின் கடை.",
-  "urai": null,
+  "urai": "சிவப்பு நிற ஆடையை இடையில் சுற்றிக் கொண்டு வழ்ந்தாலும், சிறிதளவு செல்வம் உடையவராக இருப்பின் அவர் பலரது நடுவிலும் புகழ் பெறுவர். உயர்ந்த குடும்பத்தில் பிறந்துள்ள போதிலும், செல்வம் இல்லாதவர்கள் உயிரற்ற பிணத்தை விடக் கடைசியானவர்கள் ஆவர். செல்வமே ஒருவருக்கு உலகில் மதிப்பைத் தருகிறது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Money commands respect. Though he wraps a cloth dyed red around his loins, a dozen coins or so, will gain (the wretch) respect among many men! The man devoid of wealth, though born of noble race, is viler (in the world's estimation) than a lifeless corpse !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அத்திட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அத்திடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அத்திட்ட - அணிந்த",
+          "gloss": "அணிந்த"
         },
         {
           "form": "கூறை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆடை",
+          "gloss": "ஆடை"
         },
         {
           "form": "அரைச்சுற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரைச்சுற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இடையில் சுற்றிக்கொள்ள",
+          "gloss": "இடையில் சுற்ற"
         },
         {
           "form": "வாழினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "இடைச்சொல் (உம்)",
+          "etymology": "வாழ்ந்தாலும்",
+          "gloss": "வாழ்ந்தாலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பத்தெட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பத்து எட்டு",
+          "urichol": "எண் பெயர்",
+          "etymology": "சில நாணயங்கள்",
+          "gloss": "சிறிய செல்வம்"
         },
         {
           "form": "டுடைமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடைமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடைமை - செல்வம்",
+          "gloss": "செல்வம்"
         },
         {
           "form": "பலருள்ளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பலர் + உள்ளும்",
+          "gloss": "பலர் நடுவிலும்"
         },
         {
           "form": "பாடெய்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாடு + எய்து",
+          "urichol": "வினைமுற்று",
+          "etymology": "புகழ் அடையும்",
+          "gloss": "புகழ் பெறும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "ஒத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒத்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தகுதியான",
+          "gloss": "உயர்ந்த"
         },
         {
           "form": "குடிப்பிறந்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடிப்பிற",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "குடியில் பிறந்த",
+          "gloss": "நல்ல குடும்பத்தில் பிறந்த"
         },
         {
           "form": "கண்ணுமொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + உம் + ஒன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கண்ணும் ஒன்று",
+          "gloss": "இருந்தாலும் ஒன்று"
         },
         {
           "form": "றில்லாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இல்லாதவர்",
+          "gloss": "இல்லாதவர்கள்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "செத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செத்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இறந்த",
+          "gloss": "இறந்த"
         },
         {
           "form": "பிணத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிணத்தை விட",
+          "gloss": "பிணத்தை விட"
         },
         {
           "form": "கடை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "உரிச்சொல்",
+          "etymology": "கீழானவர்",
+          "gloss": "கடையானவர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொருளின் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "பொருளற்ற ஒருவனின் பெருமையைச் சமூகம் மதிப்பதில்லை என்ற பழைய காலத்து நடைமுறையை இந்நூல் வெளிப்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_281",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:34.771400+00:00"
+  },
+  "yazhi_urai": "காசு பணம் இருந்தா யாருடைய முன்னாடியும் மதிப்பு கிடைக்கும். ஆனா நல்ல குடும்பத்துல பிறந்துட்டு பைசா இல்லன்னா, செத்த பிணத்தை விடக் கேவலமா மதிக்கப்படுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:34.771400+00:00"
+  },
+  "transliteration": "attiṭṭa kūṟai araiccuṟṟa vāḻiṉum\npatteṭ ṭuṭaimai palaruḷḷum pāṭeytum\notta kuṭipiṟantak kaṇṇumoṉ ṟillātār\ncetta piṇaattiṉ kaṭai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:34.771400+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. எதுகை மற்றும் மோனை நயங்கள் சீர்போல வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:34.771400+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:34.771400+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:34.771400+00:00"
+  }
 }

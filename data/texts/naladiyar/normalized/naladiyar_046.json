@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "குடரும் கொழுவும் குருதியும் என்பும்\nதொடரும் நரம்பொடு தோலும் - இடையிடையே\nவைத்த தடியும் வழும்புமாம் மற்றிவற்றுள்\nஎத்திறத்தாள் ஈர்ங்கோதை யாள்.",
-  "urai": null,
+  "urai": "இவ்வுடம்பானது குடல், கொழுப்பு, இரத்தம், எலும்பு, நரம்புகள், தோல், ஆங்காங்கே பொதிந்த மாமிசம் மற்றும் ஊளைச்சதை ஆகியவற்றின் கூட்டமே ஆகும். இத்தகைய அருவருப்பான பொருட்களின் சேர்க்கையாகிய உடலை உடையவர்களுள், குளிர்ச்சியான மலர்மாலை அணிந்த அந்தப் பெண் எத்தகைய தன்மையவளாக இருக்கிறாள்? உடலின் உண்மைத் தன்மையை உணர்ந்தால், இதன் மீது பற்று கொள்ள மாட்டோம்.",
   "english": "'This vile body.' (The body) is entrails, and marrow, and blood, and bone, and connecting tendons, and skin, and here and there flesh interposed, and fat. In the midst of these, what sort of a being is she who wears the fresh garlands?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "குடரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடலின் உள்ளுறுப்பு",
+          "gloss": "குடல்"
         },
         {
           "form": "கொழுவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொழுப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடலில் உள்ள கொழுப்புப் பகுதி",
+          "gloss": "கொழுப்பு"
         },
         {
           "form": "குருதியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குருதி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இரத்தம்",
+          "gloss": "இரத்தம்"
         },
         {
           "form": "என்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எலும்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "என்பு - எலும்பு",
+          "gloss": "எலும்பு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தொடரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பிணைந்திருக்கும்",
+          "gloss": "தொடர்ந்துள்ள"
         },
         {
           "form": "நரம்பொடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நரம்பு",
+          "urichol": "பெயர்ச்சொல் (ஒடு உருபு)",
+          "etymology": "நரம்போடு",
+          "gloss": "நரம்புகளுடன்"
         },
         {
           "form": "தோலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடலின் வெளித்தோல்",
+          "gloss": "தோல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இடையிடையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆங்காங்கே",
+          "gloss": "இடையே"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வைத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பொருத்தப்பட்ட",
+          "gloss": "அமைந்த"
         },
         {
           "form": "தடியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாமிசம், தசை",
+          "gloss": "தசை"
         },
         {
           "form": "வழும்புமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழும்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வழும்பு + ஆம்",
+          "gloss": "கொழுப்பு"
         },
         {
           "form": "மற்றிவற்றுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + இவர் + உள்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "இவற்றுள்",
+          "gloss": "இந்த உடற்கூறுகளுள்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "எத்திறத்தாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எத்திறம் + தாள்",
+          "urichol": "வினவற்பெயர்",
+          "etymology": "எத்தகைய தன்மையவள்",
+          "gloss": "எத்தகையவள்"
         },
         {
           "form": "ஈர்ங்கோதை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈரம் + கோதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குளிர்ந்த அல்லது புதிய மாலை",
+          "gloss": "குளிர்ந்த மலர்மாலை"
         },
         {
           "form": "யாள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாள்",
+          "urichol": "விகுதி",
+          "etymology": "அவள்",
+          "gloss": "அணிந்தவள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உடம்பின் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியமும், அற இலக்கியங்களும் உடலின் தற்காலிகத் தன்மையையும், அது எலும்பும் சதையும் நரம்பும் தோலும் நிறைந்த அசுத்தமான ஒன்று என்பதையும் பல இடங்களில் விளக்குகின்றன.",
+      "sourceVerse": "naladiyar_046",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:19.995089+00:00"
+  },
+  "yazhi_urai": "நம்ம உடம்புங்குறது குடல், இரத்தம், எலும்பு, நரம்பு, தோல், தசை, கொழுப்பு இதெல்லாம் சேர்ந்த ஒரு கூண்டுதான். இப்படிப்பட்ட அருவருப்பான உடம்பை வச்சுகிட்டு, தலையில பூ வச்சிகிட்டு திரியுற பொண்ணுங்களோட உண்மையான அழகு என்னன்னு யோசிச்சு பாக்கணும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:19.995089+00:00"
+  },
+  "transliteration": "kuṭarum koḻuvum kurutiyum eṉpum\ntoṭarum narampoṭu thōlum - iṭaiyiṭaiyē\nvaiththa taṭiyum vaḻumpumām maṟṟivaṟṟuḷ\neththiṟaththāḷ īrṅkōthai yāḷ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:19.995089+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளை உடைய வெண்பா வகையைச் சார்ந்தது. இது நாலடியார் நூலைச் சேர்ந்தது என்பதால் வெண்பாவுக்கே உரிய மோனை மற்றும் எதுகை நயங்களுடன் சீர்பிரித்து வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:19.995089+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:19.995089+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:48.036425+00:00"
+  }
 }

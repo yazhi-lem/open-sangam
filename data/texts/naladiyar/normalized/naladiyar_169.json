@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்லாது போகிய நாளும் பெரியவர்கண்\nசெல்லாது வைகிய வைகலும் - ஒல்வ\nகொடாஅ தொழிந்த பகலும் உரைப்பின்\nபடாஅவாம் பண்புடையார் கண்.",
-  "urai": null,
+  "urai": "கல்விகற்காமல் கழிந்த நாட்களும், பெரியோரிடம் சென்று பழகுதல் இல்லாமல் கழிந்த நாட்களும், இயன்ற அளவில் பிறருக்குப் பொருள் வழங்காமல் கழிந்த நாட்களும் ஆகியவற்றை ஆராய்ந்து பார்த்தால், அத்தகைய குறைவான நாட்கள் பண்புநலன் உடையவர்களிடம் ஒரு நாளும் உண்டாகா. பண்புடையவர்கள் தங்கள் நாட்களை வீணாக்காமல் பயனுள்ள வகையில் கழிப்பர்.",
   "english": "No day unimproved. Days gone by without learning, those passed without any intercourse with the great, those spent without giving what is fitting;— in the case of the excellent, if you tell them over, none such occur.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்லாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கல் + ஆது",
+          "gloss": "கல்விகற்காமல்"
         },
         {
           "form": "போகிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "போகு + இய",
+          "gloss": "கழிந்த"
         },
         {
           "form": "நாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாள் + உம்",
+          "gloss": "நாட்களும்"
         },
         {
           "form": "பெரியவர்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரியவர்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பெரியவர் + கண்",
+          "gloss": "பெரியோரிடத்தில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செல்லாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செல் + ஆது",
+          "gloss": "செல்லாமல்"
         },
         {
           "form": "வைகிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வைகு + இய",
+          "gloss": "தங்கிய (கழிந்த)"
         },
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வைகல் + உம்",
+          "gloss": "நாட்களும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஒல்வ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒல்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "ஒல் + அ",
+          "gloss": "இயன்ற அளவில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கொடாஅ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "செயபடு பொருள் / ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "கொடு + ஆ",
+          "gloss": "கொடுக்காமல்"
         },
         {
           "form": "தொழிந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தொழி + த",
+          "gloss": "விடுபட்ட"
         },
         {
           "form": "பகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பகல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பகல் + உம்",
+          "gloss": "நாட்களும்"
         },
         {
           "form": "உரைப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உரை + பின் / இன்",
+          "gloss": "ஆராய்ந்து கூறின்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "படாஅவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "படு + ஆ + ஆம்",
+          "gloss": "உண்டாகா"
         },
         {
           "form": "பண்புடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பண்பு + உடை + ஆர்",
+          "gloss": "பண்பு உடையவர்களிடம்"
         },
         {
           "form": "கண்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடப்பொருள் உருபு",
+          "etymology": "கண்",
+          "gloss": "இடத்தில்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பெரியாரைப் பிழையாமை",
+      "category": "பண்பாடு",
+      "description": "பெரியோர்களை நாடிச் சென்று அவர்களுடன் பழகுவதையும், கல்வி கற்பதையும், ஈகை குணத்தோடு வாழ்வதையும் பண்புடையோரின் அடையாளங்களாக இப்பாடல் குறிப்பிடுகிறது.",
+      "sourceVerse": "naladiyar_169",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:53.937070+00:00"
+  },
+  "yazhi_urai": "படிக்காத நாட்களும், பெரியவங்களை போய் பார்க்காத நாட்களும், முடியுறதை மத்தவங்களுக்கு கொடுக்காத நாட்களும் நல்லவங்களோட வாழ்க்கையில இருக்கவே இருக்காது. அவங்க ஒவ்வொரு நாளையும் பயனுள்ளதா மாத்திக்குவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:53.937070+00:00"
+  },
+  "transliteration": "kallādu pōkiya nāḷum periyavarkaṇ\nsellādu vaikiya vaikalum - ŏlva\nkoḍāa ŏzhiñtha pakalum uraippin\npaḍāavām paṇbuḍaiyār kaṇ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:53.937070+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:53.937070+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:53.937070+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:53.937070+00:00"
+  }
 }

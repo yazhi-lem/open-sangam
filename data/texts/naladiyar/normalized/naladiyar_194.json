@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இசையா தெனினும் இயற்றியோ ராற்றால்\nஅசையாது நிற்பதாம் ஆண்மை - இசையுங்கால்\nகண்டால் திரையலைக்கும் கானலந் தண்சேர்ப்ப\nபெண்டிரும் வாழாரோ மற்று.",
-  "urai": null,
+  "urai": "கடற்கரைத் தலைவனே! நாம் செய்யும் முயற்சி வெற்றிபெறவில்லை என்றாலும், சோர்ந்துபோகாமல் ஏதேனும் ஒரு வழியில் விடாமுயற்சியுடன் தொடர்ந்து நிற்பதே உண்மையான ஆண்மையாகும். முயற்சி வெற்றி பெற்றுப் புகழ் உண்டாகும் காலத்தில், பெண்கள்கூட எளிதாக வாழ்ந்துவிட முடியும்; அது பெரிய சாதனையாகாது. ஆகவே, தோல்வியிலும் தளராமல் நிற்பதே சிறந்த ஆண்மை எனப்படும்.",
   "english": "Manliness is perseverance in spite of failure. Manliness is working on, in no wise faltering, remaining stedfast though the matter succeed not. When all is successful,— Lord of the cool lovely shore, in whose groves the waves agitate the scented thorn, — will not even women live and flourish? What is good or bad caste ? When men speak of 'good caste' and 'bad caste' it is a mere form of speech, and has no real meaning. Not even by possessions, made splendid by ancient glories, but by self-denial, learning, and energy is Caste determined.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இசையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இசை",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "இசைதல் என்பதன் எதிர்மறை வடிவம்",
+          "gloss": "பொருந்தாத / உடன்படாத (தோல்வியுற்ற)"
         },
         {
           "form": "தெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனில்",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "எனின் + உம்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "இயற்றியோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயற்று",
+          "urichol": "வினையாலணையும் பெயர் + ஓ",
+          "etymology": "இயற்றுதல் என்பதிலிருந்து உருவானது",
+          "gloss": "முயற்சி செய்தவரோ"
         },
         {
           "form": "ராற்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "ஆறு (வழி) என்பதன் வடிவம்",
+          "gloss": "வழியினால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அசையாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அசை",
+          "urichol": "செய்துவிட்ட எதிர்மறை வினையெச்சம்",
+          "etymology": "அசைதல் என்பதன் எதிர்மறை",
+          "gloss": "சோர்ந்துபோகாமல் / தளராமல்"
         },
         {
           "form": "நிற்பதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "பெயரெச்சம் / குறிப்பு முற்று",
+          "etymology": "நிற்பது + ஆம்",
+          "gloss": "நிலைத்திருப்பதே"
         },
         {
           "form": "ஆண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆண்",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "ஆண் என்பதில் இருந்து பிறந்தது",
+          "gloss": "விடாமுயற்சி / வீரம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இசையுங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இசை",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "இசைதல் + கால்",
+          "gloss": "வெற்றி உண்டாகும் காலத்தில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கண்டால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காணுதல் என்பதன் வடிவம்",
+          "gloss": "பார்த்தால் / பெறின்"
         },
         {
           "form": "திரையலைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "திரை + அலைக்கும்",
+          "gloss": "அலைகள் மோதும்"
         },
         {
           "form": "கானலந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கானல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கானல் + அம்",
+          "gloss": "சோலus"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்ப்பு",
+          "urichol": "விளிச்சொல்",
+          "etymology": "தண்மை + சேர்ப்பு",
+          "gloss": "குளிர்ந்த கடற்கரைத் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பெண்டிரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெண்டிர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெண் என்பதன் பன்மை",
+          "gloss": "பெண்களும் கூட"
         },
         {
           "form": "வாழாரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினா விடைச்சொல்",
+          "etymology": "வாழ்தல் என்பதன் வடிவம்",
+          "gloss": "வாழ்வது எளிதல்லவா / வாழமாட்டாரோ"
         },
         {
           "form": "மற்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "அசைச்சொல்",
+          "etymology": "தனிச்சொல் / அசை",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தாளாண்மை",
+      "category": "பண்பாடு",
+      "description": "சோம்பலின்றித் தொடர்ந்து முயற்சி செய்து கடினமாக உழைக்கும் தன்மையே 'தாளாண்மை' என்று சங்க இலக்கியங்களில் போற்றப்படுகிறது.",
+      "sourceVerse": "naladiyar_194",
+      "references": []
+    },
+    {
+      "title": "சேர்ப்பன்",
+      "category": "பண்பாடு",
+      "description": "நெய்தல் நிலத் தலைவனைக் குறிக்கும் விளிச்சொல் ஆகும்.",
+      "sourceVerse": "naladiyar_194",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:42.695242+00:00"
+  },
+  "yazhi_urai": "கடற்கரைத் தலைவனே, எடுத்த காரியம் தோல்வியுற்றாலும் சோர்ந்துபோகாமல் விடாமுயற்சியோடு தொடர்ந்து போராடுவதே உண்மையான ஆண்மையாகும். காரியம் வெற்றி பெற்றுப் புகழ் சேர்க்கும் காலத்தில் பெண்களும்கூட எளிதாக வாழ்ந்துவிட முடியும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:42.695242+00:00"
+  },
+  "transliteration": "isaiyā theninum iyaṟṟiyō rāṟṟāl\naiyayātu niṟpatām āṇmai - isaiyuṅkāl\nkaṇṭāl tiraiyalaikkum kānalan taṇsērppa\npeṇdirum vāḷārō maṟṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:42.695242+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும், முதல் எழுத்து ஒன்றிவரும் மோனை நயமும் கொண்டு அழகாகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:42.695242+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:42.695242+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:42.695242+00:00"
+  }
 }

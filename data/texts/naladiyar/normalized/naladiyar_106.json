@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பல்லான்ற கேள்விப் பயனுணர்வார் வீயவும்\nகல்லாதார் வாழ்வ தறிதிரேல் - கல்லாதார்\nசேதனம் என்னுமச் சேறகத் தின்மையால்\nகோதென்று கொள்ளாதாம் கூற்று.",
-  "urai": null,
+  "urai": "பல்வேறு நூல்களைக் கற்று, அதன் பயனை அறிந்த அறிஞர்கள் இறந்துபோக, படிக்காதவர்கள் உயிர்வாழ்வதற்குக் காரணம் என்னவென்று அறிவீர்களானால் கேட்பீராக. கல்லாதவர்களின் உள்ளத்தில் அறிவு என்னும் சாரம் இல்லாததால், கூற்றுவன் (இயமன்) அவர்களைக் குப்பை என்று கருதி எடுத்துச் செல்லாமல் விட்டுவிடுகிறான். கல்வி அறிவு பெற்றவர்களையே கூற்றுவன் முதன்மையாகக் கொண்டு செல்வான்.",
   "english": "Why ignorant men live, while the wise die. Those that know the fruit of varied and profound learning die off, while the unlearned joyously live on. Would you know the cause ? — The unlearned posses within no 'sap of sapience'; — so death deems then refuse stalks, and takes them not!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பல்லான்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல் + ஆய் + அ",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பல + ஆன்ற (நிறைந்த)",
+          "gloss": "பல நிறைவு பெற்ற"
         },
         {
           "form": "கேள்விப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்வி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கேட்டலால் அறியும் கல்வி",
+          "gloss": "நூல் கேள்வி அறிவுடைய"
         },
         {
           "form": "பயனுணர்வார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன் + உணர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "பயனை + உணர்பவர்",
+          "gloss": "பயனை அறிபவர்கள்"
         },
         {
           "form": "வீயவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீய்",
+          "urichol": "இறப்பு / எச்சம்",
+          "etymology": "வீசுதல் / கெடுதல்",
+          "gloss": "இறந்துபோகவும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கல்லாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "கல் + அதார்",
+          "gloss": "கற்காதவர்கள்"
         },
         {
           "form": "வாழ்வ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வாழ்தல்",
+          "gloss": "வாழ்வதனை"
         },
         {
           "form": "தறிதிரேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "வினைமுற்று",
+          "etymology": "அறி + திர் + ஏல்",
+          "gloss": "அறிவீர்கள் என்றால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கல்லாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "கல் + அதார்",
+          "gloss": "கற்காதவர்கள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சேதனம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேதனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சாரம் / அறிவு",
+          "gloss": "அறிவுச் சாரம்"
         },
         {
           "form": "என்னுமச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னு + அ",
+          "urichol": "சுட்டு",
+          "etymology": "என்றும் + அச்",
+          "gloss": "என்று சொல்லப்படும் அந்த"
         },
         {
           "form": "சேறகத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சேறு + அகத்து",
+          "gloss": "சேற்றின் உள்ளே (குப்பை)"
         },
         {
           "form": "தின்மையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "திண்மை + ஆல்",
+          "gloss": "இல்லாமையால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கோதென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோது",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கோது + என்று",
+          "gloss": "குற்றம் (குப்பை) என்று"
         },
         {
           "form": "கொள்ளாதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொள் + ஆது + ஆம்",
+          "gloss": "எடுத்துக்கொள்ள மாட்டான்"
         },
         {
           "form": "கூற்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூற்றுவன்",
+          "gloss": "இயமன்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூற்றுவன்",
+      "category": "பண்பாடு",
+      "description": "இறப்பைக் கொண்டுவரும் எமதர்மனைச் சங்க இலக்கியங்களும் நீதி நூல்களும் 'கூற்று' என்று குறிப்பிடுகின்றன.",
+      "sourceVerse": "naladiyar_106",
+      "references": []
+    },
+    {
+      "title": "சேதனம்",
+      "category": "சொல்",
+      "description": "இங்கு அறிவு அல்லது சாரம் என்னும் பொருளில் பயின்றுவந்துள்ளது.",
+      "sourceVerse": "naladiyar_106",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.022599+00:00"
+  },
+  "yazhi_urai": "நிறைய படிச்ச அறிஞர்கள் எல்லாம் சீக்கிரமா இறந்துபோறாங்க, ஆனா படிக்காதவங்க மட்டும் நல்லா வாழ்றாங்களே அது ஏன் தெரியுமா? படிக்காதவங்க மனசுல அறிவுங்கிற சாரம் இல்லாததால, எமதர்மன் அவங்களை குப்பை மாதிரி நினைச்சு உயிரைப் பறிக்காம விட்டுடுறான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.022599+00:00"
+  },
+  "transliteration": "pallāṉṟa kēḷvip payaṇuṇarvār vīyavum\nkallādār vāṿa taṟitirēl - kallādār\nsētaṉam eṉṉumac sēṟakat tiṉmaiyāl\nkōteṉṟu koḷḷātām kūṟṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.022599+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.022599+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.022599+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.022599+00:00"
+  }
 }

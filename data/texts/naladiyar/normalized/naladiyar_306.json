@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இன்னா இயைக இனிய ஒழிகென்று\nதன்னையே தானிரப்பத் தீர்வதற் - கென்னைகொல்\nகாதல் கவற்றும் மனத்தினாற் கண்பாழ்பட்டு\nஏதி லவரை இரவு.",
-  "urai": null,
+  "urai": "இன்னாட்கள் வரினும் துன்பங்கள் பொருந்துக, இன்மைகள் நீங்குக என்று தன் மனத்தையே தான் இரந்து வறுமைத் துன்பத்தைத் தீர்த்துக் கொள்ளும்போது, அதற்குக் காரணமான ஆசையினால் மனம் வருந்தி, கண்கள் அழுகையால் பயனற்றுப் போய், அயலாரிடம் சென்று யாசகம் செய்வது ஏன்? இழிவான இரத்தலை விடத் தன் மனத்தைக் கட்டுப்படுத்தி வறுமையைத் தாங்குவதே சாலச் சிறந்தது. தன் மனத்தையே வறுமை நீங்க வேண்டிக்கொள்ளும் மனவலிமை உள்ளபோது, பரோபகாரமற்றவர்களிடம் கையேந்துவது இழிவான செயலாகும்.",
   "english": "Contentment better than mendicancy. When a man himself, begs of himself, saying, ‘Let troubles come, let joys depart!' the sting of poverty is extracted; why then, for this purpose, should any one, his mind agitated with desire, and his eye wasted with weeping, beg of strangers ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன் - இன்னா",
+          "urichol": "பெயரெச்சம் / குறிப்புப் பெயரெச்சம்",
+          "etymology": "இனிமை யில்லாதது",
+          "gloss": "துன்பங்கள்"
         },
         {
           "form": "இயைக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயை",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "பொருந்துதல்",
+          "gloss": "பொருந்துக"
         },
         {
           "form": "இனிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிமை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இனிமையானவை",
+          "gloss": "இன்பங்கள்"
         },
         {
           "form": "ஒழிகென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒழி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீங்குதல்",
+          "gloss": "நீங்குக என்று"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தன்னையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "தற்பெயர் / ஏகார இடைச்சொல்",
+          "etymology": "தன் மனம்",
+          "gloss": "தன் மனத்தையே"
         },
         {
           "form": "தானிரப்பத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் + இரந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "யாசித்தல்",
+          "gloss": "தானே வேண்டிக்கொள்ள"
         },
         {
           "form": "தீர்வதற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீர்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "நீங்குதல்",
+          "gloss": "தீர்ப்பதற்கு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கென்னைகொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னை + கொல்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "என்ன காரணம்",
+          "gloss": "காரணம் என்ன?"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "காதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயரெச்சம் / தொழிற்பெயர்",
+          "etymology": "ஆசை",
+          "gloss": "ஆசை"
         },
         {
           "form": "கவற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கவற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வருத்துதல்",
+          "gloss": "வருத்துகிற"
         },
         {
           "form": "மனத்தினாற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "உள்ளம்",
+          "gloss": "மனத்தினால்"
         },
         {
           "form": "கண்பாழ்பட்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + பாழ் + படு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண் கெடுதல் / அழிதல்",
+          "gloss": "கண்கள் அழுகையால் பயனற்று"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஏதி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏதி",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "லவரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் + அவர் + ஐ",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "இல்லாதவர் / அயலார்",
+          "gloss": "அயலாரை"
         },
         {
           "form": "இரவு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இர",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "யாசித்தல்",
+          "gloss": "யாசிப்பது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இரவச்சம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் பிறரிடம் சென்று பொருள் கேட்பது (இரத்தல்) மிக இழிவான செயலாகக் கருதப்பட்டது. தன்மானத்தைக் காக்க வறுமையையும் தாங்கிக் கொள்ள வேண்டும் என்பதை இப்பண்பாடு வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_306",
+      "references": []
+    },
+    {
+      "title": "மனத்துயர்",
+      "category": "சொல்",
+      "description": "ஆசையால் மனம் கவன்று (வருந்தி) கண்ணீர்விட்டுப் பயனற்றுப் போவதை 'காதல் கவற்றும் மனத்தினாற் கண்பாழ்பட்டு' என்று இப்பாடல் அழகாக விவரிக்கிறது.",
+      "sourceVerse": "naladiyar_306",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:25.046872+00:00"
+  },
+  "yazhi_urai": "துன்பம் வந்தாலும் சரி, சுகம் போனால் என்ன என்று சொல்லித் தன் மனத்தையே தானே திருத்திக் கொண்டு வறுமையை மாற்றிக் கொள்ள முடியும். அப்படி இருக்க, ஆசையால மனம் நொந்து, அழுது வடிந்த கண்களுடன் மற்றவர்களிடம் போய் கையேந்தி நிற்பது எதற்கு? பிறரிடம் சென்று இரந்து நிற்பதை விடத் தன் மன உறுதியால் வறுமையைப் போக்குவதே சிறந்தது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:25.046872+00:00"
+  },
+  "transliteration": "innā iyaika iniya oḻikaḻeṉṟu\ntaṉṉaiyē tāṉirappaத்-tīrvataṟ-\nkeṉṉaikol\nkātal kavṟṟum maṉattiṉāṟ kaṇpāḻpaṭṭu\nēti lavarai iravu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:25.046872+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்த வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை ஆகும்; இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:25.046872+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:25.046872+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:25.046872+00:00"
+  }
 }

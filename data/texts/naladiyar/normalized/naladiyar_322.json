@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அவ்வியம் இல்லார் அறத்தா றுரைக்குங்கால்\nசெவ்விய ரல்லார் செவிகொடுத்தும் கேட்கலார்\nகவ்வித்தோல் தின்னும் குணுங்கர்நாய் பாற்சோற்றின்\nசெவ்விய கொளல்தேற்றா தாங்கு.",
-  "urai": null,
+  "urai": "பொறாமை இல்லாத பெரியவர்கள் அறநெறியைக் கூறும்போது, புல்லறிவு உடையவர்கள் அதனைச் செவிமடுத்துக் கேட்டாலும் ஏற்க மாட்டார்கள். அது எப்படி ஒக்கும் என்றால், தோல் பதனிடுவோர் வீட்டில் வளரும் நாய் கடித்துத் தின்பது தோல்தானே தவிர, அதற்கு முன் வைக்கப்பட்ட பாற்சோற்றின் சுவையை அறியாததைப் போன்றதாகும். தீய குணமுடையவர்கள் அறவுரைகளைக் கேட்டாலும் நற்பயனை அடைய மாட்டார்கள் என்பதை இப்பாடல் உவமையின் மூலம் விளக்குகிறது.",
   "english": "Foolish people hearing hear not. When men of ungrudging soul declare the way of virtue, those who are not rightly disposed, although they give ear, hear not. Even so the currier's dog seizes on and devours leather, not appreciating the flavour of milk and rice.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,30 +23,30 @@
       "words": [
         {
           "form": "அவ்வியம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவ்வியம்",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "பொறாமை என்னும் பொருளில் வரும் சொல்",
+          "gloss": "பொறாமை"
         },
         {
           "form": "இல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "இல்லை என்னும் சொல்லின் அடிப்படையில் பிறந்த எதிர்மறைப் பெயர்",
+          "gloss": "இல்லாதவர்கள்"
         },
         {
           "form": "அறத்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம்",
+          "urichol": "பெயர்ச்சொல் (அறத்தால் என்பதன் திரிபு)",
+          "etymology": "அறம் என்னும் சொல்லின் வடிவம்",
+          "gloss": "அறநெறியை"
         },
         {
           "form": "றுரைக்குங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உரைக்கும் + கால்",
           "gloss": null
         }
       ]
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "செவ்விய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செவ்வி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தகுதி அல்லது பக்குவம் குறித்த சொல்",
+          "gloss": "தகுதி உடையவர்"
         },
         {
           "form": "ரல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "அல்லாதவர்",
+          "gloss": "அல்லாதவர்கள்"
         },
         {
           "form": "செவிகொடுத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செவிகொடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செவி + கொடு + உம்",
+          "gloss": "காத கொடுத்துக் கேட்டும்"
         },
         {
           "form": "கேட்கலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "கேட்க இயலாதவர்",
+          "gloss": "ஏற்றுக்கொள்ள மாட்டார்கள்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "கவ்வித்தோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கவ்வு + தோல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கவ்விக்கொள்ளும் தோல்",
+          "gloss": "தோலைக் கவ்வி"
         },
         {
           "form": "தின்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தின்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உண்ணும் இயல்புடைய",
+          "gloss": "உண்ணும்"
         },
         {
           "form": "குணுங்கர்நாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குணுங்கர் + நாய்",
+          "urichol": "கூட்டுப் பெயர்ச்சொல்",
+          "etymology": "தோல் பதனிடுவோர் வீட்டின் நாய்",
+          "gloss": "தோல் பதனிடுவோர் வளர்க்கும் நாய்"
         },
         {
           "form": "பாற்சோற்றின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால் + சோறு",
+          "urichol": "பெயர்ச்சொல் (ஐந்தாம் வேற்றுமை)",
+          "etymology": "பாலில் சமைத்த சோறு",
+          "gloss": "பாற்சோற்றின்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "செவ்விய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செவ்வி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சுவை அல்லது பக்குவம்",
+          "gloss": "சுவை / பக்குவம்"
         },
         {
           "form": "கொளல்தேற்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள் + தேறு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம் / வினையாலணையும் பெயர்",
+          "etymology": "கொள் (গ্রহণித்தல்) + தேறு (அறிதல்/தெளிதல்) - அறிய மாட்டாத",
+          "gloss": "உணர்ந்து கொள்ளத் தெரியாத"
         },
         {
           "form": "தாங்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார் / தாங்கு",
+          "urichol": "உவம உருபு (ஐயப்பாடு)",
+          "etymology": "போல என்னும் பொருளில் வரும் உவம உருபு",
+          "gloss": "போல"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குணுங்கர்",
+      "category": "பண்பாடு",
+      "description": "தோல் பதனிடும் தொழில் செய்யும் சாதியினரைக் குறிக்கும் சொல். இவர்களின் வீடுகளில் வளரும் நாய்கள் எப்போதும் தோலையே தின்று பழகியவை.",
+      "sourceVerse": "naladiyar_322",
+      "references": []
+    },
+    {
+      "title": "அவ்வியம்",
+      "category": "சொல்",
+      "description": "பொறாமை என்பதைக் குறிக்கும் சங்க இலக்கியச் சொல். அறம் கேட்போருக்கு இத்தகைய மனமாசு இருக்கக் கூடாது.",
+      "sourceVerse": "naladiyar_322",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.776624+00:00"
+  },
+  "yazhi_urai": "பொறாமை இல்லாத நல்லவங்க அறத்தைப் பத்திச் சொன்னா, முட்டாள்கள் அதைக் கேட்டாலும் புரிஞ்சுக்க மாட்டாங்க. தோல் தின்னும் நாய் முன்னாடி நல்ல பாற்சோற்றை வச்சாலும் அதுக்கு அருமை தெரியாம தோலையே கடிக்கிற மாதிரிதான் இவங்களும் இருப்பாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.776624+00:00"
+  },
+  "transliteration": "avviyam illār araṯṯā ṟuraikkuṅkāl\nsevviya rallār sevikoduththum kētkalār\nkavviththōl thinnum kuṇuṅgarnāy pāṟsōṟṟin\nsevviya koḷaltheṟṟā ṯāṅgu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.776624+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. முதல் எழுத்துக்கள் ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்துக்கள் ஒன்றிவரும் எதுகை நயமும் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.776624+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.776624+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:37.042963+00:00"
+  }
 }

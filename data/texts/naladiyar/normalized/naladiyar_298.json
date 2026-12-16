@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நல்லர் பெரிதளியர் நல்கூர்ந்தார் என்றெள்ளிச்\nசெல்வர் சிறுநோக்கு நோக்குங்கால் - கொல்லன்\nஉலையூதும் தீயேபோல் உள்கனலும் கொல்லோ,\nதலையாய சான்றோர் மனம்.",
-  "urai": null,
+  "urai": "நல்லவர்கள், மிகவும் இரங்கத்தக்கவர்கள், வறுமை அடைந்தவர்கள் என்று இகழ்ந்து, செல்வர்கள் தங்களை அவமதிப்புடன் நோக்கும்போது, உயர்ந்த சான்றோர்களின் மனம், கொல்லனின் உலைக்களத்தில் காற்றால் ஊதப்படுகின்ற தீயைப் போல உள்ளுக்குள்ளே கனன்று எரியுமோ? (തീര്‍ച്ചയായും எரியும்).",
   "english": "The rich man's contemptuous pity. When the very worthy and thoroughly learned see the rich men's glance of disparagement, as they say contemptuously, 'These are good people —persons in greatly reduced circumstances—poor folks,' does not their mind kindle into flame within them, like the fire by the breath of the bellows on the blacksmith's forge?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நல்லர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "நல்லவர் என்னும் பொருளில் வரும் குறிப்புச் சொல்",
+          "gloss": "நல்லவர்கள்"
         },
         {
           "form": "பெரிதளியர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளி",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "பெரிது + அளி + அர்",
+          "gloss": "மிகவும் இரங்கத்தக்கவர்கள்"
         },
         {
           "form": "நல்கூர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கூர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "வறுமை அடைந்தவர்",
+          "gloss": "வறுமையுற்றவர்கள்"
         },
         {
           "form": "என்றெள்ளிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "என்று + எள்ளி",
+          "gloss": "என்று இகழ்ந்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செல்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செல்வத்தை உடையவர்",
+          "gloss": "செல்வந்தர்கள்"
         },
         {
           "form": "சிறுநோக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை + நோக்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தாழ்வான பார்வை",
+          "gloss": "இகழ்ச்சியான பார்வை"
         },
         {
           "form": "நோக்குங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோக்கு",
+          "urichol": "கால இடைநிலை வினையெச்சம்",
+          "etymology": "நோக்கும் + கால்",
+          "gloss": "பார்க்கும் காலத்தில்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கொல்லன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்லன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "लोहकार (இரும்பு வேலை செய்பவன்)",
+          "gloss": "இரும்பு கொல்பவன்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உலையூதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலை + ஊது",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உலையில் தீயை ஊதும்",
+          "gloss": "உலையில் காற்று ஊதும்"
         },
         {
           "form": "தீயேபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ",
+          "urichol": "உவம உருபு",
+          "etymology": "தீ + ஏ + போல்",
+          "gloss": "நெருப்பைப் போல"
         },
         {
           "form": "உள்கனலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + கனல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உள்ளே எரியும்",
+          "gloss": "உள்ளே கொதிக்கும்"
         },
         {
           "form": "கொல்லோ,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "அசைச்சொல் / வினா",
+          "etymology": "ஐயப் பொருள் தரும் சொல்",
+          "gloss": "எரியுமோ?"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தலையாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முதன்மையான",
+          "gloss": "சிறந்த"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவுடையோர்",
+          "gloss": "பெரியோர்"
         },
         {
           "form": "மனம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள்ளம்",
+          "gloss": "உள்ளம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மான உணர்வு",
+      "category": "பண்பாடு",
+      "description": "வறுமையிலும் தன்மானம் காக்கும் சான்றோர்களின் உளவியலை இப்பாடல் கொல்லனின் உலைத்தீயுடன் ஒப்பிட்டு விளக்குகிறது.",
+      "sourceVerse": "naladiyar_298",
+      "references": []
+    },
+    {
+      "title": "சிறுநோக்கு",
+      "category": "சொல்",
+      "description": "செல்வந்தர்கள் ஏழைகளை இகழ்ந்து பார்க்கும் சிறிய அல்லது தாழ்வான பார்வையை இது குறிக்கிறது.",
+      "sourceVerse": "naladiyar_298",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:18.795648+00:00"
+  },
+  "yazhi_urai": "நல்லவர்கள் என்றும் ஏழைகள் என்றும் சொல்லிச் செல்வந்தர்கள் நம்மை இகழ்ந்து பார்த்தால், சிறந்த சான்றோர்களின் மனம் கொல்லனின் உலைத்தீ போல உள்ளே கொதித்து எழும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:18.795648+00:00"
+  },
+  "transliteration": "nallar peridaliyar nalkūrntār enṟeḷḷic\ncelvar siṟunōkku nōkkunkāl - kollan\nulaiyūtum tīyēpōl uḷkanalum kollō,\ntalaiyāya sāṉṟōr maṉam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:18.795648+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) நான்கு அடிகளைப் பெற்று வந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செம்மையாக அமைந்துள்ளள.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:18.795648+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:18.795648+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:18.795648+00:00"
+  }
 }

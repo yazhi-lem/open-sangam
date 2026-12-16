@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கணமலை நன்னாட. கண்ணின் றொருவர்\nகுணனேயுங் கூற்ற கா஢தால், - குணனழுங்கக்\nகுற்றம் உழைநின்று கூறுஞ் சிறியவர்கட்கு\nஎற்றா லியன்றதோ நா.",
-  "urai": null,
+  "urai": "மலைகளை உடைய நல்ல நாட்டிற்குத் தலைவனே! நேரில் நின்று ஒருவரின் நல்ல குணங்களைப் பாராட்டுவதே அரிய செயலாகும்; அப்படி இருக்க, ஒருவருடைய நல்ல குணங்கள் அழியும்படி, அவர் எதிரில் நின்று குற்றங்களை மட்டுமே எடுத்துச் சொல்லும் சிறியவர்களின் நா எவ்வாறு இயன்றது? நற்பண்புகளைப் போற்றுவதை விடப் பழிப்பதே இவர்களுக்கு எளிதாக உள்ளது.",
   "english": "Detraction easy only to the base. Lord of the goodly land of mountain chains ! It is hard to stand before a man, and publish even his praise. How then can mean men's tongues depreciate a man's good qualities and proclaim his faults while standing before him?.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கணமலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கணம் + மலை",
+          "urichol": "பெயரடை / தொடர்",
+          "etymology": "கூட்டமான மலைகள்",
+          "gloss": "மலைத் கூட்டங்களை"
         },
         {
           "form": "நன்னாட.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + நாடு",
+          "urichol": "விளிப் பெயர்",
+          "etymology": "நல்ல நாட்டை உடையவனே",
+          "gloss": "நல்ல நாட்டிற்குத் தலைவனே"
         },
         {
           "form": "கண்ணின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "கண் முன்னால்",
+          "gloss": "நேரில்"
         },
         {
           "form": "றொருவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவர்",
+          "urichol": "புணர்ச்சி விகாரம் / பெயர்",
+          "etymology": "மற்றொரு மனிதர்",
+          "gloss": "ஒருவர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "குணனேயுங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பண்பு",
+          "gloss": "குணத்தையே"
         },
         {
           "form": "கூற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல்லுதல்",
+          "gloss": "கூறுதல்"
         },
         {
           "form": "கா஢தால்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம் / ஐயப்பாடு",
+          "etymology": "கண்டு / பார்த்தல்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "குணனழுங்கக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குணம் + அழுங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "குணம் கெட",
+          "gloss": "குணங்கள் அழியும்படி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "குற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிழை, குறை",
+          "gloss": "குற்றங்களை"
         },
         {
           "form": "உழைநின்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழை + நின்று",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "அருகில் நின்று",
+          "gloss": "அருகில் நின்று"
         },
         {
           "form": "கூறுஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சொல்லும்",
+          "gloss": "சொல்லுகின்ற"
         },
         {
           "form": "சிறியவர்கட்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறியவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பண்பில் குறைந்தவர்",
+          "gloss": "கயவர்களுக்கு"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "எற்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எற்று",
+          "urichol": "வினாச் சொல்",
+          "etymology": "எவ்வாறு",
+          "gloss": "எவ்வாறு"
         },
         {
           "form": "லியன்றதோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உண்டானது / அமைந்தது",
+          "gloss": "இயன்றது"
         },
         {
           "form": "நா.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாக்கு",
+          "gloss": "நாக்கு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கயவர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "ஒருவரின் நேரில் சென்று நல்ல குணங்களைப் பாராட்டுவது கடினம், ஆனால் குறைகளைச் சுட்டிக் காட்டுவது கயவர்களுக்கு எளிதானது என்ற இகழ்ச்சி சங்க கால நெறிகளில் பேசப்படுகிறது.",
+      "sourceVerse": "naladiyar_353",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:49.694871+00:00"
+  },
+  "yazhi_urai": "நல்ல மலைநாட்டின் தலைவனே! ஒருத்தர் முன்னாடி நின்னு அவங்களோட நல்ல குணத்தையே சொல்றது ரொம்பக் கடினம். ஆனா, அவங்களோட நல்ல குணமெல்லாம் கெட்டுப்போற மாதிரி, நேர்ல நின்னு குறைகளை மட்டும் சொல்றதுக்கு இந்தச் சிறியவங்களுக்கு எப்படித்தான் நா வரூது?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:49.694871+00:00"
+  },
+  "transliteration": "kaṇa malai nan nāḍa. kaṇ niṉṟu oruvar\nkuṇaṉēyuṅ kūṟṟa kāṉṟatāl, - kuṇaṉ azhuṅkak\nkuṟṟam uzhai niṉṟu kūṟum siṟiyavarkaṭku\neṟṟāl iyaṉṟatō nā.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:49.694871+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கான விதிகளுக்கு ஏற்பச் சரியாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:49.694871+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:49.694871+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:49.694871+00:00"
+  }
 }

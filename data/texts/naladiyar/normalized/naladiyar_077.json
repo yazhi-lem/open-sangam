@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெரியார் பெருநட்புக் கோடல்தாம் செய்த\nஅரிய பொறுப்பஎன் றன்றோ - அரியரோ\nஒல்லென் அருவி உயர்வரை நன்னாட\nநல்லசெய் வார்க்குத் தமர்.",
-  "urai": null,
+  "urai": "ஒலிக்கும் அருவிகளைக் கொண்ட உயர்ந்த மலைநாட்டின் தலைவனே! பெரியோர்களின் பெரிய நட்பைப் பெறுவது, நாம் செய்யும் அரிய குற்றங்களை அவர்கள் பொறுத்துக் கொள்வார்கள் என்பதற்காகவன்றோ? நல்ல செயல்களைச் செய்பவர்களுக்கு உறவினர்கள் கிடைப்பது அரியதோ?",
   "english": "Forbearance cements friendship. Is not the reason why the close friendship of the great is sought, that they will bear even with faults hard to endure? Lord of the good land of high mountains, with resounding waterfalls! — to good people are intimate friends rare?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெரியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிய",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "பெரிது என்னும் பகுதியிலிருந்து வந்தது",
+          "gloss": "பெரியோர்கள்"
         },
         {
           "form": "பெருநட்புக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை + நட்பு",
+          "urichol": "புணர்ச்சி",
+          "etymology": "பெரிய + நட்பு",
+          "gloss": "பெரிய நட்பு"
         },
         {
           "form": "கோடல்தாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொள் + தல் + தாம்",
+          "gloss": "பெறுவதே"
         },
         {
           "form": "செய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செய் என்னும் வேர்ச்சொல்",
+          "gloss": "செய்த"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அரிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரி",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "அரி என்னும் வேர்ச்சொல்",
+          "gloss": "அரிய"
         },
         {
           "form": "பொறுப்பஎன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "வினைமுற்று / வினா",
+          "etymology": "பொறு + அப் + என்",
+          "gloss": "பொறுத்துக் கொள்வார்கள் என"
         },
         {
           "form": "றன்றோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று + ஓ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அன்று என்னும் சொல்லுடன் ஓகார வினா",
+          "gloss": "அன்றோ"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அரியரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிது + ஓ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அரியர் + ஓ",
+          "gloss": "அரியவரோ"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒல்லென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒல்",
+          "urichol": "ஒலிக்குறிப்பு",
+          "etymology": "ஒல் என ஒலிக்கும்",
+          "gloss": "ஒலிக்கும்"
         },
         {
           "form": "அருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அருவி என்னும் பெயர்",
+          "gloss": "அருவி"
         },
         {
           "form": "உயர்வரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயர் + வரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயர்ந்த + மலை",
+          "gloss": "உயர்ந்த மலை"
         },
         {
           "form": "நன்னாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + நாடு",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "நல்ல + நாடு + அ",
+          "gloss": "நல்ல நாட்டையுடையவனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "நல்லசெய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + செய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நல்லது + செய்",
+          "gloss": "நன்மை செய்பவர்க்கு"
         },
         {
           "form": "வார்க்குத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வார்",
+          "urichol": "வேற்றுமை உருபு",
+          "etymology": "வார்க்கு + தமர்",
+          "gloss": "உடையவர்க்கு"
         },
         {
           "form": "தமர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தமர் என்னும் சொல்",
+          "gloss": "உறவினர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பெரியார் நட்பு",
+      "category": "பண்பாடு",
+      "description": "பெரியோர்களுடன் கொள்ளும் நட்பு, அவர்கள் செய்யும் பொறுமையைக் அடிப்படையாகக் கொண்டது என்பதை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_077",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:15.993552+00:00"
+  },
+  "yazhi_urai": "அருவி கொட்டும் மலையாளத்துத் தலைவனே! பெரியோர்களின் நட்பு எதுக்குன்னா, நம்மோட பெரிய தப்புக்களையும் அவங்க பொறுத்துப்பாங்கன்னுதான். நல்லவங்ககிட்ட சொந்தக்காரங்க சேர்வது ஒன்னும் கஷ்டமில்லையே.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:15.993552+00:00"
+  },
+  "transliteration": "periyār perunaṭpuk kōla(l)tām seyda\nariya poruppa enranrō - ariyarō\nollen aruvi uyarvarai nannāḍa\nnallasey vārkut tamar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:15.993552+00:00"
+  },
+  "poetics": "இந்நாடியார் பாடல் வெண்பா (நேரிசை வெண்பா) யாப்பில் அமைந்துள்ளது. இது 4 அடிகளைக் கொண்டது. முதலடி முதல் சொல்லுக்கும் இரண்டாம் அடி முதல் சொல்லுக்கும் எதுகை (பெரியார் - அரிய) பொருந்தியுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:15.993552+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:15.993552+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:15.993552+00:00"
+  }
 }

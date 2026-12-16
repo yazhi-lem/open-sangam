@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "முட்டுற்ற போழ்தின் முடுகியென் னாருயிரை\nநட்டா னொருவன்கை நீட்டேனேல் - நட்டான்\nகடிமனை கட்டழித்தான் செல்வுழிச் செல்க\nநெடுமொழி வையம் நக.",
-  "urai": null,
+  "urai": "எனது நண்பன் துன்பத்தில் சிக்கிய வேளையில், அவனைக் காப்பாற்ற விரைந்து சென்று எனது இன்னுயிரை அவனுக்குக் கொடுக்காவிட்டால், நான் ஒரு தீய செயலைச் செய்தவன் ஆவேன். அதாவது, பிறன் மனைவியை விரும்பி அவனது வீட்டின் காவலையும் ஒழுக்கத்தையும் அழித்த பாவி செல்லும் நரகத்திற்கு நான் செல்வேனாக. அவ்வாறு நான் சென்றால், பெரிய புகழைக் கொண்ட இந்த உலகமே என்னைப்பார்த்து நகையாடும்.",
   "english": "The curse of him who does not offer his life for his friend. If I hasten not to put forth my hand and offer my precious life to my friend when in distress, may I depart whither he goes who has violated the sanctity of his friend's wedded wife, while the far-famed world laughs!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "முட்டுற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முட்டுதல் - தடையுறுதல், துன்புறுதல்",
+          "gloss": "துன்பத்தில் சிக்கிய"
         },
         {
           "form": "போழ்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "காலத்தைக் குறிக்கும் சொல்",
+          "gloss": "வேளையில்"
         },
         {
           "form": "முடுகியென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முடுகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முடுகுதல் - விரைவுபடுதல்",
+          "gloss": "விரைந்து சென்று எனது"
         },
         {
           "form": "னாருயிரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர் உயிர்",
+          "urichol": "இரண்டாம் வேற்றுமைத் தொகை",
+          "etymology": "அருமையான உயிர்",
+          "gloss": "அரிய உயிரை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நட்டா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நட்டுதல் - நட்பு கொள்ளுதல்",
+          "gloss": "நண்பனாகக் கொண்டு"
         },
         {
           "form": "னொருவன்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன் கை",
+          "urichol": "ஆறாம் வேற்றுமைத் தொகை",
+          "etymology": "ஒருவனது கையில்",
+          "gloss": "ஒருவனது கையில்"
         },
         {
           "form": "நீட்டேனேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீட்டு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "நீட்டுதல் - வழங்குதல்",
+          "gloss": "கொடுக்காவிட்டால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நட்டான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தீய செயல் செய்தவன்",
+          "gloss": "துரோகம் செய்தவன்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கடிமனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடி மனை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "காவல் மிக்க வீடு / இல்லம்",
+          "gloss": "பாதுகாக்கப்பட்ட இல்லம்"
         },
         {
           "form": "கட்டழித்தான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கட்டு அழி",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஒழுக்கத்தைக் கெடுத்தவன்",
+          "gloss": "ஒழுக்கத்தைக் கெடுத்தவன்"
         },
         {
           "form": "செல்வுழிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல் வழி",
+          "urichol": "ஏழாம் வேற்றுமை",
+          "etymology": "செல்லும் இடத்தில்",
+          "gloss": "செல்லும் இடத்திற்கே"
         },
         {
           "form": "செல்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்க",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "செல்லட்டும்",
+          "gloss": "நான் செல்வேனாக"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நெடுமொழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெடு மொழி",
+          "urichol": "சொல்",
+          "etymology": "பெரிய புகழ் அல்லது உறுதிமொழி",
+          "gloss": "பெரிய புகழ் பெற்ற"
         },
         {
           "form": "வையம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பூமி, உலகம்",
+          "gloss": "உலகம்"
         },
         {
           "form": "நக.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நகை",
+          "urichol": "செயப்படுபொருள் குன்றிய வினையெச்சம்",
+          "etymology": "நகைத்தல் - சிரித்தல்",
+          "gloss": "சிரிக்கும்படி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பின் இலக்கணம்",
+      "category": "பண்பாடு",
+      "description": "துன்புற்ற காலத்தில் தன் உயிரையும் கொடுத்து நண்பனைக் காப்பதே சிறந்த நட்பின் இலக்கணம் என்பதை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_238",
+      "references": []
+    },
+    {
+      "title": "கடிமனை கட்டழித்தல்",
+      "category": "பண்பாடு",
+      "description": "குடும்ப ஒழுக்கத்தையும் இல்லறக் காவழியையும் சிதைப்பது பண்டுதொட்டே மிகப்பெரிய பழியாகவும் பாவமாகவும் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_238",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:15.403786+00:00"
+  },
+  "yazhi_urai": "நண்பனுக்கு ஆபத்து வந்தபோது என் உயிரைக் கொடுத்து உதவாவிட்டால், நான் நண்பனுக்குத் துரோகம் செய்தவன் ஆவேன். அப்படிப்பட்ட பாவி அடையும் இழிவான நிலையை நானும் அடைவேனாக; அதைக் கண்டு உலகத்தார் என்னை இகழ்ந்து சிரிப்பார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:15.403786+00:00"
+  },
+  "transliteration": "muṭṟuṭṟa pōḻtiṉ muṭukiyrṉāruyirai\nnaṭṭāṉoruvaṅkai nīṭṭēṉēl - naṭṭāṉ\nkaṭimaṉai kaṭaḻittāṉ celvuḻic celka\nneṭumoḻi vaiyam naka.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:15.403786+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடலாகையால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் அடியில் உள்ள 'முட்டுற்ற' என்னும் சொல்லும் இரண்டாம் அடியில் உள்ள 'நட்டான்' என்னும் சொல்லும் மோனை நயம் பெற்று வந்துள்ளன. அடிகள்தோறும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயம் அழகு சேர்க்கிறது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:15.403786+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:15.403786+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:15.403786+00:00"
+  }
 }

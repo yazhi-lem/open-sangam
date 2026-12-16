@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இலங்குநீர்த் தண்சேர்ப்ப. இன்னா செயினும்\nகலந்து பழிகாணார் சான்றோர் - கலந்தபின்\nதீமை எடுத்துரைக்கும் திண்ணறி வில்லாதார்\nதாமும் அவரிற் கடை.",
-  "urai": null,
+  "urai": "ஒளிரும் நீரையுடைய குளிர்ச்சியான கடற்சேர்ப்பனே! சான்றோர் என்பவர்கள், தம்மோடு நட்புக்கொண்டுள்ளவர்கள் தமக்குத் துன்பம் தரும் செயல்களைச் செய்தாலும், அத்தீமையை மனத்தில் கொண்டு அவர்களின் பழிப்புக்குரிய குற்றங்களை ஆராய்ந்து காண மாட்டார்கள். நட்புக் கொண்டபின் அவர் செய்த தீமையை வெளியில் எடுத்துச் சொல்லும் உறுதியான அறிவில்லாத மனிதர்கள், அத்தீயவரைவிடக் கீழானவர்கள் ஆவர்.",
   "english": "Those who forsake friends that have committed a fault are worse than they. Lord of the cool shore of the shining sea! The perfect ones when they have contracted an intimacy with any, see no faults in them, even if they do things that cause pain. Those who, being without stable wisdom, take up and tell out men's evil deeds after contracting an intimacy with them, are themselves worse than they.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இலங்குநீர்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இலங்குநீர்",
+          "urichol": "பண்புத்தொகை / பெயரடை",
+          "etymology": "இலங்கு + நீர்",
+          "gloss": "ஒளிரும் நீரையுடைய"
         },
         {
           "form": "தண்சேர்ப்ப.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்சேர்ப்பன்",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "தண்மை + சேர்ப்பன்",
+          "gloss": "குளிர்ந்த கடற்சேர்ப்பனே (தலைவனே)"
         },
         {
           "form": "இன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்னா",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "இன் - இன்னா",
+          "gloss": "துன்பம் தரக்கூடிய"
         },
         {
           "form": "செயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "செய் + இன் + உம்",
+          "gloss": "செய்தாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கலந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கலந்து",
+          "gloss": "நட்புக்கொண்டு"
         },
         {
           "form": "பழிகாணார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழி",
+          "urichol": "வினைமுற்று",
+          "etymology": "பழி + காண் + ஆர்",
+          "gloss": "குற்றங்களை ஆராய்ந்து காண மாட்டார்கள்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஆர் + ஓர்",
+          "gloss": "அறிவுடைய பெரியோர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கலந்தபின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கலந்து + பின்",
+          "gloss": "நட்புக்கொண்ட பிறகு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தீமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "தீது + மை",
+          "gloss": "தீமையான செயலை"
         },
         {
           "form": "எடுத்துரைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எடுத்துரை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "எடுத்து + உரைக்கும்",
+          "gloss": "வெளியில் சொல்லித் திரியும்"
         },
         {
           "form": "திண்ணறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திண்ணறிவு",
+          "urichol": "பெயரடை",
+          "etymology": "திண்மை + அறிவு",
+          "gloss": "உறுதியான அறிவு"
         },
         {
           "form": "வில்லாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இலது + ஆர்",
+          "gloss": "இல்லாதவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தாமும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தாம் + உம்",
+          "gloss": "அத்தகையவர்களும்"
         },
         {
           "form": "அவரிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "இடைச்சொல் (ஐந்தாம் வேற்றுமை)",
+          "etymology": "அவர் + இன்",
+          "gloss": "அவர்களைவிட"
         },
         {
           "form": "கடை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "உவம உருபு / பெயர்ச்சொல்",
+          "etymology": "கடை",
+          "gloss": "கீழானவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றோர் பண்பாடு",
+      "category": "பண்பாடு",
+      "description": "நண்பர்கள் தவறு செய்தாலும் அவற்றைப் பெரிதுபடுத்தாமல் பொறுத்துக்கொள்வதே உயர்ந்தோரின் (சான்றோர்) சிறந்த பண்பாகக் சங்க இலக்கியங்களும் நீதி நூல்களும் போற்றுகின்றன.",
+      "sourceVerse": "naladiyar_227",
+      "references": []
+    },
+    {
+      "title": "நட்பில் பிழை பொறுத்தல்",
+      "category": "பண்பாடு",
+      "description": "நட்புரிமை கொண்ட பின் ஒருவரின் தீமைகளைப் புறஞ்சொல்லித் திரிவது இழிவான செயலாகும் என்று இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_227",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:55.444682+00:00"
+  },
+  "yazhi_urai": "கடற்கரைத் தலைவனே! நல்லவர்கள் தங்களது நண்பர்கள் எதைச் செய்தாலும் அவர்களின் குற்றங்களைக் கண்டு கொள்ள மாட்டார்கள். ஆனால், நண்பர்களாகிவிட்ட பின் அவர்களின் குறைகளைப் பெரிதுபடுத்திப் பேசும் அறிவிலிகள் அந்தத் தீயவர்களைவிட மிகவும் கீழானவர்கள் ஆவர்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:55.444682+00:00"
+  },
+  "transliteration": "ilangunīrt taṇcēṟpa. innā ceyiṇum\nkalantu paḻikāṇār cāṉṟōr - kalantapiṉ\ntimai eṭutturaikkum tiṇṇaṟi villātār\ntāmum avariṟ kaṭai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:55.444682+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் பாட என்பதால் 'வெண்பா' யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்க உரிய இலக்கணத்திற்கேற்பச் சிறப்பாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:55.444682+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:55.444682+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:55.444682+00:00"
+  }
 }

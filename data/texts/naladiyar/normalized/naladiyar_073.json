@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "காதலார் சொல்லும் கடுஞ்சொல் உவந்துரைக்கும்\nஏதிலார் இன்சொலின் தீதாமோ - போதெலாம்\nமாதர்வண்டு ஆர்க்கும் மலிகடல் தண்சேர்ப்ப\nஆவ தறிவார்ப் பெறின்.",
-  "urai": null,
+  "urai": "மலர்கள் மீது வண்டுகள் ஒலிக்கின்ற வளமான கடலை உடைய குளிர்ச்சியான சேர்ப்பனே! நம்மிடம் அன்பு உடையவர்கள் கோபத்தால் சொல்லும் கடுமையான சொற்கள், நமக்கு விளையும் பயனை ஆராய்ந்து அறிய வல்லவரைப் பெற்றால், பகைவர்கள் நம்மிடம் விரும்பிச் சொல்லும் இன்சொற்களை விடவும் மகிழ்ச்சியுடன் ஏற்றுக்கொள்ளத்தக்க தீமை இல்லாதவை ஆகும். அன்பானவர்கள் செய்யும் கடிந்துரை நம் நன்மைக்கே என்பதால் அதனைப் பொறுத்தல் வேண்டும்.",
   "english": "Harsh words of those who love are better than complaisant words of foes. Lord of the swelling sea's cool shore, where bright insects hum around every flower!—Are severe words from loving lips harder to bear, if men can only rightly estimate their result, than pleasant words that strangers courteously speak?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "காதலார்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அன்பு என்ற சொல்லிலிருந்து பிறந்தது",
+          "gloss": "அன்புடையவர்கள்"
         },
         {
           "form": "சொல்லும்",
-          "root": null,
+          "root": "வினைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சொல்லுதல் செயலிலிருந்து",
+          "gloss": "கூறும்"
         },
         {
           "form": "கடுஞ்சொல்",
-          "root": null,
+          "root": "பெயரடை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கடிய சொற்கள்",
+          "gloss": "கடினமான சொல்"
         },
         {
           "form": "உவந்துரைக்கும்",
-          "root": null,
+          "root": "வினைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உவந்து உரைப்பது",
+          "gloss": "மகிழ்வுடன் உரைக்கும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஏதிலார்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பகைவர் அல்லது அயலார்",
+          "gloss": "அயலார்/பகைவர்"
         },
         {
           "form": "இன்சொலின்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இனிய சொற்களை விட",
+          "gloss": "இனிய சொற்களைக் காட்டிலும்"
         },
         {
           "form": "தீதாமோ",
-          "root": null,
+          "root": "வினாச் சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தீது ஆகுமோ",
+          "gloss": "தீமை ஆகுமோ"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "போதெலாம்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மலர்கள் அனைத்தும்",
+          "gloss": "மலர்கள் தோறும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மாதர்வண்டு",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அழகிய வண்டுகள்",
+          "gloss": "அழகிய வண்டு"
         },
         {
           "form": "ஆர்க்கும்",
-          "root": null,
+          "root": "வினைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒலிக்கும்",
+          "gloss": "ஒலிக்கும்"
         },
         {
           "form": "மலிகடல்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நிறைந்த கடல்",
+          "gloss": "வளமிக்க கடல்"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
+          "root": "விளிச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "குளிர்ந்த கடற்சேர்ப்பன்",
+          "gloss": "குளிர்ந்த கடல்துறை தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஆவ",
-          "root": null,
+          "root": "வினைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உண்டாகிய பலனை",
+          "gloss": "உண்டாகும் பயனை"
         },
         {
           "form": "தறிவார்ப்",
-          "root": null,
+          "root": "வினைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உணர்ந்து கொள்பவரை",
+          "gloss": "அறிந்து கொள்பவரை"
         },
         {
           "form": "பெறின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையெச்சம் / இயல்பூக்க வினையெச்சம்",
+          "etymology": "பெறு + இன்",
+          "gloss": "பெற்றால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொறையுடைமை",
+      "category": "பண்பாடு",
+      "description": "நம்மிடம் அன்பு கொண்டவர்கள் கோபத்தில் கடிந்து கொள்ளும் சொற்களைப் பொறுத்துக் கொள்ளும் மனப்பக்குவமே பொறையுடைமை எனப்படுகிறது.",
+      "sourceVerse": "naladiyar_073",
+      "references": []
+    },
+    {
+      "title": "காதலார் மற்றும் ஏதிலார்",
+      "category": "சொல்",
+      "description": "காதலார் என்பது அன்புடையோரையும், ஏதிலார் என்பது உறவற்றாரையும் அல்லது பகைவரையும் குறிக்கும் சங்க இலக்கியச் சொற்களாகும்.",
+      "sourceVerse": "naladiyar_073",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:05.235101+00:00"
+  },
+  "yazhi_urai": "அன்பானவர்கள் கோபத்தில் சொல்லும் கடுமையான சொற்கள், நம் நன்மைக்காகத்தான் என்று புரிந்து கொண்டால், பகைவர்கள் முகஸ்துதிக்காகச் சொல்லும் இனிய சொற்களை விட நல்லவை ஆகும். கடல் வளமிக்க தலைவனே, இதனை உணர்ந்து கொள்வது நல்லது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:05.235101+00:00"
+  },
+  "transliteration": "kātalār sollum kaṭuñcol uvanturaikkum\nētilār inscolin tīrāmō - pōtelam\nmātlarvaṇṭu ārkkum malikaṭal taṇcērppa\nāva taṟivārp peṟin.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:05.235101+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த பன்னிரு சீர்க் கழிநெடிலடி ஆசிரிய விருத்தம் அல்லது வெண்பா யாப்பில் அமைந்த நாலடிச் செய்யுள் (நாலடியார் வெண்பா யாப்பு). இதில் மோனை மற்றும் எதுகை நயங்கள் சீர் மற்றும் அடிதோறும் சிறக்க வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:05.235101+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:05.235101+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:34.211597+00:00"
+  }
 }

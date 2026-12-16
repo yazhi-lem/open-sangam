@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்லெறிந் தன்ன கயவர்வாய் இன்னாச்சொல்\nஎல்லாரும் காணப் பொறுத்துய்ப்பர் - ஓல்லை\nஇடுநீற்றால் பைஅவிந்த நாகம்போல் தத்தம்\nகுடிமையான் வாதிக்கப் பட்டு.",
-  "urai": null,
+  "urai": "கல்லால் எறியப்பட்டதைப் போன்ற கயவர்களின் தீய சொற்களை, சான்றோர்கள் எல்லாரும் காணும்படி பொறுத்துக் கொள்வர். அது, மந்திரவாதிகள் இடும் திருநீற்றினால் தன் படம் ஒடுங்கிய பாம்பைப் போல, தத்தம் குடிப்பிறப்பின் பண்பால் அடக்கப்படுவதால் ஆகும். நல்ல குடிமக்களின் உயரிய பண்பு சினத்தைக் கட்டுப்படுத்திப் பொறுமையைக் கடைப்பிடிப்பதாகும். இத்தகைய சினமின்மை மனிதர்களை உயர்த்திக் காட்டுகிறது.",
   "english": "Noble instinct restrains. As stones the base shower down their bitter words: the noble bear, in sight of all, and let them pass, by sense of noble worth constrained : like serpent's crest at once by touch of sacred ash subdued.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்லெறிந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல் + எறி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கல்லால் எறியப்பட்ட",
+          "gloss": "கல்லால் எறிந்த"
         },
         {
           "form": "தன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன்",
+          "urichol": "விகுதிபெற்ற பெயரெச்சம்",
+          "etymology": "போன்ற",
+          "gloss": "போன்ற"
         },
         {
           "form": "கயவர்வாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கயவர் + வாய்",
+          "urichol": "ஏழாம் வேற்றுமைத் தொகை",
+          "etymology": "கயவர்களின் வாயிலிருந்து வரும்",
+          "gloss": "தீயவர்களின் வாய்"
         },
         {
           "form": "இன்னாச்சொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்ஆ + சொல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "இனியவற்ற அல்லாத சொல்",
+          "gloss": "தீய சொல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எல்லாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லார்",
+          "urichol": "பெயர்",
+          "etymology": "அனைவரும்",
+          "gloss": "அனைவரும்"
         },
         {
           "form": "காணப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "செயப்படு பொருள் / எச்சம்",
+          "etymology": "பார்ப்பதற்காக",
+          "gloss": "காணும்படி"
         },
         {
           "form": "பொறுத்துய்ப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறுத்து + உய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "பொறுத்துச் செல்வர்",
+          "gloss": "பொறுத்துக் கொள்வர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஓல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓல்லை",
+          "urichol": "உரிச்சொல்",
+          "etymology": "விரைவாக",
+          "gloss": "விரைவில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இடுநீற்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடு + நீறு",
+          "urichol": "மூன்றாம் வேற்றுமை",
+          "etymology": "பூசப்படும் சாம்பலால்",
+          "gloss": "இடப்படும் திருநீற்றால்"
         },
         {
           "form": "பைஅவிந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பை + அவிந்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "படம் ஒடுங்கிய",
+          "gloss": "படம் ஒடுங்கிய"
         },
         {
           "form": "நாகம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாகம் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "பாம்பைப் போல",
+          "gloss": "பாம்பைப் போல"
         },
         {
           "form": "தத்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்",
+          "urichol": "அடுக்குத்தொடர் / pronoun",
+          "etymology": "அவரவர்",
+          "gloss": "அவரவர்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "குடிமையான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடிமை",
+          "urichol": "மூன்றாம் வேற்றுமை",
+          "etymology": "உயர்ந்த குடியில் பிறந்தமையால்",
+          "gloss": "குடிப்பிறப்பால்"
         },
         {
           "form": "வாதிக்கப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாதி",
+          "urichol": "செயப்படு பொருள்",
+          "etymology": "துன்புறுத்தப்பட",
+          "gloss": "வருத்தப்பட்டு"
         },
         {
           "form": "பட்டு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அடங்கி",
+          "gloss": "ஆகி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "திருநீற்று வழிபாடு",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் திருநீறு இடுதல் என்பது தூய்மையையும், பாம்பின் விஷம் அல்லது சீற்றம் அடங்குவதைக் குறிக்கும் ஆன்மீகச் சடங்காகவும் இலக்கியங்களில் குறிப்பிடப்படுகிறது.",
+      "sourceVerse": "naladiyar_066",
+      "references": []
+    },
+    {
+      "title": "குடிமைப் பண்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடிப்பிறப்பில் பிறந்தவர்கள் எத்தகைய இழிவான சொற்களையும் பொறுத்துக் கொள்ள வேண்டும் என்ற சங்க கால மற்றும் நன்னெறி அறக்கருத்து இப்பாடலில் வலியுறுத்தப்படுகிறது.",
+      "sourceVerse": "naladiyar_066",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.171754+00:00"
+  },
+  "yazhi_urai": "கீழ்த்தரமானவங்க நம்மைக் கல்லால் அடிக்கிறது போலக் கொடூரமா பேசினா, அதை எல்லாரும் பார்க்கும்போது நல்லவங்க பொறுத்துப்பாங்க. மந்திரச் சாம்பல் பட்டதும் பாம்பு தன் படத்தைத் தாழ்த்திக் கொள்வது போல, அவங்களோட நல்ல குடிமக்களின் பண்பு அவங்களைச் சினம் கொள்ளாமல் அடக்கி வைக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.171754+00:00"
+  },
+  "transliteration": "kalleṟinthaṉṉa kayavarvāy iṉṉāccoḻ\nellārum kāṇap poṟuttuypar - ōllai\niḍuṉīṟṟāl paiyavintha nākampōl tattam\nkuṭimayāṉ vātikkap paṭṭu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.171754+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். இவ்வெண்பாவில் சீர்களும் தளைகளும் வெண்பாளுக்கே உரிய விதிகளின்படி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.171754+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.171754+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.171754+00:00"
+  }
 }

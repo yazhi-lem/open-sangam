@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உருவிற் கமைந்தான்கண் ஊராண்மை யின்மை\nபருகற் கமைந்தபால் நீரளா யற்றே\nதெரிவுடையார் தீயினத்தா ராகுதல் நாகம்\nவிரிபெடையோ டாடிவிட் டற்று.",
-  "urai": null,
+  "urai": "பார்வைக்கு அழகாகவும் நிறைவாகவும் தோன்றுபவரிடம் பிறருக்கு உதவும் உயர்ந்த பண்பு இல்லாதிருப்பது, குடிப்பதற்கு வைக்கப்பட்ட பாலில் நீர் கலந்துள்ள தன்மையைப் போன்றதாகும். அதுபோல, அறிவுடையவர்கள் தீய குணமுடையோரின் நட்பைக் கொள்ளுதல் என்பது, கொடிய நாகப் பாம்பு தன் பெண் பாம்புடன் கூடி விளையாடுவதைப் போன்றது. இது அறிவுடையோர் தீயவர் நட்பைத் தவிர்க்க வேண்டியதன் அவசியத்தை விளக்குகிறது.",
   "english": "A specious outward appearance without a liberal spirit The absence of generosity in those whose exterior is pleasing, is like the mingling of water with the milk provided for food: when men of understanding take to bad company it is like the disporting of a Cobra with a female viper.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உருவிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரு",
+          "urichol": "பெயரிடைச்சொல் / ஏழாம் வேற்றுமை உருபு",
+          "etymology": "உருவு என்ற சொல்லின் திரிபு",
+          "gloss": "வடிவத்தில் / தோற்றத்தில்"
         },
         {
           "form": "கமைந்தான்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அமை / கமை",
+          "urichol": "வினையெச்சம் / இடப்பொருள்",
+          "etymology": "கமைதல் (பொருந்துதல்) என்ற சொல்லிலிருந்து வந்தது",
+          "gloss": "பொருந்தியவனிடத்து"
         },
         {
           "form": "ஊராண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊராண்மை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "ஊருக்கு உதவும் தன்மை / உயர்ந்த பண்பு",
+          "gloss": "பிறர்க்கு உதவும் பெருந்தன்மை"
         },
         {
           "form": "யின்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்மை",
+          "urichol": "எதிர்மறைத் தொழிற்பاسم",
+          "etymology": "இல்லை என்ற சொல்லின் அடிச்சொல்",
+          "gloss": "இல்லாதிருத்தல்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பருகற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பருகு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பருகுதல் என்ற வினை",
+          "gloss": "குடிப்பதற்கு"
         },
         {
           "form": "கமைந்தபால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கமை / அமை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பொருந்திய பால்",
+          "gloss": "பொருந்திய பால்"
         },
         {
           "form": "நீரளா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர் + அளா",
+          "urichol": "சந்தி / எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "நீர் கலந்த",
+          "gloss": "நீர் கலந்த"
         },
         {
           "form": "யற்றே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்று + ஏ",
+          "urichol": "உவம உருபு + அசைச்சொல்",
+          "etymology": "அற்று என்ற உவம உருபு",
+          "gloss": "அத்தகையது ஆகும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "தெரிவுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெரிவு",
+          "urichol": "அறிவுக் குறிப்புப் பெயர்",
+          "etymology": "பகுத்தறியும் திறன் கொண்டவர்",
+          "gloss": "அறிவுடையவர்கள்"
         },
         {
           "form": "தீயினத்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை + இனத்தார்",
+          "urichol": "பெயரெச்சம் / ஐயப்பாடு",
+          "etymology": "தீய குணங்களை உடையவர்களுடன் சேர்தல்",
+          "gloss": "தீய கூட்டத்தைச் சார்ந்தவராக"
         },
         {
           "form": "ராகுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகுதல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஆகுதல் என்னும் சொல்லின் திரிபு",
+          "gloss": "மாறுதல்"
         },
         {
           "form": "நாகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாம்பு",
+          "gloss": "பாம்பு"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "விரிபெடையோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரி + பெடை",
+          "urichol": "பெண்பாற் பெயர்",
+          "etymology": "பெண் பாம்பு",
+          "gloss": "பெண் பாம்போடு"
         },
         {
           "form": "டாடிவிட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆடு + விடு",
+          "urichol": "கூட்டு வினை",
+          "etymology": "விளையாடி",
+          "gloss": "விளையாடிய"
         },
         {
           "form": "டற்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்று",
+          "urichol": "உவம உருபு",
+          "etymology": "அத்தகைய தன்மைத்து",
+          "gloss": "தன்மையை ஒக்கும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூடா நட்பு",
+      "category": "பண்பாடு",
+      "description": "அறிவுடையோர் தீயவர்களுடன் நட்பு கொள்ளுதல் என்பது மரணத்தை விலைக்கு வாங்குவதற்கு நிகரானது என்ற எச்சரிக்கையை இப்பாடல் வெளிப்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_240",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.173244+00:00"
+  },
+  "yazhi_urai": "பார்க்கக் கவர்ச்சியா இருந்துட்டு மனிதாபிமானம் இல்லாதவங்க, பாலில் தண்ணி கலந்த மாதிரி. அறிவுள்ளவங்க கெட்டவங்க கூட நட்பு வச்சுகிறது, விஷப் பாம்பு கூட சேர்ந்து விளையாடுறதுக்கு சமம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.173244+00:00"
+  },
+  "transliteration": "uriviṟ kamaintānkaṇ ūrāṇmai yiṉmai\nparukaṟ kamaintapāl nīraḷā yatṟē\nterivuṭaiyār tīyiṉattā rākutal nākam\nviripeṭaiyō ṭāṭiviṭ ṭatṟē",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.173244+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட அமைந்துள்ள விதிகளுக்கு உட்பட்டுச் சென்றுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.173244+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.173244+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:50.204024+00:00"
+  }
 }

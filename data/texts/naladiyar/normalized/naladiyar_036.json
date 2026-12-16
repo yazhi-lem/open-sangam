@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இன்றுகொல் அன்றுகொல் என்றுகொல் என்னாது\nபின்றையே நின்றது கூற்றமென் றெண்ணி\nஒருவுமின் தீயவை ஒல்லும் வகையால்\nமருவுமின் மாண்டார் அறம்.",
-  "urai": null,
+  "urai": "இறப்பு இன்றோ, நாளையோ அல்லது எப்போது வருமோ என்று ஐயப்படாமல், கூற்றுவன் (இயமன்) தன் பின்னால் தான் நின்று கொண்டிருக்கிறான் என்று எண்ணி மனிதன் எச்சரிக்கையாக இருக்க வேண்டும். அதனால், உங்களால் இயன்ற வழிகளில் தீய செயல்களை விட்டு விலக வேண்டும். மேலும், பெரியவர்கள் போற்றிய அறநெறிகளைப் போற்றிப் பின்பற்ற வேண்டும்.",
   "english": "Death stands waiting behind you. Delay not! ‘This day ?’ That day? What day? O question not the time! Bethink you death stands behind you ever waiting! Put from you every evil thing; and with all your powers embrace the virtue which sages teach.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இன்றுகொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்று + கொல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "காலத்தைக் குறிக்கும் சொல் ஐயப் பொருளில் வந்தது",
+          "gloss": "இன்றோ"
         },
         {
           "form": "அன்றுகொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று + கொல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "மற்றொரு நாளைக் குறிக்கும் சொல் ஐயப் பொருளில் வந்தது",
+          "gloss": "அன்றோ"
         },
         {
           "form": "என்றுகொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + கொல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வினாவுக்கும் ஐயத்துக்கும் உரிய சொல்",
+          "gloss": "எந்நாளோ"
         },
         {
           "form": "என்னாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "என்று எண்ணாமல் இருப்பது",
+          "gloss": "என்று கருதாமல்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பின்றையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்மை + ஏ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பின்னால் என்ற பொருளில் விகுதி பெற்றது",
+          "gloss": "பின்புறத்திலேயே"
         },
         {
           "form": "நின்றது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "படர்க்கை பெண்பால/ஒன்றன் பால் வினைமுற்று",
+          "etymology": "நின்ற நிலை",
+          "gloss": "நிற்கின்றது"
         },
         {
           "form": "கூற்றமென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்றம் + என்",
+          "urichol": "பெயர்ச்சொல் + இடைச்சொல்",
+          "etymology": "கூற்றுவன் (இயமன்) என்று",
+          "gloss": "இயமனே என்று"
         },
         {
           "form": "றெண்ணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்ணு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மனதில் நினைத்து",
+          "gloss": "எண்ணிப் பார்த்து"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "ஒருவுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவு",
+          "urichol": "வவ்கேவல் வினைமுற்று",
+          "etymology": "நீக்குதல் என்ற பொருளில் வரும் சொல்",
+          "gloss": "நீக்கிவிடுங்கள்"
         },
         {
           "form": "தீயவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை",
+          "urichol": "பலவின்பால் பெயர்",
+          "etymology": "தீமையான செயல்கள்",
+          "gloss": "தீமையான காரியங்களை"
         },
         {
           "form": "ஒல்லும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இயலும் என்ற பொருளுடையது",
+          "gloss": "உங்களால் இயலும்"
         },
         {
           "form": "வகையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வகை",
+          "urichol": "ஏழாம் வேற்றுமை உருபு / கருவிப் பொருள்",
+          "etymology": "முறைகளில்",
+          "gloss": "முறையினால்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "மருவுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மருவு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "பொருந்துதல் அல்லது கைக்கொள்ளுதல்",
+          "gloss": "கைக்கொள்ளுங்கள்"
         },
         {
           "form": "மாண்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாள் (மாட்சி)",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "சிறந்த பண்பாடுடைய பெரியோர்",
+          "gloss": "சான்றோர்கள் போற்றிய"
         },
         {
           "form": "அறம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தருமம், நற்செயல்",
+          "gloss": "அறநெறியை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூற்றுவன்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் மரபில் உயிரை எடுக்கும் தெய்வமாகக் கூற்றுவன் (இயமன்) கருதப்படுகிறான். அவன் எப்போது வேண்டுமானாலும் வருவான் என்பதால் வாழ்நாளின் குறுகிய தன்மையை உணர்ந்து வாழ வேண்டும் என்பது தமிழர் அறம்.",
+      "sourceVerse": "naladiyar_036",
+      "references": []
+    },
+    {
+      "title": "மாண்டார் அறம்",
+      "category": "பண்பாடு",
+      "description": "மாண்டார் என்றால் சான்றோர் அல்லது அறிவில் சிறந்த பெரியோர்கள் என்று பொருள். அவர்கள் காட்டிய அறநெறிகளைப் பின்பற்றுவதே மனித வாழ்வின் பயன்.",
+      "sourceVerse": "naladiyar_036",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:02.395839+00:00"
+  },
+  "yazhi_urai": "சாவு இன்னைக்கு வருமா, நாளைக்கு வருமான்னு யோசிச்சுட்டிருக்காம, அது நம்ம பின்னாலேயே நிக்குதுன்னு நெனைச்சுக்கணும். அதனால முடிஞ்ச வரைக்கும் கெட்ட காரியங்களைச் செய்யாம விட்டுட்டு, பெரியவங்க சொன்ன நல்ல அறவழியைப் பின்பற்றி நடக்கணுங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:02.395839+00:00"
+  },
+  "transliteration": "inṟukoḷ anṟukoḷ enṟukoḷ eṉṉātu\npiṉṟaiyē niṉṟatu kūṟṟameṉ ṟeṇṇi\noruvumiṉ tīyavai ollum vakaiyāl\nmaruvumiṉ māṇṭār aṟam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:02.395839+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கான விதிகளின்படி அழகுற வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:02.395839+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:02.395839+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:02.395839+00:00"
+  }
 }

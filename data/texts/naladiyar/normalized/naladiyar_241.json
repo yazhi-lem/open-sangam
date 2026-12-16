@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பகைவர் பணிவிடம் நோக்கித் தகவுடையார்\nதாமேயும் நாணித் தலைச்செல்லார் காணாய்\nஇளம்பிறை யாயக்கால் திங்களைச் சேராது\nஅணங்கருந் துப்பின் அரா.",
-  "urai": null,
+  "urai": "பண்பில் சிறந்த சான்றோர், தம் பகைவர்கள் வலிமை குன்றித் தாழ்ந்த நிலையை அடைந்ததைக் கண்டால், தாமே அதற்கு நாணம் கொண்டு அவர்களை அழிக்கச் செல்ல மாட்டார். இதற்குக் சான்றாக, அச்சம் தரும் வலிமையைக் கொண்ட பாம்பு, இளம்பிறையாக உள்ள சந்திரனைப் பிடிக்க அதன் அருகில் செல்லாது.",
   "english": "Generosity to fallen foes. Worthy men, when they behold where foes are foiled, themselves too feel sore abashed, and do not hasten on to crush them. Behold, the strong invulnerable dragon draws not near the moon (to swallow it) when it is in its tender crescent days!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பகைவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பகை",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "பகை என்னும் செயலிலிருந்து உருவான சொல்",
+          "gloss": "எதிரிகள்"
         },
         {
           "form": "பணிவிடம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பணிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பணி + இடம்",
+          "gloss": "தாழ்ந்த / தளர்ந்த இடம்"
         },
         {
           "form": "நோக்கித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நோக்கு என்னும் சொல்லிலிருந்து வந்தது",
+          "gloss": "பார்த்து"
         },
         {
           "form": "தகவுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தகவு + உடையார்",
+          "gloss": "சான்றோர் / பண்பாடு உடையவர்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "தாமேயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "அடுக்குத்தொடர் / இடைச்சொல்",
+          "etymology": "தாம் + ஏ + உம்",
+          "gloss": "தாமே கூட"
         },
         {
           "form": "நாணித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நாணுதல் என்னும் செயலிலிருந்து வந்தது",
+          "gloss": "வெட்கப்பட்டு"
         },
         {
           "form": "தலைச்செல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைச்சல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "தலை + செல் + ஆர்",
+          "gloss": "முன்னேறிச் செல்ல மாட்டார்"
         },
         {
           "form": "காணாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "முன்னிலை ஏவல் வினைமுற்று",
+          "etymology": "காண் என்னும் வேர்ச்சொல்",
+          "gloss": "நீ காண்பாயாக"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "இளம்பிறை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இளம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இளம் + பிறை",
+          "gloss": "புதிய சந்திரன் / வளர்பிறை"
         },
         {
           "form": "யாயக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐயப்பாடு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "திங்களைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திங்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "திங்கள் என்னும் சொல்",
+          "gloss": "சந்திரனை"
         },
         {
           "form": "சேராது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "சேர் என்னும் வேர்ச்சொல்",
+          "gloss": "நெருங்கிச் செல்லாது"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "அணங்கருந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அணங்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அணங்கு + அருமை",
+          "gloss": "துன்பம் தரும் / அச்சம் தரும்"
         },
         {
           "form": "துப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துப்பு என்னும் வேர்ச்சொல்",
+          "gloss": "வலிமை / விஷம்"
         },
         {
           "form": "அரா.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அரவம் என்பதன் சுருக்கம்",
+          "gloss": "பாம்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பகைவர்க்கும் இரங்கும் பண்பு",
+      "category": "பண்பாடு",
+      "description": "தளர்ந்த நிலையில் உள்ள பகைவரைத் தாக்குவது சான்றோர்க்கு இகழ்ச்சி என்ற உயரிய தமிழர் அறநெறியைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_241",
+      "references": []
+    },
+    {
+      "title": "பாம்பும் சந்திரனும்",
+      "category": "பண்பாடு",
+      "description": "இளம்பிறை நிலவைச் பாம்பு விழுங்கச் செல்லாது என்ற தொன்ம நம்பிக்கையை இப்பாடல் உவமையாகப் பயன்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_241",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:59.418963+00:00"
+  },
+  "yazhi_urai": "நல்ல குணமுடையவங்க, எதிரிகள் தோற்றுப் போயி நிக்கும் போது, அதைப் பார்த்து வெட்கப்பட்டு அவங்களை அழிக்கப் போக மாட்டாங்க. அது எப்படின்னா, கொடூரமான விஷமுள்ள பாம்பு கூட பிறை நிலாவை ஒட்டப் போய் பிடிக்காது பாருங்க!",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:59.418963+00:00"
+  },
+  "transliteration": "pagaivar paṇiviḍam nōkkit tagavuḍaiyar\ntāmēyum nāṇit talaiccellār kāṇāy\nḷampirai yāyakkāl tiṅgalaic cērāzu\naṇaṅgarun tuppin arā.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:59.418963+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:59.418963+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:59.418963+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:59.418963+00:00"
+  }
 }

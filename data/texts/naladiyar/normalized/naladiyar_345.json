@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பொற்கலத் தூட்டிப் புறந்தரினும் நாய்பிறர்\nஎச்சிற் கிமையாது பார்த்திருக்கும் - அச்சீர்\nபெருமை யுடைத்தாக் கொளினுங்கீழ் செய்யும்\nகருமங்கள் வேறு படும்.",
-  "urai": null,
+  "urai": "நாயைப் பொற்கலத்தில் உணவு ஊட்டிப் பாதுகாத்தாலும், அது பிறரது எச்சில் உணவின் மீது தான் கண் வைத்துப் பார்த்துக் கொண்டிருக்கும். அதுபோல, கீழ்மக்களுக்கு எத்தகைய பெருமையை நாம் வழங்கினாலும், அவர்கள் செய்யும் செயல்கள் எப்போதும் அவர்களின் இயல்புக்கேற்ப வேறுபட்டுத் தாழ்ந்ததாகவே இருக்கும்.",
   "english": "The dog prefers to feed on refuse. Nature will out! The dog, though you tend it with care, feeding it from a golden vessel, will watch, eye fixed for others' leavings ; even so, although you receive the base as if they were possessed of greatness, the deeds they do will be otherwise (= their real character will be seen by their conduct).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பொற்கலத்",
-          "root": null,
+          "root": "பொற்கலம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பொன் + கலம்",
+          "gloss": "பொன் பாத்திரத்தில்"
         },
         {
           "form": "தூட்டிப்",
-          "root": null,
+          "root": "ஊட்டு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஊட்டுதல்",
+          "gloss": "ஊட்டி"
         },
         {
           "form": "புறந்தரினும்",
-          "root": null,
+          "root": "புறந்தரு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புறந்தருதல்",
+          "gloss": "பாதுகாத்தாலும்"
         },
         {
           "form": "நாய்பிறர்",
-          "root": null,
+          "root": "நாய் + பிறர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நாய் மற்றும் பிறர்",
+          "gloss": "நாய், மற்றையாரின்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எச்சிற்",
-          "root": null,
+          "root": "எச்சில்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "எச்சில்",
+          "gloss": "எச்சில் உணவை"
         },
         {
           "form": "கிமையாது",
-          "root": null,
+          "root": "இமை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இமையாது - ஐயப்பாடு",
+          "gloss": "கண் இமைக்காமல்"
         },
         {
           "form": "பார்த்திருக்கும்",
-          "root": null,
+          "root": "பார்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பார்த்தல்",
+          "gloss": "கவனித்துக் கொண்டிருக்கும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அச்சீர்",
-          "root": null,
+          "root": "அச்சீர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அப் + சீர்",
+          "gloss": "அத்தகைய சிறப்பு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெருமை",
-          "root": null,
+          "root": "பெருமை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பெரிய என்ற சொல்லிலிருந்து",
+          "gloss": "பெருமை"
         },
         {
           "form": "யுடைத்தாக்",
-          "root": null,
+          "root": "உடைத்து",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உடைமை",
+          "gloss": "உடையதாக"
         },
         {
           "form": "கொளினுங்கீழ்",
-          "root": null,
+          "root": "கொள் + கீழ்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கொண்டாலும் + கீழ்மகன்",
+          "gloss": "கொண்டாலும் கீழ்மகன்"
         },
         {
           "form": "செய்யும்",
-          "root": null,
+          "root": "செய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செய்தல்",
+          "gloss": "செய்கின்ற"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கருமங்கள்",
-          "root": null,
+          "root": "கருமம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கர்மம் / செயல்",
+          "gloss": "செயல்கள்"
         },
         {
           "form": "வேறு",
-          "root": null,
+          "root": "வேறு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வேறுபாடு",
+          "gloss": "மாறுபட்டதாக"
         },
         {
           "form": "படும்.",
-          "root": null,
+          "root": "படு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "படுதல்",
+          "gloss": "இருக்கும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொற்கலம்",
+      "category": "பண்பாடு",
+      "description": "தங்கத்தால் செய்யப்பட்ட பாத்திரம் அல்லது தட்டு. பண்டைக் காலத்தில் உயர்தர விருந்தினருக்கும் அரசர்களுக்கும் மட்டுமே பொற்கலத்தில் உணவு பரிமாறும் வழக்கம் இருந்தது.",
+      "sourceVerse": "naladiyar_345",
+      "references": []
+    },
+    {
+      "title": "கீழ் மக்கள் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "எத்தகைய உயர்ந்த சூழலில் வளர்த்தாலும், கீழ் மக்களின் உள்ளார்ந்த குணம் மாறாது என்பதை நாயின் உதாரணம் கொண்டு விளக்கும் நீதிப் பண்பாடு.",
+      "sourceVerse": "naladiyar_345",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:36.157512+00:00"
+  },
+  "yazhi_urai": "நாயை எவ்வளவோ பொன்னான தட்டில் வைத்துப் சோறு போட்டாலும், அது அடுத்தவன் வீட்டின் எச்சில் மேலதான் கண்ண வச்சிட்டு இருக்கும். அது மாதிரிதான், கீழானவங்களுக்கு எவ்விதப் பெருமை கொடுத்தாலும் அவங்களோட செயல்கள் எப்பவுமே தப்பாவே முடியும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:36.157512+00:00"
+  },
+  "transliteration": "porkalat tūṭṭip puṟantarinuM nāypiraṟ\necciṟ kimayātu pārttirukkum - accīr\nperumai yuṭaittāk koḷinuNgīḻ ceyyum\nkarumaṅkaḷ vēṟu paṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:36.157512+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பிலமைந்தது. முதலடி இரண்டாம் சீரின் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் பெற்றுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:36.157512+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:36.157512+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:36.157512+00:00"
+  }
 }

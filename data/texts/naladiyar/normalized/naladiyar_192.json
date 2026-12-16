@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஆடுகோ டாகி அதரிடை நின்றதூஉம்\nகாழ்கொண்ட கண்ணே களிறணைக்கும் கந்தாகும்\nவாழ்தலும் அன்ன தகைத்தே ஒருவன்றான்\nதாழ்வின்றித் தன்னைச் செயின்.",
-  "urai": null,
+  "urai": "வழியில் ஆடித் திரிந்த சிறிய கிளையாக நின்று, முதிர்ந்த காலத்தில் யானையைக் கட்டும் உறுதியான தூணாக மாறுவது மரத்தைப் போன்றது. அதுபோல, மனிதனும் தனது முயற்சியால் தாழ்வின்றித் தன்னை உயர்த்திக் கொண்டால் அவனது வாழ்வும் அத்தகைய பெருமை உடையதாக மாறும். இடைவிடாத முயற்சியால் ஒருவன் தன்னைத் தகுதியாக்கிக் கொண்டால் வாழ்க்கையில் உயர்ந்த நிலையை அடையலாம் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "By energy a man makes himself. What once stood by the wayside, a twig that bent to every touch, when its core is developed within, may become a stake to which they tie an elephant. Life too is thus, if man himself, unfailing make himself !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஆடுகோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆடு + கோடு",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "ஆடுகின்ற கிளை",
+          "gloss": "அசையும் கிளை"
         },
         {
           "form": "டாகி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு + இ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆகி என்பதன் திரிபு",
+          "gloss": "ஆகி"
         },
         {
           "form": "அதரிடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அதர் + இடை",
+          "urichol": "இடைச்சொல் தொடர்",
+          "etymology": "அதர் (வழி) இடையில்",
+          "gloss": "வழியிடை"
         },
         {
           "form": "நின்றதூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில் + தூஉம்",
+          "urichol": "அளபெடை",
+          "etymology": "நின்றதும் என்பதன் இன்னிசை அளபெடை",
+          "gloss": "நின்றவையும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "காழ்கொண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காழ் + கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உள்ளே வைரம் (உறுதி) கொண்ட",
+          "gloss": "உறுதிகொண்ட"
         },
         {
           "form": "கண்ணே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + ஏ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடத்தில் என்னும் பொருளில் வந்த ஏகாரம்",
+          "gloss": "காலத்தில்"
         },
         {
           "form": "களிறணைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "களிிறு + அணை + க்கும்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "யானையைக் கட்டும்",
+          "gloss": "யானையைக் கட்டும்"
         },
         {
           "form": "கந்தாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கந்து + ஆகும்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கந்து (தூண்) ஆகும்",
+          "gloss": "தூணாக மாறும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வாழ்தலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ் + தல் + உம்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "வாழ்தல் கூட்டல் உம்",
+          "gloss": "வாழ்க்கையும்"
         },
         {
           "form": "அன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்ன",
+          "urichol": "உவம உருபு",
+          "etymology": "அத்தகைய",
+          "gloss": "அதைப் போன்றது"
         },
         {
           "form": "தகைத்தே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகைமை + ஏ",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "தன்மை உடையது",
+          "gloss": "தன்மை உடையது"
         },
         {
           "form": "ஒருவன்றான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன் + தான்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒரு மனிதன்",
+          "gloss": "ஒருவன்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "தாழ்வின்றித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாழ்வு + இன்றி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "குறைவின்றி",
+          "gloss": "குறைவின்றி"
         },
         {
           "form": "தன்னைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் + ஐ",
+          "urichol": "இரண்டாம் வேற்றுமை",
+          "etymology": "தன்னை",
+          "gloss": "தன்னை"
         },
         {
           "form": "செயின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய் + இன்",
+          "urichol": "செய்து என்னும் வாய்பாட்டு வினைச்சொல்",
+          "etymology": "செய்தால்",
+          "gloss": "செய்து கொண்டால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தாளாண்மை",
+      "category": "பண்பாடு",
+      "description": "முயற்சி மற்றும் விடாமுயற்சி ஆகியவை ஒரு மனிதனைச் சாதாரண நிலையிலிருந்து உயர்ந்த நிலைக்கு உயர்த்தும் வல்லமை கொண்டவை என்பதை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_192",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.319732+00:00"
+  },
+  "yazhi_urai": "வழியில் நின்ற சிறிய கிளை பிற்காலத்தில் யானையைக் கட்டும் உறுதியான தூணாக மாறும். அதுபோல, ஒருவன் முயற்சியுடன் தன்னை உயர்த்திக் கொண்டால் அவனது வாழ்க்கையும் சிறப்பானதாக மாறும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.319732+00:00"
+  },
+  "transliteration": "āṭukō ṭāki atariṭai ninṟatūum\nkāḻkoṇṭa kaṇṇē kaḷiṟaṇaikkum kantākum\nvāḻtalum anna takaitthē oruvaṉṟāṉ\ntāḻviṉṟit taṉṉaiச் ceyiṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.319732+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்த வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சிறப்பாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.319732+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.319732+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.319732+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கப்பி கடவதாக் காலைத்தன் வாய்ப்பெயினும்\nகுப்பை கிளைப்போவாக் கோழிபோல் - மிக்க\nகனம்பொதிந்த நூல்விரித்துக் காட்டினும் கீழ்தன்\nமனம்புரிந்த வாறே மிகும்.",
-  "urai": null,
+  "urai": "கோழிக்குக் காலையில் உரிய உணவை அதன் வாயில் இட்டாலும், அது தன் இயல்புப்படி குப்பையைக் கிளறித் திரியும். அதுபோல, மிகுந்த அறிவுச் சிறப்புடைய நூல்களை விரித்துக் காட்டினாலும், கீழ்மக்களின் மனம் தான் விரும்பிய வழியிலேயே நடப்பதில் மிகைத்து நிற்கும். உயர்ந்த நூலறிவைக் கற்பித்தாலும் கீழ்மக்களின் இயல்பு மாறாது என்பதை இப்பாடல் விளக்குகிறது. அவர்களின் இயற்கையான தீய குணங்களே அவர்களின் செயல்களில் வெளிப்படும்.",
   "english": "Teaching wasted. The fowl, though each morning duly you scatter broken grain into its very mouth, will ceaselessly scratch in the refuse-heap; so, though you expound and show the base man works of learning, full of weighty wisdom, he will but the more resolutely go on in the way in which his mind finds delight.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கப்பி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கப்பி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உணவுத் துகள் / நொறுங்கு தீனி",
+          "gloss": "உணவுத் துகள்"
         },
         {
           "form": "கடவதாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கட",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செல்லும் / உரித்தான",
+          "gloss": "உரித்தானதாக"
         },
         {
           "form": "காலைத்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொழுது",
+          "gloss": "காலையில் தன்"
         },
         {
           "form": "வாய்ப்பெயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாய்+பெய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வாயில் இட்டாலும்",
+          "gloss": "வாயில் இட்டாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "குப்பை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குப்பை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கழிவுக்கூட்டம்",
+          "gloss": "குப்பை"
         },
         {
           "form": "கிளைப்போவாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிளை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தோண்டிப் பார்ப்பது",
+          "gloss": "கிளறுவதைப் போல"
         },
         {
           "form": "கோழிபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோழி",
+          "urichol": "உவம உருபு",
+          "etymology": "பறவை வகை",
+          "gloss": "கோழி போல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மிக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மிகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அதிகமான",
+          "gloss": "மிகப்பெரிய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கனம்பொதிந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கனம்+பொதி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சுமை/அறிவு நிறைந்த",
+          "gloss": "அறிவு நிறைந்த"
         },
         {
           "form": "நூல்விரித்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூல்+விரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நூல்களை எடுத்துரைத்தல்",
+          "gloss": "நூல்களை விரித்து"
         },
         {
           "form": "காட்டினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காட்டு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உம் விகுதி பெற்ற எச்சம்",
+          "gloss": "காட்டினாலும்"
         },
         {
           "form": "கீழ்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழ்மகன்",
+          "gloss": "கீழ்மகன் தன்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மனம்புரிந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்+புரி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மனம் விரும்பிய",
+          "gloss": "மனம் விரும்பிய"
         },
         {
           "form": "வாறே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாடு / ஆறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வழி",
+          "gloss": "வழியே"
         },
         {
           "form": "மிகும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மிகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அதிகரிக்கும்",
+          "gloss": "சென்று நிற்கும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கோழியின் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "கோழிக்கு எவ்வளவு நல்ல உணவு அளித்தாலும் அது தன் இயல்பு மாறாமல் குப்பையைக் கிளறும் செயல், கீழமக்களின் இயல்புக்கு உவமையாகப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_341",
+      "references": []
+    },
+    {
+      "title": "கீழ்மகன் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "அறிவுநூல்களைக் கற்றுக் கொடுத்தாலும் கீழமக்களின் மனம் தாம் விரும்பிய தீய வழியையே நாடும் என்ற பண்டைத் தமிழர் சமூக நோக்கை இது காட்டுகிறது.",
+      "sourceVerse": "naladiyar_341",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:38.288872+00:00"
+  },
+  "yazhi_urai": "கோழிக்குக் காலையில் வாயில உணவு வச்சாலும் அது குப்பையைக் கிளறித்தான் பார்க்கும். அதுமாதிரி நல்ல அறிவுள்ள புத்தகங்களை எவ்வளவுதான் காட்டிக் கொடுத்தாலும், கீழானவர்களின் மனசு அது விரும்பிய வழியில்தாம் போகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:38.288872+00:00"
+  },
+  "transliteration": "kappi kaṭavatāk kālaittan vāyppeyiṇum\nkuppai kiḷaippōvāk kōḻipōl - mikk\nkaṇampotinta nūlviritத்துக் kāṭṭiṇum kīltaṇ\nmaṇampurinta vāṟē mikum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:38.288872+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:38.288872+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:38.288872+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:38.288872+00:00"
+  }
 }

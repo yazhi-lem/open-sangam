@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நல்ல குலமென்றும் தீய குலமென்றும்\nசொல்லள வல்லால் பொருளில்லை - தொல்சிறப்பின்\nஒண்பொரு ளொன்றோ தவம்கல்வி யாள்வினை\nஎன்றிவற்றான் ஆகும் குலம்.",
-  "urai": null,
+  "urai": "மக்கள் தங்களை நல்ல குலம் என்றும் தீய குலம் என்றும் பிரித்துச் சொல்வது வெறும் சொல்லளவில் உள்ளதே தவிர, அதில் உண்மையான பொருள் இல்லை. பழமையான பெருமைகளைக் கொண்ட செல்வத்தை விட, தவம், கல்வி, விடாமுயற்சி ஆகிய இந்த மூன்றினாலும் மட்டுமே உண்மையான குலம் சிறந்து விளங்கும். பிறப்பால் குலம் உயர்வதும் தாழ்வதும் இல்லை, மனிதனின் செயல்களாலேயே குலம் உண்டாகிறது. எனவே குலப்பெருமை என்பது அவரவர் செய்யும் செயலையும் ஒழுக்கத்தையுமே சார்ந்தது.",
   "english": "When men speak of ‘good caste’ and ‘bad caste’ it is a mere form of speech and has no real meaning. Not by possessions made splendid by ancient glories, but by self-denial, learning, and energy is caste determined.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரடை",
+          "etymology": "நன்மை என்னும் பண்படியாகப் பிறந்தது.",
+          "gloss": "உயர்ந்த"
         },
         {
           "form": "குலமென்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குலம்",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "குலம் என்ற சொல்லுடன் உம் என்னும் இடைச்சொல் சேர்ந்தது.",
+          "gloss": "வகை என்றும்"
         },
         {
           "form": "தீய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீது",
+          "urichol": "பெயரடை",
+          "etymology": "தீமை என்னும் பண்படியாகப் பிறந்தது.",
+          "gloss": "தாழ்ந்த"
         },
         {
           "form": "குலமென்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குலம்",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "குலம் என்ற சொல்லுடன் உம் என்னும் இடைச்சொல் சேர்ந்தது.",
+          "gloss": "வகை என்றும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சொல்லள",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல் என்ற சொல்லிலிருந்து உருவானது.",
+          "gloss": "சொல்லளவில்"
         },
         {
           "form": "வல்லால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஒழிய என்னும் பொருளில் வரும் இடைச்சொல்.",
+          "gloss": "அல்லாமல்"
         },
         {
           "form": "பொருளில்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள் + இல்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "பொருளும் இல் என்பதும் இணைந்து வந்தது.",
+          "gloss": "உண்மையில்லை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தொல்சிறப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொன்மை + சிறப்பு",
+          "urichol": "பெயரடை",
+          "etymology": "பழமை வாய்ந்த பெருமை.",
+          "gloss": "பழமையான பெருமையின்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒண்பொரு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒளி + பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒளிபொருந்திய செல்வம்.",
+          "gloss": "விளங்கும் செல்வம்"
         },
         {
           "form": "ளொன்றோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று + ஓ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வினாப்பொருள் தரும் இடைச்சொல்.",
+          "gloss": "ஒன்றா"
         },
         {
           "form": "தவம்கல்வி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவம் + கல்வி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தவமும் கல்வியும் சேர்ந்த கூட்டுச் சொல்.",
+          "gloss": "தவமும் கல்வியும்"
         },
         {
           "form": "யாள்வினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆள்வினை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முயற்சி என்ற பொருளைத் தரும் சொல்.",
+          "gloss": "விடாமுயற்சி"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "என்றிவற்றான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + இவற்று + ஆல்",
+          "urichol": "சுட்டுப் பெயர் + கருவிப் பொருள்",
+          "etymology": "இவற்றால் என்னும் பொருள் தரும் சொல்.",
+          "gloss": "இவற்றால்"
         },
         {
           "form": "ஆகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "வினைமுற்று",
+          "etymology": "நிகழ்கால/எதிர்கால வினைமுற்று.",
+          "gloss": "உண்டாகும்"
         },
         {
           "form": "குலம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குடி அல்லது இனம்.",
+          "gloss": "உயர்குடி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குலப் பெருமை",
+      "category": "பண்பாடு",
+      "description": "தமிழ்ச் சமூகத்தில் பிறப்பைக் கொண்டு குலத்தை நிர்ணயிப்பதை விட, கல்வியும் முயற்சியும் தவமும் மட்டுமே ஒருவரை உயர்ந்தவராக மாற்றும் என்ற கருத்தை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_195",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:44.885633+00:00"
+  },
+  "yazhi_urai": "நல்ல குலம், கெட்ட குலம் என்று பேசுவதெல்லாம் வெறும் வாய்ச் சொல்லே தவிர வேறு ஒன்றும் இல்லை. பழைய செல்வத்தினால் குலம் உயர்வதில்லை; தவம், கல்வி, முயற்சி ஆகிய மூன்றும் சேர்ந்தவர்களே உயர்ந்த குலத்தவர் ஆவர்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:44.885633+00:00"
+  },
+  "transliteration": "nalla kulamenṟum tīya kulamenṟum\nsollala vallāl poruḷillai - tolciṟappiṉ\noṇporu ḷoṉṟō tavamkalvi yāḷviṉai\neṉṟiṟṟaṟān ākum kulam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:44.885633+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் அடியின் இரண்டாம் எழுத்து இரண்டாம் அடியின் இரண்டாம் எழுத்துடன் ஒத்து வருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:44.885633+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:44.885633+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:44.885633+00:00"
+  }
 }

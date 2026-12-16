@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "புணர்கடல்சூழ் வையத்துப் புண்ணியமோ வேறே\nஉணர்வ துடையா ரிருப்ப - உணர்விலா\nவட்டும் வழுதுணையும் போல்வாரும் வாழ்வரே\nபட்டும் துகிலும் உடுத்து.",
-  "urai": null,
+  "urai": "அலைகள் மோதும் கடல் சூழ்ந்த இي உலகத்தில் நல்வினை செய்தலின் பயன் வேறு ஒன்றாக இருக்கிறதோ? அறிவுடையவர்கள் வறுமையில் வாடிக் கொண்டிருக்க, எந்த அறிவும் இல்லாதவர்களாகிய பனைமட்டையின் மடல்களையும் கத்தரிக்காயையும் போன்ற முட்டாள்கள் கூட, பட்டு ஆடைகளையும் உயர்ந்த துணிகளையும் உடுத்திக் கொண்டு செல்வச் செழிப்புடன் வாழ்கிறார்களே!",
   "english": "The senseless dressed in silks ! Virtue quite another matter. In the world surrounded by the (all-)embracing sea, merit is quite an indifferent matter! Understanding ones are (poor); and even those of no understanding—who are like mere palm tree tufts and brinjals—live prosperously, clad in silks and rich garments.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "புணர்கடல்சூழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புணர் + கடல் + சூழ்",
+          "urichol": "வினையெச்சத் தொடர்",
+          "etymology": "புணர்கின்ற கடலால் சூழப்பட்ட",
+          "gloss": "அலைகள் பொருந்திய கடலாற் சூழப்பட்ட"
         },
         {
           "form": "வையத்துப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையகம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபேற்ற பெயர்",
+          "etymology": "உலகம் என்ற சொல்லின் திரிபு",
+          "gloss": "உலகத்தில்"
         },
         {
           "form": "புண்ணியமோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புண்ணியம்",
+          "urichol": "வினா உருபு",
+          "etymology": "நல்வினை",
+          "gloss": "நல்வினைச் செயலின் பயன்"
         },
         {
           "form": "வேறே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "மாறுபட்டதாய்",
+          "gloss": "வேறாக"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உணர்வ",
-          "root": null,
+          "root": "உணர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உணர் என்னும் பகுதியிலிருந்து பிறந்தது",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "துடையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துடை",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "ரிருப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இருத்தலால்",
+          "gloss": "இருக்க"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உணர்விலா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்வு + இல்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "அறிவில்லாத",
+          "gloss": "அறிவில்லாத"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வட்டு",
+          "urichol": "உம்மைத் தொகை",
+          "etymology": "பனைமட்டை",
+          "gloss": "பனைமட்டையும்"
         },
         {
           "form": "வழுதுணையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழுதுணை",
+          "urichol": "உம்மைத் தொகை",
+          "etymology": "கத்தரிக்காய்",
+          "gloss": "கத்தரிக்காயும்"
         },
         {
           "form": "போல்வாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு + உம்மை",
+          "etymology": "போல் - ஒப்பாக இருத்தல்",
+          "gloss": "போன்றவர்களும்"
         },
         {
           "form": "வாழ்வரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினைமுற்று + ஏ",
+          "etymology": "வாழ்கிறார்கள்",
+          "gloss": "வாழ்வாராக"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பட்டு",
+          "urichol": "உம்மை",
+          "etymology": "ப்பட்டுத் துணி",
+          "gloss": "பட்டு ஆடைகளையும்"
         },
         {
           "form": "துகிலும்",
-          "root": null,
+          "root": "துகில்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "துகில் என்ற சொல்லிலிருந்து பிறந்தது",
+          "gloss": "ஆடையும்"
         },
         {
           "form": "உடுத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடுத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அணிந்து",
+          "gloss": "அணிந்து கொண்டு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வட்டும் வழுதுணையும்",
+      "category": "பண்பாடு",
+      "description": "பனைமரத்தின் உச்சிமட்டையும் (வட்டு) கத்தரிக்காயும் (வழுதுணை) ஆகிய மரபுவழிக் குறியீடுகள், பயனற்ற அறிவற்ற மனிதர்களைக் குறிக்கப் பயன்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_264",
+      "references": []
+    },
+    {
+      "title": "பட்டும் துகிலும்",
+      "category": "பண்பாடு",
+      "description": "பட்டும் துகிலும் அக்காலத்தில் மிக உயர்ந்த செல்வச் செழிப்பைக் குறிக்கும் ஆடைகளாகப் போற்றப்பட்டன.",
+      "sourceVerse": "naladiyar_264",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:19.973639+00:00"
+  },
+  "yazhi_urai": "கடல் சுற்றிய இந்த உலகத்தில் புண்ணியம் செஞ்சவங்க கஷ்டப்பட, எந்த அறிவும் இல்லாத முட்டாள்கள்லாம் பட்டு உடுத்துண்டு நல்லா வாழ்றாங்க. அறிவுள்ளவங்க கஷ்டப்படும்போது, புண்ணியத்தின் பயன் எப்படி இருக்குன்னு புரியலை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:19.973639+00:00"
+  },
+  "transliteration": "puṇarkaṭalcul̲ vaiyaṟṟup puṇṇiyamō vēṟē\nuṇarva tuyā riruppa - uṇarvilā\nvaṭṭum vaḻuṭuṇaiyum pōlvārum vāḻvarē\npaṭṭum thukilum uṭuththu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:19.973639+00:00"
+  },
+  "poetics": "இந்நாற்பா நாலடியார் பாடல் வெண்பா (நேரிசை வெண்பா) யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:19.973639+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:19.973639+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:51.736113+00:00"
+  }
 }

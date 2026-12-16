@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தான்கெடினும் தக்கார்கே டெண்ணற்க தன்உடம்பின்\nஊன்கெடினும் உண்ணார்கைத் துண்ணற்க - வான்கவிந்த\nவையக மெல்லாம் பெறினும் உரையற்க\nபொய்யோடு இடைமிடைந்த சொல்.",
-  "urai": null,
+  "urai": "நாம் எத்தகைய இக்கட்டான சூழ்நிலையில் அழிவைச் சந்தித்தாலும், சான்றோர்க்குத் தீங்கிழைக்க எண்ணக் கூடாது. நம் உடல் மெலிந்து தசைகள் அழிந்தாலும், தகுதியற்றோரின் கையில் இருக்கும் உணவை உண்ணக் கூடாது. வானால் சூழப்பட்ட உலகமே முழுமையாகக் கிடைத்தாலும், பொய்யுடன் கலந்த சொற்களை ஒருபோதும் பேசக்கூடாது.",
   "english": "Never desire evil, nor eat with improper persons, nor lie. Though ruin seize you plan not ruin to the just! Though body's flesh should waste, eat not from hands unfit! Though the whole earth o'er-arched by heaven accrue as gain, never speak word with falsehood mixed !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தான்கெடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் + கெடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தான் என்னும் பெயர்ச்சொல் கெடுதல் என்னும் வினையோடு புணர்ந்தது",
+          "gloss": "தான் அழிந்தாலும்"
         },
         {
           "form": "தக்கார்கே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தக்கார்",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "தகுதி உடையவர் என்னும் பொருள் தருவது",
+          "gloss": "சான்றோர்க்கு"
         },
         {
           "form": "டெண்ணற்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்ணு",
+          "urichol": "எதிர்மறை ஏவல் வினை",
+          "etymology": "எண்ணுதல் என்னும் சொல்லின் எதிர்மறை வடிவம்",
+          "gloss": "நினைக்கக் கூடாது"
         },
         {
           "form": "தன்உடம்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன் + உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தன்னுடைய உடல் என்ற பொருளைத் தருவது",
+          "gloss": "தன்னுடைய உடலின்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஊன்கெடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊன் + கெடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மாமிசம் அல்லது சதை அழிந்தாலும்",
+          "gloss": "தசைகள் அழிந்தாலும்"
         },
         {
           "form": "உண்ணார்கைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்ணார் + கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உண்ணத் தகுதியற்றவர்களின் கை",
+          "gloss": "தகுதியற்றோரின் கையில்"
         },
         {
           "form": "துண்ணற்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்ணு",
+          "urichol": "எதிர்மறை ஏவல் வினை",
+          "etymology": "கை + துண்ணற்க எனச் புணர்ந்தது",
+          "gloss": "உண்ணக் கூடாது"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வான்கவிந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான் + கவிழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வானம் கவிழ்ந்துள்ள அதாவது மூடியுள்ள",
+          "gloss": "வானால் மூடப்பட்ட"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வையக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பூமி அல்லது உலகம்",
+          "gloss": "உலகம்"
         },
         {
           "form": "மெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லாம்",
+          "urichol": "அடுக்குத் தொடர் / பெருக்கல் சொல்",
+          "etymology": "வையகம் + எல்லாம் என்பதன் புணர்ச்சி",
+          "gloss": "முழுமையாக"
         },
         {
           "form": "பெறினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கிடைத்தாலும் என்னும் பொருள்",
+          "gloss": "கிடைத்தாலும்"
         },
         {
           "form": "உரையற்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "எதிர்மறை ஏவல் வினை",
+          "etymology": "பேசுதல் என்னும் சொல்லின் எதிர்மறை வடிவம்",
+          "gloss": "சொல்லக் கூடாது"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பொய்யோடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உண்மையற்ற தன்மையோடு",
+          "gloss": "பொய்யுடன்"
         },
         {
           "form": "இடைமிடைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடைமிடை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இடையே கலந்த அல்லது பிணைந்த",
+          "gloss": "கலந்திருந்த"
         },
         {
           "form": "சொல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வார்த்தை",
+          "gloss": "சொல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொறையுடைமை",
+      "category": "பண்பாடு",
+      "description": "",
+      "sourceVerse": "naladiyar_080",
+      "references": []
+    },
+    {
+      "title": "தக்கார்",
+      "category": "சொல்",
+      "description": "சான்றோர் அல்லது அறநெறி நின்று தகுதி பெற்றவர்களைக் குறிக்கும் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_080",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:18.564921+00:00"
+  },
+  "yazhi_urai": "நமக்கு எப்பேர்ப்பட்ட கெடுதல் வந்தாலும் நல்லவர்களுக்குக் கெடுதல் நினைக்கக் கூடாது. உடல் நலிந்தாலும் தகுதியில்லாதவர்கள் தரும் உணவைச் சாப்பிடக்கூடாது. இந்த உலகமே பரிசாகக் கிடைத்தாலும் பொய் கலந்த சொற்களை எப்போதுமே பேசக்கூடாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:18.564921+00:00"
+  },
+  "transliteration": "tānkeṭiṇum takkārkeṭeṇṇarka taṹuṭampin\nūṅkeṭiṇum uṇṇārkait tuṇṇarka - vāṅkavinta\nvaiyaka mellām peṟiṇum uraiyarka\npoiyōṭu iṭaimiṭainta sol.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:18.564921+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் அடியின் தொடக்கத்திலும் இரண்டாம் அடியின் தொடக்கத்திலும் மோனை நயம் வந்துள்ளது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பொருந்தி அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:18.564921+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:18.564921+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:18.564921+00:00"
+  }
 }

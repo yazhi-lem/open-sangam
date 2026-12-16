@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கொடுத்தலும் துய்த்தலும் தேற்றா இடுக்குடை\nஉள்ளத்தான் பெற்ற பெருஞ்செல்வம் - இல்லத்து\nஉருவுடைக் கன்னியரைப் போலப் பருவத்தால்\nஏதிலான் துய்க்கப் படும்.",
-  "urai": null,
+  "urai": "தானும் கொடுக்காமல், தானும் அனுபவிக்காமல் கஞ்சத்தனமாக வாழும் குறுகிய மனதுடையவன் சேர்த்த பெரிய செல்வம், வீட்டில் இருக்கும் அழகுடைய கன்னிப் பெண்கள் உரிய காலத்தில் திருமணம் ஆகாமல் இருந்து பின்னர் வேறு ஒருவரால் அனுபவிக்கப்படுவதைப் போல, பிற்காலத்தில் அந்நியன் ஒருவனால் அனுபவிக்கப்படும். தான் ஈட்டிய செல்வத்தைப் பிறருக்குக் கொடாமலும் தான் நுகராமலும் சேமித்து வைப்பவர்கள் இறுதியில் அதனை இழக்க நேரிடும் என்பதை இப்பாடல் விளக்குகிறது. செல்வத்தை உரிய முறையில் பயன்படுத்த வேண்டும் என்ற வாழ்வியல் நெறியை இது உணர்த்துகிறது.",
   "english": "The miser loses what he hoards. The great wealth obtained by the man of straitened soul, who knows not how either to give or to enjoy, shall be enjoyed by a stranger, in due season—like lovely virgins remaining unmarried in the dwelling.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கொடுத்தலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "இடைச்சொல் / செயப்படுபொருள்",
+          "etymology": "கொடு + தல் + உம்",
+          "gloss": "தானம் வழங்குதலும்"
         },
         {
           "form": "துய்த்தலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துய்த்து",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "துய்த்து + தல் + உம்",
+          "gloss": "அனுபவித்தலும்"
         },
         {
           "form": "தேற்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேற்று",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "தேற்று + அ (ஐயப்பாடு)",
+          "gloss": "தெளியாத"
         },
         {
           "form": "இடுக்குடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடுக்கு",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "இடுக்கு + உடை",
+          "gloss": "சுருங்கிய / குறுகிய"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உள்ளத்தான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்ளம்",
+          "urichol": "ஏழாம் வேற்றுமைப் பெயர்",
+          "etymology": "உள்ளம் + தான்",
+          "gloss": "மனதை உடையவன்"
         },
         {
           "form": "பெற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பெறு + அ",
+          "gloss": "அடைந்த"
         },
         {
           "form": "பெருஞ்செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பெருமை + செல்வம்",
+          "gloss": "பெரிய செல்வம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இல்லத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "ஆறாம் வேற்றுமை",
+          "etymology": "இல் + அத்து",
+          "gloss": "வீட்டில் உள்ள"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உருவுடைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உருவு",
+          "urichol": "உடைச் சொல்",
+          "etymology": "உருவு + உடை + அக்",
+          "gloss": "அழகுடைய"
         },
         {
           "form": "கன்னியரைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கன்னி",
+          "urichol": "இரண்டாம் வேற்றுமைத் தொகை",
+          "etymology": "கன்னி + அயர் + ஐ",
+          "gloss": "கன்னிப் பெண்களை"
         },
         {
           "form": "போலப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "போல் + அப்",
+          "gloss": "போல"
         },
         {
           "form": "பருவத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பருவம்",
+          "urichol": "மூன்றாம் வேற்றுமை",
+          "etymology": "பருவம் + ஆல்",
+          "gloss": "காலத்தினால் / வயது வந்ததால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஏதிலான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏதிலி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஏதிலி + ஆன்",
+          "gloss": "அந்நியன் / அயலவன்"
         },
         {
           "form": "துய்க்கப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துய்த்து",
+          "urichol": "செயப்படுபொருள் குன்றிய வினை",
+          "etymology": "துய்த்து + அப்",
+          "gloss": "அனுபவிக்கப்"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "துணைவினை",
+          "etymology": "படு + உம்",
+          "gloss": "படும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈயாமை",
+      "category": "பண்பாடு",
+      "description": "பொருளைப் பிறருக்குக் கொடாமல் சேர்த்து வைக்கும் கஞ்சத்தனமானது இகழப்படுவதை இப்பண்பாட்டுக் குறிப்பு காட்டுகிறது.",
+      "sourceVerse": "naladiyar_274",
+      "references": []
+    },
+    {
+      "title": "கன்னிப் பெண்டிர்",
+      "category": "பண்பாடு",
+      "description": "பருவம் அடைந்தும் மணம் முடிக்கப்படாமல் வீட்டில் இருக்கும் கன்னிப் பெண்களின் நிலை அக்காலச் சமூகச் சூழலைக் காட்டுகிறது.",
+      "sourceVerse": "naladiyar_274",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:30.068571+00:00"
+  },
+  "yazhi_urai": "சேர்த்து வச்ச செல்வத்தைத் தானும் அனுபவிக்காம, மத்தவங்களுக்கும் கொடுக்காம இருக்கிற கஞ்சனோட செல்வம், வீட்ல இருக்கிற பொண்ணுங்களுக்குக் கல்யாணம் ஆகாமலே போய் கடைசில வேறொருவன் அனுபவிக்கிற மாதிரி வீணாய்ப் போயிடும். தான் சேர்க்கிற பொருளைத் தர்மம் பண்ணி வாழ்வதே சிறந்தது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:30.068571+00:00"
+  },
+  "transliteration": "koடுத்தலும் tuydiṭṭalum tēṟṟā iḍukkuḍai\nuḷḷattān peṟṟa peruñcelvam - illattu\nuruvuḍaik kanniyaraip pōlap paruvattāl\nēdilān tuykkap paḍum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:30.068571+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் சீருக்கும் இரண்டாம் சீருக்கும் இடையேயும் பிற இடங்களிலும் மோனை மற்றும் எதுகை நயங்கள் செம்மையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:30.068571+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:30.068571+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:30.068571+00:00"
+  }
 }

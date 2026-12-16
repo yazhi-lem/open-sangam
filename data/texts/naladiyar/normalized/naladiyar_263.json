@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மல்கு திரைய கடற்கோட் டிருப்பினும்,\nவல்லூற் றுவரில் கிணற்றின்கண் சென்றுண்பர்\nசெல்வம் பெரிதுடைய ராயினும் சேண்சென்றும்\nநல்குவார் கட்டே நசை.",
-  "urai": null,
+  "urai": "கடற்கரையில் பெரிய அலைகளை உடைய கடலின் அருகில் வாழ்ந்தாலும், மக்கள் வளம் மிக்க நல்ல ஊற்றுநீரைக் கொண்ட கிணற்றைத் தேடிச் சென்று நீர் அருந்துவர். அதுபோல, அருகில் உள்ளவர்கள் பெரிய செல்வம் உடையவராக இருப்பினும், வறுமையை நீக்கும் வள்ளல்களைத் தேடிச் சென்றே வறியவர்கள் தமது விருப்பத்தை நிறைவேற்றிக் கொள்வர். செல்வம் பலரிடம் இருந்தாலும், கொடைத்தன்மை உடையவர்களிடமே மக்களின் நாட்டம் செல்லும் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Though living on the sea-shore, men go to the fresh spring to drink. Though men live on the curved shore of the sea with its multitudinous waves, they go and drink at the well, with its perennial fountain of fresh water from the rock; so even if those (who are neighbours) are very wealthy, the desire (of the poor) is towards the liberal, though these may be far to seek.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மல்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மல்கு",
+          "urichol": "வினைப்பகுதி",
+          "etymology": "மல்குதல் (நிறைதல்)",
+          "gloss": "நிறைந்த"
         },
         {
           "form": "திரைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "திரை (அலை)",
+          "gloss": "அலைகளை உடைய"
         },
         {
           "form": "கடற்கோட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடற்கோடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடல் + கோடு",
+          "gloss": "கடல் வளைந்த கரையில்"
         },
         {
           "form": "டிருப்பினும்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இரு + ஆயினும்",
+          "gloss": "இருந்தாலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "வல்லூற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் ஊற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வல் + ஊற்று",
+          "gloss": "நல்ல ஊற்று"
         },
         {
           "form": "றுவரில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உவர் நீர் இல்லாத",
+          "gloss": "உப்புநீர் அற்ற"
         },
         {
           "form": "கிணற்றின்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிணறு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "கிணறு + இன் + கண்",
+          "gloss": "கிணற்றினிடத்தே"
         },
         {
           "form": "சென்றுண்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல் + உண்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சென்று + உண்பர்",
+          "gloss": "சென்று பருகுவர்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல் (செழுமை)",
+          "gloss": "செல்வம்"
         },
         {
           "form": "பெரிதுடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிது",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பெரிது + உடைய",
+          "gloss": "மிகப் பெற்ற"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆகி + ஆயினும்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "சேண்சென்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "சேண் (தொலைவு) + சென்று + உம்",
+          "gloss": "தொலைவில் சென்றும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "நல்குவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "நல்குதல் (வழங்குதல்)",
+          "gloss": "வள்ளல்தன்மை உடையவர்"
         },
         {
           "form": "கட்டே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கண் + ஏ",
+          "gloss": "இடத்தே உள்ளதே"
         },
         {
           "form": "நசை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நசை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நசை (விருப்பம்)",
+          "gloss": "விருப்பம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நன்றியில் செல்வம்",
+      "category": "பண்பாடு",
+      "description": "பயனற்ற பெரிய செல்வத்தை விட, வறியவர்களுக்கு உதவும் கொடைத்தன்மையே சிறந்தது என்ற பண்டைய தமிழ்ப் பண்பாட்டை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_263",
+      "references": []
+    },
+    {
+      "title": "உவமை நயம்",
+      "category": "சொல்",
+      "description": "கடற்கரை அருகில் இருப்பினும் நன்னீர் கிணற்றைத் தேடிச் செல்வது போல, அருகில் செல்வர் இருப்பினும் கொடையாளியைத் தேடும் இயல்பு உவமைப்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_263",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.480094+00:00"
+  },
+  "yazhi_urai": "கடல் ஓரத்தில் குடியிருந்தாலும், உப்புநீர் இல்லாத நல்ல ஊற்று உள்ள கிணற்றைத் தேடித்தான் தண்ணீர் குடிக்கப் போவார்கள். அதுபோல, பக்கத்தில் பணக்காரர்கள் இருந்தாலும், உதவi செய்யும் வள்ளல்கள் ரொம்ப தூரத்தில் இருந்தாலும் அவர்களைத் தேடித்தான் ஏழைகள் போவார்கள். யாரிடம் உதவி கிடைக்கும் என்பதில் தான் மக்களின் விருப்பம் இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.480094+00:00"
+  },
+  "transliteration": "malku tiraiya kaṭṟkoṭ ṭiruppinum,\nvalvūṟ ṟuvaril kiṇaṟṟinikaṇ ceṉṟuṇpar\ncelvam perituṭaiya rāyiṉum cēṇceṉṟum\nnalkuvār kaṭṟē nacai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.480094+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை மற்றும் இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.480094+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.480094+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:14.567255+00:00"
+  }
 }

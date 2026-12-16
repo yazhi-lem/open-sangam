@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தாமேயும் இன்புறார், தக்கார்க்கு நன்றாற்றார்\nஏமஞ்சார் நன்னெறியும் சேர்கலார் - தாமயங்கி\nஆக்கத்துள் தூங்கி அவத்தமே வாழ்நாளைப்\nபோக்குவார் புல்லறிவி னார்.",
-  "urai": null,
+  "urai": "அறிவு குறைந்தவர்கள் தாமும் இன்பத்தை அடைய மாட்டார்கள், தகுதியானவர்களுக்கு நற்செயல்களையும் செய்ய மாட்டார்கள். பாதுகாப்பான நல்ல நெறியிலும் சேர மாட்டார்கள். தாமும் மயங்கி, செல்வத்தைப் பெருக்குவதிலேயே ஆழ்ந்து, தமது வாழ்நாளைப் பயனில்லாமல் வீணாகக் கழிப்பவர்கள் சிறிய அறிவை உடையவர்களாவர்.",
   "english": "Wasted lives. Men of scanty wisdom are those who do not themselves enjoy any sweets of life, bestow no benefactions on worthy persons, draw not nigh the good path that safeguards (the soul), but infatuated and absorbed in the acquisition of wealth, pass away their days of life in vain.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தாமேயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "அசைநிலை / pronoun",
+          "etymology": "தாம் + ஏ + உம்",
+          "gloss": "தாமும் கூட"
         },
         {
           "form": "இன்புறார்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்புறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "இன்புறு + ஆர்",
+          "gloss": "மகிழ்ச்சி அடைய மாட்டார்கள்"
         },
         {
           "form": "தக்கார்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தக்கார்",
+          "urichol": "பெயரெச்ச வினையாலணையும் பெயர் (நான்காம் வேற்றுமை உருபு ஏற்றது)",
+          "etymology": "தகுதி உடையவர் என்னும் சொல்லின் விகாரம்",
+          "gloss": "தகுதி உடையவர்க்கு"
         },
         {
           "form": "நன்றாற்றார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று செய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நன்று + ஆற்று + ஆர்",
+          "gloss": "நன்மை செய்ய மாட்டார்கள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஏமஞ்சார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏமம்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஏமம் + சார்",
+          "gloss": "பாதுகாப்புப் பொருந்திய"
         },
         {
           "form": "நன்னெறியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்னெறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல் + நெறி + உம்",
+          "gloss": "நல்ல வழியையும்"
         },
         {
           "form": "சேர்கலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்கல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சேர் + கல் + ஆர்",
+          "gloss": "சேர மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தாமயங்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மயங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தான் + மயங்கி",
+          "gloss": "தாமே மயக்கமுற்று"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஆக்கத்துள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆக்கம் + துள் (உள்)",
+          "gloss": "செல்வச் செழிப்பில்"
         },
         {
           "form": "தூங்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தூங்கு + இ",
+          "gloss": "ஆழ்ந்து / சோம்பிக் கிடந்து"
         },
         {
           "form": "அவத்தமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவத்தம்",
+          "urichol": "உரிச்சொல் / அசை",
+          "etymology": "அவத்தம் + ஏ",
+          "gloss": "வீணாகவே"
         },
         {
           "form": "வாழ்நாளைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழ்வு + நாள் + ஐ",
+          "gloss": "வாழும் நாட்களை"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "போக்குவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போக்கு",
+          "urichol": "வினைமுற்று",
+          "etymology": "போக்கு + ஆர்",
+          "gloss": "செலவழிப்பவர்கள்"
         },
         {
           "form": "புல்லறிவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல்லறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புல் + அறிவு",
+          "gloss": "சிறிய அறிவினை"
         },
         {
           "form": "னார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடையார்",
+          "urichol": "விகுதி",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "உடையவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புல்லறிவாண்மை",
+      "category": "பண்பாடு",
+      "description": "பொருளீட்டுவதில் மட்டுமே குறியாய் இருந்து, அறம் செய்யாமல் வாழும் வாழ்க்கை பயனற்றது எனச் சங்க இலக்கிய நெறி இகழ்கிறது.",
+      "sourceVerse": "naladiyar_327",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:08.469517+00:00"
+  },
+  "yazhi_urai": "அறிவு இல்லாதவங்க தாமும் சந்தோஷப்பட மாட்டாங்க, மத்தவங்களுக்கும் நல்ல காரியம் செய்ய மாட்டாங்க. நல்ல வழியிலும் நடக்க மாட்டாங்க. பணத்தையே குறிக்கோளா வச்சுக்கிட்டு, தங்கள் வாழ்க்கையை வீணடிச்சுப் போக்குவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:08.469517+00:00"
+  },
+  "transliteration": "tāmēyum iṉpuṟār, takkārkku naṉṟāṟṟār\nēmañcār naṉṉeṟiyum sērkalār - tāmayaṅki\nākkatuḷ tūṅki avattamē vāḻnāḷaip\nppōkkuvār pullaṟivi ṉār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:08.469517+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துகள் ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்துகள் ஒன்றிவரும் எதுகை நயங்கள் இப்பாடலில் அழகுடன் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:08.469517+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:08.469517+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:38.141042+00:00"
+  }
 }

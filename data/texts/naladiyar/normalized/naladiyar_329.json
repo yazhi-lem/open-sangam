@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வெறுமை யிடத்தும் விழிப்பிணிப் போழ்தும்\nமறுமை மனத்தாரே யாகி - மறுமையை\nஐந்தை யனைத்தானும் ஆற்றிய காலத்துச்\nசிந்தியார் சிற்றறிவி னார்.",
-  "urai": null,
+  "urai": "வறுமை நிலை உண்டான பொழுதும், கொடிய நோய் தாக்கிய வேளையிலும் அறிவுடையோர் மறுமை வாழ்வை நினைப்பர்; ஆனால் சிற்றறிவுடையோரோ செல்வம் பெருகிய காலத்து, கடுகு அளவேனும் மறுமைக்குரிய நற்செயல்களைச் செய்ய நினைக்க மாட்டார்கள். அவர்கள் எப்போதுமே இவ்வுலக இன்பங்களிலேயே மூழ்கியிருப்பர். துன்ப காலத்தில் மட்டும் மறுமையை எண்ணுவதும், செல்வ காலத்தில் மறப்பதும் மூடர்களின் இயல்பாகும்.",
   "english": "Saints when they suffer, sinners when they prosper. When poor, or when disease's deadly grasp they feel, to other world alone their minds are given ; but when wealth grows, no thought, small as a grain of mustard seed, give they to other world —these souls unwise!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வெறுமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெறுமை",
+          "urichol": "பெயரடை / பண்புப்பெயர்",
+          "etymology": "வெறு + மை",
+          "gloss": "வறுமை"
         },
         {
           "form": "யிடத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம்",
+          "urichol": "பெயரிடைச்சொல் / ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இடம் + அதும் (உம்மை)",
+          "gloss": "இடத்திலும்"
         },
         {
           "form": "விழிப்பிணிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழிப்பிணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விழிப்பு + பிணி",
+          "gloss": "உயிர் போக்கும் / கொடிய நோய்"
         },
         {
           "form": "போழ்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொழுது + உம்",
+          "gloss": "காலத்திலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மறுமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறுமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மறு + மை",
+          "gloss": "மறுபிறப்பு / அடுத்த உலகம்"
         },
         {
           "form": "மனத்தாரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம் + தார் + ஏ",
+          "gloss": "மனதை உடையவரே"
         },
         {
           "form": "யாகி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆகு + இ",
+          "gloss": "ஆகி"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மறுமையை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறுமை",
+          "urichol": "பெயர்ச்சொல் (இரண்டாம் வேற்றுமை)",
+          "etymology": "மறுமை + ஐ",
+          "gloss": "மறுமை வாழ்வை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஐந்தை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐந்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடுகு என்பதைக் குறிக்கும் ஐயப்பாடு",
+          "gloss": "கடுகு அளவு"
         },
         {
           "form": "யனைத்தானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனைத்து",
+          "urichol": "இடைச்சொல் / அளவை",
+          "etymology": "அனைத்து + ஆன + உம்",
+          "gloss": "அளவு சிறிதாயினும்"
         },
         {
           "form": "ஆற்றிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஆற்று + இய",
+          "gloss": "செய்த / செய்தற்குரிய"
         },
         {
           "form": "காலத்துச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காலம் + து + ச்",
+          "gloss": "காலத்தில்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "சிந்தியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிந்தி",
+          "urichol": "முற்றுவினை (எதிர்மறை)",
+          "etymology": "சிந்தி + ஆர்",
+          "gloss": "நினைக்க மாட்டார்கள்"
         },
         {
           "form": "சிற்றறிவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிற்றறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறு + அறிவு",
+          "gloss": "சிறிய அறிவை"
         },
         {
           "form": "னார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்",
+          "urichol": "பவبه பெயர் விகுதி",
+          "etymology": "உடையவர்கள்",
+          "gloss": "உடையவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மறுமைச் சிந்தனை",
+      "category": "பண்பாடு",
+      "description": "துன்ப காலங்களில் இறைவனையும் மறுமை வாழ்வையும் நினைப்பதும், இன்ப காலங்களில் அவற்றை மறந்து வாழ்வதும் மனித இயல்பாக சங்க இலக்கியங்களும் அறநூல்களும் சுட்டுகின்றன.",
+      "sourceVerse": "naladiyar_329",
+      "references": []
+    },
+    {
+      "title": "சிற்றறிவு",
+      "category": "சொல்",
+      "description": "பயனற்ற உலகியல் இன்பங்களிலேயே மனதைச் செலுத்தி, எதிர்காலப் பயனைக் கருதாத அறியாமை நிலை சிற்றறிவு எனப்படுகிறது.",
+      "sourceVerse": "naladiyar_329",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:11.439636+00:00"
+  },
+  "yazhi_urai": "கஷ்டம் வரும்போதும் நோய் படுத்தும்போதும் நல்ல விஷயங்களை நினைக்கிற முட்டாள்கள், வசதியான காலத்தில் அதை சுத்தமா மறந்துடுவாங்க. கடுகு அளவு கூட அடுத்த பிறவிக்கு நல்லது செய்ய மாட்டாங்க. இதுதான் சிற்றறிவு உள்ளவர்களின் குணமாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:11.439636+00:00"
+  },
+  "transliteration": "veṟumai yiṭattum viḻippiṇip pōḻtum\nmaṟumai maṉattārē yāki - maṟumaiyai\naiṅtai yaṉait tāṉum āṟṟiya kālatṭuč\ncintiyār ciṟṟaṟivi ṉār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:11.439636+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் சீராக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:11.439636+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:11.439636+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:40.189987+00:00"
+  }
 }

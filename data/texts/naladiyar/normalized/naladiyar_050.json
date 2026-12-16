@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உயிர்போயார் வெண்டலை உட்கச் சிரித்துச்\nசெயிர்தீர்க்கும் செம்மாப் பவரைச் - செயிர்தீர்ந்தார்\nகண்டிற் றிதன்வண்ண மென்பதனால் தம்மையோர்\nபண்டத்துள் வைப்ப திலர்.",
-  "urai": null,
+  "urai": "உயிர் நீங்கியவர்களின் வெண்மையான மண்டை ஓடுகள், பிறர் அச்சப்படும்படி சிரிப்பது போலக் காட்சியளித்து, மக்களின் செருக்கைப் போக்குகின்றன. அத்தகைய அறியாமை நீங்கிய பெரியவர்கள், மண்டை ஓடுகளின் இயல்பைக் கண்டுணர்ந்து, தம் உடலை ஒரு பொருட்டாக மதிக்க மாட்டார்கள். அவர்கள் தம்மை நிலையான பொருள்களாக உலகத்தில் நினைத்துக்கொள்வதில்லை. இத்தகைய தூய தன்மை கொண்டவர்கள் தம்மை உயர்ந்தவர்களாகக் கருதிக் கொள்வதில்லை.",
   "english": "The sight of the skulls cures pride. The skulls of the dead, grinning so as to excite disgust, cure the vain lovers of life of their folly. Those who are cured of this folly, seeing (the skulls in the burning ground), say “such is this body,' and so value themselves as nothing.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உயிர்போயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயிர் + போ",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உயிர் நீங்கியவர்கள்",
+          "gloss": "இறந்தவர்கள்"
         },
         {
           "form": "வெண்டலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெண்மை + தலை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "வெண்மையான மண்டை ஓடு",
+          "gloss": "வெண்மையான தலை"
         },
         {
           "form": "உட்கச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உட்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அச்சம் கொள்ளச் செய்தல்",
+          "gloss": "அஞ்சும்படி"
         },
         {
           "form": "சிரித்துச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மண்டை ஓட்டின் துளைகள் சிரிப்பது போல் தோன்றுவது",
+          "gloss": "சிரித்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செயிர்தீர்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செயிர் + தீர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "குற்றத்தையோ அறியாமையையோ போக்குவது",
+          "gloss": "குற்றத்தைப் போக்குகின்ற"
         },
         {
           "form": "செம்மாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செம்மாப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செருக்கு கொள்ளுதல்",
+          "gloss": "செருக்குள்ள"
         },
         {
           "form": "பவரைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பவர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "செருக்கு உடையவர்கள்",
+          "gloss": "அகம்பாவம் கொண்டவர்களை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "செயிர்தீர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செயிர் + தீர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "குற்றமும் அறியாமையும் நீங்கியவர்",
+          "gloss": "அறிவுடையோர்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கண்டிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண்டு",
+          "gloss": "கண்டு"
         },
         {
           "form": "றிதன்வண்ண",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இது + வண்ணம்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "இதன் தன்மை",
+          "gloss": "இத்தகைய இயல்புடையது"
         },
         {
           "form": "மென்பதனால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்பது",
+          "urichol": "காரணப் பொருள்",
+          "etymology": "என்று கூறுவதால்",
+          "gloss": "என்று உணர்வதால்"
         },
         {
           "form": "தம்மையோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம்மை",
+          "gloss": "தம்மை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பண்டத்துள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்டம்",
+          "urichol": "ஏழாம் வேற்றுமை",
+          "etymology": "பொருள் அல்லது கருவி",
+          "gloss": "மதிப்புள்ள பொருளாக"
         },
         {
           "form": "வைப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "செயப்படுபொருள்",
+          "etymology": "மதித்து வைத்தல்",
+          "gloss": "மதித்து எண்ணுதல்"
         },
         {
           "form": "திலர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இலர்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "இல்லை",
+          "gloss": "இல்லாதவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வெண்டலை",
+      "category": "பண்பாடு",
+      "description": "இடுகாட்டில் எஞ்சியிருக்கும் மனிதனின் மண்டை ஓடு, இயற்கையான முறையில் மாமிசம் சிதைந்து வெண்மை நிறமடைவதைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_050",
+      "references": []
+    },
+    {
+      "title": "செம்மாப்பு",
+      "category": "சொல்",
+      "description": "வாழ்வின் மீதும் அழகின் மீதும் மனிதன் கொள்ளும் செருக்கு அல்லது அகம்பாவத்தைக் குறிக்கும் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_050",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.718926+00:00"
+  },
+  "yazhi_urai": "செத்தவர்களின் மண்டை ஓட்டைப் பார்த்தாலே மனிதர்களின் அகம்பாவம் அடங்கிவிடும். அதை உணர்ந்த நல்லவர்கள், இந்த உடலின் நிலைமையைப் புரிந்து கொண்டு தன்னை எதிலும் பெரிதாக நினைக்க மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.718926+00:00"
+  },
+  "transliteration": "uyir pōyār veṇtalai uṭkak ciriṯṯu\nceyir ṯīrkkuṁ cemmāp pavarai ceyir ṯīrnṯār\nkaṇṭiṟ ṟiṯan vaṇṇam eṉpaṯanāl ṯammaiyōr\npaṇṭaṯṯuḷ vaippa ṯilar",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.718926+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை ஆகும்; இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.718926+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.718926+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.718926+00:00"
+  }
 }

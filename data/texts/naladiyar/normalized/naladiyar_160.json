@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உடையார் இவரென் றொருதலையாப் பற்றிக்\nகடையாயார் பின்சென்று வாழ்வா - உடைய\nபிலந்தலைப் பட்டது போலாதே, நல்ல\nகுலந்தலைப் பட்ட விடத்து.",
-  "urai": null,
+  "urai": "பொருளுடையவர்கள் என்று உறுதியாக நம்பி, கீழ்மக்களின் பின்னே சென்று வாழ்வதை விட, நல்ல குலப்பிறப்புடைய பெரியோர்களின் தொடர்பு கிடைப்பது, புதையல் உள்ள குகையைக் கண்டறிவது போன்றது ஆகும். கீழானவர்களின் பின் செல்வது பயனற்றது என்பதை மேன்மக்களின் நட்போடு ஒப்பிடுகிறது இப்பாடல். நல்லவர்களின் நட்பு ஒருபோதும் கைவிடாது, பெருஞ்செல்வம் போன்றது என்பதை வலியுறுத்துகிறது.",
   "english": "The treasure cave. The lowest sort of men say, there are men of property,’— cling to them steadily, follow them, and so flourish. Is it not as when a mine of treasure has been found, when men of good lineage have become our friends.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "பெயரெச்சம் / வினையாலணையும் பெயர்",
+          "etymology": "உடைமை என்ற சொல்லிலிருந்து பிறந்தது",
+          "gloss": "செல்வம் உடையவர்கள்"
         },
         {
           "form": "இவரென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இவர் + என்",
+          "urichol": "சுட்டுப் பெயர் + வினா/கூற்று",
+          "etymology": "இவர் என்று அறுதியிடுதல்",
+          "gloss": "இவர்தாம் என்று"
         },
         {
           "form": "றொருதலையாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருதலை",
+          "urichol": "இடைச்சொல் / செயப்படுபொருள்",
+          "etymology": "ஒருதலை + ஆப்",
+          "gloss": "உறுதியாக"
         },
         {
           "form": "பற்றிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பற்றுதல் என்பதன் திரிபு",
+          "gloss": "சார்ந்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கடையாயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை + ஆர்",
+          "urichol": "பெயரெச்ச விகுதி / பலர்பால் வினையாலணையும் பெயர்",
+          "etymology": "இழிந்த தன்மையைக் குறிக்கும் கடை என்னும் சொல்லிலிருந்து உருவானது",
+          "gloss": "இழிந்தவர்கள்"
         },
         {
           "form": "பின்சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின் + செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பின்னே சென்று",
+          "gloss": "பின்னே சென்று"
         },
         {
           "form": "வாழ்வா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினையெச்சம் / ஈறு கெட்டது",
+          "etymology": "வாழும் வாழ்வு",
+          "gloss": "வாழும் வாழ்க்கை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "உடைமைப் பொருள்",
+          "etymology": "உடைமை",
+          "gloss": "கொண்ட"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பிலந்தலைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிலம் + தலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிலத்தின் தலைப்பு",
+          "gloss": "குகையின் இடத்து"
         },
         {
           "form": "பட்டது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினைமுற்று",
+          "etymology": "படுதல்",
+          "gloss": "கிடைத்தது"
         },
         {
           "form": "போலாதே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "போல்தல்",
+          "gloss": "போல அல்லவா"
         },
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நன்மை",
+          "gloss": "சிறந்த"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "குலந்தலைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குலம் + தலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குலத்தின் கண்",
+          "gloss": "குடிப்பிறப்பிடம்"
         },
         {
           "form": "பட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "படுதல்",
+          "gloss": "உண்டான"
         },
         {
           "form": "விடத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இடம் என்ற பொருளில்",
+          "gloss": "காலத்தில் / இடத்தில்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பிலம்",
+      "category": "பண்பாடு",
+      "description": "பிலம் என்பது குகையைக் குறிக்கும். புதையல் அல்லது செல்வம் அகப்படும் குகையைக் குறிக்க இப்பதம் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_160",
+      "references": []
+    },
+    {
+      "title": "குலம்",
+      "category": "பண்பாடு",
+      "description": "நல்ல ஒழுக்கமும் பண்பும் கொண்ட குடிப்பிறப்பைக் குறிப்பதாகும். உயர்ந்தோரின் நட்பு பெரும் செல்வமாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_160",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:36.816168+00:00"
+  },
+  "yazhi_urai": "பணக்காரங்க இவங்கதான் அப்படின்னு நம்பி, தகுதியற்ற கீழானவங்க பின்னாடி போயி வாழுறது தப்பு. அதுக்குப் பதிலா, நல்ல குடிப்பிறந்தவங்க நமக்கு உதவுறதுங்கிறது, புதையல் இருக்குற குகையைக் கண்டுபிடிக்கிறது போல ரொம்பப் பயனுள்ள ஒண்ணு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:36.816168+00:00"
+  },
+  "transliteration": "uṭaiyār ivareṉ ṟorutalayāp paṟṟik\nkaṭaiyāyār piṉceṉṟu vāḻvā - uṭaiya\npilantalaip paṭṭatu pōlātē, nalla\nkulantalaip paṭṭa viṭattu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:36.816168+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் அடியின் இரண்டாம் சீருக்கும் இரண்டாம் அடியின் இரண்டாம் சீருக்கும் எதுகை ஒத்து வந்துள்ளது. அடிதோறும் முதல் எழுத்துகள் ஒன்றி வருமாறு மோனை தொடுத்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:36.816168+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:36.816168+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:45.495557+00:00"
+  }
 }

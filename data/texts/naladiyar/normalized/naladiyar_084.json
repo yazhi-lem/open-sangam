@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "காணின் குடிப்பழியாம் கையுறின் கால்குறையும்\nஆணின்மை செய்யுங்கால் அச்சமாம் - நீள்நிரயத்\nதுன்பம் பயக்குமால் துச்சாரி, நீகண்ட\nஇன்பம் எனக்கெனைத்தால் கூறு.",
-  "urai": null,
+  "urai": "பிறன் மனைவியை விரும்புவதால் உண்டாகும் தீங்குகளை இப்பாடல் விளக்குகிறது. இச்செயலைப் பிறர் கண்டால் தன் குடிக்குப்பழி உண்டாகும்; கையில் அகப்பட்டால் கால் குறையும்; செய்யும் போதே அச்சம் தோன்றும்; மறுமையில் நீண்ட நரகத் துன்பத்தைத் தரும். தீயொழுக்கம் உடையவனே, நீ இச்செயலால் அடைந்த இன்பம் எவ்வளவு என்று எனக்குக் கூறுவாயாக.",
   "english": "The way of transgressors is hard. If any one see, disgrace lights on the house; if any hand should seize, leg's maimed; in the doing of the shameful deed is dread; it yields as fruit vast hell's affliction : tell me, O profligate, what measure of delight is thine ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "காணின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காண் + இன்",
+          "gloss": "கண்டால்"
         },
         {
           "form": "குடிப்பழியாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி + பழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குடிக்குப் பழி ஆம்",
+          "gloss": "குடும்பத்திற்குப் பழி உண்டாகும்"
         },
         {
           "form": "கையுறின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை + உறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கையில் உறுதல்",
+          "gloss": "கையில் சிக்கினால்"
         },
         {
           "form": "கால்குறையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால் + குறை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கால் குறையும்",
+          "gloss": "கால் வெட்டப்படும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஆணின்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆண்மமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆண் தன்மை இன்மை",
+          "gloss": "அச்சம் / கோழைத்தனம்"
         },
         {
           "form": "செய்யுங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்யும் + கால்",
+          "gloss": "செய்கின்றபொழுது"
         },
         {
           "form": "அச்சமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அச்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அச்சம் ஆம்",
+          "gloss": "பயம் உண்டாகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நீள்நிரயத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீள் + நிரயம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீண்ட நிரயம்",
+          "gloss": "நீண்ட நரகத்தின்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "துன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்பம்",
+          "gloss": "துன்பத்தை"
         },
         {
           "form": "பயக்குமால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயக்கு",
+          "urichol": "வினைமுற்று",
+          "etymology": "பயக்கும் + ஆல்",
+          "gloss": "தரும்"
         },
         {
           "form": "துச்சாரி,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துச்சாரி",
+          "urichol": "விளிச்சொல்",
+          "etymology": "தீயொழுக்கமுடையவன்",
+          "gloss": "தீயொழுக்கம் உடையவனே"
         },
         {
           "form": "நீகண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீ + காண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நீ கண்ட",
+          "gloss": "நீ அனுபவித்த"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "இன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இன்பம்",
+          "gloss": "இன்பம்"
         },
         {
           "form": "எனக்கெனைத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனைத்து",
+          "urichol": "வினாச்சொல்",
+          "etymology": "எனக்கு + எனைத்து + ஆல்",
+          "gloss": "எவ்வளவு பெரிது என எனக்கு"
         },
         {
           "form": "கூறு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "கூறு",
+          "gloss": "சொல்வாயாக"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பிறர்மனை நயவாமை",
+      "category": "பண்பாடு",
+      "description": "மற்றவனின் மனைவியை விரும்புவது இன்றும் அறநெறிக்கு எதிரான குற்றமாகவும், குடும்ப மானத்திற்குரிய இழிவாகவும் கருதப்படுகின்றது.",
+      "sourceVerse": "naladiyar_084",
+      "references": []
+    },
+    {
+      "title": "நரகம்",
+      "category": "பண்பாடு",
+      "description": "தீய செயல்களுக்குப் பின் மறுமையில் நீண்ட நரகத் துன்பம் கிடைக்கும் என்ற அக்காலச் சமய நம்பிக்கையைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_084",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.885672+00:00"
+  },
+  "yazhi_urai": "பிறர் மனைவியை விரும்புவது பெரும் தீங்கானது; இதைப் பார்த்தால் குடும்பத்திற்குப் பழி வரும், மாட்டிக்கொண்டால் கால் வெட்டப்படும், செய்யும்போதே பயம் உண்டாகும், நரகத் துன்பமும் கிடைக்கும். அதனால், நீ இந்தத் தீய செயலால் அடைந்த இன்பம் தான் என்ன?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.885672+00:00"
+  },
+  "transliteration": "kāṇin kuṭipaḻiyām kaiyuṟin kālkuṟaiyum\nāṇiṉmai seyyuṅkāl accamām - nīḷnirayat\ntunpam payakkumāl tuccāri, nīkaṇṭa\ninpam eṉakkeṉaittal kūṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.885672+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செவ்வனே பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.885672+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.885672+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.885672+00:00"
+  }
 }

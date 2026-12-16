@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அக்கேபோல் அங்கை யொழிய விரலழுகித்\nதுக்கத் தொழுநொய் எழுபவே - அக்கால்\nஅலவனைக் காதலித்துக் கான்முரித்துத் தின்ற\nபழவினை வந்தடைந்தக் கால்.",
-  "urai": null,
+  "urai": "முன்பு நண்டுகளை விரும்பிப் பிடித்து, அவற்றின் கால்களை முறித்துத் தின்ற தீய வினை வந்து ஊட்டும் காலத்தில், அக்கினி போல் உள்ளங்கைகள் சுடவும், விரல்கள் அழுகவும் துக்கத்தைத் தரும் தொழுநோய் உடலில் தோன்றும். ஒருவன் செய்த பாவத்தின் பயன் அவனது முற்பிறவி வினையின் வழியாக வந்து சேரும்போது இந்நிலை உண்டாகும். தீய செயல்களின் விளைவுகள் ஒருபோதும் தப்பாது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The penalty incurred by crab-eaters. Like fire their palms shall glow, their fingers rotaway, who loved in other times on crabs to feed, and broke their joints, what time the guilt of ‘olden deeds' comes home, and leprosy's fierce pangs assail.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அக்கேபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அக்கு + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "தீப்பற்றி எரியும் அக்கு (நெருப்பு) போன்ற தன்மை",
+          "gloss": "நெருப்பைப் போல்"
         },
         {
           "form": "அங்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அகம் + கை",
+          "urichol": "பெயரெச்சம் / பண்புத்தொகை",
+          "etymology": "உள்ளங்கை",
+          "gloss": "உள்ளங்கை"
         },
         {
           "form": "யொழிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒழி",
+          "urichol": "செய்துவிட்ட எச்சம்",
+          "etymology": "அழிய அல்லது நீங்க",
+          "gloss": "அழிய"
         },
         {
           "form": "விரலழுகித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரல் + அழுகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விரல்கள் அழுகிப்போதல்",
+          "gloss": "விரல்கள் அழுகி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "துக்கத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துக்கம்",
+          "urichol": "பெயரடை",
+          "etymology": "துன்பத்தைத் தரும்",
+          "gloss": "துன்பத்தைத் தருகிற"
         },
         {
           "form": "தொழுநொய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழுநோய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குஷ்டரோகம் / தொழுநோய்",
+          "gloss": "தொழுநோய்"
         },
         {
           "form": "எழுபவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழு",
+          "urichol": "வினைமுற்று + அசைநிலை",
+          "etymology": "தோன்றும்",
+          "gloss": "தோன்றும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அக் + கால்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அந்தக் காலத்தில் / அந்த நேரத்தில்",
+          "gloss": "அக்காலத்தில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அலவனைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலவன்",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு",
+          "etymology": "நண்டு",
+          "gloss": "நண்டினை"
         },
         {
           "form": "காதலித்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதலி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விரும்பி",
+          "gloss": "விரும்பி"
         },
         {
           "form": "கான்முரித்துத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால் + முரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கால்களை ஒடித்து",
+          "gloss": "கால்களை முறித்து"
         },
         {
           "form": "தின்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தின்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உண்ட",
+          "gloss": "தின்ற"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பழவினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழமை + வினை",
+          "urichol": "தொகைநிலைத்தொடர்",
+          "etymology": "முற்பிறப்புப் பாவம்",
+          "gloss": "முற்பிறப்பு வினை"
         },
         {
           "form": "வந்தடைந்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வந்து + அடை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தேடி வந்தடைந்த",
+          "gloss": "தேடி வந்தடைந்த"
         },
         {
           "form": "கால்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காலம்",
+          "urichol": "காலப் பெயர்",
+          "etymology": "சமயம் / நேரம்",
+          "gloss": "வேளையில்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தொழுநோய்",
+      "category": "பண்பாடு",
+      "description": "முற்பிறவியில் செய்த தீவினைகளின் (பாவங்களின்) விளைவாகவே தொழுநோய் போன்ற கொடிய நோய்கள் ஏற்படுகின்றன என்ற கருத்தை இப்பாடல் வெளிப்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_123",
+      "references": []
+    },
+    {
+      "title": "அலவன்",
+      "category": "சொல்",
+      "description": "அலவன் என்பது நண்டைக் குறிக்கும் சங்க இலக்கியச் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_123",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:35.113964+00:00"
+  },
+  "yazhi_urai": "முன்னாடி நண்டைக் விரும்பிச் சாப்பிட்டு, அதோட கால்களை முறிச்ச பாவக் கணக்கு தீர்க்க வர்றப்போ, கை தீ மாதிரி எரியும். விரலெல்லாம் அழுகிப் போய் கொடூரமான தொழுநோய் வந்து சேரும். நாம செஞ்ச தீவினையோட பலன் கரெக்டா நம்மைக் தேடி வந்து அடைஞ்சிரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:35.113964+00:00"
+  },
+  "transliteration": "akkēpōl aṅkai yŏliya viralalukit\ntukkath thŏḷunŏy eḷupavē - akkāl\nalavanaik kāthaliththuk kānmuriththuth thinṟa\npaḷavinai vanthathainthak kāl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:35.113964+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் சொல்லுக்கும் இரண்டாம் சீருக்கும் அல்லது அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:35.113964+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:35.113964+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:35.113964+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தெரியத் தெரியும் தெரிவிலார் கண்ணும்\nபிரியப் பெரும்படர் நோய்செய்யும் - பெரிய\nஉலவா இருங்கழிச் சேர்ப்பயார் மாட்டும்\nகலவாமை கோடி யுறும்.",
-  "urai": null,
+  "urai": "பகுத்தறியும் அறிவு இல்லாதவர்களுடன் நட்பு கொண்டாலும், பின்பு அவர்களிடமிருந்து பிரிய நேரிடும்போது அது பெரிய துயரத்தைத் தரும். பெரிய கடலலைகள் மோதும் கழி முகத்தைக் கொண்ட தலைவனே! அத்தகைய அறியாமை உடையவர்களுடன் பழகுவதை விட, எவரோடும் பழகாமல் இருப்பது கோடிக்கணக்கில் நன்மையைத் தரும். அறிவில்லாதவரோடு கொள்ளும் நட்பு துன்பத்தையே விளைவிக்கும் என்பதால், யாரிடமும் நட்பு கொள்ளாமல் இருப்பதே சிறந்தது.",
   "english": "Friendship brings pangs of severance. Severance from even those who have no under standing [lit. no understanding that understands (so as) to understand] causes great and spreading sorrow. — Lord of the shore of the great, unfailing, swelling bay !—To be intimate with none is ten million times the best.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தெரியத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தெரிதல் என்பதன் திரிபு",
+          "gloss": "நன்றாக அறிய"
         },
         {
           "form": "தெரியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெரி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தெரிதல் வினைப்பகுதி",
+          "gloss": "அறிகின்ற"
         },
         {
           "form": "தெரிவிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெரிவு",
+          "urichol": "பெயர்",
+          "etymology": "தெரிவு இல்லார்",
+          "gloss": "அறிவு இல்லாதவர்"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடப் பொருள் குறிக்கும் உருபு",
+          "gloss": "இடத்தும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பிரியப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பிரிதல் அடிச்சொல்",
+          "gloss": "பிரிந்தால்"
         },
         {
           "form": "பெரும்படர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படர்",
+          "urichol": "பெயர்",
+          "etymology": "பெரிய + படர்",
+          "gloss": "பெரிய துன்பம்"
         },
         {
           "form": "நோய்செய்யும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நோய் + செய்",
+          "gloss": "துன்பத்தை விளைவிக்கும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பெரிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிது",
+          "urichol": "பெயரடை",
+          "etymology": "பெரிய அடிச்சொல்",
+          "gloss": "அகன்ற"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உலவா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலவு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உலவா எதிர்மறைப் பெயரெச்சம்",
+          "gloss": "வ வற்றாத / குறையாத"
         },
         {
           "form": "இருங்கழிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "பெயர்",
+          "etymology": "இருமை + கழி",
+          "gloss": "பெரிய உப்பங்கழி"
         },
         {
           "form": "சேர்ப்பயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்ப்பன்",
+          "urichol": "பெயர்",
+          "etymology": "சேர்ப்பன் + ஐயர்",
+          "gloss": "கடற்கரைத் தலைவனே"
         },
         {
           "form": "மாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாட்டு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஏழாம் வேற்றுமை உருபு",
+          "gloss": "இடத்தும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கலவாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கலவாமை எதிர்மறை",
+          "gloss": "பழகாமல் இருப்பது"
         },
         {
           "form": "கோடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோடி",
+          "urichol": "எண் பெயர்",
+          "etymology": "கோடி என்ற எண்",
+          "gloss": "கோடி மடங்கு"
         },
         {
           "form": "யுறும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "உறுதல் பகுதி",
+          "gloss": "நன்மை தரும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பெரியாரைப் பிழையாமை",
+      "category": "பண்பாடு",
+      "description": "அறிவில்லாதவர்களுடன் கொள்ளும் நட்பு இறுதியில் துன்பத்தையே தரும் என்பதால், அவர்களிடம் பழகுவதைத் தவிர்க்க வேண்டும் என்ற நெறி கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_168",
+      "references": []
+    },
+    {
+      "title": "கழிச் சேர்ப்பன்",
+      "category": "பண்பாடு",
+      "description": "உலவா இருங்கழிச் சேர்ப்பன் என்பது நெய்தல் நிலத் தலைவனைக் குறிக்கும் விளிச் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_168",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.519930+00:00"
+  },
+  "yazhi_urai": "அறிவு இல்லாதவர்களிடம் பழகினால், பிற்காலத்தில் பிரிந்து போகும் போது பெரிய கஷ்டம் வரும். அதனால், யார் கூடவுமே பழகாமல் தனியாக இருப்பதே கோடி நன்மைகளைத் தரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.519930+00:00"
+  },
+  "transliteration": "teriyat teriyum terivilār kaṇṇum\npiriyap perumpaṭar nōyseyyum - periya\nulavā iruṅkaḷic cērppayār māṭṭum\nkalavāmai kōṭi yuṟum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.519930+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாவாகும். முதல் மற்றும் இரண்டாம் சீர்களில் எதுகை மற்றும் மோனை நயங்கள் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.519930+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.519930+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.519930+00:00"
+  }
 }

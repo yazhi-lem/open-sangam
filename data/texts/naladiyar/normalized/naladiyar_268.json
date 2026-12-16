@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வலவைக ளல்லாதார் காலாறு சென்று\nகலவைகள் உண்டு கழிப்பர் - வலவைகள்\nகாலாறும் செல்லார் கருனையால் துய்ப்பவே\nமேலாறு பாய விருந்து.",
-  "urai": null,
+  "urai": "நாணமற்றவர்களாக இல்லாத நல்லவர்கள், கால்களால் நடந்து சென்று கிடைக்கும் எளிய உணவை உண்டு தமது காலத்தைக் கழிப்பார்கள். ஆனால், நாணமில்லாத கீழ்மக்கள் எவ்விடத்திற்கும் காலால் செல்லாமல், வீட்டில் சுவையான உணவைச் சமைத்து, மேல் வியர்வை பாயும் வகையில் இன்பமாக விருந்துண்டு வாழ்வர்.",
   "english": "The self-dying and the self-indulgent. Men who are not void of shame will travel forth on foot, and feed on scraps, —so pass their days ; the shameless ones make no journeys on foot, but feed on dainties at home, perspiring over the feast.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வலவைக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வலவை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வலவை என்பது",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "ளல்லாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலார்/அல்லாதார்",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "அல் + அதார்",
+          "gloss": "இல்லாதவர்கள்"
         },
         {
           "form": "காலாறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால் + ஆறு",
+          "urichol": "பெயர்தொகை",
+          "etymology": "காலாகிய வழி",
+          "gloss": "காலால் செல்லும் வழி"
         },
         {
           "form": "சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்/செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செல் + து",
+          "gloss": "நடந்து சென்று"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கலவைகள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலவை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கலவை",
+          "gloss": "க கலந்த எளிய உணவு"
         },
         {
           "form": "உண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உண் + து",
+          "gloss": "சாப்பிட்டு"
         },
         {
           "form": "கழிப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "வினைமுற்று",
+          "etymology": "கழி + ப்பர்",
+          "gloss": "காலத்தைக் கழிப்பார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வலவைகள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வலவை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வலவை",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "காலாறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால் + உம்",
+          "urichol": "இடைச்சொல் சேர்ந்த பெயர்",
+          "etymology": "காலும்",
+          "gloss": "கால்களால்கூட"
         },
         {
           "form": "செல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "செல் + ஆர்",
+          "gloss": "போக மாட்டார்கள்"
         },
         {
           "form": "கருனையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கருனை",
+          "gloss": "சுவையான சமையல் உணவு"
         },
         {
           "form": "துய்ப்பவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துய்ப்பது + ஏ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "துய்த்து + ஏ",
+          "gloss": "அனுபவிப்பார்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மேலாறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல் + ஆறு",
+          "urichol": "பெயர்தொகை",
+          "etymology": "மேலான வழி",
+          "gloss": "உடலின் மேல் பகுதி"
         },
         {
           "form": "பாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பாய் + அ",
+          "gloss": "வியர்வை பெருக்கெடுத்து ஓட"
         },
         {
           "form": "விருந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விருந்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விருந்து",
+          "gloss": "சுவையான உணவு விருந்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நன்றியில் செல்வம்",
+      "category": "பண்பாடு",
+      "description": "மானமில்லாதவர்கள் அடையும் இன்பமான செல்வமும் வாழ்க்கையும் நிலையில்லாதது என்பதை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_268",
+      "references": []
+    },
+    {
+      "title": "உணவு முறை",
+      "category": "வரலாறு",
+      "description": "காலால் நடந்து சென்று பிச்சை எடுத்தோ அல்லது எளிய முறையிலோ உணவுண்டு வாழ்ந்த முற்கால மக்களின் வாழ்க்கை முறை இங்குச் சுட்டப்படுகிறது.",
+      "sourceVerse": "naladiyar_268",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:08.762645+00:00"
+  },
+  "yazhi_urai": "மானமுள்ள நல்லவர்கள் நடந்துகொண்டே போய், கிடைக்கும் கொஞ்ச நஞ்ச உணவைச் சாப்பிட்டுக் காலம் கழிப்பார்கள். ஆனால், மானமற்றவர்களோ எங்கும் நடக்காமல், வீட்டிலேயே பலவிதமான சுவையான உணவுகளை வியர்க்க வியர்க்க உண்பார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:08.762645+00:00"
+  },
+  "transliteration": "valavaika ḷallātār kālāṟu ceṉṟu\nkalavaikaḷ uṇṭu kaḷippar - valavaikaḷ\nkālāṟum cellār karunaiyāl tuyppavē\nmēlāṟu pāya viruntu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:08.762645+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. எதுகை, மோனை நயங்கள் வெண்பாவிற்கான விதிகளின்படி சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:08.762645+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:08.762645+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:08.762645+00:00"
+  }
 }

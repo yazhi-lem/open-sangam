@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நேர்த்து நிகரல்லார் நீரல்ல சொல்லியக்கால்\nவேர்த்து வெகுளார் விழுமியோர் - ஓர்த்ததனை\nஉள்ளத்தான் உள்ளி உரைத்துராய் ஊர்கேட்பத்\nதுள்ளித்தூண் முட்டுமாம் கீழ்.",
-  "urai": null,
+  "urai": "தம்மைவிடத் தகுதியால் குறைந்தவர்கள் தகுதியற்ற சொற்களைக் கூறும்போது, பெரியவர்கள் சினந்து கோபமடைய மாட்டார்கள். ஆனால், கீழானவர்களோ அத்தகையச் சொற்களைத் தமது மனத்தில் நினைத்து, சினந்து, ஊரே கேட்கும்படித் துள்ளித் தூண்களில் முட்டிக்கொள்வர். இதுவே பெரியவர்களுக்கும் கீழானவர்களுக்கும் உள்ள வேறுபாடாகும். சினம் கொள்ளாமை என்னும் பண்பு பெரியோர்க்கு அழகு என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The good man's meekness. The low man's ungoverned fury. When men who are beneath them confront them, and speak unseemly words, the excellent wax not hot with anger. The base man will brood over it, chafe and rave for all the town to hear, and leap, and dash his head against a post.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நேர்த்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நேர் + த்து",
+          "gloss": "ஒப்பிட்டு / நேராக"
         },
         {
           "form": "நிகரல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிகர்",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "நிகர் + அல்லார்",
+          "gloss": "நமக்குச் சமம் அல்லாதவர்"
         },
         {
           "form": "நீரல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நீர் + அல்ல",
+          "gloss": "தகுதியற்றவை / முறையற்றவை"
         },
         {
           "form": "சொல்லியக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "காரண வினையெச்சம்",
+          "etymology": "சொல் + த் + அன் + கால்",
+          "gloss": "கூறியதால் / சொன்னால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வேர்த்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வேர் + த்து",
+          "gloss": "சினந்து / கோபமுற்று"
         },
         {
           "form": "வெகுளார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெகுளு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "வெகுளு + ஆர்",
+          "gloss": "கோபப்பட மாட்டார்கள்"
         },
         {
           "form": "விழுமியோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழுமியம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விழுமியம் + ஓர்",
+          "gloss": "பெரியோர் / சான்றோர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஓர்த்ததனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓர்",
+          "urichol": "செயப்படுபொருள்",
+          "etymology": "ஓர் + தது + அனை",
+          "gloss": "நினைத்த அந்தச் சொல்லை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உள்ளத்தான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "ஏழாம் வேற்றுமைச் சொல்",
+          "etymology": "உள் + அத்து + ஆன்",
+          "gloss": "மனத்தில்"
         },
         {
           "form": "உள்ளி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உள் + இ",
+          "gloss": "நினைத்து"
         },
         {
           "form": "உரைத்துராய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உரை + த் + து + ராய்",
+          "gloss": "பேசிப் புலம்பி"
         },
         {
           "form": "ஊர்கேட்பத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஊர் + கேள் + த் + த్",
+          "gloss": "ஊரே கேட்கும்படி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "துள்ளித்தூண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துள் / தூண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துள் + இ + த் + தூண்",
+          "gloss": "துடித்துத் தூணில்"
         },
         {
           "form": "முட்டுமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முட்டு",
+          "urichol": "வினைமுற்று",
+          "etymology": "முட்டு + உమ్ + ஆம்",
+          "gloss": "மோதுவார்கள்"
         },
         {
           "form": "கீழ்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழ்",
+          "gloss": "கீழானவர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "விழுமியோர்",
+      "category": "பண்பாடு",
+      "description": "தமது தகுதிக்குக் குறைந்தவர்கள் தவறாகப் பேசினாலும், சினம் கொள்ளாமல் பொறுமை காப்பவரே விழுமியோர் (பெரியோர்) எனப்படுவர்.",
+      "sourceVerse": "naladiyar_064",
+      "references": []
+    },
+    {
+      "title": "கீழ் மக்கள் செயல்",
+      "category": "பண்பாடு",
+      "description": "சின்னச் சின்ன அவமானங்களுக்கும் தாங்கிக்கொள்ளாமல், ஊரறியக் கத்திக் கோபத்தை வெளிப்படுத்தும் கீழானவர்களின் அறியாமை இதில் சுட்டப்படுகிறது.",
+      "sourceVerse": "naladiyar_064",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:50.221962+00:00"
+  },
+  "yazhi_urai": "தமக்கு ஈடு அல்லாதவர்கள் தகாத வார்த்தைகளைச் சொன்னால், நல்லவர்கள் கோபப்பட மாட்டார்கள். ஆனால், கெட்டவர்களோ அதை மனத்தில் நினைத்து, ஊர் கேட்கும்படி கத்தி, கோபத்தால் துள்ளித் தூண்களில் முட்டிக்கொள்வார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:50.221962+00:00"
+  },
+  "transliteration": "nērtthu nikarallār nīralla solliyakrāl\nvērttu vequlār vilumiyōr - ōrttatanaை\nullattān ulli uraitturāy ūr kēțpat\ntullit tūṇ muțtumām kīḻ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:50.221962+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவருதல் மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருதல் எதுகை எனப்படும். பாடலில் மோனை, எதுகை மற்றும் இயைபு நயங்கள் செம்மையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:50.221962+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:50.221962+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:50.221962+00:00"
+  }
 }

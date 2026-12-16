@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நாள்வாய்ப் பெறினும்தந் நள்ளாதா ரில்லத்து\nவேளாண்மை வெங்கருனை வேம்பாகும் - கேளாய்,\nஅபராணப் போழ்தின் அடகிடுவ ரேனும்\nதமராயார் மாட்டே இனிது.",
-  "urai": null,
+  "urai": "பகலில் பகைவர்களின் வீட்டில் காலையில் அறுசுவை உணவைப் பெற்றாலும் அது வேப்பம்போலக் கசக்கும். ஆனால், மாலையில் உற்ற உறவினர்களின் வீட்டில் கீரையை மட்டுமே உண்ண நேர்ந்தாலும் அதுவே மிகவும் இனிமையானதாகும். பகைவரின் விருந்தோம்பல் எவ்வளவு சிறப்புடையதாக இருந்தாலும் வெறுப்பைத் தரும்; உறவினரின் எளிய உணவு கூட அன்பினால் இனிக்கும். சுற்றத்தாரோடு கூடி உண்பதே வாழ்க்கையின் உண்மையான மகிழ்ச்சியாகும்.",
   "english": "Any food with foes bitter, with friends sweet. Most bitter (Margosa) is the bounteous meal of dainty food at early dawn in house of those who love us not. Hear thou! though not till evening given, the mess of herbs when eaten with our own is sweet.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நாள்வாய்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்வாய்",
+          "urichol": "பெயரடை / காலப்பெயர்",
+          "etymology": "நாள் + வாய் (காலை நேரம்)",
+          "gloss": "காலை வேளையில்"
         },
         {
           "form": "பெறினும்தந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையெச்சம் + உம் + தன் (ஐயப்பாடு)",
+          "etymology": "பெறினும் + தன்",
+          "gloss": "பெற்றாலும் தன்"
         },
         {
           "form": "நள்ளாதா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நள்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "நள் - அன்பு செய்",
+          "gloss": "அன்பில்லாதவர்"
         },
         {
           "form": "ரில்லத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இல் + அது",
+          "gloss": "வீட்டில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வேளாண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேளாண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வேள் + ஆண்மை",
+          "gloss": "விருந்து / உதவி"
         },
         {
           "form": "வெங்கருனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெங்கருனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வெம்மை + கருனை (சிறந்த உணவு / ஐயப்பாடு)",
+          "gloss": "சுவையான உணவு"
         },
         {
           "form": "வேம்பாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வேம்பு + ஆகும்",
+          "gloss": "வேப்பம்போலக் கசக்கும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கேளாய்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "கேள் + ஆய்",
+          "gloss": "கேட்பாயாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அபராணப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அபராணம்",
+          "urichol": "வடமொழிப் பெயர்ச்சொல்",
+          "etymology": "அபராணம் + ப்",
+          "gloss": "மாலை நேரத்தில்"
         },
         {
           "form": "போழ்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "ஐந்தாம் வேற்றுமைப் பொருள்",
+          "etymology": "பொழுது என்பதன் திரிபு",
+          "gloss": "பொழுதில்"
         },
         {
           "form": "அடகிடுவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அடகு + இடு",
+          "gloss": "கறிசமைத்து இடும்"
         },
         {
           "form": "ரேனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஏனும்",
+          "gloss": "ஆனாலும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தமராயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம் + ஆர் + ஆய் + ஆர்",
+          "gloss": "உறவினர்கள்"
         },
         {
           "form": "மாட்டே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாட்டு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "மாட்டு + ஏ",
+          "gloss": "இடத்தில்"
         },
         {
           "form": "இனிது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிமை",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "இனிது",
+          "gloss": "இனிமையானது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சுற்றந்தழால்",
+      "category": "பண்பாடு",
+      "description": "உறவினர்களுடன் கூடி வாழ்வதும், அவர்களுடன் விருந்தோம்பலைப் பகிர்வதும் சங்க காலத் தமிழர்களின் உயர்ந்த பண்பாடாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_207",
+      "references": []
+    },
+    {
+      "title": "வேளாண்மை",
+      "category": "சொல்",
+      "description": "இப்பாடலில் 'வேளாண்மை' என்பது வேளாண் தொழிலைக் குறிக்காமல், பிறருக்குச் செய்யும் 'உதவி' அல்லது 'வ விருந்தோம்பல்' என்ற பொருளில் வந்துள்ளது.",
+      "sourceVerse": "naladiyar_207",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:22.902914+00:00"
+  },
+  "yazhi_urai": "பகைவன் வீட்ல காலைல நல்ல விருந்து சாப்பிட்டாலும் அது வேம்பு மாதிரி கசக்கும். ஆனா, நம்ம சொந்தக்காரங்க வீட்ல சாயங்காலம் கீரை சோறு கிடைச்சாலும் அது ரொம்ப இனிமையா இருக்கும். உறவினர்களோட சேர்ந்து சாப்பிடுறதுதான் எப்பவுமே சந்தோஷம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:22.902914+00:00"
+  },
+  "transliteration": "nāḷvāyp peṟinuntan naḷḷātā rillattu\nvēḷāṇmai veṅkarunai vēmbākum - kēḷāy,\naparāṇap pōḻtin aṭaṟiṭuva rēṉum\ntamarāyār māṭṭē iṉitu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:22.902914+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் எதுகையும், முதலடி முதல் சீரும் இரண்டாம் அடி முதல் சீரும் ஒத்து வரும் மோனையும் அழகாக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:22.902914+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:22.902914+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:56.355615+00:00"
+  }
 }

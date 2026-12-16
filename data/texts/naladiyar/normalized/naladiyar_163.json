@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அவமதிப்பும் ஆன்ற மதிப்பும் இரண்டும்\nமிகைமக்க ளான்மதிக்கற் பால - நயமுணராக்\nகையறியா மாக்கள் இழிப்பும் எடுத்தேத்தும்\nவையார் வடித்தநூ லார்.",
-  "urai": null,
+  "urai": "ஒருவரை இகழ்ந்து பேசுவதும், மிகுந்த மரியாதை செய்வதும் ஆகிய இரண்டும் அறிவுள்ள பெரியோர்களின் மதிப்பிட்டைக் கொண்டே கணக்கிடப்பட வேண்டும். நீதி நெறிகளை உணராதவர்களும், என்ன செய்ய வேண்டும் என்று அறியாத மக்களுமான முட்டாள்களின் இகழ்ச்சியையும், அளவுக்கு மீறி புகழும் புகழ்ச்சியையும், மெய்யறிவை ஆராய்ந்து அறிந்த நூலோர் பொருட்படுத்தி மதிக்க மாட்டார்கள். எனவே, அறிவில்லாதவர்களின் புகழ்ச்சியோ இகழ்ச்சியோ ஒருவருக்குப் பெருமையோ சிறுமையோ தராது.",
   "english": "Praise and dispraise of noble persons only of importance. Both disesteem and thorough esteem are in the class of things that depend on the estimation of the great. Those who have a discriminating knowledge of true science, lay no stress on either the abuse or the fulsome praise of man who comprehend not moral principles, and know not the rules of propriety.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அவமதிப்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவமதிப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அவ (இழிவு) + மதிப்பு",
+          "gloss": "இகழ்ந்து பேசுதலும்"
         },
         {
           "form": "ஆன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு / ஆன்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிறைந்த என்னும் பொருள் தரும் வேர்",
+          "gloss": "நிறைந்த"
         },
         {
           "form": "மதிப்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதிப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மதி என்னும் சொல்லிலிருந்து பிறந்தது",
+          "gloss": "மரியாதையும்"
         },
         {
           "form": "இரண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரண்டு",
+          "urichol": "எண்ணுப் பெயர்",
+          "etymology": "இரு என்னும் அடிச்சொல்",
+          "gloss": "ஆகிய இரண்டும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மிகைமக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மிகைமக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மிகை + மக்கள்",
+          "gloss": "சிறந்த மக்களுடைய"
         },
         {
           "form": "ளான்மதிக்கற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மான்மதி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மதிக்கற்பால என்பதன் சந்தி",
+          "gloss": "மதித்தற்குரிய"
         },
         {
           "form": "பால",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால்",
+          "urichol": "பகுப்புப் பெயர்",
+          "etymology": "பகுதி அல்லது தன்மை உடையது",
+          "gloss": "உரியதாகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நயமுணராக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நயம் உணரா",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "நயம் + உணரா",
+          "gloss": "அறநெறி உணராத"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கையறியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை அறி",
+          "urichol": "எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "கை (செயல்) + அறியா",
+          "gloss": "செய்யும் முறை அறியாத"
         },
         {
           "form": "மாக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்களல்லாத விலங்கு போன்றவர்",
+          "gloss": "அறிவற்ற மனிதர்கள்"
         },
         {
           "form": "இழிப்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழிப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இழி என்னும் வேர்ச்சொல்",
+          "gloss": "இகழ்ந்து பேசுவதையும்"
         },
         {
           "form": "எடுத்தேத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எடுத்து ஏத்து",
+          "urichol": "வினையெச்சம்/பெயரெச்சம்",
+          "etymology": "எடுத்து + ஏத்தும்",
+          "gloss": "உயர்த்திப் புகழும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "மதித்தல் என்னும் பொருளில் வையா",
+          "gloss": "மதிக்க மாட்டார்கள்"
         },
         {
           "form": "வடித்தநூ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வடித்த நூல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வடித்த + நூல்",
+          "gloss": "ஆராய்ந்து தெளிந்த நூல்களைக்"
         },
         {
           "form": "லார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூலார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நூல் + ஆர் (விகுதி)",
+          "gloss": "கற்றறிந்த சான்றோர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வடித்த நூல்",
+      "category": "பண்பாடு",
+      "description": "ஆராய்ந்து தெளிந்த மெய்யியல் நூல்களைக் கற்ற சான்றோர்களை இப்பாடல் 'வடித்த நூலார்' என்று குறிப்பிடுகிறது.",
+      "sourceVerse": "naladiyar_163",
+      "references": []
+    },
+    {
+      "title": "நயம் உணரா மாக்கள்",
+      "category": "பண்பாடு",
+      "description": "வாழ்வியல் அறங்களையும் நயங்களையும் உணராத அறிவிலிகளை 'கை அறியா மாக்கள்' எனச் சங்க இலக்கிய மரபு கூறுகிறது.",
+      "sourceVerse": "naladiyar_163",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:43.957336+00:00"
+  },
+  "yazhi_urai": "ஒருவரைத் திட்டுவதும் பாராட்டுவதும் பெரியோர்களின் மதிப்பீட்டைப் பொறுத்தே மதிப்புடையதாகும். நீதி அறியாத முட்டாள்களின் இகழ்ச்சியையும் பாராட்டுரைகளையும் அறிவுடைய சான்றோர்கள் ஒருபோதும் மதிக்க மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:43.957336+00:00"
+  },
+  "transliteration": "avamatippum āṉṟa matippum iraṇṭum\nmikaimakka ḷāṉmatikkaṟ pāla - nayamuṇarāk\nkaiyaṟiyā mākkaḷ iḻippum eṭuththettum\nvaiyār vaṭittanū lār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:43.957336+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயம் மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயம் இதில் சிறப்பாக வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:43.957336+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:43.957336+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:43.957336+00:00"
+  }
 }

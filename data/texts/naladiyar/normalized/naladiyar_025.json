@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கணம்கொண்டு சுற்றத்தார் கல்லென் றலறப்\nபிணம்கொண்டு காட்டுய்ப்பார்க் கண்டும் - மணம் கொண்டீண்டு\nஉண்டுண்டுண் டென்னும் உணர்வினால் சாற்றுமே\nடொண்டொண்டொ டென்னும் பறை.",
-  "urai": null,
+  "urai": "சுற்றத்தார்கள் கூட்டம் கூடி ஆரவாரித்து அழ, பிணத்தைச் சுடுகாட்டிற்கு எடுத்துச் செல்வதைக் நேரில் பார்த்தும் கூட, இல்லற வாழ்க்கையில் இன்பம் நிலையானது என்று பிடிவாதமாக நம்புகின்ற மனிதர்களுக்கு, இறுதி ஊர்வலத்தில் ஒலிக்கப்படும் பறையானது 'டொண் டொண்' என்று ஒலித்து அவர்களின் அறியாமையை இடித்துரைக்கும்.",
   "english": "Death pours contempt on human joys. To him, who, although he sees them bear the corpse  to the burning ground, while friends in troops loudly lament, boldly asserts that wedded life is bliss on earth, the funeral drum speaks out, and mocks his vain utterance.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கணம்கொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கணம்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கணம் + கொண்டு",
+          "gloss": "கூட்டமாகக் கொண்டு"
         },
         {
           "form": "சுற்றத்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சுற்றம் + அதார் (அள் விகுதி)",
+          "gloss": "உறவினர்கள்"
         },
         {
           "form": "கல்லென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "ஒலிக்குறிப்புச் சொல்",
+          "gloss": "ஆரவார ஒலியுடன்"
         },
         {
           "form": "றலறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அலறு + அ",
+          "gloss": "அலறி அழ"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பிணம்கொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிணம்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பிணம் + கொண்டு",
+          "gloss": "உடலைத் தூக்கிக் கொண்டு"
         },
         {
           "form": "காட்டுய்ப்பார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காடு + உய் + பார்",
+          "urichol": "வினையாலணையும் பெயர் (புறம்/இடம் குறித்தது)",
+          "etymology": "காட்டை நோக்கிச் செலுத்துவோர்",
+          "gloss": "சுடுகாட்டிற்குப் பிணத்தை எடுத்துச் செல்வோருக்கு"
         },
         {
           "form": "கண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "காண் + உம்",
+          "gloss": "பார்த்தும்"
         },
         {
           "form": "-",
@@ -85,17 +85,17 @@
         },
         {
           "form": "மணம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம் / திருமணம்",
+          "gloss": "இல்லற வாழ்க்கை"
         },
         {
           "form": "கொண்டீண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள் + ஈண்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொண்டு + ஈண்டு",
+          "gloss": "கொண்டு இங்கு"
         }
       ]
     },
@@ -105,31 +105,31 @@
       "words": [
         {
           "form": "உண்டுண்டுண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு",
+          "urichol": "பயில்கை",
+          "etymology": "உண்டு (இருக்கிறது) என்னும் சொல் அடுக்கு",
+          "gloss": "உண்டுண்டு என்று"
         },
         {
           "form": "டென்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்று + உம்",
+          "gloss": "என்று சொல்லும்"
         },
         {
           "form": "உணர்வினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்",
+          "urichol": "பெயரெச்ச விகுதி / ஐயப்பாடு",
+          "etymology": "உணர் என்னும் பகுதியிலிருந்து பிறந்த சொல்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "சாற்றுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாற்று",
+          "urichol": "வினைமுற்று",
+          "etymology": "சாற்று + ஏ",
+          "gloss": "உரைக்கும்"
         }
       ]
     },
@@ -139,30 +139,90 @@
       "words": [
         {
           "form": "டொண்டொண்டொ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "டொண்",
+          "urichol": "ஒலிக்குறிப்பு",
+          "etymology": "பறை ஒலி",
+          "gloss": "டொண் டொண் என்னும்"
         },
         {
           "form": "டென்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்று + உம்",
+          "gloss": "என்று ஒலிக்கின்ற"
         },
         {
           "form": "பறை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பறை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பறை (இசைக்க கருவி)",
+          "gloss": "சாவுப் பறை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "யாக்கை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "மனித உடலும் இல்லற இன்பமும் நிலையற்றது என்பதையும், இறப்பு என்பது அனைவர்க்கும் உறுதி என்பதையும் சுடுகாட்டுப் பறையின் ஓசை நினைவூட்டுவதாகக் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_025",
+      "references": []
+    },
+    {
+      "title": "இறுதிச் சடங்கு",
+      "category": "பண்பாடு",
+      "description": "சுற்றத்தார் ஒன்றுகூடி அழுது புலம்பிக்கொண்டு பிணத்தைச் சுடுகாட்டிற்கு எடுத்துச் செல்லும் வழக்கம் சங்க காலம் தொட்டே தமிழ்ச் சமூகத்தில் இருந்து வந்துள்ளது.",
+      "sourceVerse": "naladiyar_025",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:43.688988+00:00"
+  },
+  "yazhi_urai": "செத்தவங்களை அழுதுகிட்டே சுடுகாட்டுக்குத் தூக்கிட்டுப் போறதைப் பார்த்தும், கல்யாணம் பண்ணி வாழற வாழ்க்கைதான் பெருசுன்னு நெனைக்கிறவங்களுக்கு, சாவுப்பறை 'டொண் டொண்'ன்னு அடிச்சு உண்மையை ஞாபகப்படுத்தும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:43.688988+00:00"
+  },
+  "transliteration": "kaṇamkoṇṭu சுற்றத்தார் kallen ṟalaṟap\npiṇamkoṇṭu kāṭṭuyppārk kaṇṭum - maṇaṃ koṇṭīṇṭu\nuṇṭuṇṭuṇ ṭenṉum uṇarvināl sāṟṟumē\nṭoṇṭoṇṭo ṭenṉum paṟai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:43.688988+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ள மரபுப்பாடலாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:43.688988+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:43.688988+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:47.212764+00:00"
+  }
 }

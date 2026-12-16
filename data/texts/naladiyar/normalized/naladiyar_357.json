@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஒருநன்றி செய்தவர்க் கொன்றி யெழுந்த\nபிழைநூறும் சான்றோர் பொறுப்பர் - கயவர்க்கு\nஎழுநூறு நன்றிசெய் தொன்றுதீ தாயின்\nஎழுநூறும் தீதாய் விடும்.",
-  "urai": null,
+  "urai": "சான்றோர் என்பவர்கள் தமக்கு ஒரு நன்மை செய்தவர்க்குப் பதிலாக, தன்னிச்சையாகப் பின்னர் எழும் நூறு பிழைகளையும் பொறுத்துக் கொள்வர். ஆனால், கயவர்க்கு எழுநூறு நன்மைகளைச் செய்தாலும், ஒரே ஒரு தீமை மட்டும் நேர்ந்தால், அந்த எழுநூறு நன்மைகளையும் தீமையானதாகவே கருதி மறந்துவிடுவர். இதுவே சான்றோருக்கும் கயவருக்கும் உள்ள இயல்பு வேறுபாடாகும்.",
   "english": "The good are grateful; the base ungrateful and malignant. The good attach themselves to those that have done them one act of kindness, and forgive a hundred wrongs that arise. The base receive seven hundred benefits, but one wrong will turn them all to evil.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஒருநன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று + நன்றி",
+          "urichol": "பெயரடை / தொகைச்சொல்",
+          "etymology": "ஒன்று என்னும் எண்ணும் பெயரும் நன்றியும் சேர்ந்தது",
+          "gloss": "ஒரு உதவி"
         },
         {
           "form": "செய்தவர்க்",
-          "root": null,
-          "urichol": null,
+          "root": "செய்",
+          "urichol": "வினையாலணையும் பெயர் (நான்காம் வேற்றுமை உருபு ஏற்றது)",
           "etymology": null,
-          "gloss": null
+          "gloss": "உதவி செய்தவர்களுக்கு"
         },
         {
           "form": "கொன்றி",
-          "root": null,
-          "urichol": null,
+          "root": "கொல்",
+          "urichol": "வினையெச்சம் (கெடுதல் என்னும் பொருளில்)",
           "etymology": null,
-          "gloss": null
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "யெழுந்த",
-          "root": null,
-          "urichol": null,
+          "root": "எழு",
+          "urichol": "பெயரெச்சம்",
           "etymology": null,
-          "gloss": null
+          "gloss": "உண்டான"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பிழைநூறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிழை + நூறு",
+          "urichol": "பெயர்தொகை",
+          "etymology": "பிழை என்னும் சொல்லும் நூறும் சேர்ந்தது",
+          "gloss": "நூறு பிழைகளையும்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஓர் (நற்குணங்கள் நிறைந்தவர்கள்)",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "பொறுப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "பொறு + அர்",
+          "gloss": "பொத்துக்கொள்வர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கயவர்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கயமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கயவர் + கு",
+          "gloss": "தீயவர்களுக்கு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "எழுநூறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழுநூறு",
+          "urichol": "எண்ணுப்பெயர்",
+          "etymology": "ஏழு + நூறு",
+          "gloss": "எழுநூறு"
         },
         {
           "form": "நன்றிசெய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்றி + செய்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "நன்மை செய்தல்",
+          "gloss": "உதவி செய்த"
         },
         {
           "form": "தொன்றுதீ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று + தீ",
+          "urichol": "பெயரடை",
+          "etymology": "ஒன்று + தீமை",
+          "gloss": "ஒரே ஒரு தீமை"
         },
         {
           "form": "தாயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "Conditional (நிபந்தனை)",
+          "etymology": "ஆயின் என்னும் இடைச்சொல்",
+          "gloss": "ஆனால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "எழுநூறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழுநூறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எழுநூறு + உம்",
+          "gloss": "செய்த எழுநூறு உதவியும்"
         },
         {
           "form": "தீதாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீது",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தீது + ஆய்",
+          "gloss": "தீமையாக"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "துணைவினை",
+          "etymology": "விடு + உம்",
+          "gloss": "மாறிவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றோர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "உதவி செய்தவர்கள் செய்யும் பிழைகளைப் பொறுத்துக் கொள்வதே உயர்ந்தோரின் பண்பாகக் சங்க இலக்கியங்களும் நீதிநூல்களும் பேசுகின்றன.",
+      "sourceVerse": "naladiyar_357",
+      "references": []
+    },
+    {
+      "title": "கயவர் குணம்",
+      "category": "பண்பாடு",
+      "description": "நன்றி மறத்தல் மற்றும் சிறிதும் ஈவு இரக்கம் இன்றி நடந்துகொள்ளுதல் கயவர்களின் இயல்பாக நாலடியார் குறிப்பிடுகிறது.",
+      "sourceVerse": "naladiyar_357",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:57.919576+00:00"
+  },
+  "yazhi_urai": "நல்லவங்க நமக்கு ஒரு உதவி செஞ்சா போதும், அவங்க பண்ற நூறு தப்புக்களையும் மன்னிச்சு விட்டுடுவாங்க. ஆனா, கெட்டவங்களுக்கு நாம எத்தனையோ நல்ல காரியங்கள் செஞ்சாலும், ஒரே ஒரு சின்ன தப்பு பண்ணிட்டா போதும், செஞ்ச எல்லா நன்மையையும் மறந்து நம்மைக் கேவலமா நினைப்பாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:57.919576+00:00"
+  },
+  "transliteration": "orunaṁṟi ceytavarkk' oṉṟi yeḻunta\npiḻainūṟum cāṉṟōr poṟuppar - kayavarkku\neḻunūṟu naṁṟicey toṉṟutī tāyiṉ\neḻunūṟum tītāy viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:57.919576+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட அமைந்துள்ள மரபுப்பாடலாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:57.919576+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:57.919576+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:43.870778+00:00"
+  }
 }

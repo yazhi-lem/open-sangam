@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடுக்கி யொருவன் கடுங்குறளைப் பேசி\nமயக்கி விடினும் மனப்பிரிப் பொன்றின்றித்\nதுளக்க மிலாதவர் தூய மனத்தார்\nவிளக்கினுள் ஒண்சுடரே போன்று.",
-  "urai": null,
+  "urai": "ஒருவன் வஞ்சகமாகப் பல தீய சொற்களைப் பேசி மனதைக் குழப்ப முயன்றாலும், சிறிதளவுகூட மனம் வேறுபடாமல் அமைதியாகக் கலங்காமல் இருப்பவரே தூய மனம the உடைய பெரியவர்கள் ஆவர். அவர்கள் காற்றால் அசையாத, விளக்கினுள் எரியும் ஒளிமயமான சுடரைப் போன்றவர்கள் ஆவர். தீய சொற்களையும் ஏமாற்றுதல்களையும் தாண்டித் தங்கள் உள்ளத்தின் உறுதியை எக்காரணம் கொண்டும் இழக்காதவர்கள் உயர்ந்தவர்கள் என்று இப்பாடல் விளக்குகிறது.",
   "english": "The great men is unmoved amid insults. These are the pure in heart who, though any vex, and with use of slanderous words would fain perplex them, with calm unruffled mind abide unwavering, like the bright flame within the lamp.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கடுக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடுக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வஞ்சித்தல் / சூழ்ச்சி செய்தல்",
+          "gloss": "வஞ்சகமாக"
         },
         {
           "form": "யொருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று / ஒருவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒரு + அவன்",
+          "gloss": "ஒருவன்"
         },
         {
           "form": "கடுங்குறளைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடுங்குறளை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடுமை + குறளை",
+          "gloss": "தீய புறங்கூற்றினை"
         },
         {
           "form": "பேசி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேசு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பேசுதல் என்னும் செயலிலிருந்து",
+          "gloss": "பேசி"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "மயக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மயக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மயக்குதல்",
+          "gloss": "மனம் கலங்கச் செய்து"
         },
         {
           "form": "விடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "விடு + இனும்",
+          "gloss": "செய்தாலும்"
         },
         {
           "form": "மனப்பிரிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனப்பிரிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம் + பிரிவு",
+          "gloss": "மனம் மாறுபடுதல்"
         },
         {
           "form": "பொன்றின்றித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொன்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொன்றுதல் (அழிதல்/மாறுபடுதல்) இன்றி",
+          "gloss": "சிறிதும் கெடாமல்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "துளக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துளக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "துளங்குதல் (அசைதல் / கலங்குதல்)",
+          "gloss": "கலக்கம் அடைய"
         },
         {
           "form": "மிலாதவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இல் + ஆதவர் (இல்லாதவர்)",
+          "gloss": "இல்லாதவர்கள்"
         },
         {
           "form": "தூய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூய்மை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தூயது",
+          "gloss": "தூய்மையான"
         },
         {
           "form": "மனத்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம் + ஆர்",
+          "gloss": "மனத்தினைக் கொண்டவர்கள்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "விளக்கினுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளக்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விளக்கு + உள்",
+          "gloss": "விளக்கினுள் உள்ள"
         },
         {
           "form": "ஒண்சுடரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒண்சுடர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒள் + சுடர் + ஏ",
+          "gloss": "ஒளியுள்ள சுடரைப்"
         },
         {
           "form": "போன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "போல்தல்",
+          "gloss": "போல விளங்குவர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "விளக்குச் சுடர் உவமை",
+      "category": "பண்பாடு",
+      "description": "காற்றின் இயக்கத்தால் வெளிச்சுடர் அசைந்தாலும் விளக்குக்குள் உள்ள சுடர் அசையாமல் இருப்பதுபோல, புறச் சூழல்களின் துன்பங்களால் மனம் கலங்காத பெரியோர்களின் உள்ள உறுதி விளக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_189",
+      "references": []
+    },
+    {
+      "title": "குறளை",
+      "category": "சொல்",
+      "description": "குறளை என்பது கோள் சொல்லுதல் அல்லது புறஞ்சொல்லுதல் என்ற பொருளைத் தருகிறது.",
+      "sourceVerse": "naladiyar_189",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.471885+00:00"
+  },
+  "yazhi_urai": "யாராவது நம்மைக் கெடுக்க நினைச்சுத் தீய வார்த்தைகளைப் பேசி குழப்பினாலும், நம்ம மனசு மாறாம ஒரே மாதிரி அமைதியா இருக்கணும். அப்படி இருக்கிறவங்கதான் உண்மையான தூய மனசுக்காரங்க. அவங்க காற்றடிக்கும்போது கூட அணையாமல் விளக்குக்குள்ள எரியுற தீபம் போல எப்போதுமே உறுதியா இருப்பாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.471885+00:00"
+  },
+  "transliteration": "kaṭukki yoruvan kaṭuṅkuṟalaip pēsi\nmayakki viṭiṇum maṉappirip poṉṟinṟit\ntuḷakka milātavar tūya maṉattār\nviḷakkiṇuḷ oṇsuṭarē pōṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.471885+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.471885+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.471885+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.471885+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இசையா ஒருபொருள் இல்லென்றல் யார்க்கும்\nவசையன்று வையத் தியற்கை - நசையழுங்க\nநின்றோடிப் பொய்த்தல் நிரைதொடீஇ. செய்ந்நன்றி\nகொன்றாரின் குற்ற முடைத்து.",
-  "urai": null,
+  "urai": "தம்மிடம் இல்லாத பொருளை இல்லை என்று கூறுவது யாருக்கும் பழியன்று; அதுவே உலகின் இயல்பாகும். ஆனால், வளைந்த தொடியை அணிந்த பெண்ணே! ஒருவர் தரும் என்று நம்பி ஆசை கெடும்வரை காத்திருக்க வைத்துவிட்டுப் பின் பொய் கூறுவது, செய்த நன்றியை மறந்தவரைப் போன்ற பெரும் குற்றமாகும்.",
   "english": "Broken promises. O maid with many armlets graced! To answer 'no' disgraces no man, when the boon asked exceeds his means. It is the world's course. But to delay and cheat the soul faint with desire is a sin like his who 'slays' a benefit conferred.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இசையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இசை",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "இசைதல் - உடன்படுதல்",
+          "gloss": "பொருந்தாத / இயலாத"
         },
         {
           "form": "ஒருபொருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "பெயரடை",
+          "etymology": "ஒரு + பொருள்",
+          "gloss": "யாதானும் ஒரு பொருள்"
         },
         {
           "form": "இல்லென்றல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "தொழில் பெயர்",
+          "etymology": "இல்லை என்று கூறுதல்",
+          "gloss": "இல்லை என்று மறுத்துச் சொல்லுதல்"
         },
         {
           "form": "யார்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "இடைச்சொல் / பெயர்",
+          "etymology": "யார் + உம்",
+          "gloss": "எந்த மனிதருக்கும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வசையன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வசை",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "வசை + அன்று",
+          "gloss": "பழி அன்று"
         },
         {
           "form": "வையத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையம்",
+          "urichol": "பெயர்ச்சொல் (ஏழாம் வேற்றுமைத் தொகை)",
+          "etymology": "வையம் - உலகம்",
+          "gloss": "உலகத்தினது"
         },
         {
           "form": "தியற்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயற்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இயல் + கை",
+          "gloss": "இயல்பு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நசையழுங்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நசை",
+          "urichol": "செய்துவிட்ட எச்சம்",
+          "etymology": "நசை + அழுங்கு + அ",
+          "gloss": "ஆசை அழியும் வண்ணம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நின்றோடிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நின்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று + ஓடி",
+          "gloss": "தாமதித்து ஏமாற்றி"
         },
         {
           "form": "பொய்த்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொய்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பொய் + தல்",
+          "gloss": "வஞ்சித்தல் / பொய் கூறுதல்"
         },
         {
           "form": "நிரைதொடீஇ.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிரைதொடி",
+          "urichol": "விளி, ஐப்பால் விளி",
+          "etymology": "நிரை + தொடி + ஈ",
+          "gloss": "வളையல் அணிந்த பெண்ணே"
         },
         {
           "form": "செய்ந்நன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்றி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செய் + நன்றி",
+          "gloss": "செய்த உதவி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கொன்றாரின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "பெயரெச்சம் (ஐந்தாம் வேற்றுமை)",
+          "etymology": "கொல் + ஆர் + இன்",
+          "gloss": "அழித்தவரைப் போன்ற"
         },
         {
           "form": "குற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குற்றம்",
+          "urichol": "பெயரடை",
+          "etymology": "குற்றம்",
+          "gloss": "பாவக்"
         },
         {
           "form": "முடைத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடைத்து",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "உடைத்து",
+          "gloss": "தன்மையாக உடையது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நசையழுங்க",
+      "category": "பண்பாடு",
+      "description": "நசை என்றால் ஆசை. ஒருவரின் எதிர்பார்ப்பும் ஆசையும் முற்றிலும் அழியும் நிலையை இது குறிக்கிறது.",
+      "sourceVerse": "naladiyar_111",
+      "references": []
+    },
+    {
+      "title": "செய்ந்நன்றி கொன்றார்",
+      "category": "பண்பாடு",
+      "description": "ஒருவர் செய்த உதவியை மறப்பது அல்லது அழிப்பது சங்க இலக்கியத்தில் பெரும் பழியாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_111",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:13.001050+00:00"
+  },
+  "yazhi_urai": "நம்மிடம் இல்லேன்னு சொல்றது தப்பில்ல, அதுதான் உலக நியதி. ஆனா, தர்றேன்னு சொல்லி காக்க வச்சு ஏமாத்துறது, செஞ்ச உதவியை மறக்குற பாவத்துக்குச் சமம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:13.001050+00:00"
+  },
+  "transliteration": "icaiyā oruporuḷ illeṉṟal yārkkum\nvaṣaiyaṉṟu vaiyat tiyaṟkai - naṣaiyaṉuṅka\nninṟōṭip poyttal niṟaitoṭīi. ceynnanṟi\nkoṉṟāṟin kuṟṟa muṭattu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:13.001050+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்த வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:13.001050+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:13.001050+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:37.121836+00:00"
+  }
 }

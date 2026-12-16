@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கள்ளார், கள் ளுண்ணார், கடிவ கடிந்தெரிணஇ,\nஎள்ளிப் பிறரை இகழ்ந்துரையார், - தள்ளியும்\nவாயில்பொய் கூறார், வடுவறு காட்சியார்\nசாயிற் பரிவ திலர்.",
-  "urai": null,
+  "urai": "உயர்ந்த குணங்களைக் கொண்ட சான்றோர்கள் பிறர் பொருளைத் திருட மாட்டார்கள்; கள் போன்ற மதுவைக் குடிக்க மாட்டார்கள்; விலக்க வேண்டிய தீய செயல்களை விலக்கி நடப்பார்கள். பிறரை இகழ்ந்து பேச மாட்டார்கள்; மறந்துபோயும் வாயால் பொய் சொல்ல மாட்டார்கள். குற்றமற்ற அறிவுடையவர்களாக விளங்கும் இவர்கள், தமக்குத் தாழ்ச்சி ஏற்பட்டாலும் மனம் தளர்ந்து வருந்த மாட்டார்கள்.",
   "english": "The wise free from gross evils. They defraud not, drink not palm-wine, shun what is forbidden, never despise and speak contemptuously of their neighbours, nor even forgetfully do they utter anything untrue with their mouth : these men of faultless vision grieve not though they fall into distress.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,38 +23,38 @@
       "words": [
         {
           "form": "கள்ளார்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கள் (திருடு)",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கள் - கள்வர் - கள்ளார்",
+          "gloss": "திருட மாட்டார்கள்"
         },
         {
           "form": "கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கள் (மதுப்பொருள்)",
+          "gloss": "கள் (மது)"
         },
         {
           "form": "ளுண்ணார்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உண் + ஆர்",
+          "gloss": "குடிக்க மாட்டார்கள்"
         },
         {
           "form": "கடிவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கடி + அ",
+          "gloss": "விலக்க வேண்டியவை"
         },
         {
           "form": "கடிந்தெரிணஇ,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "விலக்கி"
         }
       ]
     },
@@ -64,24 +64,24 @@
       "words": [
         {
           "form": "எள்ளிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எள் + இ",
+          "gloss": "இகழ்ந்து"
         },
         {
           "form": "பிறரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிறர் + ஐ",
+          "gloss": "மற்றவர்களை"
         },
         {
           "form": "இகழ்ந்துரையார்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இகழ்",
+          "urichol": "வினைமுற்று",
+          "etymology": "இகழ்ந்து + உரை + ஆர்",
+          "gloss": "இகழ்ந்து பேச மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -92,10 +92,10 @@
         },
         {
           "form": "தள்ளியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தள்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தள்ளு + உம்",
+          "gloss": "தவறிப் போயும் / மறந்தும்கூட"
         }
       ]
     },
@@ -105,31 +105,31 @@
       "words": [
         {
           "form": "வாயில்பொய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாய் + இல் + பொய்",
+          "gloss": "வாயால் பொய்"
         },
         {
           "form": "கூறார்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "கூறு + ஆர்",
+          "gloss": "சொல்ல மாட்டார்கள்"
         },
         {
           "form": "வடுவறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வடு + அறு",
+          "gloss": "குற்றமற்ற"
         },
         {
           "form": "காட்சியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காட்சி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காட்சி + ஆர்",
+          "gloss": "அறிவுடையவர்கள்"
         }
       ]
     },
@@ -139,30 +139,90 @@
       "words": [
         {
           "form": "சாயிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சாய் + இன்",
+          "gloss": "தாழ்ந்தால் / வீழ்ந்தால்"
         },
         {
           "form": "பரிவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பரிவு + அ",
+          "gloss": "வருத்தத்தை"
         },
         {
           "form": "திலர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தில்",
+          "urichol": "இல்லை குறிக்கும் வினைமுற்று",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "கொள்ள மாட்டார்கள் / இலர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கடிவ கடிதல்",
+      "category": "பண்பாடு",
+      "description": "சமூகத்தில் விலக்கப்பட வேண்டிய தீய செயல்களைச் செய்வதிலிருந்து விலகி இருத்தலைச் சான்றோரின் அறமாகக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_157",
+      "references": []
+    },
+    {
+      "title": "சாயிற் பரிவ திலர்",
+      "category": "பண்பாடு",
+      "description": "வாழ்வில் தாழ்வு அல்லது துன்பம் (சாய்வு) வந்தாலும், கலங்கி வருந்தாத (பரிவு திலர்) மனவலிமையை மேன்மக்கள் பெற்றிருப்பர்.",
+      "sourceVerse": "naladiyar_157",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:32.843289+00:00"
+  },
+  "yazhi_urai": "நல்லவர்கள் எப்போதுமே திருட மாட்டார்கள், குடிக்க மாட்டார்கள். தப்பான காரியங்களைச் செய்ய மாட்டார்கள், யாரையும் கேவலமாகப் பேச மாட்டார்கள். மறந்துபோய்கூடப் பொய் சொல்ல மாட்டார்கள். இவர்களுக்கு எவ்வளவு கஷ்டம் வந்தாலும் கவலைப்பட்டு மனம் உடைய மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:32.843289+00:00"
+  },
+  "transliteration": "kaḷḷār, kaḷ ḷuṇṇār, kaṭiva kaṭintheriṇai,\neḷḷip piṟaraiikaḻnturaiyār, - thaḷḷiyum\nvāyilpoy kūṟār, vaṭuvaṟu kāṭciyār\nsāyiṟ pariva thilar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:32.843289+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும், இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். பாடலின் அடிகள் வெண்பாவின் ஓசைச் சீர்களைச் கொண்டு இயற்றப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:32.843289+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:32.843289+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:32.843289+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மழைதிளைக்கு மாடமாய் மாண்பமைந்த காப்பாய்\nஇழைவிளக்கு நின்றிமைப்பின் என்னாம்? - விழைதக்க\nமாண்ட மனையாளை இல்லாதான் இல்லகம்\nகாண்டற் கா஢யதோர் காடு.",
-  "urai": null,
+  "urai": "மேகங்கள் தவழும் மாடங்களாகவும், சிறந்த பாதுகாப்பினைக் கொண்டதாகவும், மணிகள் விளக்குகளைப் போல ஒளிவீசுகின்ற வீடாக இருந்தாலும் என்ன பயன்? விருப்பத்திற்குரிய சிறந்த மனைவியைப் பெறாதவனின் இல்லமானது, காண்பதற்கு அரிய ஒரு காட்டைப் போன்றதாகும். இல்வாழ்க்கைக்குத் துணைபுரியும் நல்ல மனைவி இல்லாத வீடு வெறுமையானது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The wife. The mansion meets the clouds. A stately band of warders keep watch around. Gems glisten therein like lamps. What then? Where the owner has not a wife of dainty excellence: the house within is a waste, hard to explore.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மழைதிளைக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மழை + திளை",
+          "urichol": "வினைத்தொகை",
+          "etymology": "மழை தவழும்",
+          "gloss": "மேகம் தங்கும்"
         },
         {
           "form": "மாடமாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாடம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாடங்களை உடையதாய்",
+          "gloss": "மாட வீடாக"
         },
         {
           "form": "மாண்பமைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாண்பு + அமை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சிறப்புப் பொருந்திய",
+          "gloss": "சிறப்புப் பெற்ற"
         },
         {
           "form": "காப்பாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாதுகாப்பினை உடையதாய்",
+          "gloss": "பாதுகாப்புடையதாய்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இழைவிளக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழை + விளக்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆபரணம் அல்லது மணி விளக்கு",
+          "gloss": "மணி விளக்கு"
         },
         {
           "form": "நின்றிமைப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில் + இமை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒளி வீசி நின்றால்",
+          "gloss": "ஒளிவீசி நின்றாலும்"
         },
         {
           "form": "என்னாம்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என் + ஆம்",
+          "urichol": "வினா விடை",
+          "etymology": "என்ன ஆகும்?",
+          "gloss": "என்ன பயன்?"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விழைதக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "விரும்பத்தக்க",
+          "gloss": "விரும்பத்தக்க"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மாண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாள் / மாண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சிறந்த",
+          "gloss": "சிறந்த"
         },
         {
           "form": "மனையாளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனை",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு",
+          "etymology": "மனைக்குரியவளை",
+          "gloss": "மனைவியை"
         },
         {
           "form": "இல்லாதான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல்லாதவன்",
+          "gloss": "இல்லாதவனின்"
         },
         {
           "form": "இல்லகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் + அகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வீட்டுக்குள்",
+          "gloss": "வீடு"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "காண்டற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "காண்பதற்கு",
+          "gloss": "பார்ப்பதற்கு"
         },
         {
           "form": "கா஢யதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காடு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "காடு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வனம்",
+          "gloss": "காடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மனையாளின் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "எவ்வளவு பெரிய மாளிகையும் வசதிகளும் இருந்தாலும், இல்லத்தில் தலைமை தாங்கும் நல்ல மனைவி இல்லையெனில் அந்த வீடு காட்டைப் போன்றது என்ற சங்க கால இல்லறப் பண்பாட்டை இப்பாடல் உணர்த்துகிறது.",
+      "sourceVerse": "naladiyar_361",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.989227+00:00"
+  },
+  "yazhi_urai": "மேகங்கள் தொடும் மாட வீடாக இருந்து என்ன பயன்? உள்ளே வாழ நல்ல மனைவி இல்லாத வீடு, பார்க்கப் பயங்கரமான காடு போலத் தான் இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.989227+00:00"
+  },
+  "transliteration": "mazhaithiḷaikku māḍamāy māṇbamaintha kāppāy\nizhaiviḷakku niṉṟimaippiṉ eṉṉām? - vizhaitakka\nmāṇḍa maṉaiyāḷai illātāṉ illakam\nkāṇdaṟ kāṉiyathōr kāḍu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.989227+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் செவ்வனே பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.989227+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.989227+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:05.989227+00:00"
+  }
 }

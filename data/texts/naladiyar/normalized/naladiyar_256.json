@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கற்றறிந்த நாவினார் சொல்லார்தம் சோர்வஞ்சி\nமற்றைய ராவார் பகர்வர் பனையின்மேல்\nவற்றிய ஓலை கலகலக்கும் எஞ்ஞான்றும்\nபச்சோலைக் கில்லை யொலி.",
-  "urai": null,
+  "urai": "நன்றாகக் கற்றுத் தேர்ந்த வல்ல நாக்கினை உடையவர்கள், தாம் சொல்லும் சொற்களில் குற்றம் நேர்ந்துவிடுமோ என்று அஞ்சித் தாங்களே அடங்கி இருப்பார்கள். ஆனால், எதுவும் அறியாத மற்றைய மனிதர்களோ எதைப் பற்றியும் அறியாமல் சத்தமாகப் பேசுவார்கள். பனைமரத்தில் உள்ள காய்ந்த ஓலைகள் காற்றுக்குக் கலகலவென்று எப்போதும் ஒலிக்கும்; ஆனால், பச்சையான ஓலைகளுக்கு அப்படிப்பட்ட ஒலி எழுப்பும் தன்மை எஞ்ஞான்றும் இல்லை.",
   "english": "Modest silence. Men of learned tongues are silent, fearing some slip; others (ignorant men) will speak out; on the Palmyra tree the dried-up leaves make a loud rustling noise ; but evermore the green leaf gives forth no sound !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கற்றறிந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கற்று + அறிந்த",
+          "gloss": "நன்றாகக் கல்வி கற்ற"
         },
         {
           "form": "நாவினார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நா",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "நா + இன் + ஆர்",
+          "gloss": "நாக்கினை உடையவர்"
         },
         {
           "form": "சொல்லார்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல் + ஆர் + தம்",
+          "gloss": "தம்முடைய சொற்களில்"
         },
         {
           "form": "சோர்வஞ்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சோர்வு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சோர்வு + அஞ்சி",
+          "gloss": "தவறு நேருமோ என அஞ்சி"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "மற்றைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "மற்று + ஐய",
+          "gloss": "மற்றையதான"
         },
         {
           "form": "ராவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஆர் + ஆர்",
+          "gloss": "அவர்கள் ஆவர்"
         },
         {
           "form": "பகர்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பகர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "பகர் + வர்",
+          "gloss": "சொல்லுவார்கள்"
         },
         {
           "form": "பனையின்மேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பனை",
+          "urichol": "ஏழாம் வேற்றுமை",
+          "etymology": "பனை + இன் + மேல்",
+          "gloss": "பனைமரத்தின் மீது"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வற்றிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வற்று + இய",
+          "gloss": "காய்ந்த"
         },
         {
           "form": "ஓலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தனிச்ச சொல்",
+          "gloss": "மர ஓலை"
         },
         {
           "form": "கலகலக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலகல",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "கலகல + கும்",
+          "gloss": "ஒலி எழுப்பும்"
         },
         {
           "form": "எஞ்ஞான்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஞ்ஞான்று",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "எஞ்ஞான்று + உம்",
+          "gloss": "எப்பொழுதும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "பச்சோலைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பச்சை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பச்சை + ஓலை + க்",
+          "gloss": "பச்சை ஓலைக்கு"
         },
         {
           "form": "கில்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இன்மை",
+          "etymology": "துணைவினை",
+          "gloss": "இல்லை"
         },
         {
           "form": "யொலி.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒலி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒலி",
+          "gloss": "சத்தம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அறிஞரின் அமைதி",
+      "category": "பண்பாடு",
+      "description": "பல்வேறு நூல்களைக் கற்றுத் தேர்ந்த சான்றோர்கள் எப்போதுமே தாங்கள் பேசும் வார்த்தைகளில் பிழை வந்துவிடுமோ என்று அஞ்சி அடக்கமாக இருப்பார்கள் என்பதை விளக்கும் பண்பாட்டுக் குறிப்பு.",
+      "sourceVerse": "naladiyar_256",
+      "references": []
+    },
+    {
+      "title": "பனைமர உவமை",
+      "category": "சொல்",
+      "description": "காய்ந்த ஓலை சத்தமிடுவதையும், பச்சை ஓலை அமைதியாக இருப்பதையும் கொண்டு அறிஞர்களின் அமைதியையும் அறிவிலிகளின் ஆரவாரத்தையும் ஒப்பிட்டுக் காட்டும் உவமை.",
+      "sourceVerse": "naladiyar_256",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.540948+00:00"
+  },
+  "yazhi_urai": "படிச்சவங்க தப்பு வந்துடுமோன்னு பயந்துக்கிட்டு அமைதியா இருப்பாங்க; ஆனா, ஒன்னும் தெரியாதவங்க சத்தமா பேசுவாங்க. பனைமரத்தில் காய்ந்த ஓலை சத்தம் போடும், ஆனா பச்சை ஓலை சத்தம் போடாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.540948+00:00"
+  },
+  "transliteration": "kaṟṟaṟintha nāvinār sollaārtham sorvanji\nmaṟṟaiya raavār paharvar panaiyinmeel\nvaṟṟiya ōlai kalakalakkum egnjñānrum\npachchōlaik killai yoli.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.540948+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் இப்பாடலில் அழகுற வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.540948+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.540948+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.540948+00:00"
+  }
 }

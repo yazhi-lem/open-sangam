@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இறப்ப நினையுங்கால் இன்னா தெனினும்\nபிறப்பினை யாரும் முனியார் - பிறப்பினுள்\nபண்பாற்றும் நெஞ்சத் தவர்களோ டெஞ்ஞான்றும்\nநண்பாற்றி நட்கப் பெறின்.",
-  "urai": null,
+  "urai": "வாழ்வின் துன்பங்களை ஆழ்ந்து நினைத்துப் பார்த்தால் இந்த மனிதப் பிறவி மிகவும் துயரமானது என்றாலும், அதனை யாரும் வெறுக்க மாட்டார்கள். ஏனென்றால், இத்தகைய பிறவி எடுத்த காலத்தில், நற்பண்புகளைச் செய்யும் நல்ல உள்ளம் கொண்டவர்களுடன் எப்போதும் நட்புக் கொண்டு பழகும் பேறு கிடைத்தால் அதுவே இன்பமாகும். அப்படிப்பட்ட நல்ல மனிதர்களின் நட்பு கிடைக்குமானால் இந்த உலகப் பிறப்பு எவர்க்கும் இன்னல் தராது.",
   "english": "Friendship makes life endurable. Though when you ponder it, it is surpassing: bitterness, none hate (this mortal) birth, if in (this mortal) birth they ever perform friendly acts to men whose hearts are set on noble excellence, and gain their friendship.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இறப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறப்பு",
+          "urichol": "இடைச்சொல் / உவம உருபு",
+          "etymology": "மிகவும் அல்லது மிகுதியாக",
+          "gloss": "மிகவும்"
         },
         {
           "form": "நினையுங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நினை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நினைத்தல் என்ற செயலிலிருந்து",
+          "gloss": "நினைக்கும்போது"
         },
         {
           "form": "இன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இனிமையற்ற தன்மை",
+          "gloss": "துன்பமானது"
         },
         {
           "form": "தெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனில்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்றாலும் என்னும் பொருளில்",
+          "gloss": "என்றாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பிறப்பினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறப்பு",
+          "urichol": "பெயர்ப் பகுதி",
+          "etymology": "மனிதப் பிறவி",
+          "gloss": "பிறப்பை"
         },
         {
           "form": "யாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "பெயரிடைச்சொல் / முற்றுமை",
+          "etymology": "யார் + உம்",
+          "gloss": "எந்த மனிதரும்"
         },
         {
           "form": "முனியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முனி",
+          "urichol": "வினைமுற்று",
+          "etymology": "வெறுத்தல்",
+          "gloss": "வெறுக்க மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பிறப்பினுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறப்பு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பிறவிக்குள் அல்லது பிறப்பில்",
+          "gloss": "பிறப்பின்கண்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பண்பாற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்பாற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பண்பினைச் செய்யும்",
+          "gloss": "நற்பண்புகளைச் செய்யும்"
         },
         {
           "form": "நெஞ்சத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம்",
+          "gloss": "மனம் கொண்ட"
         },
         {
           "form": "தவர்களோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தவமுடையோர் / சான்றோர்",
+          "gloss": "சான்றோர்களுடன்"
         },
         {
           "form": "டெஞ்ஞான்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஞ்ஞான்றும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எப்பொழுதும்",
+          "gloss": "எப்பொழுதும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நண்பாற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நண்பு ஆற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நட்பு செய்து",
+          "gloss": "நட்பு செய்து"
         },
         {
           "form": "நட்கப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்க",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நட்பு கொள்ள",
+          "gloss": "நட்பு கொள்ள"
         },
         {
           "form": "பெறின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "செயப்படுபொருள் / வினையெச்சம் (பந்த வினையெச்சம்)",
+          "etymology": "பெறுதல் என்னும் பகுதியிலிருந்து திரிந்த வாய்ப்பாடு",
+          "gloss": "பெற்றால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நல்லினம் சேர்தல்",
+      "category": "பண்பாடு",
+      "description": "நற்பண்புகளை உடைய பெரியோர்களின் நட்பு மனிதனின் வாழ்வைச் செம்மைப்படுத்தும் என்பதை நாலடியார் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_174",
+      "references": []
+    },
+    {
+      "title": "பிறவிப் பயன்",
+      "category": "பண்பாடு",
+      "description": "துன்பங்கள் நிறைந்ததாக இருப்பினும், நல்ல மனிதர்களின் நட்பு கிடைக்கும்போது இப்பிறவி பயனுடையதாக மாறுகிறது.",
+      "sourceVerse": "naladiyar_174",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.009443+00:00"
+  },
+  "yazhi_urai": "வாழ்க்கை கஷ்டங்கள் நிறைந்ததுதான் என்றாலும் யாரும் பிறப்பை வெறுப்பதில்லை. நல்ல பண்புகளைக் கொண்ட நல்லவர்களுடன் எப்போதும் நட்பாகப் பழகும் வாய்ப்பு கிடைத்தால், இந்த மனிதப் பிறவி மிகவும் நல்லதாகிவிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.009443+00:00"
+  },
+  "transliteration": "irappa ninaiyuṅkāl innā theniṉum\npiṟappiṉai yārum muṉiyār - piṟappiṉuḷ\npaṇpāṟṟum neñcat thavarkaḷō deñjāṇṟum\nṇaṇpāṟṟi naṭkap peṟiṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.009443+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். இவ்வமைப்பில் அடிதோறும் சீர்கள் தொடைநயத்துடன் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.009443+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:03.009443+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:52.372306+00:00"
+  }
 }

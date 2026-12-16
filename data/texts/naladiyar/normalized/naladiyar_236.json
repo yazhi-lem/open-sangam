@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஒருநீர்ப் பிறந்தொருங்கு நீண்டக் கடைத்தும்\nவிரிநீர்க் குவளையை ஆம்பலொக் கல்லா\nபெருநீரார் கேண்மை கொளினுநீர் அல்லார்\nகருமங்கள் வேறு படும்.",
-  "urai": null,
+  "urai": "ஒரே நீரிற் பிறந்து, ஒருசேர வளர்ந்தனவாயினும், விரிந்த நீரையுடைய குவளைமலரை ஆம்பல் மலர் ஒத்தாகாது. அதுபோல, பெரிய நீராராகிய சான்றோரின் நட்பினைப் பெற்றிடினும், நற்குணமில்லாதவரின் செயல்கள் அவர் இயல்புக்கேற்ப வேறுபட்டுத் தீமையாய் முடியும். இயற்கையான வேறுபாடுகளை எத்தகைய சேர்க்கையும் மாற்ற இயலாது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The water-lily does not become a lotus by being in the same tank with it: so evil persons will act in conformity with their natures. The Ambal (water-lily) does not equalthe expanding Kuvalai though born and growing together with it in the same pool : though they attain to intimacy with those of generous instincts, the deeds of men in whom these instincts are lacking will be diverse.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஒருநீர்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒரு நீர்",
+          "urichol": "பண்புத்தொகை / இரண்டாம் வேற்றுமை உருபும் பயனும் உடன் தொக்க தொகை",
+          "etymology": "ஒரு + நீர்",
+          "gloss": "ஒரே நீரில்"
         },
         {
           "form": "பிறந்தொருங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறந்து ஒருங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பிறந்து + ஒருங்கு",
+          "gloss": "பிறந்து ஒருசேர"
         },
         {
           "form": "நீண்டக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நீள் -> நீண்ட",
+          "gloss": "வளர்ந்த"
         },
         {
           "form": "கடைத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "கடை + தும்",
+          "gloss": "இடத்தும் / பொழுதும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "விரிநீர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரி நீர்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "விரி + நீர்",
+          "gloss": "பரந்த நீரையுடைய"
         },
         {
           "form": "குவளையை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குவளை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குவளை மலர்",
+          "gloss": "குவளை மலரை"
         },
         {
           "form": "ஆம்பலொக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆம்பல் ஒக்க",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆம்பல் + ஒக்க",
+          "gloss": "ஆம்பல் மலர் ஒத்திருக்க"
         },
         {
           "form": "கல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "கல் -> கல்லாத",
+          "gloss": "முடியாது / அல்லாத"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "பெருநீரார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரு நீர்",
+          "urichol": "பண்புத்தொகைப் பெயரெச்சம்",
+          "etymology": "பெருமை + நீர் + ஆர்",
+          "gloss": "பெரிய குணமுடைய சான்றோர்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்புப் பொருள் தரும் சொல்",
+          "gloss": "நட்பு"
         },
         {
           "form": "கொளினுநீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொளினும் நீர்",
+          "urichol": "இடைச்சொல் / பெயர்ச்சொல்",
+          "etymology": "கொளினும் + நீர்",
+          "gloss": "பெற்றாலும் நீர்"
         },
         {
           "form": "அல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "அல் + ஆர்",
+          "gloss": "இல்லாதவர்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "கருமங்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருமம்",
+          "urichol": "பன்மைப் பெயர்ச்சொல்",
+          "etymology": "கருமம் -> கருமங்கள்",
+          "gloss": "செயல்கள்"
         },
         {
           "form": "வேறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேறு",
+          "urichol": "உரிச்சொல்",
+          "etymology": "வேறு",
+          "gloss": "மாறுபட்டு"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினைமுற்று",
+          "etymology": "படு -> படும்",
+          "gloss": "இருக்கும் / அமையும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூடா நட்பு",
+      "category": "பண்பாடு",
+      "description": "இயல்புக்கு மாறானவர்களுடன் கொள்ளும் நட்பு நிலைக்காது என்பதைக் குவளை மற்றும் ஆம்பல் மலர்களின் உவமை மூலம் விளக்குகின்றது.",
+      "sourceVerse": "naladiyar_236",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:09.735009+00:00"
+  },
+  "yazhi_urai": "ஒரே குளத்தில் வளர்ந்தாலும் ஆம்பல் மலர் குவளை மலரைப் போல ஆக முடியாது. அதுபோலவே, நல்லவர்களுடன் நட்பு வைத்தாலும், கெட்டவர்களின் குணம் மட்டும் மாறாமல் வேறுபட்டே இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:09.735009+00:00"
+  },
+  "transliteration": "orunīrpp piṟantoruṅku nīṇṭakh thaithum\nvirinīrk kuvaḷaiyai āmpalok kallā\nperunīrār kēṇmai koḷinunīr allār\nkarumaṅkaḷ vēṟu paṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:09.735009+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் கொண்டு சீராக அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:09.735009+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:09.735009+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:09.735009+00:00"
+  }
 }

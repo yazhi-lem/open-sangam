@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஏட்டைப் பருவத்தும் இற்பிறந்தார் செய்வன்\nமோட்டிடத்தும் செய்யார் முழுமக்கள் - கோட்டை\nவயிரஞ் செறிப்பினும் வாட்கண்ணாய் பன்றி\nசெயிர்வேழ மாகுத லின்று.",
-  "urai": null,
+  "urai": "நல்ல குலத்தில் பிறந்தவர்கள் தம் வறுமைக் காலத்திலும் கூடச் செய்யத் தகுந்த செயல்களைத் தாழ்ந்தோர் செல்வம் பெற்ற காலத்திலும் செய்ய மாட்டார். வாள் போன்ற கண்களை உடைய பெண்ணே! பன்றியின் கோட்டில் வைரத்தைப் பதித்துக் கட்டினாலும், அது போர்க்களத்தில் பயன்படும் வலிமையான யானையாக மாறுவதில்லை. உயர்ந்த நிலையைப் பெற்றாலும் கீழ்மக்கள் உயர் குணம் பெற மாட்டார்கள் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Base men illiberal even in prosperity. Worthless persons even in high estate do not the deeds that men of noble birth perform even in their poverty. Okeen-eyed maid! Men may enring and arm the boar's tusks, but it will not even so become a warlike elephant.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஏட்டைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏடு",
+          "urichol": "பெயரெச்சம் / ஐயப்பாடு",
+          "etymology": "வறுமை அல்லது இழைவு நிலை குறிப்பது",
+          "gloss": "வறுமைப்"
         },
         {
           "form": "பருவத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பருவம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காலத்தைக் குறிக்கும் சொல்",
+          "gloss": "காலத்திலும்"
         },
         {
           "form": "இற்பிறந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் பிறத்தல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல்ல குடும்பத்தில் பிறந்தவர்",
+          "gloss": "உயர்குடியில் பிறந்தவர்"
         },
         {
           "form": "செய்வன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையாலணையும் பெயர் / செயற்குரிய செயல்",
+          "etymology": "செய் என்னும் பகுதி விகுதி பெற்று வந்த சொல்",
+          "gloss": "செய்வார்கள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மோட்டிடத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மோட்டு",
+          "urichol": "பெயர்ச்சொல் / ஐயப்பாடு",
+          "etymology": "உயர்ந்த அல்லது பெரிய இடம்",
+          "gloss": "செழிப்பான இடத்திலும்"
         },
         {
           "form": "செய்யார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செய்ய மாட்டார்கள்",
+          "gloss": "செய்ய மாட்டார்கள்"
         },
         {
           "form": "முழுமக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முழுமக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பண்பில்லாத கீழ்மக்கள்",
+          "gloss": "கீழ்மக்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கோட்டை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கொம்பு",
+          "gloss": "கொம்பில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வயிரஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வஜிரம் / வைரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வைர மணி",
+          "gloss": "வைரத்தை"
         },
         {
           "form": "செறிப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பதித்தாலும்",
+          "gloss": "பதித்தாலும்"
         },
         {
           "form": "வாட்கண்ணாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாள் கண்",
+          "urichol": "விளி",
+          "etymology": "வாள் போன்ற கண் உடையவளே",
+          "gloss": "வாள் போன்ற கண்ணை உடையவளே"
         },
         {
           "form": "பன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பன்றி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பன்றி விலங்கு",
+          "gloss": "பன்றி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "செயிர்வேழ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செயிர் வேழம்",
+          "urichol": "பெயர்ச்சொல் / ஐயப்பாடு",
+          "etymology": "வலிமையான யானை",
+          "gloss": "வலிமையான யானையாக"
         },
         {
           "form": "மாகுத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகுதல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மாறுதல்",
+          "gloss": "மாறுதல்"
         },
         {
           "form": "லின்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இல்லை",
+          "etymology": "இல்லை என்னும் பொருள் தரும்",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கயமை",
+      "category": "பண்பாடு",
+      "description": "உயர்குடியில் பிறந்தவர்களின் நற்பண்புகளும், கீழ்மக்களின் இயல்பும் எக்காலத்திலும் மாறாது என்பதை விளக்கும் பாடல்.",
+      "sourceVerse": "naladiyar_358",
+      "references": []
+    },
+    {
+      "title": "விலங்கு ஒப்புமை",
+      "category": "பண்பாடு",
+      "description": "பன்றியின் கோட்டில் வைரம் கட்டினாலும் அது யானையாகாது என்ற உவமை மூலம் இயற்கையான குணங்களின் உயர்வை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_358",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:00.911465+00:00"
+  },
+  "yazhi_urai": "நல்ல குடும்பத்தில் பிறந்தவர்கள் கஷ்டப்படும் காலத்திலேயும் கூடச் செய்ய வேண்டிய நல்ல காரியங்களைச் செய்வார்கள். ஆனால், முட்டாள்கள் எவ்வளவுக் கேளுங்கள், எங்கு உயர்ந்த இடத்திற்குப் போனாலும் அந்த நல்ல காரியங்களைச் செய்யவே மாட்டார்கள். வாள் போன்ற கண்ணை உடையவளே, பன்றியின் பல்லில் வைரத்தைக் கட்டினாலும் அது யானையாகி விடாதில்லையா?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:00.911465+00:00"
+  },
+  "transliteration": "ēṭṭaip paruvattum iṟpiṟantār seyvan\nmōṭṭiṭattum seyyār muḻumakkal - kōṭṭai\nvayirañ seṟippiṉum vāṭkaṇṇāy paṉṟi\nseyiṟvēḻa māguta liṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:00.911465+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:00.911465+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:00.911465+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:45.465541+00:00"
+  }
 }

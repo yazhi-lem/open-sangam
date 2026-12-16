@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "முலைக்கண்ணும் முத்தும் முழுமெய்யும் புல்லும்\nஇலக்கணம் யாதும் அறியேன் - கலைக்கணம்\nவேங்கை ஦வ்ருஉம் நெறிசெலிய போலும்என்\nதீம்பாவை செய்த குறி.",
-  "urai": null,
+  "urai": "தலைவி தன் தாயைத் தழுவிச் சென்ற செயலின் பொருளை அறியாத தாய், அது அவளது பிரிவிற்கான அறிகுறி என்பதைப் பின்னர் உணர்ந்து கூறுகிறாள். மான்கூட்டங்கள் வேங்கைப்புலிக்கு அஞ்சி ஓடும் வழியில் தலைவி செல்வாள் என்பதைக் குறிப்பால் உணர்த்திவிட்டுச் சென்றுள்ளாள். என் அன்பு மகளாகிய அவள் செய்த செய்கையின் இலக்கணத்தை நான் முன்பே அறியவில்லை. அவள் என்னைத் தழுவியதும் என் மீது அணிந்திருந்த முத்துமாலையைத் தழுவியதும் அவளது பிரிவின் அடையாளமே ஆகும்.",
   "english": "The mother now aware of her daughter's flight, says: ‘My breast, my necklace of pearls, and my whole body she embraced ! I knew not what it portended. It was the sign, it seems, made by my lovely one that she was about to set out on the path where the herds of antelopes flee in fright from the tiger.'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "முலைக்கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "முலை + கண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முலையின் பகுதி",
           "gloss": null
         },
         {
           "form": "முத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முத்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முத்துமாலை",
+          "gloss": "முத்துமாலையும்"
         },
         {
           "form": "முழுமெய்யும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முழுமை + மெய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முழுமையான உடல்",
+          "gloss": "முழு உடலையும்"
         },
         {
           "form": "புல்லும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "தழுவுதல்",
+          "gloss": "தழுவியும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இலக்கணம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இலக்கணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அடையாளம் / விதி",
+          "gloss": "பொருள்"
         },
         {
           "form": "யாதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "அடுக்குத்தொடர்/சுட்டு",
+          "etymology": "எதுவும்",
+          "gloss": "எதுவும்"
         },
         {
           "form": "அறியேன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "வினைமுற்று",
+          "etymology": "அறியவில்லை",
+          "gloss": "அறியவில்லை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கலைக்கணம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலை + கணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மான் கூட்டம்",
+          "gloss": "மான் கூட்டம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வேங்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேங்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வேங்கைப்புலி",
+          "gloss": "வேங்கைப்புலி"
         },
         {
           "form": "஦வ்ருஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவ்ரு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "அஞ்சுதல்",
+          "gloss": "அஞ்சும்"
         },
         {
           "form": "நெறிசெலிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறி + செலி",
+          "urichol": "வினைச்சொல்",
+          "etymology": "வழி செல்ல",
+          "gloss": "வழியில் செல்ல"
         },
         {
           "form": "போலும்என்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல் + என்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "போலிருக்கிறது",
+          "gloss": "போலிருக்கிறது"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தீம்பாவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீம் + பாவை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இனிய பெண்",
+          "gloss": "இனிய மகள்"
         },
         {
           "form": "செய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செய்த",
+          "gloss": "செய்த"
         },
         {
           "form": "குறி.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அடையாளம்",
+          "gloss": "அடையாளம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வேங்கை விலக்கு",
+      "category": "பண்பாடு",
+      "description": "புலியும் மான்களும் வாழும் காட்டு வழியில் தலைவன் தலைவியுடன் செல்வது சங்க இலக்கியத் திணை மரபு.",
+      "sourceVerse": "naladiyar_399",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.378068+00:00"
+  },
+  "yazhi_urai": "என் மகள் என்னை இறுக்கித் தழுவியதும், முத்துமாலையைத் தழுவியதும் எதற்காக என்று எனக்கு அப்பொழுது புரியவில்லை. புலியைப் பார்த்து மான்கள் ஓடும் காட்டிற்குத் தன் காதலனுடன் அவள் செல்வதற்கான அறிகுறிதான் அது என்று இப்போது புரிகிறது. என் அருமை மகள் எனக்கு உணர்த்திவிட்டுச் சென்ற குறிப்பு இதுதான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.378068+00:00"
+  },
+  "transliteration": "mulaikkaṇṇum muttum mulameyyum pullum\nilakkaṇam yātum aṟiyēḻ\nkalaikkaṇam vēṅkai ṉavṟuum neṟiseliya pōlum’en\ntīmpāvai seyta kuṟi.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.378068+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகைத் தொகைகள் வெண்பா விதிப்படி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.378068+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.378068+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.378068+00:00"
+  }
 }

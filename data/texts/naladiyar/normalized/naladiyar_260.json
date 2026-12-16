@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கற்றா ருரைக்கும் கசடறு நுண்கேள்வி\nபற்றாது தன்னெஞ் சுதைத்தலால் - மற்றுமோர்\nதன்போ லொருவன் முகநோக்கித் தானுமோர்\nபுன்கோட்டி கொள்ளுமாம் கீழ்.",
-  "urai": null,
+  "urai": "கற்றறிந்த பெரியோர் கூறும் குற்றம் நீங்கிய நுண்ணிய நூற்கல்விகளைத் கீழ்மகன் ஏற்றுக்கொள்ள மாட்டான்; தன் நெஞ்சிற்கு அவை உடன்பாடாக இல்லாததால் தன் மனம் உதைப்பதற்குக் காரணமாய் அமைகின்றன. அதனால், தன்னைப் போன்ற மற்றொருவன் முகத்தைப் பார்த்து, அவனுடன் சேர்ந்துதானும் ஒரு சிறிய அவையைக் கூட்டிப் பேசுவான் கீழ்மகன். இதுவே அறிவிலியாரின் இயல்பாகும்.",
   "english": "The base man rejects the words of the learned, and seeks the assembly of congenial fools. The base man does not apprehend the faultless words of accurate instruction which the learned utter. These pain his mind. He therefore looks in the face of some other one like himself (for encouragement), and convenes a wretched assembly of his own: i.e. He finds one like-minded, and the two set up a sect.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கற்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கல் + ஆர் + ஆ",
+          "gloss": "கற்றவர்கள்"
         },
         {
           "form": "ருரைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உரை + கும்",
+          "gloss": "சொல்லும்"
         },
         {
           "form": "கசடறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கசடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கசடு + அறு",
+          "gloss": "குற்றம் நீங்கிய"
         },
         {
           "form": "நுண்கேள்வி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுண்மை + கேள்வி",
+          "urichol": "தொகைநிலைத் தொடர்",
+          "etymology": "நுண்ணிய கேள்வி அறிவு",
+          "gloss": "நுண்ணிய கல்வி அறிவு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பற்றாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பற்று",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "பற்று + ஆது",
+          "gloss": "பற்றிக்கொள்ளாமல் (ஏற்காமல்)"
         },
         {
           "form": "தன்னெஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமது + நெஞ்சு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தன் + நெஞ்சு",
+          "gloss": "தன் நெஞ்சம்"
         },
         {
           "form": "சுதைத்தலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுதை",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சுதைத்தல் + ஆல்",
+          "gloss": "வருத்துதலால் (ஐயப்பாடு)"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மற்றுமோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + ஒரு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "மற்று + ஓர்",
+          "gloss": "வேறொரு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தன்போ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "தன் + போல்",
+          "gloss": "தன்னைப் போன்ற"
         },
         {
           "form": "லொருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள் + ஒருவன்",
+          "gloss": "ஒரு மனிதன்"
         },
         {
           "form": "முகநோக்கித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முகம் + நோக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முகம் + நோக்கி",
+          "gloss": "முகத்தைப் பார்த்து"
         },
         {
           "form": "தானுமோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் + உம் + ஓர்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தான் + உம் + ஓர்",
+          "gloss": "தானும் ஒரு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "புன்கோட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புன்மை + கோட்டி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புன்கோட்டி (சபை)",
+          "gloss": "பயனற்ற சபை"
         },
         {
           "form": "கொள்ளுமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொள் + உமால்",
+          "gloss": "அமைத்துக் கொள்வான்"
         },
         {
           "form": "கீழ்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "கீழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழ்மகன்",
           "gloss": null
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நுண்கேள்வி",
+      "category": "பண்பாடு",
+      "description": "பல்வேறு நூல்களைக் கேட்டுத் தெரிந்துகொள்ளும் நுட்பமான கல்வி அறிவு.",
+      "sourceVerse": "naladiyar_260",
+      "references": []
+    },
+    {
+      "title": "புன்கோட்டி",
+      "category": "பண்பாடு",
+      "description": "பயனற்ற அல்லது அறிவுடையோர் சேராத சிறிய, தாழ்ந்த சபை அல்லது கூட்டம்.",
+      "sourceVerse": "naladiyar_260",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:57.040598+00:00"
+  },
+  "yazhi_urai": "படித்தவர்கள் சொல்லும் நல்ல மற்றும் நுட்பமான விஷயங்களைக் கீழ்மக்கள் ஏற்க மாட்டார்கள்; அது அவர்க்குப் பிடிக்கவும் செய்யாது. அதனால் தன்னைப் போலவே இருக்கும் இன்னொருவனைத் தேடிப் பிடித்துப் பேசி, தமக்கென ஒரு கூட்டத்தைக் கூட்டுவார்கள். இதுவே அறிவில்லாத கீழ்மக்களின் செயலாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:57.040598+00:00"
+  },
+  "transliteration": "kaṟṟā ṟuraikkum kasaṟaṟu nuṇkēḷvi\npaṟṟātu taṉṉeñ sutait-talāl - maṟṟumōr\ntaṉpō loruvaṉ mukanōkkit tāṉumōr\npuṉkōṭṭi koḷḷumām kīḻ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:57.040598+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நான்கு அடி வெண்பாவில் மோனை, எதுகை மற்றும் இயைபு நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:57.040598+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:57.040598+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:57.040598+00:00"
+  }
 }

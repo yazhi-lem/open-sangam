@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பல்லான்ற கேள்விப் பயனுணர்வார் பாடழிந்து\nஅல்ல லுழப்ப தறிதிரேல் - தொல்சிறப்பின்\nநாவின் கிழத்தி யுறைதலால் சேராளே\nபூவின் கிழத்தி புலந்து.",
-  "urai": null,
+  "urai": "பல நூல்களைக் கற்று அவற்றின் பயனை முழுமையாக உணர்ந்த அறிஞர்கள் தம் பெருமை குன்றித் துயருறுவதற்குக் காரணம் என்னவென்றால், தொன்மையான புகழையுடைய நாவின்மகளான கல்விக்குரியவள் (கலைமகள்) அவர்களிடம் தங்கியிருப்பதாலேயாம். அதனால் தாமரை மலரில் வசிக்கும் திருமகள் (பூவின் கிழத்தி) கோபித்துக்கொண்டு அவர்களிடம் சேராமல் விலகிவிடுகிறாள். அறிவுடையவர்களிடம் செல்வம் சேராமைக்குக் கல்வியும் செல்வமும் ஒருங்கே அமையாது என்பது இதன் பொருளாகும்.",
   "english": "Why the goddess Fortuna avoids the learned. Men of vast and varied lore are seen in low estate, and suffer want. Would you know the reason? The anciently renowned ‘Lady of the tongue' abides with them). ‘The Lady of the flowers' is jealous, and draws not near !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பல்லான்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல் + ஆய் + த",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பல + ஆன்ற (நிறைந்த)",
+          "gloss": "பல நிறைந்துள்ள"
         },
         {
           "form": "கேள்விப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்வி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கேள்வியிலிருந்து உருவானது",
+          "gloss": "கல்வி அல்லது நூலறிவு"
         },
         {
           "form": "பயனுணர்வார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன் + உணர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "பயனை உணர்பவர்",
+          "gloss": "பயனை அறிபவர்கள்"
         },
         {
           "form": "பாடழிந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாடு + அழி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தகுதி அல்லது பெருமை கெட்டு",
+          "gloss": "பெருமை குன்றி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அல்ல",
-          "root": null,
+          "root": "அல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அல்லல் + உழப்பதறிதிரேல் என்பதன் முதல் பகுதி அல்லது எதிர்மறைக் குறிப்பு.",
+          "gloss": "துன்பம்"
         },
         {
           "form": "லுழப்ப",
-          "root": null,
+          "root": "உழப்பு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உழத்தல் என்ற சொல்லிலிருந்து திரிந்தது.",
+          "gloss": "வருந்த"
         },
         {
           "form": "தறிதிரேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி + தல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அறிந்தால் (தறிதிரேல் - ஐயப்பாடு)",
+          "gloss": "அறிவீர்களானால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தொல்சிறப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொல் + சிறப்பு",
+          "urichol": "பெயரடை",
+          "etymology": "பழமையான சிறப்புடைய",
+          "gloss": "பழமையான சிறப்பினை உடைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நாவின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாக்கு",
+          "gloss": "நாக்கில்"
         },
         {
           "form": "கிழத்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிழத்தி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உரிமை உடையவள், தலைவி",
+          "gloss": "தலைவி (கலைமகள்)"
         },
         {
           "form": "யுறைதலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வசிக்கின்ற காரணத்தினால்",
+          "gloss": "தங்கியிருப்பதால்"
         },
         {
           "form": "சேராளே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சேராள் + ஏ (அசைநிலை)",
+          "gloss": "அடையாளே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பூவின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மலர்",
+          "gloss": "தாமரை மலரில் உள்ள"
         },
         {
           "form": "கிழத்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிழத்தி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தலைவி",
+          "gloss": "தலைவி (திருமகள்)"
         },
         {
           "form": "புலந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புலந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பிணங்கி, கோபித்து",
+          "gloss": "கோபித்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நாவின் கிழத்தி",
+      "category": "பண்பாடு",
+      "description": "நாவில் வசிக்கும் கிழத்தி என்பது கல்விக்கும் கலைக்கும் உரிய தெய்வமான சரஸ்வதியைக் (கலைமகள்) குறிக்கும்.",
+      "sourceVerse": "naladiyar_252",
+      "references": []
+    },
+    {
+      "title": "பூவின் கிழத்தி",
+      "category": "பண்பாடு",
+      "description": "பூவில் (தாமரை) வசிக்கும் கிழத்தி என்பது செல்வத்திற்குரிய தெய்வமான லட்சுமியை (திருமகள்) குறிக்கும்.",
+      "sourceVerse": "naladiyar_252",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:46.751772+00:00"
+  },
+  "yazhi_urai": "நிறைய படிச்ச அறிஞர்கள் கஷ்டப்படுறதைக் கவனிச்சிருக்கீங்களா? அவங்ககிட்ட கலைமகள் (நாவின் கிழத்தி) தங்கியிருக்கிறதால, தாமரையில் இருக்கிற திருமகள் கோபிச்சுக்கிட்டு அவங்ககிட்ட போறது இல்ல.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:46.751772+00:00"
+  },
+  "transliteration": "pallāṉṟa kēḷvip payaṇuṇarvār pāḍaḷintu\nallal uḻappa ṟaṟitirēl - tolciṟappiṉ\nnāviṉ kiḻatti yuṟatalāl sērāḷē\npūviṉ kiḻatti pulantu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:46.751772+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒன்றி வரும் மோனை மற்றும் இரண்டாம் எழுத்துக்கள் ஒன்றி வரும் எதுகை நயங்கள் பாடலில் அழகாகக் கையாளப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:46.751772+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:46.751772+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:13.142224+00:00"
+  }
 }

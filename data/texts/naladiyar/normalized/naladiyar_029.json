@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "புல்நுனிமேல் நீர்போல் நிலையாமை என்றெண்ணி\nஇன்னினியே செய்க அறவினை - இன்னினியே\nநின்றான் இருந்தான் கிடந்தான்தன் கேள்அலறச்\nசென்றான் எனப்படுத லால்.",
-  "urai": null,
+  "urai": "புல்லின் நுனியில் தங்கியிருக்கும் பனித்துளி போல வாழ்க்கை நிலையற்றது என்று எண்ணி, இப்போதே அறச்செயல்களைச் செய்ய வேண்டும். மனிதன் நின்றான், இருந்தான், படுத்தான் என்று இருந்தவன், சுற்றத்தார் அழும்படி இவ்வுலகை விட்டுப் போய்விட்டான் என்று சொல்லப்படுவது உறுதி.",
   "english": "The body like dew on the tip of a blade of grass. Considering that all things are transient as the dew-drop on the tip of a blade of grass, now, now at once, do virtuous deeds! \"Even now he stood, he sat, he fell—while his kindred cried aloud he died :' such is man's history!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "புல்நுனிமேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல் + நுனி + மேல்",
+          "urichol": "பெயரிடைச்சொல் / ஏழாம் வேற்றுமைத் தொகை",
+          "etymology": "புல்லின் நுனி மேல்",
+          "gloss": "புல்லின் நுனி மீது"
         },
         {
           "form": "நீர்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "நீரைப் போன்றது",
+          "gloss": "நீர்த் துளியைப் போல"
         },
         {
           "form": "நிலையாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலை",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "நிலை + ஆமை",
+          "gloss": "நிலைபெறாத் தன்மை"
         },
         {
           "form": "என்றெண்ணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + எண்ணி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "என்று கருதி",
+          "gloss": "என்று எண்ணி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இன்னினியே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன் + இனி + ஏ",
+          "urichol": "அடுக்கி வந்த உரிச்சொல் / இடைச்சொல்",
+          "etymology": "இப்பொழுதே",
+          "gloss": "இப்பொழுதே"
         },
         {
           "form": "செய்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "செய்வாயாக",
+          "gloss": "செய்க"
         },
         {
           "form": "அறவினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + வினை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "அறமாகிய செயல்",
+          "gloss": "அறச்செயல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இன்னினியே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன் + இனி + ஏ",
+          "urichol": "அடுக்கி வந்த உரிச்சொல் / இடைச்சொல்",
+          "etymology": "இப்பொழுதே",
+          "gloss": "இப்பொழுதே"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நின்றான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "படர்க்கை வினையாலணையும் பெயர்",
+          "etymology": "நின்றவன்",
+          "gloss": "நின்றவன்"
         },
         {
           "form": "இருந்தான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "படர்க்கை வினையாலணையும் பெயர்",
+          "etymology": "இருந்தவன்",
+          "gloss": "இருந்தவன்"
         },
         {
           "form": "கிடந்தான்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிட + தான் + தன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "படுத்துக் கிடந்தவனுடைய",
+          "gloss": "படுத்துக் கிடந்தவனுடைய"
         },
         {
           "form": "கேள்அலறச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள் + அலற + ச",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சுற்றத்தார் கதறி அழ",
+          "gloss": "சுற்றத்தார் அழ"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "சென்றான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "படர்க்கை வினைமுற்று",
+          "etymology": "இறந்து சென்றான்",
+          "gloss": "இறந்துவிட்டான்"
         },
         {
           "form": "எனப்படுத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனப்படு",
+          "urichol": "செயப்பாட்டு வினை",
+          "etymology": "என்று சொல்லப்படுதலை",
+          "gloss": "என்று சொல்லப்படுவதால்"
         },
         {
           "form": "லால்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆல்",
+          "urichol": "இடைச்சொல் (ஏதுப் பொருள்)",
+          "etymology": "காரணப் பொருள் தரும் உருபு",
+          "gloss": "காரணத்தால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "யாக்கை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "உடலின் (யாக்கை) அழியாத தன்மையைப் பற்றியும், மரணம் எப்போது வேண்டுமானாலும் வரும் என்பதால் உடனே அறம் செய்ய வேண்டும் என்ற சமண மற்றும் சங்க கால நெறி.",
+      "sourceVerse": "naladiyar_029",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.443919+00:00"
+  },
+  "yazhi_urai": "புல் நுனி பனி மாதிரி வாழ்க்கை எப்ப வேணாலும் போகலாம், அதனால உடனே நல்ல காரியங்களைச் செய்யுங்க. நின்னுட்டு, உட்கார்ந்துட்டு, படுத்துட்டு இருந்தவன், சொந்தக்காரங்க அழ, திடீர்னு செத்துட்டான்ன்னு சொல்ற நிலைதான் மனுஷனுக்கு இருக்கு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.443919+00:00"
+  },
+  "transliteration": "pulnunimēl nīrpōl nilaiāmai enṟeṇṇi\ninniniyē seyka aṟaviṉai - inniniyē\nniṉṟāṉ iruntāṉ kiṭantāṉtaṉ kēḷalaṟac\nseṉṟāṉ eṉappaṭuta lāl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.443919+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் நான்கு அடிகளால் அமைந்தது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.443919+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.443919+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:29.033566+00:00"
+  }
 }

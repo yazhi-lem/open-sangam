@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடகம் செறிந்ததங் கைகளால் வாங்கி\nஅடகு பறித்துக்கொண் டட்டுக் - குடைகலனா\nஉப்பிலி வெந்தைதின் றுள்ளற்று வாழ்பவே,\nதுப்புரவு சென்றுலந்தக் கால்.",
-  "urai": null,
+  "urai": "முன்பு பொன் வளைகள் செறிந்த தம் கைகளால் பறித்துச் சென்று, கீரையைச் சமைத்து, பனை ஓலைக் குடையைக் கலமாகப் பயன்படுத்தி, உப்பு இல்லாத வெந்த உணவை உட்கொண்டு, உள்ளம் தளர்ந்து வறுமையால் வாழுவார்கள்; செல்வம் முற்றிலுமாக அழிந்த காலத்து.",
   "english": "Reverses. The hands once loaded with golden bracelets now cull the forest-herb and cook the meal; and then eat the mess unseasoned, from the palm-leaf for a dish! Thus sad at heart they live, when fortune is gone and ruin come.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கடகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வளையல்",
+          "gloss": "வளையல்"
         },
         {
           "form": "செறிந்ததங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செறி",
+          "urichol": "பெயரெச்ச விகுதி பெற்றது / ஈறுகெட்ட எதிர்மறை பெயரெச்சம் அல்லது ஐயப்பாடு",
+          "etymology": "செறிதல் என்னும் வேர்ச்சொலில் இருந்து பிறந்தது",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "கைகளால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "உடலுறுப்பு",
+          "gloss": "கைகளால்"
         },
         {
           "form": "வாங்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எடுத்து",
+          "gloss": "பறித்து/எடுத்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அடகு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீரை",
+          "gloss": "கீரை"
         },
         {
           "form": "பறித்துக்கொண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பறித்துக்கொண்டு",
+          "gloss": "பறித்துக்கொண்டு"
         },
         {
           "form": "டட்டுக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சமைத்து",
+          "gloss": "சமைத்து"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "குடைகலனா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடை + கலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஓலைக் குடை போன்ற பாத்திரம்",
+          "gloss": "குடையைக் கலமாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உப்பிலி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உப்பு + இல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உப்பு இல்லாத",
+          "gloss": "உப்பு இல்லாத"
         },
         {
           "form": "வெந்தைதின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெந்தது + தின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வெந்த உணவைத் தின்று",
+          "gloss": "வெந்த உணவைத் தின்று"
         },
         {
           "form": "றுள்ளற்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + அற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மனம் தளர்ந்து",
+          "gloss": "மனம் தளர்ந்து"
         },
         {
           "form": "வாழ்பவே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினைமுற்று",
+          "etymology": "வாழ்கின்றனர்",
+          "gloss": "வாழ்கின்றனர்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "துப்புரவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துப்புரவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம் / துய்ப்பு",
+          "gloss": "செல்வம்/உபகாரம்"
         },
         {
           "form": "சென்றுலந்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சென்று + உலந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கெட்டழிந்த",
+          "gloss": "முற்றில Nஅழிந்த"
         },
         {
           "form": "கால்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காலம்",
+          "gloss": "காலத்தில்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடைகலன்",
+      "category": "பண்பாடு",
+      "description": "பனை ஓலையைக் குடை போல் செய்து அல்லது மடித்து அதில் உணவு உட்கொள்ளும் வழக்கம் வறுமைக் காலத்தில் இருந்ததை இது காட்டுகிறது.",
+      "sourceVerse": "naladiyar_289",
+      "references": []
+    },
+    {
+      "title": "உப்பிலி வெந்தை",
+      "category": "பண்பாடு",
+      "description": "உப்பு கூடச் சேர்க்க முடியாத மிக எளிய, வறுமை நிலை உணவை இது குறிக்கிறது.",
+      "sourceVerse": "naladiyar_289",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:56.480936+00:00"
+  },
+  "yazhi_urai": "முன்னாடி தங்கம் வளையல் அணிந்த கைகளாலேயே காட்டில் கீரை பறிச்சு சமைச்சு, ஓலையைத் தட்டா வச்சு, உப்பு இல்லாத சோற்றைத் தின்னு, ரொம்ப மனசு உடைஞ்சு வாழ்வாங்க; செல்வம் பூராவும் அழிஞ்ச நேரத்துல.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:56.480936+00:00"
+  },
+  "transliteration": "kaṭakam seṟintataṅ kaikalāl vāṅki\naṭaku paṟittukkoṇ ṭaṭṭuk - kuṭaikalanā\nuppili ventaitin ṟuḷḷaṟṟu vāḻpavē,\ntuppuravu ceṇṟulaṅtak kāl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:56.480936+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) நான்கு அடிகளைக் கொண்டுள்ளது. முதல் இரண்டு அடிகளிலும் அடுத்தடுத்த அடிகளிலும் மோனை மற்றும் எதுகை நயங்கள் செம்படமாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:56.480936+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:56.480936+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:23.703317+00:00"
+  }
 }

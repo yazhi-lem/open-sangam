@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பராஅரைப் புன்னை படுகடல் தண்சேர்ப்ப\nஒராஅலும் ஒட்டலுஞ் செய்பவோ? - நல்ல\nம்ருஉச்செய் தியார்மாட்டும் தங்கு மனத்தார்\nவிராஅஅய்ச் செய்யாமை நன்று.",
-  "urai": null,
+  "urai": "குளிர்ந்த கடற்சேர்ப்பனே! பெரிய அடிமரத்தினைக் கொண்ட புன்னை மரங்கள் செழிக்கும் கடற்கரைத் தலைவனே! நிலைபெற்ற நல்ல மனத்தினராய், யாரிடத்தும் நட்புக் கொண்டுள்ளவர்கள், சிலகாலம் விலகி இருத்தலையும், சிலகாலம் நெருங்கிப் பழகுதலையும் மாற்றி மாற்றிச் செய்வார்களோ? அப்படிப்பட்ட மனநிலை மாறி மாறி வரும் தன்மையைச் செய்யாமல் இருப்பதுவே நல்லதாகும். ஒருவரிடம் கொண்ட நட்பில் நிலைத்து நிற்றலே சிறந்தது.",
   "english": "Against caprice. Lord of the cool sea-shore, where flourishes the thick-stemmed laurel ! Men whose minds are good (constant), and who adhere to whomsoever they have formed an intimacy with, will not sometimes avoid men, and at other times be intimate. It is good not to have fits of alternating warmth and indifference.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பராஅரைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பராஅர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பராஅர் + அ",
+          "gloss": "பெரிய அடிமரத்தினை உடைய"
         },
         {
           "form": "புன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புன்னை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மரத்தின் பெயர்",
+          "gloss": "புன்னை மரம்"
         },
         {
           "form": "படுகடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படுகடல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "படு + கடல்",
+          "gloss": "ஒலிக்கின்ற கடல்"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்சேர்ப்பன்",
+          "urichol": "விளிச்சொல்",
+          "etymology": "தண் + சேர்ப்பு + அ",
+          "gloss": "குளிர்ந்த கடற்கரைக்குரிய தலைவனே"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஒராஅலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒராஅல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஒராஅல் + உம்",
+          "gloss": "விலகுதலும்"
         },
         {
           "form": "ஒட்டலுஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒட்டல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஒட்டல் + உம்",
+          "gloss": "பொருந்துதலும் (நெருங்குதலும்)"
         },
         {
           "form": "செய்பவோ?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினைமுற்று வினா",
+          "etymology": "செய் + ப + ஓ",
+          "gloss": "செய்வார்களோ?"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நல் + அ",
+          "gloss": "நல்ல"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ம்ருஉச்செய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ம்ருஉச்செய்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "தியார்மாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தியார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தியார் + மாட்டு + உம்",
+          "gloss": "யாரிடத்தும்"
         },
         {
           "form": "தங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தங்கு",
+          "gloss": "நிலைபெற்றிருக்கும்"
         },
         {
           "form": "மனத்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம் + தார் (உடையோர்)",
+          "gloss": "மனத்தினையுடையவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "விராஅஅய்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விராஅய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விராஅய் + ச்",
+          "gloss": "கலந்து / மாறிமாறி"
         },
         {
           "form": "செய்யாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "செய் + ஆமை",
+          "gloss": "செய்யாமல் இருத்தல்"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நன்று",
+          "gloss": "நல்லதாகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பின் தன்மை",
+      "category": "பண்பாடு",
+      "description": "உள்ளத்தில் உறுதி கொண்ட நல்லவர்கள் யாரிடம் நட்பு கொள்கிறார்களோ, அந்த நட்பில் ஒருநாளும் விலகல் கொள்ளாமல் நிலைத்து நிற்றல் வேண்டும் என்ற உயர்ந்த பண்பு கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_246",
+      "references": []
+    },
+    {
+      "title": "கடற்சேர்ப்பன்",
+      "category": "சொல்",
+      "description": "கடல் வளமிக்க பகுதிக்கு உரிய தலைவன் என்று சங்க இலக்கிய மரபில் தலைவனைக் குறிக்கும் விளிச்சொல்.",
+      "sourceVerse": "naladiyar_246",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.832468+00:00"
+  },
+  "yazhi_urai": "குளிர்ந்த கடற்சேர்ப்பனே, நல்ல மனத்தோட யாரிடமாவது நட்பு வச்சவங்க, சில நேரம் விலகுவதும் சில நேரம் சேர்வதுமா மாறிக் செய்வாங்களா? அப்படி மாறி மாறிச் செய்யாம இருக்கிறதுதான் ரொம்ப நல்லது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.832468+00:00"
+  },
+  "transliteration": "paraaraiy punnai padukadal thaṇsērppa\noraalum ottaluñ seypavō - nalla\nmruu-chey thiyarmāttum thangu manathār\nviraa-aych seyyāmai nandru.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.832468+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நாலடி வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.832468+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.832468+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.832468+00:00"
+  }
 }

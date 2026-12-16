@@ -38,35 +38,18 @@ present; the catalog is the ingestion queue.
 
 ## 2. Target library model
 
-The current verse schema is poetry-shaped (record → lines → words). A library
-needs a broader document model. The next schema should cover:
+The broader document model is now defined as **content model v3** in
+[`data/schema/document_schema.json`](../../data/schema/document_schema.json)
+and documented in [`docs/data/CONTENT_MODEL_V3.md`](../data/CONTENT_MODEL_V3.md).
+It covers `verse | section | chapter | page | inscription | manuscript |
+artifact | ui-string | note`, tags every string with `lang` + `script`, and
+moves word glosses, translations and cultural notes into one reviewed
+`annotations[]` pipeline.
 
-```json
-{
-  "id": "thirukkural_001",
-  "workId": "thirukkural",
-  "kind": "verse | chapter | page | object | inscription | manuscript",
-  "ordinal": 1,
-  "text": {
-    "original": { "script": "Taml", "lang": "ta", "value": "..." },
-    "transliteration": { "scheme": "ISO-15919", "value": "..." },
-    "modern": { "lang": "ta", "value": "..." },
-    "translations": [
-      { "lang": "en", "value": "...", "source": "...", "rights": "..." }
-    ]
-  },
-  "glossary": [],
-  "notes": [],
-  "provenance": {
-    "source": "...",
-    "rights": "...",
-    "verified": false
-  }
-}
-```
-
-Backwards compatibility: Sangam records keep `lines[]`/`words[]`, and a
-document adapter presents them as `kind: "verse"`.
+Backwards compatibility: the v2 poetry record is a **projection** of a v3
+document (`backend/python/normalizer/model_v3.py`). Sangam records keep
+`lines[]`/`words[]` in the projection, and the `--check` CLI proves every
+record round-trips before the reader is migrated.
 
 ---
 
@@ -109,7 +92,9 @@ Sources to evaluate, in order:
 Status:
 
 1. ✅ Tirukkural (1,330 couplets) — Tamil + public-domain Pope translation
-2. ✅ Naladiyar (400) — Tamil + public-domain Pope/Ellis translation
+2. ✅ Naladiyar (400) — Tamil + public-domain Pope/Ellis translation; urai,
+   transliteration, gloss, notes and poetics drafted by the Avai studio
+   (`ai/generate_study_layers.py`, `verified: false` until scholar review)
 3. ✅ Pazhamozhi Nanuru (395/400), Nanmanikkadikai (106/100), Thirikadukam (100), Acharakkovai (97/100)
 4. ✅ Inna / Iniyavai / Kaar / Kalavazhi Narpathu (40 each), Ainthinai Aimpathu (49/50), Ainthinai Ezhupathu (65/70)
 5. ✅ Kainnilai (60), Elathi (80), Sirupanchamulam (98/100), Muthumozhikkanchi (100)

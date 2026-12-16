@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உபகாரம் செய்ததனை ஓராதே தங்கண்\nஅபகாரம் ஆற்றச் செயினும் - உபகாரம்\nதாம்செய்வ தல்லால் தவற்றினால் தீங்கூக்கல்\nவான்தோய் குடிப்பிறந்தார்க் கில்.",
-  "urai": null,
+  "urai": "நமக்கு ஒருவர் செய்த உதவியை நினைக்காமல், நமக்குத் தீமை செய்தாலும், அவர்களுக்கு நாம் நன்மையைச் செய்வதே உயர்ந்தவர்களின் இயல்பாகும். உயர்ந்த குடியில் பிறந்தவர்கள், மற்றவர் செய்த பிழையைப் பொறுத்துக்கொள்ளாமல் அவர்களுக்குத் தீமை செய்ய மாட்டார்கள். அவர்கள் எத்தகையச் சூழலிலும் பிறருக்கு நன்மை செய்வதையே தமது கடமையாகக் கொள்வர்.",
   "english": "It is not the way of the noble to do evil to those who injure them. Though men think not of good received, and do much ill to men of family whose fame has touched the sky, these still do good; nor are they wont provoked by faults, to render evil to the thankless ones.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உபகாரம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உபகாரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழிச் சிதைவு",
+          "gloss": "உதவி"
         },
         {
           "form": "செய்ததனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம் / பெயரெச்சம்",
+          "etymology": "செய் + தது + அனை",
+          "gloss": "செய்ததை"
         },
         {
           "form": "ஓராதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓர்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "ஓர் + ஆதே",
+          "gloss": "நினைக்காமல்"
         },
         {
           "form": "தங்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்",
+          "urichol": "இடைச்சொல் (இடப்பொருள்)",
+          "etymology": "தம் + கண்",
+          "gloss": "அவர்களிடத்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அபகாரம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அபகாரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழிச் சிதைவு",
+          "gloss": "தீமை"
         },
         {
           "form": "ஆற்றச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆற்ற +ச்",
+          "gloss": "மிகப்"
         },
         {
           "form": "செயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "செய் + இன் + உம்",
+          "gloss": "செய்தாலும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உபகாரம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உபகாரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழிச் சிதைவு",
+          "gloss": "உதவி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தாம்செய்வ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாம் + செய்வ",
+          "gloss": "தாம் செய்வதை"
         },
         {
           "form": "தல்லால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "இடைச்சொல் / ஈறு கெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "தது + அல்லால் (அல்லது அல்லாமல் என்னும் பொருளில் வரும் இடைச்சொல்)",
+          "gloss": "அல்வழி நீக்கி / அல்லாமல்"
         },
         {
           "form": "தவற்றினால்",
-          "root": null,
-          "urichol": null,
+          "root": "தவறு",
+          "urichol": "பெயர்ச்சொல்",
           "etymology": null,
-          "gloss": null
+          "gloss": "பிழையின் காரணமாக"
         },
         {
           "form": "தீங்கூக்கல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீங்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீங்கு + ஆக்கல்",
+          "gloss": "தீமை செய்தல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வான்தோய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வான் + தோய்",
+          "gloss": "வானைத் தொடும்"
         },
         {
           "form": "குடிப்பிறந்தார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குடி + பிறப்பார்",
+          "gloss": "குடியில் பிறந்தவர்களுக்கு"
         },
         {
           "form": "கில்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல் (எதிர்மறை)",
+          "etymology": "இல்",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உபகாரம்",
+      "category": "பண்பாடு",
+      "description": "பிறருக்குச் செய்யும் உதவி; இது உயர்ந்தோர் கைக்கொள்ள வேண்டிய முதன்மையான அறமாகும்.",
+      "sourceVerse": "naladiyar_069",
+      "references": []
+    },
+    {
+      "title": "வான்தோய் குடி",
+      "category": "பண்பாடு",
+      "description": "வானத்தைத் தொடும் அளவுக்குப் புகழ்பெற்ற உயர்ந்த குடியில் பிறந்தவர்களைக் குறிக்கும் மரபுத்தொடர்.",
+      "sourceVerse": "naladiyar_069",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.470680+00:00"
+  },
+  "yazhi_urai": "நமக்கு யாராவது கெடுதல் செய்தாலும், நாம் அவர்களுக்கு நல்லதே செய்ய வேண்டும். அதுதான் நல்ல குடும்பத்தில் பிறந்தவர்களின் நல்ல பண்பாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.470680+00:00"
+  },
+  "transliteration": "upakāram ceytataṉai ōrātē taṅkaṇ\napakāram āṟṟac ceyiṉum - upakāram\ntāmceyva tallāl tavaṟṟiṉāl tīṅkūkkal\nvāntōy kuṭipiṟantārk kil.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.470680+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.470680+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.470680+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:34.173896+00:00"
+  }
 }

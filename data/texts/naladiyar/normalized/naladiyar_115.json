@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நல்லாவின் கன்றாயின் நாகும் விலைபெறூஉம்\nகல்லாரே யாயினும் செல்வர்வாய்ச் சொற்செல்லும்\nபுல்லீரப் போழ்தின் உழவேபோல் மீதாடிச்\nசெல்லாவாம் நல்கூர்ந்தார் சொல்.",
-  "urai": null,
+  "urai": "நல்ல பசுவின் கன்றாக இருந்தால், அந்த இளம்பசுவும் நல்ல விலையைப் பெறும். அதுபோல, கல்வி கற்காதவர்களாக இருந்தாலும் செல்வந்தர்களின் சொற்கள் সমাজে எடுபடும். ஆனால், நிலத்தில் ஈரம் இல்லாத வறண்ட காலத்தில் செய்யப்படும் உழவு போல, ஏழைகளின் சொற்கள் மேற்பரப்பில் பட்டுச் செல்லுமே தவிர எங்கும் ஏற்கப்படாது.",
   "english": "The words of the rich and of the poor. A young heifer fetches a good price when it is the calf of a good cow; so the words of rich men though unlearned, pass current. Poor men's words, like the plough when moisture is scanty, merely graze the surface and are of no avail.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நல்லாவின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + ஆ",
+          "urichol": "பெயரெச்சம் / ஆறாம் வேற்றுமை",
+          "etymology": "நல்ல + பசுவின்",
+          "gloss": "நல்ல பசுவின்"
         },
         {
           "form": "கன்றாயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கன்று",
+          "urichol": "conditional",
+          "etymology": "கன்று + ஆயின்",
+          "gloss": "கன்றாக இருப்பின்"
         },
         {
           "form": "நாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இளம்பசு",
+          "gloss": "இளம்பசுவும்"
         },
         {
           "form": "விலைபெறூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விலைபெறு",
+          "urichol": "வினையெச்சம்/செயקו",
+          "etymology": "விலை + பெறு + உம்",
+          "gloss": "விலையைப் பெறும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கல்லாரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "கல்லாதவர் + ஏ",
+          "gloss": "கல்வி கற்காதவர்களாகவே"
         },
         {
           "form": "யாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும்",
+          "gloss": "இருந்தாலும்"
         },
         {
           "form": "செல்வர்வாய்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வர் + வாய்",
+          "urichol": "பெயارெச்சத் தொடர் / ஆறாம் வேற்றுமைத் தொகை",
+          "etymology": "செல்வம் உடையவரின் வாய் (பகுதி)",
+          "gloss": "செல்வமுடையவரின்"
         },
         {
           "form": "சொற்செல்லும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல் + செல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சொல் + செல்லும்",
+          "gloss": "சொற்கள் எடுபடும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "புல்லீரப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல் + ஈரம்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "குறைந்த ஈரம்",
+          "gloss": "குறைந்த ஈரமான"
         },
         {
           "form": "போழ்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போழுது",
+          "urichol": "ஐந்தாம் வேற்றுமை",
+          "etymology": "காலம்",
+          "gloss": "க காலத்தில்"
         },
         {
           "form": "உழவேபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழவு",
+          "urichol": "உவம உருபு",
+          "etymology": "உழவு + போல்",
+          "gloss": "உழவு செய்வதைப் போல"
         },
         {
           "form": "மீதாடிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மீது + ஆடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மேலே பட்டு",
+          "gloss": "மேற்பரப்பில் ஆடிச்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "செல்லாவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "செல்லா + ஆம்",
+          "gloss": "செல்லாமல் போகும்"
         },
         {
           "form": "நல்கூர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கூர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "வறுமையுற்றவர்",
+          "gloss": "ஏழைகளின்"
         },
         {
           "form": "சொல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல்",
+          "gloss": "வார்த்தைகள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "செல்வம் மற்றும் வறுமையின் தாக்கம்",
+      "category": "பண்பாடு",
+      "description": "பண்டைய காலத்தில் கல்வி அறிவு இல்லாவிட்டாலும் செல்வந்தர்களின் சொற்களுக்கே சமுதாயத்தில் மதிப்பு இருந்தது என்ற சமூக யதார்த்தத்தை இப்பகுதி காட்டுகிறது.",
+      "sourceVerse": "naladiyar_115",
+      "references": []
+    },
+    {
+      "title": "உழவு ஒப்புமை",
+      "category": "பண்பாடு",
+      "description": "ஈரமில்லாத வறண்ட நிலத்தில் உழுவது ஆழமாகச் செல்லாமல் மேலோட்டமாகவே நின்றுவிடும்; அதுபோல ஏழைகளின் சொற்களும் பயனின்றிப் போகும் என்ற உவமை கையாண்டுள்ளது.",
+      "sourceVerse": "naladiyar_115",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.994694+00:00"
+  },
+  "yazhi_urai": "நல்ல பசுவின் கன்றுக்கும் நல்ல விலை உண்டு; அதுபோல படிக்காத செல்வந்தர்களின் சொற்களும் உலகில் மதிப்பு பெறும். ஆனால், ஈரம் இல்லாத நிலத்தில் உழுவது போல், ஏழைகளின் சொற்களுக்கு எங்குமே மதிப்பு இருக்காது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.994694+00:00"
+  },
+  "transliteration": "nallāvin kanṟāyin nākum vilaifeṟūum\nkallāṟē yāyinum selvarvāyc coṟsellum\npullīrap pōḻtin uḻavēpōl mītāṭic\nsellāvām nalkūrnṯār sol.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.994694+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் இப்பாடலில் அழகுறப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.994694+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.994694+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:48.458271+00:00"
+  }
 }

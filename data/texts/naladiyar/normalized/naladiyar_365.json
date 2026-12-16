@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தலையே தவமுயன்று வாழ்தல் ஒருவர்க்\nகிடையே இனியார்கண் தங்கல் - கடையே\nபுணராதென் றெண்ணிப் பொருள்நசையால் தம்மை\nஉணரார்பின் சென்று நிலை.",
-  "urai": null,
+  "urai": "ஒரு மனிதனுக்குச் சிறந்த வாழ்க்கை என்பது தவத்தை மேற்கொண்டு வாழ்வதாகும். நடுத்தரமான வாழ்க்கை என்பது அன்பு உடைய உறவினர்களுடன் இணைந்து வாழ்வதாகும். மிகவும் இழிவான வாழ்க்கை என்பது நம்மிடம் செல்வம் இல்லை என்று கருதி, பொருளின் மீதுள்ள ஆசையால் நம்மைப் புரிந்து கொள்ளாதவர்களின் பின்னால் சென்று தாழ்ந்து நிற்பதாகும்.",
   "english": "Different modes of life. The best thing is a life spent in penitential practices. The middle course is to live with dear ones around. The worst of all is, with the thought that we have not enough, through desire of wealth subserviently to follow those who understand us not.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தலையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தலை என்ற சொல்லின் நீட்சி",
+          "gloss": "முதன்மையானது / சிறந்தது"
         },
         {
           "form": "தவமுயன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவம் + முயல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தவத்தைச் செய்து முயன்று வாழ்தல்",
+          "gloss": "தவம் செய்து"
         },
         {
           "form": "வாழ்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "வாழ் என்ற பகுதியிலிருந்து பிறந்தது",
+          "gloss": "வாழ்தல்"
         },
         {
           "form": "ஒருவர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒருவர் என்ற சொல்லின் உருபு ஏற்ற வடிவம்",
+          "gloss": "ஒரு மனிதனுக்கு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கிடையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "இடைச்சொல் / பெயர்ச்சொல்",
+          "etymology": "இடை என்ற சொல்லின் திரிபு",
+          "gloss": "நடுத்தரமானது"
         },
         {
           "form": "இனியார்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனியவர்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இனியவர் + கண்",
+          "gloss": "இனியவரிடத்து"
         },
         {
           "form": "தங்கல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தங்கு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "தங்குதலில் இருந்து வந்தது",
+          "gloss": "வாழ்தல் / தங்குதல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கடையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடை என்ற சொல்லின் நீட்சி",
+          "gloss": "கீழானது / இழிவானது"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "புணராதென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புணர் +ாது + என்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொருள் பொருந்தாது என்று",
+          "gloss": "உதவாது என்று"
         },
         {
           "form": "றெண்ணிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எண்ணி என்ற சொல்லின் திரிபு",
+          "gloss": "என்று கருதி"
         },
         {
           "form": "பொருள்நசையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள் + நசை",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "பொருள் மீதுள்ள ஆசையினால்",
+          "gloss": "செல்வத்தின் மீதான ஆசையால்"
         },
         {
           "form": "தம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "புணர்ச்சி வடிவம்",
+          "etymology": "தாம் என்ற சொல்லின் இரண்டாம் வேற்றுமை",
+          "gloss": "தம்மை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உணரார்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம் + பின்",
+          "etymology": "உணராதார் + பின்",
+          "gloss": "மதித்து அறியாதவர்களின் பின்னே"
         },
         {
           "form": "சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சென்று என்ற சொல்லிலிருந்து",
+          "gloss": "போய்"
         },
         {
           "form": "நிலை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "தொழிற்பெயர் / பெயர்ச்சொல்",
+          "etymology": "நிலைத்தல்",
+          "gloss": "நிற்றல் / வாழ்தல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தவ வாழ்க்கை",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கிய மற்றும் நீதி இலக்கியங்களில் துறவு மற்றும் தவம் செய்தலே மனித வாழ்வின் உயர்ந்த நிலையாக மதிக்கப்பட்டது.",
+      "sourceVerse": "naladiyar_365",
+      "references": []
+    },
+    {
+      "title": "பொருள் நசை",
+      "category": "சொல்",
+      "description": "பொருள் மீதுள்ள ஆசை (நசை) மனிதனைத் தகுதியற்றவர்கள் பின்னே செல்லத் தூண்டும் இழிவான செயலாகக் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_365",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:14.951089+00:00"
+  },
+  "yazhi_urai": "தவம் செஞ்சி வாழுறதுதான் இருக்கதுலயே ரொம்ப நல்ல வழி. குடும்பத்தோட சொந்தக்காரங்களோட சேர்ந்து வாழுறது நடுநிலையான வாழ்க்கை. ஆனா, பணம் பத்தலன்னு நெனைச்சு, நம்ம மனசு என்னன்னு புரியாதவிக பின்னாடியே போய்க் கையேந்தி நிக்குறதுதான் ரொம்பக் கேவலமான வழி.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:14.951089+00:00"
+  },
+  "transliteration": "talaiyē tavamuyaṉṟu vāṉṟal oruvar-k\nkiṭaiyē iṉiyārkaṇ thaṅkal - kaṭaiyē\npuṇarāteṉ-ṟeṇṇip poruḷ-nasaiyāl thammai\nuṇarārp-iṉ ceṉṟu nilai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:14.951089+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்த வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:14.951089+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:14.951089+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:46.249007+00:00"
+  }
 }

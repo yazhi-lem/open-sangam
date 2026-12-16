@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெருங்கட லாடிய சென்றார் ஒருங்குடன்\nஓசை அவிந்தபின் ஆடுது மென்றற்றால்\nஇற்செய் குறைவினை நீக்கி அறவினை\nமற்றறிவாம் என்றிருப்பார் மாண்பு.",
-  "urai": null,
+  "urai": "பெரிய கடலில் நீராடச் சென்றவர்கள், கடலின் அலை ஓசை அடங்கிய பின்னரே நீராடுவோம் என்று காத்திருப்பதைப் போன்றது செயலாகும். அதுபோல, இல்லறக் கடமைகளைச் செய்து முடித்துவிட்டுப் பின்னரே அறப்பணிகளைச் செய்வோம் என்று எண்ணி இருப்பவர்களின் அறியாமைத் தன்மை ஒத்ததாகும். இல்வாழ்வின் பணிகளை முற்றிலும் நீக்கிவிட்டு அறம் செய்வோம் என்பது எப்பொழுதும் இயலாத செயலாகும். இவர்களின் இத்தகைய எண்ணம் பேதைமைத் தன்மையைக் குறிப்பதாகும்.",
   "english": "Postponing virtuous action to a time that never arrives. They went to bathe in the great sea, but cried 'we will wait till all its roar is hushed, then bathe!' Such is their worth who say, 'we will get rid of all our household toils and cares and then we will practise virtue and be wise.'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெருங்கட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை + கடல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பெரிய கடலை உடைய",
+          "gloss": "பெரிய கடல்"
         },
         {
           "form": "லாடிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நீராடச் சென்ற",
+          "gloss": "நீராடிய"
         },
         {
           "form": "சென்றார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "படர்க்கை பலர்பால் வினைமுற்று",
+          "etymology": "சென்றவர்கள்",
+          "gloss": "சென்றவர்"
         },
         {
           "form": "ஒருங்குடன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருங்கு",
+          "urichol": "இடைச்சொல் / உரிச்சொல்",
+          "etymology": "ஒன்றாக",
+          "gloss": "ஒன்றாக"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "ஓசை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓசை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒலி",
+          "gloss": "அலை ஓசை"
         },
         {
           "form": "அவிந்தபின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அடங்கிய பின்பு",
+          "gloss": "ஓசை நின்ற பிறகு"
         },
         {
           "form": "ஆடுது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆடு",
+          "urichol": "வினையெச்சம் / இடைச்சொல்",
+          "etymology": "நீராடுவோம் என்று",
+          "gloss": "நீராடுவோம்"
         },
         {
           "form": "மென்றற்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம் + தால் / ஐயப்பாடு",
+          "urichol": "உவம உருபு",
+          "etymology": "என்றது போன்றது",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "இற்செய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் + செய்",
+          "urichol": "வினையடை",
+          "etymology": "வீட்டில் செய்யும்",
+          "gloss": "இல்லறச் செயல்களை"
         },
         {
           "form": "குறைவினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறை + வினை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடமைகள்",
+          "gloss": "கடமைகளை"
         },
         {
           "form": "நீக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒழித்து",
+          "gloss": "முடித்துவிட்டு"
         },
         {
           "form": "அறவினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + வினை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நற்செயல்கள்",
+          "gloss": "அறச்செயல்களை"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "மற்றறிவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + அறி",
+          "urichol": "வினைமுற்று",
+          "etymology": "பின்பு செய்வோம்",
+          "gloss": "பின்னரே செய்வோம்"
         },
         {
           "form": "என்றிருப்பார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + இரு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "என்று காத்திருப்பவர்",
+          "gloss": "என்று காத்திருப்பவர்களின்"
         },
         {
           "form": "மாண்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாண்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை / அறியாமை",
+          "gloss": "அறிவுடைமை (இங்கு அறியாமை)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கடல் ஓசை",
+      "category": "பண்பாடு",
+      "description": "கடல் அலைகளின் ஓசை எப்போதுமே அடங்காது; அது இயற்கையின் இயல்பு. அதைக் காத்து நிற்பது எவ்வளவு முட்டாள்தனமோ, அவ்வளவு முட்டாள்தனமானது இல்லறக் கடமைகளை முடித்துவிட்டு அறம் செய்யலாம் என்று காத்திருப்பதும்.",
+      "sourceVerse": "naladiyar_332",
+      "references": []
+    },
+    {
+      "title": "அறவினை",
+      "category": "சொல்",
+      "description": "அறம் சார்ந்த செயல்கள். காலம் தாழ்த்தாமல் உடனுக்குடன் செய்ய வேண்டிய நற்செயல்களைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_332",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:44.465938+00:00"
+  },
+  "yazhi_urai": "கடல் அலை ஓசை நின்ற பிறகுதான் குளிப்போம் என்று சொல்வது போலத்தான் இதுவும். வீட்டுக் காரியங்களை எல்லாம் முடித்துவிட்டுத்தான் தருமம் செய்வோம் என்று காலம் தாழ்த்தி இருப்பவர்கள் முட்டாள்கள் ஆவர்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:44.465938+00:00"
+  },
+  "transliteration": "peruṅkaṭalāṭiya ceṉṟār oruṅkuṭaṉ\nōcai aviṅtapiṉ āṭutu meṉṟaṟṟāl\niṟcey kuṟaiviṉai nīkki aṟaviṉai\nmaṟṟaṟivām eṉṟiruppār māṇpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:44.465938+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நான்கு அடிகளில் இயற்றப்பட்டுள்ளதுடன், அடிதோறும் மோனை மற்றும் இரண்டாம் எழுத்து ஒத்த எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:44.465938+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:44.465938+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:44.465938+00:00"
+  }
 }

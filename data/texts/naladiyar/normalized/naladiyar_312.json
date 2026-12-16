@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நாப்பாடம் சொல்லி நயமுணர்வார் போல்செறிக்கும்\nதீப்புலவர் சேரார் செறிவுடையார் - தீப்புலவன்\nகோட்டியுள் குன்றக் குடிப்பழிக்கும் அல்லர்க்கால்\nதோட்புடைக் கொள்ளா எழும்.",
-  "urai": null,
+  "urai": "தீய கல்வி அறிவுடையவர், தாம் மனப்பாடம் செய்தவற்றின் உண்மையான பொருளை உணராமல், அதனைப் பிறரிடம் சொல்லித் திரிவர். சான்றோர்கள் அத்தகைய தீப்புலவரை அணுக மாட்டார்கள். அவையில் தோற்றுப்போகும் போது, அத்தீப்புலவன் எதிரிகளின் குடிப்பிறப்பைக் இகழ்ந்து பேசுவான்; அல்லது சண்டையிட முற்பட்டுத் தோளைத் தட்டிக்கொண்டு எழுவான்.",
   "english": "Avoid the angry violent disputant. Well-disciplined men come not near the heretic (=man of evil learning, the teacher of an evil system), who stores up (in his memory certain formulas, comp. 304), as though he understood their worth, and repeats them by rote (lit. as a tongue-lesson). The heretic, if worsted in the assembly, will abuse the family (of his opponents); or he will spring up and challenge them to fight.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நாப்பாடம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாப்பாடம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாவில் பயின்றுள்ள பாடம்",
+          "gloss": "மனப்பாடம்"
         },
         {
           "form": "சொல்லி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சொல் என்னும் பகுதியிலிருந்து உருவானது",
+          "gloss": "கூறி"
         },
         {
           "form": "நயமுணர்வார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நயம் உணர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "நயம் + உணர் + வார்",
+          "gloss": "பொருள் உணர்வார் போல"
         },
         {
           "form": "போல்செறிக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல் செறி",
+          "urichol": "வினைமுற்று / பெயரெச்சம்",
+          "etymology": "போல் + செறிக்கும்",
+          "gloss": "போலச் செறிக்கும் (ஐயப்பாடு)"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தீப்புலவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை + புலவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீய அறிவுடைய புலவர்",
+          "gloss": "தீய புலவர்"
         },
         {
           "form": "சேரார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "சேர் + ஆர்",
+          "gloss": "அணுக மாட்டார்கள்"
         },
         {
           "form": "செறிவுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செறிவுடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செறிவு + உடையார்",
+          "gloss": "சான்றோர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தீப்புலவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை + புலவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீய புலவன்",
+          "gloss": "தீய புலவன்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கோட்டியுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோட்டி",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "கோட்டி + உள்",
+          "gloss": "சபையுள்"
         },
         {
           "form": "குன்றக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குன்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "குன்று + அக்",
+          "gloss": "குறைய"
         },
         {
           "form": "குடிப்பழிக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி பழி",
+          "urichol": "வினைமுற்று",
+          "etymology": "குடி + பழிக்கும்",
+          "gloss": "குலத்தைப் பழித்துரைக்கும்"
         },
         {
           "form": "அல்லர்க்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்லர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தோட்புடைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோள் புடை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தோள் + புடை",
+          "gloss": "தோளைத் தட்டி"
         },
         {
           "form": "கொள்ளா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "கொள் + ஆ",
+          "gloss": "கொள்ளாமல்"
         },
         {
           "form": "எழும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழு",
+          "urichol": "வினைமுற்று",
+          "etymology": "எழு + உம்",
+          "gloss": "எழுந்து நிற்பான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அவையறிதல்",
+      "category": "பண்பாடு",
+      "description": "அறிவற்ற தீயவர்கள் கூடும் அவைகளில் சான்றோர்கள் கலந்துகொள்ள மாட்டார்கள் என்பதை இப்பகுதி விளக்குகிறது.",
+      "sourceVerse": "naladiyar_312",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:31.397898+00:00"
+  },
+  "yazhi_urai": "பொருளறியாமல் மனப்பாடம் செய்து ஒப்புவிக்கும் தீயவர்களை நல்லவர்கள் நெருங்க மாட்டார்கள். சபை நடுவே தோற்றுப் போகும்போது, அந்தத் தீயவன் எதிரிகளின் குலத்தைப் பற்றித் தூற்றுவான் அல்லது சண்டைக்குத் தோள் தட்டி எழுவான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:31.397898+00:00"
+  },
+  "transliteration": "nāppāṭam solli nayamuṇarvār pōlseṟikkum\ntīppulavar sērār seṟivuṭaiyār - tīppulavan\nkōṭṭiyuḷ kuṉṟak kuṭip-paḻikkum allark-kāl\ntōṭ-puṭaik koḷḷā eḻum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:31.397898+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும், இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:31.397898+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:31.397898+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:31.397898+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நரம்பெழுந்து நல்கூர்ந்தா ராயினும் சான்றோர்\nகுரம்பெழுந்து குற்றங்கொ ண்டேறார் - உரங்கவறா\nஉள்ளமெனும் நாரினால் கட்டி உளவரையால்\nசெய்வர் செயற்பா லவை.",
-  "urai": null,
+  "urai": "உடம்பில் நரம்புகள் வெளியே தெரியும் அளவுக்கு மிகவும் வறுமைப்பட்ட நிலையிலும் சான்றோர் தவறான செயல்களில் ஈடுபட மாட்டார்கள். அவர்கள் மனத்தை அறிவு என்னும் தூணில், விடாமுயற்சி என்னும் நாரால் கட்டி, தங்களால் இயன்ற அளவில் முறைசார்ந்த நற்செயல்களைச் செய்வார்கள். வறுமை வந்தாலும் மேன்மக்கள் நெறிதவறித் தீய செயல்களைச் செய்ய மாட்டார்கள்.",
   "english": "The excellent are not led by want to commit evil. The excellent though emaciated and poor, do not transgress the limits of virtue and commit evil. With wisdom for the pillar, with perseverance as the band, they bind (the mind); and as long as they live they do what it behoves them to do.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நரம்பெழுந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நரம்பு + எழுந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நரம்பு வெளிப்பட்டுத் தோன்றுதல்",
+          "gloss": "நரம்புகள் வெளியே தெரியும் வண்ணம்"
         },
         {
           "form": "நல்கூர்ந்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கூர்",
+          "urichol": "வினையாலணையும் பெயர் (விகுதி குறைந்து வந்தது)",
+          "etymology": "நல்கூர் + தார் / ஆர்",
+          "gloss": "வறுமையுற்றவர்"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உம்மைப் பொருளில் வருவது",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நிறைந்த குணமுடையோர்",
+          "gloss": "அறிவுடையோர் / நல்லோர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "குரம்பெழுந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குரம்பு + எழுந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உடல் கூம்புதலைக் குறிப்பது",
+          "gloss": "உடல் வற்றி மெலிந்து"
         },
         {
           "form": "குற்றங்கொ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குற்றம் + கொள்",
+          "gloss": "தீமையை"
         },
         {
           "form": "ண்டேறார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏறு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "கொண்டு + ஏறார்",
+          "gloss": "மேற்கொள்ள மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உரங்கவறா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரம் + கவறா",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மனவலிமை கலங்காமல்",
+          "gloss": "மனவலிமை குன்றாமல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உள்ளமெனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்ளம் + எனும்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மனம் என்று சொல்லப்படும்",
+          "gloss": "மனம் என்னும்"
         },
         {
           "form": "நாரினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நார்",
+          "urichol": "கருவிப்பொருள்",
+          "etymology": "நார் போன்ற கட்டு",
+          "gloss": "நாரினால்"
         },
         {
           "form": "கட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கட்டுப்படுத்துதல்",
+          "gloss": "கட்டி"
         },
         {
           "form": "உளவரையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + அளவு + ஆல்",
+          "urichol": "கருவிப்பொருள்",
+          "etymology": "தமது மன / உடல் அளவுக்கு ஏற்ப",
+          "gloss": "தங்களால் இயன்ற அளவில்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "செய்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செய்தலைச் செய்தல்",
+          "gloss": "செய்வார்கள்"
         },
         {
           "form": "செயற்பா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செயல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செயல் + பால்",
+          "gloss": "செய்யத்தக்க செயல்களை"
         },
         {
           "form": "லவை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவை",
+          "urichol": "பகுதி விகுதி பிரிப்பு",
+          "etymology": "பால் + அவை",
+          "gloss": "அத்தகையவற்றை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றோர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "எத்தகைய வறுமை நிலையிலும் உயர்ந்த பண்பைக் கைவிடாதவர்களே சான்றோர் என்று சங்க இலக்கியமும் அறநூல்களும் போற்றுகின்றன.",
+      "sourceVerse": "naladiyar_153",
+      "references": []
+    },
+    {
+      "title": "மனக் கட்டுப்பாடு",
+      "category": "பண்பாடு",
+      "description": "உள்ளத்தை நாரினால் கட்டுவது என்பது மனதை ஒருமுகப்படுத்தித் தீய வழியில் செல்லாமல் காக்கும் ஞானத்தைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_153",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:26.754790+00:00"
+  },
+  "yazhi_urai": "ரொம்பவே வறுமையில வாடினாலும் நல்லவங்க தப்பு பண்ண மாட்டாங்க. அவங்க மனசைக் கட்டுப்படுத்தி, தங்களால முடிஞ்ச நல்ல காரியங்களை மட்டுமே செய்வாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:26.754790+00:00"
+  },
+  "transliteration": "narambezhunthu nalkoorndhaa raayinum saanRoor\nkurambezhunthu kuttrangon deRar - urangkavaRa\nullamenum naarinaal katti ulavaraைyal\nseyvar seyapa lavai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:26.754790+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை நயமும், இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை நயமும் கொண்டு சீராகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:26.754790+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:26.754790+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:45.364704+00:00"
+  }
 }

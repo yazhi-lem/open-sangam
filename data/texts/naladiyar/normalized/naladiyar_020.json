@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஆட்பார்த் துழலும் அருளில்கூற் றுண்மையால்\nதோட்கோப்புக் காலத்தால் கொண்டுய்ம்மின் - பீட்பிதுக்கிப்\nபிள்ளையைத் தாய்அலறக் கோடலான் மற்றதன்\nகள்ளம் கடைப்பிடித்தல் நன்று.",
-  "urai": null,
+  "urai": "எந்த நேரத்திலும் மனிதர்களைத் தேடித் திரியும் அருள் இல்லாத கூற்றுவன் (இயமன்) உண்மையாக இருப்பதால், இளமை நீங்குவதற்கு முன்பே அறம் செய்து உய்யுங்கள். பெருமையைச் சிதைத்து, தாய் அலறும்படி பৈயக் குழந்தையையும் அவன் பறித்துச் செல்வதால், அவனுடைய வஞ்சனையான செயல்களை மனத்தில் கொண்டு எச்சரிக்கையாக இருப்பது நல்லது. இது இளமையின் நிலையாமையையும் கூற்றுவனின் கொடுமையையும் விளக்குகிறது.",
   "english": "The infant slain by death. Relentless death is roaming round, and eyes his man! 'Tis true. Take up your wallet, scape betimes. He bears away the new-born babe, while the mother sorely laments. It is good to bear in mind his guile.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஆட்பார்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆள் + பார்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மக்களைத் தேடிப் பார்த்தல்",
+          "gloss": "மக்களைத் தேடி"
         },
         {
           "form": "துழலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துழல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தேடித் திரிதல்",
+          "gloss": "சுற்றித் திரிகின்ற"
         },
         {
           "form": "அருளில்கூற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருள் + இல் + கூற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கருணை இல்லாத எமன்",
+          "gloss": "அருளற்ற எமன்"
         },
         {
           "form": "றுண்மையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்மை",
+          "urichol": "ஏதுப் பொருள்",
+          "etymology": "இருப்பதால்",
+          "gloss": "இருப்பதனால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தோட்கோப்புக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோள் + கோப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இளமைப் பருவம் / உடல் வலிமை",
+          "gloss": "இளமைப் பருவம்"
         },
         {
           "form": "காலத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காலம்",
+          "urichol": "கருவிப் பொருள்",
+          "etymology": "தக்க காலத்தில்",
+          "gloss": "தக்க காலத்தில்"
         },
         {
           "form": "கொண்டுய்ம்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள் + உய்",
+          "urichol": "ஏவல் வினை",
+          "etymology": "ஈடேற்றம் பெறுதல்",
+          "gloss": "உய்ந்து பிழையுங்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பீட்பிதுக்கிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பீடு + பிதுக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெருமை அல்லது வாழ்வைச் சிதைத்து",
+          "gloss": "பெருமையைச் சிதைத்து"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பிள்ளையைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிள்ளை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறு குழந்தை",
+          "gloss": "குழந்தையை"
         },
         {
           "form": "தாய்அலறக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாய் + அலறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாய் கதறி அழ",
+          "gloss": "தாய் அலறும்படி"
         },
         {
           "form": "கோடலான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "காரணப் பொருள்",
+          "etymology": "எடுத்துச் செல்வதால்",
+          "gloss": "கொள்வதனால்"
         },
         {
           "form": "மற்றதன்",
-          "root": null,
+          "root": "சுட்டுப்பெயர் / இடைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மற்றை என்னும் சுட்டு அடியாகப் பிறந்த சொல்",
+          "gloss": "அந்தக் கூற்றின் (இயமனது)"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கள்ளம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கள்ளம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வஞ்சனை",
+          "gloss": "வஞ்சனையை"
         },
         {
           "form": "கடைப்பிடித்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடைப்பிடி",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "மனத்தில் கொள்ளுதல்",
+          "gloss": "மனத்தில் கொள்ளுதல்"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நல்லது",
+          "gloss": "மிக நல்லது."
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூற்றுவன்",
+      "category": "பண்பாடு",
+      "description": "உயிரைக் கவரும் எமனைத் தமிழ் இலக்கியங்கள் கூற்றுவன் அல்லது கூற்று என்று குறிப்பிடுகின்றன.",
+      "sourceVerse": "naladiyar_020",
+      "references": []
+    },
+    {
+      "title": "இளமை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "வாழ்வின் இளமையும் உடலின் வலிமையும் நிலைபெற்றவை அல்ல என்பதை நாலடியார் போன்ற அறநூல்கள் தொடர்ந்து வலியுறுத்துகின்றன.",
+      "sourceVerse": "naladiyar_020",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.002989+00:00"
+  },
+  "yazhi_urai": "கூற்றுவன் எப்போது வேண்டுமானாலும் உயிரை எடுப்பான்; அதனால் காலம் தாழ்த்தாமல் நல்ல செயல்களைச் செய்யுங்கள். பெத்த தாய் அலறும்படி பச்சிளம் குழந்தையையும் அவன் விட்டுவைப்பதில்லை. இதை நினைவில் கொண்டு, அவனது சூழ்ச்சியைப் புரிந்து வாழ்வதுதான் புத்திசாலித்தனம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.002989+00:00"
+  },
+  "transliteration": "āṭpārth tuḻalum aruḷil kūṟṟuṇmaiyāl\ntōṭkōppuk kālattāl koṇṭuymmin - pīṭpiṯukkip\npiḷḷaiyaiṯ thāy alaṟak kōṭalān maṟṟaṯan\nkaḷḷam kaṭaippiṯiththal naṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.002989+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட நேரிசை வெண்பா வகையைச் சேர்ந்தது. முதல் இரண்டு அடிகளிலும் அடுத்த இரண்டு அடிகளிலும் சீர்கள் வெண்பா தளமையோடு வந்துள்ளன. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் (ஆட்பார்த் - தோட்கோப்புக் / பிள்ளையைத் - கள்ளம்), முதல் எழுத்து ஒன்றிவரும் மோனை நயமும் இதில் காணப்படுகின்றன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.002989+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:27.002989+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:25.187534+00:00"
+  }
 }

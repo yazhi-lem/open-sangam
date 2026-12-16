@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நீர்மையே யன்றி நிரம்ப எழுந்ததங்\nகூர்மையும் எல்லாம் ஒருங்கிழப்பர் - கூர்மையின்\nமுல்லை அலைக்கும் எயிற்றாய். நிரப்பென்னும்\nஅல்லல் அடையப்பட் டார்.",
-  "urai": null,
+  "urai": "முல்லை அரும்பைப் போன்ற பற்களை உடையவளே! வறுமை என்னும் துன்பத்திற்கு ஆளானவர்கள், தங்கள் இயல்பான நற்பண்புகளையும், நிறைந்த கல்வியால் பெற்ற அறிவுக் கூர்மையையும் ஒருசேர இழந்துவிடுவார்கள்.",
   "english": "Poverty ruins all. O thou whose teeth vie in sharpness with jasmine buds! — When sharp distress of poverty assails, men lose all their attributes of goodness at once, with the mind's acuteness gained from amplest stores of wisdom.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நீர்மையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீர்மை + ஏ (அசை நிலை)",
+          "gloss": "இயல்பான நற்பண்பு"
         },
         {
           "form": "யன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல்வழிப் பொருள் தரும் இடைச்சொல்",
+          "gloss": "அல்லாமல்"
         },
         {
           "form": "நிரம்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிரம்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நிரம்புதல் பகுதியில் இருந்து",
+          "gloss": "நிறைந்த"
         },
         {
           "form": "எழுந்ததங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழுந்தது",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "எழு + தது + அங்",
+          "gloss": "உண்டான"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கூர்மையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூர்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூர் + மை + உம்",
+          "gloss": "அறிவுக் கூர்மை"
         },
         {
           "form": "எல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லாம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முழுமைப் பொருள் தரும் சொல்",
+          "gloss": "அனைத்தையும்"
         },
         {
           "form": "ஒருங்கிழப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழ",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஒருங்கு + இழப்பர்",
+          "gloss": "ஒன்றாக இழந்துவிடுவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கூர்மையின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூர்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூர்மை + இன்",
+          "gloss": "கூர்மையைக் கொண்டு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "முல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முல்லை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முல்லைக் கொடியின் மலர்",
+          "gloss": "முல்லை அரும்பு"
         },
         {
           "form": "அலைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அலைத்தல் பகுதியில் இருந்து",
+          "gloss": "ஒப்பிட்டு வெல்லும்"
         },
         {
           "form": "எயிற்றாய்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எயிற்று",
+          "urichol": "விளிப் பெயர்ச்சொல்",
+          "etymology": "எயிறு + ஆய்",
+          "gloss": "பற்களை உடையவளே"
         },
         {
           "form": "நிரப்பென்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிரப்பு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிரப்பு + என்னும்",
+          "gloss": "வறுமை என்று சொல்லப்படும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அல்லல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்லல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்பம் தரும் சொல்",
+          "gloss": "துன்பம்"
         },
         {
           "form": "அடையப்பட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அடையப்பட்டு என்பதன் ஈறு கெட்டது",
+          "gloss": "அடைந்து"
         },
         {
           "form": "டார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "டார்",
+          "urichol": "வினைமுற்று விகுதி",
+          "etymology": "பன்மை வினைமுற்று",
+          "gloss": "மனிதர்கள் ஆவர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நிரப்பு",
+      "category": "சொல்",
+      "description": "வறுமை என்பதைக் குறிக்கும் சங்க இலக்கியச் சொல்.",
+      "sourceVerse": "naladiyar_287",
+      "references": []
+    },
+    {
+      "title": "வறுமையின் கொடுமை",
+      "category": "பண்பாடு",
+      "description": "வறுமையானது மனிதனின் நற்பண்புகளையும் அறிவையும் கூட அழித்துவிடும் என்ற சங்க கால சமூகப் பார்வை.",
+      "sourceVerse": "naladiyar_287",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:48.880768+00:00"
+  },
+  "yazhi_urai": "முல்லை மொட்டுப் போன்ற பற்களை உடைய பெண்ணே! வறுமை வந்துவிட்டால், மனிதர்கள் தங்கள் நல்ல குணங்களையும், அறிவுக் கூர்மையையும் முற்றிலுமாக இழந்து விடுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:48.880768+00:00"
+  },
+  "transliteration": "nīrmaiyē yaṉṟi niramba eḻuntataṅ\nkūrmaiyum ellām oruṅkiḻapar - kūrmaiyiṉ\nmullai alaikkum eyiṟṟāy. nirapp*eṉṉum\nallal aṭaiyappaṭ ṭār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:48.880768+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பா விதிப்படி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:48.880768+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:48.880768+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:48.880768+00:00"
+  }
 }

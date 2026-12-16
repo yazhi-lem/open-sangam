@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மதித்திறப் பாரும் இறக்க மதியா\nமதித்திறப் பாரும் இறக்க - மதித்தேறி\nஈயும் தலைமேல் இருத்தலால் அஃதறிவார்\nகாயும் சுதமின்மை நன்று.",
-  "urai": null,
+  "urai": "நம்மைப் போற்றி மதித்துச் செல்வோரும் செல்லட்டும்; நம்மை மதிக்காமல் இகழ்ந்து செல்வோரும் செல்லட்டும். பெரியாரது தலைமேல் ஏறி ஈ அமர்ந்தாலும், அதனைப் பொறுத்துக் கொள்வது போல, அத்தகைய தன்மையை அறிந்த அறிவுடையோர் சினம் கொள்ளாமல் இருப்பது மிகவும் நல்லது. ஒருவர்க்கும் கோபம் கொள்ளாதிருத்தலே சான்றோர்க்கு அழகாகும்.",
   "english": "Disregard of the esteem or disesteem of men. Who pass esteeming us, let them pass on! And those who contemn and trample on us as they pass, let them too pass on! If even a fly (especially unclean) should climb, trampling on their head, it is well that the wise who know its worth, should feel no wrath.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மதித்திறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மதித்தல் + இறத்தல்",
+          "gloss": "மதித்துச் செல்வோரும்"
         },
         {
           "form": "பாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "பயில்தல்",
+          "etymology": "பார்",
+          "gloss": "செல்பவரும்"
         },
         {
           "form": "இறக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறங்கு",
+          "urichol": "செய்து என் எச்சம்",
+          "etymology": "இறங்கு",
+          "gloss": "கடந்து செல்ல"
         },
         {
           "form": "மதியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதி",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "மதி - மதியா",
+          "gloss": "மதிக்காமல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மதித்திறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மதித்தல் + இறத்தல்",
+          "gloss": "மதித்துச் செல்வோரும்"
         },
         {
           "form": "பாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "பயில்தல்",
+          "etymology": "பார்",
+          "gloss": "செல்பவரும்"
         },
         {
           "form": "இறக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறங்கு",
+          "urichol": "செய்து என் எச்சம்",
+          "etymology": "இறங்கு",
+          "gloss": "கடந்து செல்ல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மதித்தேறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஈயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஈ",
+          "gloss": "ஈயும்"
         },
         {
           "form": "தலைமேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "வேற்றுமைத் தொகை",
+          "etymology": "தலை + மேல்",
+          "gloss": "தலைமீது"
         },
         {
           "form": "இருத்தலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "காரணப் பெயரெச்சம்",
+          "etymology": "இருத்தல்",
+          "gloss": "இருப்பதனால்"
         },
         {
           "form": "அஃதறிவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஃது + அறி",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "அஃது + அறிவார்",
+          "gloss": "அதனை அறிபவர்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "காயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காய்",
+          "gloss": "சினக்கும்"
         },
         {
           "form": "சுதமின்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுதம்",
+          "urichol": "எதிர்மறைப் பெயர்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நன்று",
+          "gloss": "நல்லது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சினம் இன்மை",
+      "category": "பண்பாடு",
+      "description": "மற்றவர்கள் இகழ்ந்தாலும், ஈ போன்ற எளிய உயிர்கள் தீமை செய்தாலும் சினம் கொள்ளாமல் இருக்கும் பெருந்தன்மையை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_061",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:44.646102+00:00"
+  },
+  "yazhi_urai": "நம்ம மதிப்பவர்களும் மதிக்காதவர்களும் போனால் போகட்டும் விட்டுவிடுங்கள். ஈயானது நம் தலைமேல் வந்து உட்கார்ந்தால் கூட கோபப்படாமல் இருக்கிற அறிவைப் போல, சினம் கொள்ளாமல் இருப்பது நல்லது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:44.646102+00:00"
+  },
+  "transliteration": "matithtiṟap pārum iṟakka matiyā\nmatithtiṟap pārum iṟakka - matittēṟi\nīyum thalaimēl iruththalāl aḥthaṟivār\nkāyum suthaminmai nanṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:44.646102+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. எதுகை மற்றும் மோனை நயங்கள் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:44.646102+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:44.646102+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:44.646102+00:00"
+  }
 }

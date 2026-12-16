@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அறம்புகழ் கேண்மை பெருமைஇந் நான்கும்\nபிறன்தாரம் நச்சுவார்ச் சேரா - பிறன்தாரம்\nநச்சுவார்ச் சேரும் பகைபழி பாவம்என்று\nஅச்சத்தோடு இந்நாற் பொருள்.",
-  "urai": null,
+  "urai": "அறம், புகழ், நட்பு, பெருமை ஆகிய இந்த நான்கும் பிறனின் மனைவியை விரும்புவோரை அடையாது. மாறாக, பிறனின் மனைவியை விரும்புவோரிடம் பகை, பழி, பாவம் ஆகியவற்றுடன் அச்சமும் ஆகிய இந்த நான்கு பொருள்களும் சேர்ந்து சேரும்.",
   "english": "The sinner forfeits much, and incurs much. Virtue, praise, friendship, greatness, all these four draw not anigh the men who covet their neighbour's wife. Hatred, disgrace and guilt, with fear, these four possessions abide with men who covet their neighbour's wife.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அறம்புகழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + புகழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறமும் புகழும் இணைந்த கூட்டுச் சொல்",
+          "gloss": "அறமும் புகழும்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்பைக் குறிக்கும் சொல்",
+          "gloss": "நட்பு"
         },
         {
           "form": "பெருமைஇந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை + இந்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை என்ற சொல்லுடன் சுட்டு இணைந்தது",
+          "gloss": "இந்தப் பெருமை"
         },
         {
           "form": "நான்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நான்கு",
+          "urichol": "எண்ணுப்பெயர்",
+          "etymology": "நான்கு என்னும் எண் வடிவம்",
+          "gloss": "நான்கும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பிறன்தாரம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறன் + தாரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மற்றொருவனின் மனைவி",
+          "gloss": "பிறனின்மனைவி"
         },
         {
           "form": "நச்சுவார்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நச்சு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "விரும்புபவர் என்ற பொருளில் வருவது",
+          "gloss": "விரும்புவோரை"
         },
         {
           "form": "சேரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "சேராமல் போதல்",
+          "gloss": "அடையாது"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பிறன்தாரம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறன் + தாரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மற்றொருவனின் மனைவி",
+          "gloss": "பிறனின்மனைவி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நச்சுவார்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நச்சு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "விரும்புபவர்",
+          "gloss": "விரும்புவோரை"
         },
         {
           "form": "சேரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "வந்து பொருந்துதல்",
+          "gloss": "வந்து சேரும்"
         },
         {
           "form": "பகைபழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பகை + பழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பகையும் பழியும் சேர்ந்த சொல்",
+          "gloss": "பகையும் பழியும்"
         },
         {
           "form": "பாவம்என்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாவம்",
+          "urichol": "பெயர்ச்சொல் + இடைச்சொல்",
+          "etymology": "தீவினை என்ற பொருளில் வரும் சொல்",
+          "gloss": "தீவினை என்று"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அச்சத்தோடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அச்சம்",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "பயத்துடன்",
+          "gloss": "அச்சத்துடன்"
         },
         {
           "form": "இந்நாற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இந்நான்கு",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "இந்த நான்கு",
+          "gloss": "இந்த நான்கு"
         },
         {
           "form": "பொருள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இங்குத் தீய பயன்களைக் குறிக்கும்",
+          "gloss": "பொருட்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பிறர்மனை நயவாமை",
+      "category": "பண்பாடு",
+      "description": "மற்றவனின் மனைவியை விரும்புவது தமிழ்ச் சமூகத்தில் பெரும் பழியாகவும் அறத்திற்கு எதிரான செயலாகவும் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_082",
+      "references": []
+    },
+    {
+      "title": "நால்வகைப் பயன்கள்",
+      "category": "சொல்",
+      "description": "அறம், புகழ், கேண்மை (நட்பு), பெருமை என்பவை மனிதன் அடைய வேண்டிய உயர்ந்த நற்பண்புகளாகக் கருதப்படுகின்றன.",
+      "sourceVerse": "naladiyar_082",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:21.889631+00:00"
+  },
+  "yazhi_urai": "மറ്റவன் மனைவியை விரும்பும் மனிதர்களை அறமும் புகழும் நட்பும் பெருமையும் தேடி வராது. மாறாக, அவர்களுக்குப் பகையும் பழியும் பாவமும் பயமும் தான் நிலையாக வந்து சேரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:21.889631+00:00"
+  },
+  "transliteration": "araṁpukal kēṇmai perumaiin nāṅkum\npiṟantāram nacvuvārc cērā - piṟantāram\nnacvuvārc cērum pakaipali pāvamenṟu\nacccattōṭu innāṟ porul.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:21.889631+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் இது வெண்பா யாப்பில் (குறிப்பாகச் செண்பா வெண்பா அல்லது குறள் வெண்பா வகையைச் சார்ந்தது) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்ட இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:21.889631+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:21.889631+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:35.744816+00:00"
+  }
 }

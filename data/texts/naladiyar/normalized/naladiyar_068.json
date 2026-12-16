@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நெடுங்காலம் ஓடினும் நீசர் வெகுளி\nகெடுங்காலம் இன்றிப் பரக்கும் - அடுங்காலை\nநீர்கொண்ட வெப்பம்போல் தானே தணியுமே\nசீர்கொண்ட சான்றோர் சினம்.",
-  "urai": null,
+  "urai": "கீழானவர்கள் கொள்ளும் சினம் காலம் பல கடந்தாலும் சிறிதும் குறையாமல் மேலும் மேலும் பரவிக்கொண்டே செல்லும். ஆனால், புகழ்மிக்க சான்றோர்களின் கோபமானது, அடுப்பிலேற்றப்பட்ட நீர் கொதித்துத் தணிவது போலத் தாமே தணிந்துவிடும். சான்றோரின் சினம் நீண்ட காலம் நீடிக்காது; தாமாகவே அடங்கிவிடும் இயல்புடையது.",
   "english": "The wrath of the base never expends itself. That of the good of itself dies out. Long time though base men's wrath run on, it spreads abroad, and knows no time when heat is spent; as the heat of water, when boiled at cooking time, itself grow's cool, the ire of perfect men of worth abates.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நெடுங்காலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெடுமை + காலம்",
+          "urichol": "பெயரடை / காலப்பெயர்",
+          "etymology": "நெடிய + காலம்",
+          "gloss": "அதிக காலம்"
         },
         {
           "form": "ஓடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓடு",
+          "urichol": "இடைச்சொல் / வினை எச்சம்",
+          "etymology": "ஓடு + இனும்",
+          "gloss": "கடந்தாலும்"
         },
         {
           "form": "நீசர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீசர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழி திரிபு (नीच - nīca)",
+          "gloss": "கீழானவர்கள்"
         },
         {
           "form": "வெகுளி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெகுள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வெகுளுதல் (கோபித்தல்)",
+          "gloss": "கோபம்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கெடுங்காலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடுதல் + காலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கெடும் + காலம்",
+          "gloss": "அடங்கும் காலம்"
         },
         {
           "form": "இன்றிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல் + இன்றி",
+          "gloss": "இல்லாமல்"
         },
         {
           "form": "பரக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பர",
+          "urichol": "வினைமுற்று",
+          "etymology": "பரவுதல்",
+          "gloss": "பரவிச் செல்லும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அடுங்காலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடு + காலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அடுத்தல் (சமைத்தல்) + காலம்",
+          "gloss": "சமைக்கும் வேளையில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நீர்கொண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர் + கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நீரைத் தன்னகத்தே கொண்ட",
+          "gloss": "நீர் கொண்ட"
         },
         {
           "form": "வெப்பம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெப்பம் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "வெப்பத்தைப் போல",
+          "gloss": "வெப்பம் போல"
         },
         {
           "form": "தானே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "அசைநிலை / சுட்டு",
+          "etymology": "தான் + ஏ",
+          "gloss": "தானாகவே"
         },
         {
           "form": "தணியுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தணி",
+          "urichol": "வினைமுற்று",
+          "etymology": "தணிதல் + ஏ",
+          "gloss": "தணியும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "சீர்கொண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சீர் + கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சிறப்புப் பொருந்திய",
+          "gloss": "சிறப்புப் பொருந்திய"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால்பு + ஓர்",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "சினம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சினம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சினம் (கோபம்)",
+          "gloss": "கோபம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நீசர் சினம்",
+      "category": "பண்பாடு",
+      "description": "குணமிலாத கீழானவர்கள் (நீசர்) கொள்ளும் கோபம் காலம் கடந்தாலும் குறையாது, தீமை பயக்கும் வகையில் பரவும்.",
+      "sourceVerse": "naladiyar_068",
+      "references": []
+    },
+    {
+      "title": "சான்றோர் சினம்",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குணங்களை உடைய சான்றோர்களின் சினம், கொதித்த நீர் ஆறிவிடுவது போலத் தாமே எளிதில் தணிந்துவிடும் தன்மை உடையது.",
+      "sourceVerse": "naladiyar_068",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:00.463175+00:00"
+  },
+  "yazhi_urai": "கெட்டவர்களின் கோபம் எப்போவும் குறைவதில்லை, அது வளர்ந்துகிட்டே இருக்கும். ஆனா, நல்லவர்களின் கோபம் அடுப்புல கொதிச்ச தண்ணீர் மாதிரி சீக்கிரமே தானா அடங்கிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:00.463175+00:00"
+  },
+  "transliteration": "neṭuṅkālam ōṭiṇum nīcar vekuḷi\nkeṭuṅkālam iṅrip parakkum - aṭuṅkālai\nnīrkoṇṭa veppampōl tāṉē taṇiyumē\nsīrkoṇṭa sāṉṟōr siṉam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:00.463175+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இப்பாடல் நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:00.463175+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:00.463175+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:00.463175+00:00"
+  }
 }

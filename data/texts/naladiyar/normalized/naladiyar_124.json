@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நெருப்பழல் சேர்ந்தக்கால் நெய்போல் வதூஉம்\nஎரிப்பச்சுட் டெவ்வநோய் ஆக்கும் - பரப்பக்\nகொடுவினைய ராகுவர் கோடாரும் கோடிக்\nகடுவினைய ராகியார்ச் சார்ந்து.",
-  "urai": null,
+  "urai": "நெருப்பாகிய அழலைச் சேர்ந்தால் நெய்யும் உருகி எரிந்து துன்பத்தை உண்டாக்கும் தன்மை உடையதாகும். அதுபோல, நேர்மையானவராக உள்ளவரும் கொடிய தீவினையைச் செய்வாரோடு சேர்ந்துவிட்டால், கொடிய தீவினையாளராக மாறித் தீமைக்கு ஆளாவார். தீயவர்களின் நட்பு எத்தகைய நல்லோரையும் கெடுக்கும் தன்மையது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Bad companions. Even things (soft and soothing) like ghee, when joined with the fierce heat of fire, will blaze and burn, and cause bitter anguish : so even upright men are perverted and give themselves up to deeds of utter evil, when they attach themselves to those whose deeds are evil.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நெருப்பழல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெருப்பு + அழல்",
+          "urichol": "பெயரடை",
+          "etymology": "நெருப்பு மற்றும் அழல் (தீ) இணைந்த சொல்",
+          "gloss": "சுடும் நெருப்பு"
         },
         {
           "form": "சேர்ந்தக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினை எச்சம்",
+          "etymology": "சேர் + தல் + கால் (காலம்/இடம்)",
+          "gloss": "சேர்ந்தால்"
         },
         {
           "form": "நெய்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "நெய்யைப் போல",
+          "gloss": "நெய்யைப் போல"
         },
         {
           "form": "வதூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வது",
+          "urichol": "இலக்கணக் குறிப்பு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எரிப்பச்சுட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எரி + சுடு",
+          "urichol": "வினை எச்சம்",
+          "etymology": "எரித்துச் சுட்டு",
+          "gloss": "எரித்துச் சுட்டு"
         },
         {
           "form": "டெவ்வநோய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எவ் + நோய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எவ் (துன்பம்) + நோய்",
+          "gloss": "துன்ப நோய்"
         },
         {
           "form": "ஆக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆக்கு",
+          "urichol": "வினைமுற்று",
+          "etymology": "உண்டாக்கும்",
+          "gloss": "உண்டாக்கும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பரப்பக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரப்பு",
+          "urichol": "வினை எச்சம்",
+          "etymology": "பரவ",
+          "gloss": "பரவ"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கொடுவினைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடுமை + வினை",
+          "urichol": "பெயரடை",
+          "etymology": "கொடிய செயல்களை உடைய",
+          "gloss": "கொடிய தீவினையாளர்"
         },
         {
           "form": "ராகுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகுவர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "மாறுவர்",
+          "gloss": "ஆகுவர்"
         },
         {
           "form": "கோடாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோடு",
+          "urichol": "வினையாலணையும் பெயர் / எதிர்மறைப் பெயர்",
+          "etymology": "கோடு (தவறுதல்/நெறிமாறுபடுதல்) என்னும் பகுதி அடிச்சொல்",
+          "gloss": "நெறிதவறி நடப்பவர்களும் / சான்றாண்மையிலிருந்து மாறுபடுபவர்களும்"
         },
         {
           "form": "கோடிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோடு",
+          "urichol": "வினை எச்சம்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "கடுவினைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடுமை + வினை",
+          "urichol": "பெயரடை",
+          "etymology": "கடுமையான செயல்கள்",
+          "gloss": "கொடிய செயல்களைச் செய்கின்ற"
         },
         {
           "form": "ராகியார்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "சார்ந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சார்",
+          "urichol": "வினை எச்சம்",
+          "etymology": "பொருந்தி / அடைந்து",
+          "gloss": "சார்ந்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நெய்யும் நெருப்பும் உவமை",
+      "category": "பண்பாடு",
+      "description": "இயல்பில் குளிர்ச்சியானதும் மென்மையானதுமான நெய், வெப்பமான நெருப்புடன் சேரும் போது உருகித் தீயாக மாறுவது போன்று, நல்லவர்களும் தீயவர்களின் சேர்க்கையால் தன் குணம் மாறித் தீமை செய்வர் என்ற உலகியல் உண்மை உவமைப்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_124",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:32.175530+00:00"
+  },
+  "yazhi_urai": "நெருப்பில் பட்டா நெய் கூட உருகி எரியும்; அதுபோல நல்லவங்களா இருந்தாலும் கெட்டவங்களோட சேர்ந்தா அவங்களும் கெட்டவங்களா மாறிடுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:32.175530+00:00"
+  },
+  "transliteration": "neṟuppaḻal cērntakkāl neypōl vatūum\nērippaccut tevva nōy ākkum - parappak\nkoṭuviṉaiya rākuvar kōṭārum kōṭik\nkaṭuviṉaiya rākiyārc cārntu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:32.175530+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் மரபுக்கேற்ப வெண்பா யாப்பில் (நேரிசை வெண்பா) நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:32.175530+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:32.175530+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:40.792735+00:00"
+  }
 }

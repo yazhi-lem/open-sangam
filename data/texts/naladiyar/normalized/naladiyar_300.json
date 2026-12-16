@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடமா தொலைச்சிய கானுறை வேங்கை\nஇடம்வீழ்ந்த துண்ணா திறக்கும் - இடமுடைய\nவானகம் கையுறினும் வேண்டார் விழுமியோர்\nமானம் மழுங்க வரின்.",
-  "urai": null,
+  "urai": "காட்டுப் பசுவைக் கொன்ற புலியானது, வழியில் தானாக வீழ்ந்த பிணத்தை உண்ணாமல் கடந்து செல்லும். அதைப் போலச் சான்றோர்கள், தமக்கு அகன்ற வானுலகமே கையில் கிடைப்பினும், மானம் குறையும் நிலை வந்தால் அதனை விரும்ப மாட்டார்கள்.",
   "english": "Heaven itself must not be sought at the expense of honour The jungle-haunting tiger that slays the wild cow, refuses to eat and passes by what has fallen (of itself) in its path (i. e. carrion); so the excellent, though the wide realms of heaven were within their reach, would not desire them, if to be obtained (only) by the loss of honour.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கடமா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடமா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காட்டு மான் அல்லது காட்டுப் பசு",
+          "gloss": "காட்டுப் பசு"
         },
         {
           "form": "தொலைச்சிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொலை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கொன்ற / அழித்த",
+          "gloss": "கொன்ற"
         },
         {
           "form": "கானுறை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கான் + உறை",
+          "urichol": "தொகைநிலைத்தொடர்",
+          "etymology": "காட்டில் வாழும்",
+          "gloss": "காட்டில் வாழும்"
         },
         {
           "form": "வேங்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேங்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புலி",
+          "gloss": "புலி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இடம்வீழ்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம் + வீழ்ந்த",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தானாக விழுந்த",
+          "gloss": "தானாக வீழ்ந்த"
         },
         {
           "form": "துண்ணா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துண்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "உண்ணாமல்",
+          "gloss": "உண்ணாமல்"
         },
         {
           "form": "திறக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திற",
+          "urichol": "வினைமுற்று",
+          "etymology": "செல்லும் / கடந்து போகும்",
+          "gloss": "கடந்து செல்லும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இடமுடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம் + உடைய",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பரந்த இடத்தைக் கொண்ட",
+          "gloss": "பரந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வானகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வானகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வானுலகம்",
+          "gloss": "வானுலகம்"
         },
         {
           "form": "கையுறினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை + உறினும்",
+          "urichol": "இடைச்சொல் தொடர்",
+          "etymology": "கையில் கிடைப்பினும்",
+          "gloss": "கையில் கிடைப்பினும்"
         },
         {
           "form": "வேண்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "விரும்ப மாட்டார்கள்",
+          "gloss": "விரும்ப மாட்டார்கள்"
         },
         {
           "form": "விழுமியோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழுமியம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறந்த சான்றோர்கள்",
+          "gloss": "சான்றோர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மானம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மரியாதை / பெருமை",
+          "gloss": "மானம்"
         },
         {
           "form": "மழுங்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மழுங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "குறைய / அழிய",
+          "gloss": "குறைய"
         },
         {
           "form": "வரின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "conditional (உம்மை/நிபந்தனை)",
+          "etymology": "வந்தால்",
+          "gloss": "வந்தால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புலியின் குணம்",
+      "category": "பண்பாடு",
+      "description": "புலி தான் வேட்டையாடிய விலங்கின் இரத்தத்தையே உண்ணும்; தானே செத்ததை உண்ணாது என்ற நம்பிக்கையைச் சங்க இலக்கியங்களும் இப்பாடலும் சுட்டுகின்றன.",
+      "sourceVerse": "naladiyar_300",
+      "references": []
+    },
+    {
+      "title": "மானமும் விழுமியாரும்",
+      "category": "பண்பாடு",
+      "description": "உயிரை விட மானம் பெரிது என்ற தமிழ்ப் பண்பாட்டின் உயர்நெறியைச் சான்றோர்களின் வழியாக இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_300",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.529911+00:00"
+  },
+  "yazhi_urai": "புலி தான் கொன்ற இரையை மட்டுமே தின்னும், தானே செத்து விழுந்ததை உண்ணாது. அதுபோலச் சிறந்தவர்கள், மானம் போனால் வானுலகமே கிடைத்தாலும் வேண்டாம் என்று ஒதுக்கிவிடுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.529911+00:00"
+  },
+  "transliteration": "kaṭamā tolaiččiya kāṉuṟai vēṅkai\nīṭamvīṉṟa tuṇṇā tiṟakkum - iṭamuṭaiya\nvāṉakam kaiyuṟiṉum vēṇṭār viṉumiyōr\nmāṉam maṉuṅka variṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.529911+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செவ்வனே அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.529911+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.529911+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.529911+00:00"
+  }
 }

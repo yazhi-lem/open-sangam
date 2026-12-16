@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எந்நிலத்து வித்திடினும் காஞ்சிரங்காய் தெங்காகா\nதென்னாட் டவருஞ் சுவர்க்கம் புகுதலால்\nதன்னாற்றா னாகும் மறுமை வடதிசையும்\nகொன்னாளர் சாலப் பலர்.",
-  "urai": null,
+  "urai": "காஞ்சிரங்காயை எந்த நிலத்தில் விதைத்தாலும் அது தென்னமரமாய் வளராது. அதுபோலவே, தென்னாட்டு மக்களும் சுவர்க்கத்தை அடைவர்; வடதிசையிலும் கொடுமையான செயல்களைச் செய்பவர் பலர் நரகத்தை அடைவர். மறுமை இன்பமும் துன்பமும் ஒருவர் தம்முடைய செயலாலேயே ஆகுமே தவிர, இடத்தால் ஆவதில்லை. பிறப்பால் ஒருவன் உயர்ந்தவனோ தாழ்ந்தவனோ ஆவதில்லை, அவனது நற்செய்கைகளாலேயே அவனது மறுமை நிலை அமையும்.",
   "english": "Character, not birthplace. Whatever soil you sow it in, the Strychnos nut grows not into a cocoa-palm. Some of the Southern land have entered Paradise! It is man's way of life that decides his future state. Full many from the Northern land are denizens of hell.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எந்நிலத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எ நிலம்",
+          "urichol": "இடைச்சொல் / பெயரடை",
+          "etymology": "எ + நிலத்து",
+          "gloss": "எந்த நிலத்தில்"
         },
         {
           "form": "வித்திடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வித்து",
+          "urichol": "வினைச்சொல்",
+          "etymology": "வித்து + இடினும்",
+          "gloss": "விதைத்தாலும்"
         },
         {
           "form": "காஞ்சிரங்காய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காஞ்சிரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காஞ்சிரம் + காய்",
+          "gloss": "எட்டிமட்டைக் காய்"
         },
         {
           "form": "தெங்காகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெங்கு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "தெங்கு + ஆகாது",
+          "gloss": "தென்னையாகாது"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "தென்னாட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தென்நாடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தென் + நாடு",
+          "gloss": "தென்னாட்டு"
         },
         {
           "form": "டவருஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அவர் + உம்",
+          "gloss": "மக்களும்"
         },
         {
           "form": "சுவர்க்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுவர்க்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழிச் சிதைவு",
+          "gloss": "சுவர்க்கம்"
         },
         {
           "form": "புகுதலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "புகுதல் + ஆல்",
+          "gloss": "நுழைவதால்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "தன்னாற்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன்னாற்றல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தன் + ஆற்றல்",
+          "gloss": "தமது செயலால"
         },
         {
           "form": "னாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "ஆகு + உம்",
+          "gloss": "உண்டாகும்"
         },
         {
           "form": "மறுமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறுமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மறு + மை",
+          "gloss": "மறுபிறப்பு"
         },
         {
           "form": "வடதிசையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வடதிசை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடக்கு + திசை + உம்",
+          "gloss": "வடதிசையிலும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கொன்னாளர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கொல்லுதல் செய்பவர்",
+          "gloss": "கொலைத்தொழில் செய்வோர்"
         },
         {
           "form": "சாலப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சால",
+          "urichol": "உரிச்சொல்",
+          "etymology": "சால",
+          "gloss": "மிகப்"
         },
         {
           "form": "பலர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பலர்",
+          "gloss": "பலர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "காஞ்சிரங்காய்",
+      "category": "பண்பாடு",
+      "description": "எத்தகைய நல்நிலத்தில் வளர்த்தாலும் நச்சுத்தன்மையும் கசப்புத்தன்மையும் மாறாத நச்சுமரத்தின் காய்.",
+      "sourceVerse": "naladiyar_243",
+      "references": []
+    },
+    {
+      "title": "மறுமை",
+      "category": "பண்பாடு",
+      "description": "இப்பிறப்பிற்குப் பின்வரும் பிறப்பு அல்லது சுவர்க்கம் நரகம் அடையும் நிலை.",
+      "sourceVerse": "naladiyar_243",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.200639+00:00"
+  },
+  "yazhi_urai": "காஞ்சிரங்காயை எங்கு விதைத்தாலும் அது தென்னையாக மாறாது. தென்னாட்டு மக்கள் நல்லவர்களாகிச் சுவர்க்கம் செல்வதும் உண்டு, வடநாட்டில் தீயவர்கள் பலர் இருப்பதும் உண்டு. மறுமை நிலை என்பது இடத்தைப் பொறுத்தது அல்ல, அவரவர் செய்யும் செயலால் மட்டுமே உண்டாகிறது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.200639+00:00"
+  },
+  "transliteration": "eṅnilattu vittiḍinum kaññirāṅgāy teṅgākā\ntennāḍat tavaruñ suvarkkam pugutalāl\ntannātrā ṉāgum marumai vadatisaiyum\nkoṉṇālar sālap palar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.200639+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.200639+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.200639+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.200639+00:00"
+  }
 }

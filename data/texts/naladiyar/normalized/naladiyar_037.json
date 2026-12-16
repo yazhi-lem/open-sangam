@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மக்களா லாய பொரும்பயனும் ஆயுங்கால்\nஎத்துணையும் ஆற்றப் பலவானால் - தொக்க\nஉடம்பிற்கே ஒப்புராவு செய்தொழுகா தும்பர்க்\nகிடந்துண்ணப் பண்ணப் படும்.",
-  "urai": null,
+  "urai": "மனிதப் பிறவியால் கிடைக்கும் பெரும் பயன்களை ஆராய்ந்து பார்த்தால், அவை மிகப் பலவாக உள்ளன. எனவே, திரண்ட இந்த உடம்பிற்கு மட்டுமே நன்மைகளைச் செய்து வாழாமல், மேல் உலகத்தில் இன்பம் அனுபவிக்கும் வகையிலும் வாழ வழி செய்ய வேண்டும். இந்த உடல் அழியக்கூடியது என்பதை உணர்ந்து, வருங்கால மறுமை வாழ்விற்கான நற்செயல்களைச் செய்ய வேண்டும்.",
   "english": "Use the body to gain the world to come. When you examine closely the mighty gains to be acquired by birth in a human shape, if they seem manifold, perform not deeds which suit the body's frame alone, but deeds whose fruit is joy in the world to come!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மக்களா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்கள் + ஆய்",
+          "gloss": "மனிதராக"
         },
         {
           "form": "லாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆன + ஏ (சந்தி விகாரம்)",
+          "gloss": "ஆன"
         },
         {
           "form": "பொரும்பயனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரும்பயன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை + பயன் + உம்",
+          "gloss": "பெரிய பயன்களையும்"
         },
         {
           "form": "ஆயுங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆய் + கால்",
+          "gloss": "ஆராய்ந்து பார்க்கும்போது"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எத்துணையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எத்துணை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எத்துணை + உம்",
+          "gloss": "எவ்வளவு தூரமும் / எவ்வளவோ"
         },
         {
           "form": "ஆற்றப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "உரிச்சொல்",
+          "etymology": "ஆற்று (மிக)",
+          "gloss": "மிகவும்"
         },
         {
           "form": "பலவானால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பல + ஆன + ஆல்",
+          "gloss": "பலவாக இருப்பின்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தொக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொக்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தொங்கு / தொகு",
+          "gloss": "திரண்ட / சேர்ந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உடம்பிற்கே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடம்பு + இற்கு + ஏ",
+          "gloss": "இந்த உடலுக்காக மட்டுமே"
         },
         {
           "form": "ஒப்புராவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒப்புராவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒப்பு + ராவு (உதவி/ஒழுக்கம்)",
+          "gloss": "உதவி செய்து / முறை அறிந்து"
         },
         {
           "form": "செய்தொழுகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய் + ஒழுகு + ஆ",
+          "gloss": "செய்து நடக்காமல்"
         },
         {
           "form": "தும்பர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உம்பர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உம்பர் (வானம்/மறுமை)",
+          "gloss": "மேலுலகத்தில் (உம்பர் + கண்)"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கிடந்துண்ணப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிட",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கிடந்து + உண்",
+          "gloss": "இன்புற்று உண்ணும்படி"
         },
         {
           "form": "பண்ணப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்ணு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பண்ணுதல்",
+          "gloss": "உண்டாக்கிக் கொள்ள"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பயனிலை",
+          "etymology": "படும்",
+          "gloss": "வேண்டும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஒப்புராவு",
+      "category": "பண்பாடு",
+      "description": "உலகத்தோடு ஒத்து வாழ்ந்து, பிறருக்குச் செய்யும் உதவிகளையும் கடமைகளையும் குறிக்கும் அறக்கருத்து.",
+      "sourceVerse": "naladiyar_037",
+      "references": []
+    },
+    {
+      "title": "மக்கட்பிறவி",
+      "category": "பண்பாடு",
+      "description": "அனைத்து உயிரினங்களிலும் மனிதப் பிறவியே உயர்ந்தது என்றும், அதுவே அறம் செய்யப் பொருத்தமானது என்றும் கூறும் தமிழ்ப் பண்பாடு.",
+      "sourceVerse": "naladiyar_037",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:01.849579+00:00"
+  },
+  "yazhi_urai": "மனிதனாப் பிறந்ததால கிடைக்கும் நன்மைகள் ரொம்ப அதிகம். இந்த உடம்பை மட்டும் கவனிச்சுட்டு வாழாம, அடுத்த உலகத்துக்குத் தேவையான நல்ல காரியங்களையும் சேர்த்து செய்யணும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:01.849579+00:00"
+  },
+  "transliteration": "makkalā lāya porumbayanum āyunkāl\netthuṇaiyum āṟṟa palavānāl - thokka\nuḍaṁpiṟkē oppurāvu seythoḻugā thumbark\nkiḍandhuṇṇa paṇṇa paḍum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:01.849579+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்ட வெண்பா ஆகும். பாடலில் சீர்களுக்கு இடையேயான மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:01.849579+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:01.849579+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:01.849579+00:00"
+  }
 }

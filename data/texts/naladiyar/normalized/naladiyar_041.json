@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மாக்கேழ் மடநல்லாய் என்றரற்றும் சான்றவர்\nநோக்கார்கொல் நொய்யதோர் புக்கிலை-யாக்கைக்கோர்\nஈச்சிற கன்னதோர் தோல்அறினும் வேண்டுமே\nகாக்கை கடிவதோர் கோல்.",
-  "urai": null,
+  "urai": "பெண்களின் அழகைப் புகழ்ந்து மயங்கும் கல்விமான்கள், இந்த உடலின் நிலையாமையை உணர்வதில்லை. ஈயின் இறக்கையைப் போன்ற மிகச் சிறிய தோல் கிழிந்தால் கூட, உடலைக் காக்கக் காக்கையை விரட்டும் சிறிய கோல் தேவைப்படும். இந்த உடல் இவ்வளவு பலவீனமானது என்பதை அறியாதவர்கள், பெண்ணின் அழகை வியந்து பேசுவது மடமையாகும். எனவே, உடலின் தூய்மையற்ற தன்மையையும் நிலையாமையையும் சான்றோர் உணர்தல் வேண்டும்.",
   "english": "Any slight wound may fester, and reduce the fairest form to a loathsome state. ‘O gentle maiden, fair and good !' These paragons that thus rave, know they not 'the heavenly home invisible?’ Let a bit of skin be broken slight as an insect's wing, and you need the stick that drives a way the crows !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மாக்கேழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மா + கேழ்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "மா - பெருமை அல்லது கருமை, கேழ் - நிறம்",
+          "gloss": "பெருமைக்குரிய நிறம் அல்லது மாநிறம்"
         },
         {
           "form": "மடநல்லாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மடம் + நல் + ஆய்",
+          "urichol": "விளி, பெயர்ச்சொல்",
+          "etymology": "மடமை பொருந்திய நல்ல பெண்ணே",
+          "gloss": "அறிவுடைய பெண்ணே"
         },
         {
           "form": "என்றரற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + அலற்றும்",
+          "urichol": "வினைமுற்று",
+          "etymology": "என்று கூறி வருந்தும்/கூப்பிடும்",
+          "gloss": "என்று சொல்லிப் புலம்பும்"
         },
         {
           "form": "சான்றவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நற்குணங்களில் நிறைந்தவர்கள்",
+          "gloss": "அறிவுடைய பெரியோர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நோக்கார்கொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோக்கு + ஆர் + கொல்",
+          "urichol": "வினா விடை",
+          "etymology": "ஆராய மாட்டார்களோ",
+          "gloss": "கவனிக்கவில்லையோ"
         },
         {
           "form": "நொய்யதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நொய்யது + ஓர்",
+          "urichol": "பண்புப் பெயர்",
+          "etymology": "மெல்லியதான",
+          "gloss": "சிறியதான"
         },
         {
           "form": "புக்கிலை-யாக்கைக்கோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புக்கு + இல் + யாக்கை + கோர்",
+          "urichol": "புணர்ச்சிச் சொல்",
+          "etymology": "உடலுக்கு",
+          "gloss": "உடம்பிற்கு"
         }
       ]
     },
@@ -84,31 +84,31 @@
       "words": [
         {
           "form": "ஈச்சிற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ + சிறகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஈயின் சிறகு",
+          "gloss": "ஈயின் இறகு"
         },
         {
           "form": "கன்னதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்னது + ஓர்",
+          "urichol": "உவம உருபு",
+          "etymology": "போன்றதான",
+          "gloss": "போன்ற"
         },
         {
           "form": "தோல்அறினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோல் + அறினும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தோல் கிழிந்தாலும்",
+          "gloss": "தோல் அறுபட்டாலும்"
         },
         {
           "form": "வேண்டுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டும் + ஏ",
+          "urichol": "அசை நிலை",
+          "etymology": "தேவைப்படும்",
+          "gloss": "தேவைப்படுமே"
         }
       ]
     },
@@ -118,30 +118,90 @@
       "words": [
         {
           "form": "காக்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காக்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பறவை வகை",
+          "gloss": "காக்கை"
         },
         {
           "form": "கடிவதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடிவது + ஓர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விரட்டுவதற்குரிய",
+          "gloss": "விரட்டுகின்ற"
         },
         {
           "form": "கோல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தடி அல்லது குச்சி",
+          "gloss": "குச்சி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உடலின் நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியங்களும் அறநூல்களும் உடலின் அழியும் தன்மையையும் அதன் பலவீனத்தையும் திரும்பத் திரும்ப வலியுறுத்துகின்றன.",
+      "sourceVerse": "naladiyar_041",
+      "references": []
+    },
+    {
+      "title": "காக்கை கடிதல்",
+      "category": "பண்பாடு",
+      "description": "இறந்த உடலை அல்லது புண் பட்ட உடலைக் காக்கைகள் அணுகாமல் இருக்கக் கோலால் விரட்டும் வழக்கம் குறிப்பிடப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_041",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:10.454294+00:00"
+  },
+  "yazhi_urai": "பெண்களின் அழகைப் பார்த்து உருகும் பெரியவர்கள், இந்த உடலின் பலவீனத்தை அறிவதில்லை. ஈயின் இறகு மாதிரி கொஞ்சம் தோல் கிழிஞ்சாக்கூட, உடலைக் காக்கக் காக்கையைத் விரட்ட ஒரு குச்சி தேவைப்படுது. இந்த உடல் இவ்வளவு அழியும் தன்மை கொண்டதுனு தெரியாம, இதைப் பத்திப் பேசுறது பயனற்றது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:10.454294+00:00"
+  },
+  "transliteration": "māk kēḻ maṭa-nal·lāy enṟu-araṟṟum sāṉṟavar\nnōkkār-kol noyya-tōr pukk-ilai-yākkai-k-kōr\nīccirṟa-k-aṉṉa-tōr tōl-aṟiṟum vēṇṭumē\nkākkai kaṭiva-tōr kōl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:10.454294+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாவாகும். அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:10.454294+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:10.454294+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:10.454294+00:00"
+  }
 }

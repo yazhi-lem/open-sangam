@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பன்றிக்கூழ்ப் பத்தரில் தேமா வடித்தற்றால்\nநன்றறியா மாந்தர்க் கறத்தா றுரைக்குங்கால்\nகுன்றின்மேற் கொட்டுந் தறிபோல் தலைதகர்ந்து\nசென்றிசையா வாகுஞ் செவிக்கு.",
-  "urai": null,
+  "urai": "நன்றியை அறியாத மூடர்களுக்கு அறநெறிகளைச் சொல்வது, பன்றியின் உணவுத் தொட்டியில் சுவையான மாம்பழங்களைப் பிசைந்து வைப்பதைப் போன்றதாகும். மேலும், அது மலையின் மீது ஆணி அடிப்பது போல், அவர்களின் தலையில் பட்டுப் பயனற்றுப் போய் செவிகளில் ஏறாமல் ஒலிக்கும். அறிவுரையைப் புரிந்து கொள்ளாதவர்களிடம் நற்கல்வியைக் கூறுவது வீணாகும் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Good instruction thrown away on thankless people. When you expound the way of virtue to ungrateful people, —which is like mashing up sweet mangoes for a pig in a food — trough , — those virtuous teachings lose all their force —have their point (தலை) broken (தகர்) by the obtuseness of the disciple— and do not enter into, or suit his ear, — like a stake which one would drive in on the side of a hill.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பன்றிக்கூழ்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பன்றி + கூழ்",
+          "urichol": "பெயரடை",
+          "etymology": "பன்றியின் உணவு",
+          "gloss": "பன்றியின் தீனி"
         },
         {
           "form": "பத்தரில்",
-          "root": null,
+          "root": "பத்தர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உணவுத் தொட்டி",
+          "gloss": "உணவுத் தொட்டியில்"
         },
         {
           "form": "தேமா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேமா",
+          "urichol": "பெயற்பெயர்",
+          "etymology": "தேன் + மா",
+          "gloss": "இனிய மாம்பழம்"
         },
         {
           "form": "வடித்தற்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வடி + அற்று + ஆல்",
+          "urichol": "உவம உருபு",
+          "etymology": "பிசைந்து வைத்தாற் போன்றது",
+          "gloss": "பிசைந்து வைத்தாற் போன்றது"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "நன்றறியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று + அறி + ஆ",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "நன்மை அறியாத",
+          "gloss": "நன்மையை உணராத"
         },
         {
           "form": "மாந்தர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாந்தர்",
+          "urichol": "நான்காம் வேற்றுமை உருபு",
+          "etymology": "மனிதர்கள்",
+          "gloss": "மனிதர்களுக்கு"
         },
         {
           "form": "கறத்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + தா",
+          "urichol": "சந்திப் பிழையுடன் கூடிய சொல்",
+          "etymology": "அறத்தின் வழி",
+          "gloss": "அறநெறியை"
         },
         {
           "form": "றுரைக்குங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை + குங்கால்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சொல்லும்போது",
+          "gloss": "சொல்லிக் கொடுக்கும்போது"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "குன்றின்மேற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குன்று + மேல்",
+          "urichol": "ஏழாம் வேற்றுமைத் தொடர்",
+          "etymology": "மலையின் மீது",
+          "gloss": "மலையின் மீது"
         },
         {
           "form": "கொட்டுந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அடிக்கின்ற",
+          "gloss": "அடிக்கும்"
         },
         {
           "form": "தறிபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தறி + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "மரத்துண்டு போன்றது",
+          "gloss": "மரக்கட்டை போல"
         },
         {
           "form": "தலைதகர்ந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை + தகர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முனை சிதைந்து",
+          "gloss": "முனை உடைபட்டு"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "சென்றிசையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சென்று + இசையா",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "சென்று பொருந்தாத",
+          "gloss": "சென்று பொருந்தாமல்"
         },
         {
           "form": "வாகுஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகுஞ்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆகும்",
+          "gloss": "ஆகும்"
         },
         {
           "form": "செவிக்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செவி",
+          "urichol": "நான்காம் வேற்றுமை",
+          "etymology": "காது",
+          "gloss": "காதுக்கு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பன்றிப் பத்தர்",
+      "category": "பண்பாடு",
+      "description": "பன்றிகளுக்கு உணவு வைக்கும் தொட்டி அல்லது இடம் 'பத்தர்' என அழைக்கப்படுகிறது. அங்கு சுவையான மாம்பழங்களை இடுவது மடமையின் வெளிப்பாடு.",
+      "sourceVerse": "naladiyar_257",
+      "references": []
+    },
+    {
+      "title": "குன்றின்மேல் தறி",
+      "category": "பண்பாடு",
+      "description": "மலையின் பாறை மீது ஆணி அல்லது தறியை அடிக்கும்போது அது உள்ளே செல்லாமல் தலை உடைந்து போவதுபோல், அறிவற்றவரிடம் சொன்ன அறிவுரை பயனின்றிப் போகும்.",
+      "sourceVerse": "naladiyar_257",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:52.297716+00:00"
+  },
+  "yazhi_urai": "குணம் தெரியாதவங்ககிட்ட நல்ல விஷயங்களைச் சொல்றது, பன்றி தீனி சாப்பிடுற இடத்துல நல்ல மாம்பழத்தைக் கொண்டு போய் போடுற மாதிரி வீண். அது மலையில போய் மரம் நடுற மாதிரி அவங்க மண்டையில ஏறாம போயிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:52.297716+00:00"
+  },
+  "transliteration": "panṟikkūḻp pattaril tēma vadiṟṟṟāl\nnanṟaṟiyā māntark kaṟattā ṟuraikkuṅkāl\nkuṉṟinmēṟ koṭṭun taṟipōl taitakarntu\nseṉṟisaiyā vāguṅ sevikku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:52.297716+00:00"
+  },
+  "poetics": "இப்பாடல் நேரிசை வெண்பா வகையைச் சார்ந்தது. நான்கு அடிகளைக் கொண்டது. மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கான விதிகளின்படி சீராக அமைக்கப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:52.297716+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:52.297716+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:52.297716+00:00"
+  }
 }

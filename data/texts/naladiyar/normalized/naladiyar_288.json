@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இட்டாற்றுப் பட்டொன் றிரந்தவர்க் காற்றாது\nமுட்டாற்றுப் பட்டும் முயன்றுள்ளூர் வாழ்தலின்\nநெட்டாற்றுச் சென்று நிரைமனையில் கைந்நீட்டும்\nகெட்டாற்று வாழ்க்கையே நன்று.",
-  "urai": null,
+  "urai": "வறுமையுற்ற காலத்தில் தன்னிடம் வந்தவர்க்குப் பொருளை ஈந்து உதவ இயலாமல், ஊரிலேயே இருந்து பல துன்பங்களை அனுபவிப்பதைக் காட்டிலும், அயலூர்களுக்குச் சென்று பலருடைய இல்லங்களிலும் கையேந்திப் பெறும் இழிவான வாழ்க்கையே மிகவும் நல்லது. வறுமையின் கொடுமையால் சொந்த ஊரில் பலருடன் இரந்து வாழும் இகழ்ச்சியை விட, வெளியூருக்குச் சென்று பிச்சையெடுக்கும் வாழ்க்கை மேல் என்கிறது இப்பாடல். பிறருக்குக் கொடுக்க முடியாத சூழ்நிலையில் ஊரில் வாழ்வதை விட, ஊர் ஊராகச் சென்று இரந்துண்ணும் கேடான வாழ்க்கை நன்று.",
   "english": "The struggle with want. Better indeed is the life that pertains to the ruinous course (கெட்ட ஆறு), that going far away (நெட்டாறு), stretches out (supplicating) hand at every door, than to dwell at home (உள்ளூர் ) toiling, subjectto (ஆற்றுப்பட்டு ) obstacles (முத்து ). not giving aught to those that ask, because of straitened circumstances.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இட்டாற்றுப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஈ + ஆற்று + பு",
+          "gloss": "கொடுத்து"
         },
         {
           "form": "பட்டொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "படு + ஒன்று",
+          "gloss": "உற்று"
         },
         {
           "form": "றிரந்தவர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரத்தல்",
+          "urichol": "வினையாலணையும் பெயர் (நான்காம் வேற்றுமை உருபு ஏற்று நின்றது)",
+          "etymology": "இர் + அந்தவர்க்கு (இரப்போர்க்கு)",
+          "gloss": "பொருளுண்டி என்று கேட்டுப் பெற்றவர்க்கு / யாசகம் கேட்டவர்க்கு"
         },
         {
           "form": "காற்றாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கீழ் + ஆற்றாது",
+          "gloss": "இயலாமல்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "முட்டாற்றுப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முட்டு + ஆறு + பு",
+          "gloss": "தடைகளை உடைய"
         },
         {
           "form": "பட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "படு + உம்",
+          "gloss": "அடைந்து"
         },
         {
           "form": "முயன்றுள்ளூர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முயல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முயன்று + உள் + ஊர்",
+          "gloss": "முயன்று உள் ஊரில்"
         },
         {
           "form": "வாழ்தலின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "வாழ் + தல் + இன்",
+          "gloss": "வாழ்வதை விட"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "நெட்டாற்றுச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நெடுமை + ஆறு + சு",
+          "gloss": "நெடிய வழியில் சென்று"
         },
         {
           "form": "சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சென் + து",
+          "gloss": "போய்"
         },
         {
           "form": "நிரைமனையில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிரை",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "நிரை + மனை + இல்",
+          "gloss": "வரிசையான மனைகளில்"
         },
         {
           "form": "கைந்நீட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைநீட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கை + நீட்டு + உம்",
+          "gloss": "கையேந்திப் பெறும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கெட்டாற்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கெட்ட + ஆறு",
+          "gloss": "கெட்ட வழியில் செல்லும்"
         },
         {
           "form": "வாழ்க்கையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழ் + கை + ஏ",
+          "gloss": "வாழ்க்கையே"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நல் + து",
+          "gloss": "சிறந்தது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகைச் சிதைவு",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் இரந்து வந்தவர்க்கு இயன்றதை வழங்குதல் மரபு; அத்தகைய ஈகையைச் செய்ய இயலாத வறுமை நிலை உயிரை விடக் கொடியதாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_288",
+      "references": []
+    },
+    {
+      "title": "இரத்தல் இழிவு",
+      "category": "வரலாறு",
+      "description": "சொந்த ஊரில் பிறரிடம் கையேந்தி நிற்பதை விட, அறியாத ஊர்களுக்குச் சென்று பொருள் பெறுவது குறைவான அவமானம் என்று அக்காலச் சமூகம் கருதியது.",
+      "sourceVerse": "naladiyar_288",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.509931+00:00"
+  },
+  "yazhi_urai": "கையில காசு இல்லாம கேக்குறவங்களுக்கு ஒன்னும் கொடுக்க முடியாம சொந்த ஊருலயே கஷ்டப்பட்டு வாழுறதை விட, வேற ஊருக்குப் போய் கை நீட்டிப் பிச்சையெடுத்து வாழுற வாழ்க்கை எவ்வளவோ மேல்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.509931+00:00"
+  },
+  "transliteration": "iṭṭāṟṟup paṭṭoṉ ṟirantavarkkāṟṟātu\nmuṭṭāṟṟup paṭṭum muyaṉṟuḷḷūr vāḻtaliṉ\nneṭṭāṟṟuc ceṉṟu nireimanaiyil kainnīṭṭum\nkeṭṭāṟṟu vāḻkkaiyē naṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.509931+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.509931+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.509931+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:24.093649+00:00"
+  }
 }

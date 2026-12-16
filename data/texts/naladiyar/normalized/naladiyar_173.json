@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அடைந்தார்ப் பிரிவும் அரும்பிணியும் கேடும்\nஉடங்குடம்பு கொண்டார்க் குறலால் - தொடங்கிப்\nபிறப்பின்னா தென்றுணரும் பேரறிவி னாரை\nஉறப்புணர்க அம்மாஎன் நெஞ்சு.",
-  "urai": null,
+  "urai": "மனித உடல் எடுத்தவர்களுக்கு நண்பர்களைப் பிரிதல், கொடிய நோய்கள், இறப்பு ஆகிய துன்பங்கள் இயல்பாகவே வந்து சேரும். இத்தகைய துன்பங்களால் பிறப்பே தீமையானது என்று உணரும் பெரு அறிவாற்றல் கொண்ட பெரியோர்களை என் நெஞ்சமே! நீ உறுதியாகப் பொருந்திச் சேர்வாயாக.",
   "english": "Life has many evils. Attach yourself to the wise. Severance of close-joined friends and sore disease and death, all these combined hap to those that have assumed a human body: so the truly wise have felt that birth, from the very first, is bitterness. Ah! soul, cleave close to these!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அடைந்தார்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடை",
+          "urichol": "வினையெச்சம் / பெயரெச்ச விகுதி",
+          "etymology": "அடைதல் என்னும் செயலிலிருந்து வந்தது",
+          "gloss": "சார்ந்தவரிடம் / அடைந்தவரிடம்"
         },
         {
           "form": "பிரிவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிரி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிரிதல் என்னும் செயலிலிருந்து வந்தது",
+          "gloss": "உறவினர் நீங்குதலும்"
         },
         {
           "form": "அரும்பிணியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அருமை + பிணி",
+          "gloss": "நீக்க முடியாத கொடிய நோயும்"
         },
         {
           "form": "கேடும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கெடுதல் என்னும் செயலிலிருந்து வந்தது",
+          "gloss": "இறப்பு அல்லது அழிவும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உடங்குடம்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடன் + உடம்பு",
+          "gloss": "உடலை உடனிணைத்து"
         },
         {
           "form": "கொண்டார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கொள்ளுதல் என்னும் செயலிலிருந்து வந்தது",
+          "gloss": "உடலைப் பெற்றவர்களுக்கு"
         },
         {
           "form": "குறலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறல்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தொடங்கிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தொடங்குதல் என்னும் செயலிலிருந்து வந்தது",
+          "gloss": "தொடங்கி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பிறப்பின்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிறப்பு + இன்னா",
+          "gloss": "பிறவி துன்பமானது"
         },
         {
           "form": "தென்றுணரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்று + உணரும்",
+          "gloss": "என்று அறியும்"
         },
         {
           "form": "பேரறிவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெர்மை + அறிவு",
+          "gloss": "பெரிய அறிவுடைய"
         },
         {
           "form": "னாரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "விகுதி",
+          "etymology": "அறிவுடையாரை குறிக்கும் சொல்",
+          "gloss": "அவர்களை"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "உறப்புணர்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புணர்",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "உற + புணர்க",
+          "gloss": "உறுதியாகப் பொருந்துவாயாக"
         },
         {
           "form": "அம்மாஎன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம்மா",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வியப்பு அல்லது இரக்கப் பொருள் தரும் இடைச்சொல்",
+          "gloss": "அம்மா என்னும் விளிச் சொல்"
         },
         {
           "form": "நெஞ்சு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனதைக் குறிக்கும் சொல்",
+          "gloss": "என் மனமே"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நல்லினம் சேர்தல்",
+      "category": "பண்பாடு",
+      "description": "வாழ்வில் ஏற்படும் துன்பங்களை உணர்ந்து, பிறவிப் பயனை அடைய உதவும் பெரியோர்களின் நட்பைப் பேண வேண்டும் என்ற உயர்ந்த பண்பாட்டுக் கருத்து இதில் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_173",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.831604+00:00"
+  },
+  "yazhi_urai": "உடம்பு எடுத்தவங்களுக்குப் பிரிவும், நோயும், சாவும் உறுதியா வரும். இந்த உலகத்துல பிறப்பே ஒரு துன்பம்னு உணர்ந்த ஞானிகளை என்னோட நெஞ்சே, நீ எப்பவும் சேர்ந்து வாழு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.831604+00:00"
+  },
+  "transliteration": "adaindārp pirivum arumbiṇiyum kēḍum\nudaṅkuḍambu koṇḍārk kuṟalāl - todaṅkip\npiṟappiṉṉā teṉṟuṇarum pēraṟivi nārai\nuṟappuṇarka ammāeṉ neñcu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.831604+00:00"
+  },
+  "poetics": "இந்நாடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் அழகாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.831604+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.831604+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.831604+00:00"
+  }
 }

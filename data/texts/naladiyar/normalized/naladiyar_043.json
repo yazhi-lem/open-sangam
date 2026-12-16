@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தக்கோலம் தின்று தலைநிறையப் பூச் சூடி\nபொய்க்கோலம் செய்ய ஒழியுமே - எக்காலும்\nஉண்டி வினையுள் உறைக்கும் எனப்பெரியோர்\nகண்டுகை விட்ட மயல்.",
-  "urai": null,
+  "urai": "நறுமணப் பொருட்களைத் தின்று, தலையில் நிறையப் பூக்களைச் சூடிக்கொண்டு, உடலுக்குப் பொய்மையான அலங்காரங்களைச் செய்வதால் மனிதனின் உடல் தூய்மையாகிவிடுமா? ஆகாது. இந்த உடல் எப்போதும் உணவு செரிக்கும் செயற்பாட்டால் துர்நாற்றம் வீசக்கூடியது என்பதைப் பெரியவர்கள் உணர்ந்து, அதன் மீது கொண்ட அறியாமையான பற்றைக் கைவிட்டனர்.",
   "english": "Outward adornment is not inward purification. Will impurity ever cease from the worthless body which the great have abandoned, knowing it to be reeking with odours from processes connected with nutrition, though aromatics be chewed, the head covered with garlands, and the body adornedwith false splendour?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,38 +23,38 @@
       "words": [
         {
           "form": "தக்கோலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தக்கோலம்",
+          "urichol": "பெயரச்சம் / பெயர்ச்சொல்",
+          "etymology": "நறுமணப் பொருள்",
+          "gloss": "தக்கோலம் என்னும் நறுமணப் பொருள்"
         },
         {
           "form": "தின்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உண்ணுதல்",
+          "gloss": "உண்டு / சாப்பிட்டு"
         },
         {
           "form": "தலைநிறையப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை + நிறை",
+          "urichol": "பெயரடை",
+          "etymology": "தலை முழுவதும்",
+          "gloss": "தலை முழுவதும்"
         },
         {
           "form": "பூச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மலர்",
+          "gloss": "மலர்"
         },
         {
           "form": "சூடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சூடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அணிதல்",
+          "gloss": "அணிந்துகொண்டு"
         }
       ]
     },
@@ -64,24 +64,24 @@
       "words": [
         {
           "form": "பொய்க்கோலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொய் + கோலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "போலி அலங்காரம்",
+          "gloss": "போலியான அலங்காரம்"
         },
         {
           "form": "செய்ய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்தல்",
+          "gloss": "செய்வதால்"
         },
         {
           "form": "ஒழியுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒழி",
+          "urichol": "இடைச்சொல் / வினைமுற்று",
+          "etymology": "நீங்குமா",
+          "gloss": "நீங்கிவிடுமா (நீங்காது)"
         },
         {
           "form": "-",
@@ -92,10 +92,10 @@
         },
         {
           "form": "எக்காலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எக்காலம்",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "எப்பொழுதும்",
+          "gloss": "எப்பொழுதும்"
         }
       ]
     },
@@ -105,31 +105,31 @@
       "words": [
         {
           "form": "உண்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உணவு",
+          "gloss": "உணவு"
         },
         {
           "form": "வினையுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "செயல்",
+          "gloss": "செயலில்"
         },
         {
           "form": "உறைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறை",
+          "urichol": "பயனிலை",
+          "etymology": "தங்குதல் / வெளிப்படுதல்",
+          "gloss": "நாற்றம் வீசும்"
         },
         {
           "form": "எனப்பெரியோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என + பெரியோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரியவர்கள் என்று",
+          "gloss": "என்று பெரியவர்கள்"
         }
       ]
     },
@@ -139,30 +139,90 @@
       "words": [
         {
           "form": "கண்டுகை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண் + கை",
+          "urichol": "கூட்டு வினை",
+          "etymology": "அறிந்து நீக்குதல்",
+          "gloss": "அறிந்து கைவிட்ட"
         },
         {
           "form": "விட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "பெயரச்சம்",
+          "etymology": "கைவிடுதல்",
+          "gloss": "துறந்த"
         },
         {
           "form": "மயல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மயல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறியாமை",
+          "gloss": "மயக்கம் / பற்று"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உடலின் தூய்மையின்மை",
+      "category": "பண்பாடு",
+      "description": "உடலானது உணவு செரித்தல் போன்ற செயல்களால் இயங்குவதால் அது இயல்பாகவே தூய்மையற்றது என்று பெரியவர்கள் கருதியுள்ளனர். புறத்தோற்ற அலங்காரங்களை விட உள்ளத்து தூய்மையே பெரிது என்பது இதன் கருத்தாகும்.",
+      "sourceVerse": "naladiyar_043",
+      "references": []
+    },
+    {
+      "title": "மயல்",
+      "category": "சொல்",
+      "description": "மயல் என்பது அறியாமை அல்லது பற்றுதலைக் குறிக்கும் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_043",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:14.954582+00:00"
+  },
+  "yazhi_urai": "வாசனைப் பொருள் தின்னு, தலையில பூ வச்சு உடம்பை எவ்வளவுதான் அலங்காரம் பண்ணினாலும் உடம்பின் அசிங்கம் போகாது. இந்த உடல் எப்பவும் உணவுத் தொழிலால் நாற்றம் எடுக்கும்னு பெரியவர்கள் இதைத் தெரிஞ்சுக்கிட்டு, இதோட மயக்கத்தை விட்டுட்டாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:14.954582+00:00"
+  },
+  "transliteration": "takkōlam tiṉṟu tala niṟaiyaap pūc cūṭi\npoikkōlam seyya oḻiyumē - ekkālum\nuṇṭi viṉaiyuḷ uṟaikkum eṉapperiyōr\nkaṇṭukai viṭṭa mayal.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:14.954582+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை என்றும், இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை என்றும் அழைக்கப்படுகிறது. இப்பாடலில் வெண்பாவிற்கான இலக்கண அமைதிகள் சரியாகப் பின்பற்றப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:14.954582+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:14.954582+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:14.954582+00:00"
+  }
 }

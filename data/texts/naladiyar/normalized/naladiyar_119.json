@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "யாஅர் உலகத்தோர் சொல்லில்லார்? தேருங்கால்\nயாஅர் உபாயத்தின் வாழாதார்? - யாஅர்\nஇடையாக இன்னாத தெய்தாதார்? யாஅர்\nகடைபோகச் செல்வம்உய்த் தார்?",
-  "urai": null,
+  "urai": "உலகத்தில் பழிச்சொல்லுக்கு ஆளாகாதவர்கள் யார் உள்ளனர்? ஆராய்ந்து பார்த்தால், தந்திரமான வழிகளைக் கையாண்டு வாழத் தெரியாதவர்கள் யார் உள்ளனர்? வாழ்க்கையின் நடுப்பகுதியில் துன்பங்களை அனுபவிக்காதவர்கள் யார் உள்ளனர்? தமது செல்வம் அழியாமல் இறுதிவரை பாதுகாத்து வாழ்ந்தவர்கள் யார் உள்ளனர்? இவையெல்லாம் மனித வாழ்க்கையில் இயல்பாக நடப்பவையே.",
   "english": "Four questions. The common lot. Look well! of whom hath not the world found word to say ? And who have not by prudence prospered in life's way? Ah! who in life's mid course no bitter grief have known ? Ah! who to end of life have kept their wealth their own?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "யாஅர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "யார் என்னும் வினாச்சொல்",
+          "gloss": "யார்"
         },
         {
           "form": "உலகத்தோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உலகில் வாழும் மக்கள்",
+          "gloss": "உலகத்தில் உள்ளவர்கள்"
         },
         {
           "form": "சொல்லில்லார்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல் + இல்லார்",
+          "gloss": "பழிச்சொல் இல்லாதவர்கள்"
         },
         {
           "form": "தேருங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆராய்ந்து பார்க்கும்போது",
+          "gloss": "ஆராய்ந்து பார்த்தால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "யாஅர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "யார் என்னும் வினாச்சொல்",
+          "gloss": "யார்"
         },
         {
           "form": "உபாயத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உபாயம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தந்திரம் அல்லது வழிமுறை",
+          "gloss": "தந்திரமான வழியால்"
         },
         {
           "form": "வாழாதார்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "வாழாதவர்",
+          "gloss": "வாழாதவர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "யாஅர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "யார் என்னும் வினாச்சொல்",
+          "gloss": "யார்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இடையாக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "இடைச்சொல்/பெயர்ச்சொல்",
+          "etymology": "நடுவில்",
+          "gloss": "நடுவழியில்"
         },
         {
           "form": "இன்னாத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்மை",
+          "urichol": "பெயரடை",
+          "etymology": "துன்பமானவை",
+          "gloss": "துன்பங்களை"
         },
         {
           "form": "தெய்தாதார்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "அடையாதவர்",
+          "gloss": "அடையாதவர்கள்"
         },
         {
           "form": "யாஅர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "யார் என்னும் வினாச்சொல்",
+          "gloss": "யார்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "கடைபோகச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடைபோ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முடிவுவரை செல்ல",
+          "gloss": "இறுதிவரை சென்று"
         },
         {
           "form": "செல்வம்உய்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வத்தைச் செலுத்துதல்",
+          "gloss": "செல்வத்தை நிலைநிறுத்தி"
         },
         {
           "form": "தார்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தா",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "தந்தவர் / பெற்றவர்",
+          "gloss": "வைத்திருந்தவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வாழ்க்கையின் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "உலக வாழ்வில் பழிச்சொல், துன்பம், செல்வம் நிலையாமை என்பவை அனைத்து மனிதர்களுக்கும் பொதுவானவை என்ற மெய்யியலை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_119",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:27.261778+00:00"
+  },
+  "yazhi_urai": "இந்த உலகத்தில் எல்லோரையும் பற்றி யாராவது தப்புச் சொல்லித்தான் இருக்கிறார்கள். புத்திசாலித்தனமா வாழ்ந்து தப்பிக்காதவங்க யாரு இருக்காங்க? வாழ்க்கையோட நடுவுல கஷ்டப்படாதவங்க யாரு இருக்காங்க? கடைசிவரைக்கும் தங்களுடைய செல்வத்தை முழுசா வச்சிருந்தவங்க யாரு இருக்காங்க?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:27.261778+00:00"
+  },
+  "transliteration": "yāar ulakaththōr sollaillār? tēruṅkāl\nyāar upāyattin vāļāthār? - yāar\niṭaiyāka innāta teythāthār? yāar\nkaṭapōkac selvamuyth thār?",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:27.261778+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:27.261778+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:27.261778+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:27.261778+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தோல்போர்வை மேலும் தொளைபலவாய்ப் பொய்ம்மறைக்கும்\nமீப்போர்வை மாட்சித் துடம்பானால் - மீப்போர்வை\nபொய்ம்மறையாக் காமம் புகலாது மற்றதனைப்\nபைம்மறியாப் பார்க்கப் படும்.",
-  "urai": null,
+  "urai": "உடம்பானது தோலால் போர்த்தப்பட்டதும், பல துவாரங்களைக் உடையதும், உள்ளே உள்ள அழுகல்களை மறைக்கும் மேற்போர்வையைக் கொண்ட சிறப்பையுடையதும் ஆகும். மேற்போர்வையானது உள்ளிருக்கும் பொய்ம்மையை மறைப்பதாகக் கொண்டு, காம இன்பத்தை விரும்பாமல், அந்த உடம்பை ஈன்றெடுத்த தாயின் கருவூலத்தைப் போல அருவருப்புடன் பார்க்க வேண்டும். இது மனித உடலின் நிலையாமையையும் அதன் தூய்மையின்மையையும் விளக்குகிறது.",
   "english": "The body's beauty only skin - deep. If the body which, with a covering of skin above, possesses many apertures, owes its beauty only to that outward cloak that veils the false (the inner foulness), then is it fitting to say no word of lustful desire which hides the false from itself by the covering veil, but to regard that body as an undeveloped embryo.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தோல்போர்வை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோல் + போர்வை",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "தோலாகிய போர்வை",
+          "gloss": "தோலால் போர்த்தப்பட்ட"
         },
         {
           "form": "மேலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "மேல் என்னும் சொல்லிலிருந்து வந்தது",
+          "gloss": "மேலும்"
         },
         {
           "form": "தொளைபலவாய்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொளை + பல + ஆய்",
+          "urichol": "பெயரெச்ச விகுதி பெற்ற தொடர்",
+          "etymology": "தொளை (துளைகள்) பல (பலவான) ஆய் (ஆக)",
+          "gloss": "பல துளைகளை உடையதாக"
         },
         {
           "form": "பொய்ம்மறைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொய் + மறை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொய்ம்மையை மறைக்கின்ற",
+          "gloss": "உள்ளிருக்கும் அசுத்தத்தை மறைக்கும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மீப்போர்வை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மீ + போர்வை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேற்போர்வை",
+          "gloss": "மேல் போர்த்தியுள்ள தோல்"
         },
         {
           "form": "மாட்சித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாட்சி",
+          "urichol": "பண்பாட்டுப் பெயர்",
+          "etymology": "பெருமை அல்லது அழகு",
+          "gloss": "சிறப்பையுடைய"
         },
         {
           "form": "துடம்பானால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடம்பு என்னும் சொல் திரிந்தது",
+          "gloss": "உடம்பு ஆனால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மீப்போர்வை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மீ + போர்வை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேற்போர்வை",
+          "gloss": "மேற்போர்வையான தோல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பொய்ம்மறையாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொய் + மறை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொய்யை மறையாமல்",
+          "gloss": "பொய்மையை மறைக்காத"
         },
         {
           "form": "காமம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காமம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விருப்பம்",
+          "gloss": "உடல் மீது கொள்ளும் பற்று"
         },
         {
           "form": "புகலாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகல்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "விரும்பாமல்",
+          "gloss": "விரும்பாமல்"
         },
         {
           "form": "மற்றதனைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + அது",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அந்த உடம்பை",
+          "gloss": "அந்த உடலை"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "பைம்மறியாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பை",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "கருப்பை அல்லது பை போன்ற அமைப்பு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "பார்க்கப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பார்த்தல்",
+          "gloss": "காண்தல்"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "செயப்பாட்டு வினை விகுதி",
+          "etymology": "படுதல்",
+          "gloss": "வேண்டும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உடம்பின் தூய்மையின்மை",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியங்களும் அறநூல்களும் மனித உடலை நிலையற்றதாகவும், உள்ளே அசுத்தங்கள் நிறைந்ததாகவும் கருதுகின்றன. உடலின் அழகை மயக்கத்திற்குரியதாகக் கருதாமல், அதன் உண்மையான இயல்பை உணர வேண்டும் என்பதே இதன் கருத்தாகும்.",
+      "sourceVerse": "naladiyar_042",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.096876+00:00"
+  },
+  "yazhi_urai": "நமது உடல் தோலால் மூடப்பட்ட ஒரு பையே தவிர வேறில்லை; அதில் பல துவாரங்கள் உள்ளன. இது உள்ளே இருக்கும் அசுத்தங்களை மறைக்கவே மேற்போர்வை போல அழகாகக் காட்சியளிக்கிறது. அதனால், இந்த உடலை நம்பி காமம் கொள்ளாமல், இது ஒரு அசுத்தமான கருப்பையில் உருவானது என்பதை உணர்ந்து வெறுத்து ஒதுக்க வேண்டும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.096876+00:00"
+  },
+  "transliteration": "tōlpōrvai mēlum tol̲aipalavāyp poymmaraikkum\nmīppōrvai māṟci t-udampānāl - mīppōrvai\npoymmaraiyāk kāmam pukalātu maṟṟatanap\npaymmṟiyāp pārkkap patum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.096876+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பாகும். நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் வகையில் மோனைச் சொற்களும், இரண்டாம் எழுத்து ஒன்றிவரும் வகையில் எதுகைச் சொற்களும் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.096876+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:25.096876+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:30.665640+00:00"
+  }
 }

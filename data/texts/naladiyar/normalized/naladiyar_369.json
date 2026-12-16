@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இனியார்தம் நெஞ்சத்து நோயுரைப்ப அந்நோய்\nதணியாத உள்ளம் உடையார் - மணிவரன்றி\nவீழும் அருவி விறன்மலை நன்னாட\nவாழ்வின் வரைபாய்தல் நன்று.",
-  "urai": null,
+  "urai": "மணிகளை வாரிக்கொண்டு வீழும் அருவிகளை உடைய வெற்றியைக் கொண்ட மலைநாட்டிற்குரிய தலைவனே! தம்மிடம் அன்புடையவர்கள் தங்கள் நெஞ்சில் உள்ள துன்பத்தைச் சொல்லும்போது, அந்தத் துன்பத்தைத் தணிக்கும் மனம் இல்லாதவர்களுடன் வாழ்வதை விட, மலையின் உச்சியிலிருந்து கீழே குதித்து இறப்பதே நல்லது. பிறர் துன்பம் போக்காத கொடியவர்களின் கூட்டுறவை விட மரணம் மேலானது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Misery of unfeeling selfishness. Lord of the good land of mighty hills whence streams descend sweeping along pearls! Better men should jump down a precipice than live with a mind not disposed to assuage the pain of the dear ones who tell them of their heart's pain.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இனியார்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இனியவர் + தம்",
+          "gloss": "அன்பானவர்களுடைய"
         },
         {
           "form": "நெஞ்சத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "நெஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெஞ்சம் என்பதன் ஏழாம் வேற்றுமை உருபு ஏற்ற வடிவம்",
           "gloss": null
         },
         {
           "form": "நோயுரைப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோய் + உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நோய் + உரைப்ப",
+          "gloss": "துன்பத்தைச் சொல்ல"
         },
         {
           "form": "அந்நோய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அந்நோய்",
+          "urichol": "சுட்டுப் பெயர்ச்சொல்",
+          "etymology": "அது + நோய்",
+          "gloss": "அந்தத் துன்பத்தை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தணியாத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தணி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தணி + அ + த",
+          "gloss": "தணியாத"
         },
         {
           "form": "உள்ளம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்ளம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள் + அம்",
+          "gloss": "மனம்"
         },
         {
           "form": "உடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உடை + ஆர்",
+          "gloss": "கொண்டவர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மணிவரன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மணி + வரல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மணிகளைப் புரட்டிக்கொண்டு",
+          "gloss": "மணிகளை வாரிக்கொண்டு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வீழும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வீழ் + உம",
+          "gloss": "விழும்"
         },
         {
           "form": "அருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அருவி",
+          "gloss": "நீர்வீழ்ச்சி"
         },
         {
           "form": "விறன்மலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விறல் + மலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வெற்றி + மலை",
+          "gloss": "வெற்றியமைந்த மலை"
         },
         {
           "form": "நன்னாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + நாடு",
+          "urichol": "விளிச்சொல்",
+          "etymology": "நன்மை + நாடு + அ",
+          "gloss": "நல்ல நாட்டிற்குரியவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வாழ்வின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்வு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழ்வு + இன்",
+          "gloss": "வாழ்வதை விட"
         },
         {
           "form": "வரைபாய்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரை + பாய்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "மலை + பாய்தல்",
+          "gloss": "மலையிலிருந்து குதித்தல்"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நன்மை",
+          "gloss": "நல்லது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "துன்பம் போக்காமை",
+      "category": "பண்பாடு",
+      "description": "தம்மிடம் அன்புடையாரின் துன்பத்தைத் துடைக்க முன்வராதவர்களின் நட்பு இழிவுபடுத்தப்படுகிறது.",
+      "sourceVerse": "naladiyar_369",
+      "references": []
+    },
+    {
+      "title": "வரைபாய்தல்",
+      "category": "பண்பாடு",
+      "description": "மானமற்ற வாழ்வை விட மலையுச்சியிலிருந்து கீழே குதித்து உயிரை விடுவது மேலானது என்னும் சங்க காலப் பண்பாட்டு மரபு.",
+      "sourceVerse": "naladiyar_369",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:27.878005+00:00"
+  },
+  "yazhi_urai": "அன்பானவங்க சொல்லும் கஷ்டத்தைப் போக்க மனம் இல்லாதவங்க கூட வாழ்வதை விட, மலையிலிருந்து கீழே குதித்துச் செத்துடலாம். மணி விழும் அருவிகளைக் கொண்ட மலை நாட்டுத் தலைவனே, இதுவே சரியான வழியாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:27.878005+00:00"
+  },
+  "transliteration": "iniyārtam neñcatty nōyuraippa annōy\ntaṇiyāta uḷḷam uṭaiyār - maṇivaraṇṟi\nvīṿum aruvi viṟaṉmalai naṇṇāṭa\nvāḻviṉ varaipāytal naṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:27.878005+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் (இனியார்தம் - தணியாத), முதல் எழுத்து ஒன்றிவரும் மோனையும் (இனியார்தம் - அந்நோய் / மணிவரன்றி - வாழ்வின்) கொண்டு அழகாகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:27.878005+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:27.878005+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:27.878005+00:00"
+  }
 }

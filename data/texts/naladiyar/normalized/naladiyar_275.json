@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எறிநீர்ப் பெருங்கடல் எய்தி யிருந்தும்\nஅறுநீர்ச் சிறுகிணற் றூறல்பார்த் துண்பர்\nமறுமை யறியாதா ராக்கத்தின் சான்றோர்\nகழிநல் குரவே தலை.",
-  "urai": null,
+  "urai": "அலை வீசும் பெரிய கடலை அடைந்திருந்தும், நீர் வற்றிய சிறிய கிணற்றின் ஊற்றைப் பார்த்து நீர் அருந்துவாரைப் போல, மறுபிறப்பைப் பற்றிக் அறியாதோரின் செல்வத்தைக் காட்டிலும், சான்றோர்களின் மிகுந்த நல்ல வறுமையே மேலானதாகும். மறுமைப் பயனை எண்ணாமல் சேர்க்கும் செல்வத்தை விட, அந்தச் செல்வமில்லாத வறுமை நிலையே சான்றோர்களுக்குச் சிறந்தது என்கிறது இப்பாடல்.",
   "english": "Poverty better than the wealth of those who live for this world alone. Though they have got the mighty sea with its dashing waves (to drink from), men wait for the stream slowly issuing from the little well, often dry, and drink there; so the exceeding poverty of the virtuous is preferable to the wealth of those who know not of the world to come.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எறிநீர்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எறிநீர்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "எறி + நீர்",
+          "gloss": "அலைவீசும் நீர்"
         },
         {
           "form": "பெருங்கடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருங்கடல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பெருமை + கடல்",
+          "gloss": "பெரிய கடல்"
         },
         {
           "form": "எய்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எய்துதல் என்னும் வினைப்பகுதி",
+          "gloss": "அடைந்து"
         },
         {
           "form": "யிருந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இரு + உம்",
+          "gloss": "இருந்தும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "அறுநீர்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறுநீர்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "அறு + நீர்",
+          "gloss": "நீர் வற்றிய"
         },
         {
           "form": "சிறுகிணற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுகிணறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறு + கிணறு",
+          "gloss": "சிறிய கிணறு"
         },
         {
           "form": "றூறல்பார்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊறு + பார்",
+          "urichol": "வினைத்தொகை / வினையெச்சம்",
+          "etymology": "ஊறுதல் (சுரத்தல்) என்பதன் அடிச்சொல்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "துண்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உண் + பர்",
+          "gloss": "ருசிப்பார்கள் / அருந்துவார்கள்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "மறுமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறுமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மறு + மை",
+          "gloss": "மறுபிறப்பு / மறு உலகம்"
         },
         {
           "form": "யறியாதா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அறியாதார்",
+          "gloss": "அறியாத"
         },
         {
           "form": "ராக்கத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆக்கம் + இன்",
+          "gloss": "செல்வத்தின்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஓர்",
+          "gloss": "அறிவுடையோர்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கழிநல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழிநல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "கழிதல் + நல்",
+          "gloss": "மிக்க நல்ல"
         },
         {
           "form": "குரவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குரவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குரவு / குரவை (ஐப்பாடுகள் உண்டு)",
+          "gloss": "வறுமை"
         },
         {
           "form": "தலை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "உரிச்சொல்",
+          "etymology": "தலைமையானது",
+          "gloss": "சிறந்தது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மறுமை",
+      "category": "பண்பாடு",
+      "description": "இறப்புக்குப் பின்வரும் உலக வாழ்க்கையையோ அல்லது அடுத்த பிறவியையோ குறிக்கும் ஆன்மீகக் கருத்து.",
+      "sourceVerse": "naladiyar_275",
+      "references": []
+    },
+    {
+      "title": "சான்றோர்",
+      "category": "பண்பாடு",
+      "description": "ஒழுக்கமும் அறமும் நிறைந்த அறிவுக் கூர்மையுடைய பெரியோர்களைச் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_275",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:23.097392+00:00"
+  },
+  "yazhi_urai": "பெரிய கடல் பக்கத்திலேயே இருந்தாலும், தண்ணீர் வற்றிய சிறிய கிணற்றுத் தண்ணீருக்காகக் காத்துக்கிடப்பதைப் போல, மறு உலகத்தைப் பற்றி நினைக்காத கஞ்சர்களின் செல்வத்தை விட, நல்லவர்களின் வறுமையே ரொம்ப நல்லது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:23.097392+00:00"
+  },
+  "transliteration": "eṟiṉīrp peṟuṅkaṭal eyti yiruntum\naṟuṉīrச் ciṟukiṇaṟ ṟūṟalpart tuṇpar\nmaṟumai yaṟiyātā rākkattaṉ cāṉṟōr\nkaḻinal kuravē talai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:23.097392+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். இவ்வெண்பா இயற்சீர் வெண்டளையும் ஆசிரியத் தளையும் கொண்டு சீர்பெற்றுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:23.097392+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:23.097392+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:16.448982+00:00"
+  }
 }

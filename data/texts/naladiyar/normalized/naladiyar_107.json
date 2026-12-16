@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இடும்பைகூர் நெஞ்சத்தார் எல்லாரும் காண\nநெடுங்கடை நின்றுழல்வ தெல்லாம் - அடம்பப்பூ\nஅன்னம் கிழிக்கும் அலைகடல் தண்சேர்ப்ப\nமுன்னை வினையாய் விடும்.",
-  "urai": null,
+  "urai": "அலைகள் மோதும் குளிர்ந்த கடற்கரைச் சேர்ப்பனே! அடம்பம்பூக்களை அன்னப்பறவைகள் கிழிக்கும் வளமான கடற்சேர்ப்பனே! துன்பத்தால் வருந்திய மனத்தை உடையவர்கள் அனைவரும் காணும்படி, பெரிய வாயில்களின் எதிரே நின்று பிச்சையெடுத்துத் திரிவதற்குக் காரணம், அவர்கள் செய்த முற்பிறப்பு வினைகளின் பயனே ஆகும். மனிதர்களின் இத்தகைய வறுமை நிலைக்கு அவரவர் முற்பிறப்புச் செயல்களே காரணமாக அமைகின்றன.",
   "english": "Why some beg from door to door. Lord of the sea's cool shore, where amid the wave swans sport, tearing to shreds the Adambu flowers ! When those whose hearts are sore with urgent need standbegging, and wander through the long street, in sight of all, this is the fruit of former deeds.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இடும்பைகூர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடும்பை + கூர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இடும்பை (துன்பம்) மிக்க",
+          "gloss": "துன்பம் மிக்க"
         },
         {
           "form": "நெஞ்சத்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெஞ்சை உடையவர்",
+          "gloss": "மனத்தை உடையவர்"
         },
         {
           "form": "எல்லாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அனைவரும்",
+          "gloss": "அனைவரும்"
         },
         {
           "form": "காண",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பார்க்கும்படி",
+          "gloss": "பார்க்க"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நெடுங்கடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெடுமை + கடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய வாயில்",
+          "gloss": "பெரிய வாசல்"
         },
         {
           "form": "நின்றுழல்வ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நின்று + உழல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று திரிதல்",
+          "gloss": "நின்று திரிவது"
         },
         {
           "form": "தெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "து + எல்லாம்",
+          "urichol": "சுட்டு",
+          "etymology": "அது + எல்லாம்",
+          "gloss": "அவை அனைத்தும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அடம்பப்பூ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடம்பு + பூ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடற்கரைச் செடியின் பூ",
+          "gloss": "அடம்பு மலர்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அன்னம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்னம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்னப் பறவை",
+          "gloss": "அன்னப் பறவை"
         },
         {
           "form": "கிழிக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிழி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கிழிக்கும் தன்மை",
+          "gloss": "கிழிக்கும்"
         },
         {
           "form": "அலைகடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலை + கடல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அலைகள் உடைய கடல்",
+          "gloss": "அலைகடல்"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + சேர்ப்பு",
+          "urichol": "விளி",
+          "etymology": "குளிர்ந்த கடற்கரைத் தலைவனே",
+          "gloss": "குளிர்ந்த கடற்கரைத் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "முன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முன்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முற்பிறப்பு",
+          "gloss": "முற்பிறப்பு"
         },
         {
           "form": "வினையாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செயலின் பயன்",
+          "gloss": "வினையின் பயனாக"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஆகும்",
+          "gloss": "மாறிவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பழவினை",
+      "category": "பண்பாடு",
+      "description": "முற்பிறப்பில் செய்த நல்வினைகள் மற்றும் தீவினைகளின் பயன்களை இப்பிறப்பில் அனுபவிக்க வேண்டும் என்ற கருத்தை வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_107",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.174328+00:00"
+  },
+  "yazhi_urai": "குளிர்ந்த கடற்கரைத் தலைவனே! மக்கள் பலரும் பார்த்துக்கொண்டு இருக்க, பெரிய வீடுகளின் வாசலில் நின்று வறுமையால் பிச்சை எடுப்பது அவர்கள் முற்பிறப்பில் செய்த பாவங்களின் பயனே ஆகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.174328+00:00"
+  },
+  "transliteration": "iḍumpaikūr neñcattār ellārum kāṇa\nneṭuṅkaṭai niṉṟuḷalva tellām - aṭampappū\naṉṉam kiḻikkum alaikatal taṇsēṟpa\nmuṉṉai viṉaiyāy viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.174328+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.174328+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.174328+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:00.174328+00:00"
+  }
 }

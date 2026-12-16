@@ -1,0 +1,686 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/yazhi-lem/open-sangam/data/schema/document_schema.json",
+  "title": "Yazhi Content Document",
+  "description": "Canonical schema (v3) for one unit of original or derived language content in the Yazhi corpus: a verse, an idyll section, a chapter, a page, an inscription, a manuscript object, or a UI string. Structure: document -> text (original + language layers) -> annotations. Every human-language string is tagged with `lang` and `script`; every editable string is an annotation with status, author and provenance. The v2 poetry reader record is a projection of this schema (see backend/python/normalizer/model_v3.py).",
+  "version": "3.0.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "kind",
+    "work",
+    "text",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "langCode": {
+      "type": "string",
+      "description": "BCP-47 language subtag, e.g. 'ta', 'en', 'sa'.",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "scriptCode": {
+      "type": "string",
+      "description": "ISO 15924 script code, e.g. 'Taml', 'Latn', 'Deva'.",
+      "pattern": "^[A-Z][a-z]{3}$"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Where a machine-generated draft came from. Absent or null for human-authored content.",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "machine",
+            "human",
+            "import"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "description": "Model gateway, e.g. 'openrouter'."
+        },
+        "model": {
+          "type": "string",
+          "description": "Model id, e.g. 'google/gemini-2.5-flash'."
+        },
+        "promptVersion": {
+          "type": "string",
+          "description": "Prompt revision that produced the draft, e.g. 'english-v1'."
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runId": {
+          "type": "string",
+          "description": "Pipeline run id; cross-references data/pipeline/*-state.json."
+        },
+        "source": {
+          "type": "string",
+          "description": "URL, citation or file for an imported value."
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "description": "Who produced or reviewed a value.",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable account id. For machine runs, use the run id."
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "machine",
+            "human",
+            "import",
+            "anonymous"
+          ]
+        }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "description": "One prior value of an annotation. History is append-only; nothing is deleted.",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "by"
+      ],
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "by": {
+          "$ref": "#/definitions/actor"
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "submitted",
+            "approved",
+            "rejected",
+            "needs-review"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "annotationType": {
+      "type": "string",
+      "description": "What a piece of language content says about its target.",
+      "enum": [
+        "modern-prose",
+        "translation",
+        "transliteration",
+        "gloss",
+        "root",
+        "urichol",
+        "etymology",
+        "sandhi-split",
+        "poetics",
+        "cultural-note",
+        "pronunciation",
+        "tag",
+        "flag"
+      ]
+    },
+    "annotationStatus": {
+      "type": "string",
+      "description": "Human-in-the-loop state. Only 'approved' may be shown as verified in the reader.",
+      "enum": [
+        "draft",
+        "submitted",
+        "approved",
+        "rejected",
+        "needs-review"
+      ]
+    },
+    "span": {
+      "type": "object",
+      "description": "A range inside a text value. Offsets are grapheme-cluster (akshara) indices, never bytes or UTF-16 code units, so a Tamil syllable such as 'கொ' is one unit.",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "unit"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "grapheme",
+            "codepoint"
+          ]
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "description": "What an annotation attaches to. Use only the keys that match `kind`.",
+      "additionalProperties": false,
+      "required": [
+        "document",
+        "kind"
+      ],
+      "properties": {
+        "document": {
+          "type": "string",
+          "description": "The document id this annotation belongs to."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "document",
+            "line",
+            "word",
+            "span"
+          ]
+        },
+        "lineNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wordIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "span": {
+          "$ref": "#/definitions/span"
+        }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "description": "One assertion about a document: a word gloss, a root, a sandhi split, a translation, a cultural note, a flag. The unit the annotation platform stores, reviews and exports.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target",
+        "type",
+        "lang",
+        "script",
+        "value",
+        "status",
+        "author"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable annotation id, unique within the document.",
+          "minLength": 1
+        },
+        "target": {
+          "$ref": "#/definitions/target"
+        },
+        "type": {
+          "$ref": "#/definitions/annotationType"
+        },
+        "lang": {
+          "$ref": "#/definitions/langCode"
+        },
+        "script": {
+          "$ref": "#/definitions/scriptCode"
+        },
+        "value": {
+          "type": "string",
+          "description": "The annotation text, in the declared language and script."
+        },
+        "status": {
+          "$ref": "#/definitions/annotationStatus"
+        },
+        "author": {
+          "$ref": "#/definitions/actor"
+        },
+        "reviewer": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/actor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attributes": {
+          "type": "object",
+          "description": "Type-specific extras, e.g. a cultural note's title and references.",
+          "additionalProperties": true
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/revision"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "textLayer": {
+      "type": "object",
+      "description": "One language layer of a document: the original, a modern paraphrase, a translation, or a transliteration. Layers are content, not UI; the reader selects which to show.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "lang",
+        "script",
+        "value"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable layer key, e.g. 'urai', 'english', 'transliteration'.",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "original",
+            "modern-prose",
+            "translation",
+            "transliteration",
+            "paraphrase"
+          ]
+        },
+        "lang": {
+          "$ref": "#/definitions/langCode"
+        },
+        "script": {
+          "$ref": "#/definitions/scriptCode"
+        },
+        "value": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string",
+          "description": "Register or sub-variant, e.g. 'sangam', 'colloquial'."
+        },
+        "status": {
+          "$ref": "#/definitions/annotationStatus"
+        },
+        "provenance": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/revision"
+          }
+        }
+      }
+    },
+    "originalLayer": {
+      "type": "object",
+      "description": "The original text of a document: a text layer plus line segmentation. Words are tokens with grapheme offsets; their linguistic properties are annotations.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "lang",
+        "script",
+        "value"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "const": "original"
+        },
+        "lang": {
+          "$ref": "#/definitions/langCode"
+        },
+        "script": {
+          "$ref": "#/definitions/scriptCode"
+        },
+        "value": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/annotationStatus"
+        },
+        "provenance": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/provenance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/revision"
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/line"
+          }
+        }
+      }
+    },
+    "word": {
+      "type": "object",
+      "description": "A surface word token. Its linguistic properties are annotations, not fields, so they can be reviewed independently. `start`/`end` are grapheme offsets inside the line value.",
+      "additionalProperties": false,
+      "required": [
+        "form"
+      ],
+      "properties": {
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lineNumber",
+        "value"
+      ],
+      "properties": {
+        "lineNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "value": {
+          "type": "string"
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/word"
+          }
+        }
+      }
+    },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Work identifier, e.g. 'kurunthokai'."
+        },
+        "title": {
+          "type": "object",
+          "description": "Localised titles keyed by language tag.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "collection": {
+          "type": "string",
+          "description": "Collection id, e.g. 'ettuthokai', 'pattuppattu', 'pathinenkilkkanakku'."
+        }
+      }
+    },
+    "ordinal": {
+      "type": "object",
+      "description": "Where the document sits in its work: a verse number, or a section with a line range.",
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sectionNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lineStart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lineEnd": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "3.0.0"
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable document id; equals the file name, e.g. 'kurunthokai_001'.",
+      "pattern": "^[a-z][a-z0-9-]*_[a-z0-9]+$"
+    },
+    "kind": {
+      "type": "string",
+      "description": "The sort of content unit. The reader picks a renderer from this.",
+      "enum": [
+        "verse",
+        "section",
+        "chapter",
+        "page",
+        "inscription",
+        "manuscript",
+        "artifact",
+        "ui-string",
+        "note"
+      ]
+    },
+    "work": {
+      "$ref": "#/definitions/work"
+    },
+    "ordinal": {
+      "$ref": "#/definitions/ordinal"
+    },
+    "meta": {
+      "type": "object",
+      "description": "Catalog and colophon metadata. Strings are original-script values; null means unknown.",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": ["string", "null"]
+        },
+        "heading": {
+          "type": ["string", "null"]
+        },
+        "poet": {
+          "type": ["string", "null"]
+        },
+        "tinai": {
+          "type": "string",
+          "enum": [
+            "kurinji",
+            "mullai",
+            "marutam",
+            "neytal",
+            "palai",
+            "unknown"
+          ]
+        },
+        "speaker": {
+          "type": ["string", "null"]
+        },
+        "patron": {
+          "type": ["string", "null"]
+        },
+        "turai": {
+          "type": ["string", "null"]
+        },
+        "meter": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "description": "The document's text: an original plus zero or more derived layers.",
+      "additionalProperties": false,
+      "required": [
+        "original"
+      ],
+      "properties": {
+        "original": {
+          "$ref": "#/definitions/originalLayer"
+        },
+        "layers": {
+          "type": "array",
+          "description": "Derived layers: modern prose, translations, transliterations. Multiple translations in one language are allowed; they differ by id and provenance.",
+          "items": {
+            "$ref": "#/definitions/textLayer"
+          }
+        }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "description": "Annotations that are embedded in this document. Large corpora may store them separately using annotation_schema.json and merge on export; both use the same object shape.",
+      "items": {
+        "$ref": "#/definitions/annotation"
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Document-level source, rights and review state.",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "verified"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights": {
+          "type": "string",
+          "description": "Licence, e.g. 'CC BY-SA 4.0' or 'public-domain'."
+        },
+        "verified": {
+          "type": "boolean",
+          "default": false
+        },
+        "runs": {
+          "type": "array",
+          "description": "Generation runs that touched this document, kept for audit. Mirrors the v2 *Meta blocks.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target"
+            ],
+            "properties": {
+              "target": {
+                "type": "string",
+                "description": "What the run produced: 'urai', 'english', 'etymology', 'culturalNotes', ..."
+              },
+              "provider": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "promptVersion": {
+                "type": "string"
+              },
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "runId": {
+                "type": "string"
+              },
+              "unitsAnnotated": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

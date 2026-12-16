@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சிதலை தினப்பட்ட ஆல மரத்தை\nமதலையாய் மற்றதன் வீழுன்றி யாங்குக்\nகுதலைமை தந்தைகண் தோன்றிற்றான் பெற்ற\nபுதல்வன் மறைப்பக் கெடும்.",
-  "urai": null,
+  "urai": "கட்டெறும்புகளால் அரிக்கப்பட்டு உள் பொந்தான ஆலமரத்தை, அதன் விழுதுகள் தூணாக நின்று தாங்குவதைப் போல, முதுமையாலும் தளர்ச்சியாலும் தந்தைக்கேற்படும் குறைபாடுகளைத் தான் பெற்றெடுத்த மகன் மறைத்து உதவுவான். தந்தையின் வறுமை அல்லது தளர்ச்சியை மகன் தன் செயல்களால் மறைத்து அவரைப் பாதுகாப்பான். இதனால் தந்தையின் துன்பம் நீங்கிப் பெருமை நிலைபெறும். தந்தை படும் துயரத்தைப் புதல்வன் தன் முயற்சியால் மறைத்துத் தாங்குவான்.",
   "english": "The worthy son conceals his sire's defects, and sustains his weakness. If the banyan's trunk be eaten by the gnawing ant, its 'branch root' bears it up, like a buttress; even so, when decay appears in the sire, the son he has begotten shall hide it, and weakness is no more.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சிதலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிதலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புற்று ஈசல் / கட்டெறும்பு",
+          "gloss": "கட்டெறும்பு"
         },
         {
           "form": "தினப்பட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தின்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தின் + பட்ட",
+          "gloss": "அரிக்கப்பட்ட"
         },
         {
           "form": "ஆல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆல்",
+          "urichol": "பெயரடை",
+          "etymology": "ஆலமரம்",
+          "gloss": "ஆல"
         },
         {
           "form": "மரத்தை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மரம்",
+          "urichol": "இரண்டாம் வேற்றுமைப் பெயர்",
+          "etymology": "மரம் + ஐ",
+          "gloss": "மரத்தை"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "மதலையாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதிலை",
+          "urichol": "உவம உருபு / பெயர்",
+          "etymology": "தூண் போல",
+          "gloss": "தூணாக"
         },
         {
           "form": "மற்றதன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + அதன்",
+          "urichol": "இடைச்சொல் + சுட்டுப் பெயர்",
+          "etymology": "அமரத்தின்",
+          "gloss": "அந்த மரத்தின்"
         },
         {
           "form": "வீழுன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீழ் + ஊன்றி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விழுது ஊன்றி",
+          "gloss": "விழுது ஊன்றி"
         },
         {
           "form": "யாங்குக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாங்கு",
+          "urichol": "இடைச்சொல் (உவம உருபு)",
+          "etymology": "எவ்வாறு",
+          "gloss": "எவ்வாறு"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "குதலைமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குதலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தளர்வு / அறியாமை",
+          "gloss": "தளர்ச்சி"
         },
         {
           "form": "தந்தைகண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தந்தை",
+          "urichol": "ஏழாம் வேற்றுமைப் பெயர்",
+          "etymology": "தந்தையிடம்",
+          "gloss": "தந்தையிடத்தில்"
         },
         {
           "form": "தோன்றிற்றான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்றிற்று + தான்",
+          "urichol": "வினைமுற்று + அசைச்சொல்",
+          "etymology": "தோன்றிய பொழுது",
+          "gloss": "தோன்றிய தளர்ச்சி"
         },
         {
           "form": "பெற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பெற்றெடுத்த",
+          "gloss": "பெற்ற"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "புதல்வன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புதல்வன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மகன்",
+          "gloss": "மகன்"
         },
         {
           "form": "மறைப்பக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மறைக்க",
+          "gloss": "மறைக்க"
         },
         {
           "form": "கெடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "நீங்கும் / அழியும்",
+          "gloss": "இல்லாமல் போகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஆலமர விழுதுகள்",
+      "category": "பண்பாடு",
+      "description": "மரத்தின் அடிமரம் பலவீனமடையும் போது விழுதுகள் தூணாக மாறுவது இயற்கையின் அற்புதம்; அதைப் போன்றது தந்தையைக் காக்கும் மகனின் கடமை.",
+      "sourceVerse": "naladiyar_197",
+      "references": []
+    },
+    {
+      "title": "மகன் கடமை",
+      "category": "பண்பாடு",
+      "description": "தந்தையின் குறைகளையும் முதுமைத் தளர்ச்சியையும் வெளியில் தெரியாமல் மறைத்துத் தாங்குவது சிறந்த புதல்வனின் கடமையாகும்.",
+      "sourceVerse": "naladiyar_197",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:54.706985+00:00"
+  },
+  "yazhi_urai": "எறும்பு தின்ற ஆலமரத்தை அதன் விழுதுகள் தாங்குவது போல, தந்தை முதுமையால் தளர்வடையும் போது அவனுடைய குறைகளை மகன் மறைத்துத் தாங்குவான். நல்ல புதல்வன் தன் தந்தையின் இழிவை வெளிப்படாமல் காத்து அவருக்குத் துணையாக நிற்பான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:54.706985+00:00"
+  },
+  "transliteration": "sithalai thinappatta aala maraththai\nmathalaiyaay matrrathan veezhunri yaanguk\nkuthalaimai thanthaikan thonrtriththaan petrra\nputhalvan maraippak kedum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:54.706985+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் கொண்டு சீராகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:54.706985+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:54.706985+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:54.706985+00:00"
+  }
 }

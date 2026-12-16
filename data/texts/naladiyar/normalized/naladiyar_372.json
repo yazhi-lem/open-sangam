@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அங்கோட் டகலல்குல் ஆயிழையாள் நம்மோடு\nசெங்கோடு பாய்துமே என்றாள்மன் - செங்கோட்டின்\nமேற்காணம் இன்மையான் மேவா தொழிந்தாளே\nகாற்கால்நோய் காட்டிக் கலுழ்ந்து.",
-  "urai": null,
+  "urai": "அழகிய வளைந்த அகன்ற அல்குலையும் சிறந்த அணிகலன்களையும் உடைய பொதுமகள், நம்மோடு செங்கோட்டின் மீது ஏறி அங்கிருந்து கீழே குதிப்போம் என்று கூறினாள். ஆனால், செங்கோட்டின் உச்சியில் என்னிடம் பொருள் (காணம்) இல்லாததால், அவள் தன்னால் வர முடியாது என்று கூறிவிட்டாள். அதற்குரிய காரணமாகத் தன் காலில் நோய் உள்ளதாகக் காட்டி அழுதுவிட்டு என்னை விட்டு விலகிச் சென்றாள்.",
   "english": "The wanton's self-interested professions. She (of enticing beauty), adorned with choice jewels, said forsooth, 'I will leap with you down the steep precipice;' but on the very brow of the precipice, because I had no money, she, weeping and pointing to her aching feet, withdrew and left me alone!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அங்கோட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அங்குடு",
+          "urichol": "பண்புத்தொகை / ஈறுகெட்ட எதிர்மறை பெயரெச்சம் அல்லது குறிப்பு",
+          "etymology": "அம் + கோடு",
+          "gloss": "அழகிய வளைந்த"
         },
         {
           "form": "டகலல்குல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்குல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அகன்ற + அல்குல் (சந்தி பெற்று வந்தது)",
+          "gloss": "அகன்ற அல்குலை உடையவள்"
         },
         {
           "form": "ஆயிழையாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆர் + இழை + ஆள்",
+          "gloss": "அழகிய அணிகலன்களை அணிந்தவள்"
         },
         {
           "form": "நம்மோடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாம்",
+          "urichol": "பதவுருபு",
+          "etymology": "நாம் + ஓடு",
+          "gloss": "நம்மோடு கூடி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செங்கோடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செங்கோடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செம்மை + கோடு",
+          "gloss": "செங்கோட்டு மலையுச்சி"
         },
         {
           "form": "பாய்துமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாய்தல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "பாய்த்து + ஏ",
+          "gloss": "குதிப்போம்"
         },
         {
           "form": "என்றாள்மன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னுதல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "என்றாள் + மன் (அசைச்சொல்)",
+          "gloss": "என்று கூறினாள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "செங்கோட்டின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செங்கோடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செங்கோடு + இன்",
+          "gloss": "அந்தச் செங்கோட்டின்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மேற்காணம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேல் + காணம்",
+          "gloss": "இடம் அல்லது பொருள் (காணம்)"
         },
         {
           "form": "இன்மையான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இன்மை + ஆன்",
+          "gloss": "இல்லாததால்"
         },
         {
           "form": "மேவா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேவுதல்",
+          "urichol": "எச்சம்",
+          "etymology": "மேவு + ஆ",
+          "gloss": "பொருந்தாமல் / விரும்பாமல்"
         },
         {
           "form": "தொழிந்தாளே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒழிதல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "து + ஒழிந்தாள் + ஏ",
+          "gloss": "நீங்கிவிட்டாள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "காற்கால்நோய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கால் + கால் + நோய் (ஐயப்பாடு)",
+          "gloss": "காலில் நோய் உள்ளதாக"
         },
         {
           "form": "காட்டிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காட்டுதல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "காட்டு + இக்",
+          "gloss": "நடித்துக் காட்டி"
         },
         {
           "form": "கலுழ்ந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலுழுதுதல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "கலுழ் + து",
+          "gloss": "அழுது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொது மகளிர்",
+      "category": "பண்பாடு",
+      "description": "பொருளுக்காக மட்டும் பழகும் பொதுமகளிரின் வஞ்சகமான இயல்பைக் காட்டும் பாடலாகும்.",
+      "sourceVerse": "naladiyar_372",
+      "references": []
+    },
+    {
+      "title": "காணம்",
+      "category": "வரலாறு",
+      "description": "காணம் என்பது அக்காலத்தில் பயன்பாட்டில் இருந்த நாணயம் அல்லது பணம் ஆகும்.",
+      "sourceVerse": "naladiyar_372",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:36.310085+00:00"
+  },
+  "yazhi_urai": "அழகுள்ள விலைமகள் நம்மோடு மலையிலிருந்து குதிப்போம் என்று சொன்னாள். மலையுச்சிக்குப் போனதும் என்னிடம் பணம் இல்லாததால், காலில் வலிப்பதாகப் பொய் சொல்லி அழுதுவிட்டு என்னை விட்டு விலகிப் போய்விட்டாள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:36.310085+00:00"
+  },
+  "transliteration": "aṅgōṭ ṭakalalkul āyiḻaiyāḷ nammōdu\nceṅgōṭu pāydumē enṟāḷman - ceṅgōṭṭin\nmēṟkāṇam inmaiyān mēvā toḻindāḷē\nkāṟkālnōy kāṭṭik kaluḻndu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:36.310085+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கான விதிகளின்படி சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:36.310085+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:36.310085+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:36.310085+00:00"
+  }
 }

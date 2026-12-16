@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எறியென் றெதிர்நிற்பாள் கூற்றம் சிறுகாலை\nஅட்டில் புகாதாள் அரும்பிணி - அட்டதனை\nஉண்டி யுதவாதாள் இல்வாழ்பேய் இம்மூவர்\nகொண்டானைக் கொல்லும் படை.",
-  "urai": null,
+  "urai": "கணவன் தன்னை அடிக்கச் சொல்லி எதிர்த்து நிற்பவள் எமனாவாள். விடியற்காலையில் சமையலறைக்குள் சென்று உணவு சமைக்காதவள் கடுமையான நோயாவாள். தான் சமைத்த உணவை மற்றவருக்குக் கொடுக்காதவள் இல்லத்தில் வாழும் பேயாவாள். இந்த மூன்று பெண்களும் தம் கணவனைக் கொல்வதற்குரிய ஆயுதங்களாவர்.",
   "english": "The evil qualities of a bad wife and their effects. Death is the wife that stands and dares her spouse to strike! Disease is she who enters not the kitchen betimes! Demon domestic is she who cooks and gives no alms! These three are swords to slay their lords !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எறியென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எறி + என்",
+          "gloss": "என்று அடி"
         },
         {
           "form": "றெதிர்நிற்பாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எதிர்நில்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "எதிர் + நில் + பாள்",
+          "gloss": "எதிர்த்து நிற்பவள்"
         },
         {
           "form": "கூற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூற்று + அம்",
+          "gloss": "எமன்"
         },
         {
           "form": "சிறுகாலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுகாலை",
+          "urichol": "காலப்பெயர்",
+          "etymology": "சிறுமை + காலை",
+          "gloss": "விடியற்காலை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அட்டில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அட்டில்",
+          "urichol": "இடப்பெயர்",
+          "etymology": "அட்டு + இல்",
+          "gloss": "சமையலறை"
         },
         {
           "form": "புகாதாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "புகு + ஆள்",
+          "gloss": "நுழையாதவள்"
         },
         {
           "form": "அரும்பிணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அருமை + பிணி",
+          "gloss": "கொடிய நோய்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அட்டதனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அட்டு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அட்டு + தனை",
+          "gloss": "சமைத்த உணவை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உண்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உண் + தி",
+          "gloss": "உணவு"
         },
         {
           "form": "யுதவாதாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உதவு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உதவு + ஆதாள்",
+          "gloss": "கொடுக்காதவள்"
         },
         {
           "form": "இல்வாழ்பேய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல் + வாழ் + பேய்",
+          "gloss": "வீட்டில் வாழும் பேய்"
         },
         {
           "form": "இம்மூவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூவர்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "இ + மூவர்",
+          "gloss": "இந்த மூன்று பெண்களும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கொண்டானைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொண்டான்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கொண்டான் + ஐ",
+          "gloss": "கணவனை"
         },
         {
           "form": "கொல்லும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கொல் + உம்",
+          "gloss": "கொல்லுகின்ற"
         },
         {
           "form": "படை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "படை",
+          "gloss": "ஆயுதம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூற்றம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் மரபில் எமன் அல்லது மரணத்தைக் குறிக்கும் சொல் கூற்றம் எனப்படும்.",
+      "sourceVerse": "naladiyar_363",
+      "references": []
+    },
+    {
+      "title": "அட்டில்",
+      "category": "சொல்",
+      "description": "சமையலறையைக் குறிக்கும் சங்க கால மற்றும் பழந்தமி்ச் சொல் அட்டில் ஆகும்.",
+      "sourceVerse": "naladiyar_363",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:16.722933+00:00"
+  },
+  "yazhi_urai": "அடிங்கடான்னு கணவர்கிட்ட சண்டை போடுறவ எமன் மாதிரி. காலையில சமையலே பண்ணாதவ கொடிய நோய் மாதிரி. சமைச்சு போட்டு மத்தவங்களுக்கு உதவாதவ வீட்டுப் பேய் மாதிரி. இந்த மூணு பேரும் அவங்க கணவனையே கொல்ற ஆயுதத்துக்குச் சமம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:16.722933+00:00"
+  },
+  "transliteration": "eṟiyeṉṟeṟirniṟpāḷ kūṟṟam siṟukālai\naṭṭil pukātāḷ arumpiṇi - aṭṭataṉai\nuṇṭi yutavātāḷ ilvāḻpēy immūvar\nkoṇṭāṉaik kollum paṭai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:16.722933+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாவாகும். பாடலில் முதலடி முதல் எழுத்தும் இரண்டாம் அடி முதல் எழுத்தும் எதுகை தொடுத்து வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:16.722933+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:16.722933+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:16.722933+00:00"
+  }
 }

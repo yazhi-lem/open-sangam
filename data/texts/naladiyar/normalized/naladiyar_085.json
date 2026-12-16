@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "செம்மையொன் றின்றிச் சிறியா ரினத்தராய்க்\nகொம்மை வரிமுலையாள் தோள்மாணஇ - உம்மை\nவலியால் பிறர்மனைமேல் சென்றாரே, இம்மை\nஅலியாகி ஆடிஉண் பார்.",
-  "urai": null,
+  "urai": "முன்னைப் பிறவியில் அறநெறி யின்றிச் சிறியோருடன் கூடி, அழகிய கொங்கைகளை உடைய பெண்களின் தோள்களை விரும்பி, தமது வலிமையால் பிறரது மனைவியை விரும்பிச் சென்றவர்கள், இப்பிறவியில் அலியாகிப் பிறர்முன் கூத்தாடித் தமக்குரிய உணவைத் தேடிக் கொள்வர். இது பாவச் செயல்களின் விளைவாகும். பிறர்மனை நயவாமையின் தீமையை இப்பாடல் எடுத்துரைக்கிறது.",
   "english": "Punishment of ravishers. Those who, in a former state, without any regard to right, becoming associates of the mean, enjoyed the embraces of beautiful women, and by violence approached their neighbour's wife, in this state will become eunuchs, and dancing shall earn their bread.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "செம்மையொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செம்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செம்மை + ஒன்",
+          "gloss": "செம்மை (அறநெறி) ஒன்று"
         },
         {
           "form": "றின்றிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இன்றி",
+          "gloss": "இல்லாமல்"
         },
         {
           "form": "சிறியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறியோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறிய + ஆர்",
+          "gloss": "கெட்டவர்களின்"
         },
         {
           "form": "ரினத்தராய்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இனம் + அதர் + ஆய்",
+          "gloss": "இனத்தவராகி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கொம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொம்மை",
+          "urichol": "உரிச்சொல்",
+          "etymology": "கொம்மை",
+          "gloss": "பெருத்த / திரண்ட"
         },
         {
           "form": "வரிமுலையாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வரி + முலை + ஆள்",
+          "gloss": "வரிகளை உடைய முலையினை உடையவள்"
         },
         {
           "form": "தோள்மாணஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தோள் + மாண் + இ",
+          "gloss": "தோள்களைப் பொருந்தி (ஐயப்பாடு)"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உம்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உம்மை (முற்பிறப்பு)",
+          "gloss": "முற்பிறப்பில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வலியால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வலி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வலி + ஆல்",
+          "gloss": "வலியால் / பலத்தால்"
         },
         {
           "form": "பிறர்மனைமேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிறர் + மனை + மேல்",
+          "gloss": "பிறரது மனைவியின் மீது"
         },
         {
           "form": "சென்றாரே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சென் + ஆர் + ஏ",
+          "gloss": "சென்றவர்கள்"
         },
         {
           "form": "இம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இம்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இம்மை",
+          "gloss": "இப்பிறப்பில்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அலியாகி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அலி + ஆகி",
+          "gloss": "அலியாகி (நபும்சகராகி)"
         },
         {
           "form": "ஆடிஉண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆடி + உண்",
+          "gloss": "கூத்தாடி உண்டு"
         },
         {
           "form": "பார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "பெயர்ச்சொல்/வினைமுற்று",
+          "etymology": "பார்",
+          "gloss": "வாழ்வாராக (ஐயப்பாடு)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பிறர்மனை நயவாமை",
+      "category": "பண்பாடு",
+      "description": "பிறன் மனைவியை விரும்புதல் பெரும்பாவம் என்றும், அது மறுபிறவியில் கடும் துயரத்தைத் தரும் என்றும் கூறும் அறநெறிக் கருத்து.",
+      "sourceVerse": "naladiyar_085",
+      "references": []
+    },
+    {
+      "title": "வின பயன்",
+      "category": "வரலாறு",
+      "description": "முற்பிறவியில் செய்த தீவினையின் பயனை இப்பிறவியில் அனுபவிக்க நேரிடும் என்ற கர்மவினை கோட்பாட்டை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_085",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:30.609503+00:00"
+  },
+  "yazhi_urai": "முன்னப் பிறவியில் தருமம் இல்லாமல், கெட்டவர்களுடன் சேர்ந்து பிறர் மனைவியை அடைந்தவர்கள், இந்தப் பிறவியில் அலியாகிப் போய், கூத்தாடிப் பிழைப்பார்கள். இதுவே தீவினையின் பயன்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:30.609503+00:00"
+  },
+  "transliteration": "semaைyoyoṉ ṟiṉṟic ciṟiyā riṉattarāyk\nkommai varimulaiyāḷ ṯōḷmāṇa i - ummai\nvaliyāl piṟarmaṉaimēl ceṉṟārē, immai\naliyāki āṭiuṇ pār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:30.609503+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் இரண்டாம் எழுத்து ஒத்திருக்கும் எதுகை நயங்கள் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:30.609503+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:30.609503+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:30.609503+00:00"
+  }
 }

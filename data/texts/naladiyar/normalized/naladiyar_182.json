@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இற்சார்வின் ஏமாந்தேம் ஈங்கமைந்தேம் என்றெண்ணிப்\nபொச்சாந் தொழுகுவர் பேதையார் - அச்சார்வு\nநின்றன போன்று நிலையா எனவுணர்ந்தார்\nஎன்றும் பரிவ திலர்.",
-  "urai": null,
+  "urai": "இல்லற வாழ்வின் பாதுகாப்பில் மகிழ்ந்து, இவ்விடத்திலேயே நிலைத்துவிட்டோம் என்று எண்ணி அறிவிலிகள் சோர்ந்து வாழ்வர். ஆனால், அந்தப் பாதுகாப்பான வாழ்க்கை நிலைத்திருக்கக் கூடியது போலத் தோன்றி நிலை குலைந்து போகும் தன்மை உடையது என்பதை உணர்ந்தவர்கள், எக்காலத்திலும் உலகப் பொருள்களின் மீது பற்று வைக்க மாட்டார்கள். நிலையாமையை அறிந்த பெரியோர்கள் இவ்வுலகப் பொருள்களின் மீது எவ்விதமான ஆசையும் கொள்ளாமல் வாழ்வார்கள்.",
   "english": "Fools make their home in a changing world. Fools thinking 'we have found joy in the refuge of home,' and 'we are here in perfect repose, forgetful (of the instability of all things), go on their way. Those who have felt that 'refuge' is unstable, while it seems to stand fast, never fix their fond desire (on it).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இற்சார்வின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் + சார்ப்பு",
+          "urichol": "பெயரிடைச்சொல் / ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இல்லறம் என்னும் பாதுகாப்பு",
+          "gloss": "இல்லறச் சார்பினால்"
         },
         {
           "form": "ஏமாந்தேம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏமாறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "மகிழ்ந்து / பாதுகாப்புப் பெற்று",
+          "gloss": "பாதுகாப்புப் பெற்றோம்"
         },
         {
           "form": "ஈங்கமைந்தேம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈங்கு + அமை",
+          "urichol": "வினைமுற்று",
+          "etymology": "இங்கு நிலைபெற்றோம்",
+          "gloss": "இங்குப் பொருந்திவிட்டோம்"
         },
         {
           "form": "என்றெண்ணிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + எண்ணி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இவ்வாறு கருதி",
+          "gloss": "என்று கருதி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பொச்சாந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொத்து / பொச்சாப்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மறத்தல் / சோர்தல்",
+          "gloss": "மறந்து / சோர்ந்து"
         },
         {
           "form": "தொழுகுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழுகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "நடந்து கொள்வர்",
+          "gloss": "ஒழுகுவர் / வாழ்வர்"
         },
         {
           "form": "பேதையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவற்றவர்",
+          "gloss": "அறிவிலிகள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அச்சார்வு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அப் + சார்பு",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அந்தப் பாதுகாப்பு",
+          "gloss": "அந்தச் சார்பு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நின்றன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிலைபெற்றவை போல",
+          "gloss": "நிலைபெற்றவை"
         },
         {
           "form": "போன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போன்",
+          "urichol": "உவம உருபு",
+          "etymology": "ஒத்து",
+          "gloss": "போல"
         },
         {
           "form": "நிலையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலை + ஆய்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "நிலைக்காதது",
+          "gloss": "நிலைக்காதவை"
         },
         {
           "form": "எனவுணர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என + உணர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "என்று அறிந்து கொண்டவர்கள்",
+          "gloss": "என்று உணர்ந்தவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "என்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எக்காலத்திலும்",
+          "gloss": "எப்பொழுதும்"
         },
         {
           "form": "பரிவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்பு / பற்று",
+          "gloss": "பற்றுதலை"
         },
         {
           "form": "திலர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இல்லை என்னும் குறிப்பு வினைமுற்று",
+          "etymology": "இல்லாதவர்கள்",
+          "gloss": "கொள்ள மாட்டார்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பேதையார்",
+      "category": "சொல்",
+      "description": "வாழ்க்கையின் நிலையாமையை அறியாமல், உலக இன்பங்களையே நிலையானவை என்று நம்பி ஏமாறும் அறிவற்ற மக்களைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_182",
+      "references": []
+    },
+    {
+      "title": "நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியம் மற்றும் அற இலக்கியங்கள் காட்டும் மிக முக்கியமான தத்துவக் கோட்பாடாகும்; இவ்வுலகில் எதுவுமே நிலைநிற்காது என்ற உண்மையை உணர்த்துவது.",
+      "sourceVerse": "naladiyar_182",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.737354+00:00"
+  },
+  "yazhi_urai": "வீட்டு வாழ்க்கை இன்பம் தந்துவிட்டது என்று நினைத்து, எல்லாமே நிலையானது போல முட்டாள்கள் ஏமாந்து போவார்கள். ஆனால், இந்த வாழ்க்கை எப்போது வேண்டுமானாலும் மாறக்கூடியது என்பதைப் புரிந்து கொண்டவர்கள், எதிலும் பற்றோ ஆசையோ கொள்ளாமல் வாழ்வார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.737354+00:00"
+  },
+  "transliteration": "iṟcārviṉ ēmāntēm īṅkamaintēm eṉṟeṇṇip\npoccāṉ toḻuguvar pētaiyār - accāṟu\nniṉṟaṉa pōṉṟu nilaiyā eṉavuṇarntār\neṉṟum pariva tilar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.737354+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருதல் (மோனை) மற்றும் இரண்டாம் எழுத்து ஒன்றிவருதல் (எதுகை) விதிகள் முறையாகப் பேணப்பட்டு நாலடியார் இலக்கணத்திற்கு ஏற்ப இயற்றப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.737354+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.737354+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.737354+00:00"
+  }
 }

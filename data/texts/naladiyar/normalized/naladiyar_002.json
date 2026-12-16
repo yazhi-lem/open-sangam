@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "துகள்தீர் பெருஞ்செல்வம் தோன்றியக்கால் தொட்டுப்\nபகடு நடந்தகூழ் பல்லாரோ டுண்க\nஅகடுற யார்மாட்டும் நில்லாது செல்வம்\nசகடக்கால் போல வரும்.",
-  "urai": null,
+  "urai": "குற்றமற்ற பெரிய செல்வம் உனக்குக் கிடைத்த நாள் முதலாக, எருதுகளைக் கொண்டு உழுது பெற்ற நெல்லாகிய உணவைப் பலரோடும் பகிர்ந்து உண்பாயாக. யாருடைய இடத்திலும் செல்வம் நிலைத்து நிற்பது இல்லை; வண்டியின் சக்கரம் போல அது சுழன்று மாறி மாறி வரும்.",
   "english": "Wealth abides not, share it and enjoy When you own ample wealth acquired by blameless means, with many sharing eat the grain that steers have trodden out! In centre poised prosperity stands with no man, but revolves like the waggon's wheel.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "துகள்தீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துகள் + தீர்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "துகள் (குற்றம்) இல்லாதது",
+          "gloss": "குற்றமற்ற"
         },
         {
           "form": "பெருஞ்செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை + செல்வம்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பெரிய செல்வம்",
+          "gloss": "பெரிய செல்வம்"
         },
         {
           "form": "தோன்றியக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "காலப் பெயரெச்சம்",
+          "etymology": "தோன்றிய காலம் முதல்",
+          "gloss": "உண்டானால் / கிடைத்தபொழுது"
         },
         {
           "form": "தொட்டுப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தொடங்கி",
+          "gloss": "தொடங்கி (அன்று முதல்)"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பகடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பகடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எருது அல்லது கடா",
+          "gloss": "எருது"
         },
         {
           "form": "நடந்தகூழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட + கூழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "எருது நடந்து விளைவித்த கூழ்/நெல்",
+          "gloss": "உழுது பெற்ற உணவு"
         },
         {
           "form": "பல்லாரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல + ஆர் + ஓ",
+          "urichol": "இடைச்சொல் சேர்ந்த பெயர்",
+          "etymology": "பலரோடு",
+          "gloss": "பலரோடு"
         },
         {
           "form": "டுண்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "உண்பாயாக",
+          "gloss": "உண்ணுவீராக"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "அகடுற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அகடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வயிறு நிரம்ப",
+          "gloss": "நிறைவாக"
         },
         {
           "form": "யார்மாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார் + மாட்டு + உம்",
+          "urichol": "வேற்றுமை உருபு",
+          "etymology": "எவரிடத்திலும்",
+          "gloss": "எவரிடத்திலும்"
         },
         {
           "form": "நில்லாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "நிலைபெறாது",
+          "gloss": "நிலைக்காது"
         },
         {
           "form": "செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வது (செல்வம்)",
+          "gloss": "செல்வம்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "சகடக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சகடம் + கால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வண்டியின் சக்கரம்",
+          "gloss": "வண்டிச் சக்கரம்"
         },
         {
           "form": "போல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல",
+          "urichol": "உவம உருபு",
+          "etymology": "ஒத்து",
+          "gloss": "போல"
         },
         {
           "form": "வரும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "வினைமுற்று",
+          "etymology": "வந்து சேரும்",
+          "gloss": "வரும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சகடக்கால் உவமை",
+      "category": "பண்பாடு",
+      "description": "வண்டியின் சக்கரம் கீழே உள்ள பகுதி மேலே செல்வதும், மேலே உள்ள பகுதி கீழே வருவது போலச் செல்வமும் மாறி மாறி வரும் என்ற உவமை நிலையாமையைக் குறிக்கப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_002",
+      "references": []
+    },
+    {
+      "title": "கூழ் உண்ணுதல்",
+      "category": "பண்பாடு",
+      "description": "உழைப்பால் கிடைத்த உணவைப் பலரோடும் பகிர்ந்து உண்ணும் தமிழர்களின் விருந்தோம்பல் மற்றும் கொடைப் பண்பு இப்பாடலில் வலியுறுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_002",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:34.189321+00:00"
+  },
+  "yazhi_urai": "நமக்குச் செல்வம் வந்தவுடன் அதைத் தனியாக வைத்துக் கொள்ளாமல், பலரோடும் சேர்ந்து சாப்பிட வேண்டும். வண்டியின் சக்கரம் கீழே போவதும் மேலே வருவது போல, செல்வமும் யாரிடமும் நிலைத்து நிற்காமல் மாறிக்கொண்டே இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:34.189321+00:00"
+  },
+  "transliteration": "tuqaltīr peruñcelvam tōnṟiyakkāl toṭṭup\npaqaṭu naṭantakūḻ pallāṟō ṭuṇka\nakaṭuṟa yārmāṭṭum nillātu celvam\nsakaṭakkāl pōla varum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:34.189321+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் அடியின் இரண்டாம் எழுத்து இரண்டாம் அடியின் இரண்டாம் எழுத்துடன் ஒத்து வருவது எதுகை ஆகும். மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கே உரிய விதிகளின்படி அழகாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:34.189321+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:34.189321+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:34.189321+00:00"
+  }
 }

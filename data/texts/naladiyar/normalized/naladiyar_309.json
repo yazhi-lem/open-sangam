@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஒருவ ரொருவரைச் சார்ந்தொழுகல் ஆற்றி\nவழிபடுதல் வல்லுத லல்லால் - பரிசழிந்து\nசெய்யீரோ என்னானும் என்னுஞ்சொற் கின்னாதே\nபையத்தான் செல்லும் நெறி?",
-  "urai": null,
+  "urai": "மனிதர்கள் ஒருவரை ஒருவர் சார்ந்து வாழ்ந்து, அவர்களுக்குக் கீழ்ப்படிந்து நடப்பது இயல்பானதே. ஆனால், தன்மானத்தை இழந்து 'எனக்கு ஏதேனும் உதவி செய்வீர்களா?' என்று இரந்து கேட்கும் சொல்லைக் கேட்பதை விட, அமைதியாகத் துறவுநெறியில் செல்வது எவ்வளவோ சிறந்தது. பிச்சை எடுக்கும் இழிவை விட, காட்டில் வாழும் துறவு வாழ்க்கை மிகவும் துன்பம் தராதது ஆகும். இது இரவச்சம் என்ற அதிகாரத்தில் பிச்சை எடுப்பதன் இழிவை எடுத்துரைக்கிறது.",
   "english": "A hermitage preferable to mendicancy. Men form close intimacies with others and live as their dependants, and this is permissible ; but is it more painful quietly to go one's way (to the hermitage) than, lost to all sense of personal dignity, to say, 'Will ye not do aught for me?’",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஒருவ",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒருவர் என்பதன் விகாரம்",
+          "gloss": "ஒருவர்"
         },
         {
           "form": "ரொருவரைச்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒருவர் + ஐ",
+          "gloss": "மற்றொருவரை"
         },
         {
           "form": "சார்ந்தொழுகல்",
-          "root": null,
+          "root": "தொழிற்பெயர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சார்ந்து + ஒழுகல்",
+          "gloss": "சார்ந்து நடத்தல்"
         },
         {
           "form": "ஆற்றி",
-          "root": null,
+          "root": "வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஆற்றுதல் என்பதன் எச்சம்",
+          "gloss": "செய்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வழிபடுதல்",
-          "root": null,
+          "root": "தொழிற்பெயர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வழி + படுதல்",
+          "gloss": "பணிந்து நடத்தல்"
         },
         {
           "form": "வல்லுத",
-          "root": null,
+          "root": "இலக்கணக் குறிப்பு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வல்லுதல் என்பதன் ஈறு கெட்டது",
+          "gloss": "வல்லுதல்"
         },
         {
           "form": "லல்லால்",
-          "root": null,
+          "root": "இடைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அல் + ஆல்",
+          "gloss": "அன்றி"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பரிசழிந்து",
-          "root": null,
+          "root": "வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பரிசு + அழிந்து (தன்மானம் கெட்டு)",
+          "gloss": "தன்மானம் அழிந்து"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "செய்யீரோ",
-          "root": null,
+          "root": "வினைமுற்று",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செய் + ஈரோ",
+          "gloss": "செய்ய மாட்டீர்களோ"
         },
         {
           "form": "என்னானும்",
-          "root": null,
+          "root": "பொருட் பெயர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "எதுவேனும்",
+          "gloss": "ஏதேனும் ஒன்று"
         },
         {
           "form": "என்னுஞ்சொற்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "என்னும் + சொல்",
+          "gloss": "என்று கேட்கும் சொல்"
         },
         {
           "form": "கின்னாதே",
-          "root": null,
+          "root": "உரிச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இன்மை + ஆதே",
+          "gloss": "துன்பம் தராதது"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பையத்தான்",
-          "root": null,
+          "root": "உரிச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பைய + தான்",
+          "gloss": "மெதுவாகவே"
         },
         {
           "form": "செல்லும்",
-          "root": null,
+          "root": "பெயரெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செல் + உம்",
+          "gloss": "போகும்"
         },
         {
           "form": "நெறி?",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வழி",
+          "gloss": "வழி (துறவு வழி)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இரவச்சம்",
+      "category": "பண்பாடு",
+      "description": "பிச்சை எடுத்தல் அல்லது பிறரிடம் சென்று பொருள் யாசித்தல் என்பது தமிழ்ப் பண்பாட்டில் மிக இழிவான செயலாகக் கருதப்பட்டது; தன்மானம் காக்கத் துறவு மேற்கொள்ளல் அதனினும் மேல்.",
+      "sourceVerse": "naladiyar_309",
+      "references": []
+    },
+    {
+      "title": "சார்ந்தொழுகல்",
+      "category": "சொல்",
+      "description": "மற்றவரைச் சார்ந்து அவர் வழிநின்று வாழ்வது உலகியல் முறை என்பதை இப்பகுதி குறிக்கிறது.",
+      "sourceVerse": "naladiyar_309",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.064514+00:00"
+  },
+  "yazhi_urai": "மத்தவங்க கூட ஒ சேர்ந்து வாழ்றது இயல்புதான். ஆனா, மானத்தை இழந்து 'எனக்கு கொஞ்சம் உதவி பண்ணுங்க'ன்னு கேக்குறதை விட, அமைதியா காட்டுக்குப் போய் வாழும் வழியே ரொம்ப நல்ல வழி.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.064514+00:00"
+  },
+  "transliteration": "oruva roruvaraich cārṇtoḻukal āṟṟi\nvaḻipaṭutal valluta lallāl - paricaḻintu\nseyyīrō eṉṉāṉum eṉṉuñcoṟ kiṉṉātē\npaiyattāṉ cellum neṟi?",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.064514+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்துக்கள் ஒன்றிவரும் எதுகையும் மரபு மாறாமல் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.064514+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.064514+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.064514+00:00"
+  }
 }

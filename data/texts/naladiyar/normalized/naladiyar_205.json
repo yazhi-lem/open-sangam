@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இன்னர் இனையர் எமர்பிறர் என்னும்சொல்\nஎன்னும் இலராம் இயல்பினால் - துன்னித்\nதொலைமக்கள் துன்பம்தீர்ப் பாரேயார் மாட்டும்\nதலைமக்க ளாகற்பா லார்.",
-  "urai": null,
+  "urai": "இவர்கள் இத்தகைய குணங்களை உடையவர்கள், இவர்கள் நம்மைச் சார்ந்தவர்கள், இவர்கள் பிறர் என்ற பேதப்படுத்தும் சொற்களைச் சொல்லும் இயல்பு இல்லாதவர்கள் பெரியோர்கள். தங்களை வந்து அடையும் வறுமையால் மெலிந்த மக்களின் துன்பத்தைப் போக்கும் நல்லவர்கள், யாரிடத்தும் வேறுபாடு காட்டாமல் உயர்ந்த தலைமக்களாக மதிக்கப்படுவதற்கு உரியவர்கள் ஆவர். உலக மக்களிடம் அன்பு செலுத்துவதும், உறவுப் பகையின்றி அனைவருக்கும் உதவுவதும் உயர்ந்தோரின் இயல்பாகும்.",
   "english": "Universal benevolence. ‘Such are they and so many;’ ‘these are ours; those strange :’  those worthy to be classed as chief of men say nothing like this ; so to speak is not their nature ; for they relieve the distress of ALL that troubled come to them!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இன்னர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "இன் + அர்",
+          "gloss": "இத்தகைய தன்மையர்"
         },
         {
           "form": "இனையர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனை",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "இனை + அர்",
+          "gloss": "இவ்வளவு தன்மையர்"
         },
         {
           "form": "எமர்பிறர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எமர் + பிறர்",
+          "urichol": "பெயர்த் தொகுதி",
+          "etymology": "நம்முடையவர் மற்றும் பிறர்",
+          "gloss": "நம் உறவினர் மற்றும் வேறுபட்டவர்"
         },
         {
           "form": "என்னும்சொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னுஞ்சொல்",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "எனும் + சொல்",
+          "gloss": "என்று சொல்லum சொல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "என்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "எண்/என் பகுதியடியாகப் பிறந்தது",
+          "gloss": "சொல்லும்"
         },
         {
           "form": "இலராம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "இலர் + ஆம்",
+          "gloss": "இல்லாதவராகிய"
         },
         {
           "form": "இயல்பினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்பு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு ஏற்குமிடம் / கருவிப்பொருள்",
+          "etymology": "இயல்பு + இன் + ஆல்",
+          "gloss": "இயல்பை உடையவர்களாய்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "துன்னித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்னு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "துன்னு + த் + த்",
+          "gloss": "நெருங்கி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தொலைமக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொலைமக்கள்",
+          "urichol": "பெயர்த் தொகுதி",
+          "etymology": "தொலைவு (வறுமை/துன்பம்) + மக்கள்",
+          "gloss": "துன்பத்தால் மெலிந்த மக்கள்"
         },
         {
           "form": "துன்பம்தீர்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்பந்தீர்ப்பு",
+          "urichol": "பெயரெச்சம் / ஈறுகெட்ட எதிர்மறை இல்லாத் தொடர்",
+          "etymology": "துன்பம் + தீர்த்து",
+          "gloss": "துன்பத்தை நீக்குகின்ற"
         },
         {
           "form": "பாரேயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "பெயரெச்சம்/வினையாலணையும் பெயர்",
+          "etymology": "பார் + ஏ + ஆர்",
+          "gloss": "பார்க்கும் அல்லது செய்யும் மாந்தர்"
         },
         {
           "form": "மாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாட்டு",
+          "urichol": "இடைச்சொல் (ஏழாம் வேற்றுமை உருபு)",
+          "etymology": "மாட்டு என்னும் உருபு",
+          "gloss": "இடத்திலும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தலைமக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைமக்க",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தலைமை + மக்கள்",
+          "gloss": "உயர்ந்த மக்கள்"
         },
         {
           "form": "ளாகற்பா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "விகுதி புணர்ச்சி",
+          "etymology": "ஐப்பால் / ஆகு + அல் + பால்",
+          "gloss": "ஐப்பால் / ஆகுதல்"
         },
         {
           "form": "லார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "லார்",
+          "urichol": "விகுதி",
+          "etymology": "அர் விகுதி பெற்ற பெயர்",
+          "gloss": "ஆவர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சுற்றந்தழால்",
+      "category": "பண்பாடு",
+      "description": "உறவினர், பிறர் என்ற பேதமின்றி அனைத்து மக்களிடமும் அன்பு செலுத்தி அவர்களின் துன்பம் போக்கத் தழுவிக்கொள்ளும் பண்பைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_205",
+      "references": []
+    },
+    {
+      "title": "தலைமக்கள்",
+      "category": "பண்பாடு",
+      "description": "பிறர் துன்பம் தீர்க்கும் உயர்ந்த குணமுடையவர்களையே சமுதாயத்தில் தலைவர்களாகவும் உயர்ந்தோராகவும் போற்றுவர் என்பதை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_205",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:13.304936+00:00"
+  },
+  "yazhi_urai": "இவன் நம்மவன், அவன் பிறன் என்ற வேறுபாடு பார்த்துப் பேசாதவரே நல்ல மனிதர்கள். தம்மைத் தேடிவரும் கஷ்டப்பட்டவர்களின் துன்பத்தை நீக்குகிறவர்கள், யார் இடத்திலும் உயர்ந்தவர்களாக மதிக்கப்படுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:13.304936+00:00"
+  },
+  "transliteration": "innar inaiyar emarpirar ennumsol\nennum ilaram iyalbinal - tunnit\ntolaimakkal tunbamtirp pareyar mattum\nthalaimakka lagarpa lar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:13.304936+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் (நாலடி வெண்பா) அமைந்தது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை, இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை ஆகும். இவ்வெண்பாவில் சீர்களும் அடிகளும் வெண்பாவிற்கான இலக்கண விதிகளின்படி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:13.304936+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:13.304936+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:13.304936+00:00"
+  }
 }

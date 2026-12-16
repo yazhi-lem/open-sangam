@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நச்சியார்க் கீயாமை நாணன்று நாணாளும்\nஅச்சத்தால் நாணுதல் நாணன்றாம் - எச்சத்தின்\nமெல்லிய ராகித்தம் மேலாயார் செய்தது\nசொல்லா திருப்பது நாண்.",
-  "urai": null,
+  "urai": "தம்மிடம் வந்து பொருள் விரும்பி கேட்பவர்களுக்குக் கொடுக்க இயலாமை என்பது வெட்கப்பட வேண்டிய செயல் அன்று. நாளும் அச்சம் கொண்டு அஞ்சுவதும் முறையான நாணம் அன்று. தம் செல்வக் குறைவினால் வறுமை அடைந்தாலும், தம்மை விட உயர்ந்தவர்கள் தமக்குச் செய்த தீங்கினைப் பிறரிடம் கூறாமல் மறைத்து அடங்கி இருப்பதுவே உண்மையான மானம் (நாணம்) ஆகும்.",
   "english": "What is dishonouring. It is no shame (disgrace) not to (be able to give to those who desire it of us. The shrinking on account of fear (felt) day by day is not shame (modesty). But to become reduced in other ways, and not to [dare to] tell what injuries those who love us not have inflicted on us is shame (disgrace, or self-respect).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நச்சியார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நச்சு",
+          "urichol": "பெயரெச்ச விகுதி / வினையாலணையும் பெயர்",
+          "etymology": "நச்சுதல் (விரும்புதல்) என்பதிலிருந்து உருவானது",
+          "gloss": "விரும்புபவர்களுக்கு"
         },
         {
           "form": "கீயாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "ஈ (கொடு) + இன்மை + அமை",
+          "gloss": "கொடுக்காமை"
         },
         {
           "form": "நாணன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாணம்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நாணம் + அன்று",
+          "gloss": "வெட்கம் அன்று"
         },
         {
           "form": "நாணாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்",
+          "urichol": "இடைச்சொல் / காலப்பெயர்",
+          "etymology": "நாள் + தோறும் / நாளும்",
+          "gloss": "நாள்தோறும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அச்சத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அச்சம்",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "அஞ்சு என்பதிலிருந்து தோன்றியது",
+          "gloss": "பயத்தினால்"
         },
         {
           "form": "நாணுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாணு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "நாணுதல் (வெட்கப்படுதல்)",
+          "gloss": "வெட்கப்படுதல்"
         },
         {
           "form": "நாணன்றாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாணம்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நாணம் + அன்று + ஆம்",
+          "gloss": "மானம் அன்று"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எச்சத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எச்சம்",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "எஞ்சு என்பதன் அடிச்சொல்",
+          "gloss": "செல்வம் குறைந்ததனால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மெல்லிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெல்லு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மென்மைத் தன்மை அடைதல்",
+          "gloss": "மெலிந்தவர் / வறுமையுற்றவர்"
         },
         {
           "form": "ராகித்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இணைப்புச் சொல்",
+          "etymology": "ஆகி + தம்கண் (ஐயப்பாடு)",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "மேலாயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "வினியாலணையும் பெயர்",
+          "etymology": "மேலான குணமுடையவர் அல்லது வலிமையுடையவர்",
+          "gloss": "உயர்ந்தோர்"
         },
         {
           "form": "செய்தது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "படர்க்கை வினைமுற்றுப் பெய எச்சம்",
+          "etymology": "செய் + தது",
+          "gloss": "செய்த தீங்கினை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "சொல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "சொல் + ஆ",
+          "gloss": "கூறாமல்"
         },
         {
           "form": "திருப்பது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "இருத்தல்",
+          "gloss": "இருப்பது"
         },
         {
           "form": "நாண்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாணம் / மானம்",
+          "gloss": "உண்மையான மானம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மானம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் வறுமையிலும் தன்மானம் காத்தல் மிகச் சிறந்த அறமாகக் கருதப்பட்டது. பிறர் செய்த தீங்கைப் புறمகூறாமை உயர்ந்த பண்பாகப் போற்றப்பட்டது.",
+      "sourceVerse": "naladiyar_299",
+      "references": []
+    },
+    {
+      "title": "நாணம்",
+      "category": "சொல்",
+      "description": "இப்பாடலில் 'நாணம்' என்பது வெறும் வெட்கத்தைக் குறிக்காமல், தன்மானம், பழி அஞ்சுதல் மற்றும் உயரிய ஒழுக்கத்தைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_299",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.530741+00:00"
+  },
+  "yazhi_urai": "கேட்டவங்களுக்குக் கொடுக்க முடியலைங்குறதுக்காக வெட்கப்படத் தேவையில்லை. பயந்து நடுங்குறதும் உண்மையான மானம் கிடையாது. வறுமை வந்தாலும், தன்னை விடப் பெரியவங்க செஞ்ச தீங்கைப் பத்தி யார்கிட்டயும் சொல்லாமப் பொறுத்துக்கறதுதான் உண்மையான மானம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.530741+00:00"
+  },
+  "transliteration": "nacciyārk kīyāmai nāṇaṉṟu nāṇāḷum\naċcattāl nāṇutal nāṇaṉṟām - eccattiṉ\nmelliya rākitam mēlāyār ceytatu\ncollā tiruppatu nāṇ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.530741+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும், இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.530741+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.530741+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:13.530741+00:00"
+  }
 }

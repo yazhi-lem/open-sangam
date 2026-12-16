@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஆர்த்த அறிவினர் ஆண்டிளைய ராயினும்\nகாத்தோம்பித் தம்மை அடக்குப - மூத்தொறூஉம்\nதீத்தொழிலே கன்றித் திரிதந் தெருவைபோல்\nபோத்தறார் புல்லறிவி னார்.",
-  "urai": null,
+  "urai": "நிறைந்த அறிவுடையவர்கள் இளையவர்களாக இருப்பினும், தம்மைப் பாதுகாத்துத் தீமைகளில் இருந்து காத்துக் கொள்வார்கள். ஆனால், முதிர்ந்த வயதை அடைந்தாலும் கீழ்மையான அறிவை உடையவர்கள் தீய செயல்களையே செய்து திரிவர். அவர்கள் நெருப்பைப்போல் சுடும் தீய தொழிலில் பற்றுக்கொண்டு, நாணமில்லாமல் ஊர் முழுவதும் அலைந்து திரிவார்கள். இது கயவர்களின் இயல்பாகும்.",
   "english": "Age does not improve the essentially base. The thoroughly wise, though young in years, will guard themselves in stern self-repression. The low unwise as age comes on become mature in evil works, and are like reeds wind-shaken, hollow still!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஆர்த்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்த்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிறைந்த",
+          "gloss": "நிறைந்த"
         },
         {
           "form": "அறிவினர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பலர்பால் வினைமுற்றுப் பெயர்",
+          "etymology": "அறிவை உடையவர்",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "ஆண்டிளைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆண்டு + இளைய",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "வயதில் இளைய",
+          "gloss": "வயதில் இளையவர்"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு + ஆயினும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆனாலும்",
+          "gloss": "ஆனாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "காத்தோம்பித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காத்து + ஓம்பு + இத்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பாதுகாத்து",
+          "gloss": "பாதுகாத்து"
         },
         {
           "form": "தம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "பதவு",
+          "etymology": "தம்மை",
+          "gloss": "தம்மை"
         },
         {
           "form": "அடக்குப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடக்கு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அடக்கி ஆள்வர்",
+          "gloss": "அடக்குவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மூத்தொறூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூப்பு + தொறும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வயது ஏற ஏற",
+          "gloss": "வயது ஏற ஏற"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தீத்தொழிலே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை + தொழில்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீய செயல்",
+          "gloss": "தீய தொழிலையே"
         },
         {
           "form": "கன்றித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கன்றி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கோபித்து / முற்றி",
+          "gloss": "முதிர்ந்து"
         },
         {
           "form": "திரிதந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரிந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அலைந்து",
+          "gloss": "திரிந்து"
         },
         {
           "form": "தெருவைபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெருவு + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "தெருவைப் போல",
+          "gloss": "தெருவைப் போல்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "போத்தறார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போத்து + அறார்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "புல்லறிவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல் + அறிவு",
+          "urichol": "பெயரடை",
+          "etymology": "கீழ்மையான அறிவு",
+          "gloss": "கீழ்மையான அறிவுடைய"
         },
         {
           "form": "னார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்",
+          "urichol": "விகுதி",
+          "etymology": "பலர்பால் விகுதி",
+          "gloss": "மனிதர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கயமை",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியம் மற்றும் அறநூல்களில் கயவர்களின் இயல்புகள் அறிவுடையோரின் பண்புகளோடு ஒப்பிட்டு விளக்கப்படுகின்றன.",
+      "sourceVerse": "naladiyar_351",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.936535+00:00"
+  },
+  "yazhi_urai": "அறிவுள்ளவங்க சின்ன வயசாவே இருந்தாலும் தங்களை நல்ல வழியில கட்டுப்படுத்திக்ப்பாங்க. ஆனா, புத்தி இல்லாதவங்க வயசானாலும் தீய வேலையாவே செஞ்சுக்கிட்டு திரிவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.936535+00:00"
+  },
+  "transliteration": "ārtta aṟivinar āṇṭiḷaiya rāyiṇum\nkāttōmpit tammai aṭakkupa - mōttrōuṁ\ntīttoḻilē kaṇṟit tiritan teruvaipōl\npōttaṟār pullaṟivi nār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.936535+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.936535+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.936535+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.936535+00:00"
+  }
 }

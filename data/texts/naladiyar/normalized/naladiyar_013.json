@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சொல்தளர்ந்து கோல்ஊன்றிச் சோர்ந்த நடையினராய்ப்\nபல்கழன்று பண்டம் பழிகாறும் - இல்செறிந்து\nகாம நெறிபடரும் கண்ணினார்க்கு இல்லையே\nஏம நெறிபடரு மாறு.",
-  "urai": null,
+  "urai": "முதுமையால் பேச்சுத் தளர்ந்து, கோலைப் ஊன்றி, தள்ளாடி நடக்கும் நிலையிலும், பற்கள் வீழ்ந்து உடல் அழகு கெடும் காலம் வரை, இல்லறத்தில் பொருந்தி இன்ப நுகர்ச்சியிலேயே மனம் பற்றுள்ளவர்களுக்குப் பாதுகாப்பான நல்வழி செல்லுதல் இல்லை. வயதான காலத்திலும் காம இன்பத்தை விரும்பும் மனிதர்கள் மறுமைக்குரிய நல்வழியை அடைய முடியாது என்பதை இப்பாடல் விளக்குகிறது. இளமையும் உடலும் நிலையற்றவை என்பதை உணர்ந்து அறவழியில் செல்ல வேண்டும்.",
   "english": "Men are loath to give up bodily pleasures. Speech falters, they lean on a staff, and walk tottering, their teeth fall out; yet, till the vessel (the body) is scorned by all, they linger in the house, still indulging fond desires; to these no way of safety opens out.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சொல்தளர்ந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல் + தளர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சொல் தளர்ந்து போதல்",
+          "gloss": "வயது முதிர்வால் பேச்சுத் தளர்ந்து"
         },
         {
           "form": "கோல்ஊன்றிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோல் + ஊன்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கோலைக் கைப்பிடியாக ஊன்றி நடத்தல்",
+          "gloss": "ஊன்றுகோலைக் பிடித்து"
         },
         {
           "form": "சோர்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சோர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சோர்வடைந்த",
+          "gloss": "தளர்ச்சியடைந்த"
         },
         {
           "form": "நடையினராய்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நடை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நடையை உடையவராகி",
+          "gloss": "நடையை உடையவராய்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பல்கழன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல் + கழல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பற்கள் ஈறிலிருந்து கழன்று விழுதல்",
+          "gloss": "பற்கள் விழுந்து"
         },
         {
           "form": "பண்டம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்டம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருள் அல்லது உடல்",
+          "gloss": "உடலாகிய பொருள்"
         },
         {
           "form": "பழிகாறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பழிக்கும் காலம் வரை",
+          "gloss": "எவரும் இகழும் காலம் வரை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இல்செறிந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் + செறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வீட்டுக்குள் செறிந்து இருத்தல்",
+          "gloss": "இல்லறத்தில் பொருந்தி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "காம",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காமம்",
+          "urichol": "பெயரடை",
+          "etymology": "விருப்பம் அல்லது ஆசை",
+          "gloss": "காம இன்பத்து"
         },
         {
           "form": "நெறிபடரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறி + படர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வழியில் செல்லுதல்",
+          "gloss": "வழியில் செல்லும்"
         },
         {
           "form": "கண்ணினார்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கண்ணையுடையவர்க்கு",
+          "gloss": "அத்தகைய பற்றுடைய மக்களுக்கு"
         },
         {
           "form": "இல்லையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல்லை என்னும் பொருள்",
+          "gloss": "கிடையாது"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஏம",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏமம்",
+          "urichol": "பெயரடை",
+          "etymology": "பாதுகாப்பு, இன்பம்",
+          "gloss": "பாதுகாப்பான"
         },
         {
           "form": "நெறிபடரு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறி + படர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வழியில் செல்லுதல்",
+          "gloss": "வழியில் செல்லக்கூடிய"
         },
         {
           "form": "மாறு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வழி அல்லது முறை",
+          "gloss": "வழி இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பண்டம்",
+      "category": "பண்பாடு",
+      "description": "இங்கு 'பண்டம்' என்பது உடலைக் குறிக்கிறது. மக்கள் மதிப்பிடும் மதிப்புள்ள பொருளாகவும், இறுதியில் எடையிழந்த பொருளாகவும் உடல் கருதப்படுவதைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_013",
+      "references": []
+    },
+    {
+      "title": "ஏம நெறி",
+      "category": "பண்பாடு",
+      "description": "ஏமம் என்பது பாதுகாப்பு அல்லது இன்பத்தைக் குறிக்கும். ஏம நெறி என்பது மறுமைக்குரிய பாதுகாப்பான நல்வழியைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_013",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:16.280809+00:00"
+  },
+  "yazhi_urai": "வயசாகிப் பேச்சுத் தளர்ந்து, கையில் கோலோட நடந்து, பல்லெல்லாம் விழுந்து உடம்பு தளர்ந்தாலும், வீட்லேயே இருந்து காம இன்பத்தையே நினைக்கிறவங்களுக்கு நல்ல வழி கிடைக்காது. இளமை நிலையற்றதுன்னு தெரிஞ்சு கடைசி காலத்திலாவது பற்றை விடணும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:16.280809+00:00"
+  },
+  "transliteration": "soltaḷarntu kōlūṉṟic cōrnta naṭaiyiṉarāyp\npalkaḷaṉṟu paṇṭam paḷikāṟum - ilseṟintu\nkāma neṟipaṭarum kaṇṇiṉārkku illaiyē\nēma neṟipaṭaru māṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:16.280809+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:16.280809+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:16.280809+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:16.280809+00:00"
+  }
 }

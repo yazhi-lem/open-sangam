@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "துக்கத்துள் தூங்கித் துறவின்கட் சேர்கலா\nமக்கள் பிணத்த சுடுகாடு - தொக்க\nவிலங்கிற்கும் புள்ளிற்கும் காடே புலன்கெட்ட\nபுல்லறி வாளர் வயிறு.",
-  "urai": null,
+  "urai": "துன்பங்களில் மூழ்கித் துறவு நெறியைப் பின்பற்றாத மக்களின் பிணங்களைச் சுமப்பதே சுடுகாடாகும். அதுபோல, புலன்கள் கெட்ட சிறிய அறிவையுடையவர்களின் வயிறும், ஒன்றுசேர்ந்த விலங்குகளுக்கும் பறவைகளுக்கும் தின்பதற்கான காட்டைப் போன்ற சுடுகாடே ஆகும். தீவினைகளுக்கு அஞ்சி வாழாதவர்களின் உடலும் வயிறும் இறுதியில் சுடுகாட்டைப் போலத்தான் அழியும் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Men lead lives of self-indulgence. The burning ground is filled with the corpses of men that will not give themselves up to a self renouncing life, but oscillate amid sorrows; and the maws of perverted foolish men are a mere burning-ground for beasts and birds.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "துக்கத்துள்",
-          "root": null,
+          "root": "துக்கம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "துக்கம் + உள்",
+          "gloss": "துன்பத்தில்"
         },
         {
           "form": "தூங்கித்",
-          "root": null,
+          "root": "தூங்கு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தூங்குதல் (மூழ்குதல்/தளர்ந்து நிற்றல்)",
+          "gloss": "மூழ்கி"
         },
         {
           "form": "துறவின்கட்",
-          "root": null,
+          "root": "துறவு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "துறவு + கண் + இடத்து",
+          "gloss": "துறவு நெறியில்"
         },
         {
           "form": "சேர்கலா",
-          "root": null,
+          "root": "சேர்கல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சேர் + கல் + ஆ",
+          "gloss": "சேராத"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மக்கள்",
-          "root": null,
+          "root": "மக்கட்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மனிதர்கள்",
+          "gloss": "மனிதர்கள்"
         },
         {
           "form": "பிணத்த",
-          "root": null,
+          "root": "பிணம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பிணம் சார்ந்த உடல்கள்",
+          "gloss": "பிணங்களை உடைய"
         },
         {
           "form": "சுடுகாடு",
-          "root": null,
+          "root": "சுடுகாடு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சுடு + காடு",
+          "gloss": "சுடுகாடு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தொக்க",
-          "root": null,
+          "root": "தொக்கு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தொங்குதல் அல்லது ஒன்று கூடுதல்",
+          "gloss": "ஒன்றுதிரண்ட"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "விலங்கிற்கும்",
-          "root": null,
+          "root": "விலங்கு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "விலங்கு + இற்கும்",
+          "gloss": "விலங்குகளுக்கும்"
         },
         {
           "form": "புள்ளிற்கும்",
-          "root": null,
+          "root": "புள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புள் + இற்கும்",
+          "gloss": "பறவைகளுக்கும்"
         },
         {
           "form": "காடே",
-          "root": null,
+          "root": "காடு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காடு + ஏ",
+          "gloss": "காடே ஆகும்"
         },
         {
           "form": "புலன்கெட்ட",
-          "root": null,
+          "root": "புலன்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புலன் + கெட்ட",
+          "gloss": "புலனறிவு கெட்ட"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "புல்லறி",
-          "root": null,
+          "root": "புல்லறிவு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புல் + அறிவு",
+          "gloss": "சிறிய அறிவை உடைய"
         },
         {
           "form": "வாளர்",
-          "root": null,
+          "root": "வாளர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வாள் + அர்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "வயிறு.",
-          "root": null,
+          "root": "வயிறு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உடலின் பகுதி",
+          "gloss": "வயிறு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சுடுகாடு",
+      "category": "பண்பாடு",
+      "description": "இறந்தவர்களின் உடல்களை எரிக்கும் அல்லது அடக்கம் செய்யும் இடத்தைக் குறிக்கும் சொல். தமிழர் பண்பாட்டில் இறுதிச் சடங்குகள் குறித்த குறிப்பு.",
+      "sourceVerse": "naladiyar_121",
+      "references": []
+    },
+    {
+      "title": "புல்லறிவு",
+      "category": "சொல்",
+      "description": "புல் + அறிவு = புல்லறிவு. அற்பமான அல்லது அறியாமை நிறைந்த சிறிய அறிவுடையோரைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_121",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.623328+00:00"
+  },
+  "yazhi_urai": "துன்பத்தில் உழன்று துறவறத்தை அடையாத மக்களின் பிணங்களை எரிக்கும் இடம்தான் சுடுகாடு. அதுபோல, புலனடக்கமில்லாத முட்டாள்களின் வயிறும் விலங்குகளும் பறவைகளும் தின்னும் சுடுகாடு போன்றதே ஆகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.623328+00:00"
+  },
+  "transliteration": "tukkattuḷ tūṅkit tuṟaviṅkaṭ sēṟkalā\nmakkal piṇatta suṭukāṭu - tokka\nvilangiṟkum puḷḷiṟkum kāṭē pulaṅkeṭṭa\npullarī vaḷaṟ vayiṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.623328+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நாற்சீர் ஆசிரிய விருத்தம் அல்லது நாலடியார் வெண்பா) அமைந்துள்ளது. இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் இப்பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.623328+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.623328+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.623328+00:00"
+  }
 }

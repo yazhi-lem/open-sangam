@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கோட்டுப்பூப் போல மலர்ந்துபிற் கூம்பாது\nவேட்டதே வேட்டதாம் நட்பாட்சி - தோட்ட\nகயப்பூப்போல் முன்மலர்ந்து பிற்கூம்பு வாரை\nநயப்பாரும் நட்பாரும் இல்.",
-  "urai": null,
+  "urai": "மரத்தில் பூக்கும் பூக்களைப் போல, தொடக்கத்தில் மலர்ந்து பின்னர் ஒருபோதும் கூம்பாமல் (வாடாமல்/மாறாமல்) எப்போதுமே விரும்பியதையே விரும்புகின்ற தன்மை உடையதே உண்மையான நட்பாகும். வெட்டப்பட்ட குளத்தில் பூக்கும் நீர்ப்பூக்களைப் போல, முதலில் மலர்ந்து பின்னர் கூம்பிவிடுபவர்களை எவரும் விரும்புவாரும் இல்லை, நண்பராகக் கொள்வாரும் இல்லை. உண்மையான நட்பு எக்காலத்திலும் மாறுபடாது என்பதை மரத்தில் பூக்கும் பூவோடு நீர்ப்பூவை ஒப்பிட்டு இப்பாடல் விளக்குகிறது.",
   "english": "Tree-flowers and water-flowers. The use and wont of friendship is that, what once it has loved it loves always,— like the flower on the tree-branch which having once unfolded afterwards closes not; but who will esteem, or make friends of those who are like flowers on the surface of the excavated tank, which unfold and afterwards close themselves?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கோட்டுப்பூப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோடு + பூ",
+          "urichol": "பெயрэச்சம் / ஐயப்பாடு",
+          "etymology": "கோடு (கிளை/மரம்) + பூ",
+          "gloss": "கிளையில் (மரத்தில்) பூக்கும் பூ"
         },
         {
           "form": "போல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "ஒப்பிட்டுக் காட்டும் சொல்",
+          "gloss": "போல"
         },
         {
           "form": "மலர்ந்துபிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலர் + பின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மலர்ந்து + பின்",
+          "gloss": "மலர்ந்து பின்பு"
         },
         {
           "form": "கூம்பாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூம்பு",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "கூம்புதல் (குவிதல்/வாடுதல்) இல்லாது",
+          "gloss": "கூம்பாமல் (குவியாமல்)"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வேட்டதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேள்",
+          "urichol": "பெயரெச்சம் / ஐயப்பாடு",
+          "etymology": "விரும்பியது",
+          "gloss": "விரும்பியதையே"
         },
         {
           "form": "வேட்டதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேள்",
+          "urichol": "பகுதிப் பொருள் விகுதி",
+          "etymology": "விரும்பியது + ஆம்",
+          "gloss": "விரும்பியதாகும்"
         },
         {
           "form": "நட்பாட்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ந நட்பு + ஆட்சி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்பின் தன்மை/நெறி",
+          "gloss": "நட்பின் இயல்பு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தோட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோண்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வெட்டப்பட்ட (குளம்)",
+          "gloss": "வெட்டப்பட்ட"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கயப்பூப்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கயம் + பூ + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "குளத்துப்பூ + போல",
+          "gloss": "நீர்ப்பூக்களைப் போல"
         },
         {
           "form": "முன்மலர்ந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முன் + மலர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முதலில் மலர்ந்து",
+          "gloss": "முன்னே மலர்ந்து"
         },
         {
           "form": "பிற்கூம்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின் + கூம்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பின்னர் கூம்புதல்",
+          "gloss": "பின்னர் கூம்பும்"
         },
         {
           "form": "வாரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அத்தகைய இயல்புடையவரை",
+          "gloss": "அத்தகையாரை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நயப்பாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நய",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "விரும்புவாரும்",
+          "gloss": "விரும்புவோரும்"
         },
         {
           "form": "நட்பாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "நண்பராகக் கொள்வாரும்",
+          "gloss": "நட்புக்கொள்வாரும்"
         },
         {
           "form": "இல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இல்லை குறிக்கும் சொல்",
+          "etymology": "இன்மைப் பொருள்",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மரத்துப்பூவும் குளத்துப்பூவும்",
+      "category": "பண்பாடு",
+      "description": "மரத்தில் பூக்கும் பூக்கள் நீண்ட காலம் அழியாமல் அல்லது அப்படியே இருப்பதாகவும், குளத்து (கயம்) பூக்கள் பகலில் மலர்ந்து இரவில் கூம்பிவிடுவதாகவும் உள்ள இயல்பு நட்பின் நிலைத்தன்மைக்கு உவமையாகக் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_215",
+      "references": []
+    },
+    {
+      "title": "நட்பாட்சி",
+      "category": "சொல்",
+      "description": "நட்பின் ஆட்சி அல்லது நட்பின் தன்மை என்ற பொருளில் இச்சொல் கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_215",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.932582+00:00"
+  },
+  "yazhi_urai": "மரத்தில் பூத்து என்றும் மாறாத பூவைப் போல, எப்போதுமே ஒரே மாதிரி அன்பாக இருப்பதுதான் உண்மையான நட்பு. ஆனால், குளத்தில் பூத்து உடனே கூம்பிவிடும் பூக்களைப் போல, ஆரம்பத்தில் நடித்துவிட்டுப் பின்னர் மாறிப்போகிறவர்களை யாருமே நண்பர்களாக ஏற்றுக்கொள்ள மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.932582+00:00"
+  },
+  "transliteration": "kōṭṭuppūp pōla malarndupir kūmpādu\nvēṭṭadē vēṭṭadām naṭpāṭci - ṭhōṭṭa\nkayappūppōl munmalarndu pirkūmpu vārai\nnayappārum naṭpārum il.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.932582+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் அடியில் 'கோட்டுப்' - 'கயப்' போன்ற இடங்களில் மோனை மற்றும் எதுகைச் சீர்கள் தொடைநலத்துடன் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.932582+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.932582+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.932582+00:00"
+  }
 }

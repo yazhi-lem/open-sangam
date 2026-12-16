@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சான்றோ ரெனமதித்துச் சார்ந்தாய்மன் சார்ந்தாய்க்குச்\nசான்றாண்மை சார்ந்தார்கண் இல்லாயின் - சார்ந்தாய்கேள்\nசாந்தகத் துண்டென்று செப்புத் திறந்தொருவன்\nபாம்பகத்துக் கண்ட துடைத்து.",
-  "urai": null,
+  "urai": "இவர்கள் பெரியவர்கள் என்று மதித்து அவர்களிடம் நட்பு கொண்டாய்; ஆனால் நீ சார்ந்துள்ள அந்த நபர்களிடம் சான்றாண்மை எனப்படும் நற்பண்பு இல்லாவிட்டால், அதனைப் பற்றித் கேட்டுக்கொள். அது சந்தனம் பெட்டியில் இருப்பதாக எண்ணி ஒருவன் பெட்டியைத் திறந்தபோது, அதற்குள்ளே பாம்பு இருப்பதைக் கண்டதைப் போன்றதாகும். தகுதியற்றவர்களைச் சான்றோர் என நம்பி அடைவது பெரும் ஆபத்தானது என்பதை உவமையால் விளக்குகிறது இப்பாடல்.",
   "english": "Disappointment and danger from foolish attachments. Thou didst attach thyself (to unworthy persons), saying, they are men of absolute integrity! If to thee who hast thus attached thyself, integrity in those thine intimates does not appear; hear, O thou who hast so attached thyself, it is as if one opened a casket, thinking it contained an odorous unguent, and saw a snake within.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சான்றோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஆர் + ஓர்",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "ரெனமதித்துச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதி",
+          "urichol": "வினை எச்சம்",
+          "etymology": "என்று + மதித்து",
+          "gloss": "என்று எண்ணி"
         },
         {
           "form": "சார்ந்தாய்மன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சார்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சார் + தாய் + மன்",
+          "gloss": "பொருந்தினாய்"
         },
         {
           "form": "சார்ந்தாய்க்குச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சார்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சார்ந்தாய் + கு",
+          "gloss": "சார்ந்த உனக்கு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சான்றாண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றாண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + தன்மை",
+          "gloss": "நற்பண்பு"
         },
         {
           "form": "சார்ந்தார்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சார்ந்த + கண்",
+          "gloss": "நீ சார்ந்துள்ளவரிடம்"
         },
         {
           "form": "இல்லாயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "conditional",
+          "etymology": "இல் + ஆயின்",
+          "gloss": "இல்லாவிட்டால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "சார்ந்தாய்கேள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சார்ந்தாய் + கேள்",
+          "gloss": "சார்ந்தவனே கேள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சாந்தகத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாந்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சாந்து + அகம் + த்",
+          "gloss": "சந்தனம் உள்ள"
         },
         {
           "form": "துண்டென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு",
+          "urichol": "வினை எச்சம்",
+          "etymology": "உண்டு + என்று",
+          "gloss": "இருக்கிறது என்று"
         },
         {
           "form": "செப்புத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செப்பு",
+          "gloss": "பெட்டி"
         },
         {
           "form": "திறந்தொருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திற",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "திறந்து + ஒருவன்",
+          "gloss": "திறந்து ஒருவன்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பாம்பகத்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாம்பு + அகம் + த்",
+          "gloss": "பாம்பினை உள்ளே"
         },
         {
           "form": "கண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "காண் + த",
+          "gloss": "கண்ட"
         },
         {
           "form": "துடைத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துடை",
+          "urichol": "வினைமுற்று",
+          "etymology": "துடைத்து",
+          "gloss": "ஒத்தது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றாண்மை",
+      "category": "பண்பாடு",
+      "description": "அன்பு, நாண், ஒப்புவுடைமை, வியை, பழிநாண் போன்ற நற்பண்புகளின் ஒட்டுமொத்த வடிவமே சான்றாண்மை எனப்படுகிறது.",
+      "sourceVerse": "naladiyar_126",
+      "references": []
+    },
+    {
+      "title": "சந்தனப் பெட்டி உவமை",
+      "category": "பண்பாடு",
+      "description": "நன்மை தருமென்று நம்பிச் செய்யும் செயல் எதிர்பாராத தீமையைத் தரும் நிலையை விளக்கச் சந்தனப் பெட்டிக்குள் பாம்பு இருப்பதை உவமையாகக் கையாண்டுள்ளனர்.",
+      "sourceVerse": "naladiyar_126",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.302549+00:00"
+  },
+  "yazhi_urai": "நல்லவர்கள்னு நம்பி நீ பழகினவங்ககிட்ட நல்ல குணங்கள் இல்லேன்னா, அது நல்ல வாசனைப் பொருள் இருக்குன்னு நினைச்சுப் பெட்டியைத் திறந்தா அதுல பாம்பு இருக்குற மாதிரிதான். தகுதியற்றவர்களுடன் நட்பு கொள்வது ஆபத்தில் முடியும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.302549+00:00"
+  },
+  "transliteration": "cāṉṟō ṟeṉamatiṯuc cār-ntāymṉ cār-ntāykkuv\ncāṉṟāṇmai cār-ntār-kaṇ illāyiṉ - cār-ntāykēḷ\ncāṉṯakaṯ ṯuṇ-deṉṟu ceppuṯ ṯiṟ-ntoruvaṉ\npāmpakaṯ-ṯuc kaṇ-da ṯudaiṯ-ṯu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.302549+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.302549+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.302549+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.302549+00:00"
+  }
 }

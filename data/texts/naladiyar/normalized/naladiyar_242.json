@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நளிகடல் தண்சேர்ப்ப நல்கூர்ந்த மக்கட்கு\nஅணிகல மாவ தடக்கம் - பணிவில்சீர்\nமாத்திரை யின்றி நடக்குமேல் வாமுர்\nகோத்திரம் கூறப் படும்.",
-  "urai": null,
+  "urai": "பரந்த கடலையுடைய குளிர்ந்த கடற்கரைக்குரிய தலைவனே! வறுமைப்பட்ட மக்களுக்கு அழகிய அணிகலன் போன்றது அடக்கமுடைமையாகும். மாறாக, அவர்கள் செருக்குடன் தமக்குரிய அளவை மீறி நடப்பார்களானால், ஊரார் அவர்களின் குடிப்பிறப்பைச் சொல்லி இகழ்ந்து பேசுவர்.",
   "english": "Self-restraint, an ornament. Lord of the cool shore of the spreading sea ! To men in poverty a modest self-restraint is the chiefest ornament. If a man live in unbending pride, and in a manner unbefitting his position, his fellow-townsmen will revile his race.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நளிகடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நளி + கடல்",
+          "urichol": "பெயரடை + பெயர்ச்சொல்",
+          "etymology": "நளி (பரந்த/மிக்க) + கடல்",
+          "gloss": "பரந்த கடல்"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + சேர்ப்பு",
+          "urichol": "விளி",
+          "etymology": "குளிர்ந்த கடற்கரையையுடைய தலைவன்",
+          "gloss": "குளிர்ந்த கடற்கரைத் தலைவனே"
         },
         {
           "form": "நல்கூர்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கூர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வறுமையுற்ற",
+          "gloss": "வறுமைப்பட்ட"
         },
         {
           "form": "மக்கட்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மக்கள்",
+          "urichol": "பெயர்ச்சொல் (நான்காம் வேற்றுமை)",
+          "etymology": "மக்களுக்கு",
+          "gloss": "மக்களுக்கு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அணிகல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அணிகலன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அணியும் கலன்",
+          "gloss": "அணிகலன்"
         },
         {
           "form": "மாவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆம் + அவ",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "தடக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அடக்கம்",
+          "gloss": "அடக்கம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பணிவில்சீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பணிவு + இல் + சீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பணிவு இல்லாத சிறப்பு/தன்மை",
+          "gloss": "பணிவில்லாத தன்மை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மாத்திரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாத்திரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அளவு",
+          "gloss": "அளவு"
         },
         {
           "form": "யின்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல்லாமல்",
+          "gloss": "இன்றி"
         },
         {
           "form": "நடக்குமேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட + மேல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "நடந்தால்",
+          "gloss": "நடந்தால்"
         },
         {
           "form": "வாமுர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாம் + ஊர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கோத்திரம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோத்திரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குலம் (வடமொழிச் சொல்)",
+          "gloss": "குலம்"
         },
         {
           "form": "கூறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "சொல்லப்பட",
+          "gloss": "சொல்லப்பட"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "நிகழும்",
+          "gloss": "பெறும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அடக்கமே அணிகலன்",
+      "category": "பண்பாடு",
+      "description": "வறுமையில் வாடுபவர்க்குப் பொன்னும் பொருளும் நகைகளாக அமையாது; அவர்களின் அடக்கமான குணமே சிறந்த அணிகலனாகப் போற்றப்படுகிறது.",
+      "sourceVerse": "naladiyar_242",
+      "references": []
+    },
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "தன் நிலைக்கு மீறிச் செருக்குடன் நடப்பவர்கள் தன் குலத்திற்கே இகழ்ச்சியைத் தேடித்தருவர் என்ற தமிழ்ச் சமூகத்தின் மரபார்ந்த கருத்து இதில் வெளிப்படுகிறது.",
+      "sourceVerse": "naladiyar_242",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.235227+00:00"
+  },
+  "yazhi_urai": "அகன்ற கடலோரக் பகுதியை உடையவனே, வறுமையில் வாடும் மக்களுக்கு அடக்கமே சிறந்த நகையாகும். தன் நிலைக்குத் தகுந்தவாறு அடங்கி நடக்காமல் ஆணவத்தோடு நடந்தால், ஊரார் அவர்களின் குலத்தைப் பற்றிப் பேசுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.235227+00:00"
+  },
+  "transliteration": "naḷikaṭal taṇcēṟpa nalkūrnta makkaṭku\naṇikala māva taṭakkam - paṇivilcīr\nmāttirai yiṉṟi naṭakkumēl vāmur\nkōttiraṁ kūṟap paṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.235227+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பாகும். நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.235227+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.235227+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:20.235227+00:00"
+  }
 }

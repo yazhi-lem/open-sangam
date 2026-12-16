@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "முற்றுற்றும் துற்றினை நாளும் அறஞ்செய்து\nபிற்றுற்றுத் துற்றுவர் சான்றவர் - அத்துற்று\nமுக்குற்றம் நீக்கி முடியும் அளவெல்லாம்\nதுக்கத்துள் நீக்கி விடும்.",
-  "urai": null,
+  "urai": "சான்றோர் தினந்தோறும் அறச்செயல்களைச் செய்து, தமக்கு வேண்டிய உணவை உண்ணும் முன்பே இல்லாதவர்க்கு ஈந்து, அதன் பின்னரே உண்பர். அவ்வாறு உணவு வழங்குதல் காமம், வெகுளி, மயக்கம் என்னும் முக்குற்றங்களையும் நீக்கி, வாழ்நாள் முடியும் வரை மனிதர்களைத் துன்பத்திலிருந்து விடுவிக்கும்.",
   "english": "Feeding the hungry. The excellent will daily give to the needy in charity their first-served food; they themselves will eat what is served after: such good conduct removes the three faults, and from sorrow sets men free, through all the days, till comes the end.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "முற்றுற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முற்று",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "முற்று + உறும்",
+          "gloss": "முழுமையாக"
         },
         {
           "form": "துற்றினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "துற்றுதல் (உண்ணுதல்)",
+          "gloss": "உணவை"
         },
         {
           "form": "நாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்",
+          "urichol": "காலப் பெயரிடைச்சொல்",
+          "etymology": "நாள் என்னும் சொல்லிலிருந்து",
+          "gloss": "தினந்தோறும்"
         },
         {
           "form": "அறஞ்செய்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அறம் + செய்து",
+          "gloss": "தருமத்தைச் செய்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பிற்றுற்றுத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பின் + உற்று",
+          "gloss": "பிறகு"
         },
         {
           "form": "துற்றுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துற்று",
+          "urichol": "வினைமுற்று",
+          "etymology": "துற்று + அர்",
+          "gloss": "உண்பார்கள்"
         },
         {
           "form": "சான்றவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + அர்",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அத்துற்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அத்து + உற்று",
+          "gloss": "அவ்வாறு பொருந்தி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "முக்குற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முக்குற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மூன்று + குற்றம்",
+          "gloss": "மூன்று குற்றங்கள்"
         },
         {
           "form": "நீக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீக்கு + இ",
+          "gloss": "விலக்கி"
         },
         {
           "form": "முடியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முடி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முடி + உம்கால்",
+          "gloss": "நிறைவடையும்"
         },
         {
           "form": "அளவெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அளவு + எல்லாம்",
+          "gloss": "காலம் முழுவதும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "துக்கத்துள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துக்கம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "துக்கம் + உள்",
+          "gloss": "துன்பத்தினுள்"
         },
         {
           "form": "நீக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீக்கு + இ",
+          "gloss": "நீக்கி"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "துணைவினை",
+          "etymology": "விடு + உம்",
+          "gloss": "செய்துவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "முக்குற்றம்",
+      "category": "பண்பாடு",
+      "description": "சமணம் மற்றும் பௌத்த நெறிகளின்படி அறியாமை, ஆசை, கோபம் என்பன முக்குற்றங்கள் எனப்படுகின்றன.",
+      "sourceVerse": "naladiyar_190",
+      "references": []
+    },
+    {
+      "title": "ஈகை நெறி",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் பசித்தோர்க்கு உணவிட்டு, மிஞ்சியதை உண்பது சான்றோரின் அறமாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_190",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.871877+00:00"
+  },
+  "yazhi_urai": "நல்லவர்கள் தினமும் அறம் செய்து, பசித்தோர்க்கு உணவு கொடுத்த பிறகே தாமும் உண்பார்கள். இந்த நல்ல குணம் மனிதர்களின் மூன்று குற்றங்களை நீக்கி, அவர்களின் முழு வாழ்நாளிலும் துன்பம் வராமல் காக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.871877+00:00"
+  },
+  "transliteration": "muṟṟuṟṟum tuṟṟinai nāḷum aṟañceydu\npiṟṟuṟṟut tuṟṟuvar sāṉṟavar - aṟṟuṟṟu\nmuṟṟuṟṟam nīkki muṟiyum aḷavellām\ndukkattuḷ nīkki viḍum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.871877+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நாலடிப் பாடல் ஆகும். நான்கு அடிகளைக் கொண்டு, இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும், முதலெழுத்து ஒன்றிவரும் மோனையும் பெற்று வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.871877+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.871877+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:31.871877+00:00"
+  }
 }

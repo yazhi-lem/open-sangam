@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அம்பல் அயல்எடுப்ப அஞ்சித் தமர்பாணஇ\nவம்பலன் பெண்மாணஇ மைந்துற்று - நம்பும்\nநிலைமைஇல் நெஞ்சத்தான் துப்புரவு பாம்பின்\nதலைநக்கி யன்ன துடைத்து.",
-  "urai": null,
+  "urai": "ஊரார் பழி தூற்ற, உறவினர்கள் அஞ்சி வருந்த, புதியவனான ஒருவன் பிறன் மனைவியின் மீதுள்ள ஆசையால் மயங்கி, உறுதியற்ற நெஞ்சத்தோடு அவளை அடைவது பாம்பின் தலையை நக்குவதைப் போன்ற ஆபத்தான இன்பமாகும். பிறர் மனை நயத்தல் என்பது உயிரைப் பறிக்கும் நஞ்சினை ஒத்ததாகும். அத்தகைய செயலில் ஈடுபடுபவர் பெரும் துன்பத்தை அடைவர்.",
   "english": "Pleasure dearly purchased. The enjoyment of the man of unstable heart, who under the influence of infatuation approaches his neighbour's wife and sets his affections upon her, while neighbours spread abroad his guilt, and kinsmen dread and mourn, is like (that of the person who takes pleasure in) licking a serpent's head.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அம்பல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம்பல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அம்பல் என்பதன் வேர்ச்சொல்",
+          "gloss": "அவதூறு / அலசல்"
         },
         {
           "form": "அயல்எடுப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அயல் எடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அயலார் + எடுப்ப",
+          "gloss": "ஊரார் பழி தூற்ற"
         },
         {
           "form": "அஞ்சித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அஞ்சுதல் என்பதன் திரிபு",
+          "gloss": "பயந்து"
         },
         {
           "form": "தமர்பாணஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமர் பாண்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "உறவினர் வருந்த",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வம்பலன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வம்பன் / புதியவன்",
+          "gloss": "அறியாதவன் / புதியவன்"
         },
         {
           "form": "பெண்மாணஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெண் மாண்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "பெண் + மாண்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "மைந்துற்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மைந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வலிமை / மயக்கம்",
+          "gloss": "மயக்கமுற்று"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நம்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நம்பு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நம்புதல்",
+          "gloss": "நம்பத்தக்க / விரும்பும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நிலைமைஇல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலைமை இல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிலை + இல்",
+          "gloss": "உறுதியற்ற"
         },
         {
           "form": "நெஞ்சத்தான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெஞ்சு + ஆன்",
+          "gloss": "மனதை உடையவன்"
         },
         {
           "form": "துப்புரவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துப்புரவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துப்புரவு (அனுபவம்/இன்பம்)",
+          "gloss": "துய்க்கும் இன்பம்"
         },
         {
           "form": "பாம்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாம்பு + இன்",
+          "gloss": "பாம்பினது"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தலைநக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை நக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தலை + நக்கி",
+          "gloss": "தலையை நக்கிய"
         },
         {
           "form": "யன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்ன",
+          "urichol": "உவம உருபு",
+          "etymology": "அன்ன என்பதன் திரிபு",
+          "gloss": "போல"
         },
         {
           "form": "துடைத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துடை",
+          "urichol": "பயனிலை",
+          "etymology": "துடைத்தல் / கெடுதல்",
+          "gloss": "கெடும் தன்மையது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பிறர்மனை நயவாமை",
+      "category": "பண்பாடு",
+      "description": "மற்றவனின் மனைவியை விரும்புவது சமூக நெறிமுறைக்கு எதிரானது என்றும், அது குடும்பத்திற்கும் உறவினருக்கும் பெரும் அவமானத்தைத் தரும் என்றும் நாலடியார் வன்மையாகக் கண்டிக்கிறது.",
+      "sourceVerse": "naladiyar_087",
+      "references": []
+    },
+    {
+      "title": "பாம்புத் தலை நக்குதல் உவமை",
+      "category": "சொல்",
+      "description": "பாம்பின் தலை என்பது உடனடி மரணத்தை விளைவிக்கும் நஞ்சு நிறைந்த பகுதி. அதனை நக்குவது போன்ற இன்பம் என்பது தற்கொலைக்குச் சமமான பேராபத்து.",
+      "sourceVerse": "naladiyar_087",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.886312+00:00"
+  },
+  "yazhi_urai": "ஊர் மக்கள் பழித்துப் பேசவும், சொந்தக்காரங்க பயந்து வருந்தவும், ஒழுக்கமில்லாத ஒருவன் பிறர் மனைவியோட சேர்றது விஷப் பாம்பின் தலையை நக்குறதுக்குச் சமம். அந்தத் தப்பான இன்பம் உடனே அழிந்து போயிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.886312+00:00"
+  },
+  "transliteration": "ambal ayal yeṭuppa anjiṯ tamar pāṇi\nvambalan peṇ māṇi mainṯuṟṟu - nampum\nnilaiamai il nenjattaān tuppuṟavu pāmpin\ntalai nakki yanna tuṭaittu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.886312+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ள விதியைக் காண்க.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.886312+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.886312+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.886312+00:00"
+  }
 }

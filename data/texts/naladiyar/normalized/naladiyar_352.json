@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "செழும்பெரும் பொய்கையுள் வாழினும் என்றும்\nவழும்பறுக்க கில்லாவாம் தேரை - வழும்பில்சீர்\nநூல்கற்றக் கண்ணும் நுணுக்கமொன் றில்லாதார்\nதேர்கிற்கும் பெற்றி அரிது.",
-  "urai": null,
+  "urai": "செழிப்பான பெரிய பொய்கையில் வாழ்ந்தாலும் தவளைகள் தன் உடலில் உள்ள வழவழப்புத் தன்மையை மாற்றிக் கொள்ள முடியாது. அதுபோல, குற்றம் இல்லாத நல்ல நூல்களைப் படித்தாலும், நுண்ணறிவு இல்லாதவர்கள் நூல்களின் உண்மையான பொருளை ஆராய்ந்து அறியும் திறன் பெறுவது அரிதாகும்.",
   "english": "Fine perception unattainable by the obtuse. Though frogs flourish long in a rich large lake, they never rid themselves of their slime; so it is hard for those void of fine perception, even when they have learned pure and excellent text-books, to acquire the gift of clear understanding.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "செழும்பெரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செழுமை + பெருமை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "செழுமை மற்றும் பெருமை என்னும் சொற்களின் கூட்டு",
+          "gloss": "செழிப்பான பெரிய"
         },
         {
           "form": "பொய்கையுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொய்கை",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பொய்கை என்னும் சொல்லுடன் 'உள்' சேர்ந்தது",
+          "gloss": "தடாகத்தினுள்"
         },
         {
           "form": "வாழினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வாழ் என்னும் வேர்ச்சொல் வடிவம்",
+          "gloss": "வாழ்ந்தாலும்"
         },
         {
           "form": "என்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "என்றும் என்னும் காலம் காட்டும் சொல்",
+          "gloss": "எப்பொழுதும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வழும்பறுக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழும்பு + அறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வழவழப்பான தன்மையை நீக்குதல்",
+          "gloss": "வழவழப்பை நீக்க"
         },
         {
           "form": "கில்லாவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயலா",
+          "urichol": "இயலாமைப் பொருள்",
+          "etymology": "முடியாது என்ற பொருளைத் தரும் சொல்",
+          "gloss": "முடியாது"
         },
         {
           "form": "தேரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தவளை என்னும் விலங்கைக் குறிக்கும் சொல்",
+          "gloss": "தவளை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வழும்பில்சீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழும்பு + சீர்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "குற்றமற்ற சீரிய தன்மை",
+          "gloss": "குற்றமற்ற சீர்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நூல்கற்றக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூல் + கல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நூல்களைக் கற்றல்",
+          "gloss": "நூல்களைக் கற்ற போதிலும்"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடத்தைக் குறிக்கும் சொல்",
+          "gloss": "இடத்தும் / பொழுதும்"
         },
         {
           "form": "நுணுக்கமொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுணுக்கம் + ஒன்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நுண்ணிய அறிவு",
+          "gloss": "நுண்ணறிவு ஒன்று"
         },
         {
           "form": "றில்லாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்லாதார்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "இல்லாதவர் என்னும் பொருள் தரும் சொல்",
+          "gloss": "இல்லாதவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தேர்கிற்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆராய்ந்து அறியும் தன்மை",
+          "gloss": "ஆராய்ந்து அறியும்"
         },
         {
           "form": "பெற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெற்றி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தன்மை அல்லது இயல்பு",
+          "gloss": "தன்மை"
         },
         {
           "form": "அரிது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிது",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "கிடைத்தற்கரியது என்னும் பொருள்",
+          "gloss": "கடினமானது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தவளை உவமை",
+      "category": "பண்பாடு",
+      "description": "இயற்கை சூழலில் உள்ள விலங்குகளை உவமையாகப் பயன்படுத்தி மக்களின் இயல்பை விளக்கும் சங்க மற்றும் அற இலக்கிய மரபு இதில் வெளிப்படுகிறது.",
+      "sourceVerse": "naladiyar_352",
+      "references": []
+    },
+    {
+      "title": "நுண்ணறிவு",
+      "category": "சொல்",
+      "description": "வெறும் கல்வி கற்றலை மட்டும் போற்றாமல், அதைப் புரிந்துகொள்ளும் நுண்ணறிவின் அவசியத்தை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_352",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:55.127852+00:00"
+  },
+  "yazhi_urai": "தவளை தண்ணிய குளத்திலே வாழ்ந்தாலும் தன் உடம்பு வழவழப்பை விடாது. அதுபோலத்தான், நல்ல நூல்களைப் படிச்சாலும், மூளையில் நுண்ணறிவு இல்லாதவங்க அதோட உண்மையான பொருளைப் புரிஞ்சுக்க முடியாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:55.127852+00:00"
+  },
+  "transliteration": "seḻumperum poykaiyuḷ vāḻiṉum eṉṟum\nvaḻumpaṟukka killāvām tērai - vaḻumpilsīr\nnūṟkaṟṟak kaṇṇum nuṇukkamoṉ ṟillātār\ntēṟkiṟkum peṟṟi aritu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:55.127852+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் பாடலில் அழகாகச்ப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:55.127852+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:55.127852+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:55.127852+00:00"
+  }
 }

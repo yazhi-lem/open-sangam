@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வழங்காத செல்வரின் நல்கூர்ந்தார் உய்ந்தார்\nஇழந்தா ரெனப்படுதல் உய்ந்தார் - உழந்ததனைக்\nகாப்புய்ந்தார் கல்லுதலும் உய்ந்தார்தங் கைந்நோவ\nயாப்புயந்தார் உய்ந்த பல.",
-  "urai": null,
+  "urai": "பிறர்க்குப் பொருள் வழங்காத செல்வரை விட வறுமையுற்றவர்கள் பல துன்பங்களிலிருந்து தப்பிப்பிழைத்தனர். தம் செல்வம் இழந்தார் என்னும் பழிச்சொல்லுக்கு ஆளாகுவதிலிருந்தும் அவர்கள் தப்பினர். செல்வத்தைக் காக்கும் முயற்சியிலிருந்தும், அதனைப் பாதுகாப்பதற்காகக் குழி தோண்டிப் புதைக்கும் செயலிலிருந்தும் தப்பினர். பாதுகாக்கும் போது கைகள் நோகும்படி கயிற்றால் கட்டும் துன்பத்திலிருந்தும் வறுமையுற்றவர்கள் தப்பிப் பிழைத்தனர்.",
   "english": "Poor men better off than churls. The poor have escaped much from which rich men that dispense not suffer. They have escaped the reputation of having lost (their substance). They have escaped the toil of saving it. They have escaped (the labour of) digging (to hide it). They have escaped the ache of hands securing it from powerful plunderers. Many are the (sorrows) they have escaped.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வழங்காத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழங்கு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "வழங்குதல் என்னும் வினைப்பகுதி",
+          "gloss": "கொடுக்காத"
         },
         {
           "form": "செல்வரின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "ஐந்தாம் வேற்றுமை ஒப்புப் பொருள்",
+          "etymology": "செல்வம் என்ற சொல்லிலிருந்து பிறந்தது",
+          "gloss": "செல்வர்களை விட"
         },
         {
           "form": "நல்கூர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கூர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "நல்கூர் என்பது வறுமையைக் குறிக்கும்",
+          "gloss": "வறுமையுற்றவர்கள்"
         },
         {
           "form": "உய்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உய்தல் - தப்புதல்",
+          "gloss": "தப்பிப் பிழைத்தனர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இழந்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழ",
+          "urichol": "இடைக்குறை விகாரம்",
+          "etymology": "இழந்தார் என்பதன் குறுகிய வடிவம்",
+          "gloss": "இழந்தவர்"
         },
         {
           "form": "ரெனப்படுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னு",
+          "urichol": "தொழில் பெயர்",
+          "etymology": "என்படுதல்",
+          "gloss": "என்று சொல்லப்படுவதிலிருந்து"
         },
         {
           "form": "உய்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உய்தல் - தப்புதல்",
+          "gloss": "தப்பினர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உழந்ததனைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உل",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உழலுதல் - வருந்துதல்",
+          "gloss": "வருந்திச் செய்ததை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "காப்புய்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காப்பு",
+          "urichol": "தொகைநிலைத் தொடர்",
+          "etymology": "காப்பிலிருந்து தப்பினர்",
+          "gloss": "காப்பதிலிருந்து தப்பினர்"
         },
         {
           "form": "கல்லுதலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கಲ್ಲು",
+          "urichol": "இடைச்சொல் சேர்ந்த தொழிற்பெயர்",
+          "etymology": "குழி தோண்டுதல்",
+          "gloss": "தோண்டுவதிலிருந்தும்"
         },
         {
           "form": "உய்ந்தார்தங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தப்பியவருடைய",
+          "gloss": "தப்பியவருடைய"
         },
         {
           "form": "கைந்நோவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை",
+          "urichol": "செயப்படுபொருள் எதிர்மறை",
+          "etymology": "கை நோகும்படி",
+          "gloss": "கைகள் நோகும்படி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "யாப்புயந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாப்பு",
+          "urichol": "தொகைநிலைத் தொடர்",
+          "etymology": "கட்டுவதிலிருந்து தப்புதல்",
+          "gloss": "கட்டுவதிலிருந்து தப்பினர்"
         },
         {
           "form": "உய்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உய்தல்",
+          "gloss": "தப்பிய"
         },
         {
           "form": "பல.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல",
+          "urichol": "அடுக்கி வந்த குறிப்புப் பெயர்",
+          "etymology": "பல என்னும் சொல்",
+          "gloss": "பல துன்பங்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈயாமை",
+      "category": "பண்பாடு",
+      "description": "செல்வம் பெற்றிருந்தும் இல்லாதவர்களுக்கு வழங்காதிருத்தல் பெரும் பழியாகச் சங்க மற்றும் பிற்கால இலக்கியங்களில் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_277",
+      "references": []
+    },
+    {
+      "title": "செல்வப் பாதுகாப்பு",
+      "category": "வரலாறு",
+      "description": "பண்டைய காலத்தில் பாதுகாப்பற்ற சூழலில் செல்வத்தைத் திருடரிடமிருந்து காக்க நிலத்தில் குழி தோண்டிப் புதைக்கும் வழக்கம் இருந்தது.",
+      "sourceVerse": "naladiyar_277",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:31.167324+00:00"
+  },
+  "yazhi_urai": "தானம் செய்யாத பணக்காரர்களை விட ஏழைகள் பல துன்பங்களில் இருந்து தப்பிவிட்டார்கள். 'பொருளை இழந்துவிட்டோம்' என்ற பெயரும் அவர்களுக்கு இல்லை. பணத்தை எங்கே பாதுகாப்பது, எப்படிப் புதைப்பது என்ற கவலையும் ஏழைகளுக்கு இல்லை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:31.167324+00:00"
+  },
+  "transliteration": "vaḻaṅgāta selvariṉ nalkūrntār uyīntār\niḻantā reṉappaṭutal uyīntār - uḻantataṉaik\nkāppuyīntār kallutalum uyīntārtam kaiṉṉōva\nyāppuyīntār uyīnta pala.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:31.167324+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் கொண்டு சீர்பட வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:31.167324+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:31.167324+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:31.167324+00:00"
+  }
 }

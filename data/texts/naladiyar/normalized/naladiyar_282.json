@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நீரினும் நுண்ணிது நெய்யென்பார், நெய்யினும்\nயாரும் அறிவர் புகைநுட்பம் - தேரின்\nநிரப்பிடும்பை யாளன் புகுமே, புகையும்\nபுகற்கா஢ய பூழை நுழைந்து.",
-  "urai": null,
+  "urai": "நீரைவிட நெய் மெல்லிய தன்மையது என்று கூறுவர்; நெய்யைவிடப் புகையின் நுட்பமான ஊடுருவும் தன்மையை யாவரும் அறிவர். அதனை ஆராய்ந்து பார்த்தால், வறுமையால் துன்பப்படும் யாசகன் (ஏழை), புகையும் நுழைய முடியாத சிறிய வழியிலும் சென்று நுழைந்து தன் தேவையைப் பெறுவான். வறுமை மனிதனை எந்தச் சிறிய இடத்திற்கும் செல்லத் தூண்டும் ஆற்றல் உடையது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The insinuating mendicant. Where water cannot enter! the more insinuating ghi glides in; and smoke as a subtler power to penetrate than even ghi. If you look into it, the man debased by poverty will enter haunts where smoke scarce finds a way.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நீரினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர்",
+          "urichol": "பெயர்ச்சொல், ஏழாம் வேற்றுமை ஒப்புப் பொருள்",
+          "etymology": "நீர் என்னும் சொல்லிலிருந்து உருவானது",
+          "gloss": "நீரைக் காட்டிலும்"
         },
         {
           "form": "நுண்ணிது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுண்மை",
+          "urichol": "பண்புப் பெயர்ச்சொல்",
+          "etymology": "நுண் - நுண்ணிது",
+          "gloss": "நுண்ணிய தன்மையது"
         },
         {
           "form": "நெய்யென்பார்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய்",
+          "urichol": "பெயர்ச்சொல் + வினைமுற்று",
+          "etymology": "நெய் + என்பார்",
+          "gloss": "நெய் என்று கூறுவர்"
         },
         {
           "form": "நெய்யினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய்",
+          "urichol": "பெயர்ச்சொல், ஏழாம் வேற்றுமை",
+          "etymology": "நெய் + இன் + உம்",
+          "gloss": "நெய்யைக் காட்டிலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "யாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "சுட்டுப் பெயரடை / வினாப்பெயர்",
+          "etymology": "யார் + உம்",
+          "gloss": "எல்லாரும்"
         },
         {
           "form": "அறிவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "வினைமுற்று",
+          "etymology": "அறி + அர்",
+          "gloss": "அறிவார்கள்"
         },
         {
           "form": "புகைநுட்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகை + நுட்பம்",
+          "urichol": "பெயரடைத் தொடர்",
+          "etymology": "புகையின் நுட்பமான தன்மை",
+          "gloss": "புகையின் நுண்ணிய ஊடுருவல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தேரின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தேர் + இன்",
+          "gloss": "ஆராய்ந்து பார்த்தால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நிரப்பிடும்பை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிரப்பு + இடும்பை",
+          "urichol": "பெயரடைத் தொடர்",
+          "etymology": "வறுமை + துன்பம்",
+          "gloss": "வறுமைத் துன்பம்"
         },
         {
           "form": "யாளன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆள்",
+          "urichol": "விகுதிபெற்ற பெயர்ச்சொல்",
+          "etymology": "உடையவன் என்னும் பொருள் தரும் விகுதி",
+          "gloss": "உடையவன் (ஏழை)"
         },
         {
           "form": "புகுமே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "புகு + ஏ",
+          "gloss": "நுழைவான்"
         },
         {
           "form": "புகையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புகை + உம்",
+          "gloss": "புகைகூட"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "புகற்கா஢ய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகல்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "பூழை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூழை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறுதுளை / வழி",
+          "gloss": "சிறுதுளை"
         },
         {
           "form": "நுழைந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுழை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நுழை +ந்து",
+          "gloss": "உள்ளே புகுந்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வறுமையின் கொடுமை",
+      "category": "பண்பாடு",
+      "description": "வறுமையால் வாடுபவன் எத்தகைய இக்கட்டான சூழ்நிலையையும், சிறிய வழியையும் தாண்டிச் சென்று தன் பசியைப் போக்கிக்கொள்ள முயல்வான் என்பதைப் பண்பாட்டுடன் இணைத்துக் கூறுகிறது இப்பாடல்.",
+      "sourceVerse": "naladiyar_282",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:36.731890+00:00"
+  },
+  "yazhi_urai": "நீரைவிட நெய் மெலிந்தது, நெய்யைவிட புகை மேலும் மெலிந்து எங்கும L செல்லும். அதுபோல, வறுமையால் கஷ்டப்படுபவன், புகை கூட நுழைய முடியாத இடுக்கு வழியாகவும் நுழைந்து தன் பிச்சையைப் பெறுவான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:36.731890+00:00"
+  },
+  "transliteration": "nīrinum nuṇṇidu neyyenbār, neyyinum\nyārum arivar pukaiṇuṭpam - tērin\nnerappiḍumbai yāḷan pukumē, pukaiyum\npukarkāṉaya pūḻai nuḷaindu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:36.731890+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்டுள்ள இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்க உரிய முறையில் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:36.731890+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:36.731890+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:36.731890+00:00"
+  }
 }

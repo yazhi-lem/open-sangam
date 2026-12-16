@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உடைப்பெருஞ் செல்வரும் சான்றோரும் கெட்டுப்\nபுடைப்பெண்டிர் மக்களும் கீழும் பெருகிக்\nகடைக்கால் தலைக்கண்ண தாகிக் குடைக்கால்போல்\nகீழ்மேலாய் நிற்கும் உலகு.",
-  "urai": null,
+  "urai": "பெருஞ்செல்வத்தையுடையவர்களும் சான்றோர்களும் அழிந்துபோக, பரத்தையரின் மக்களும் இழிந்தவர்களும் பெருகுகின்றனர். கீழ்நிலையில் உள்ளவர்கள் உயர்ந்த இடத்தைப் பிடிக்கின்றனர். இதனால் இ உலகம் குடையின் காம்பைப் போலத் தலைகீழாக நிற்கின்றது.",
   "english": "Bad times. The wealthy men of great possessions and the perfect have perished, while wantons' sons and base men multiply. The lowest takes chief place, and, like the umbrella's handle, this world is upside down!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உடைப்பெருஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடைமை + பெருமை",
+          "urichol": "பெயரடை",
+          "etymology": "உடைமை (செல்வம்) உடைய பெருமை",
+          "gloss": "பெரிய செல்வத்தையுடைய"
         },
         {
           "form": "செல்வரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வத்தை உடையவர்",
+          "gloss": "செல்வமுடையவர்களும்"
         },
         {
           "form": "சான்றோரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால்புடையோர்",
+          "gloss": "அறிவுடையோரும்"
         },
         {
           "form": "கெட்டுப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கெடுதல்",
+          "gloss": "அழிந்து"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "புடைப்பெண்டிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புடைப்பெண்டிர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புடை + பெண்டிர்",
+          "gloss": "பரத்தையர் (ஐயப்பாடு)"
         },
         {
           "form": "மக்களும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்கட் செல்வம்",
+          "gloss": "அவர்களின் பிள்ளைகளும்"
         },
         {
           "form": "கீழும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "இழிந்த நிலை",
+          "gloss": "இழிந்தவர்களும்"
         },
         {
           "form": "பெருகிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருகி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெருக்குதல்",
+          "gloss": "அதிகமாகி"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "கடைக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடைக்கால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடை + கால்",
+          "gloss": "கடைசியான பகுதி அல்லது குடையின் பிடி"
         },
         {
           "form": "தலைக்கண்ண",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைக்கண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தலை + கண்",
+          "gloss": "முக்கியமான இடத்திலுள்ள"
         },
         {
           "form": "தாகிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாகி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆகி",
+          "gloss": "ஆகி"
         },
         {
           "form": "குடைக்கால்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடைக்கால் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "குடையின் காம்பைப் போல",
+          "gloss": "குடைக்கம்பைப் போல"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "கீழ்மேலாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்மேல்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "கீழும் மேலுமாக",
+          "gloss": "தலைகீழாக"
         },
         {
           "form": "நிற்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நிற்றல்",
+          "gloss": "இருக்கின்றது"
         },
         {
           "form": "உலகு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உலகம்",
+          "gloss": "இந்த உலகம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடைக்கால் உவமை",
+      "category": "பண்பாடு",
+      "description": "குடையின் தண்டு அல்லது காம்பு பகுதியில் உள்ள மேல் பகுதி கீழே செல்வதைப் போல, உலக ஒழுங்கு தலைகீழாக மாறுவதை உவமைப்படுத்தி விவரிக்கிறது.",
+      "sourceVerse": "naladiyar_368",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.058355+00:00"
+  },
+  "yazhi_urai": "பணக்காரர்களும் நல்லவர்களும் அழிந்துபோக, மோசமானவர்களும் இழிவானவர்களும் உலகில் பெருகிவிட்டார்கள். கடைசியில் இருக்க வேண்டியவர்கள் மேலே வந்துவிட்டார்கள். அதனால்தான் இந்த உலகம் குடை மாதிரி தலைகீழாக மாறிவிட்டது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.058355+00:00"
+  },
+  "transliteration": "uṭaipceṟuñ celvarum cāṉṟōrum keṭṭup\npuṭaipeṇṭir makkalum kīṉum perukik\nkaṭaikāl thalaikaṇṇa thākik kuṭaikālpol\nkīṉmēlay niṟkum ulaku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.058355+00:00"
+  },
+  "poetics": "இந்நாநலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒன்றிவருவது மோனை; இரண்டாம் எழுத்துக்கள் ஒன்றிவருவது எதுகை ஆகும். இந்நூலின் பாடல்கள் வெண்பா அமைப்பைக் கொண்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.058355+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.058355+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.058355+00:00"
+  }
 }

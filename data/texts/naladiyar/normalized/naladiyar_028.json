@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "யாக்கையை யாப்புடைத்தாப் பெற்றவர் தாம்பெற்ற\nயாக்கையா லாய பயன்கொள்க - யாக்கை\nமலையாடு மஞ்சுபோல் தோன்றிமற் றாங்கே\nநிலையாது நீத்து விடும்.",
-  "urai": null,
+  "urai": "மனித உடல் நிலையற்றது என்பதை அறிந்து, அதைப் பெற்றவர்கள் அதனால் அடையத்தக்க அறப்பயன்களை உடனே பெற்றுக்கொள்ள வேண்டும். மலை மீது உலவும் மேகத்தைப் போல உடல் தோன்றி, உடனே நிலையாமல் அழிந்துவிடும் தன்மையது. எனவே, இக்கடவுள் அளித்த உடலைக் கொண்டு நல்லறங்களைச் செய்து வாழ்வைச் பயனுள்ளதாக்க வேண்டும்.",
   "english": "The body like a cloud on the hillside. Those who've gained and held fast by this well-knit  frame (a human body) should take the gain the body they have gained is intended to yield. Like a cloud that wanders over the hills, the body here appears, and abiding not, departs leaving no trace behind.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "யாக்கையை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாக்கை",
+          "urichol": "பெயர்ச்சொல் (இரண்டாம் வேற்றுமை உருபு)",
+          "etymology": "யா - கட்டு, யாக்கை = உடம்பு",
+          "gloss": "உடலை"
         },
         {
           "form": "யாப்புடைத்தாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாப்பு",
+          "urichol": "பெயரடை / பண்புத்தொகை",
+          "etymology": "யாப்பு + உடைத்து + ஆய்",
+          "gloss": "கட்டுப்பாடுடையதாக"
         },
         {
           "form": "பெற்றவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "பெறு + அர்",
+          "gloss": "பெற்றவர்கள்"
         },
         {
           "form": "தாம்பெற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் + பெறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தான் + பெற்ற",
+          "gloss": "தாம் பெற்ற"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "யாக்கையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாக்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "யாக்கை + ஆல்",
+          "gloss": "உடலாற்"
         },
         {
           "form": "லாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "பெயரெச்சம் (ஐயப்பாடு)",
+          "etymology": "ஆன + அ",
+          "gloss": "ஆகிய"
         },
         {
           "form": "பயன்கொள்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன் + கொள்",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "பயன் + கொள்க",
+          "gloss": "பயனைப் பெற்றுக்கொள்க"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "யாக்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாக்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "யா - கட்டு",
+          "gloss": "உடல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மலையாடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலை + ஆடு",
+          "urichol": "வினையெச்சம் / பெயரெச்சத் தொடர்",
+          "etymology": "மலை மீது ஆடும் (சஞ்சரிக்கும்)",
+          "gloss": "மலை மீது உலவும்"
         },
         {
           "form": "மஞ்சுபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மஞ்சு + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "மஞ்சு (மேகம்) + போல்",
+          "gloss": "மேகத்தைப் போல"
         },
         {
           "form": "தோன்றிமற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று + மற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தோன்றி + மற்று",
+          "gloss": "தோன்றிப் பின்பு"
         },
         {
           "form": "றாங்கே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அங்கு + ஏ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அங்கு + ஏ (அசைநிலை)",
+          "gloss": "அங்கேயே / அப்பொழுதே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "நிலையாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலை",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "நிலை + ஆ + து",
+          "gloss": "நிலைபெறாமல்"
         },
         {
           "form": "நீத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீங்கு / நீத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீத்து (விட்டு நீங்கி)",
+          "gloss": "கைவிட்டு"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினைமுற்று (துணைவினை)",
+          "etymology": "விடு + உம்",
+          "gloss": "போய்விடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "யாக்கை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "",
+      "sourceVerse": "naladiyar_028",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:48.672426+00:00"
+  },
+  "yazhi_urai": "நம் உடல் மேகம் போல நிலையற்றது, எப்போது வேண்டுமானாலும் அழிந்துவிடும். அதனால், இந்த உடலைப் பெற்றவர்கள் இதனால் கிடைக்கும் நல்ல பயன்களை உடனே அடைந்து கொள்ள வேண்டும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:48.672426+00:00"
+  },
+  "transliteration": "yākkiyai yāppuṭaithāp peṟṟavar thāmpeṟṟa\nyākkayā lāya payankoḷka - yākkai\nmalaiyāṭu mañcupōl thōnṟimar ṟāṅkē\nnilaiyātu nīthu viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:48.672426+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. நான்கு அடிகளைக் கொண்ட இந்நேரிசை வெண்பாவில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:48.672426+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:48.672426+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:48.672426+00:00"
+  }
 }

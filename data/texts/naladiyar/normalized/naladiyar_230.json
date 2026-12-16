@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "குற்றமும் ஏனைக் குணமும் ஒருவனை\nநட்டபின் நாடித் திரிவேனேல் - நட்டான்\nமறைகாவா விட்டவன் செல்வுழிச் செல்க\nஅறைகடல்சூழ் வையம் நக.",
-  "urai": null,
+  "urai": "ஒருவனோடு நட்புக்கொண்ட பிறகு அவனுடைய குற்றங்களையும் மற்ற குணங்களையும் ஆராய்ந்து திரிவேனானால், நண்பனின் இரகசியத்தைக் காக்காதவன் செல்லும் நரகத்திற்கு நான் செல்வேனாக; அப்போது ஒலிக்கும் கடலால் சூழப்பட்ட உலகமே என்னைப்பார்த்து நகையாடட்டும். நட்பில் ஒருவரின் குற்றங்களை ஆராய்ந்து பிழை காண்பது நட்புரிமைக்கு முரணானது என்பதை இப்பாடல் விளக்குகிறது. நண்பனின் குறைகளைப் பொறுத்துக்கொள்வதே உண்மையான நட்பாகும்.",
   "english": "He who pries into his friends faults shares the punishment of the revealer of secrets. If, after I have taken a man for my friend, I go about prying into his faults and virtues (other qualities), may I departwhither that man goes who has not kept his friend's secret, while the earth, begirt by the resounding sea, laughs.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "குற்றமும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குற்று + அம்",
+          "gloss": "குறைகளும்"
         },
         {
           "form": "ஏனைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏனை",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "ஏனை",
+          "gloss": "மற்றைய"
         },
         {
           "form": "குணமும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குணம்",
+          "gloss": "பண்புகளையும்"
         },
         {
           "form": "ஒருவனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒருமை",
+          "gloss": "ஒரு மனிதனை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நட்டபின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நள் + பின்",
+          "gloss": "நட்புக்கொண்ட பின்"
         },
         {
           "form": "நாடித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நாடு + த் + த்",
+          "gloss": "ஆராய்ந்து"
         },
         {
           "form": "திரிவேனேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரி",
+          "urichol": "வினைமுற்று",
+          "etymology": "திரி + வ் + ஏந் + ஏல்",
+          "gloss": "நான் திரிவேனானால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நட்டான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்டு + ஆன்",
+          "gloss": "நண்பன்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மறைகாவா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மறை + காவா",
+          "gloss": "இரகசியத்தைக் காக்காத"
         },
         {
           "form": "விட்டவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விடு + த் + அன்",
+          "gloss": "கைவிட்டவன்"
         },
         {
           "form": "செல்வுழிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வுழி",
+          "urichol": "இடப்பெயர்",
+          "etymology": "செல் + உழி + ச்",
+          "gloss": "செல்லும் இடத்தில்"
         },
         {
           "form": "செல்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "செல் + க",
+          "gloss": "கடவதாக"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "அறைகடல்சூழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அறை + கடல் + சூழ்",
+          "gloss": "ஒலிக்கும் கடலால் சூழப்பட்ட"
         },
         {
           "form": "வையம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வையம்",
+          "gloss": "உலகம்"
         },
         {
           "form": "நக.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நகி",
+          "urichol": "செயப்படுபொருள்",
+          "etymology": "நக",
+          "gloss": "நகையாடும்படி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பின் இலக்கணம்",
+      "category": "பண்பாடு",
+      "description": "ஒருமுறை நட்புக் கொண்டபின் நண்பனின் குறைகளை ஆராய்ந்து திரிதல் கூடாது என்றும், நண்பனின் இரகசியத்தைக் காத்தல் வேண்டும் என்றும் சங்க இலக்கியப் பண்பாடு வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_230",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.986249+00:00"
+  },
+  "yazhi_urai": "நண்பனாக ஏற்றுக்கொண்ட பின், அவனுடைய குறைகளையும் நல்ல குணங்களையும் துருவித் துருவி ஆராய்ந்து கொண்டு திரிந்தால், நண்பனின் இரகசியத்தைக் காப்பாற்றாதவன் போகுமிடத்திற்கே நானும் செல்வேன். அப்போது கடலால் சூழப்பட்ட இந்த உலகமே என்னைப்பார்த்துச் சிரிக்கும். அதனால் நண்பனின் குற்றங்களை நாம் ஆராய்ந்து திரிதல் கூடாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.986249+00:00"
+  },
+  "transliteration": "kuṟṟamum ēṉaik kuṇamum oruvaṉai\nnaṭṭapiṉ nāṭit tirivēṉēl - naṭṭāṉ\nmaṟaikāvā viṭṭavaṉ selvuḻic celka\nṟaikadalcūḻ vaiyam naka.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.986249+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பினைச் சார்ந்தது. இது இன்னிசை வெண்பா வகையைச் சேர்ந்தது. முதல் எழுத்துக்கள் ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்துக்கள் ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ள அழகிய யாப்பாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.986249+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.986249+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.986249+00:00"
+  }
 }

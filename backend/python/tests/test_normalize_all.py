@@ -163,3 +163,26 @@ def test_renormalize_preserves_english_and_etymology_on_disk(corpus):
 
     combined = json.loads((corpus / "mullaippattu" / "mullaippattu.json").read_text(encoding="utf-8"))
     assert combined[0]["english"] == "A draft translation."
+
+
+def test_merge_preserves_study_layers_from_the_avai_studio():
+    record = pipeline.normalize_record(raw_record(), POEM)
+    existing = dict(record)
+    existing["urai"] = "நவீன உரை."
+    existing["uraiMeta"] = {"provider": "avai", "runId": "r2"}
+    existing["transliteration"] = "tamiḻ vari"
+    existing["transliterationMeta"] = {"provider": "avai", "runId": "r2"}
+    existing["poetics"] = "வெண்பா."
+    existing["poeticsMeta"] = {"provider": "avai", "runId": "r2"}
+    existing["culturalNotes"] = [{"title": "சொல்", "description": "விளக்கம்"}]
+    existing["notesMeta"] = {"provider": "avai", "runId": "r2"}
+
+    merged = pipeline.merge_generated_fields(dict(record), existing)
+    assert merged["urai"] == "நவீன உரை."
+    assert merged["uraiMeta"]["runId"] == "r2"
+    assert merged["transliteration"] == "tamiḻ vari"
+    assert merged["transliterationMeta"]["runId"] == "r2"
+    assert merged["poetics"] == "வெண்பா."
+    assert merged["poeticsMeta"]["runId"] == "r2"
+    assert merged["culturalNotes"][0]["title"] == "சொல்"
+    assert merged["notesMeta"]["runId"] == "r2"

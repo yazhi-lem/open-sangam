@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பழமைகந் தாகப் பசைந்த வழியே\nகிழமைதான் யாதானும் செய்க - கிழமை\nபொறார் அவரென்னின் பொத்தித்தம் நெஞ்சத்\nதறாஅச் சுடுவதோர் தீ.",
-  "urai": null,
+  "urai": "பழைய நட்பைக் காரணமாகக் கொண்டு, அன்பு கொண்ட முறையில் எத்தகைய உதவியாக இருந்தாலும் அதனைச் செய்க. நாம் செய்யும் உதவியை அவர் ஏற்றுக்கொள்ள மறுப்பாரானால், அது அவரது நெஞ்சத்தில் அடக்க முடியாமல் எப்போதும் சுட்டுக் கொண்டிருக்கும் ஒரு தீயைப் போன்றதாகும். எனவே, பழைய நண்பர்களின் இன்னலைப் போக்கி உதவுவது அவசியமாகும்.",
   "english": "Relieve the wants of old friendsthough they shrink from it. Relying on old friendship, in an affectionate manner, render such assistance as your intimacy Warrants. If he will not endure (the assistance), will it not be a fire heaped up and burning in his bosom?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பழமைகந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழமை + கந்தாக",
+          "gloss": "பழைய நட்பைக் காரணமாக"
         },
         {
           "form": "தாகப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கந்து",
+          "urichol": "பகுதி",
+          "etymology": "பழமையைக் கந்தாக (பற்றாக)",
+          "gloss": "பற்றாகக் கொண்டு"
         },
         {
           "form": "பசைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பசை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அன்பு செய்த",
+          "gloss": "அன்பு கொண்ட"
         },
         {
           "form": "வழியே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வழியாக",
+          "gloss": "முறையில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கிழமைதான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிழமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உரிமை",
+          "gloss": "உரிமை கொண்டாடி"
         },
         {
           "form": "யாதானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "யாது + ஆனம்",
+          "gloss": "எத்தகைய உதவியும்"
         },
         {
           "form": "செய்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "செய்வது",
+          "gloss": "செய்க"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கிழமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிழமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உரிமை / நட்பு",
+          "gloss": "உரிமை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பொறார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "பொறாமை / ஏற்க மறுத்தல்",
+          "gloss": "ஏற்றுக்கொள்ள மாட்டார்கள்"
         },
         {
           "form": "அவரென்னின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அவர் + என்னின்",
+          "gloss": "என்று கூறினால்"
         },
         {
           "form": "பொத்தித்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொத்து",
+          "urichol": "வினைச்சொல்",
+          "etymology": "பொத்தி + தன்",
+          "gloss": "மூடிக்கொண்டுள்ள"
         },
         {
           "form": "நெஞ்சத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெஞ்சம்",
+          "gloss": "நெஞ்சத்தில்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தறாஅச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அறா - நீங்காத",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "சுடுவதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சுடும் ஒரு",
+          "gloss": "சுட்டுக் கொண்டிருக்கும்"
         },
         {
           "form": "தீ.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீ",
+          "gloss": "தீ போன்றது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பழமை",
+      "category": "பண்பாடு",
+      "description": "பழைய நட்பையும் உறவையும் போற்றுவது தமிழ்ப் பண்பாடாகும்.",
+      "sourceVerse": "naladiyar_310",
+      "references": []
+    },
+    {
+      "title": "இரவச்சம்",
+      "category": "பண்பாடு",
+      "description": "பிறரிடம் சென்று உதவி கேட்பதிலுள்ள அச்சமும், நண்பர்களின் வறுமையைப் போக்கும் கடப்பாடும் இதில் பேசப்படுகின்றன.",
+      "sourceVerse": "naladiyar_310",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.715587+00:00"
+  },
+  "yazhi_urai": "பழைய நட்பை நினைச்சு, அவங்களுக்கு எந்த உதவியா இருந்தாலும் செய்யுங்க. ஆனா, அவங்க அந்த உதவியை வாங்க மறுத்தா, அது அவங்க மனசுக்குள்ள எப்பவும் எரிஞ்சுட்டே இருக்கிற தீயா மாறிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.715587+00:00"
+  },
+  "transliteration": "paḻamaikan thākap pasaintha vaḻiyē\nkiḻamaithān yāthānum seyka - kiḻamai\nporār avarennin pothiththam neñcath\nthaṟāach chuvi(d)vōr thī.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.715587+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. எதுகை மற்றும் மோனை நயங்கள் சீர்பட அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.715587+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.715587+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:29.715587+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "படுமழை மொக்குளின் பல்காலும் தோன்றிக்\nகெடுமிதோர் யாக்கையென் றெண்ணித் - தடுமாற்றம்\nதீர்ப்பேம்யாம் என்றுணரும் திண்ணறி வாளரை\nநேர்ப்பார்யார் நீணிலத்தின் மேல்.",
-  "urai": null,
+  "urai": "பெய்யும் மழையில் தோன்றும் நீர்க்குமிழி போல, அடிக்கடி தோன்றி உடனே அழியும் தன்மையது இந்த உடல் என்று எண்ணி, உலக வாழ்க்கையின் தடுமாற்றத்தைப் போக்குவோம் என்று உணரும் உறுதி படைத்த ஞானிகளை இ-ப் பெரிய பூமியில் நிகர்ப்பவர் யாருமில்லை. நிலையற்ற தன்மையை உணர்ந்து அறியாமையை நீக்குபவரே சிறந்த அறிவாளர் ஆவர்.",
   "english": "The body a bubble 'Like a bubble, that in pelting rain appears full oft, and disappears, is this our frame.' So sages have judged, steadfast in wisdom, and have decided to end this dubious strife. On this wide earth who equal these?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "படுமழை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு (பெய்) + மழை",
+          "urichol": "வினைத்தொகை / பண்புத்தொகை",
+          "etymology": "விழும் மழை",
+          "gloss": "பெய்யும் மழை"
         },
         {
           "form": "மொக்குளின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மொக்குடு",
+          "urichol": "புடைபெயர்ச்சி (உவம உருபு)",
+          "etymology": "நீர்க்குமிழி",
+          "gloss": "நீர்க்குமிழி போல"
         },
         {
           "form": "பல்காலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல் + கால் + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பல + காலம்/முறை + உம்",
+          "gloss": "பலமுறையும்"
         },
         {
           "form": "தோன்றிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தோன்றுதல்",
+          "gloss": "தோன்றி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கெடுமிதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடும் + இது + ஓர்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அழியும் தன்மை உடையது இது",
+          "gloss": "அழியும் இயல்புடைய இந்த"
         },
         {
           "form": "யாக்கையென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாக்கை + என்",
+          "urichol": "பெயர்ச்சொல் + குறிப்பு",
+          "etymology": "உடம்பு என்று",
+          "gloss": "உடம்பு என்று"
         },
         {
           "form": "றெண்ணித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்ணு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மதித்து / கருதி",
+          "gloss": "எண்ணி"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தடுமாற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடுமாறு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "மனக் கலக்கம் / மயக்கம்",
+          "gloss": "வாழ்க்கைத் தடுமாற்றம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தீர்ப்பேம்யாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீர்ப்பேம் + யாம்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நாம் போக்குவோம்",
+          "gloss": "நாம் போக்குவோம்"
         },
         {
           "form": "என்றுணரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + உணரும்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்று அறியும்",
+          "gloss": "என்று உணர்ந்து கொள்ளும்"
         },
         {
           "form": "திண்ணறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திண் + அறிவு",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "உறுதியான அறிவு",
+          "gloss": "உறுதியான அறிவு"
         },
         {
           "form": "வாளரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாள் + அறிஞர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒளியுள்ள அறிவுடையவர்",
+          "gloss": "அறிவுடையோரை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நேர்ப்பார்யார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நேர் + பார் + யார்",
+          "urichol": "வினா வினைமுற்று",
+          "etymology": "ஒப்பாவார் யார்",
+          "gloss": "ஒப்பாவார் யார்"
         },
         {
           "form": "நீணிலத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீள் + நிலம்",
+          "urichol": "புடைபெயர்ச்சி (ஏழாம் வேற்றுமை)",
+          "etymology": "பரந்த பூமி",
+          "gloss": "பரந்த பூமியின்"
         },
         {
           "form": "மேல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "மேலிடம்",
+          "gloss": "கண் / மேல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நீர்க்குமிழி உவமை",
+      "category": "பண்பாடு",
+      "description": "மழைக் காலத்தில் நீரின் மேல் தோன்றும் குுமிழி (மொக்குடு) சட்டென்று அழிவது போல, மனித உடலின் நிலையாமையை விளக்கச் சங்க இலக்கியங்களும் நீதி நூல்களும் இந்த உவமையைப் பயன்படுத்துகின்றன.",
+      "sourceVerse": "naladiyar_027",
+      "references": []
+    },
+    {
+      "title": "திண்ணறிவு",
+      "category": "சொல்",
+      "description": "திண்மை + அறிவு எனப் பிரிந்து, தளராத அல்லது உறுதியான மெய்யறிவைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_027",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:42.910819+00:00"
+  },
+  "yazhi_urai": "மழை நீர்க்குமிழி மாதிரி அடிக்கடி தோன்றி உடனே மறையும் தன்மை கொண்டது இந்த உடல். இதை உணர்ந்து வாழ்க்கையின் குழப்பங்களைத் தீர்க்க முயலும் உறுதியான அறிவுடையவர்களை இந்த உலகத்தில் யாருடனும் ஒப்பிட முடியாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:42.910819+00:00"
+  },
+  "transliteration": "paṭumazhai mokkuḷin palkālum tōnṟik\nkeṭumitōr yākkayen ṟeṇṇit - taṭumāṟtam\ntīṟpēmyām enṟuṇarum tiṇṇaṟi vāḷarai\nnēṟpāryār nīṇilattin mēl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:42.910819+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் இரண்டு அடிகளிலும் அடுத்த இரண்டு அடிகளிலும் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:42.910819+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:42.910819+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:42.910819+00:00"
+  }
 }

@@ -391,3 +391,32 @@ p, h1, h2, h3, h4, span, blockquote, li {
 /* Strict interface language: never show the other language's tagged text. */
 html[data-ui-language="ta"] [lang="en"] { display: none !important; }
 html[data-ui-language="en"] [lang="ta"] { display: none !important; }
+
+/* ── Bubble graph (GraphExplorer) ─────────────────────────── */
+.bubble-graph {
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--color-accent, #b45309) 9%, transparent) 0%, transparent 55%),
+    radial-gradient(circle at 1px 1px, color-mix(in oklab, currentColor 10%, transparent) 1px, transparent 0) 0 0 / 22px 22px;
+}
+.bubble-node {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+.bubble-node .bubble-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubble-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: inherit;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bubble-node:hover .bubble-body { transform: scale(1.12); }
+.bubble-label { paint-order: stroke; stroke: rgba(0, 0, 0, 0.25); stroke-width: 2px; }
+.bubble-halo { animation: bubble-fade 600ms ease both; }
+.bubble-thread { stroke-dasharray: 6 5; animation: bubble-flow 1.2s linear infinite; }
+.bubble-pulse { transform-box: fill-box; transform-origin: center; animation: bubble-breathe 3.2s ease-in-out infinite; }
+@keyframes bubble-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes bubble-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bubble-flow { to { stroke-dashoffset: -22; } }
+@keyframes bubble-breathe { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.12); opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+  .bubble-node, .bubble-node .bubble-body, .bubble-halo, .bubble-thread, .bubble-pulse { animation: none; transition: none; }
+}

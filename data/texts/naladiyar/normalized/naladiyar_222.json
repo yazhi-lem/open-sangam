@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "செறுத்தோ றுடைப்பினும் செம்புனலோ டுடார்,\nமறுத்தும் சிறைசெய்வர் நீர்நசைஇ வாழ்நர்\nவெறுப்ப வெறுப்பச் செயினும் பொறுப்பரே\nதாம்வேண்டிக் கொண்டார் தொடர்பு.",
-  "urai": null,
+  "urai": "வயலில் பாயும் புதுநீரானது வரம்பை அடிக்கடி அழித்துச் சென்றாலும், பயிர்களுக்கு நீரின் தேவை இருப்பதால் உழவர்கள் அதனை வெறுத்து ஒதுக்காமல் மீண்டும் மீண்டும் வரம்புகளை அமைத்துக் காப்பார்கள். அதுபோல, தாமாக விரும்பித் தமக்கு நட்பாகியவர்களின் உறவினர் தமக்கு விருப்பமில்லாத செயல்களை மீண்டும் மீண்டும் செய்தாலும், நல்லவர்கள் அந்த நட்பின் திறத்தை எண்ணிப் பொறுத்துக் கொள்வார்கள்.",
   "english": "Bear with your friends' faults, as the cultivator bears with the stream that often bursts its enclosure. If though they dam it up, the fresh flood should burst its bonds, men do not feel aggrieved; but straightway imprison it again, for by the precious stream they live: so though their friends again and again do very disagreeable things, men bear with those whose friendship is dear.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "செறுத்தோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செறுதல் (அழித்தல்) என்பதன் அடிச்சொல்",
+          "gloss": "வரம்பை அழித்தாலும்"
         },
         {
           "form": "றுடைப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உடைத்தல் என்பதன் திரிபு",
+          "gloss": "உடைத்தாலும்"
         },
         {
           "form": "செம்புனலோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செம்புனல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செம்மை + புனல் (செந்நீர்/புதுநீர்)",
+          "gloss": "செந்நீருடன் (புதுநீருடன்)"
         },
         {
           "form": "டுடார்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "உடுஆர் என்பதன் சுருக்கம்",
+          "gloss": "நீக்க மாட்டார்கள்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "மறுத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறுத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மறுத்தல் என்பதிலிருந்து",
+          "gloss": "மீண்டும்"
         },
         {
           "form": "சிறைசெய்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறைசெய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சிறை (அடைப்பு) + செய்",
+          "gloss": "தடுத்து அடைப்பார்கள்"
         },
         {
           "form": "நீர்நசைஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நசை",
+          "urichol": "சொல்லின் பொருள் ஐயப்பாடு",
+          "etymology": "நசை (விருப்பம்/ஆர்வம்)",
+          "gloss": "நீர் விரும்பி"
         },
         {
           "form": "வாழ்நர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழ்பவர்",
+          "gloss": "வாழும் மக்கள் (உழவர்)"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வெறுப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வெறுத்தல் என்பதிலிருந்து",
+          "gloss": "வெறுக்கும்படி"
         },
         {
           "form": "வெறுப்பச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வெறுத்தல் என்பதிலிருந்து",
+          "gloss": "மனம் வெறுக்கும் விதமாக"
         },
         {
           "form": "செயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "செய்தல் என்பதிலிருந்து",
+          "gloss": "செய்தாலும்"
         },
         {
           "form": "பொறுப்பரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "பொறுத்தல் என்பதிலிருந்து",
+          "gloss": "பொறுத்துக் கொள்வார்கள்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "தாம்வேண்டிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விரும்பி",
+          "gloss": "தாம் விரும்பி"
         },
         {
           "form": "கொண்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொள்ளுதல் என்பதிலிருந்து",
+          "gloss": "ஏற்றுக் கொண்ட"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொடர்தல் என்பதிலிருந்து",
+          "gloss": "நட்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உழவுத் தொழில்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் வாழ்வில் நீரும் உழவும் மிக முக்கியமானவை. நீர் இல்லாவிட்டால் வாழ்வு இல்லை என்பதை 'நீர்நசைஇ வாழ்நர்' என்ற தொடர் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_222",
+      "references": []
+    },
+    {
+      "title": "நட்புப் பேணுதல்",
+      "category": "பண்பாடு",
+      "description": "நண்பர்கள் தவறு செய்தாலும், உழவன் நீரைத் தாங்குவது போல நாம் அவர்களின் நட்பைப் பொறுத்துக் கொள்ள வேண்டும் என்ற உயர்ந்த பண்பாடு இதில் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_222",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:56.092566+00:00"
+  },
+  "yazhi_urai": "வயலில் பாயும் தண்ணீர் வரம்பை அடிக்கடி உடைத்தாலும், பயிருக்குத் தண்ணீர் தேவையாய் இருப்பதால் உழவர்கள் அதைத் தடுத்து மீண்டும் வரம்பு கட்டுவார்கள். அதுபோல, நாம் விரும்பித் தேர்ந்தெடுத்த நண்பர்கள் எத்தனையோ தప్పుகள் செய்தாலும், அவர்களின் நட்பிற்காக நாம் அவற்றைப் பொறுத்துக் கொள்ள வேண்டும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:56.092566+00:00"
+  },
+  "transliteration": "seṟuttō ṟuṭaippinum sempunalō ṭuṭār,\nmaṟuttum siṟaiseiyvar nīrnasaiī vāḻnar\nveṟuppa veṟuppach ceyinum poṟupparē\ntāmvēṇṭik koṇṭār toṟarpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:56.092566+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்; முதல் சீரின் இரண்டாம் எழுத்து அல்லது அடிதோறும் முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும். இப்பாடலில் அடிதோறும் சீர்கள் தொடைநயத்துடன் வெண்பாவிற்கான இலக்கண அமைதியோடு வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:56.092566+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:56.092566+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:56.092566+00:00"
+  }
 }

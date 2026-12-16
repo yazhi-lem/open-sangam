@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தெண்ணீர்க் குவளை பொருகயல் வேலென்று\nகண்ணில்புன் மாக்கள் கவற்ற விடுவேனோ\nஉண்ணீர் களைந்தக்கால் நுங்குசூன் றிட்டன்ன\nகண்ணீர்மை கண்டொழுகு வேன்.",
-  "urai": null,
+  "urai": "தெளிந்த நீரிலுள்ள குவளையைப் போன்றவையும், போரிடும் கயல் மீனைப் போன்றவையும், வேற்படையைப் போன்றவையும் என்று அறியாமையையுடைய கீழமக்கள் பெண்களின் கண்களைச் சொல்லித் தன்னை மயக்க முற்பட்டால், அவற்றிற்காகத் தன் துறவற நெறியைக் கைவிடுவானோ? உண்ணும் நீரை வடித்துவிட்டால் நுங்கின் உள்ளே உள்ள பகுதியைச் செதுக்கியது போன்றது பெண்களின் கண்களின் உண்மைத் தன்மை என்பதை அறிந்து, அதனைப் பொருட்படுத்தாமல் தன் நெறி நிற்பான்.",
   "english": "Female eyes shall not bewilder me ! Shall I abandon (my ascetic purpose) because blind, low men worry me, saying (that woman's eye is like) the water-lily in the clear stream, or the warring carp, or a javelin? I will pursue my virtuous way as having seen (that) the eye's real nature (is), like (that of) the palm-tree fruit (which is) scooped out, after the water has been drained off!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தெண்ணீர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெள் + நீர்",
+          "urichol": "பண்புத்தொகை / பெயரடை",
+          "etymology": "தெளிந்த + நீர்",
+          "gloss": "தெளிந்த நீரையுடைய"
         },
         {
           "form": "குவளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குவளை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குவளை மலர்",
+          "gloss": "குவளை மலர்"
         },
         {
           "form": "பொருகயல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொரு + கயல்",
+          "urichol": "வினைத்தொகை / பெயரடை",
+          "etymology": "போரிடும் கயல் மீன்",
+          "gloss": "போரிடும் கயல் மீன்"
         },
         {
           "form": "வேலென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேல் + என்று",
+          "urichol": "இடைச்சொல் தொடர்",
+          "etymology": "வேள் ஆயுதத்தைப் போல என்று",
+          "gloss": "வேல் என்று சொல்லி"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கண்ணில்புன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் இல் + புன்",
+          "urichol": "சொற்றொடர்",
+          "etymology": "அறிவுக்கண் இல்லாத கீழான",
+          "gloss": "அறிவில்லாத கீழான"
         },
         {
           "form": "மாக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விலங்கு போன்ற மக்கள்",
+          "gloss": "மக்கள் (அறிவிலிகள்)"
         },
         {
           "form": "கவற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கவற்று",
+          "urichol": "செய்து என் எச்சம் / வினையெச்சம்",
+          "etymology": "மனம் கலங்கச் செய்ய",
+          "gloss": "மயக்க / கலங்க"
         },
         {
           "form": "விடுவேனோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "கைவிடுவேனோ",
+          "gloss": "கைவிடுவேனோ"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "உண்ணீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள்ளே இருக்கும் நீர்",
+          "gloss": "உண்ணும் நீர் / நீரின் உள்ளே உள்ள பகுதி"
         },
         {
           "form": "களைந்தக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "களை",
+          "urichol": "காரண வினையெச்சம்",
+          "etymology": "நீக்கியக்கால்",
+          "gloss": "நீக்கிவிட்டால்"
         },
         {
           "form": "நுங்குசூன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுங்கு + சூன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நுங்கின் கருப்பகுதி",
+          "gloss": "நுங்கின் உள்ளே உள்ள பகுதி"
         },
         {
           "form": "றிட்டன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடு + அன்ன",
+          "urichol": "உவம உருபு",
+          "etymology": "செதுக்கியது போன்ற",
+          "gloss": "செதுக்கியது போன்ற"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கண்ணீர்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + நீர்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கண்களின் தன்மை",
+          "gloss": "கண்களின் உண்மைத் தன்மை"
         },
         {
           "form": "கண்டொழுகு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண் + ஒழுகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அறிந்து அதன்படி நடத்தல்",
+          "gloss": "அறிந்து நடந்து"
         },
         {
           "form": "வேன்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடைவுச் சொல்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "முந்தைய சொல்லின் தொடர்ச்சி",
+          "gloss": "கொள்வேன்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நுங்கு உவமை",
+      "category": "பண்பாடு",
+      "description": "உண்ணும் நீரை நீக்கிய பிறகு நுங்கின் உள்ளே எஞ்சியிருக்கும் பகுதி போல், பெண்களின் கண்கள் நீங்கினால் வெறுமையானவையே என்ற உவமை துறவற நோக்கில் இப்பாடலில் கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_044",
+      "references": []
+    },
+    {
+      "title": "கண்ணில் புன் மாக்கள்",
+      "category": "சொல்",
+      "description": "அறிவுக்கண் இல்லாத, அறநெறியை அறியாத கீழ்மக்களைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_044",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:16.572216+00:00"
+  },
+  "yazhi_urai": "பெண்களின் கணlகளைத் தெளிந்த நீர்க் குவளை, மீன், வேல் என்று சொல்லி அறிவில்லாதவர்கள் என்னை மயக்க முயன்றாலும் நான் என் வழியை விடமாட்டேன். நீரை நீக்கிய பின் நுங்கின் உள்ளே உள்ளதைப் போலத் தோன்றும் பெண்களின் கண்களின் தன்மையை உணர்ந்து நான் என் நல்லொழுக்கத்திலேயே நிற்பேன்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:16.572216+00:00"
+  },
+  "transliteration": "teṇṇīrkkuvaḷai porukayal vēlpeṇṟu\nkaṇṇilpuṉ mākkaḷ kavatra viṭuvēṉō\nuṇṇīr kaḷaintakkāl ṅuṅcusūṇ ṟiṭṭaṉṉa\nkaṇṇīrmai kaṇṭoḻugu vēṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:16.572216+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்துக்கள் ஒன்றிவரும் எதுகை நயமும் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:16.572216+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:16.572216+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:16.572216+00:00"
+  }
 }

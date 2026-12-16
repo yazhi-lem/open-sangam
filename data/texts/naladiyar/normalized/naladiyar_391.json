@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "முயங்காக்காற் பாயும் பசலைமற் றூடி\nஉயங்காக்கால் உப்பின்றாம் காமம் - வயங்கோதம்\nநில்லாத் திரையலைக்கும் நீள்கழித் தண்சேர்ப்ப\nபுல்லாப் புலப்பதோர் ஆறு.",
-  "urai": null,
+  "urai": "விளங்கும் கடலானது ஓயாமல் அலைகளை வீசும் நீண்ட கழிகளையுடைய குளிர்ந்த கடற்சேர்ப்பனே! காதலியைத் தழுவாவிட்டால் உடல் பசலை நிறம் பாயும்; ஊடல் கொள்ளாவிட்டால் காமம் உப்பு இல்லாததாய் விடும்; தழுவுதலும் ஊடலும் கொள்ளுதலுமே காமத்தின் ஒரு நெறியாகும்.",
   "english": "‘The way of true love never did run smooth.' 'Lord of the cool shore of the deep bay, where the gleaming ocean's restless billows beat! 'If there be no fond embrace, a sickly hue will spread itself (over her face); and, if there be no lovers' quarrels, love will lack its zest. ‘To embrace and disagree is the one way (of love).'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "முயங்காக்காற்",
-          "root": null,
+          "root": "முயங்கு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "முயங்கு + கால்",
+          "gloss": "தழுவாவிட்டால்"
         },
         {
           "form": "பாயும்",
-          "root": null,
+          "root": "பாய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பாய்ச்சல்",
+          "gloss": "பரவும்"
         },
         {
           "form": "பசலைமற்",
-          "root": null,
+          "root": "பசலை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பசலை நிறம்",
+          "gloss": "பசலை நோயும்"
         },
         {
           "form": "றூடி",
-          "root": null,
+          "root": "ஊடு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஊடல்",
+          "gloss": "ஊடல் கொள்ளாவிட்டால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உயங்காக்கால்",
-          "root": null,
+          "root": "உயங்கு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உயங்குதல்",
+          "gloss": "துன்புறாவிடின் / ஊடாவிடின்"
         },
         {
           "form": "உப்பின்றாம்",
-          "root": null,
+          "root": "உப்பு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உப்பு + இன் + தாம்",
+          "gloss": "சுவை இல்லாததாம்"
         },
         {
           "form": "காமம்",
-          "root": null,
+          "root": "காமம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காமம்",
+          "gloss": "காதல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வயங்கோதம்",
-          "root": null,
+          "root": "வயங்கு + ஓதம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "விளங்கும் கடல்",
+          "gloss": "விளங்கும் கடல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நில்லாத்",
-          "root": null,
+          "root": "நில்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நில்லாது",
+          "gloss": "ஓயாத"
         },
         {
           "form": "திரையலைக்கும்",
-          "root": null,
+          "root": "திரை + அலை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அலை வீசும்",
+          "gloss": "அலைகளை வீசும்"
         },
         {
           "form": "நீள்கழித்",
-          "root": null,
+          "root": "நீள் + கழி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நீண்ட உப்பழி",
+          "gloss": "நீண்ட கழியையுடைய"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
+          "root": "தண் + சேர்ப்பன்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "குளிர்ந்த கடற்கரை தலைவன்",
+          "gloss": "குளிர்ந்த கடற்கரை தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "புல்லாப்",
-          "root": null,
+          "root": "புல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புல்லுதல் (தழுவுதல்)",
+          "gloss": "தழுவாத"
         },
         {
           "form": "புலப்பதோர்",
-          "root": null,
+          "root": "புல",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புலத்தல் (ஊடுதல்)",
+          "gloss": "ஊடும்"
         },
         {
           "form": "ஆறு.",
-          "root": null,
+          "root": "ஆறு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வழி",
+          "gloss": "நெறி (முறை)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பசலை",
+      "category": "பண்பாடு",
+      "description": "பிரிவுத் துயரத்தாலோ அல்லது கூடாத் தன்மையாலோ தலைவியின் உடலில் தோன்றும் ஒருவகை நிறமாற்றம்.",
+      "sourceVerse": "naladiyar_391",
+      "references": []
+    },
+    {
+      "title": "ஊடல்",
+      "category": "பண்பாடு",
+      "description": "காதலரிடையே தோன்றும் சிறு பிணக்கு; இது காதலின் சுவையை அதிகரிக்கும் என்று சங்க இலக்கியம் பேசுகிறது.",
+      "sourceVerse": "naladiyar_391",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:12.935419+00:00"
+  },
+  "yazhi_urai": "அலைகள் மோதும் குளிர்ந்த கடற்கரை தலைவனே! காதலியைத் தழுவவில்லை என்றால் மேனியில் பசலை படரும், ஊடல் கொள்ளவில்லை என்றால் காதலில் சுவை இருக்காது. தழுவிப் பிணங்குவதுதான் காதலின் சரியான வழியாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:12.935419+00:00"
+  },
+  "transliteration": "muyangāk kāṟ pāyum pasalaimat ṟūḍi\nuyangākkāl uppinṟām kāmam - vayaṅgōtam\nnillāt tiraiyalaikkum nīḷkaḻit taṇsērppa\npullāp pulappatōr āṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:12.935419+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த திருக்குறள் போன்ற வெண்பா யாப்பாகும். நான்கு அடிகளைக் கொண்ட இந்நெடிலடி வெண்பாவில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:12.935419+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:12.935419+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:12.935419+00:00"
+  }
 }

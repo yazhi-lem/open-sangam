@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உலகறியத் தீரக் கலப்பினும் நில்லா\nசிலபகலாம் சிற்றினத்தார் கேண்மை - நிலைதிரியா\nநிற்கும் பெரியோர் நெறியடைய நின்றனைத்தால்\nஒற்கமி லாளர் தொடர்பு.",
-  "urai": null,
+  "urai": "உலகம் அறியுமாறு முழுமையாகப் பழகினாலும், கீழானவர்களின் நட்பு சில நாட்களிலேயே நிலைநிற்காமல் நீங்கிவிடும். ஆனால், தம் நிலையிலிருந்து மாறாமல் உறுதியாக நிற்கும் பெரியோர்களின் நெறியைப் பொருந்துமாறு அமையும், தளர்ச்சி இல்லாத பெரியோர்களின் நட்பு.",
   "english": "The friendship of the great alone is lasting. Though mingled in a complete intimacy so that all the world knows of it, the friendship of the little will last but little time. Connection with the firm unyielding men endures till the great one's path, who never swerve, is reached.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உலகறியத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகம்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உலகம் + அறிய",
+          "gloss": "உலகம் அறியும்படி"
         },
         {
           "form": "தீரக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தீர் + அ",
+          "gloss": "முழுமையாக"
         },
         {
           "form": "கலப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கலப்பு + இனும்",
+          "gloss": "சேர்ந்து பழகினாலும்"
         },
         {
           "form": "நில்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "நில் + ஆ",
+          "gloss": "நிலைபெறாத"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சிலபகலாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிலபகல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சில + பகல் + ஆம்",
+          "gloss": "சில நாட்கள்தாம்"
         },
         {
           "form": "சிற்றினத்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிற்றினம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிற்றினம் + தார்",
+          "gloss": "கீழானவர்களின்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கேண்மை",
+          "gloss": "நட்பு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நிலைதிரியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலைதிரி",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "நிலை + திரி + ஆ",
+          "gloss": "நெறி மாறாத"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நிற்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நில் + கும்",
+          "gloss": "நிலைபெறும்"
         },
         {
           "form": "பெரியோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரியோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய + ஓர்",
+          "gloss": "பெரியோர்களின்"
         },
         {
           "form": "நெறியடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நெறி + அடைய",
+          "gloss": "வழி அடையும்படி"
         },
         {
           "form": "நின்றனைத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "அசைநிலை",
+          "etymology": "நின்று + அனைத்து + ஆல்",
+          "gloss": "நிலைபெற்றது ஆகும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஒற்கமி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒற்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒற்கம் + இல்",
+          "gloss": "தளர்ச்சி இல்லாத"
         },
         {
           "form": "லாளர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆளர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆள் + அர்",
+          "gloss": "உடையவர்களின்"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொடர்பு",
+          "gloss": "உறவு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சிற்றினத்தார் கேண்மை",
+      "category": "பண்பாடு",
+      "description": "கீழானவர்களின் நட்பு நிலையற்றது என்றும், அது உலகறியப் பழகினாலும் நீடிக்காது என்றும் இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_204",
+      "references": []
+    },
+    {
+      "title": "பெரியோர் தொடர்பு",
+      "category": "பண்பாடு",
+      "description": "தளர்ச்சி இல்லாத பெரியோர்களின் நட்பு ஒருவரை உயர்ந்த நெறியில் சேர்த்து நிலைத்து நிற்கும் என்று கூறுகிறது.",
+      "sourceVerse": "naladiyar_204",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:07.686599+00:00"
+  },
+  "yazhi_urai": "கீழானவர்களுடன் எவ்வளவுதான் நெருக்கமாகப் பழகினாலும் அந்த நட்பு நீண்ட நாள் இருக்காது. ஆனால், சோர்வு இல்லாத பெரியோர்களின் நட்பு நம்மை உயர்ந்த நிலைக்குக் கொண்டு சேர்த்து நிலைத்து நிற்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:07.686599+00:00"
+  },
+  "transliteration": "ulakaṟiyat tīrak kalappiṇum nillā\nsilapakalām ciṟṟiṉattār kēṇmai - nilaītiriyā\nniṟkum periyōr neṟiyAdaya niṉṟaṉaittal\noṟkami lALar toṟdarpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:07.686599+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. மோனை மற்றும் எதுகை நயங்கள் அடிதோறும் சீர்களைத் தொடுத்து வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:07.686599+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:07.686599+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:07.686599+00:00"
+  }
 }

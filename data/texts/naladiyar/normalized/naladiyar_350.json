@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கொய்புல் கொடுத்துக் குறைத்தென்றும் தீற்றினும்\nவையம்பூண் கல்லா சிறுகுண்டை - ஐயகேள்,\nஎய்திய செல்வத்த ராயினும் கீழ்களைச்\nசெய்தொழிலாற் காணப் படும்.",
-  "urai": null,
+  "urai": "அறுக்கப்பட்ட புல்லைத் தந்து, உடலைக் கத்தரித்து, எப்பொழுதும் மெருகூட்டித் தேய்த்தாலும், வண்டியைப் பூட்டிக் இழுக்கப் பழகாத சிறிய காளை மாடு வண்டி இழுக்காது. ஐயனே, அதைப் போலத்தான் கீழ்மக்கள் எவ்வளவுதான் பெருஞ் செல்வம் அடைந்திருந்தாலும், அவர்கள் செய்யும் செயல்களையே கொண்டு அவர்களின் கீழ்மையான தன்மை அறியப்படும்.",
   "english": "Prosperity does not elevate the base. Hear, O Sir! The little bullock-calves will not learn to bear the yoke and draw the chariot, though you give them cut grass, clip them, and constantly rub them down; so, though they have gained wealth, the base will be seen (to be so) by the deeds they do.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கொய்புல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொய் + புல்",
+          "urichol": "பெயரடை / புணர்ச்சி",
+          "etymology": "கொய்யப்பட்ட புல்",
+          "gloss": "அறுக்கப்பட்ட புல்"
         },
         {
           "form": "கொடுத்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொடு என்னும் வினைப்பகுதி",
+          "gloss": "வழங்கி"
         },
         {
           "form": "குறைத்தென்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறை + என்று + உம்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உடலைக் கத்தரித்து",
+          "gloss": "கத்தரித்துச் செய்தாலும்"
         },
         {
           "form": "தீற்றினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீற்று",
+          "urichol": "இடைச்சொல் / உவமை",
+          "etymology": "மெருகூட்டுதல் அல்லது தேய்த்தல்",
+          "gloss": "தேய்த்தாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வையம்பூண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையம் + பூண்",
+          "urichol": "பெயரடை",
+          "etymology": "வண்டியில் பூட்டுதல்",
+          "gloss": "வண்டியில் பூட்டுதல்"
         },
         {
           "form": "கல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "கற்காத",
+          "gloss": "பழகாத"
         },
         {
           "form": "சிறுகுண்டை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறு + குண்டை",
+          "urichol": "பெயர்ப்பகுதி",
+          "etymology": "சிறிய காளை அல்லது எருமை",
+          "gloss": "சிறிய காளை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஐயகேள்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐயன் + கேள்",
+          "urichol": "விளி + வினைமுற்று",
+          "etymology": "தலைவனே கேள்",
+          "gloss": "ஐயனே கேட்பாயாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "எய்திய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அடைந்த",
+          "gloss": "பெற்ற"
         },
         {
           "form": "செல்வத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வத்தை உடைய",
+          "gloss": "செல்வத்தை உடையவர்கள்"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு + இனும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும் என்னும் சொல்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "கீழ்களைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "பெயரெச்ச விகுதி / பலர்பால் ஈற்றுச் சொல் (ஐயப்பாடு)",
+          "etymology": "கீழ்மைப் பண்பு உடையவர்",
+          "gloss": "கீழйந்தவர்களை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "செய்தொழிலாற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய் + தொழில்",
+          "urichol": "கருவிப் பொருள்",
+          "etymology": "செய்யும் செயலால்",
+          "gloss": "செய்யும் தொழிலால்"
         },
         {
           "form": "காணப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "செயப்படுபொருள் / வினையெச்சம்",
+          "etymology": "அறியப்படும்",
+          "gloss": "அறிய"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பயனிலை",
+          "etymology": "செயப்பாட்டு வினை",
+          "gloss": "முடியும் / அறியப்படும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கீழ்மைப் பண்பாடு",
+      "category": "பண்பாடு",
+      "description": "பிறப்பால் அல்லாமல் ஒருவரின் செயலால் மட்டுமே அவர்களின் கீழ்மை அறியப்படும் என்ற கருத்தை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_350",
+      "references": []
+    },
+    {
+      "title": "காளைப் பயிற்சி",
+      "category": "வரலாறு",
+      "description": "பண்டைய காலத்தில் வண்டி இழுக்கக் காளை மாடுகளுக்குக் கொடுக்கப்படும் முறையான பயிற்சிகள் மற்றும் பராமரிப்பு பற்றிய குறிப்புள்ளது.",
+      "sourceVerse": "naladiyar_350",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.426690+00:00"
+  },
+  "yazhi_urai": "மாட்டுக்கு எவ்வளவுதான் நல்ல தீவனம் கொடுத்துச் சீண்டினாலும், வண்டி இழுக்காத சிறிய காளை வண்டி இழுக்கக் கற்றுக் கொள்ளாது. அதுபோலத்தான், கீழானவர்கள் எவ்வளவுதான் பணம் வைத்திருந்தாலும், அவர்கள் செய்யும் செயல்களை வச்சுத்தான் அவங்களோட உண்மையான குணம் தெரியும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.426690+00:00"
+  },
+  "transliteration": "koypul கொடுத்துக் kuṟaiththenṟum thīṟṟiṇum\nvaiyampūṇ kallā siṟukuṇṭai - aiyakēḷ,\neythiya selvath thaṟāyiṇum kīḻkaḷaiச்\nseythoḻilāṟ kāṇa padoṉ (or kaṇappadum - standard: kaṇappadum)",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.426690+00:00"
+  },
+  "poetics": "இந்நாடாடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருதல் (மோனை) மற்றும் இரண்டாம் எழுத்து ஒன்றிவருதல் (எதுகை) விதிகள் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.426690+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:46.426690+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:41.775607+00:00"
+  }
 }

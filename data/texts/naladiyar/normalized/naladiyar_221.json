@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நல்லா ரெனத்தாம் நனிவிரும்பிக் கொண்டாரை\nஅல்லா ரெனினும் அடக்கிக் கொளல்வேண்டும்.\nநெல்லுக் குமியுண்டு, நீர்க்கு நுரைஉண்டு\nபுல்லிதழ் பூவிற்கும் உண்டு.",
-  "urai": null,
+  "urai": "நல்லவர்கள் என்று தாமே விரும்பி நட்புக் கொண்டவர்கள் பிற்காலத்தில் நல்லவர் அல்லர் என்று மாறினாலும், அவர்களின் குற்றங்களைப் பொறுத்துத் தம்மோடு சேர்த்துப் பொருத்திக் கொள்ளுதல் வேண்டும். நெல்லுக்கு உமியும், நீருக்கு நுரையும், அழகில்லாத இதழ்கள் பூவுக்கும் இருப்பது இயற்கையாக அமைந்தது போலக் குறைபாடுகள் எவரிடத்தும் உண்டு. ஆதலால் நண்பர்களின் பிழைகளைப் பொறுத்துக் கொள்ள வேண்டும்.",
   "english": "Bear with infirmities. None are perfect. When those to whom with strong desire we clung as good, prove otherwise, keep the sad secret bid, - cling to them still! The growing grain has husks; the water has its foam: flowers too have scentless outer sheath of leaves.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "நல் + ஆர்",
+          "gloss": "நல்லவர்"
         },
         {
           "form": "ரெனத்தாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + தாம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "என்று தாமே"
         },
         {
           "form": "நனிவிரும்பிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நனிவிரும்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நனி (மிகுதியாக) + விரும்பு",
+          "gloss": "மிகவும் விரும்பி"
         },
         {
           "form": "கொண்டாரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கொள் + தார் + ஐ",
+          "gloss": "நட்புக் கொண்டவரை"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "அல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "அல் + ஆர்",
+          "gloss": "அல்லாதவர்"
         },
         {
           "form": "ரெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனின் + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று + ஆயினும்",
+          "gloss": "என்றாலும்"
         },
         {
           "form": "அடக்கிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அடக்கு + இ",
+          "gloss": "அடக்கிப் பொறுத்து"
         },
         {
           "form": "கொளல்வேண்டும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையெச்ச விகுதி பெற்ற தொழிற்பெயர் / விகுதிபெற்ற தொழிற்பெயர்",
+          "etymology": "கொள் (தல்) + வேண்டும்",
+          "gloss": "ஏற்றுக் கொள்ளுதல் வேண்டும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "நெல்லுக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெல் + கு",
+          "gloss": "நெல்லுக்கு"
         },
         {
           "form": "குமியுண்டு,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உமி + உண்டு",
+          "urichol": "பெயர்ச்சொல் + வினைச்சொல்",
+          "etymology": "உமி + உண்டு",
+          "gloss": "உமி உண்டு"
         },
         {
           "form": "நீர்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீர் + கு",
+          "gloss": "நீருக்கு"
         },
         {
           "form": "நுரைஉண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுரை + உண்டு",
+          "urichol": "பெயர்ச்சொல் + வினைச்சொல்",
+          "etymology": "நுரை + உண்டு",
+          "gloss": "நுரை உண்டு"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "புல்லிதழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல் + இதழ்",
+          "urichol": "பெயரடை",
+          "etymology": "புல்லிய (அழகற்ற) + இதழ்",
+          "gloss": "புல்லிய இதழ்"
         },
         {
           "form": "பூவிற்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பூ + விற்கும்",
+          "gloss": "பூவிற்கும்"
         },
         {
           "form": "உண்டு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு",
+          "urichol": "பயனிலை",
+          "etymology": "உண்டு",
+          "gloss": "உள்ளது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பில் பொறுமை",
+      "category": "பண்பாடு",
+      "description": "நண்பர்களிடம் குறைகள் கண்டாலும் அவற்றை வெளியில் கூறாமல், இயல்பான குறைபாடுகளாகக் கருதிப் பொறுத்துக் கொள்ள வேண்டும் என்ற உயரிய பண்பை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_221",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:43.196899+00:00"
+  },
+  "yazhi_urai": "நல்லவங்கன்னு நம்ம நம்பினவங்க பிறகு தப்பு செஞ்சாலும் அவங்களை விலக்காம பொறுத்துக்கணும். நெல்லுக்கு உமியும், தண்ணிக்கு நுரையும், பூவுக்குச் சதைப்பற்றும் உள்ள மாதிரி எல்லார் கிட்டேயும் குறைகள் இருக்கத்தான் செய்யும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:43.196899+00:00"
+  },
+  "transliteration": "nallā raṉathām naṉivirumpik koṇṭārai\nallā raṉiṉum aṭakkik koḷalvēṇṭum.\nnelluk kumiyuṇṭu, nīrkku nuraiuṇṭu\npullitaḻ pūviṟkum uṇṭu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:43.196899+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடலாகையால் வெண்பா யாப்பில் நான்கு அடிகளில் அமைந்துள்ளது. முதல் இரண்டு அடிகள் முதலடியின் இரண்டாம் எழுத்து இரண்டாம் அடியின் இரண்டாம் எழுத்துடன் ஒத்துப்போகும் எதுகையைக் கொண்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:43.196899+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:43.196899+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:01.996613+00:00"
+  }
 }

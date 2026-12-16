@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உறக்கும் துணையதோர் ஆலம்வித் தீண்டி\nஇறப்ப நிழற்பயந் தாஅங்கு - அறப்பயனும்\nதான்சிறி தாயினும் தக்கார்கைப் பட்டக்கால்\nவான்சிறிதாப் போர்த்து விடும்.",
-  "urai": null,
+  "urai": "கனவில் காண்பது போல மிகச்சிறியதாக இருக்கும் ஆலம் வித்து, முளைத்து வளர்ந்து பெரிய நிழலைத் தருவது போல, அறத்தின் பயனும் தான் சிறிதாக இருந்தாலும் தகுதியானோரிடம் சென்றடைந்தால் வானத்தையும் போர்த்திவிடும் அளவிற்குப் பெருகுapoptotic. தகுதி உடையவர்களிடம் செய்யப்படும் சிறிய உதவியும் மிகப்பெரிய பயனைத் தரும். இது சிறிய விதை பெரிய மரமாவது போன்ற இயற்கையான உவமையால் விளக்கப்பட்டுள்ளது.",
   "english": "A benefit conferred by the worthy on the worthy. The banyan seed, though it be minute as one might see in dreams, grows to a mighty tree of amplest shade; so gifts from a virtuous hand, received by a worthy hand, though small, will hide the diminish'd heavens.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உறக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறங்கு",
+          "urichol": "வினையாலணையும் பெயர் / பெயரெச்சம்",
+          "etymology": "உறங்குதல் என்னும் செயலிலிருந்து",
+          "gloss": "கனவில் காணும்"
         },
         {
           "form": "துணையதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "அளவுப் பொருள்",
+          "etymology": "துணை + அதோ + ஆர்",
+          "gloss": "அளவுடையதாய் உள்ள"
         },
         {
           "form": "ஆலம்வித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆல் + அம் + வித்து",
+          "gloss": "ஆலமமரத்தின் விதை"
         },
         {
           "form": "தீண்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீண்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தீண்டுதலிலிருந்து",
+          "gloss": "பொருந்தி / அடைந்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இறப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறப்பு",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மிக்க என்ற பொருளில்",
+          "gloss": "மிகவும்"
         },
         {
           "form": "நிழற்பயந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிழல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நிழல் + பயந்து",
+          "gloss": "நிழலைத் தந்து"
         },
         {
           "form": "தாஅங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாவு",
+          "urichol": "இடைச்சொல் / உவம உருபு",
+          "etymology": "அளவுபடுத்தி",
+          "gloss": "போல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அறப்பயனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறம் + பயன் + உம்",
+          "gloss": "அறத்தின் பலனும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தான்சிறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "அசைநிலை / சுட்டு",
+          "etymology": "தான் + சிறி",
+          "gloss": "தானாகச் சிறிதாய்"
         },
         {
           "form": "தாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆவது + உம்",
+          "gloss": "இருப்பினும்"
         },
         {
           "form": "தக்கார்கைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தக்கார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தக்கார் + கை + ப்",
+          "gloss": "தகுதியுடையோரின் கையில்"
         },
         {
           "form": "பட்டக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பட்டு + கால்",
+          "gloss": "சேர்ந்த இடத்து"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வான்சிறிதாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வான் + சிறிதாக + ப்",
+          "gloss": "வானத்தை விடச் சிறியதாக"
         },
         {
           "form": "போர்த்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போர்த்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "போர்த்துதலிலிருந்து",
+          "gloss": "மூடிக்கொள்ளும்"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "துணைவினை",
+          "etymology": "விடுதலிலிருந்து",
+          "gloss": "செய்துவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஆலவிதை உவமை",
+      "category": "பண்பாடு",
+      "description": "மிகச்சிறிய விதை மிகப்பெரும் மரமாக மாறுவது போல, சிறிய அறமும் மிகப்பெரிய பலனைத் தரும் என்ற தமிழர்களின் அறக்கோட்பாடு.",
+      "sourceVerse": "naladiyar_038",
+      "references": []
+    },
+    {
+      "title": "தக்கார்",
+      "category": "பண்பாடு",
+      "description": "அறத்தைப்பெறத் தகுதியுடைய சான்றோர்களைக் குறிப்பதாகும்.",
+      "sourceVerse": "naladiyar_038",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:04.923296+00:00"
+  },
+  "yazhi_urai": "ரொம்ப சின்னதா இருக்கிற ஆலமரம் விதை பெருசாகி பெரிய நிழல் தருவது போல, நாம செய்கிற சின்ன உதவி கூட நல்லவங்க கிட்ட சேர்ந்தா வானம் அளவு பெருசாகும். அதனால தகுதியானவங்களுக்கு செய்யுற உதவி எப்பவுமே சின்னதா இருக்காது, ரொம்ப பெருசா பலன் தரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:04.923296+00:00"
+  },
+  "transliteration": "uṟakkum tuṇaiyatōr ālamvit tīṇṭi\niṟappa niḻalpayan tāAṅgu - aṟappayanum\ntāṉciṟi tāyiṉum takkārkaip paṭṭakkāl\nvāṉciṟitāp pōrttu viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:04.923296+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் மரபுக்கேற்ப வெண்பா (நேரிசை வெண்பா) யாப்பில் அமைந்துள்ளது. 4 அடிகளைக் கொண்டுள்ள இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:04.923296+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:04.923296+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:04.923296+00:00"
+  }
 }

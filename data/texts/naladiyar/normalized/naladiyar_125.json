@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெரியவர் கேண்மை பிறைபோல நாளும்\nவரிசை வரிசையா நந்தும் - வரிசையால்\nவானூர் மதியம்போல் வைகலும் தேயுமே\nதானே சிறியார் தொடர்பு.",
-  "urai": null,
+  "urai": "பெரியோர்களின் நட்பு, வளரும் பிறை நிலவினைப் போல நாளுக்கு நாள் முறையாக வளர்ந்து கொண்டே செல்லும். ஆனால், சிறியோர்களின் நட்போ, வானத்தில் உள்ள முழு நிலவு நாள்தோறும் தேய்ந்து போவது போலத் தாமே குறைந்து போகும்.",
   "english": "Friendships with great and mean. Great men's intimate regard will daily grow in order due like the crescent moon. Mean men's alliance like the full moon that rides the sky daily by degrees dwindles away of itself.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெரியவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிய",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய + வர்",
+          "gloss": "பெரியோர்கள்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்பைக் குறிக்கும் சொல்",
+          "gloss": "நட்பு"
         },
         {
           "form": "பிறைபோல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறை",
+          "urichol": "உவம உருபு",
+          "etymology": "பிறை + போல",
+          "gloss": "பிறை நிலவு போல"
         },
         {
           "form": "நாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நாள் + உம்",
+          "gloss": "நாள்தோறும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வரிசை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரிசை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முறை",
+          "gloss": "முறைமை"
         },
         {
           "form": "வரிசையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரிசை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வரிசை + ஆ",
+          "gloss": "முறையாக"
         },
         {
           "form": "நந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நந்து",
+          "urichol": "வினைச்சொல்",
+          "etymology": "வளர்தல்",
+          "gloss": "வளரும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வரிசையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரிசை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வரிசை + ஆல்",
+          "gloss": "முறையோடு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வானூர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான்",
+          "urichol": "வினைத்தொகை",
+          "etymology": "வான் + ஊர்",
+          "gloss": "வானில் ஊர்ந்து செல்லும்"
         },
         {
           "form": "மதியம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதி",
+          "urichol": "உவம உருபு",
+          "etymology": "மதி + அம் + போல்",
+          "gloss": "நிலவைப் போல"
         },
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நாள் / பொழுதும்",
+          "gloss": "நாள்தோறும்"
         },
         {
           "form": "தேயுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேய்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "தேய் + உம் + ஏ",
+          "gloss": "தேய்ந்து போகும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தானே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "அசைச்சொல்",
+          "etymology": "தான் + ஏ",
+          "gloss": "தானாகவே"
         },
         {
           "form": "சிறியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறிய",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறிய + ஆர்",
+          "gloss": "குணத்தால் சிறியவர்கள்"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொடர் + பு",
+          "gloss": "நட்புமுறை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கேண்மை",
+      "category": "பண்பாடு",
+      "description": "தமிழில் கேண்மை என்பது நட்பு அல்லது உறவைக் குறிக்கும் மிக முக்கியமான சொல்லாகும்.",
+      "sourceVerse": "naladiyar_125",
+      "references": []
+    },
+    {
+      "title": "மதி",
+      "category": "பண்பாடு",
+      "description": "மதி என்பது நிலவைக் குறிக்கும் சங்க இலக்கியச் சொல்லாகும்; இது வானில் ஊர்ந்து செல்லும் தன்மையது.",
+      "sourceVerse": "naladiyar_125",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:34.625131+00:00"
+  },
+  "yazhi_urai": "நல்ல பெரியவங்களுடைய நட்பு பிறை நிலவு மாதிரி நாளுக்கு நாள் வளரும். ஆனா, கெட்ட சிறியவங்களுடைய நட்பு வானத்துல உள்ள நிலவு தேயுற மாதிரி தானாவே குறைஞ்சு போயிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:34.625131+00:00"
+  },
+  "transliteration": "periyavar kēṇmai piṟaipōla nāḷum\nvarisai varisayā nan'dum - varisaiyal\nvānūr matiyampōl vaigalum tēyumē\ntāṉē siṟiyār todarpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:34.625131+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும், முதல் எழுத்து ஒன்றிவரும் மோனையும் பாடலில் அழகு சேர்க்கின்றன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:34.625131+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:34.625131+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:34.625131+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கற்றனவும் கண்ணகன்ற சாயலும் இற்பிறப்பும்\nபக்கத்தார் பாராட்டப் பாடெய்தும் தானுரைப்பின்\nமைத்துனர் பல்கி மருந்தின் தணியாத\nபித்தனென் றெள்ளப் படும்.",
-  "urai": null,
+  "urai": "ஒருவன் தான் கற்ற கல்வியும், அறிவு அகன்ற பெருமையும், நல்ல குடிபிறப்பும் தாமே பேசாமல் பக்கத்தில் உள்ளவர்கள் பாராட்டினால் பெருமை உண்டாகும். அதனைத் தானே தனக்குச் புகழ்ந்து கூறிக் கொண்டால், சுற்றத்தார் பல்கிப் பெருகி, எந்த மருந்தினாலும் தீராத பித்தன் என்று இகழ்ந்துரைக்கப்படுவான். தன் பெருமையைத் தானே பேசுவது பேதைமை என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Self-laudation. The learning a man has acquired, his world - renowned excellence, and his nobility of birth, will gain for him respect when the bystanders celebrate them; but if he himself proclaim them, the young kinsmen crowding around will deride him as one afflicted with a mania not to be mitigated by any medicine.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கற்றனவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கற்று + அன + உம்",
+          "gloss": "தான் கற்ற கல்வியும்"
         },
         {
           "form": "கண்ணகன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் அகல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கண் (இடம்/அறிவு) + அகன்ற (பரந்த)",
+          "gloss": "அறிவு அகன்ற"
         },
         {
           "form": "சாயலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாயல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சாய்தல் என்ற வேரிலிருந்து உருவானது",
+          "gloss": "பெருமையும்/அமைதியும்"
         },
         {
           "form": "இற்பிறப்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் பிறப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல் (வீடு/குடி) + பிறப்பு",
+          "gloss": "நல்ல குடிபிறப்பும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பக்கத்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பக்கம் + த்தார் (விகுதி)",
+          "gloss": "பக்கத்து அருகில் உள்ளவர்கள்"
         },
         {
           "form": "பாராட்டப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாராட்டு",
+          "urichol": "செயப்படு பொருள் / வினையெச்சம்",
+          "etymology": "பாராட்டுதல் என்பதன் திரிபு",
+          "gloss": "மற்றவர்கள் பாராட்டும்படி"
         },
         {
           "form": "பாடெய்தும்",
-          "root": null,
-          "urichol": null,
+          "root": "பாடு எய்து",
+          "urichol": "வினைமுற்று",
           "etymology": null,
-          "gloss": null
+          "gloss": "பெருமை அடையும்"
         },
         {
           "form": "தானுரைப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் உரை",
+          "urichol": "நிபந்தனை வினையெச்சம்",
+          "etymology": "தான் + உரைப்பின்",
+          "gloss": "தானாகவே கூறினால்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "மைத்துனர்",
-          "root": null,
-          "urichol": null,
+          "root": "மைத்துனன்",
+          "urichol": "பெயர்ச்சொல்",
           "etymology": null,
-          "gloss": null
+          "gloss": "சுற்றத்தார்/உறவினர்"
         },
         {
           "form": "பல்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பல்குதல் (பெருகுதல்)",
+          "gloss": "பெருகி"
         },
         {
           "form": "மருந்தின்",
-          "root": null,
-          "urichol": null,
+          "root": "மருந்து",
+          "urichol": "பெயர்ச்சொல் (ஐந்தாம் வேற்றுமை)",
           "etymology": null,
-          "gloss": null
+          "gloss": "மருந்தினாலும்"
         },
         {
           "form": "தணியாத",
-          "root": null,
-          "urichol": null,
+          "root": "தணி",
+          "urichol": "ஈறுகட்ட எதிர்மறை பெயரெச்சம்",
           "etymology": null,
-          "gloss": null
+          "gloss": "குணமாகாத"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "பித்தனென்",
-          "root": null,
-          "urichol": null,
+          "root": "பித்தன்",
+          "urichol": "பெயர்ச்சொல்",
           "etymology": null,
-          "gloss": null
+          "gloss": "மனநலம் குன்றியவன் என்று"
         },
         {
           "form": "றெள்ளப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எள்ளு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எள்ளுதல் (இகழ்தல்)",
+          "gloss": "இகழ்ந்து பேச"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
+          "root": "படு",
+          "urichol": "வினைமுற்று",
           "etymology": null,
-          "gloss": null
+          "gloss": "செய்யப்படுவான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தற்புகழ்ச்சி இகழ்ச்சி",
+      "category": "பண்பாடு",
+      "description": "தனது கல்வி, குடிப்பிறப்பு போன்ற பெருமைகளைத் தானே பேசிக் கொள்வது தமிழ்ச் சமூகத்தில் பழிக்கத்தக்க செயலாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_340",
+      "references": []
+    },
+    {
+      "title": "பித்தன்",
+      "category": "சொல்",
+      "description": "மருந்தினாலும் தணியாத மனநோய் கொண்டவனைப் பித்தன் என்று சங்க இலக்கியங்கள் குறிப்பிடுகின்றன.",
+      "sourceVerse": "naladiyar_340",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:25.723069+00:00"
+  },
+  "yazhi_urai": "நம்மோட படிப்பையும் பெருமையையும் மத்தவங்க பாராட்டினா நல்லாருக்கும். ஆனா, நாமே நம்மளப் பத்திப் பெருமையா பேசிக்கிட்டா, ஊருக்காரங்க நம்மள பைத்தியக்காரன்ன்னு சொல்லி கேலி பண்ணுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:25.723069+00:00"
+  },
+  "transliteration": "katṟanavum kaṇṇakaṇṟa cāyalum iṟpiṟappup\npaṅkattār pārāṭṭap pāṭeydum tānuraippin\nmaittunar palki maruntin taṇiyāta\npittaneṉ ṟeḷḷap paṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:25.723069+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். பாடலில் அடிதோறும் சீர்கள் வெண்பா விதிகளுக்கு ஏற்பப் பொருந்தியுள்ளன; மோனை மற்றும் எதுகை நயங்கள் சிறப்பாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:25.723069+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:25.723069+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:25.723069+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அரக்காம்பல் நாறும்வாய் அம்மருங்கிற் கன்னோ\nபரற்கானம் ஆற்றின கொல்லோ - அரக்கார்ந்த\nபஞ்சிகொண் டுட்டினும் பையெனப் பையெனவென்று\nஅஞ்சிப்பின் வாங்கும் அடி.",
-  "urai": null,
+  "urai": "செவ்வம்பல் மலரின் மணம் வீசும் வாயினையும் அழகிய இடையினையுமுடைய என் மகள், பருங்கற்கள் நிறைந்த பாலை வழியைக் கடக்க இயலுமா? செம்பஞ்சுக் குழம்பினைப் பஞ்சில் நனைத்து அவள் காலில் பூசும் பொழுதே 'மெதுவாக, மெதுவாக' என்று அஞ்சிப் பின்வாங்கும் தன் மெல்லிய அடிகளை உடையவளாயிற்றே! அவள் அத்தகைய கடினமான வழியை எவ்வாறு தாங்குவாள்?",
   "english": "The mother bewails the hardships of the rough desert path over which her tender daughter will follow her beloved. 'When I applied the (softest) cotton soaked in the red dye to the foot of her whose waist is lovely, and whose mouth breathes the fragrance of the red water-lily, did she not cry \"gently, gently,\" and shrinking draw it back? And oh! has it endured the stony, desert path? '",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அரக்காம்பல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரக்கு + ஆம்பல்",
+          "urichol": "பெயரடை / இருபெயரொட்டுப் பண்புத்தொகை",
+          "etymology": "அரக்கு நிறமுடைய ஆம்பல் மலர்",
+          "gloss": "செவ்வம்பல் மலர்"
         },
         {
           "form": "நாறும்வாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாறு + வாய்",
+          "urichol": "வினைத்தொகை",
+          "etymology": "மணம் வீசும் வாய்",
+          "gloss": "மணம் வீசும் வாயினை உடையவள்"
         },
         {
           "form": "அம்மருங்கிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம் + மருங்கு",
+          "urichol": "பெயரடை",
+          "etymology": "அழகிய பகுதி",
+          "gloss": "அழகிய இடையினை உடைய"
         },
         {
           "form": "கன்னோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கள் + நோ",
+          "urichol": "பெயர்ச்சொல் + ஐய வினா",
+          "etymology": "பெண் + ஓ (வினா)",
+          "gloss": "பெண்ணோ / மகளோ"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பரற்கானம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பறல் + கானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பரற்கற்கள் நிறைந்த காடு",
+          "gloss": "கற்கள் நிறைந்த பாலைவனம்"
         },
         {
           "form": "ஆற்றின",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "வினையெச்சம் / வினைமுற்று",
+          "etymology": "தாங்குதல், பொறுத்தல்",
+          "gloss": "தாங்கினாளோ"
         },
         {
           "form": "கொல்லோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல் + ஓ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஐயப் பொருள் தரும் இடைச்சொற்கள்",
+          "gloss": "ஐயம் குறிக்கும் சொல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அரக்கார்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரக்கு + ஆர் + த",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அரக்கு நிறம் பொருந்திய",
+          "gloss": "செம்பஞ்சுக் குழம்பு ஊட்டிய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பஞ்சிகொண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பஞ்சி + கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பஞ்சினை ஏந்தி",
+          "gloss": "பஞ்சினைக் கொண்டு"
         },
         {
           "form": "டுட்டினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடு + இனும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பூசினாலும்",
+          "gloss": "பூசினாலும்"
         },
         {
           "form": "பையெனப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பையென",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மெதுவாக",
+          "gloss": "மெதுவாக"
         },
         {
           "form": "பையெனவென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பையென + என்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மெதுவாக என்று சொல்லி",
+          "gloss": "மெதுவாகச் செய் என்று"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அஞ்சிப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு + பின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பயந்து பின் வாங்குதல்",
+          "gloss": "பயந்து பின்னிழுத்து"
         },
         {
           "form": "வாங்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாங்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "எடுத்துக்கொள்ளும்",
+          "gloss": "விலக்கிக் கொள்ளும்"
         },
         {
           "form": "அடி.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாதம்",
+          "gloss": "திருவடி / கால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "செம்பஞ்சுக்குழம்பு",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் பெண்கள் தங்கள் கால்களில் செம்பஞ்சுக்குழம்பு (அரக்கு) பூசிக் கொள்ளும் வழக்கம் சங்கக் காலம் தொட்டே இருந்து வந்துள்ளது.",
+      "sourceVerse": "naladiyar_396",
+      "references": []
+    },
+    {
+      "title": "மெல்லியல்பு",
+      "category": "பண்பாடு",
+      "description": "தலைமகள் தன் காதலனுடன் உடன்போக்கு சென்றபோது, அவளது தாயார் அவளது மென்மையை நினைத்து வருந்தும் தாயுள்ளம் இதில் சித்திரிக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_396",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:22.293967+00:00"
+  },
+  "yazhi_urai": "செவ்வம்பல் பூ போல வாய் மணக்குற, அழகிய இடையை உடைய என் பொண்ணு, கல்லும் முள்ளும் உள்ள காட்டு வழியில எப்படி நடந்து போவா? பஞ்சால செம்பஞ்சுக் குழம்பு பூசும்போதே 'மெதுவா மெதுவா'ன்னு பயந்து விலகுற மென்மையான கால்களை உடையவளாச்சே அவ!",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:22.293967+00:00"
+  },
+  "transliteration": "araṟkāmbal nāṟumvāy ammaruṅgiṟ kannō\nparṟaṟkāṇam āṟṟina kollō - araṟkārntha\npañjikoṇ ṭuṭṭinum paiyenap paiyenaveṉṟu\nañjippiṉ vāṅgum aḍi.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:22.293967+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் வெண்பாவிற்கான விதிகளுக்கு ஏற்ப அழகாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:22.293967+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:22.293967+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:22.293967+00:00"
+  }
 }

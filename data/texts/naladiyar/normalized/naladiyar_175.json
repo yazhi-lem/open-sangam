@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஊரங் கணநீர் உரவுநீர் சேர்ந்தக்கால்\nபேரும் பிறிதாகித் தீர்த்தமாம் - ஓருங்\nகுலமாட்சி இல்லாரும் குன்றுபோல் நிற்பர்\nநலமாட்சி நல்லாரைச் சார்ந்து.",
-  "urai": null,
+  "urai": "ஊரின் சிறிய வடிகால் நீர் பெரிய கடலில் சேர்ந்தால் அதன் பெயர் மாறிப் புனித நீராக (தீர்த்தமாக) மாறுகிறது. அதைப் போல, நல்ல பண்புகளில் சிறந்த நல்லவர்களின் நட்பைப் பெற்றால், உயர்ந்த குடும்பப் பெருமை இல்லாதவர்களும் மலை போன்ற உயர்ந்த நிலையை அடைவர். தீய சேர்க்கையைத் தவிர்த்து நல்லோரைச் சேர்வதன் மூலம் எவரும் உயர்வு பெறலாம் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The water from the sewer becomes a sacred stream. When water from the town-sewers has joined the great river its very name is changed, and it becomes a 'sacred stream’. Ponder well! Even those who have no greatness of clan, if they ally themselves with good men of goodly fame, shall stand firm as a hill.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஊரங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊர் + அங் (சாரியை அல்லது பகுதி விகாரம்)",
+          "gloss": "ஊரின்"
         },
         {
           "form": "கணநீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கணம் + நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூட்டமான அல்லது சிறுநீர்க் கால்வாய் நீர்",
+          "gloss": "வடிகால் நீர் / சாக்கடை நீர்"
         },
         {
           "form": "உரவுநீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரவு + நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய அல்லது வலிமையான நீர் (கடல்/நதி)",
+          "gloss": "பெரிய நீர் (கடல்/நதி)"
         },
         {
           "form": "சேர்ந்தக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சேர்ந்த + கால் (காலம் காட்டும் இடைநிலை)",
+          "gloss": "சேர்ந்த இடத்து / கலந்தால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பேரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெயர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெயர் + உம்",
+          "gloss": "பெயரும்"
         },
         {
           "form": "பிறிதாகித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறிது",
+          "urichol": "இடைச்சொல் / குறிப்புச் சொல்",
+          "etymology": "பிறிது + ஆகி",
+          "gloss": "வேறಾಗಿ மாறி"
         },
         {
           "form": "தீர்த்தமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீர்த்தம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீர்த்தம் + ஆம்",
+          "gloss": "புனித நீராகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஓருங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சிந்தித்துப் பார் என்னும் பொருளில் வரும் குறிப்பு",
+          "gloss": "சிந்தித்துப் பார்த்தால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "குலமாட்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குலம் + மாட்சி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயர்ந்த குடும்பப் பெருமை",
+          "gloss": "குடும்பப் பெருமை"
         },
         {
           "form": "இல்லாரும்",
-          "root": null,
+          "root": "இல்லாதவர் + உம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இல்லாமை என்னும் பண்பைக் குறிக்கும் சொல்",
+          "gloss": "இல்லாதவர்களும்"
         },
         {
           "form": "குன்றுபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குன்று + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "மலை போன்றது",
+          "gloss": "மலை போல"
         },
         {
           "form": "நிற்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நில் + பர் (பலர்பால் வினைமுற்று)",
+          "gloss": "நிலைபெறுவார்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நலமாட்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நலம் + மாட்சி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நண்பண்புகளின் சிறப்பு",
+          "gloss": "பண்பாட்டுச் சிறப்பு"
         },
         {
           "form": "நல்லாரைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்லார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல்லவர் + ஐ + ச்",
+          "gloss": "நல்லவர்களை"
         },
         {
           "form": "சார்ந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சார்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சார்ந்து நிற்றல்",
+          "gloss": "சார்ந்து (நட்பு கொண்டு)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தீர்த்தம்",
+      "category": "பண்பாடு",
+      "description": "தூய்மையான அல்லது புனிதமான நீரைக் குறிக்கும் சொல். சிறுநீரும் பெருநீரும் கலப்பதனால் ஏற்படும் மாறுதலைக் குறிக்கப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_175",
+      "references": []
+    },
+    {
+      "title": "குலமாட்சி",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடும்பப் பாரம்பரியத்தையும் நற்பண்புகளையும் குறிக்கும் மரபுச்சொல்.",
+      "sourceVerse": "naladiyar_175",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.858252+00:00"
+  },
+  "yazhi_urai": "சாக்கடைத் தண்ணீர் கூட கடல்ல சேர்ந்தா புனிதமான தீர்த்தமா மாறிடும். அதுபோலவே, நல்ல குடிப்பிறப்பு இல்லாதவங்களும் கூட நல்லவங்களோட நட்பு வச்சுக்கிட்டா மலையைப் போல உயர்ந்து நிப்பாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.858252+00:00"
+  },
+  "transliteration": "ūraṅ kaṇanīr uravunīr cērntakkāl\npērum piṟitāgit tīrtthamām - ōruṅ\nkulamāṭci illārum kunṟupōl niṟpar\nnalamāṭci nallāraic cārntu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.858252+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றி வருவது மோனை (ஊரங் - ஓருங், குலமாட்சி - நலமாட்சி) மற்றும் இரண்டாம் எழுத்து ஒன்றி வருவது எதுகை (ஊரங் - ஓருங், குலமாட்சி - நலமாட்சி) ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.858252+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:08.858252+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:48.551271+00:00"
+  }
 }

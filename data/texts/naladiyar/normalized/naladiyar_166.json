@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நளிகடல் தண்சேர்ப்ப. நாணிழல் போல\nவிளியும் சிறியவர் கேண்மை - விளிவின்றி\nஅல்கு நிழற்போல் அகன்றகன் றோடுமே\nதொல்புக ழாளர் தொடர்பு.",
-  "urai": null,
+  "urai": "குளிர்ந்த கடற்சேர்ப்பனே! சிறியவர்களின் நட்பு, காலை நேரத்து நிழலைப் போலத் தோன்றி உடшே அழிந்துவிடும். ஆனால், தொன்மையான புகழைக் கொண்ட பெரியவர்களின் நட்போ, குறைவின்றி வளர்ந்து, மாலை நேரத்து நிழலைப் போல நாளுக்கு நாள் அகன்று நீண்டு கொண்டே செல்லும்.",
   "english": "Morning and evening shadows. Lord of the great sea’scool margin !—Friendships formed with mean men dwindling die like shadows of the morn; friendship of men of old renown as shadows of the after-day will lengthen out and grow.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நளிகடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நளி + கடல்",
+          "urichol": "பெயரடை / பண்புத்தொகை",
+          "etymology": "நளி என்றால் பெரிய அல்லது செறிந்த என்று பொருள்",
+          "gloss": "பெரிய கடல்"
         },
         {
           "form": "தண்சேர்ப்ப.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + சேர்ப்பு",
+          "urichol": "விளி, பெயர்",
+          "etymology": "தண்மை (குளிர்மை) பொருந்திய சேர்ப்பன் (கடற்கரைத் தலைவன்)",
+          "gloss": "குளிர்ந்த கடற்கரைக்கு உரியவனே"
         },
         {
           "form": "நாணிழல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள் + நிழல்",
+          "urichol": "பெயர்",
+          "etymology": "காலை நேரத்து நிழல்",
+          "gloss": "காலை நிழல்"
         },
         {
           "form": "போல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "ஒப்பிட்டுக் காட்டும் சொல்",
+          "gloss": "போல"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "விளியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளி",
+          "urichol": "வினையெச்சம் / பெயரெச்சம்",
+          "etymology": "அழியும் தன்மை",
+          "gloss": "அழியும்"
         },
         {
           "form": "சிறியவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை",
+          "urichol": "பெயர்",
+          "etymology": "பண்பில் சிறியவர்கள்",
+          "gloss": "குணத்தால் சிறியவர்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்",
+          "etymology": "நட்பைக் குறிக்கும் சொல்",
+          "gloss": "நட்பு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விளிவின்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளிவு + இன்றி",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "அழிவு இல்லாமல்",
+          "gloss": "குறைவின்றி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அல்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்கு",
+          "urichol": "பெயர் / வினை",
+          "etymology": "மாலை நேரத்தைக் குறிக்கும் சொல்",
+          "gloss": "மாலை நேரம்"
         },
         {
           "form": "நிழற்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிழல் + போல்",
+          "urichol": "பெயர்",
+          "etymology": "நிழலைப் போன்றது",
+          "gloss": "நிழலைப் போல"
         },
         {
           "form": "அகன்றகன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அகல்தல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீண்டு செல்வது (அகன்று அகன்று)",
+          "gloss": "நீண்டு நீண்டு"
         },
         {
           "form": "றோடுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓடு + ஏ",
+          "urichol": "வினைமுற்று + அசைச்சொல்",
+          "etymology": "செல்லும் / நீளும்",
+          "gloss": "நீண்டு செல்லும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தொல்புக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொன்மை + புகழாளர்",
+          "urichol": "பெயரடை",
+          "etymology": "பழமையான புகழ்",
+          "gloss": "பழமையான புகழை உடைய"
         },
         {
           "form": "ழாளர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகழாளர்",
+          "urichol": "பெயர்",
+          "etymology": "புகழ் உடையவர்",
+          "gloss": "பெரியவர்கள்"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்",
+          "etymology": "உறவு அல்லது நட்பு",
+          "gloss": "நட்புத் தொடர்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நிழல் உவமை",
+      "category": "பண்பாடு",
+      "description": "காலை நிழல் சுருங்கி மறைவது போலச் சிறியவர் நட்பு விரைவில் அழியும் என்றும், மாலை நிழல் நீண்டு வளர்வது போலப் பெரியவர் நட்பு நாளுக்கு நாள் வளரும் என்றும் உவமைப்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_166",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.080339+00:00"
+  },
+  "yazhi_urai": "கடற்கரைத் தலைவனே, சிறியவர்களோட வச்சுக்கிற நட்பு காலை வெயில் நிழல் மாதிரி சீக்கிரமே அழிஞ்சுடும். ஆனா, பெரியவங்க வச்சுக்கிற நட்போ மாலை நிழல் மாதிரி நாளுக்கு நாள் பெருசா வளர்ந்துகிட்டே போகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.080339+00:00"
+  },
+  "transliteration": "naḷikaṭal taṇsērppa. nāṇiḻal pōla\nviḷiyum siṟiyavar kēṇmai - viḷiviṉṟi\nalku niḻarpōl akaṉṟakaṉ ṟōṭumē\ntolpuka ḻāḷar toṭarpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.080339+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்டுள்ள இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.080339+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.080339+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.080339+00:00"
+  }
 }

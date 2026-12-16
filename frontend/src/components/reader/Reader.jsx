@@ -411,7 +411,10 @@ export default function Reader({ poem, sectionId }) {
 
               {show.transliteration && (
                 <Card variant="default" className="space-y-2 p-4 sm:p-6">
-                  <p className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('ஒலிபெயர்ப்பு', 'Transliteration')}</p>
+                  <div className="flex items-center justify-between border-b border-line pb-2">
+                    <span className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('ஒலிபெயர்ப்பு', 'Transliteration')}</span>
+                    <DraftBadge verse={sec} field="transliteration" />
+                  </div>
                   {sec.transliteration ? (
                     <p className="whitespace-pre-wrap text-base leading-relaxed text-primary">{sec.transliteration}</p>
                   ) : (
@@ -476,7 +479,10 @@ export default function Reader({ poem, sectionId }) {
 
               {show.notes && (
                 <Card variant="default" className="space-y-2 p-4 sm:p-6">
-                  <p className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('குறிப்புகள்', 'Notes')}</p>
+                  <div className="flex items-center justify-between border-b border-line pb-2">
+                    <span className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('குறிப்புகள்', 'Notes')}</span>
+                    <DraftBadge verse={sec} field="notes" />
+                  </div>
                   {sec.culturalNotes?.length ? (
                     <ul className="list-disc space-y-1.5 pl-5 text-sm text-primary">
                       {sec.culturalNotes.map((note, index) => (
@@ -491,7 +497,10 @@ export default function Reader({ poem, sectionId }) {
 
               {show.poetics && (
                 <Card variant="default" className="space-y-2 p-4 sm:p-6">
-                  <p className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('யாப்பியல்', 'Poetics')}</p>
+                  <div className="flex items-center justify-between border-b border-line pb-2">
+                    <span className={`text-xs font-semibold text-accent ${language === 'ta' ? 'tamil' : ''}`}>{L('யாப்பியல்', 'Poetics')}</span>
+                    <DraftBadge verse={sec} field="poetics" />
+                  </div>
                   {sec.poetics ? (
                     <p className="text-sm leading-relaxed text-primary">{sec.poetics}</p>
                   ) : contextTinai?.poetry ? (

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கொலைஞர் உலையேற்றித் தீமடுப்ப ஆமை\nநிலையறியா தந்நீர்ப் படிந்தாடி யற்றே\nகொலைவல் பெருங்கூற்றம் கோள்பார்ப்ப ஈண்டை\nவலையகத்துச் செம்மாப்பார் மாண்பு.",
-  "urai": null,
+  "urai": "கொலை செய்பவர்கள் அடுப்பில் உலை நீரை ஏற்றித் தீ மூட்டி எரிக்கும்போது, தன் நிலை அறியாமல் ஆமை அந்த நீரில் இறங்கி விளையாடுவது போன்றது இது. கொல்லும் வல்லமை உடைய பெரிய இயமன் உயிரைக் கொள்ளும் காலத்தை எதிர்நோக்கிக் காத்திருக்க, இவ்வுலகில் வாழ்நாட் கூற்றாகிய வலையகத்தில் சிக்கித் தம்மைக் குறித்துப் பெருமிதம் கொள்பவர்களின் மாண்பாகும். இப்பாடல் மனிதர்களின் அறியாமையையும் வாழ்வின் நிலையாமையையும் ஆமையின் உவமை மூலம் விளக்குகிறது.",
   "english": "Men disport themselves in the very meshes of death's net. While the turtle's murderers have put it into the pot, and kindled fire beneath, it sports unconscious of its fate: such is their worth who joy entangled in life's not, while death, the mighty murderer, waits to seize them.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கொலைஞர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொலை",
+          "urichol": "பெயரெச்ச விகுதி பெற்ற சொல்",
+          "etymology": "கொல் + அஞர்",
+          "gloss": "கொலை செய்வோர்"
         },
         {
           "form": "உலையேற்றித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உலை + ஏற்றி",
+          "gloss": "உலையை அடுப்பில் ஏற்றி"
         },
         {
           "form": "தீமடுப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தீ + மடுப்ப",
+          "gloss": "தீ மூட்டி எரிக்க"
         },
         {
           "form": "ஆமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மரபுச் சொல்",
+          "gloss": "ஆமை விலங்கு"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "நிலையறியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலை",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "நிலை + அறியா",
+          "gloss": "தன் நிலை அறியாத"
         },
         {
           "form": "தந்நீர்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்ணீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம் + நீர் (தன் நீர்)",
+          "gloss": "சுடுநீரில் (அடுப்பிலிருக்கும் நீரில்)"
         },
         {
           "form": "படிந்தாடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "படிந்து + ஆடி",
+          "gloss": "மூழ்கி விளையாடி"
         },
         {
           "form": "யற்றே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அத்து",
+          "urichol": "உவம உருபு",
+          "etymology": "அய்த்து + ஏ",
+          "gloss": "அத்தகையது ஆகும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "கொலைவல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொலை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "கொலை + வல்",
+          "gloss": "கொல்லும் வல்லமை உடைய"
         },
         {
           "form": "பெருங்கூற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை + கூற்றம்",
+          "gloss": "பெரிய எமன்"
         },
         {
           "form": "கோள்பார்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கோள் + பார்ப்ப",
+          "gloss": "உயிரைக் கொள்ளும் நேரத்தை எதிர்நோக்க"
         },
         {
           "form": "ஈண்டை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈண்டு",
+          "urichol": "இடைச்சொல் / இடப்பெயர்",
+          "etymology": "ஈண்டு + ஐ",
+          "gloss": "இவ்விடத்தில்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "வலையகத்துச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வலை",
+          "urichol": "ஏழாம் வேற்றுமை உருபு ஏற்ற சொல்",
+          "etymology": "வலை + அகத்து",
+          "gloss": "உலகம் என்னும் வலையகத்தில்"
         },
         {
           "form": "செம்மாப்பார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செம்மா",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "செம்மாப்பு + ஆர்",
+          "gloss": "பெருமிதம் கொள்பவர்கள்"
         },
         {
           "form": "மாண்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாண்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாள் + பு (ஐயப்பாடு)",
+          "gloss": "பெருமை அல்லது தன்மை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூற்றம்",
+      "category": "பண்பாடு",
+      "description": "உயிரைக் கவரும் இயமனை (எமனை) குறிக்கும் சங்க இலக்கியச் சொல்.",
+      "sourceVerse": "naladiyar_331",
+      "references": []
+    },
+    {
+      "title": "ஆமை உவமை",
+      "category": "சொல்",
+      "description": "தன் நிலை அறியாமல் ஆபத்தில் மாட்டிக்கொள்ளும் அறியாமைக்கு ஆமை உவமையாக ஆளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_331",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:10.926023+00:00"
+  },
+  "yazhi_urai": "அடுப்பில் உலை வைத்துத் தீ மூட்டியதும், தனக்கு வரவிருக்கும் ஆபத்தை அறியாமல் ஆமை அந்தத் தண்ணீரில் இறங்கி விளையாடும். அதுபோல, கொல்லும் இயமன் எப்போது உயிர் எடுப்பான் என்று தெரியாமல், இந்த உலக வலையில் சிக்கித் தங்களை நினைத்துத் தாமே பெருமைப்படுபவர்களின் வாழ்வு அத்தகையது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:10.926023+00:00"
+  },
+  "transliteration": "kolaiñar ulaiyēṟṟit tīmaṭuppa āmai\nnilaiyaṟiyā tannīr paṭinṭāṭi yaṟṟē\nkolaival peruṅ kūṟṟam kōḻpārppa īṇṭai\nvalaiyakattuc cemmāppār māṇpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:10.926023+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:10.926023+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:10.926023+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:10.926023+00:00"
+  }
 }

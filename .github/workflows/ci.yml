@@ -80,6 +80,10 @@ jobs:
         working-directory: backend/python
         run: python -m normalizer.validate_corpus
 
+      - name: Validate v3 content model (full corpus)
+        working-directory: backend/python
+        run: python -W ignore -m normalizer.model_v3 --check
+
       - name: Run backend tests
         working-directory: backend/python
         run: python -m pytest tests -q

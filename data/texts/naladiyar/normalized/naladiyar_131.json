@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "குஞ்சி யழகும் கொடுந்தானைக் கோட்டழகும்\nமஞ்சள் அழகும் அழகல்ல - நெஞ்சத்து\nநல்லம்யாம் என்னும் நடுவு நிலைமையால்\nகல்வி அழகே அழகு.",
-  "urai": null,
+  "urai": "முடிச்சுப் போட்ட கூந்தலின் அழகும், வளைந்த ஆடையின் ஓரங்களின் அழகும், மஞ்சளைப் பூசிக் கொள்வதால் உண்டாகும் அழகும் உண்மையான அழகு அல்ல. நெஞ்சில் நாம் நல்லவர்கள் என்று எண்ணுகின்ற நடுவுநிலைமைத் தன்மையை உண்டாக்குகின்ற கல்வியின் அழகே உண்மையான அழகாகும். புறத்தோற்றத்துக்கான அழகுகள் நிலைநிற்காதவை, கல்வியே ஒருவனுக்குச் சிறந்த அழகைத் தரும்.",
   "english": "Learning, the only beauty. Beauty of locks, beauty of circling garments' folds, beauty of saffron tint: these are not beauty true. Integrity of soul that brings the conscience peace is learning's gift: that only is beauty true!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "குஞ்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குஞ்சி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தலைமயிர் முடிச்சு",
+          "gloss": "தலைமுடி"
         },
         {
           "form": "யழகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழகு",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "அழகு என்னும் சொல்லின் முன் 'ய'க உடம்படுமெய் பெற்றது",
+          "gloss": "அழகும்"
         },
         {
           "form": "கொடுந்தானைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடுமை + தாடை/தானை",
+          "urichol": "பெயரடை",
+          "etymology": "வளைந்த ஆடையின் ஓரம்",
+          "gloss": "வளைந்த ஆடையின் ஓரம்"
         },
         {
           "form": "கோட்டழகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோடு + அழகு",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "ஓரத்தின் அழகு",
+          "gloss": "ஓரத்தின் அழகும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மஞ்சள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மஞ்சள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மஞ்சள் கிழங்குப் பொடி",
+          "gloss": "மஞ்சள்"
         },
         {
           "form": "அழகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழகு",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "அழகு என்னும் சொல்",
+          "gloss": "அழகும்"
         },
         {
           "form": "அழகல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழகு + அல்ல",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "அழகு அன்று",
+          "gloss": "அழகு அல்ல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நெஞ்சத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சம்",
+          "urichol": "பெயர்ச்சொல் (ஏழாம் வேற்றுமை உருபு)",
+          "etymology": "நெஞ்சில்",
+          "gloss": "நெஞ்சில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நல்லம்யாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நலம் / நல் + யாம்",
+          "urichol": "כינוי גוף / தன்மையது பன்மை வினைமுற்று",
+          "etymology": "யாம் நல்லோம்",
+          "gloss": "நாம் நல்லவர்கள்"
         },
         {
           "form": "என்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்கின்ற",
+          "gloss": "என்கின்ற"
         },
         {
           "form": "நடுவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நடுவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நடுநிலை",
+          "gloss": "நடுவு"
         },
         {
           "form": "நிலைமையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலைமை",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை உருபு)",
+          "etymology": "தன்மையால்",
+          "gloss": "நிலைமையால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கல்வி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்வி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கற்கும் கலை",
+          "gloss": "கல்வி"
         },
         {
           "form": "அழகே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழகு",
+          "urichol": "பெயர்ச்சொல் + ஏகாரம்",
+          "etymology": "அழகு என்னும் ஏவற் சிறப்பு",
+          "gloss": "அழகே"
         },
         {
           "form": "அழகு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அழகு",
+          "gloss": "அழகு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கல்வியின் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "புற அழகு நிலையற்றது என்றும், கல்வி தரும் நடுவுநிலைமை குணமே ஒருவனுக்குச் சிறந்த அழகு என்றும் சங்க இலக்கியங்களும் நீதிநூல்களும் வலியுறுத்துகின்றன.",
+      "sourceVerse": "naladiyar_131",
+      "references": []
+    },
+    {
+      "title": "நடுவுநிலைமை",
+      "category": "சொல்",
+      "description": "மனத்தில் எவ்விதச் சார்பும் இல்லாமல் நேர்மையாகச் செயல்படும் தன்மையை 'நடுவு நிலைமை' என்று இப்பாடல் குறிப்பிடுகிறது.",
+      "sourceVerse": "naladiyar_131",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.303100+00:00"
+  },
+  "yazhi_urai": "தலைமுடி அழகு, உடை அழகு, மஞ்சள் பூசும் அழகு இதெல்லாம் உண்மையான அழகு கிடையாது. மனசுல நாம நல்லவங்கன்னு நினைக்கிற நடுவுநிலைமைத் தன்மையைத் தரும் கல்வியோட அழகுதான் இருக்கறதுலயே உண்மையான அழகு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.303100+00:00"
+  },
+  "transliteration": "kuñci yaḻakum koṭuntāṉaik kōṭṭaḻakum\nmañcaḷ aḻakum aḻakalla - neñcattu\nnallamyām eṉṉum naṭuvu nilaimaiyāl\nkalvi aḻakē aḻaku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.303100+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்ட இந்நாடடியாரில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.303100+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.303100+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:50.303100+00:00"
+  }
 }

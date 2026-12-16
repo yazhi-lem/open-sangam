@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்லென்று தந்தை கழற அதனையோர்\nசொல்லென்று கொள்ளா திகழ்ந்தவன் - மெல்ல\nஎழுத்தோலை பல்லார்முன் நீட்ட விளியா\nவழுக்கோலைக் கொண்டு விடும்.",
-  "urai": null,
+  "urai": "தந்தை படிக்க வேண்டும் என்று அறிவுரை கூறியபோது, அதனை ஏற்காமல் இளமைக்காலத்தில் அலட்சியம் செய்தவன், பிற்காலத்தில் பலரது முன்னிலையில் ஒருவன் எழுத்தோலையை நீட்டும்போது, படிக்கத் தெரியாமல் கோபமடைந்து தடியைக் கொண்டு அவனை அடிக்கச் செல்வான். இளமையில் கல்வி கற்காதவன் பிற்காலத்தில் அறியாமையால் இகழ்ச்சிக்கு ஆளாவான் என்பதை இப்பாடல் விளக்குகிறது. கல்வியின் அவசியத்தையும், அதனை இளமையில் கற்கத் தவறினால் ஏற்படும் அறியாமையையும் இது சுட்டுகிறது.",
   "english": "Folly of refusing to learn in youth. He who, when his father urgently bade him learn, did not take it as a serious matter, but contemned it; when, before many men, some one gently presents a written palm-leaf, will in anger fetch a stick to beat him as guilty of an insult.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்லென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கல் + என்று",
+          "gloss": "படிக்க என்று"
         },
         {
           "form": "தந்தை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தந்தை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தந்தை முறைப் பெயர்",
+          "gloss": "தந்தை"
         },
         {
           "form": "கழற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சொல்லுதல், அறிவுரை கூறுதல்",
+          "gloss": "சொல்லி அறிவுறுத்த"
         },
         {
           "form": "அதனையோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அது",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அது + ஐ + ஓர்",
+          "gloss": "அந்தச் சொல்லை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சொல்லென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல் + என்று",
+          "gloss": "அறிவுரையாக"
         },
         {
           "form": "கொள்ளா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரச்சம்",
+          "etymology": "கொள்ளாத",
+          "gloss": "ஏற்காமல்"
         },
         {
           "form": "திகழ்ந்தவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திகழ்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "திகழ்ந்த + அவன்",
+          "gloss": "அலட்சியம் செய்தவன்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மெல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெல்ல",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மெதுவாக",
+          "gloss": "மெல்ல"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "எழுத்தோலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழுத்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எழுத்து + ஓலை",
+          "gloss": "எழுதப்பட்ட ஓலைச்சுவடி"
         },
         {
           "form": "பல்லார்முன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பல + ஆர் + முன்",
+          "gloss": "பலர் முன்னிலையில்"
         },
         {
           "form": "நீட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீட்டுதல்",
+          "gloss": "நீட்ட"
         },
         {
           "form": "விளியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விளித்தல் - அழைத்தல்/கோபித்தல்",
+          "gloss": "கோபமடைந்து"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வழுக்கோலைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழுக்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வழுக்கு + கோல்",
+          "gloss": "தடியைக்"
         },
         {
           "form": "கொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொண்டு",
+          "gloss": "எடுத்துக்கொண்டு"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "விடும்",
+          "gloss": "செய்வான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "எழுத்தோலை",
+      "category": "பண்பாடு",
+      "description": "பண்டைய காலத்தில் எழுத்துக்கள் எழுதப் பயன்படுத்தப்பட்ட பனை ஓலைச்சுவடி 'எழுத்தோலை' எனப்பட்டது.",
+      "sourceVerse": "naladiyar_253",
+      "references": []
+    },
+    {
+      "title": "கல்வியின் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "இளமையில் கல்வி கற்காவிட்டால் பிற்காலத்தில் ஏற்படும் அறியாமை மற்றும் அதனால் விளையும் இகழ்ச்சி ஆகியவை பண்பாட்டுக் குறிப்பாக உணர்த்தப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_253",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:51.911266+00:00"
+  },
+  "yazhi_urai": "அப்பா படினு சொன்னதை கேட்காம, சின்ன வயசுல சுட்டியா இருந்தவன், பெரியவனானதும் எல்லாரும் முன்னாடி எழுதின ஓலையைக் கொடுத்தா படிக்கத் தெரியாம கோபப்பட்டு அடிக்கப் போவான். அதனால சின்ன வயசுல படிக்கிறது ரொம்ப முக்கியம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:51.911266+00:00"
+  },
+  "transliteration": "kallenṟu tantai kaḻara ataḻaiyōr\nsollenṟu koḷḷā tikāḻntavaṉ - mella\neḻuttōlai pallārmuṉ nīṭṭa viḷiyā\nvaḻukkolaik koṇṭu viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:51.911266+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். முதல் எழுத்துக்கள் ஒத்து வரும் மோனை நயமும், இரண்டாம் எழுத்துக்கள் ஒத்து வரும் எதுகை நயமும் சீர்பட அமைந்த வெண்பா இது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:51.911266+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:51.911266+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:51.911266+00:00"
+  }
 }

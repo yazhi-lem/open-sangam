@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சிறுகா பெருகா முறைபிறழ்ந்து வாரா\nஉறுகாலத் தூற்றாகா ஆமிடத்தே யாகும்\nசிறுகாலைப் பட்ட பொறியும் அதனால்\nஇறுகாலத் தென்னை பரிவூ.",
-  "urai": null,
+  "urai": "ஊழ்வினையானது தன் அளவில் குறையாமலும் பெருகாமலும், கால முறை பிறழ்ந்து வராமலும் இருக்கும். துன்பம் வந்த காலத்தில் அது நீங்குவதற்குத் துணையாகவும் வராது; தனக்குரிய காலம் வந்தபோதுதானே கைகூடும். இளமைக் காலத்தில் ஏற்பட்ட துன்பமும் அந்த விதியின் பயனாலேயே ஏற்படுகிறது; ஆதலால், இறுதிமைக் காலத்தில் துன்பம் வந்து அடைந்தால், எதற்காக வருந்த வேண்டும்?",
   "english": "Fate is unalterable. Why grieve? The early fates diminish not, nor do they increase, they come not in order changedhelp in troublous times is none; what haps will happen, there and then; and so, when all things fail, why grieve?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சிறுகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுகு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "சிறுகு என்னும் பகுதியின் ஈறு கெட்டது",
+          "gloss": "குறையாத"
         },
         {
           "form": "பெருகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருக்கு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "பெருக்கு என்னும் பகுதியின் ஈறு கெட்டது",
+          "gloss": "அதிகரிக்காத"
         },
         {
           "form": "முறைபிறழ்ந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முறைபிறழ்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முறை + பிறழ் + து",
+          "gloss": "வரிசை மாறி"
         },
         {
           "form": "வாரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "வா என்னும் வேர்ச்சொல்லின் வடிவம்",
+          "gloss": "வராத"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "உறுகாலத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறுகாலம்",
+          "urichol": "பெயர்ப் பகுதி",
+          "etymology": "உறு + காலம் (உறுதல் = பொருந்துதல்)",
+          "gloss": "பொருந்திய காலத்தில் / துன்ப காலத்தில்"
         },
         {
           "form": "தூற்றாகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூற்று",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "ஆமிடத்தே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆம்இடம்",
+          "urichol": "இடப்பெயர்",
+          "etymology": "ஆகுமிடம் என்பதன் சுருக்கம்",
+          "gloss": "நிகழும் இடத்திலேயே / உரிய காலத்தில்"
         },
         {
           "form": "யாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "முற்றுவினை",
+          "etymology": "இடம் பெற்றுள்ள சொல்",
+          "gloss": "நிகழும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "சிறுகாலைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுகாலை",
+          "urichol": "காலப்பெயர்",
+          "etymology": "சிறு + காலை (இளமைக்காலம்)",
+          "gloss": "இளமைக் காலத்தில்"
         },
         {
           "form": "பட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "படு என்னும் வேர்ச்சொல்",
+          "gloss": "அடைந்த"
         },
         {
           "form": "பொறியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விதி அல்லது அடையாளம்",
+          "gloss": "விதியும் / ஊழ்வினையும்"
         },
         {
           "form": "அதனால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அஃறிணைச் சுட்டுப் பெயர் உருபு",
+          "gloss": "அக்காரணத்தினால்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "இறுகாலத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறுகாலம்",
+          "urichol": "காலப்பெயர்",
+          "etymology": "இறு + காலம் (இறுதிக் காலம்)",
+          "gloss": "முதுமைக் காலத்தில் / இறுதி நேரத்தில்"
         },
         {
           "form": "தென்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "பரிவூ.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரிவு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஊழ்வினை கோட்பாடு",
+      "category": "பண்பாடு",
+      "description": "துன்பங்களும் இன்பங்களும் முற்பிறப்பின் விதியால் முன்னரே தீர்மானிக்கப்பட்டவை என்றும், அவை தப்பாமல் உரிய காலத்தில் வந்து சேரும் என்றும் நாலடியார் கூறுகிறது.",
+      "sourceVerse": "naladiyar_110",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:05.523167+00:00"
+  },
+  "yazhi_urai": "நம்மைத் தேடிவரும் விதி எப்போதுங் குறையாமலும் கூடாமலும் சரியாக வந்து சேரும். துன்பம் வரும்போது அது நம்மைத் தாங்காது; நடக்க வேண்டிய நேரத்தில் கர கர என்று நடக்கும். இளமையில் வந்த விதியைப் போலவே இறுதிக்காலத்திலும் வரும்போது, அதற்கு எதற்கு நீங்கள் கவலைப்பட வேண்டும்?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:05.523167+00:00"
+  },
+  "transliteration": "siṟukā perukā muṟai-piṟaṉṟu vārā\nuṟu-kālath thūṟṟākā ā-mi-daththē yāgum\nsiṟu-kālip-patta poṟiyum adhanāl\niṟu-kālaththen-nai parivū.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:05.523167+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:05.523167+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:05.523167+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:05.523167+00:00"
+  }
 }

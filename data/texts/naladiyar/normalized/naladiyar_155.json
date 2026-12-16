@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "புல்லா வெழுத்திற் பொருளில் வறுங்கோட்டி\nகல்லா ஒருவன் உரைப்பவும் கண்ணோடி\nநல்லார் வருந்தியும் கேட்பரே, மற்றவன்\nபல்லாருள் நாணல் பரிந்து.",
-  "urai": null,
+  "urai": "பொருத்தமற்ற எழுத்துக்களையும் பொருளில்லாத தன்மையையும் உடைய, அறிவற்ற சபையில், கல்வி கற்காத ஒருவன் பேசினாலும், நல்லவர்கள் அவனுடைய அறியாமையைக் கண்டு இரங்கி, அவன் பலருக்கு முன்னால் வெட்கப்படக் கூடாது என்ற கருணையினால், மிகுந்த வருத்தத்தோடு அவனது சொற்களையும் பொறுமையாகக் கேட்பார்கள். கல்வி கற்ற அறிஞர்கள், தாழ்ந்த நிலையில் உள்ள ஒருவன் சபையில் அவமானப்பட்டுவிடக் கூடாது என்பதற்காகத் தம் மனத்துயரையும் பொருட்படுத்தாமல் செவிமடுப்பர். இதுவே மேன்மக்களின் உயர்ந்த பண்பாகும்.",
   "english": "The good listen with patient courtesy to the orations of the ignorant. Even when one speaks who has an ungrammatical knowledge of the letter, but not of the meaning who is of a low (empty) school, and is unlearned the good with kindly compassion will listen, though it is pain to them, being grieved that he should be put to shame in the presence of many.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "புல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புல் + ஆ",
+          "gloss": "பொருந்தாத"
         },
         {
           "form": "வெழுத்திற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழுத்து",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "உம் + எழுத்து + இன்",
+          "gloss": "எழுத்தில் (பிழையான எழுத்துக்களால்)"
         },
         {
           "form": "பொருளில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருள் + இல்",
+          "gloss": "பொருளில்லாத"
         },
         {
           "form": "வறுங்கோட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வறுங்கோட்டு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வறும் + கோட்டி",
+          "gloss": "பயனற்ற சபை"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கல் + ஆ",
+          "gloss": "கற்காத"
         },
         {
           "form": "ஒருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "ஒருமைப் பெயர்",
+          "gloss": "ஒருவன்"
         },
         {
           "form": "உரைப்பவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "இடைச்சொல் எச்சம்",
+          "etymology": "உரை + அப் + உம்",
+          "gloss": "பேசினாலும்"
         },
         {
           "form": "கண்ணோடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்ணோடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண் + ஓடு + இ",
+          "gloss": "கருணை காட்டி"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "நல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல் + ஆர்",
+          "gloss": "நல்லவர்கள்"
         },
         {
           "form": "வருந்தியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வருந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வருந்து + இ + உம்",
+          "gloss": "வருத்தப்பட்டும்"
         },
         {
           "form": "கேட்பரே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "முற்றுவினை",
+          "etymology": "கேள் + பர் + ஏ",
+          "gloss": "கேட்பார்கள்"
         },
         {
           "form": "மற்றவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்றவன்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "மற்று + அவன்",
+          "gloss": "அந்த மனிதன்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "பல்லாருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலർ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பலார் + உள்",
+          "gloss": "பலர் முன்னிலையில்"
         },
         {
           "form": "நாணல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாண்",
+          "urichol": "தொிலுபெயர்",
+          "etymology": "நாண் + அல்",
+          "gloss": "வெட்கப்படுதல்"
         },
         {
           "form": "பரிந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பரிந்து",
+          "gloss": "விரும்பி / இரங்கி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மேன்மக்களின் கருணை",
+      "category": "பண்பாடு",
+      "description": "அறியாமை உடையவர்கள் பலரின் முன்னிலையில் அவமானப்பட்டுவிடக் கூடாது என்பதற்காகத் தமக்கு ஏற்படும் துன்பத்தையும் பொருட்படுத்தாமல் கேட்பது பெரியோர்களின் உயர்ந்த பண்பாகும்.",
+      "sourceVerse": "naladiyar_155",
+      "references": []
+    },
+    {
+      "title": "வறுங்கோட்டி",
+      "category": "சொல்",
+      "description": "பொருளற்ற அல்லது பயனற்ற சொற்கள் பேசப்படும் சபை 'வறுங்கோட்டி' எனப்படுகிறது.",
+      "sourceVerse": "naladiyar_155",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:29.417607+00:00"
+  },
+  "yazhi_urai": "படிக்காத ஒருவன் சபையில் தப்பாகப் பேசினாலும், நல்லவர்கள் அவன் வெட்கப்படக் கூடாது என்று நினைத்து, கஷ்டப்பட்டுக் হলেও அதைக் கேட்பார்கள். மற்றவர்கள் முன்னால் அவன் அவமானப்பட்டு நிற்கக் கூடாது என்பதே அவர்களின் எண்ணம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:29.417607+00:00"
+  },
+  "transliteration": "pullā veḻuttiṟ poruḷil vaṟuṅgōṭṭi\nkallā oruvaṉ uṟaippavum kaṇṇōṭi\nnallār varuntiyum kēṭparē, maṟṟavaṉ\npallāruḷ nāṇaṉ parintu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:29.417607+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கான விதிகளின்படி சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:29.417607+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:29.417607+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:29.417607+00:00"
+  }
 }

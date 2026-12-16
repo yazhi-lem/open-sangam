@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உள்ளத் துணர்வுடையான் ஓதிய நூலற்றால்\nவள்ளன்மை பூண்டான்கண் ஒண்பொருள் - தெள்ளிய\nஆண்மகன் கையில் அயில்வாள் அனைத்தரோ\nநாணுடையாள் பெற்ற நலம்.",
-  "urai": null,
+  "urai": "மனதில் அறிவுணர்வு உடையவன் கற்ற நூலின் சிறப்புப் போன்றது, ஈகைப் பண்பைக் கொண்டுள்ளவனிடம் உள்ள சிறந்த செல்வம். அதுபோலவே, தெளிந்த அறிவுள்ள ஆண்மகனின் கையில் உள்ள கூர்மையான வேள் போன்றது, நாணத்தை உடையவளான தலைவி பெற்ற நலம்.",
   "english": "A modest wife like a javelin in the hand of a hero As the scroll that he reads, whose inmost heart well understands it, is goodly wealth with him who is graced by a generous spirit. As a keen weapon in the hand of a clear-souled hero, is the loveliness that a modest woman owns.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உள்ளத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்ளம்",
+          "urichol": "பெயரெச்ச விகுதி பெற்றது",
+          "etymology": "உள் என்ற சொல்லிலிருந்து பிறந்தது",
+          "gloss": "மனம்"
         },
         {
           "form": "துணர்வுடையான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்வு",
+          "urichol": "பெயரடை",
+          "etymology": "உணர் என்ற பகுதியிலிருந்து உருவானது",
+          "gloss": "அறிவுணர்வு உடையவன்"
         },
         {
           "form": "ஓதிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓது",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஓதுதல் என்னும் வினைப்பகுதி",
+          "gloss": "கற்ற"
         },
         {
           "form": "நூலற்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூல்",
+          "urichol": "உவம உருபு",
+          "etymology": "நூல் என்னும் பெயர்ச்சொல்",
+          "gloss": "நூலைப் போன்றது"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வள்ளன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வள்ளல்",
+          "urichol": "பண்பாட்டுப் பெயர்",
+          "etymology": "வள்ளல் தன்மையைக் குறிக்கும் சொல்",
+          "gloss": "ஈகைத்தன்மை"
         },
         {
           "form": "பூண்டான்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூண்",
+          "urichol": "இடப்பெயர் விகுதி",
+          "etymology": "பூணுதல் என்னும் வினையிலிருந்து",
+          "gloss": "கொண்டுள்ளவனிடம்"
         },
         {
           "form": "ஒண்பொருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒளி / பொருள்",
+          "urichol": "செம்பொருள்",
+          "etymology": "ஒண் + பொருள்",
+          "gloss": "சிறந்த செல்வம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தெள்ளிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெளி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தெளிதல் என்னும் பகுதி",
+          "gloss": "தெளிந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஆண்மகன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆண்மகன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆண் + மகன்",
+          "gloss": "வீரன் / புருஷன்"
         },
         {
           "form": "கையில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "கை என்னும் உறுப்புப்பெயர்",
+          "gloss": "கையில்"
         },
         {
           "form": "அயில்வாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அயில் / வாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அயில் (கூர்மை) + வாள்",
+          "gloss": "கூர்மையான வேல்/வாள்"
         },
         {
           "form": "அனைத்தரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனைத்து",
+          "urichol": "அசைச்சொல்",
+          "etymology": "அனைத்து + அரோ",
+          "gloss": "அத்தகையது ஆகும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நாணுடையாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாணம் + உடையாள்",
+          "gloss": "நாணத்தை உடையவள்"
         },
         {
           "form": "பெற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பெறுதல் என்னும் வினை",
+          "gloss": "அடைந்த"
         },
         {
           "form": "நலம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நலம் என்னும் பண்புப்பெயர்",
+          "gloss": "சிறப்பு / அழகு / குணம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நாணம்",
+      "category": "பண்பாடு",
+      "description": "பண்டைய தமிழ்ச் சமூகத்தில் கற்புடைய மகளிருக்குரிய மிகச் சிறந்த அணிகலனாக நாணம் (வெட்கம், ஒழுக்கம்) போற்றப்பட்டது.",
+      "sourceVerse": "naladiyar_386",
+      "references": []
+    },
+    {
+      "title": "அயில்வாள்",
+      "category": "பண்பாடு",
+      "description": "வீரர்களின் கையில் இருக்கும் கூர்மையான வேல் போன்ற ஆயுதம், ஆபத்தில் காக்கும் வலிமையைக் குறிப்பது போல, கற்புடைய மனைவியும் குடும்பத்தைக் காப்பவள் ஆவாள்.",
+      "sourceVerse": "naladiyar_386",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:58.041179+00:00"
+  },
+  "yazhi_urai": "மனசுல அறிவுள்ளவன் படிச்ச நூலோட பெருமை, வள்ளல் தன்மையுள்ளவங்கிட்ட இருக்கிற நல்ல செல்வம் போலாகும். அதுபோல, தெளிவான அறிவுள்ள வீரனோட கையில இருக்கிற கூர்மையான வேள் போலத்தான், நாணமுள்ள பெண் பெற்ற நலம் விளங்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:58.041179+00:00"
+  },
+  "transliteration": "uḷḷat tuṇarvuḍaiyān ōtiya nūlaṟṟāl\nvaḷḷanmai pūṇḍāṅkaṇ oṇporuḷ - teḷḷiya\nāṇmakan kaiyil ayilvāḷ anaittaṟō\nṇāṇuḍaiyāḷ peṟṟa nalam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:58.041179+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செம்மையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:58.041179+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:58.041179+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:58.041179+00:00"
+  }
 }

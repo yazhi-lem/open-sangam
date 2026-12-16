@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஏதிலார் செய்த திறப்பவே தீதெனினும்\nநோதக்க தென்னுண்டாம் நோக்குங்கால் - காதல்\nகழுமியார் செய்த கறங்கருவி நாட\nவிழுமிதாம் நெஞ்சத்துள் நின்று.",
-  "urai": null,
+  "urai": "ஒலிக்கும் அருவிகளை உடைய நாட்டிற்குத் தலைவனே! அயலார் செய்த தீமைகள் மிகவும் கொடியனவாக இருப்பினும், ஆராய்ந்து பார்க்கும்போது அவற்றை நினைத்து வருந்தத்தக்கது என்ன இருக்கிறது? அன்பு கொண்டு நம்முடன் பழகிய நண்பர்கள் செய்யும் தீமைகளும், மனத்தில் நினைத்துப் பார்க்கும்போது நன்மையாகவே தோன்றும்.",
   "english": "Faults in strangers and in friends Lord of the land of resounding waterfalls ! Though what those alien to us have done may be surpassingly evil, what is there to be pained at, when you regard it? Things done by affectionate friends, will be excellent when so regarded by the mind.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஏதிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏதிலார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அயலார், பகைவர்",
+          "gloss": "அயலார்"
         },
         {
           "form": "செய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்தல் என்னும் செயலிலிருந்து",
+          "gloss": "செய்த"
         },
         {
           "form": "திறப்பவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திறம்",
+          "urichol": "அடுக்குத்தொடர்/உரிச்சொல்",
+          "etymology": "மிகப்பெரிய அளவில்",
+          "gloss": "மிகப் பெரிதாகவே"
         },
         {
           "form": "தீதெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தீமை + எனினும்",
+          "gloss": "தீமையாக இருப்பினும்"
         }
       ]
     },
@@ -57,23 +57,23 @@
       "words": [
         {
           "form": "நோதக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோம்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வருத்தத்தக்க",
+          "gloss": "வருத்தத்தக்கது"
         },
         {
           "form": "தென்னுண்டாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தென் + உண்டாம்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடுடைய சொல்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "நோக்குங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "நோக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பார்த்தல், ஆராய்தல்",
           "gloss": null
         },
         {
@@ -85,10 +85,10 @@
         },
         {
           "form": "காதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்பு",
+          "gloss": "அன்பு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கழுமியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழுமு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருந்தியவர், நண்பர்",
+          "gloss": "நண்பர்கள்"
         },
         {
           "form": "செய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்தல்",
+          "gloss": "செய்த"
         },
         {
           "form": "கறங்கருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கறங்கு + அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒலிக்கும் அருவி",
+          "gloss": "ஒலிக்கும் அருவி"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி",
+          "etymology": "நாட்டை உடையவனே",
+          "gloss": "நாட்டின் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "விழுமிதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழுமிது",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சிறந்தது",
+          "gloss": "சிறந்ததாகும்"
         },
         {
           "form": "நெஞ்சத்துள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம்",
+          "gloss": "மனத்திற்குள்"
         },
         {
           "form": "நின்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று",
+          "gloss": "நின்று"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பின் பெருமை",
+      "category": "பண்பாடு",
+      "description": "அன்பான நண்பர்கள் செய்யும் தவறுகளையும் மன்னித்து ஏற்கும் உயரிய பண்பினை இப்பாடல் பேசுகிறது.",
+      "sourceVerse": "naladiyar_228",
+      "references": []
+    },
+    {
+      "title": "அருவி வளம்",
+      "category": "வரலாறு",
+      "description": "இயற்கை வளமிக்க நாடாகிய மலைநாட்டின் அருவிகளைச் சுட்டித் தலைவனை விளித்துப் பாடும் சங்க இலக்கிய மரபு.",
+      "sourceVerse": "naladiyar_228",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:58.854110+00:00"
+  },
+  "yazhi_urai": "அருவி கொட்டும் நாட்டுத் தலைவனே! অপরিচিতவர்கள் செய்யும் தீமை பெரிதாகத் தெரிந்தாலும் அதற்காக நாம் கவலைப்படத் தேவையில்லை. ஆனால், அன்பு வッツ நண்பர்கள் செய்யும் செயல்கள் நம் மனத்திற்கு மிகவும் நல்லவையாகவே படும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:58.854110+00:00"
+  },
+  "transliteration": "ēdilār seyda tiṟappavē tītெniṉum\nnōtakka tெṉṉuṇḍām nōkkuṅkāl - kādal\nkaḻumiyār seyda kaṟaṅkaruvi nāḍa\nviḻumidām neñjaత్తుḷ niṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:58.854110+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்துக்கள் ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்துக்கள் ஒன்றிவரும் எதுகையும் விதிகளின்படி சரியாகக் அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:58.854110+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:58.854110+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:58.854110+00:00"
+  }
 }

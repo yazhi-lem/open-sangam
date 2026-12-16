@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தாழாத் தளராத் தலைநடுங்காத் தண்டுன்றா\nவீழா இறக்கும் இவள்மாட்டும் - காழ்இலா\nமம்மர்கொள் மாந்தர்க் கணங்காகும் தன்கைக்கோல்\nஅம்மனைக்கோல் ஆகிய ஞான்று.",
-  "urai": null,
+  "urai": "இளம்மைப் பருவத்தில் உடல் தளராமல், தலை நடுங்காமல், ஊன்றுகோல் தேவையில்லாமல் வாழ்ந்த இவள், முதுமை அடைந்து ஊன்றுகோலைக் கொண்டு, தன் தாயின் கையில் இருந்த கோலைப் போன்ற கோலைக் கையில் ஏந்தி, உடல் தளர்ந்து வீழ்ந்து இறக்கும் காலத்திலும், அறிவற்ற மக்கள் இவள் மீது மயக்கம் கொண்டு வருந்துவர். நிலையற்ற இளமையையும் உடலையும் அறியாமல், முதுமையிலும் இவள் மீது காமம் கொள்ளும் மனிதர்களுக்கு இவளது முதுமையும் இறப்பும் பெரும் துயரத்தைத் தரும். இளமை நிலைபேறற்றது என்பதை உணராமல், கூற்றத்தால் அழியும் இவள் மீது மயக்கம் கொள்வது அறியாமையாகும்.",
   "english": "The cherished wife of your youth. To men that cherish weak desire for her that's doomed to droop and fail, supporting her palsied limbs with a staff, and then to fall and pass away, what anguish comes, when she grasps in her hands the staff her mother held!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தாழாத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாழ்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "தாழ் + ஆ",
+          "gloss": "தளராத / தாழாத"
         },
         {
           "form": "தளராத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தளர்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "தளர் + ஆ",
+          "gloss": "தளர்ச்சி அடையாத"
         },
         {
           "form": "தலைநடுங்காத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைநடுங்கு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "தலைநடுங்கு + ஆ",
+          "gloss": "தலை நடுங்காத"
         },
         {
           "form": "தண்டுன்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்டு + ஊன்று",
+          "urichol": "வினையெச்சம் / பெயரெச்சம்",
+          "etymology": "தண்டு ஊன்றா",
+          "gloss": "ஊன்றுகோல் ஊன்றத் தேவையில்லாத"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வீழா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீழ்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "வீழ் + ஆ",
+          "gloss": "வீழாத"
         },
         {
           "form": "இறக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறங்கு / இற",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இறக்கும் காலம்",
+          "gloss": "இறக்கின்ற"
         },
         {
           "form": "இவள்மாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இவள்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இவள் + மாட்டு + உம்",
+          "gloss": "இவளிடத்தும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "காழ்இலா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காழ்",
+          "urichol": "எதிர்மறை பெயரெச்சம்",
+          "etymology": "காழ் + இலா",
+          "gloss": "உறுதியில்லாத / அறிவு இல்லாத"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மம்மர்கொள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மம்மர் + கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மயக்கம் கொள்ளும்",
+          "gloss": "மயக்கம் கொண்ட"
         },
         {
           "form": "மாந்தர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாந்தர்",
+          "urichol": "நான்காம் வேற்றுமைத் தொகை",
+          "etymology": "மாந்தர் + கு",
+          "gloss": "மக்களுக்கு"
         },
         {
           "form": "கணங்காகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கணம் + ஆகு",
+          "urichol": "விதிர் / வினைமுற்று",
+          "etymology": "கணம் + ஆகும்",
+          "gloss": "துயரம் தருவதாகும்"
         },
         {
           "form": "தன்கைக்கோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன் + கை + கோல்",
+          "urichol": "பெயர்த் தொகை",
+          "etymology": "தன் கையில் உள்ள கோல்",
+          "gloss": "தமது கையில் உள்ள ஊன்றுகோல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அம்மனைக்கோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம்மை + கோல்",
+          "urichol": "பெயர்த் தொகை",
+          "etymology": "தாய் பயன்படுத்திய கோல்",
+          "gloss": "தாய் கையில் இருந்த கோல்"
         },
         {
           "form": "ஆகிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஆகி + அ",
+          "gloss": "ஆன"
         },
         {
           "form": "ஞான்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஞான்று",
+          "urichol": "காலப் பொருள் சொல்",
+          "etymology": "ஞான்று (காலம்)",
+          "gloss": "காலத்தில்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இளமை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "மனித வாழ்வின் இளமையும் உடலும் நிலையற்றவை என்பதை நாலடியார் ஆசிரியர் வலிமையுடன் எடுத்துரைக்கிறார்.",
+      "sourceVerse": "naladiyar_014",
+      "references": []
+    },
+    {
+      "title": "அம்மனைக்கோல்",
+      "category": "பண்பாடு",
+      "description": "தாயின் கையில் இருந்த கோல் அல்லது தாய் பயன்படுத்திய கோல் என்பது இதன் பண்பாட்டு மரபுச் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_014",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:18.021765+00:00"
+  },
+  "yazhi_urai": "இளமையா இருக்கிறப்ப உடம்பு தளராம, கோல் இல்லாம இருந்த இவ, வயசாகி கையில கோலோட நடமாடி செத்துப்போற காலத்துலயும், அறிவில்லாத மனுசங்க இவ மேல ஆசைப்பட்டு வருந்துவாங்க. நிலையற்ற இந்த உடம்போட தன்மையைப் புரிஞ்சுக்காம, முதுமையிலும் இவ மேல மோகம் கொள்றது ரொம்பத் தப்பு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:18.021765+00:00"
+  },
+  "transliteration": "tāḻāt taḷarāt thalai naṭuṅkāt thaṇṭuṉṟā\nvīḻā iṟakkum ivaḷmāṭṭum - kāḻilā\nmammar koḷ māntarukku aṇaṅkākum than kaikkōl\nammanaikkōl ākiya ṅjāṉṟu",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:18.021765+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் சொல்லில் மோனைத் தொடை அமைந்துள்ளது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகைத் தொடை அழகாகப் பயின்று வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:18.021765+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:18.021765+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:18.021765+00:00"
+  }
 }

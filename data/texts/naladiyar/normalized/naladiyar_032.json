@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஆவாம்நாம் ஆக்கம் நசைஇ அறமறந்து\nபோவாம்நாம் என்னாப் புலைநெஞ்சே - ஓவாது\nநின்றுஞற்றி வாழ்தி எனினும்நின் வாழ்நாள்கள்\nசென்றன செய்வ துரை.",
-  "urai": null,
+  "urai": "செல்வத்தை விரும்பி அறவழியை மறந்து வாழும் அறிவிலெஞ்சே, நமது வாழ்நாள்கள் இடைவிடாமல் உழைத்தாலும் கூடக் கழிந்து போய்விடுகின்றன. அறம் செய்யாமல் இப்படி வீணாகப் போவதை எண்ணிப் பாராமல் இருக்கிறாயே, உனது வாழ்நாட்கள் முடிவுக்கு வந்தபின் நீ செய்யப் போவது என்ன? நீ எப்போது அறம் செய்வாய்?",
   "english": "What wilt thou do in the end thereof? Say not, O silly soul, we will live desiring wealth and die forgetting virtue! We'll say that ceaselessly toiling thou shalt live long; but tell me, what wilt thou do when all thy happy days are over?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஆவாம்நாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஆவாம் + நாம்",
+          "gloss": "ஆவோம் நாம்"
         },
         {
           "form": "ஆக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆக்கு",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "ஆக்குதல் என்பதன் அடிச்சொல்",
+          "gloss": "செல்வம் அல்லது வளர்ச்சி"
         },
         {
           "form": "நசைஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நசை",
+          "urichol": "சொல்லெச்சம் (இடைச்சொல்)",
+          "etymology": "விரும்புதல் என்னும் பொருளுடையது",
+          "gloss": "விரும்பி"
         },
         {
           "form": "அறமறந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + மறந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அறத்தை + மறந்து",
+          "gloss": "அறநெறியை மறந்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "போவாம்நாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போ",
+          "urichol": "வினைமுற்று",
+          "etymology": "போவாம் + நாம்",
+          "gloss": "செல்வோம் நாம்"
         },
         {
           "form": "என்னாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "என்று + அ + ஆய் (ஐயப்பாடு)",
+          "gloss": "என்று நினையாத"
         },
         {
           "form": "புலைநெஞ்சே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புலைநெஞ்சு",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "புலை + நெஞ்சு",
+          "gloss": "அறிவிலியாய் உள்ள நெஞ்சே"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஓவாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓவு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஓவுதல் - நீங்குதல்; ஓவாது - நீங்காமல்",
+          "gloss": "இடைவிடாமல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நின்றுஞற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நின்று + ஞற்றி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நிலைத்து + முயன்று",
+          "gloss": "முயற்சி செய்து நின்று"
         },
         {
           "form": "வாழ்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "முன்னிலை வினைமுற்று",
+          "etymology": "வாழ் + தி",
+          "gloss": "வாழ்கிறாய்"
         },
         {
           "form": "எனினும்நின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனின் + நின்",
+          "urichol": "இடைச்சொல் + pronoun",
+          "etymology": "ஆனாலும் + உனது",
+          "gloss": "ஆனாலும் உனது"
         },
         {
           "form": "வாழ்நாள்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்நாள்",
+          "urichol": "பெயர்ச்சொல் (பன்மை)",
+          "etymology": "வாழ்வு + நாள் + கள்",
+          "gloss": "வாழ்நாட்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "சென்றன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செசல்",
+          "urichol": "பலவன்பால் வினைமுற்று",
+          "etymology": "செல் என்பதன் கடந்தகால வினைமுற்று",
+          "gloss": "கழிந்துவிட்டன"
         },
         {
           "form": "செய்வ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம் / செயப்படுபொருள்",
+          "etymology": "செய்தல் என்பதன் வடிவம்",
+          "gloss": "செய்வது"
         },
         {
           "form": "துரை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துரை",
+          "urichol": "சொல் (ஐயப்பாடு)",
+          "etymology": "துரை / உரை என்பதன் திரிபு",
+          "gloss": "சொல்வாயாக"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அறன் வலியுறுத்தல்",
+      "category": "பண்பாடு",
+      "description": "செல்வத்தை விட அறநெறியே மனிதனுக்கு இறுதி வரை கைக்கொடுக்கும் என்ற நாலடியாரின் அடிப்படைக் தத்துவத்தை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_032",
+      "references": []
+    },
+    {
+      "title": "புலைநெஞ்சு",
+      "category": "சொல்",
+      "description": "அறத்தை மறந்து செல்வத்தை மட்டும் நாடும் அறியாமையைக் குறிக்கப் பயன்படுத்தப்பட்ட பழமையான சொல்லாட்சி.",
+      "sourceVerse": "naladiyar_032",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.092361+00:00"
+  },
+  "yazhi_urai": "பணத்தை மட்டுமே தேடி அறத்தைச் செய்யாமல் மறக்கும் நெஞ்சே! நீ வாழ்நாள் முழுவதும் உழைத்து வாழ்ந்தாலும், அந்த நாட்களும் ஒருநாள் ஓடி மறைந்துவிடும். உன் வாழ்நாள் முடிந்துபோகும் போது, நீ எதைத்தான் செய்யப் போகிறாய் என்று சிந்தித்துப் பார்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.092361+00:00"
+  },
+  "transliteration": "āvāmnām ākkam nacaii arammarantu\npōvāmnām ennāp pulaiñecē - ōvātu\nninṟuñatṟi vālti eniṉumnin vāṉnāḷkaḷ\nceṉṟana ceyva turai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.092361+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. இரண்டாம் சீருக்கும் மோனை பெற்று, முதல் எழுத்து ஒன்றிவரும் வகையில் எதுகை தொடை அழகுடன் அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.092361+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.092361+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:46.626976+00:00"
+  }
 }

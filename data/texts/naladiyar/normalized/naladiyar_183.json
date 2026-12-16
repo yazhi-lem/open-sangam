@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மறுமைக்கு வித்து மயலின்றிச் செய்து\nசிறுமைப் படாதேநீர் வாழ்மின் - அறிஞராய்\nநின்றுழி நின்றே நிறம்வேறாம் காரணம்\nஇன்றிப் பலவு முள.",
-  "urai": null,
+  "urai": "மறுபிறவிக்குத் தேவையான நல்வினைகளை மயக்கமின்றிச் செய்து, இகழ்ச்சி அடையாமல் வாழ்வீர்களாக! அறிஞர்களாக நிலைபெற்று வாழ்கின்ற இடங்களில் நின்றுள்ள நிலையிலேயே நிறம் மாறுவதற்கான காரணங்கள் இல்லாமலேயே பல மாறுதல்கள் உலகத்தில் நிகழ்கின்றன.",
   "english": "Seek the unchanging. All things here change. See that ye sow seed that in other world may germinate; free your lives from earth's bewilder-ment and meanness ; stand in your lot as wise men; the changing hue of things shall without cause fade, and many things be new.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மறுமைக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறுமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மறு + மை",
+          "gloss": "மறுபிறவிக்கு / அடுத்த உலகத்திற்கு"
         },
         {
           "form": "வித்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வித்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விதை",
+          "gloss": "விதை (இங்கு நல்வினை)"
         },
         {
           "form": "மயலின்றிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மயல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மயங்குதல் இன்றி",
+          "gloss": "அறிவு மயக்கம் இல்லாமல்"
         },
         {
           "form": "செய்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்வது",
+          "gloss": "செய்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சிறுமைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறு + மை",
+          "gloss": "இகழ்ச்சி / தாழ்வு"
         },
         {
           "form": "படாதேநீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினைமுற்று",
+          "etymology": "படாமை + நீர்",
+          "gloss": "அடையாமல் நீங்கள்"
         },
         {
           "form": "வாழ்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "வாழ் + மின்",
+          "gloss": "வாழ்வீர்களாக"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அறிஞராய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிஞர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறி + ஞര്‍ + ஆய்",
+          "gloss": "அறிவுடையவராக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நின்றுழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "நில்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நின்ற + உழி",
           "gloss": null
         },
         {
           "form": "நின்றே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நின்று + ஏ",
+          "gloss": "நின்ற நிலையிலேயே"
         },
         {
           "form": "நிறம்வேறாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறம்வேறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிறம் + வேறு + ஆம்",
+          "gloss": "நிறம் மாறுபடுகின்ற"
         },
         {
           "form": "காரணம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காரணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழி திரிபு",
+          "gloss": "காரணம்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "இன்றிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்றி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இல் + இன்றி",
+          "gloss": "இல்லாமல்"
         },
         {
           "form": "பலவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பல + உ",
+          "gloss": "பல பொருள்கள்"
         },
         {
           "form": "முள.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "உள",
+          "gloss": "உள்ளன"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மறுமை",
+      "category": "பண்பாடு",
+      "description": "இறப்பிற்குப் பின்வரும் பிறவி அல்லது உலகம் மறுமை எனப்படும். நல்வினைகள் மறுமைக்கு உதவும் என்ற நம்பிக்கை பழந்தமிழ்ச் சமூகத்தில் ஆழமாக இருந்தது.",
+      "sourceVerse": "naladiyar_183",
+      "references": []
+    },
+    {
+      "title": "நிறம் வேறு ஆம்",
+      "category": "பண்பாடு",
+      "description": "உலகப் பொருட்களின் நிலையாமையைச் சுட்டும் தத்துவக் கருத்து. எவ்விதக் காரணமும் இன்றி உலகப் பொருள்கள் தன் இயல்பான தன்மையிலிருந்து மாறுபடும் இயல்புடையன.",
+      "sourceVerse": "naladiyar_183",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:18.090961+00:00"
+  },
+  "yazhi_urai": "மறுமைக்காக நல்ல காரியங்களைச் செய்து, சிறுமை அடையாமல் வாழுங்கள். இந்த உலகில் நிலையானவை என்று எதுவும் இல்லை; காரணம் இன்றியே பல மாற்றங்கள் தன்பாட்டில் நடக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:18.090961+00:00"
+  },
+  "transliteration": "marumaikku vittu mayalinṟic ceytu\nsirumaip paṭātēnīr vāḻmin - aṟiñaray\nniṇṟuḻi niṇṟē niṟamvēṟām kāraṇam\niḻṟip palavu muḷa.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:18.090961+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நாலடி வெண்பா வகையைச் சார்ந்தது. இது நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் கொண்டு சீராக அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:18.090961+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:18.090961+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:18.090961+00:00"
+  }
 }

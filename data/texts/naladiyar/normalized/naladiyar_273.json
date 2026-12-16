@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "துய்த்துக் கழியான் துறவோர்க்கொன் றீகலான்\nவைத்துக் கழியும் மடவோனை - வைத்த\nபொருளும் அவனை நகுமே உலகத்து\nஅருளும் அவனை நகும்.",
-  "urai": null,
+  "urai": "தான் ஈட்டிய செல்வத்தைத் தானும் அனுபவிக்காமல், துறவிகளுக்கும் எதையும் வழங்காமல், அதனைச் சேமித்துவைத்தே அழியும் அறிவற்ற மனிதனை அவனது சேமித்த செல்வமே பார்த்து நகும். அதுபோலவே, இவ்வுலகத்தில் உள்ள இரக்கமும் அவனைக் கண்டு சிரிக்கும்.",
   "english": "The miser contemptible. The senseless man who spends not time in enjoyment (of his wealth), and who gives nothing to pions devotees, but hoards and dies, —him his hoarded wealth derides; him all that is gracious in the world derides.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "துய்த்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துய்த்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "துய் + துக்",
+          "gloss": "அனுபவித்து"
         },
         {
           "form": "கழியான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "கழி + ஆன்",
+          "gloss": "செல்பவன் / கழிக்காதவன்"
         },
         {
           "form": "துறவோர்க்கொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துறவோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துற + ஓர் + கு + ஒன்று",
+          "gloss": "துறவிகளுக்கு ஒன்று"
         },
         {
           "form": "றீகலான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "ஈ + கல் + ஆன்",
+          "gloss": "கொடுக்காதவன்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வைத்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வை + துக்",
+          "gloss": "சேமித்து"
         },
         {
           "form": "கழியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கழி + உம்",
+          "gloss": "மடிகிற / அழிகிற"
         },
         {
           "form": "மடவோனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மடவோன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மடம் + ஓன் + ஐ",
+          "gloss": "அறிவற்றவனை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வைத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வை + த",
+          "gloss": "சேமித்து வைத்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பொருளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருள் + உம்",
+          "gloss": "செல்வமும்"
         },
         {
           "form": "அவனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவன்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அவன் + ஐ",
+          "gloss": "அவனை"
         },
         {
           "form": "நகுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நகு",
+          "urichol": "வினைமுற்று + ஏ",
+          "etymology": "நகு + தல் + ஏ",
+          "gloss": "நகும் / சிரிக்கும்"
         },
         {
           "form": "உலகத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகம்",
+          "urichol": "பெயர்ச்சொல் (ஆறு உருபு)",
+          "etymology": "உலகம் + து",
+          "gloss": "உலகத்தில் உள்ள"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "அருளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அருள் + உம்",
+          "gloss": "இரக்கமும்"
         },
         {
           "form": "அவனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவன்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அவன் + ஐ",
+          "gloss": "அவனை"
         },
         {
           "form": "நகும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "நகு + ம்",
+          "gloss": "சிரிக்கும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகை மற்றும் செல்வம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் செல்வம் என்பது பிறருக்கு ஈவதற்கே உரியது. அதனைப் பயன்படுத்தாமல் சேமித்து மட்டுமே வைப்பது மூடத்தனம் என்று இப்பாடல் கண்டிக்கிறது.",
+      "sourceVerse": "naladiyar_273",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:18.061171+00:00"
+  },
+  "yazhi_urai": "சேர்த்து வச்சப் பணத்தைத் தானும் செலவழிக்காமல், யாருக்கும் தானமும் கொடுக்காமல் சாகுற முட்டாளோட சேர்த்து வச்ச செல்வமே அவனைப் பார்த்துச் சிரிக்கும். அதுமட்டுமில்லாம, உலகத்துல உள்ள கருணையும் அவனைப் பார்த்துச் சிரிக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:18.061171+00:00"
+  },
+  "transliteration": "tuytuḵkₐ kaḻiyāṉ tuṟavōṟkoṉ ṟīkalāṉ\nvaittuḵkₐ kaḻiyum maṭavōṉai - vaitta\nporuḷum avaṉai nakumē ulakaṟṟu\naruḷum avaṉai nakum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:18.061171+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் எழுத்துக்கள் ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்துக்கள் ஒன்றிவரும் எதுகையும் இப்பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:18.061171+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:18.061171+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:18.061171+00:00"
+  }
 }

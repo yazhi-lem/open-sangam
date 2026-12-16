@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மலைநலம் உள்ளும் குறவன் பயந்த\nவிளைநிலம் உள்ளும் உழவன் சிறந்தொருவர்\nசெய்தநன் றுள்ளுவர் சான்றோர் கயந்தன்னை\nவைததை உள்ளி விடும்.",
-  "urai": null,
+  "urai": "மலைவாழ் மக்கள் தம் மலையின் வளங்களை எண்ணி மகிழ்வர்; உழவர்கள் தாம் விளைவித்த நிலத்தின் சிறப்பை நினைப்பர். அதுபோல, சான்றோர் தமக்கு ஒருவர் செய்த நன்மையை எப்போதும் நினைவில் கொள்வர். ஆனால், கயவர்கள் தம்மைக் கேலி செய்ததையோ அல்லது திட்டியதையோ மட்டுமே எப்போதும் நினைத்து வருந்துவர்.",
   "english": "Each thinks upon his own favourite place. The good remember only benefits conferred on them ; the bad only injuries. The hill-man thinks upon the beauty of his hills; the farmer thinks upon his fields that have yielded him rich crops; the good think on the boons bestowed by worthy men; the base man's thoughts are fixed on abuse he has received.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மலைநலம்",
-          "root": null,
+          "root": "மலை + நலம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மலையின் அழகு அல்லது வளம்",
+          "gloss": "மலையின் வளம்"
         },
         {
           "form": "உள்ளும்",
-          "root": null,
+          "root": "உள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நினைக்கும்",
+          "gloss": "நினைப்பார்"
         },
         {
           "form": "குறவன்",
-          "root": null,
+          "root": "குறவன்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மலைவாழ் மனிதன்",
+          "gloss": "மலைக்குறவன்"
         },
         {
           "form": "பயந்த",
-          "root": null,
+          "root": "பய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "விளைந்த அல்லது தந்த",
+          "gloss": "தந்த"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "விளைநிலம்",
-          "root": null,
+          "root": "விளை + நிலம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பயிர் விளையும் நிலம்",
+          "gloss": "விளைநிலம்"
         },
         {
           "form": "உள்ளும்",
-          "root": null,
+          "root": "உள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நினைக்கும்",
+          "gloss": "நினைப்பார்"
         },
         {
           "form": "உழவன்",
-          "root": null,
+          "root": "உழவன்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உழும் தொழில் செய்பவன்",
+          "gloss": "உழவன்"
         },
         {
           "form": "சிறந்தொருவர்",
-          "root": null,
+          "root": "சிறந்து + ஒருவர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சிறந்தவராக இருந்து ஒருவர்",
+          "gloss": "சிறந்தவராகிய ஒருவர்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "செய்தநன்",
-          "root": null,
+          "root": "செய்த + நன்று",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செய்த நல்ல காரியம்",
+          "gloss": "செய்த நன்மை"
         },
         {
           "form": "றுள்ளுவர்",
-          "root": null,
+          "root": "உள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நினைவில் கொள்வர்",
+          "gloss": "நினைப்பார்கள்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
+          "root": "சான்றோர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அறிவுடையோர்",
+          "gloss": "பெரியோர்"
         },
         {
           "form": "கயந்தன்னை",
-          "root": null,
+          "root": "கயம் + தன்னை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கீழானவனை",
+          "gloss": "கீழானவனை"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "வைததை",
-          "root": null,
+          "root": "வை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "திட்டியது",
+          "gloss": "திட்டியதை"
         },
         {
           "form": "உள்ளி",
-          "root": null,
+          "root": "உள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நினைத்து",
+          "gloss": "நினைத்து"
         },
         {
           "form": "விடும்.",
-          "root": null,
+          "root": "விடு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செய்து முடிக்கும்",
+          "gloss": "நினைத்துக் கொண்டிருக்கும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றோர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "மற்றவர்கள் தனக்குச் செய்த நன்மைகளை எக்காலத்திலும் மறவாமல் நினைத்துப் போற்றுவதே சான்றோர்களின் உயர்ந்த பண்பாகும்.",
+      "sourceVerse": "naladiyar_356",
+      "references": []
+    },
+    {
+      "title": "கயவர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "தமக்குத் தீமை செய்ததையோ அல்லது தன்னைத் திட்டியதையோ மட்டுமே கயவர்கள் எப்போதும் நினைத்துக்கொண்டு பகையை வளர்ப்பார்கள்.",
+      "sourceVerse": "naladiyar_356",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:59.852007+00:00"
+  },
+  "yazhi_urai": "மலைக்குறவன் மலையின் அழகையும், உழவன் தன் விளைநிலத்தையும் நினைப்பது போல, நல்லவர்கள் தனக்கு செய்த உதவியை மறக்காமல் நினைப்பார்கள். ஆனால், கெட்டவர்கள் தன்னை மற்றவர்கள் திட்டியதை மட்டுமே எப்போதும் நினைத்துக் கொண்டிருப்பார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:59.852007+00:00"
+  },
+  "transliteration": "malai nalam uḷḷum kuṟavan payanda\nviḷai nilam uḷḷum uḻavan ciṟandu oruvar\nseyda nanṟu uḷḷuvar sāṉṟōr kayandannai\nvaidandai uḷḷi viḍum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:59.852007+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:59.852007+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:59.852007+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:59.852007+00:00"
+  }
 }

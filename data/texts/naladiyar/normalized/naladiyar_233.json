@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நுண்ணுணர்வி னாரொடு கூடி நுகர்வுடைமை\nவிண்ணுலகே யொக்கும் விழைவிற்றால் - நுண்ணு஡ல்\nஉணர்வில ராகிய ஊதியம் இல்லார்ப்\nபுணர்தல் நிரயத்துள் ஒன்று.",
-  "urai": null,
+  "urai": "நுட்பமான அறிவுடைய பெரியவர்களுடன் சேர்ந்து இன்பம் துய்த்தல் விண்ணுலக இன்பத்தைப் போன்ற விருப்பத்தைத் தரும். நுட்பமான நெற்றியைக் கொண்டவரே! நுண்ணிய அறிவும் பெறத்தக்க பயனும் இல்லாதவரோடு நட்பு கொள்ளுதல் நரகத்துள் உள்ள துன்பங்களில் ஒன்றாகும். நல்லோருடன் சேரும் நட்பு சுவர்க்கம் போன்றது, அறிவிலிகளுடன் சேரும் நட்பு நரகமாகும்.",
   "english": "Bliss enjoyed with the wise is heaven; association with the ignorant and worthless is hell. Enjoyment of the society of men of refinement resembles the heavenly world in the pleasure it affords. Closest contact with those destitute of fine perception of the value of learned pursuits —men who gain no wisdom from you, nor you from them—is one of the hells.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நுண்ணுணர்வி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுண்மை + உணர்வு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நுண்ணிய அறிவினை உடைய",
+          "gloss": "நுண்ணிய அறிவினை உடைய"
         },
         {
           "form": "னாரொடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நார்",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "அவரோடு என்பதன் திரிபு",
+          "gloss": "அவரோடு"
         },
         {
           "form": "கூடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சேர்ந்து",
+          "gloss": "சேர்ந்து"
         },
         {
           "form": "நுகர்வுடைமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுகர்வு + உடைமை",
+          "urichol": "தொகுதிப் பெயர்",
+          "etymology": "துய்க்கும் தன்மை உடையது",
+          "gloss": "துய்த்தல் உடைமை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "விண்ணுலகே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விண்ணுலகம்",
+          "urichol": "பெயர்ச்சொல் + ஏகாரம்",
+          "etymology": "தேவர் உலகம்",
+          "gloss": "சுவர்க்கமே"
         },
         {
           "form": "யொக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒக்கு",
+          "urichol": "வினைமுற்று",
+          "etymology": "நிகராகும்",
+          "gloss": "ஒக்கும்"
         },
         {
           "form": "விழைவிற்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழைவு",
+          "urichol": "பயநிலை",
+          "etymology": "விருப்பத்தைத் தருவது",
+          "gloss": "விருப்பத்தைத் தரும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நுண்ணு஡ல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுண்மை + நுதல்",
+          "urichol": "விளி",
+          "etymology": "நுண்ணிய நெற்றியை உடையவளே",
+          "gloss": "நுண்ணிய நெற்றியாய்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உணர்வில",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்வு + இல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அறிவு இல்லாத",
+          "gloss": "அறிவு இல்லாத"
         },
         {
           "form": "ராகிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஆகிய",
+          "gloss": "ஆன"
         },
         {
           "form": "ஊதியம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊதியம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பயன்",
+          "gloss": "பயன்"
         },
         {
           "form": "இல்லார்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இல்லாதவரை",
+          "gloss": "இல்லாதவரை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "புணர்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புணர்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சேர்தல்",
+          "gloss": "சேர்தல்"
         },
         {
           "form": "நிரயத்துள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிரயம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "நரகத்தினுள்",
+          "gloss": "நரகத்தினுள்"
         },
         {
           "form": "ஒன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று",
+          "urichol": "எண்ணுப்பெயர்",
+          "etymology": "ஒன்றான துன்பம்",
+          "gloss": "ஒன்று"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நிரயம்",
+      "category": "பண்பாடு",
+      "description": "நிரயம் என்பது நரகத்தைக் குறிக்கும் சொல்லாகும். தீய செயல்களும் அறிவிலார் நட்பும் நரகத்திற்கு இணையான துன்பத்தைத் தரும் என்பது தமிழர் கோட்பாடு.",
+      "sourceVerse": "naladiyar_233",
+      "references": []
+    },
+    {
+      "title": "நுண்ணுதல்",
+      "category": "சொல்",
+      "description": "நுண்மையான நெற்றியை உடையவள் எனத் தலைவியையோ அல்லது கேட்பவரையோ விளிக்கும் மரபுச் சொல்.",
+      "sourceVerse": "naladiyar_233",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.856896+00:00"
+  },
+  "yazhi_urai": "அறிவுள்ள நல்லவங்க கூட சேர்றது விண்ணுலக இன்பம் மாதிரி சந்தோஷத்தைத் தரும். ஆனா, எந்த அறிவும் பயனும் இல்லாதவங்க கூட நட்பு வச்சுக்கிறது நரகத்துல இருக்கிற துக்கத்துக்கு சமம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.856896+00:00"
+  },
+  "transliteration": "nuṇṇuṇarvi nāroṭu kūṭi nukarvuṭaimai\nviṇṇulakē yokkum viḻaiviṟṟāl - nuṇṇutal\nuṇarvila rākiya ūtiyam illāṟ\npuṇartal nirayaṯṟul oṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.856896+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. பாடலில் சீர்களுக்கு இடையேயான மோனை மற்றும் எதுகை நயங்கள் சிறப்பாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.856896+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.856896+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:04.856896+00:00"
+  }
 }

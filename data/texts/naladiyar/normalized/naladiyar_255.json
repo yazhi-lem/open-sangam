@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "புல்லாப்புன் கோட்டிப் புலவ ரிடைப்புக்குக்\nகல்லாத சொல்லும் கடையெல்லாம் - கற்ற\nகடாஅயினும் சான்றவர் சொல்லார் பொருண்மேல்\nபடாஅ விடுபாக் கறிந்து.",
-  "urai": null,
+  "urai": "அறிவற்ற கீழமக்கள், போலிப் புலவர்களின் சபையிலே சென்று தாங்கள் கல்லாதவற்றையும் அறிவற்ற சொற்களையும் பேசுவர். ஆனால், சிறந்த கல்வி கற்ற சான்றோர்கள், தங்களைக் கேட்டு வற்புறுத்தினாலும், கேட்பவர்கள் அக் கல்வியின் உண்மையான பொருளை உணர்ந்து கொள்ள மாட்டார்கள் என்பதை அறிந்து, அப் பொருளைப் பற்றிக் கூறமாட்டார்கள்.",
   "english": "Cast not pearls before swine. All the baser sort consorting with scholars of a heterodox and low school, will utter illiterate rubbish; but men replete with learning, though urgently asked, utter not the results of their learning, knowing that (the asker) would fail to apply their minds to the import of what was said.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "புல்லாப்புன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல்லா + புன்",
+          "urichol": "பண்புத்தொகை / அடைமொழி",
+          "etymology": "புல்லாத (பொருந்தாத) + புல்லிய (இழிந்த)",
+          "gloss": "பொருந்தாத இழிந்த"
         },
         {
           "form": "கோட்டிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோட்டி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சபை, மன்றம்",
+          "gloss": "சபையில்"
         },
         {
           "form": "புலவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புலவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவுடையவன் / புலவன்",
+          "gloss": "புலவர்களின்"
         },
         {
           "form": "ரிடைப்புக்குக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை + புக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இடையே சென்று புகுந்து",
+          "gloss": "இடையே சென்று"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கல்லாத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கற்காத",
+          "gloss": "கற்காதவற்றை"
         },
         {
           "form": "சொல்லும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "வினையெச்சம் / பெயரெச்சம்",
+          "etymology": "சொல்லுகின்ற",
+          "gloss": "சொல்லுவார்கள்"
         },
         {
           "form": "கடையெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை + எல்லாம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழான மக்கள் அனைவரும்",
+          "gloss": "கீழானவர் அனைவரும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நன்றாகக் கற்ற",
+          "gloss": "கல்வி கற்ற"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கடாஅயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடாஅய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கேட்டாலும் / வற்புறுத்தினாலும்",
+          "gloss": "கேட்ட போதிலும்"
         },
         {
           "form": "சான்றவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நிறைந்த அறிவுடையவர்",
+          "gloss": "சான்றோர்கள்"
         },
         {
           "form": "சொல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சொல்ல மாட்டார்கள்",
+          "gloss": "சொல்ல மாட்டார்கள்"
         },
         {
           "form": "பொருண்மேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள் + மேல்",
+          "urichol": "வேற்றுமைத் தொகை",
+          "etymology": "பொருளின் தன்மையின் மீது",
+          "gloss": "பொருளின் மீது"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "படாஅ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "செய்யுிசை அளபெடை",
+          "etymology": "பொருந்தாத",
+          "gloss": "மனம் பொருந்தாத"
         },
         {
           "form": "விடுபாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "கறிந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அறிந்து கொண்டு",
+          "gloss": "அறிந்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கோட்டி",
+      "category": "பண்பாடு",
+      "description": "சபை அல்லது பல கூடும் இடம் என்பதைக் குறிக்கும் சங்க காலச் சொல்.",
+      "sourceVerse": "naladiyar_255",
+      "references": []
+    },
+    {
+      "title": "சான்றவர்",
+      "category": "பண்பாடு",
+      "description": "கல்வியும் ஒழுக்கமும் நிறைந்த பெரியோர்களைச் சான்றோர் என்று சங்க இலக்கியங்களும் அறநூல்களும் குறிப்பிடுகின்றன.",
+      "sourceVerse": "naladiyar_255",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.179659+00:00"
+  },
+  "yazhi_urai": "அறிவில்லாத கீழான மக்கள், போலிப் புலவர்கள் மத்தியில் உட்கார்ந்து தனக்குத் தெரியாததையும் தப்புத்தப்பாகப் பேசுவார்கள். ஆனால், எவ்வளவே கற்றறிந்த சான்றோர்கள், எவ்வளவே வற்புறுத்திக் கேட்டாலும், கேட்பவருக்குப் புரியாது என்று தெரிந்தால் தமக்குத் தெரிந்ததைப் பற்றிப் பேசவே மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.179659+00:00"
+  },
+  "transliteration": "pullāppuṉ kōṭip pulava riṭaippukkuk\nkallāta sollum kaṭaiyellām - kaṟṟa\nkaṭāayiṉum sāṉṟavar sollār poṟuṇmēl\npaṭāa viṭupāk kaṟintu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.179659+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. பாடலில் முதலடி முதல் சீருக்கும் இரண்டாம் அடி முதல் சீருக்கும் மோனை வந்துள்ளது. மேலும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் நன்கு பொருந்தியுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.179659+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.179659+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:47.179659+00:00"
+  }
 }

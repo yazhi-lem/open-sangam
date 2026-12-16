@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அறியாப் பருவத் தடங்காரோ டொன்றி\nநெறியல்ல செய்தொழுகி யவ்வும் - நெறியறிந்த\nநற்சார்வு சாரக் கெடுமே வெயில்முறுகப்\nபுற்பனிப் பற்றுவிட் டாங்கு.",
-  "urai": null,
+  "urai": "அறியாமை நிறைந்த இளமைப் பருவத்தில் கொடிய இயல்புடையவர்களுடன் சேர்ந்து நெறி தவறி நடக்கும் தீய பழக்கங்கள் ஒருவர்க்கேற்படினும், அறநெறி அறிந்த நல்லோரின் சேர்க்கையைப் பெற்றால் அந்தத் தீய இயல்புகள் யாவும் நீங்கிவிடும். வெயில் கடுமையாகக் காயும்போது புல்லின் மீதுள்ள பனித்துளி நீங்குவதைப் போல, நற்சார்வினால் தீமைகள் முற்றிலும் அழிந்துபோம்.",
   "english": "Good companionship cures the follies of youth. In youth unwise, though men consort with haughty ones and walk in lawless ways; yet, when they join with those that know the righteous path, their faults shall melt away as dew from off the grass when sunbeams scorch.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அறியாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "அறி + அப்",
+          "gloss": "அறியாமை உள்ள"
         },
         {
           "form": "பருவத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பருவம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பருவம்",
+          "gloss": "காலம் (இளமைப் பருவம்)"
         },
         {
           "form": "தடங்காரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடங்கார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தடம் + கார்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "டொன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்றி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒன்றி",
+          "gloss": "சேர்ந்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நெறியல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "நெறி",
+          "urichol": "குறிப்புவினையாமுற்று",
+          "etymology": "நெறி + அல்ல",
           "gloss": null
         },
         {
           "form": "செய்தொழுகி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்ஒழுகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்து + ஒழுகி",
+          "gloss": "செய்து நடந்து"
         },
         {
           "form": "யவ்வும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐ",
+          "urichol": "சுட்டுப்பெயர் / அசைச்சொல்",
+          "etymology": "அவ் + உம்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நெறியறிந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறிஅறி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நெறி + அறிந்த",
+          "gloss": "முறைகளை அறிந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நற்சார்வு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்சார்வு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல் + சார்வு",
+          "gloss": "நல்லோரின் சேர்க்கை"
         },
         {
           "form": "சாரக்",
-          "root": null,
+          "root": "சார்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சார் (பொருந்துதல்) என்னும் அடியிலிருந்து பிறந்தது",
+          "gloss": "சேர"
         },
         {
           "form": "கெடுமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "கெடு + ஏ",
+          "gloss": "அழிந்துபோம்"
         },
         {
           "form": "வெயில்முறுகப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெயில்முருக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வெயில் + முறுகப்",
+          "gloss": "வெயில் அதிகமாக"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "புற்பனிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புற்பனி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புல் + பனி",
+          "gloss": "புல் மீதான பனி"
         },
         {
           "form": "பற்றுவிட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பற்றுவிடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பற்று + விட்டு",
+          "gloss": "பற்றினை நீங்கி"
         },
         {
           "form": "டாங்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆங்கு",
+          "urichol": "உவம உருபு",
+          "etymology": "ஆங்கு",
+          "gloss": "அதைப் போல"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நற்சார்வு",
+      "category": "பண்பாடு",
+      "description": "நல்லோர்களின் சேர்க்கை ஒருவரின் அறியாமையையும் தீய பழக்கங்களையும் முற்றிலுமாகப் போக்கும் வல்லமை கொண்டது என்பதை இப்பண்பாட்டுக் குறிப்பு விளக்குகிறது.",
+      "sourceVerse": "naladiyar_171",
+      "references": []
+    },
+    {
+      "title": "பனி உவமை",
+      "category": "பண்பாடு",
+      "description": "வெயில் பட்டவுடன் புற்பனி நீங்குவது போலத் தீய இயல்புகள் நல்லோர் சேர்க்கையால் விலகும் என்ற உவமை சங்க இலக்கிய மரபையொட்டியது.",
+      "sourceVerse": "naladiyar_171",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:57.638919+00:00"
+  },
+  "yazhi_urai": "இளமைப் பருவத்தில் அறியாமையால் கெட்டவர்களுடன் சேர்ந்து தப்புத் தப்பாக நடந்துகொண்டாலும், நல்லவர்கள் வழியைப் பின்பற்றினால் அந்தத் தீமைகள் எல்லாம் சூரிய வெப்பத்தில் பனி மறைவது போலக் காணாமல் போய்விடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:57.638919+00:00"
+  },
+  "transliteration": "aṟiyāp paruvat taṭaṅkārō ṭoṅṟi\nneṟiyalla seytoḻugi yavvum - neṟiyṟinta\nnaṟcārvu sārak keṭumē veyilmurugap\npṟurpanip paṟṟuvit ṭāṅgu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:57.638919+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளால் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:57.638919+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:57.638919+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:47.108306+00:00"
+  }
 }

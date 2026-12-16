@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இழைத்தநாள் எல்லை இகவா பிழைத்தெரிணஇக்\nகூற்றம் குதித்துய்ந்தார் ஈங்கில்லை - ஆற்றப்\nபெரும்பொருள் வைத்தீர், வழங்குமின், நாளைத்\nதழீஇம் தழீஇம் தண்ணம் படும்.",
-  "urai": null,
+  "urai": "மனிதனின் வாழ்நாளுக்கு என்று விதிக்கப்பட்ட எல்லையைக் கடந்து வாழ்தல் இயலாது; எமனைக் கடந்து தப்பிச் சென்றவர்கள் இவ்வுலகில் யாருமில்லை. எனவே, மிகுந்த செல்வத்தைச் சேமித்து வைத்திருப்பவர்களே, அதனைப் பிறருக்குக் கொடுத்து உதவுங்கள்; நாளை உங்களைச் சுற்றிலும் இறுதிச் சடங்கின் முரசுகள் ஒலிக்கக்கூடும்.",
   "english": "Death inevitable. Hoard not ! Man's days pass not their assigned bound. None here on earth have ever escaped death's power, made off and got free. O hoarder of ample wealth, dispense it! On the morn the funeral drum will sound.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இழைத்தநாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "விதிக்கப்பட்ட நாள்",
+          "gloss": "குறிக்கப்பட்ட நாள்"
         },
         {
           "form": "எல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வரம்பு",
+          "gloss": "கால அளவு"
         },
         {
           "form": "இகவா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இக",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "தாண்டாத",
+          "gloss": "மீறாத"
         },
         {
           "form": "பிழைத்தெரிணஇக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிழை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தப்பித்து",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கூற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எமன்",
+          "gloss": "எமன்"
         },
         {
           "form": "குதித்துய்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "தப்பிப் பிழைத்தவர்",
+          "gloss": "தப்பிச் சென்றவர்கள்"
         },
         {
           "form": "ஈங்கில்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈங்கு + இல்",
+          "urichol": "இடைச்சொல் + குறிப்பு வினைமுற்று",
+          "etymology": "இவ்வுலகில் இல்லை",
+          "gloss": "இவ்வுலகில் இல்லை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஆற்றப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மிகப் பெரிய",
+          "gloss": "நிறைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெரும்பொருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை + பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மிக்க செல்வம்",
+          "gloss": "பெரிய செல்வம்"
         },
         {
           "form": "வைத்தீர்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "விடைத்தொடர் வினைமுற்று",
+          "etymology": "சேமித்து வைத்தவர்களே",
+          "gloss": "சேமித்து வைத்திருப்பவர்களே"
         },
         {
           "form": "வழங்குமின்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழங்கு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "கொடுங்கள்",
+          "gloss": "தானம் செய்யுங்கள்"
         },
         {
           "form": "நாளைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாளை",
+          "urichol": "காலப்பெயர்",
+          "etymology": "மறுநாள்",
+          "gloss": "நாளைக்கு"
         }
       ]
     },
@@ -132,37 +132,97 @@
       "words": [
         {
           "form": "தழீஇம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தழுவு",
+          "urichol": "இன்னிசை அளபெடை",
+          "etymology": "தழுவி",
+          "gloss": "சுற்றிக் கொள்ளும்"
         },
         {
           "form": "தழீஇம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தழுவு",
+          "urichol": "இன்னிசை அளபெடை",
+          "etymology": "தழுவி",
+          "gloss": "சுற்றிக் கொள்ளும்"
         },
         {
           "form": "தண்ணம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்ணம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இறப்பு முரசு",
+          "gloss": "சாவுப் பறை"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஒலிக்கும்",
+          "gloss": "ஒலிக்கும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூற்றம்",
+      "category": "பண்பாடு",
+      "description": "உயிரைக் கவரும் கடவுளாகிய எமனைச் சங்க இலக்கியங்களும் அறநூல்களும் 'கூற்றம்' எனக் குறிப்பிடுகின்றன.",
+      "sourceVerse": "naladiyar_006",
+      "references": []
+    },
+    {
+      "title": "தண்ணம் படும்",
+      "category": "பண்பாடு",
+      "description": "இறப்பு நிகழ்ந்ததை அறிவிக்க அல்லது இறுதிச் சடங்கின்போது முழங்கப்படும் பறை அல்லது முரசு 'தண்ணம்' எனப்படுகிறது.",
+      "sourceVerse": "naladiyar_006",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.813677+00:00"
+  },
+  "yazhi_urai": "நமக்குக் குறிப்பிட்ட வாழ்நாள்தான் உண்டு, சாவிலிருந்து யாரும் தப்பிக்க முடியாது. அதனால் சேர்த்து வைத்திருக்கும் பணத்தைப் பிறருக்குக் கொடுங்கள், நாளைக்கே சாவு உங்களைத் தேடி வரலாம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.813677+00:00"
+  },
+  "transliteration": "iḻaitta nāḷ ellai ikavā piḻaitteriṇaik\nkūṟṟam kutittuyntār īṅkillai - āṟṟap\nperumporuḷ vaittīr, vaḻaṅkumin, nāḷait\ntaḻīim taḻīim taṇṇam paṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.813677+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.813677+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.813677+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.813677+00:00"
+  }
 }

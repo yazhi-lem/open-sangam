@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஈண்டுநீர் வையத்துள் எல்லாரும் எத்துணையும்\nவேண்டார்மன் தீய விழைபயன் நல்லவை\nவேண்டினும் வேண்டா விடினும் உற்றபால\nதீண்டா விடுதல் அரிது.",
-  "urai": null,
+  "urai": "பரந்த கடலால் சூழப்பட்ட இவ்வுலகில் உள்ள மக்கள் அனைவரும், எவ்வளவுக்கு எவ்வளவு முயன்றாலும் தீய செயல்களின் பயன்களை விரும்ப மாட்டார்கள்; நல்லவற்றையே விரும்புவர். எனினும், அவர்கள் நல்லவற்றை விரும்பினாலும், விரும்பவிட்டாலும், அவர்களுக்குரிய தீவினையின் பயன் அவர்களை வந்தடைவதைத் தவிர்ப்பது முடியாத செயலாகும். மனிதர்களின் விருப்பத்திற்கு மாறாக அவரவர் முற்பிறப்பு வினையின் பயன் வந்து ஊட்டும் என்பதே இப்பாடலின் கருத்தாகும்.",
   "english": "Desires are unavailing. On the earth begirt by gathering waters no men desire in anywise evil things, but choice fruit of good things. Yet whether they desire, or abhor, it is hard to shun the touch of what fate assigns.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஈண்டுநீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈண்டு + நீர்",
+          "urichol": "பெயரடை / புணர்ச்சி",
+          "etymology": "ஈண்டு (மிகுந்த/பரந்த) + நீர் (கடல்)",
+          "gloss": "பரந்த கடல் நீரால்"
         },
         {
           "form": "வையத்துள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "வையம் (உலகம்) + உள்",
+          "gloss": "உலகத்தில்"
         },
         {
           "form": "எல்லாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லார்",
+          "urichol": "பெயர், பலர்பால்",
+          "etymology": "எல்லார் + உம்",
+          "gloss": "அனைவரும்"
         },
         {
           "form": "எத்துணையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எத்துணை",
+          "urichol": "இடைச்சொல் / அளவை",
+          "etymology": "எத்துணை + உம்",
+          "gloss": "எவ்வளவுக்கு எவ்வளவு"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "வேண்டார்மன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு + ஆர் + மன்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "விரும்புவதில்லை என்னும் பொருளில் அசைநிலை",
+          "gloss": "விரும்ப மாட்டார்கள்"
         },
         {
           "form": "தீய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை",
+          "urichol": "பெயரடை",
+          "etymology": "தீமை என்பதன் திரிபு",
+          "gloss": "தீமையான"
         },
         {
           "form": "விழைபயன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழை + பயன்",
+          "urichol": "பெயரெச்சம் / தொகை",
+          "etymology": "விழைதல் (விரும்புதல்) + பயன்",
+          "gloss": "விரும்பும் பயன்"
         },
         {
           "form": "நல்லவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பவப்பெயர்",
+          "etymology": "நன்மை தருபவை",
+          "gloss": "நல்ல செயல்களை"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வேண்டினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "இறந்தகால வினையெச்சம்",
+          "etymology": "விரும்பினாலும்",
+          "gloss": "விரும்பினாலும்"
         },
         {
           "form": "வேண்டா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "விரும்பாத",
+          "gloss": "விரும்பாத"
         },
         {
           "form": "விடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "விட்டாலும்",
+          "gloss": "விட்டாலும்"
         },
         {
           "form": "உற்றபால",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு + பால்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உற்ற (சேர்ந்த) + பால் (பகுதி/விதி)",
+          "gloss": "விதியால் சேர்ந்த பயன்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "தீண்டா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீண்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தொடுதல்",
+          "gloss": "தீண்டாமல்"
         },
         {
           "form": "விடுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "விடுதல்",
+          "gloss": "நீங்குதல்"
         },
         {
           "form": "அரிது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிது",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "அரியது",
+          "gloss": "கடினமானது (இயலாது)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தீவினைப் பயன்",
+      "category": "பண்பாடு",
+      "description": "மனிதர்கள் நல்லவற்றையே விரும்பினாலும், முற்பிறப்புச் செயல்களின் விளைவாகிய தீய பயன்கள் வந்து சேர்வதை எவராலும் தடுத்து நிறுத்த முடியாது என்ற ஊழ்வினை கோட்பாடு இதில் விளக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_109",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.787958+00:00"
+  },
+  "yazhi_urai": "இந்த உலகத்துல யாருமே கெட்ட விஷயங்கள் நடக்கனும்னு விரும்புறது இல்ல, எல்லாரும் நல்லதே தான் கேப்பாங்க. ஆனா, நாம என்னதான் நல்லதே நெனச்சாலும், நம்ம விதியில என்ன இருக்கோ அது நம்மள வந்து சேராம இருக்கவே முடியாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.787958+00:00"
+  },
+  "transliteration": "īṇḍunīr vaiyaṯṟuḷ ellārum eṯṟuṇaiyum\nvēṇḍārman tīya viḻaipayaḻ naṟṟavai\nvēṇḍiṉum vēṇḍā viḍiṉum uṟṟapāla\ntīṇḍā viḍuṯal aridu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.787958+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் சொல்லுக்கும் இரண்டாம் சொல்லுக்கும் இடையே மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.787958+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.787958+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.787958+00:00"
+  }
 }

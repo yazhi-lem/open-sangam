@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சக்கரச் செல்வம் பெறினும் விழுமியோர்\nஎக்காலும் சொல்லார் மிகுதிச்சொல் - எக்காலும்\nமுந்திரிமேற் காணி மிகுவதேல் கீழ்தன்னை\nஇந்திரனா எண்ணி விடும்.",
-  "urai": null,
+  "urai": "உயர்ந்த குணமுடைய பெரியவர்கள் உலகத்தை ஆளும் சக்கரவர்த்தியின் செல்வத்தைப் பெற்றாலும், எக்காலத்திலும் தற்பெருமை பேசித் தாழ்வான சொற்களைச் சொல்ல மாட்டார்கள். ஆனால், கீழ்மக்கள் தமக்கு முந்திரி மேல் காணி அளவு சிறிய செல்வம் அதிகமானாலும், தன்னையே இந்திரனைப் போலப் பெரியவனாக எண்ணி இறுமாந்து கொள்வார்கள். நல்லவர்கள் எவ்வளவு பெரிய செல்வம் பெற்றாலும் அடக்கமாக இருப்பார்கள், கீழானவர்கள் சிறிய லாபத்தையே பெரியதாக நினைத்து அகம்பாவம் கொள்வார்கள்.",
   "english": "The base intoxicated by some trivial gain. Though they obtain imperial wealth, the excellent never utter a vaunting word ; but if at any time the base see some small fraction added to his scanty store, he will deem himself great as Indra.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சக்கரச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சக்கரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சக்கரவர்த்திக்குரிய ஆணைச் சக்கரம்",
+          "gloss": "பேரரசு"
         },
         {
           "form": "செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல் - செல்வம்",
+          "gloss": "வளம்"
         },
         {
           "form": "பெறினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பெறு + இன் + உம்",
+          "gloss": "பெற்றாலும்"
         },
         {
           "form": "விழுமியோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விழுமியம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விழுமியது உடையவர்",
+          "gloss": "பெரியோர்/மேலோர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எக்காலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எக்காலம்",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "எ + காலம் + உம்",
+          "gloss": "எப்பொழுதும்"
         },
         {
           "form": "சொல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "சொல் + ஆர்",
+          "gloss": "கூற மாட்டார்"
         },
         {
           "form": "மிகுதிச்சொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மிகுதி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மிகுதி + சொல்",
+          "gloss": "தற்பெருமைச் சொல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எக்காலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எக்காலம்",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "எ + காலம் + உம்",
+          "gloss": "எப்பொழுதும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "முந்திரிமேற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முந்திரி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நில அளவைக் குறியீடு",
+          "gloss": "மிகச்சிறிய அளவு"
         },
         {
           "form": "காணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நில அளவு",
+          "gloss": "நில அளவீடு"
         },
         {
           "form": "மிகுவதேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மிகு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "மிகு + வது + ஏல்",
+          "gloss": "அதிகமானால்"
         },
         {
           "form": "கீழ்தன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழ் + தன்னை",
+          "gloss": "தாழ்ந்தவன் தன்னை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "இந்திரனா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இந்திரன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தேவலோகத் தலைவன்",
+          "gloss": "தேவர்களின் தலைவனாக"
         },
         {
           "form": "எண்ணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்ணு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "எண் + இ",
+          "gloss": "நினைத்து"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "விடு + உம்",
+          "gloss": "கருதுவான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சக்கரச் செல்வம்",
+      "category": "பண்பாடு",
+      "description": "சக்கரவர்த்திக்கு உரியதான, உலகம் முழுவதையும் ஆளும் பேரரசுச் செல்வம்.",
+      "sourceVerse": "naladiyar_346",
+      "references": []
+    },
+    {
+      "title": "முந்திரி மற்றும் காணி",
+      "category": "வரலாறு",
+      "description": "பண்டைய காலத்தில் நில அளவைகளைக் குறிக்கப் பயன்படுத்தப்பட்ட மிகச்சிறிய அளவீட்டுப் பெயர்கள்.",
+      "sourceVerse": "naladiyar_346",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:40.788376+00:00"
+  },
+  "yazhi_urai": "நல்லவங்க எவ்வளவோ பெரிய சொத்து கிடைச்சாலும் என்னைக்கும் பெருமை அடிச்சுக்க மாட்டாங்க. ஆனா, கெட்டவங்க கொஞ்சூண்டு லாபம் கிடைச்சாக்கூட தன்னை இந்திரனேன்னு நெனச்சுக்கிட்டு ரொம்ப பெருமை பேசுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:40.788376+00:00"
+  },
+  "transliteration": "cakkarc celvam peṟiṟum viḻumiyōr\nekkālum collār miguticcol - ekkālum\nmuntirimēṟ kāṇi miguvātēl kīḻtaṉṉai\nintiraṉā eṇṇi viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:40.788376+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் அமைந்துள்ளது. இந்நான்கு அடி வெண்பாவில் முதல் எழுத்துகள் ஒன்றி வருமாறு எதுகையும், முதல் அடி முதல் சொல் மற்றும் இரண்டாம் அடி முதல் சொல் மோனை நயமும் கொண்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:40.788376+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:40.788376+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:40.788376+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஈத லிசையா திளமைசேண் நீங்குதலால்\nகாத லவரும் கருத்தல்லர் - காதலித்து\nஆதுநா மென்னு மவாவினைக் கைவிட்டுப்\nபோவதே போலும் பொருள்.",
-  "urai": null,
+  "urai": "இளமைப் பருவம் தொலைவில் நீங்கிவிட்டதால் பிறர்க்கு உதவி செய்வதும் இயலாது; நம்மை விரும்புவாரும் நம்மிடம் நல்மதிப்பு உடையவராக இல்லை. ஆதலால், இன்பங்களை விரும்பி மேலும் பலவற்றை அடைவோம் என்னும் ஆசையைக் கைவிட்டுத் துறவு பூண்டு செல்வதே சிறந்த வாழ்க்கைப் பொருளாகும். இதுவே மனிதர் அடையத்தக்க உண்மையான பெருமையாகும்.",
   "english": "Renunciation of desire is ‘greatness.' To give is no longer ours; and youth is gone far off ; our once beloved ones think of us no more! To depart, having abandoned 'desire' that bids us love and hope for future joys, appears the thing that's meet.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஈத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஈதல் என்பதன் திரிபு",
+          "gloss": "கொடை அளிப்பதற்கு"
         },
         {
           "form": "லிசையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயை",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "இயையாத (பொருந்தாத)",
+          "gloss": "முடியாமல் போவதால்"
         },
         {
           "form": "திளமைசேண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இளமை + சேண்",
+          "urichol": "பெயர்ச்சொல் தொடர்",
+          "etymology": "சேண் = தொலைவு",
+          "gloss": "இளமைப் பருவம் தொலைவில் நீங்குதலால்"
         },
         {
           "form": "நீங்குதலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீங்கு",
+          "urichol": "காரணப் பெயரெச்ச விகுதி பெற்ற சொல்",
+          "etymology": "நீங்கு + தல் + ஆல்",
+          "gloss": "விலகிச் செல்வதால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "காத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காதல் என்பதன் சுருக்கம்",
+          "gloss": "அன்பு கொண்ட"
         },
         {
           "form": "லவரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர் + உம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காதலர் + உம்",
+          "gloss": "உறவினர்களும் (நம்மைக்)"
         },
         {
           "form": "கருத்தல்லர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருத்து + அல்லர்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "கருத்து உடையவர் அல்லர்",
+          "gloss": "நினைவு கொள்ளாதவராயினர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "காதலித்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதலி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காதலி + த்து",
+          "gloss": "விரும்பி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஆதுநா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது + நாம்",
+          "urichol": "வினாப்பெயர் + சுட்டு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "மென்னு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "மவாவினைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவா",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு ஏற்ற சொல்",
+          "etymology": "அவா (ஆசை) என்பதன் திரிபு",
+          "gloss": "பேராசையை"
         },
         {
           "form": "கைவிட்டுப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைவிடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கை + விடு + த் + பு",
+          "gloss": "துறந்துவிட்டு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "போவதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போ",
+          "urichol": "தொழில் பெயர் / ஏகார இடைச்சொல்",
+          "etymology": "போ + து + ஏ",
+          "gloss": "செல்வதே"
         },
         {
           "form": "போலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போலும்",
+          "urichol": "உவம உருபு / பயனிலை",
+          "etymology": "போலும்",
+          "gloss": "போன்றதாகும்"
         },
         {
           "form": "பொருள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருள்",
+          "gloss": "வாழ்க்கைப் பயன் / உண்மை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "துறவுப் பெருமை",
+      "category": "பண்பாடு",
+      "description": "இளமை நீங்கி, ஈகைக்கு வழியின்றி, சுற்றத்தாரும் கைவிட்ட நிலையில் உலகப் பற்றுகளைத் துறந்து செல்வதே ஞானியரின் வாழ்க்கை நெறியாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_181",
+      "references": []
+    },
+    {
+      "title": "அவா",
+      "category": "சொல்",
+      "description": "பேராசை அல்லது பற்றுதலைக் குறிக்கும் சங்க இலக்கியச் சொல்.",
+      "sourceVerse": "naladiyar_181",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.031738+00:00"
+  },
+  "yazhi_urai": "இளமையும் போய்விட்டது, யாருக்கும் உதவி பண்ணவும் முடியல, நம்மைச் சுற்றியிருந்தவங்களும் நம்மைக் கண்டுக்கிறதில்லை. அதனால ஆசைகளை எல்லாம் விட்டுட்டு ஒதுங்கி வாழ்றதுதான் வாழ்க்கைக்கு நல்லது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.031738+00:00"
+  },
+  "transliteration": "īda lisaiyā ðiḷamaisēṇ nīṅkutalāl\nkātalavarum karuttallar - kātalittu\nātunā mennu mavāvinaik kaivittup\npōvatē pōlum poruḷ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.031738+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.031738+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:14.031738+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:53.035678+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தமரென்று தாங்கொள்ளப் பட்டவர் தம்மைத்\nதமரன்மை தாமறிந்தா ராயின், - அவரைத்\nதமா஢னும் நன்கு மதித்துத் தமரன்மை\nதம்முள் அடக்கிக் கொளல்.",
-  "urai": null,
+  "urai": "நம்முடைய உறவினர் என்று கருதி நாம் ஏற்றுக்கொண்டவர்கள், உண்மையில் நம்முடையவர் அல்லர் என்பதைத் தாமே உணர்ந்துகொண்டால், அப்பொழுதும் அவர்களை முன்பைவிடச் சிறунறாக மதிக்க வேண்டும். மேலும், அவர்கள் நம்முடையவர் அல்லர் என்ற உண்மையை நம் மனத்திற்குள்ளேயே அடக்கி மறைத்துக் கொள்ள வேண்டும். நட்பில் பிழை செய்பவரிடத்தும் அன்பு மாறாமல் இருக்க வேண்டும் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "If friends prove unfaithful, love them the more, and keep the secret of their unfaithfulness in your own bosom. If we perceive those we have accepted as our own to be not really ours, we must pay even more respect to them than to our own, and keep concealed in our own mind the fact that they are not really ours.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தமரென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்",
+          "urichol": "பெயரெச்ச விகுதி / வினையெச்சம்",
+          "etymology": "தம் + என்று",
+          "gloss": "நம்முடையவர் என்று"
         },
         {
           "form": "தாங்கொள்ளப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாள்/கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாம் + கொள்ளப்",
+          "gloss": "தாம் ஏற்றுக்கொண்ட"
         },
         {
           "form": "பட்டவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "படு + அ வர்",
+          "gloss": "நபர்கள்"
         },
         {
           "form": "தம்மைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம் + ஐ",
+          "gloss": "தம்மை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தமரன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தமர் + அன்மை",
+          "gloss": "உறவினர் அல்லாமை"
         },
         {
           "form": "தாமறிந்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்/அறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாம் + அறிந்தால்",
+          "gloss": "தாமே அறிந்தால்"
         },
         {
           "form": "ராயின்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "இடைச்சொல் / வினை எச்ச விகுதி",
+          "etymology": "ஆகுதல் என்பதன் திரிபு",
+          "gloss": "ஆவாராயின் / ஆனால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அவரைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அவர் + ஐ",
+          "gloss": "அவர்களை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தமா஢னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமர்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "நன்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "நன்கு",
+          "gloss": "நன்றாக"
         },
         {
           "form": "மதித்துத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மதித்து",
+          "gloss": "மlத்து"
         },
         {
           "form": "தமரன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தமர் + அன்மை",
+          "gloss": "உறவினர் அல்லாமை"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தம்முள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தம் + உள்",
+          "gloss": "தமக்குள்ளே"
         },
         {
           "form": "அடக்கிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அடக்கி",
+          "gloss": "அடக்கி"
         },
         {
           "form": "கொளல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வியங்கோள் வினை",
+          "etymology": "கொள் + அல்",
+          "gloss": "கொள்ள வேண்டும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பில் பொறுமை",
+      "category": "பண்பாடு",
+      "description": "உறவினர் அல்லது நண்பர்கள் நம்மிடம் அன்பில்லாமல் நடந்து கொண்டாலும், அதனை வெளிப்படையாகக் கூறாமல் பொறுத்துச் செல்ல வேண்டும் என்ற தமிழர்களின் பண்பாட்டு நெறி இதில் வெளிப்படுகிறது.",
+      "sourceVerse": "naladiyar_229",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.142412+00:00"
+  },
+  "yazhi_urai": "நம்மவங்கன்னு நெனைச்சவங்க நம்மவங்க இல்லன்னு தெரிஞ்சாலும், அவங்கள இன்னும் நல்லாவே மதிக்கணும். அவங்க நம்மவங்க இல்லங்கிறத வெளிய சொல்லாம, மனசுக்குள்ளயே வச்சு மறைச்சுக்கணும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.142412+00:00"
+  },
+  "transliteration": "damareṉṟu tāṅkoḷḷap paṭṭavar tammait\ndamaraṉmai tāmaṟintā rāyiṉ, - avrait\ndamāṉuṁ naṅku matittut damaraṉmai\ntammuḷ aṭakkik koḷal.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.142412+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் அமைந்துள்ளது. நான்கு அடிகளைக் கொண்ட இந்த வெண்பாவில் முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.142412+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:00.142412+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:06.099793+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தம்மை இகழ்வாரைத் தாமவரின் முன்னிகழ்க\nஎன்னை அவரொடு பட்டது - புன்னை\nவிற்றபூங் கமழ்கானல் வீங்குநீர்ச் சேர்ப்ப\nஉற்றபால யார்க்கும் உறும்.",
-  "urai": null,
+  "urai": "புன்னை மரங்கள் நிறைந்த மணல் பரப்பையும் குளிர்ந்த நீரையு உடைய கடற்சேர்ப்பனே! தம்மை இகழ்ந்து பேசுபவரைத் தாமும் அவர் முகத்திற்கு முன்பாகவே இகழ்ந்து விடுக; அவர்களுடன் உறவு கொள்வதால் வரும் இளிவரவு என்னே? எவர்க்கும் அவரவர்க்கு ஊழால் வந்தடைந்த விளைவு எக்காலத்திலும் வந்து சேரும்.",
   "english": "Scorn the scorners. When men scorn you, before their faces scorn them too ! what has a man to do with them? — Lord of shore where beauteous Punnai-flowers perfume the glades that surround the swelling tide, — what fated comes to all!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "புடைபெயர் பெயர்ச்சொல்",
+          "etymology": "தான் என்பதன் பன்மை",
+          "gloss": "தம்மை"
         },
         {
           "form": "இகழ்வாரைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இகழ்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "இகழ் + வார் + ஐ",
+          "gloss": "அவமதிப்பவரை"
         },
         {
           "form": "தாமவரின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாம் + அவர் + இன்",
+          "gloss": "தாமே அவர்முன்"
         },
         {
           "form": "முன்னிகழ்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முன் நிகழ்க",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "முன் + நிகழ்க",
+          "gloss": "முன்பாக இகழ்ந்து விடுக"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "என்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "வினாச்சொல்",
+          "etymology": "என் + ஐ",
+          "gloss": "என்ன பயன்"
         },
         {
           "form": "அவரொடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அவர் + ஒடு",
+          "gloss": "அவரோடு"
         },
         {
           "form": "பட்டது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினைச்செச்சம்",
+          "etymology": "படு + து",
+          "gloss": "சேர்ந்தது (பயன்)"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "புன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புன்னை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மரவகை",
+          "gloss": "புன்னை மரம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "விற்றபூங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரிந்த பூ",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "விரிந்த + பூ",
+          "gloss": "மலர்ந்த பூக்கள்"
         },
         {
           "form": "கமழ்கானல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கமழ் கானல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கமழ் + கானல்",
+          "gloss": "மணம் வீசும் சோலை"
         },
         {
           "form": "வீங்குநீர்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீங்கு நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வீங்கு + நீர்",
+          "gloss": "பெருக்கெடுக்கும் கடல் நீர்"
         },
         {
           "form": "சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்ப்பன்",
+          "urichol": "விளிச்சொல்",
+          "etymology": "கடற்கரைத் தலைவன்",
+          "gloss": "கடற்கரைத் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உற்றபால",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு பால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உற்ற + பால்",
+          "gloss": "விதியால் நேர்ந்தது"
         },
         {
           "form": "யார்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "பெயரிடைச்சொல் / நான்காம் வேற்றுமைப் பொருள்",
+          "etymology": "யார் + கும் (இடைச்சொல்)",
+          "gloss": "எல்லாருக்கும்"
         },
         {
           "form": "உறும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "உறுதல்",
+          "gloss": "வந்து சேரும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஊழ்வினை",
+      "category": "பண்பாடு",
+      "description": "எவர்க்கும் அவரவர்க்குரிய விதிப்பயன் (ஊழ்) தவறாமல் வந்து சேரும் என்ற சமணக் கொள்கையின் தாக்கம் நாலடியாரில் வெளிப்படுகிறது.",
+      "sourceVerse": "naladiyar_117",
+      "references": []
+    },
+    {
+      "title": "சேர்ப்பன்",
+      "category": "சொல்",
+      "description": "நெய்தல் நிலத் தலைவனைக் குறிக்கும் உரிச்சொல் ஆகும்.",
+      "sourceVerse": "naladiyar_117",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:20.094898+00:00"
+  },
+  "yazhi_urai": "உங்களை அவமதிப்பவர்களை நீங்களும் திரும்ப அவமதித்துவிடுங்கள். அவர்களுடன் பழகுவதால் என்ன பயன்? கடலோரத் தலைவனே, விதிப்படி யாருக்கு என்ன நடக்க வேண்டுமோ அது எவர்க்கும் எக்காலத்திலும் நடக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:20.094898+00:00"
+  },
+  "transliteration": "tammai ikal̲vāraīt tāmavarin munnikal̲ka\nennai avarodu pattadu - punnai\nviṟṟapūṅ kamal̲kānal vīṅgunīrச் sērppa\nuṟṟapāla yārkkum uṟum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:20.094898+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:20.094898+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:20.094898+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:38.936401+00:00"
+  }
 }

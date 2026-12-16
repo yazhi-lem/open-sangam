@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "திருத்தன்னை நீப்பினும் தெய்வம் செறினும்\nஉருத்த மனத்தோ டுயர்வுள்ளி னல்லால்\nஅருத்தம் செறிக்கும் அறிவிலார் பின்சென்று\nஎருத்திறைஞ்சி நில்லாதாம் மேல்.",
-  "urai": null,
+  "urai": "செல்வத்தை உடைய தந்தை கைவிட்டாலும், தெய்வங்கள் கோபித்தாலும், மானம் மிகுந்த மேலோர் சினம்கொண்ட மனத்துடன் தங்களின் உயர்வான நிலையை எண்ணுவார்களே தவிர, பொருளைச் சேர்த்து வைத்துப் பாதுகாக்கத் தெரியாத அறியாதவர்களின் பின்னே சென்று, கழுத்தை வளைத்து வணங்கி நிற்க மாட்டார்கள். உயர்ந்தவர்கள் எத்தகைய வறுமை நிலையிலும் தம் மானத்தை விட்டுத் தாழ்ந்து நிற்க மாட்டார்கள் என்பதை இப்பாடல் விளக்குகிறது. இரத்தல் இகழ்ச்சி என்ற கொள்கையை அடிப்படையாகக் கொண்டு இப்பாடல் எழுதப்பட்டுள்ளது.",
   "english": "No reverses bend the noble spirit. Though fortune forsake him, and fate frown, the man of lofty soul, dwelling with steadfast mind on things above, disdains to stand with bending neck in the train of the foolish who hoard their wealth.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "திருத்தன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரு + தந்தை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வத்தைத் தரும் தந்தை",
+          "gloss": "செல்வமுடைய தந்தை"
         },
         {
           "form": "நீப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீங்கு",
+          "urichol": "இடைச்சொல் (இசையெச்சம்)",
+          "etymology": "நீங்கினாலும்",
+          "gloss": "கைவிட்டாலும்"
         },
         {
           "form": "தெய்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெய்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தெய்வம்",
+          "gloss": "கடவுள்"
         },
         {
           "form": "செறினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சினத்தாலும் / கோபித்தாலும்",
+          "gloss": "கோபித்தாலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "உருத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உருக்கு / உரு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சினந்த",
+          "gloss": "சினம்கொண்ட"
         },
         {
           "form": "மனத்தோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல் (புணர்ச்சி விகாரம்)",
+          "etymology": "மனத்துடன்",
+          "gloss": "மனத்தோடு"
         },
         {
           "form": "டுயர்வுள்ளி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயர்வு + உள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உயர்வை நினைத்து",
+          "gloss": "உயர்ந்த நிலையை நினைத்து"
         },
         {
           "form": "னல்லால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல் + ஆல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அன்றி",
+          "gloss": "அல்லாமல்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "அருத்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அர்த்தம் / பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம் / பொருள்",
+          "gloss": "செல்வம்"
         },
         {
           "form": "செறிக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செறி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சேமிக்கின்ற",
+          "gloss": "சேர்த்துவைக்கும்"
         },
         {
           "form": "அறிவிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு + இலார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவு இல்லாதவர்கள்",
+          "gloss": "அறிவற்றவர்கள்"
         },
         {
           "form": "பின்சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின் + செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பின்னே சென்று",
+          "gloss": "பின்னே சென்று"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "எருத்திறைஞ்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எருத்து + இறைஞ்சு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கழுத்தை வளைத்து",
+          "gloss": "கழுத்தை வளைத்து வணங்கி"
         },
         {
           "form": "நில்லாதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நிற்க மாட்டார்கள்",
+          "gloss": "நிற்க மாட்டார்கள்"
         },
         {
           "form": "மேல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேலோர்",
+          "gloss": "உயர்ந்தோர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இரவச்சம்",
+      "category": "பண்பாடு",
+      "description": "மற்றவர்களிடம் சென்று பிச்சை கேட்பது அல்லது பொருள் உதவி பெறுவது தமிழ்ப் பண்பாட்டில் மிக இழிவான செயலாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_304",
+      "references": []
+    },
+    {
+      "title": "மானம்",
+      "category": "பண்பாடு",
+      "description": "உயர்குடிப் பிறந்தோர் எவ்வளவு பெரிய வறுமை வந்தாலும் தன்மானத்தை இழந்து பிறரிடம் கையேந்தக் கூடாது என்ற அறக்கருத்து வலியுறுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_304",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:20.852475+00:00"
+  },
+  "yazhi_urai": "செல்வம் போனால் என்ன, தெய்வம் கோபித்தால் என்ன, உயர்ந்தவர்கள் எப்போதுமே தன்மானத்தை இழக்க மாட்டார்கள். பணத்தை மட்டும் சேர்த்து வைத்துவிட்டுப் பண்பில்லாத முட்டாள்களிடம் போய், அவர்கள் பின்னே கை கட்டி, தலை தாழ்த்தி நிற்க மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:20.852475+00:00"
+  },
+  "transliteration": "tiruttaṉṉai nīppiṉum teyvam ceṟiṉum\nurutta maṉattō ṭuyarvuḷḷi ṉallāl\naruttam ceṟikkum aṟivilār piṉceṟṟu\neruttiraiñci nillādām mēl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:20.852475+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும், இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:20.852475+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:20.852475+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:20.852475+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "முற்றற் சிறுமந்தி முற்பட்ட தந்தையை\nநெற்றுக்கண் டன்ன விரலான் ஞெமிர்த்திட்டுக்\nகுற்றிப் பறிக்கும் மலைநாட இன்னாதே\nஒற்றுமை கொள்ளாதார் நட்பு.",
-  "urai": null,
+  "urai": "முற்றிய பருவமில்லாத சிறிய மந்தி, தன் தந்தையை நெற்றிக்காயைப் போன்ற விரலால் கொட்டியும், குத்தியும் பழங்களைப் பறிக்கும் மலைநாடனே! மன ஒற்றுமை இல்லாதவருடன் கொள்ளும் நட்பு மிகவும் துன்பம் தருவதாகும். இது பொருந்தாத நட்பின் தீமையைக் குறும்பு செய்யும் குரங்குகளின் இயல்போடு ஒப்பிட்டுக் கூறுகிறது.",
   "english": "Friendship with the uncongenial is bad. Lord of the hilly land where the immature little monkey, with its finger like a bean-pod, will flip its father when it meets him, and poke him and snatch fruit from him! Afflictive indeed is friendship with the uncongenial.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "முற்றற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முற்று + அற்",
+          "gloss": "முற்றிய பருவமில்லாத"
         },
         {
           "form": "சிறுமந்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை + மந்தி",
+          "urichol": "பெயர்த் தொகை",
+          "etymology": "சிறிய பெண் குரங்கு",
+          "gloss": "சிறிய குரங்கு"
         },
         {
           "form": "முற்பட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முற்படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "எதிரில் வந்த / அணுகிய",
+          "gloss": "எதிரில் நின்ற"
         },
         {
           "form": "தந்தையை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தந்தை",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு",
+          "etymology": "தந்தை என்னும் சொல்",
+          "gloss": "தந்தையை"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "நெற்றுக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெற்று + கண்",
+          "urichol": "உவம உருபு",
+          "etymology": "நெற்றின் வடிவம் போன்ற",
+          "gloss": "நெற்றிக்காய் போன்ற"
         },
         {
           "form": "டன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்ன",
+          "urichol": "உவம உருபு",
+          "etymology": "போன்ற என்னும் பொருள்",
+          "gloss": "போன்ற"
         },
         {
           "form": "விரலான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரல்",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "விரலால்",
+          "gloss": "விரலால்"
         },
         {
           "form": "ஞெமிர்த்திட்டுக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஞெமிறு / குத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "கொட்டியும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "குற்றிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "குத்துதல்",
+          "gloss": "குத்தியும்"
         },
         {
           "form": "பறிக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பறி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பறிக்கும் செயல்",
+          "gloss": "பறிக்கின்ற"
         },
         {
           "form": "மலைநாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலைநாடு",
+          "urichol": "விளி, பெயர்",
+          "etymology": "மலைநாட்டை உடையவன்",
+          "gloss": "மலைநாட்டுத் தலைவனே"
         },
         {
           "form": "இன்னாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்னா",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "துன்பம் தருவது",
+          "gloss": "துன்பம் தருவதாகும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "ஒற்றுமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒற்றுமை",
+          "urichol": "பண்புப் பெயர்",
+          "etymology": "ஒன்றுபடுதல்",
+          "gloss": "மன ஒற்றுமை"
         },
         {
           "form": "கொள்ளாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கொள்ளாதவர்கள்",
+          "gloss": "கொள்ளாதவர்களுடைய"
         },
         {
           "form": "நட்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ந நட்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நண்பாண்மை",
+          "gloss": "நட்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூடா நட்பு",
+      "category": "பண்பாடு",
+      "description": "மனம் பொருந்தாதவர்களுடன் கொள்ளும் நட்பு ஒரு நாளும் உதவாது என்பதை மலைநாட்டு இயற்கைக் காட்சியோடு இணைத்து இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_237",
+      "references": []
+    },
+    {
+      "title": "மந்தியின் குறும்பு",
+      "category": "பண்பாடு",
+      "description": "சிறிய மந்தி தன் தந்தையை எதிர்த்து நின்று குறும்பு செய்வதை மலைநாட்டின் சிறப்புக் காட்சியாகப் புலவர் விவரிக்கிறார்.",
+      "sourceVerse": "naladiyar_237",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.032462+00:00"
+  },
+  "yazhi_urai": "குரங்குக் குட்டி தன் தந்தையை நெற்றிக்காய் போன்ற விரலால் குத்திக் காய் பறிக்கும் மலைநாட்டுத் தலைவா! மனம் ஒத்துப்போகாதவர்களுடன் கொள்ளும் நட்பு எப்போதும் துன்பத்தையே தரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.032462+00:00"
+  },
+  "transliteration": "muṟṟaṟ ciṟumanti muṟpaṭṭa tantyaiyai\nneṟṟukkaṇ ṭanna viralān ṅyemirttiṭṭuk\nkuṟṟip paṟikkum malaināṭa innātē\notṟumai koḷḷātār naṭpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.032462+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.032462+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.032462+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.032462+00:00"
+  }
 }

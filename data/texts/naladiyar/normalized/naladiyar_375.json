@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பாம்பிற் கொருதலை காட்டி ஒருதலை\nதேம்படு தெண்கயத்து மீன்காட்டும் - ஆங்கு\nமலங்கன்ன செய்கை மகளிர்தோள் சேர்வர்\nவிலங்கன்ன வெள்ளறிவி னார்.",
-  "urai": null,
+  "urai": "இனிய நீரையுடைய தெளிந்த குளத்தில் விளா மீன் பாம்பிற்கு ஒரு தலையைக் காட்டி, மீனுக்கு மற்றொரு தலையைக் காட்டுவது போல வஞ்சகச் செயல்களைச் செய்யும் பொதுமகளிரின் தோள்களை, விலங்கினை ஒத்த அறியாமை உடையவர்கள் சேருவார்கள். இப்பாடல் பொதுமகளிரின் வஞ்சக இயல்பினையும், அதனை அறியாமல் அவரிடம் செல்பவர்களின் அறிவற்ற தன்மையையும் விளக்குகிறது. விலங்கு போன்ற புத்தியை உடையவர்கள் மட்டுமே இத்தகைய ஏமாற்றுக்காரர்களின் கூட்டுறவை நாடுவர்.",
   "english": "Wantons and their paramours. The silly ones, who are as beasts, seek the embraces of women who are like the eel, which shows one head to the snake, and another head to the fish, in the sweet clear lake : (are of a double and deceitful nature).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பாம்பிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாம்பு",
+          "urichol": "பெயர்ச்சொல் (இன்-ஐந்தாம் வேற்றுமை உருபு)",
+          "etymology": "பாம்பு என்னும் விலங்கைக் குறிக்கும் சொல்",
+          "gloss": "பாம்பிற்கு"
         },
         {
           "form": "கொருதலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருதலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கு + ஒருதலை (சந்தி பெற்று வந்தது)",
+          "gloss": "ஒரு தலையை"
         },
         {
           "form": "காட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காட்டுதல் என்னும் செயலைக் குறிக்கும்",
+          "gloss": "காட்டி"
         },
         {
           "form": "ஒருதலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருதலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒன்றான பகுதி அல்லது தலை",
+          "gloss": "மறுதலையை / மற்றொரு தலையை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தேம்படு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேம்படு",
+          "urichol": "பெயரடை",
+          "etymology": "தேன் படும் (தேன் நிறைந்த)",
+          "gloss": "தேன் பொருந்திய"
         },
         {
           "form": "தெண்கயத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெண்கயம்",
+          "urichol": "பெயர்ச்சொல் (அத்து-சாரியை)",
+          "etymology": "தெளிந்த + கயம் (குளம்)",
+          "gloss": "தெளிந்த குளத்தில் உள்ள"
         },
         {
           "form": "மீன்காட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மீன்காட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மீனைக் காட்டும் தன்மை",
+          "gloss": "மீனைக் காட்டும் (விளா மீன்)"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஆங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உவம உருபு / அசைச்சொல்",
+          "gloss": "அதைப்போல"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மலங்கன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலம்",
+          "urichol": "பெயரடை",
+          "etymology": "விளா மீன் (மலங்கு) போன்ற",
+          "gloss": "மலங்கு மீனைப் போன்ற"
         },
         {
           "form": "செய்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செயல் என்னும் சொல்லின் திரிபு",
+          "gloss": "செயல்களை உடைய"
         },
         {
           "form": "மகளிர்தோள்",
-          "root": null,
-          "urichol": null,
+          "root": "மகள் + தோள்",
+          "urichol": "பெயரெச்சம் / இருபெயரொட்டுப் பண்புத்தொகை",
           "etymology": null,
-          "gloss": null
+          "gloss": "பொதுமகளிரின் தோள்களை"
         },
         {
           "form": "சேர்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சேர்தல் என்னும் வினையின் பலர்பால் வினைமுற்று",
+          "gloss": "அடைவர்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "விலங்கன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விலங்கு",
+          "urichol": "பெயரடை",
+          "etymology": "விலங்கு + அன்ன (போன்ற)",
+          "gloss": "விலங்கினைப் போன்ற"
         },
         {
           "form": "வெள்ளறிவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெள்ளறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வெண்மை + அறிவு (அறிவற்ற தன்மை)",
+          "gloss": "அறிவில்லாத"
         },
         {
           "form": "னார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்",
+          "urichol": "விகுதி",
+          "etymology": "பலர்பால் விகுதி",
+          "gloss": "மனிதர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொது மகளிர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "பொதுமகளிர் தம்மைக் நாடி வருபவர்களிடம் வஞ்சகமாகவும், நிலை இல்லாத தன்மையுடனும் நடந்து கொள்வர் என்பதை உவமை வாயிலாக இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_375",
+      "references": []
+    },
+    {
+      "title": "விலங்கு ஒப்பீடு",
+      "category": "பண்பாடு",
+      "description": "சரியான பகுத்தறிவு இல்லாமல் தீயவர்களை நாடிச் செல்வதை விலங்குடன் ஒப்பிட்டு சங்க மற்றும் பிற்கால இலக்கியங்கள் இகழ்ந்துரைக்கின்றன.",
+      "sourceVerse": "naladiyar_375",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:37.625099+00:00"
+  },
+  "yazhi_urai": "குளத்தில் இருக்கும் விளா மீன் பாம்புக்கு ஒரு முகத்தையும், மீனுக்கு இன்னொரு முகத்தையும் காட்டி ஏமாற்றுவது போல நடக்கும் பொதுமகளிரை நம்பி அவர்களுடன் சேருவோர், விலங்கைப் போன்ற முட்டாள்கள் ஆவர். இவர்கள் நல்லதும் கெட்டதும் அறியாத அறிவிலிகள் ஆவர்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:37.625099+00:00"
+  },
+  "transliteration": "pāmpiṟ koru talai kāṭṭi oru talai\ntēmpaṭu teṇkayattu mīṉkāṭṭum - āṅku\nmalaṅkaṉṉa ceykai makaḷirtōḷ cērvar\nvilṅkaṉṉa veḷḷaṟivi ṉār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:37.625099+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும், இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:37.625099+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:37.625099+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:50.547759+00:00"
+  }
 }

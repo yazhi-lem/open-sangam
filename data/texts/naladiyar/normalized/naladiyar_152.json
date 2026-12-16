@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இசையும் எனினும் இசையா தெனினும்\nவசைதீர எண்ணுவர் சான்றோர் - விசையின்\nநா஢மா உளங்கிழித்த அம்பினின் தீதோ,\nஅரிமாப் பிழைப்பெய்த கோல்?",
-  "urai": null,
+  "urai": "செயல் கை கூடினாலும் கூடாவிட்டாலும், சான்றோர் எப்போதும் பழி வராத வகையிலேயே எதையும் சிந்தித்துச் செயல்படுவர். விசையுடன் எய்த அம்பானது, அஞ்சி ஓடும் நரியின் உடலைக் கிழித்ததைவிட, குறி தவறி அரிமாவைத் (சிங்கம்) தாக்காமல் விட்ட அம்புதான் தீயதோ? (இல்லை, பெரிய குறிக்கோளுடன் தவறினாலும் அதுவே பெருமைக்குரியது).",
   "english": "Aim high! Better miss a lion, than hit a jackal Whether success attend, or do not attend the work, the excellent will even ponder blameless ends.—Is the shaft that missed the lion worse than the arrow sent forth, that with its impulse pierced the jackal's heart?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இசையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இசை",
+          "urichol": "வினைமுற்று",
+          "etymology": "இசைதல் (பொருந்துதல்/நிகழ்தல்)",
+          "gloss": "பொருந்தும் எனினும்"
         },
         {
           "form": "எனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனும",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என + உம்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "இசையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இசை",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "இசையாமை",
+          "gloss": "பொருந்தாத"
         },
         {
           "form": "தெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனும",
+          "urichol": "இடைச்சொல்",
+          "etymology": "து + எனினும்",
+          "gloss": "ஆனாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வசைதீர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வசை",
+          "urichol": "எச்சவிகுதி",
+          "etymology": "வசை + தீர",
+          "gloss": "பழி நீங்கும்படி"
         },
         {
           "form": "எண்ணுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "வினைமுற்று",
+          "etymology": "எண்ணுதல்",
+          "gloss": "சிந்திப்பார்கள்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால்பு + ஓர்",
+          "gloss": "அறிஞர்கள் / மேன்மக்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விசையின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விசை",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "வேகம்",
+          "gloss": "வேகத்துடன்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நா஢மா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாய்மா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாய் + மா (நரி)",
+          "gloss": "நரி"
         },
         {
           "form": "உளங்கிழித்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உளம் கிழி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உளம் + கிழித்த",
+          "gloss": "உள்ளத்தைக் கிழித்த"
         },
         {
           "form": "அம்பினின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அம்பு",
+          "gloss": "அம்பினை விட"
         },
         {
           "form": "தீதோ,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீது",
+          "urichol": "வினாச் சொல்",
+          "etymology": "தீது + ஓ",
+          "gloss": "தீமையானதோ"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அரிமாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிமா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிங்கம்",
+          "gloss": "சிங்கத்தின் மேல்"
         },
         {
           "form": "பிழைப்பெய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிழைப்பு எய்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பிழைத்து + எய்திய",
+          "gloss": "குறிதவறிய"
         },
         {
           "form": "கோல்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அம்பு",
+          "gloss": "அம்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றோர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "பயன் கருதாமல் பழி வராத செயல்களை மட்டுமே செய்வதே மேன்மக்களின் குணம் என்பதை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_152",
+      "references": []
+    },
+    {
+      "title": "அரிமா குறிக்கோள்",
+      "category": "பண்பாடு",
+      "description": "சிறு விலங்கைக் கொல்வதை விட, பெரிய விலங்கைக் குறிவைப்பதில் தோல்வியடைந்தாலும் அந்த முயற்சி உயர்ந்தது.",
+      "sourceVerse": "naladiyar_152",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:27.814581+00:00"
+  },
+  "yazhi_urai": "நல்லவர்கள் காரியம் ஜெயித்தாலும் தோற்றாலும் எப்போதும் பழி வராத நல்ல வழியையே சிந்திப்பார்கள். சிறிய நரியைக் கொல்வதை விட, பெரிய சிங்கத்தைக் குறிவைத்துப் தவறிய அம்புதான் மேலானது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:27.814581+00:00"
+  },
+  "transliteration": "isaiyum eninum isaiyaa theninum\nvasai theera ennuvar saanṟoor - visaiyin\nnaaṉmaa ulaṅkizhittha ambinin theetho,\narimaap pizhaippeytha kol?",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:27.814581+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த திருக்குறள் போன்றே வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். அடிதோறும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் முறையாக அமைந்துள்ளதைக் காணலாம்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:27.814581+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:27.814581+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:27.814581+00:00"
+  }
 }

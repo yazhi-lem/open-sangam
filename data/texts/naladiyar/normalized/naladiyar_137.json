@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தவலருந் தொல்கேள்வித் தன்மை யுடையார்\nஇகலிலர் எஃகுடையார் தம்முள் குழீஇ\nநகலின் இனிதாயின் காண்பாம் அகல்வானத்(து)\nஉம்ப ருறைவார் பதி.",
-  "urai": null,
+  "urai": "குறையாத தொன்மையான கல்வியறிவின் தன்மையைக் கொண்டுள்ளவரும், பகைமை இல்லாதவரும், கூர்மையான அறிவை உடையவருமான சான்றோர்கள் கூடி மகிழ்வது, அகன்ற வானத்தில் உள்ள தேவர்களின் உலகத்தை விடவும் இன்பமானது ஆகும். அந்த மகிழ்ச்சியை நாமும் காண்போம். கல்விமான்கள் கூடிப் பேசி மகிழும் இன்பத்திற்கு ஈடு இணையேதுமில்லை.",
   "english": "The supreme enjoyment of the society of learned and amiable men. We shall see whether any greater bliss is found in the city inhabited by the dwellers in the ample heaven than is felt when men of natures formed by old imperishable lore, from rivalries exempt keen as tempered steel, meet together and laugh.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தவலருந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவறு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "தவல் + அருமமை",
+          "gloss": "குறையாத"
         },
         {
           "form": "தொல்கேள்வித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்வி",
+          "urichol": "பண்புத்தொகை / பெயரடை",
+          "etymology": "தொமை + கேள்வி",
+          "gloss": "பழமையான கல்வியறிவு"
         },
         {
           "form": "தன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன்மை",
+          "urichol": "பண்புப் பெயர்",
+          "etymology": "தன் + மை",
+          "gloss": "இயல்பு"
         },
         {
           "form": "யுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உடை + ஆர்",
+          "gloss": "உடையவர்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "இகலிலர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இகல்",
+          "urichol": "இன்மைப் பொருள் குறிக்கும் பெயர்",
+          "etymology": "இகல் + இல் + அர்",
+          "gloss": "பகை இல்லாதவர்"
         },
         {
           "form": "எஃகுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஃகு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "எஃகு + உடை + ஆர்",
+          "gloss": "கூர்மையான அறி உடையவர்"
         },
         {
           "form": "தம்முள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "ஏழாம் வேற்றுமைச் சொல்",
+          "etymology": "தம் + உள்",
+          "gloss": "தங்களுக்குள்ளே"
         },
         {
           "form": "குழீஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குழு",
+          "urichol": "சொல்லிசை அளபெடை / வினையெச்சம்",
+          "etymology": "குழு + இ",
+          "gloss": "ஒன்று கூடி"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "நகலின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நகு",
+          "urichol": "ஐந்தாம் வேற்றுமைப் பொருள் / தொழிற்பெயர்",
+          "etymology": "நகு + இன்",
+          "gloss": "சிரித்து மகிழ்வதை விட"
         },
         {
           "form": "இனிதாயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிமை",
+          "urichol": "கால் இடைச்சொல் பெற்ற எச்சம்",
+          "etymology": "இனிது + ஆயின்",
+          "gloss": "இனிதானால்"
         },
         {
           "form": "காண்பாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "தன்மைய பன்மை வினைமுற்று",
+          "etymology": "காண் + பாம்",
+          "gloss": "காண்போம்"
         },
         {
           "form": "அகல்வானத்(து)",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான்",
+          "urichol": "ஆறாம் வேற்றுமைத் தொகை",
+          "etymology": "அகல் + வான் + து",
+          "gloss": "அகன்ற வானத்தின்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "உம்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உம்பர்",
+          "urichol": "இடைக்குறை / இடப்பெயர்",
+          "etymology": "உம்பர் என்பதன் விகாரம்",
+          "gloss": "மேலான / தேவர்"
         },
         {
           "form": "ருறைவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறை",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உறை + ஆர்",
+          "gloss": "வாழ்பவர்கள்"
         },
         {
           "form": "பதி.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பதி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பதி",
+          "gloss": "ஊர் / உலகம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தொல்கேள்வி",
+      "category": "பண்பாடு",
+      "description": "பழமையான கேள்வி அறிவு என்பது நூல்களைக் கேட்டுப் பெறும் பரந்த கல்வியைக் குறிப்பதாகும். இது தமிழ்ச் சமூகத்தில் உயர்ந்த கல்விச் செல்வமாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_137",
+      "references": []
+    },
+    {
+      "title": "எஃகுடையார்",
+      "category": "சொல்",
+      "description": "எஃகு என்பது ஆயுதத்தைக் குறிப்பினும், இங்கு அறிவின் கூர்மையைக் குறிக்க உவமையாக ஆளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_137",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:10.275643+00:00"
+  },
+  "yazhi_urai": "பழைய நல்ல நூல்களைக் கற்றுத் த엔கிய சான்றோர்கள், பகை ஏதுமின்றி தங்களுக்குள் ஒன்று கூடி மனம்விட்டுச் சிரித்து மகிழும் இன்பம் இருக்கிறதே, அது இந்த வானுலகத்துத் தேவர்கள் வாழும் ஊரின் இன்பத்தைவிட மிகவும் சிறந்தது. அந்த மகிழ்ச்சியை நாமும் நேரில் காண்போம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:10.275643+00:00"
+  },
+  "transliteration": "tavalarun tolkelvit tanmai yudaiyar\nikalilar ekqudaiyar tammul kuzhii\nnakalin initayin kanpam akalvanat(tu)\numba ruraivar pati.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:10.275643+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:10.275643+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:10.275643+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:10.275643+00:00"
+  }
 }

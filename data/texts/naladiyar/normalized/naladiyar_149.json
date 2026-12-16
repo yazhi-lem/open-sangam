@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "செல்லா விடத்தும் குடிப்பிறந்தார் செய்வன\nசெல்லிடத்தும் செய்யார் சிறியவர் - புல்வாய்\nபருமம் பொறுப்பினும் பாய்பரி மாபோல்\nபொருமுரண் ஆற்றுதல் இன்று.",
-  "urai": null,
+  "urai": "உயர்ந்த குடியில் பிறந்தவர்கள் தங்களின் வறுமைக் காலத்திலும் செய்ய வேண்டிய நற்செயல்களைச் செய்வார்கள்; ஆனால், தாழ்ந்த குடிப்பிறப்பு உடையவர்கள் செல்வம் பெருகிய காலத்திலும் அவ்வாறு செய்ய மாட்டார்கள். மான்களானவை தன் மீது பாரத்தைச் சுமந்தாலும், பாயும் திறம் கொண்ட போர் குதிரையைப் போலப் போர்க்களத்தில் எதிர்த்து நின்று போரிடும் வலிமையைப் பெறாது. அதாவது, இயல்பான உயர்குடிப் பண்புகளும் வீரமும் அக்குடியில் பிறந்தவர்களுக்கே உரியன; மற்றவர்கள் செல்வத்தைப் பெற்றாலும் அத்தகைய பெருமைகளைப் பெற இயலாது.",
   "english": "The deer becomes not a charger. Men of mean descent, even when all goes well with them, will not perform the good deeds that the well-born will do, even when things do not go well with them. Though the antelope should bear a pillion, it rushes not to war like the prancing charger.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "செல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "செல்லுதல் - பயன்படுதல் / வறுமைப்படுதல்",
+          "gloss": "பயனற்ற / வறுமைற்ற"
         },
         {
           "form": "விடத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபும் உம்மை யும்",
+          "etymology": "இடம் என்ற சொல்லின் விதியுருபு",
+          "gloss": "காலத்திலும் / இடத்திலும்"
         },
         {
           "form": "குடிப்பிறந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "குடியில் பிறந்தவர்",
+          "gloss": "உயர்ந்த குடியில் பிறந்தவர்கள்"
         },
         {
           "form": "செய்வன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பலவின்பால் வினைமுற்று / பெயரெச்சம்",
+          "etymology": "செய்தற்கு உரிய செயல்கள்",
+          "gloss": "செய்யத்தக்க செயல்களை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செல்லிடத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல் இடம்",
+          "urichol": "பெயரிடைச்சொல் / ஏழாம் வேற்றுமை",
+          "etymology": "செல் (பொருந்திய) + இடம் + உம்",
+          "gloss": "செல்வம் செழித்த இடத்திலும்"
         },
         {
           "form": "செய்யார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பலர்ஹை எதிர்மறை வினைமுற்று",
+          "etymology": "செய் + ஆர்",
+          "gloss": "செய்ய மாட்டார்கள்"
         },
         {
           "form": "சிறியவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை",
+          "urichol": "பலர்பால் பெயரெச்சம் / குறிப்புப்பெயர்",
+          "etymology": "சிறுமை குணம் உடையவர்",
+          "gloss": "தாழ்ந்த குணம் உடையவர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "புல்வாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல்வாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புல்லிய வாயை உடையது",
+          "gloss": "மான்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பருமம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பருமம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பருத்த சுமை",
+          "gloss": "பாரத்தை"
         },
         {
           "form": "பொறுப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "பொறுத்தல் (சுமத்தல்)",
+          "gloss": "சுமந்தாலும்"
         },
         {
           "form": "பாய்பரி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாய் / பரி",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "பாய்கின்ற பரி (குதிரை)",
+          "gloss": "துள்ளிப் பாயும் குதிரை"
         },
         {
           "form": "மாபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மா",
+          "urichol": "உவம உருபு",
+          "etymology": "மா (விலங்கு/குதிரை) + போல்",
+          "gloss": "குதிரையைப் போல"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பொருமுரண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருமுரண்",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "போர் + முரண் (மாற்றம்/போட்டி)",
+          "gloss": "போர் செய்யும் பகைமையை"
         },
         {
           "form": "ஆற்றுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "செய்து முடித்தல் / ஆற்றுதல்",
+          "gloss": "செய்து முடித்தல்"
         },
         {
           "form": "இன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "இன்மைப் பொருள்",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடியில் பிறந்தவர்கள் தங்களின் வறுமைக் காலத்திலும் தகுதியான நற்செயல்களைச் செய்வதை விட்டுவிட மாட்டார்கள் என்ற தமிழர்களின் குடிப்பிறப்பு மரபு இதில் விளக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_149",
+      "references": []
+    },
+    {
+      "title": "புல்வாய் (மான்)",
+      "category": "பண்பாடு",
+      "description": "புல்வாய் என்பது மானைக் குறிக்கும். மானுக்கும் போர் செய்யும் குதிரைக்கும் உள்ள இயல்பு வேறுபாட்டை உவமையாகக் கொண்டு உயர்ந்தோரின் இயல்பு கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_149",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:21.840762+00:00"
+  },
+  "yazhi_urai": "நல்ல குடும்பத்தில் பிறந்தவர்கள் கஷ்டகாலத்திலும் நல்ல காரியங்களைச் செய்வார்கள். ஆனால், சிறிய குணம் கொண்டவர்கள் வசதியான காலத்திலும் கூட நல்ல காரியங்களைச் செய்ய மாட்டார்கள். மானின் மீது பாரத்தை வைத்தாலும், அது போர் செய்யும் குதிரையைப் போலச் சென்று போராட முடியாதது போலத்தான் இது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:21.840762+00:00"
+  },
+  "transliteration": "sellā viṭattum kuṭipiṟantār seyvana\nselliṭattum seyyār siṟiyavar - pulvāy\nparumam poṟuppinum pāypari māpōl\nporumuṟaṇ āṟṟutal iṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:21.840762+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:21.840762+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:21.840762+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:21.840762+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கம்மஞ்செய் மாக்கள் கருவி ஒடுக்கிய\nமம்மர்கொள் மாலை மலராய்ந்து பூத்தொடுப்பாள்\nகைம்மாலை இட்டுக் கலுழ்ந்தாள் துணையில்லார்க்கு\nஇம்மாலை என்செய்வ தென்று.",
-  "urai": null,
+  "urai": "தொழிலாளர்கள் தங்கள் கருவிகளைச் சேர்த்து வைக்கும் மயக்கத்தைத் தரும் மாலையில், தலைவன் இல்லாத தனிமையால் வருந்திய தலைவி சிறந்த மலர்களைத் தேர்ந்தெடுத்து மாலை தொடுத்தாள். பின்னர் அந்த மாலையைத் தன் கையிலிருந்து கீழே நழுவவிட்டு, 'துணை இல்லாதவர்க்கு இந்த மாலை என்ன செய்யும்?' என்று கூறி அழுதாள். மாலைப் பொழுதும் மலர் மாலையும் காதலில் பிரிந்தவர்க்குத் துன்பத்தைத் தரும் என்பதை இப்பாடல் விவரிக்கிறது.",
   "english": "The forsaken one at eventide At wildering eventide, when workmen all put by their tools, she culled choice flowers, and wove a gay garland ; — then let it fall from her hands, and wailed, 'What can this wreath avail to me who weep alone?’",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கம்மஞ்செய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கம்மம் செய்",
+          "urichol": "பெயரடை",
+          "etymology": "கம்மம் (தொழில்/கருவி) + செய்",
+          "gloss": "தொழில் செய்யும்"
         },
         {
           "form": "மாக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்கள்/உழைப்பாளர்கள்",
+          "gloss": "உழைப்பாளர்கள்"
         },
         {
           "form": "கருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பயன்படும் பொருள்",
+          "gloss": "உழவுக் கருவி அல்லது தொழிற்கருவி"
         },
         {
           "form": "ஒடுக்கிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒடுக்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஒடுக்குதல் (சேர்த்து வைத்தல்)",
+          "gloss": "சேர்த்துவைத்த"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "மம்மர்கொள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மம்மர் கொள்",
+          "urichol": "பெயரடை",
+          "etymology": "மம்மர் (மயக்கம்) + கொள்",
+          "gloss": "மயக்கத்தை உண்டாக்குகிற"
         },
         {
           "form": "மாலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாலைப் பொழுது",
+          "gloss": "மாலை நேரம்"
         },
         {
           "form": "மலராய்ந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலர் ஆய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மலர் + ஆய்ந்து (தேர்ந்து எடுத்து)",
+          "gloss": "மலர்களைத் தேர்ந்தெடுத்து"
         },
         {
           "form": "பூத்தொடுப்பாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூ தொடு",
+          "urichol": "பெயர்ச்சொல் (வினையாலணையும் பெயர்)",
+          "etymology": "பூ + தொடுப்பாள்",
+          "gloss": "பூத் தொடுக்கும் தலைவி"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "கைம்மாலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை மாலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கை + மாலை",
+          "gloss": "கையிலுள்ள மாலை"
         },
         {
           "form": "இட்டுக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இடுதல் (கீழே போடுதல்)",
+          "gloss": "கீழே நழுவவிட்டு"
         },
         {
           "form": "கலுழ்ந்தாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலுழ்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "கலுழுதல் (அழுதல்)",
+          "gloss": "அவள் அழுதாள்"
         },
         {
           "form": "துணையில்லார்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை இல்",
+          "urichol": "பெயர்ச்சொல் (நான்காம் வேற்றுமை)",
+          "etymology": "துணை + இல்லாதவர்க்கு",
+          "gloss": "துணை இல்லாதவர்களுக்கு"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "இம்மாலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இவ் மாலை",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "இவ் + மாலை",
+          "gloss": "இந்த மாலைப் பொழுதும் / பூ மாலையும்"
         },
         {
           "form": "என்செய்வ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என் செய்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "என் + செய்வ (என்ன செய்யும்)",
+          "gloss": "என்ன செய்யும்"
         },
         {
           "form": "தென்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என + என்று",
+          "gloss": "என்று கூறி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மாலைப் பொழுதும் காமமும்",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியங்களிலும் பிற்கால நூல்களிலும் மாலைப் பொழுது என்பது பிரிந்திருக்கும் காதலர்களுக்குத் தனிமையின் துயரத்தையும், காம உணர்வையும் தீவிரப்படுத்தும் வேளையாகக் கருதப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_393",
+      "references": []
+    },
+    {
+      "title": "கருவி ஒடுக்கிய மாலை",
+      "category": "வரலாறு",
+      "description": "உழைப்பாளர்கள் பகல் முழுவதும் வேலை செய்த கருவிகளை ஓய்வுக்காகச் சேர்த்து வைக்கும் நேரமே மாலைப் பொழுது எனச் சுட்டப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_393",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:23.805535+00:00"
+  },
+  "yazhi_urai": "வேலை செய்றவங்க எல்லாரும் தங்க கருவிய வச்சிட்டு போற மாலை நேரத்துல, தலைவி ஒருத்தி பூ பறிச்சு மாலை தொடுத்தா. ஆனா, புருஷன் இல்லாம தனியா இருக்கிறவளுக்கு இந்த மாலை எதுக்குன்னு சொல்லி, அத கீழ போட்டுட்டு அழுதா.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:23.805535+00:00"
+  },
+  "transliteration": "kamman̄cey mākkal karuvi oṭukkiya\nmammarkoḷ mālai malarāyntu pūttoṭuppāḷ\nkaimmālai iṭṭuk kaluḻntāl tuṇaiyillārkku\nimmālai eṉceyva teṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:23.805535+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் அழகாகக் கையாளப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:23.805535+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:23.805535+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:23.805535+00:00"
+  }
 }

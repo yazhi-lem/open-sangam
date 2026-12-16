@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இருக்கை எழலும் எதிர்செலவும் ஏனை\nவிடுப்ப ஒழிதலோ டின்ன - குடிப்பிறந்தார்\nகுன்றா வொழுக்கமாக் கொண்டார் கயவரோடு\nஒன்றா வுணரற்பாற் றன்று.",
-  "urai": null,
+  "urai": "நல்ல குடிப்பிறப்பில் உதிர்ந்தவர்கள், பெரியோர்களைக் கண்டால் இருக்கையிலிருந்து எழுவதும், எதிர்கொண்டு வரவேற்பதும், அவர்கள் விடை கொடுத்து அனுப்பும்போது பின்தொடர்ந்து சென்று விடைபெறுவதும் ஆகிய முறையான ஒழுக்கங்களைக் குறையாமல் பின்பற்றுவர். அத்தகைய உயர்ந்தோரின் பண்புகளைக் கயவர்கள் தம்மோடு ஒப்பிட்டுப் புரிந்துகொள்ள முடியாது. எனவே, கயவர்களுடன் உயர்ந்தோரின் பண்புகளை ஒன்றாக வைத்து எண்ணுதல் தகாது.",
   "english": "The noble only have an instinctive sense of propriety. Rising from their seat (at the approach of worshipful persons), going forth to meet them, departing when they dismiss, and such - like things, the well born maintain as invariable decorum. The low understand not one of these things.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இருக்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இருக்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இருத்தலால் ஆகிய இடம்",
+          "gloss": "இருக்கும் இடம் / ஆசனம்"
         },
         {
           "form": "எழலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழு",
+          "urichol": "வினையெச்சம் / தொழிற்பெயர்",
+          "etymology": "எழுதல் + உம்",
+          "gloss": "எழுந்திருத்தலும்"
         },
         {
           "form": "எதிர்செலவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எதிர்செல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "எதிர் + செல் + உம்",
+          "gloss": "எதிர்கொண்டு செல்லுதலும்"
         },
         {
           "form": "ஏனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏனை",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "மற்றைய",
+          "gloss": "மற்றைய / மற்றும் உள்ள"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "விடுப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விடுதல்",
+          "gloss": "அனுப்பும்போது / விடைதரும்போது"
         },
         {
           "form": "ஒழிதலோ",
-          "root": null,
+          "root": "ஒழி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒழிதல் என்ற சொல்லின் ஈற்றில் வினா/அசைப் பொருள் தரும் 'ஓ' காரம் சேர்ந்தது.",
+          "gloss": "நீங்குதலோ / விடைபெற்றுச் செல்வதோ"
         },
         {
           "form": "டின்ன",
-          "root": null,
+          "root": "இன்ன",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இவை போன்ற பல என்ற பொருளைத் தரும் சொல்.",
+          "gloss": "இத்தகைய பல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "குடிப்பிறந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடிப்பிற",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "குடி + பிற + தார்",
+          "gloss": "உயர்ந்த குடும்பத்தில் பிறந்தவர்கள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "குன்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குன்று",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "குன்றாத",
+          "gloss": "குறையாத"
         },
         {
           "form": "வொழுக்கமாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒழுக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒழுக்கம் + ஆய்",
+          "gloss": "ஒழுக்கமாக"
         },
         {
           "form": "கொண்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொண்டனர்",
+          "gloss": "கைக்கொண்டனர் / கடைப்பிடித்தனர்"
         },
         {
           "form": "கயவரோடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கயவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கயவர் + ஓடு",
+          "gloss": "கீழான குணம் உடையவர்களுடன்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஒன்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று",
+          "urichol": "இடைச்சொல் / குறிப்பு",
+          "etymology": "ஒன்றாக",
+          "gloss": "ஒன்றாக வைத்து"
         },
         {
           "form": "வுணரற்பாற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "உணர்தல் + பால்",
+          "gloss": "புரிந்துகொள்ளும் தன்மை"
         },
         {
           "form": "றன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "அன்று",
+          "gloss": "உள்ளது அன்று / தகாது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடும்பத்தில் பிறந்தவர்கள் பெரியோர்களை மதித்து நடத்தல், விருந்தோம்பல் மற்றும் முறைசார்ந்த ஒழுக்கங்களைக் கட்டாயம் பின்பற்றுவர் என்பதை இப்பண்பாட்டுக் குறிப்பு விளக்குகிறது.",
+      "sourceVerse": "naladiyar_143",
+      "references": []
+    },
+    {
+      "title": "கயவர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்தோரின் ஒழுக்க நெறிகளைத் தாழ்ந்த இயல்புடைய கயவர்கள் உணர்ந்து கொள்ளும் பக்குவம் அற்றவர்கள் என்பதை இப்பாடல் சுட்டுகிறது.",
+      "sourceVerse": "naladiyar_143",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:14.367931+00:00"
+  },
+  "yazhi_urai": "நல்ல குடும்பத்தில் பிறந்தவர்கள் பெரியவர்களை மதித்து எழுவது, வரவேற்பது, வழியனுப்புவது போன்ற நல்ல ஒழுக்கங்களை எப்போதும் கடைப்பிடிப்பார்கள். ஆனால், கீழான குணம் கொண்ட கயவர்கள் இந்த உயர்ந்த பண்புகளைப் புரிந்துகொள்ள மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:14.367931+00:00"
+  },
+  "transliteration": "irukkai eḻalum ethirselavum ēḻanai\nviṭuppa oḻithalō ṭinna - kutipiṟanthar\nkuṉṟā voḻukkamāk koṇṭār kayavarōṭu\noṉṟā vuṇararpaṟ ṟaṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:14.367931+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பா விதிப்படி சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:14.367931+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:14.367931+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:36.091428+00:00"
+  }
 }

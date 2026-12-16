@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கற்றதூஉ மின்றிக் கணக்காயர் பாடத்தால்\nபெற்றதாம் பேதையோர் சூத்திரம் - மற்றதனை\nநல்லா ரிடைப்புக்கு நாணாது சொல்லித்தன்\nபுல்லறிவு காட்டி விடும்.",
-  "urai": null,
+  "urai": "எந்தவிதமான முறையான கல்வியையும் கற்காமல், ஆசிரியரின் பாடத்தைக் கேட்ட மாத்திரத்தில் ஒரு சூத்திரத்தை மட்டும் கற்றுக்கொண்ட முட்டாள், அறிஞர்கள் நிறைந்த சபைக்குச் சென்று வெட்கமின்றி அதனைச் சொல்வான். அவ்வாறு கூறுவதன் மூலம் தன் சிறிய அறிவை அனைவருக்கும் வெளிப்படுத்தி விடுவான். கற்றோரிடம் பேசும்போது அறியாமையை வெளிப்படுத்தக் கூடாது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The neophyte. Without any learning of his own, the fool has obtained one formula from overhearing the lessons of a tutor (who was teaching others ), yet unabashed he enters the circle of the good, speaks it out, and makes exhibition of his mean understanding.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கற்றதூஉ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கற்",
+          "urichol": "இடைச்சொல் அளபெடை",
+          "etymology": "கற்று + தூஉ (இசை நிறை அளபெடை)",
+          "gloss": "கற்றது"
         },
         {
           "form": "மின்றிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இன்றி என்பதன் திரிபு",
+          "gloss": "இல்லாமல்"
         },
         {
           "form": "கணக்காயர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கணக்காயர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கணக்கு + ஆயர்",
+          "gloss": "ஆசிரியர்"
         },
         {
           "form": "பாடத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாடம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "படு என்பதிலிருந்து",
+          "gloss": "பாடத்தைக் கேட்பதால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பெற்றதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "பெறு என்பதன் வினையெச்சம்",
+          "gloss": "பெற்றுக் கொண்ட"
         },
         {
           "form": "பேதையோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பேதை + ஓர்",
+          "gloss": "அறிவற்ற ஒருவன்"
         },
         {
           "form": "சூத்திரம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சூத்திரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழிச் சொல்",
+          "gloss": "நூல் சூத்திரம் அல்லது விதி"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மற்றதனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + அது",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "மற்று + அது + ஐ",
+          "gloss": "அந்தச் சூத்திரத்தை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரடை",
+          "etymology": "நல்ல + ஆர் (சந்தி விகாரம்)",
+          "gloss": "நல்லவர்கள்"
         },
         {
           "form": "ரிடைப்புக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இடை + புக்கு (இடம் + புகுதல்)",
+          "gloss": "இடத்திற்கு"
         },
         {
           "form": "நாணாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாணு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நாணு + ஆது",
+          "gloss": "வெட்கமின்றி"
         },
         {
           "form": "சொல்லித்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "சொல்லி + தன்",
+          "gloss": "சொல்லித் தன்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "புல்லறிவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புல்லு + அறிவு",
+          "gloss": "sசிறிய அறிவை"
         },
         {
           "form": "காட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காட்டு என்பதன் எச்சம்",
+          "gloss": "காட்டி"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "விடு என்பதன் முற்று",
+          "gloss": "செய்துவிடுவான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அவையறிதல்",
+      "category": "பண்பாடு",
+      "description": "அறிஞர்கள் நிறைந்த சபையில் (அவையில்) தமக்குத் தகுந்த அறிவு உள்ளதா என்பதை அறிந்து பேச வேண்டும் என்ற நெறிமுறையை இப்பண்பாடு வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_314",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:34.483053+00:00"
+  },
+  "yazhi_urai": "முறையா படிக்காத ஒருத்தன், மத்தவங்க படிக்கிறதை வச்சு ஒரு வரியை மட்டும் கத்துக்கிட்டு பெரியவங்க இருக்கிற இடத்துல போய் பேசுவான். அப்படிப் பேசுறது மூலமா அவனோட அறிவில்லாத் தனத்தை அவನೇ மத்தவங்ககிட்ட காட்டிக்குவான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:34.483053+00:00"
+  },
+  "transliteration": "katṟatūum inṟik kaṇakkāyar pāṭattāl\npeṟṟatām pētaiyōr sūttiram - maṟṟatanai\nnallā riṭaippukku nāṇātu solliṟṟan\npullarivu kāṭṭi viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:34.483053+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:34.483053+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:34.483053+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:32.929440+00:00"
+  }
 }

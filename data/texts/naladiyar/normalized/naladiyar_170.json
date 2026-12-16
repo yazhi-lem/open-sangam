@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெரியார் பெருமை சிறுதகைமை ஒன்றிற்\nகுரியா ருரிமை யடக்கம் - தெரியுங்கால்\nசெல்வ முடையாருஞ் செல்வரே தற்சேர்ந்தார்\nஅல்லல் களைப வெனின்.",
-  "urai": null,
+  "urai": "பெரியோர்களின் பெருமையாவது, தம்மைத் தாழ்த்திக் கொள்ளும் சிறுமைத் தன்மையாகும். நூல்களைக் கற்றுத் தேர்ந்தவர்களின் தகுதியாவது, அடக்கமுடைமையாகும். ஆராய்ந்து பார்க்கும்போது, தம்மைச் சார்ந்தவர்களின் துன்பத்தைப் போக்க வல்லவர்களே உண்மையான செல்வமுடைய செல்வர் ஆவர்.",
   "english": "Humility. Self-restraint. Charity. The greatness of the great is [the quality of littleness (in their own sight), i. e.] humility; the (real) acquisition of those who have acquired (any). one (science) is modest self-restraint. If you rightly understand things, those possessors of wealth only are really wealthy who relieve the wants of those that approach them (as suppliants).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெரியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரியார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய + ஆர்",
+          "gloss": "பெரியவர்கள்"
         },
         {
           "form": "பெருமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெறு/பெருமை",
+          "gloss": "சிறப்பு"
         },
         {
           "form": "சிறுதகைமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுதகைமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறுமை + தகைமை",
+          "gloss": "தன்னைத் தாழ்த்திக் கொள்ளும் தன்மை"
         },
         {
           "form": "ஒன்றிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஒன்று + இன்",
+          "gloss": "அவற்றுள் / ஒன்று எனில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "குரியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "குறி + ஆர்",
+          "gloss": "பொருந்தியுள்ள"
         },
         {
           "form": "ருரிமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரிமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உரிமை",
+          "gloss": "உரிமையான குணம்"
         },
         {
           "form": "யடக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அடங்கு + அக்கம்",
+          "gloss": "அடக்கம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தெரியுங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தெரி + உண் + கால்",
+          "gloss": "ஆராய்ந்து பார்க்கும்போது"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "செல்வ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம்",
+          "gloss": "செல்வம்"
         },
         {
           "form": "முடையாருஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடைமை + ஆர் + உம்",
+          "gloss": "உடையவர்களும்"
         },
         {
           "form": "செல்வரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம் + ஏ",
+          "gloss": "செல்வர்கள் ஆவர்"
         },
         {
           "form": "தற்சேர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தற்சேர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம் + சேர் + தார்",
+          "gloss": "தம்மைச் சார்ந்தவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அல்லல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்லல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அல்லல்",
+          "gloss": "துன்பம்"
         },
         {
           "form": "களைப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "களை",
+          "urichol": "வினைமுற்று",
+          "etymology": "களை + அ",
+          "gloss": "நீக்குபவர்"
         },
         {
           "form": "வெனின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வென்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எனின் என்பதன் திரிபு",
+          "gloss": "என்றால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அடக்கம் மற்றும் உதவி",
+      "category": "பண்பாடு",
+      "description": "பெரியோரிடம் இருக்க வேண்டிய தலையாய பண்புகளாக அடக்கமும், தன்னைச் சார்ந்தோர்க்கு உதவும் தன்மையும் தமிழ் மரபில் போற்றப்படுகின்றன.",
+      "sourceVerse": "naladiyar_170",
+      "references": []
+    },
+    {
+      "title": "செல்வம்",
+      "category": "பொருள்",
+      "description": "பொருள் வைத்திருப்பவர் மட்டும் செல்வர் அல்லர்; பிறர் துயர் களைபவரே உண்மையான செல்வர் என்ற அறக்கருத்து இங்கு வலியுறுத்தப்படுகிறது.",
+      "sourceVerse": "naladiyar_170",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:55.018413+00:00"
+  },
+  "yazhi_urai": "பெரிய மனிதர்களின் பெருமை என்பது அவர்கள் தங்களை எளிமையாக நடத்துவதாகும். படித்தவர்களின் உண்மையான தகுதி என்பது அடக்கமாக இருப்பதாகும். அதுபோல, தன்னைத் தேடி வந்தவர்களின் கஷ்டங்களை நீக்குபவர்கள் மட்டுமே உண்மையான பணக்காரர்கள் ஆவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:55.018413+00:00"
+  },
+  "transliteration": "periyar perumai sirutakaimai onrit\nkuriya rurimai yadakkam - teriyunkal\nselva mutaiyarun selvare tarserntar\nallal kalaipa venin.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:55.018413+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்த வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:55.018413+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:55.018413+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:55.018413+00:00"
+  }
 }

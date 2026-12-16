@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அரும்பெறல் யாக்கையைப் பெற்ற பயத்தால்\nபெரும்பயனும் ஆற்றவே கொள்க - கரும்பூர்ந்த\nசாறுபோல் சாலவும் பின்உதவி மற்றதன்\nகோதுபோல் போகும் உடம்பு.",
-  "urai": null,
+  "urai": "பெறுவதற்கு அரிய மானுட உடலைப் பெற்றதன் பயனாக, அறம் என்னும் பெரிய பயனை முழுமையாகச் சேர்த்துக்கொள்ள வேண்டும். கரும்பிலிருந்து பிழிந்தெடுத்த சாறு எப்படிக் காலத்தில் உதவுமோ, அப்படிச் செய்த அறம் பிற்காலத்தில் உதவி செய்யும். சாறு போக மிஞ்சிய சக்கையைப் போல இந்த உடம்பு பயனற்றுப் போய்விடும்.",
   "english": "Virtue is the gain. The body mere refuse. As the gain from the mortal frame now reached —and which is so hard to reach —with all thy might lay hold of virtue's lasting good. As the juice expressed from the sugar-cane 'twill afterwards be thine aid, when the body goes like refuse flung away.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அரும்பெறல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருமை + பெறுதல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "அரிதாகப் பெறும் தன்மை",
+          "gloss": "பெறுவதற்கு அரிய"
         },
         {
           "form": "யாக்கையைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாக்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கட்டപ്പെട്ടது (உடல்)",
+          "gloss": "உடலை"
         },
         {
           "form": "பெற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கிடைத்த",
+          "gloss": "அடைந்த"
         },
         {
           "form": "பயத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பயன் என்ற சொல்லின் மூன்றாம் வேற்றுமை உருபு",
+          "gloss": "பயனால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பெரும்பயனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரும்பயன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய + பயன்",
+          "gloss": "பெரிய பயனைக்கூட"
         },
         {
           "form": "ஆற்றவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "உரிச்சொல்/வினையெச்சம்",
+          "etymology": "முழுமையாக செய்தல்",
+          "gloss": "முழுமையாக"
         },
         {
           "form": "கொள்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "ஏற்றுக்கொள்வது",
+          "gloss": "செய்து கொள்க"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கரும்பூர்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரும்பு + ஊர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கரும்பினுள் ஊறிய/இருக்கின்ற",
+          "gloss": "கரும்பில் உள்ள"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சாறுபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாறு",
+          "urichol": "உவம உருபு",
+          "etymology": "நீர்மப் பகுதி",
+          "gloss": "சாற்றைப் போல"
         },
         {
           "form": "சாலவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சால",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மிகவும்",
+          "gloss": "மிகவும்"
         },
         {
           "form": "பின்உதவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின் + உதவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பிற்காலத்தில் செய்யும் உதவி",
+          "gloss": "பிற்கால உதவி"
         },
         {
           "form": "மற்றதன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + அது",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அந்த உடம்பின்",
+          "gloss": "அத்தகைய"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கோதுபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோது",
+          "urichol": "உவம உருபு",
+          "etymology": "குப்பை அல்லது சக்கை",
+          "gloss": "சக்கையைப் போல"
         },
         {
           "form": "போகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போ",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அழியும்",
+          "gloss": "அழிந்துவிடும்"
         },
         {
           "form": "உடம்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடல்",
+          "gloss": "உடல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அறன் வலியுறுத்தல்",
+      "category": "பண்பாடு",
+      "description": "",
+      "sourceVerse": "naladiyar_034",
+      "references": []
+    },
+    {
+      "title": "கரும்பு உவமை",
+      "category": "சொல்",
+      "description": "கரும்பின் சாறு பயனுள்ளதாகவும் சக்கை கழிவாகவும் மாறுவது போல, அறமும் உடலும் உவமிக்கப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_034",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:09.498409+00:00"
+  },
+  "yazhi_urai": "அரிய மனிதப் பிறவியைப் பெற்றதன் பயனாக நாம் நல்ல அறங்களைச் செய்ய வேண்டும். கரும்புச் சாறு உடலுக்கு உதவுவது போல, நாம் செய்த அறம் பிற்காலத்தில் நமக்குத் துணையாக நிற்கும். ஆனால், இந்த உடம்பு மட்டும் கரும்புச் சக்கையைப் போல இறுதியில் வீணாகிப் போய்விடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:09.498409+00:00"
+  },
+  "transliteration": "arumperal yākkaipை pēṟṟa payattāl\nperumpayalum āṟṟavē koḷka - karumpūrnda\nṟāṟupōl cālupōl pinutavi maṟṟadan\nkōdupōl pōgum udambu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:09.498409+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் கொண்டு சீர்படத் தொடுக்கப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:09.498409+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:09.498409+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:09.498409+00:00"
+  }
 }

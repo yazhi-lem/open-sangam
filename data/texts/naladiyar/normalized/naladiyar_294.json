@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இம்மையும் நன்றாம் இயல்நெறியும் கைவிடாது\nஉம்மையும் நல்ல பயத்தலால் - செம்மையின்\nநானம் கமழும் கதுப்பினாய். நன்றேகாண்\nமான முடையார் மதிப்பு.",
-  "urai": null,
+  "urai": "செந்நிறம் பொருந்திய நறுமணம் கமழும் கூந்தலையுடைய பெண்ணே! மானம் உடையவர்களின் மதிப்பு, இவ்வுலகிலும் நன்மை தருவதாகும். அறநெறியைக் கைவிடாமல் நடக்கச் செய்து, மறுமையிலும் நல்ல பயன்களைத் தருவதால், மானத்தைப் போற்றுவது மிகவும் நல்லது.",
   "english": "The law of honour is that maintained by honourable men. O thou whose locks diffuse the odour of pleasant musk! Behold, especially good is (it to cultivate) that which is esteemed by men of honourable mind; for in this world it is (obviously) good : and, since it leads to perseverance in the way of virtue, it will yield good things in yonder world also.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இம்மையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இம்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இம்மை + உம்",
+          "gloss": "இப்பிறப்பில்"
         },
         {
           "form": "நன்றாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நன்று + ஆம்",
+          "gloss": "நன்மையாகியதாம்"
         },
         {
           "form": "இயல்நெறியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்நெறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இயல் + நெறி + உம்",
+          "gloss": "ஒழுக்க நெறியையும்"
         },
         {
           "form": "கைவிடாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைவிடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கை + விடு + ஆது",
+          "gloss": "கைவிடாமல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உம்மையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உம்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உம்மை + உம்",
+          "gloss": "மறுபிறப்பிலும்"
         },
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரடை",
+          "etymology": "நல்",
+          "gloss": "நல்ல"
         },
         {
           "form": "பயத்தலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயத்தல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பய + தல் + ஆல்",
+          "gloss": "தருவதால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "செம்மையின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செம்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செம்மை + இன்",
+          "gloss": "செம்மையான முறையில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நானம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாற்றம் என்பதன் திரிபு",
+          "gloss": "மணம்"
         },
         {
           "form": "கமழும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கமழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கமழ் + உம்",
+          "gloss": "வீசுகின்ற"
         },
         {
           "form": "கதுப்பினாய்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கதுப்பு",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "கதுப்பு + இன் + ஆய்",
+          "gloss": "கூந்தலையுடையவளே"
         },
         {
           "form": "நன்றேகாண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நன்று + ஏ + காண்",
+          "gloss": "நன்மையாகும் அறிந்துகொள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மான",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மானம்",
+          "urichol": "பெயரடை",
+          "etymology": "மானம்",
+          "gloss": "மானத்தை"
         },
         {
           "form": "முடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உம்மை + உடையார்",
+          "gloss": "உடையவர்களின்"
         },
         {
           "form": "மதிப்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதிப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மதி + பு",
+          "gloss": "பெருமை அல்லது மதிப்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மானம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் உயிர் காப்பினும் மேலாகக் கருதப்படும் மானம், இம்மை மறுமை இரண்டிலும் நன்மையைத் தரும் என்று இப்பாடல் கூறுகிறது.",
+      "sourceVerse": "naladiyar_294",
+      "references": []
+    },
+    {
+      "title": "இயல்நெறி",
+      "category": "சொல்",
+      "description": "இயல்பான நல்ல அறநெறி அல்லது ஒழுக்க நெறியைக் குறிப்பதாகும்.",
+      "sourceVerse": "naladiyar_294",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:09.380921+00:00"
+  },
+  "yazhi_urai": "நறுமணம் வீசும் கூந்தலையுடையவளே, மானமுள்ளவர்கள் காட்டும் மதிப்பு இந்த உலகத்திலும் நல்லது; நல்ல வழியை விட்டுவிலகாமல் நடப்பதால் மறுமையிலும் நல்ல பலனைத் தரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:09.380921+00:00"
+  },
+  "transliteration": "immaiyum nanṟām iyalneṟiyum kaiviṭātu\nummaiyum nalla payattalāl - cemmaiyin\nnāṉam kamaḻum katuppiṉāy. naṉṟēkāṇ\nmāṉa muṭaiyār matippu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:09.380921+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:09.380921+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:09.380921+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:09.380921+00:00"
+  }
 }

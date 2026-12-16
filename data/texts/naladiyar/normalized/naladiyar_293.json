@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "யாமாயின் எம்மில்லம் காட்டுதும் தாமாயின்\nகாணவே கற்பழியும் என்பார்போல் - நாணிப்\nபுறங்கடை வைத்தீவர் சோறும் அதனால்\nமறந்திடுக செல்வர் தொடர்பு.",
-  "urai": null,
+  "urai": "நாம் செல்வர்களிடம் சென்றால், நம்முடைய வீட்டைக் காட்டுவோம்; ஆனால் அவர்களோ நம் வீட்டுப் பெண்கள் உங்களைக் கண்டால் கற்பு அழியும் என்று நாணுவது போல, நம்மை வீட்டின் புறக்கடையில் உட்கார வைத்துச் சோறு போடுவார்கள். அத்தகைய இழிவான நடத்தையைக் கொண்ட செல்வர்களின் நட்பை நாம் எப்போதும் மறந்துவிட வேண்டும். மானத்தை இழந்து வாழும் வறியவர்களின் நிலையை இது தெளிவாகக் காட்டுகிறது. சுயமரியாதையை விட்டுக்கொடுத்துப் பெறும் செல்வ உறவு பயனற்றது.",
   "english": "Dependence on the wealthy destroys self-respect. As for ourselves we would introduce them (these friends) to our household : but as regards them, they are ashamed (of us), as though they said, as soon as they (the ladies) saw them (the friends,) it would be the destruction of their womanly reserve; and so they seat us at the backdoor and give us rice! Therefore let us dismiss all thought of rich men's friendship.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "யாமாயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாம் என்னும் பொருளில் வரும் சொல்",
+          "gloss": "நாம் சென்றால்"
         },
         {
           "form": "எம்மில்லம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எம் + இல்லம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எங்கள் வீடு",
+          "gloss": "எங்கள் வீடு"
         },
         {
           "form": "காட்டுதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காட்டு",
+          "urichol": "வினைமுற்று",
+          "etymology": "காட்டுவோம் என்னும் பொருள்கொண்டது",
+          "gloss": "காட்டுவோம்"
         },
         {
           "form": "தாமாயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அவர்கள் என்னும் பொருளில் வருவது",
+          "gloss": "அவர்களோ என்றால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "காணவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பார்த்தவுடன்",
+          "gloss": "பார்த்தவுடன்"
         },
         {
           "form": "கற்பழியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கற்பு + அழியும்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "ஒழுக்கம் கெடும்",
+          "gloss": "ஒழுக்கம் கெடும்"
         },
         {
           "form": "என்பார்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்பார் + போல்",
+          "urichol": "இடைச்சொல் / உவம உருபு",
+          "etymology": "என்று சொல்வாரைப் போல",
+          "gloss": "என்று கூறுபவரைப் போல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நாணிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாணு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வெட்கப்பட்டு",
+          "gloss": "வெட்கப்பட்டு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "புறங்கடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புறம் + கடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வீட்டின் பின்வாசல் பகுதி",
+          "gloss": "பின்வாசல்"
         },
         {
           "form": "வைத்தீவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை + ஈவர்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "வைத்துத் தருவார்கள்",
+          "gloss": "இருக்கச் செய்வர்"
         },
         {
           "form": "சோறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சோறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உணவு",
+          "gloss": "உணவையும்"
         },
         {
           "form": "அதனால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "காரணப் பொருள்",
+          "gloss": "ஆகையால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மறந்திடுக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "மறந்து விடுங்கள்",
+          "gloss": "மறந்து விடுக"
         },
         {
           "form": "செல்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பணக்காரர்கள்",
+          "gloss": "செல்வந்தர்களின்"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்பு அல்லது உறவு",
+          "gloss": "நட்பை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புறங்கடை",
+      "category": "பண்பாடு",
+      "description": "வீட்டின் பின்வாசல் பகுதி. விருந்தினர்களை இன்முகத்துடன் வரவேற்பது தமிழ்ப் பண்பாடு; ஆனால் வறுமையின் காரணமாகப் புறக்கடையில் அமரவைத்து உணவு அளிப்பது இழிவாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_293",
+      "references": []
+    },
+    {
+      "title": "கற்பு",
+      "category": "பண்பாடு",
+      "description": "இங்கு மகளிர் காக்க வேண்டிய ஒழுக்கம் மற்றும் கற்பைக் குறிக்கிறது. செல்வர்கள் தங்களை உயர்ந்தவர்களாகவும், வறியவர்களைத் தாழ்ந்தவர்களாகவும் கருதும் சமூக நிலையை இது விளக்குகிறது.",
+      "sourceVerse": "naladiyar_293",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:01.864817+00:00"
+  },
+  "yazhi_urai": "நாமோ செல்வர்கள் வீட்டுக்குப் போனால் நம் வீட்டைக் காட்டுவோம்; ஆனால் அவர்களோ, வீட்டுப் பெண்கள் உங்களைப் பார்த்தால் நாணம் கெடும் என்று நினைப்பதைப் போல, நம்மை வீட்டின் பின்வாசலில் உட்கார வைத்துச் சோறு போடுவார்கள். அப்படிப்பட்ட செல்வர்களின் நட்பை நாம் மறந்து விடுவது நல்லது. மானம் இல்லாத அந்த உறவு நமக்குத் தேவையே இல்லை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:01.864817+00:00"
+  },
+  "transliteration": "yāmāyin emmillam kāṭṭutum tāmāyin\nkāṇavē kaṟpaḻiyum eṉpārpōl - nāṇip\npuṟaṅkaṭai vaittīvar sōṟum ataṉāl\nmaṟantiṭuka selvar toṟarpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:01.864817+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்தது. முதல் எழுத்துகள் ஒன்றி வருவது எதுகை எனப்படும். அடிதோறும் சீர்கள் வெண்பாவிற்கான இலக்கணத்துடன் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:01.864817+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:01.864817+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:25.616817+00:00"
+  }
 }

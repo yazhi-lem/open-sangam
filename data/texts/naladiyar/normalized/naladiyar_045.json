@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "முல்லை முகைமுறுவல் முத்தென் றிவைபிதற்றும்\nகல்லாப்புன் மாக்கள் கவற்ற விடுவெனோ\nஎல்லாரும் காணப் புறங்காட் டுதிர்ந்துக்க\nபல்லென்பு கண்டொழுகு வேன3",
-  "urai": null,
+  "urai": "முல்லையின் அரும்பைப் போன்ற புன்னகையையும் முத்துவையும் போன்ற பற்கள் என்று அறியாத சிறு மனிதர்கள் பிதற்றுவதைக் கேட்டு, எனது உறுதியான முடிவை நான் கைவிடுவேனோ? எல்லாரும் காணும்படி சுடுகாட்டில் உதிர்ந்து கிடக்கும் பற்களாகிய எலும்புகளைக் கண்டு தெளிந்த நடைமுறையை உடையவன் நான். பெண்களின் பற்களைக் கண்டு மயங்கும் அறியாமை என்னிடம் இல்லை.",
   "english": "The beauty of women's teeth shall not bewilder me. Though worthless men untaught should fret my soul and rave of teeth like jasmine buds and pearls, shall I forego my fixed resolve, who have seen in the burning ground those bones—the fallen teeth —strewn round for all to see ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "முல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முல்லை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முல்லைக் கொடி/அரும்பு",
+          "gloss": "முல்லை மலர்"
         },
         {
           "form": "முகைமுறுவல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முகை + முறுவல்",
+          "urichol": "புணர்ச்சிச் சொல்",
+          "etymology": "அரும்பு போன்ற புன்னகை",
+          "gloss": "அரும்பு போன்ற பற்கள்/புன்னகை"
         },
         {
           "form": "முத்தென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முத்து + என்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முத்து போன்றது என்று",
+          "gloss": "முத்து போன்றது என்று"
         },
         {
           "form": "றிவைபிதற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இவை + பிதற்றும்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "இவற்றைச் சொல்லி உளறும்",
+          "gloss": "இப்படியெல்லாம் பிதற்றும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கல்லாப்புன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்லா + புன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கல்வி இல்லாத சிறிய",
+          "gloss": "அறிவில்லாத சிறிய"
         },
         {
           "form": "மாக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்கள் அல்லாதவர் / அறியாதவர்",
+          "gloss": "மக்கள்தன்மை இல்லாதவர்"
         },
         {
           "form": "கவற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கவற்ற",
+          "urichol": "எச்சம்",
+          "etymology": "மனம் வருந்தச் செய்ய / குழப்ப",
+          "gloss": "கவலைப்படுத்த"
         },
         {
           "form": "விடுவெனோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடுவேன் + ஓ",
+          "urichol": "வினாச் சொல்",
+          "etymology": "கைவிடுவேனோ?",
+          "gloss": "கைவிடுவேனோ"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "எல்லாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லாரும்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அனைவரும்",
+          "gloss": "அனைவரும்"
         },
         {
           "form": "காணப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பார்த்திட",
+          "gloss": "காணும்படி"
         },
         {
           "form": "புறங்காட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புறங்காடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊருக்குப் புறத்தே உள்ள காடு",
+          "gloss": "சுடுகாட்டில்"
         },
         {
           "form": "டுதிர்ந்துக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உதிர்ந்து + உக்க",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உதிர்ந்து விழுந்த",
+          "gloss": "உதிர்ந்து விழுந்த"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "பல்லென்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல் + எலும்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பல் ஆகிய எலும்பு",
+          "gloss": "பல் எலும்புகளை"
         },
         {
           "form": "கண்டொழுகு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண் + ஒழுகு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "பார்த்து நடக்கும்",
+          "gloss": "பார்த்து நடக்கும்"
         },
         {
           "form": "வேன3",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வென் + அ",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புறங்காடு",
+      "category": "பண்பாடு",
+      "description": "இறந்தவர்களின் உடல்களை எரியூட்டும் அல்லது அடக்கம் செய்யும் இடமான சுடுகாட்டைப் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_045",
+      "references": []
+    },
+    {
+      "title": "பல்லென்பு",
+      "category": "பண்பாடு",
+      "description": "உடல் அழிந்த பின் எலும்புகள் மட்டுமே எஞ்சும் என்ற நிலையாமைத் தத்துவத்தைக் குறிக்கும் குறிப்பு.",
+      "sourceVerse": "naladiyar_045",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:20.998250+00:00"
+  },
+  "yazhi_urai": "பெண்களின் பற்களை முல்லை அரும்பு என்றும் முத்து என்றும் அறியாத முட்டாள்கள் பேசுகிறார்கள் என்பதற்காக என் உறுதியை நான் மாற்றிக்கொள்ள மாட்டேன். சுடுகாட்டில் எல்லாரும் பார்க்கும்படி உதிர்ந்து கிடக்கும் பற்களை நேரில் பார்த்தவன் நான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:20.998250+00:00"
+  },
+  "transliteration": "mullai mukaimuruval mutten ṟivaipitatṟum\nkalłāppuṉ makkal kavatṟa vituVeṉō\nelłārum kāṇap puṟaṅkāṭ ṭutirntukka\npallenpu kaṇṭoluku vēṉ3",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:20.998250+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் யாப்பிற்கு ஏற்ப வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:20.998250+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:20.998250+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:20.998250+00:00"
+  }
 }

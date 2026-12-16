@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தோணி இயக்குவான் தொல்லை வருணத்துக்\nகாணிற் கடைப்பட்டான் என்றிகழார் - காணாய்\nஅவன்துணையா ஆறுபோ யற்றேநூல் கற்ற\nமகன்துணையா நல்ல கொளல்.",
-  "urai": null,
+  "urai": "படகினைச் செலுத்துவோன் தொன்மையான சாதி முறையில் மிகவும் தாழ்ந்தவன் என்று கருதி அவனை இகழக்கூடாது. அவனது துணைகொண்டு ஆற்றைக் கடப்பதைப் போல, கல்வி கற்ற அறிஞனின் துணைகொண்டு நல்ல நூல்களைக் கற்றுக்கொள்ள வேண்டும். சாதியைக் கடந்தும் கல்வியின் சிறப்பையும் குருவின் துணையையும் போற்ற வேண்டும் என்ற கருத்தை இப்பாடல் வெளிப்படுத்துகிறது.",
   "english": "Never mind the boatman's caste if he take you over! As none contemn the ferryman, by old caste rule to lowest rank assigned, but cross the stream by help he lends; so take thou teachings good and wise by help of him who is the learned man.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தோணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மரத்தால் செய்யப்பட்ட சிறிய படகு",
+          "gloss": "படகு"
         },
         {
           "form": "இயக்குவான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயக்கு",
+          "urichol": "வினைமுற்றுப் பெயர்",
+          "etymology": "இயக்குதல் என்ற செயலிருந்து வந்தது",
+          "gloss": "செலுத்துபவன்"
         },
         {
           "form": "தொல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொல்லை",
+          "urichol": "உரிச்சொல்",
+          "etymology": "பழமை குறிக்கும் சொல்",
+          "gloss": "பழமையான"
         },
         {
           "form": "வருணத்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வருணம்",
+          "urichol": "பெயர்ச்சொல் (ஏழாம் வேற்றுமை உருபு)",
+          "etymology": "சமஸ்கிருத வழிவந்த சொல்",
+          "gloss": "சாதி முறையில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "காணிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காண்பின் என்பதன் சுருக்கம்",
+          "gloss": "கண்டால்"
         },
         {
           "form": "கடைப்பட்டான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இறுதியான அல்லது தாழ்ந்த நிலை",
+          "gloss": "தாழ்ந்தவன்"
         },
         {
           "form": "என்றிகழார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + இகழார்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "என்று எண்ணி இகழ மாட்டார்கள்",
+          "gloss": "என்று இகழக்கூடாது"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "காணாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "முன்னிலை ஏவல் வினைமுற்று",
+          "etymology": "பார்ப்பாயாக",
+          "gloss": "அறிந்துகொள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அவன்துணையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவன் + துணை",
+          "urichol": "கருவிப்பொருள்",
+          "etymology": "அவனைத் துணையாகக்கொண்டு",
+          "gloss": "அவனது துணையைக் கொண்டு"
         },
         {
           "form": "ஆறுபோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு + போ",
+          "urichol": "பெயர்ச்சொல் + இடைச்சொல்",
+          "etymology": "ஆற்றைக் கடப்பது போல",
+          "gloss": "ஆற்றைக் கடத்தல்"
         },
         {
           "form": "யற்றேநூல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்று + ஏ + நூல்",
+          "urichol": "உவம உருபு",
+          "etymology": "அத்தகையது போன்றது",
+          "gloss": "அதைப்போன்றதாகும்"
         },
         {
           "form": "கற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கல்வி கற்ற",
+          "gloss": "படித்த"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மகன்துணையா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மகன் + துணை",
+          "urichol": "கருவிப்பொருள்",
+          "etymology": "அறிஞனைத் துணையாகக்கொண்டு",
+          "gloss": "அறிஞனைத் துணையாகக் கொண்டு"
         },
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பண்பாட்டுப் பெயரெச்சம்",
+          "etymology": "நன்மை தருவது",
+          "gloss": "நல்ல நூல்களை"
         },
         {
           "form": "கொளல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொள்ளுதல்",
+          "gloss": "பெற்றுக்கொள்ளுதல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வருணம்",
+      "category": "பண்பாடு",
+      "description": "பண்டைய காலத்தில் மக்களைப் பிரித்த சாதி முறையைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_136",
+      "references": []
+    },
+    {
+      "title": "கல்வியின் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "கல்வி கற்கும் போது கற்பிப்பவரின் சாதியைக் பார்க்காமல் அவர்களின் அறிவையே மதிக்க வேண்டும் என்ற சமூகச் சிந்தனையை வெளிப்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_136",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:55.728318+00:00"
+  },
+  "yazhi_urai": "படகு ஓட்டுபவன் தாழ்ந்த சாதிக்காரன் என்று யாரையும் இகழக்கூடாது. அவனது உதவியால் நாம் ஆற்றைக் கடப்பது போல, படித்தவனின் உதவியால் நல்லவற்றைக் கற்றுக்கொள்ள வேண்டும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:55.728318+00:00"
+  },
+  "transliteration": "tōṇi iyakkuvān tollai varuṇaṭṭuk\nkāṇir kaṭaippaṭān eṇṟikaḻār - kāṇāy\navaṉtuṇaiyā āṟu pō yatrēnūl katṟa\nmahaṉtuṇaiyā nalla koḷal.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:55.728318+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நாலடியார் பாடலாகும். நான்கு அடிகளைக் கொண்டுள்ள இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்க உரிய விதிகளின்படி அமைந்துள்ள.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:55.728318+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:55.728318+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:55.728318+00:00"
+  }
 }

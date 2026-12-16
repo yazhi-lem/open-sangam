@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நார்த்தொடுத் தீர்க்கிலென் நன்றாய்ந் தடக்கிலென்\nபார்த்துழிப் பெய்யிலென் பல்லோர் பழிக்கிலென்\nதோற்பையுள் நின்று தொழிலறச் செய்தூடும்\nகூத்தன் புறப்பட்டக் கால்.",
-  "urai": null,
+  "urai": "தோலாகிய பைக்குள் நின்று, தான் செய்ய வேண்டிய வினைகளை முழுமையாகச் செய்து முடித்த கூத்தனாகிய ஆன்மா உடல் நீங்கிச் சென்ற பிறகு, உடலை நார்கொண்டு கட்டி இழுத்தால்தான் என்ன, நன்றாக ஆராய்ந்து புதைத்தால்தான் என்ன, கண்ட இடத்தில் இட்டால்தான் என்ன, பலரும் பழித்தால்தான் என்ன? உடலை விட்டு உயிர் நீங்கிய பின்னர் செய்யப்படும் இச்செயல்களால் இறந்த உடலுக்கு எந்த மாற்றமும் இல்லை; எனவே யாக்கை நிலையற்றது.",
   "english": "The dead body When the 'soul', that, taking its stand in this skin clad frame, has fully wrought its works, and partaken of life's experiences, has gone forth, what matters it whether you attach ropes to the body and drag it away, or carefully bury it, or throw it aside in any place you light upon, or if many revile the departed ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நார்த்தொடுத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நார் + தொடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நாரால் தொடுத்து",
+          "gloss": "நாரால் கட்டி"
         },
         {
           "form": "தீர்க்கிலென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீர்க்கு + இல் + என்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தீர்த்தால் என்ன",
+          "gloss": "இழுத்துச் சென்றால் என்ன"
         },
         {
           "form": "நன்றாய்ந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று + ஆய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நன்றாக ஆராய்ந்து",
+          "gloss": "நன்றாக ஆராய்ந்து"
         },
         {
           "form": "தடக்கிலென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடக்கு + இல் + என்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "புதைத்தால் என்ன",
+          "gloss": "புதைத்தால்தான் என்ன"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பார்த்துழிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார் + துழி",
+          "urichol": "இடப்பெயர்",
+          "etymology": "பார்த்த இடத்தில்",
+          "gloss": "கண்ட இடத்தில்"
         },
         {
           "form": "பெய்யிலென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெய்",
+          "urichol": "வினை எச்சம் + என்",
+          "etymology": "பெய் (இடுதல்) என்னும் சொல்லிலிருந்து உருவானது.",
+          "gloss": "இட்டாலும் என்ன (பிணத்தைக் காட்டில் இட்டாலும் என்ன)"
         },
         {
           "form": "பல்லோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல + ஓர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பலர் + ஆர்",
+          "gloss": "பலரும்"
         },
         {
           "form": "பழிக்கிலென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழிக்கு + இல் + என்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பழித்தால் என்ன",
+          "gloss": "பழித்தால்தான் என்ன"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "தோற்பையுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோல் + பை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தோலால் ஆகிய பை",
+          "gloss": "தோலாகிய பைக்குள்"
         },
         {
           "form": "நின்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று",
+          "gloss": "இருந்து"
         },
         {
           "form": "தொழிலறச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழில் + அற",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தொழில்கள் அழிய / முறையே",
+          "gloss": "வினைகள் முழுமையாக"
         },
         {
           "form": "செய்தூடும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய் + ஊடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்து + ஊடும்",
+          "gloss": "செய்து முடிக்கும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கூத்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூத்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாடகக் கலைஞன்",
+          "gloss": "கூத்தனைப் போன்ற ஆன்மா"
         },
         {
           "form": "புறப்பட்டக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புறப்படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புறப்பட்ட",
+          "gloss": "நீங்கிச் சென்ற"
         },
         {
           "form": "கால்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "காலம் / பொழுது",
+          "gloss": "பொழுது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூத்தன் உவமை",
+      "category": "பண்பாடு",
+      "description": "உடலைத் தோற்பையாகவும், ஆன்மாவைக் கூத்தராகவும் రూపகம் செய்து, உடல் வெறும் கருவி மட்டுமே என்ற மெய்யியலைக் கூறுகிறது.",
+      "sourceVerse": "naladiyar_026",
+      "references": []
+    },
+    {
+      "title": "இறுதிக்கடன்",
+      "category": "வரலாறு",
+      "description": "பண்டைய காலத்தில் உடலைப் புதைத்தல் (தடக்கல்), நாரால் கட்டி இழுத்தல் போன்ற பல்வேறு இறுதிச் சடங்கு முறைகள் வழக்கத்தில் இருந்ததை இது காட்டுகிறது.",
+      "sourceVerse": "naladiyar_026",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.857947+00:00"
+  },
+  "yazhi_urai": "நமது உடல் என்பது வெறும் தோல் பை போன்றதுதான். அதனுள் இருந்து இயக்கிய உயிர் பிரிந்துபோன பிறகு, உடலை என்ன செய்தால்தான் என்ன? புதைத்தாலும், கிழித்தெறிந்தாலும், தூக்கி எறிந்தாலும் இறந்த உடலுக்கு அதனால் எந்தத் குறையும் வந்துவிடாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.857947+00:00"
+  },
+  "transliteration": "nārtoṭut tīrkkilen naṉṟāyn taṭakkilen\npārttuḷip peyyilen pallōr paḻikkilen\ntōṟpaiyuḷ niṟṟu toḻilarac ceytūṭum\nkūttaṉ puṟappaṭṭak kāl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.857947+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.857947+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.857947+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:27.811931+00:00"
+  }
 }

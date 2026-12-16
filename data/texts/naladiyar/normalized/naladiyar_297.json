@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடையெலாம் காய்பசி அஞ்சுமற் றேனை\nஇடையெலாம் இன்னாமை அஞ்சும் - புடைபரந்த\nவிற்புருவ வேனெடுங் கண்ணாய் தலையெல்லாம்\nசொற்பழி அஞ்சி விடும்.",
-  "urai": null,
+  "urai": "வில் போன்ற புருவங்களையும் வேல் போன்ற நீண்ட கண்களையும் உடையவளே! கடையராகிய கீழோர் கடுமையான பசியைக் கண்டு அஞ்சுவர். ஏனையோராகிய இடைப்பட்டோர் துன்பம் தரும் செயல்களுக்கு அஞ்சுவர். ஆனால், சிறந்தோராகிய தலையாய மக்களோ தம்மீது சுமத்தப்படும் பழிச்சொல்லுக்கு அஞ்சி வாழுவர்.",
   "english": "The honourable dread most the loss of reputation. Thou who hast long dart-like eyes with eye-brows extending far, like a bow! the lowest class of men dread burning hunger; the other (or middle class) dread what is unpleasant; all the chief of men fear words that impute crime.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கடையெலாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடை + எலாம்",
+          "gloss": "கீழான மக்கள் அனைவரும்"
         },
         {
           "form": "காய்பசி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காய் + பசி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காய்கின்ற (வருத்துகிற) பசி",
+          "gloss": "கடும் பசி"
         },
         {
           "form": "அஞ்சுமற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு",
+          "urichol": "வினைமுற்று / இடைச்சொல் சந்தி",
+          "etymology": "அஞ்சுதல் என்னும் பகுதியிலிருந்து உருவானது",
+          "gloss": "பயப்படும் + மற்றும் (ஐயப்பாடு)"
         },
         {
           "form": "றேனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மற்று + ஏனை",
+          "gloss": "மற்றையோர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இடையெலாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இடை + எலாம்",
+          "gloss": "இடைப்பட்ட மக்கள் அனைவரும்"
         },
         {
           "form": "இன்னாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்னாமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இன் மை + இன்மை",
+          "gloss": "துன்பம்"
         },
         {
           "form": "அஞ்சும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அஞ்சுதல் என்னும் செயலிலிருந்து",
+          "gloss": "பயப்படுவான்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "புடைபரந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புடை + பரவு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பக்கங்களில் பரவிய",
+          "gloss": "பக்கங்களில் பரந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "விற்புருவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வில் + புருவம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வில் போன்ற புருவம்",
+          "gloss": "வில் போன்ற புருவத்தை உடையவளே"
         },
         {
           "form": "வேனெடுங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேல் + நெடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வேல் போன்ற நீண்ட",
+          "gloss": "வேல் போன்ற நீண்ட"
         },
         {
           "form": "கண்ணாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "கண்ணை உடையவளே",
+          "gloss": "ண்களையுடையவளே"
         },
         {
           "form": "தலையெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தலை + எலாம்",
+          "gloss": "சிறந்த மக்கள் அனைவரும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "சொற்பழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல் + பழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழி தரும் சொல்",
+          "gloss": "பழிச்சொல்"
         },
         {
           "form": "அஞ்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அஞ்சி என்னும் செயல்",
+          "gloss": "பயந்து"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "துணைவினை",
+          "etymology": "விடுதல்",
+          "gloss": "தவிர்த்துவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மக்களின் வகைகள்",
+      "category": "பண்பாடு",
+      "description": "சமூகத்தை கடை, இடை, தலை என மூவகைப்படுத்தி, அவர்களின் மனநிலையை மானம் மற்றும் பசியின் அடிப்படையில் இந்நூல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_297",
+      "references": []
+    },
+    {
+      "title": "மானமும் பழிச்சொல்லும்",
+      "category": "பண்பாடு",
+      "description": "உயிரை விட மானத்தைப் பெரிதாகக் கருதி பழிச்சொல்லுக்கு அஞ்சுவதே சான்றோர்களின் முதன்மையான பண்பாக சங்க இலக்கியங்களும் அறநூல்களும் கூறுகின்றன.",
+      "sourceVerse": "naladiyar_297",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.582407+00:00"
+  },
+  "yazhi_urai": "வில் போன்ற புருவமும் வேல் போன்ற நீண்ட கண்ணும் கொண்ட பெண்ணே! ஏழைங்க பசிக்குப் பயப்படுவாங்க, நடுத்தரமானவங்க துக்கத்துக்குப் பயப்படுவாங்க. ஆனா, உயர்ந்தவங்கதான் மானத்துக்குக் கெடுதல் வர்ற பழிச்சொல்லுக்கு ரொம்பப் பயப்படுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.582407+00:00"
+  },
+  "transliteration": "kaṭaiyelām kāypaci añcumat ṟēṉai\niṭaiyelām iṉṉāmai añcum - puṭaiparanta\nviṟpuruva vēṉeṭuṅ kaṇṇāy talaiyellām\ncoṟpaḻi añci viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.582407+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. இப்பாடலில் சீர்கள் வெண்பாவிற்கான இலக்கணத்துடன் அமைந்துள்ளன; அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் பொருந்தி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.582407+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:08.582407+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:27.418499+00:00"
+  }
 }

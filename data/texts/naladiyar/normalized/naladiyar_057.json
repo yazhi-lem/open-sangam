@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஊக்கித்தாம் கொண்ட விரதங்கள் உள்ளுடையத்\nதாக்கருந் துன்பங்கள் தாந்தலை வந்தக்கால்\nநீக்கி நிறூஉம் உரவோரே நல்லொழுக்கம்\nகாக்கும் திருவத் தவர்.",
-  "urai": null,
+  "urai": "ஒருவர் தாம் மேற்கொண்ட நோன்புகளை மனத்தில் கொண்டு, அவற்றை விட்டுவிடச் செய்யும் கடுமையான துன்பங்கள் தம்மை வந்து அடைந்த போதிலும், அத்துன்பங்களைப் போக்கித் தம்மைக் காத்துக்கொள்ளும் மன உறுதி உடையவரே நல்லொழுக்கத்தைக் காப்பாற்றும் பேறு பெற்றவர் ஆவர். துன்பங்கள் சூழ்ந்தாலும் மேற்கொண்ட நெறியில் உறுதியாக நிற்பதே சிறந்த துறவறமாகும். இது மனிதனின் மன வலிமையையும் ஒழுக்க நெறியையும் வலியுறுத்துகிறது.",
   "english": "Patience and perseverance. When troubles arise, hard to resist, to cause them to break the vows which their lofty spirits have pledged, the men of power set griefs aside and firmly fix their souls in right. These are the blessed, guarding decorum's rule.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஊக்கித்தாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊக்கு",
+          "urichol": "வினை எச்சம் + தாம்",
+          "etymology": "ஊக்குதல் என்பதிலிருந்து பிறந்தது",
+          "gloss": "மனத்தில் கொண்டு"
         },
         {
           "form": "கொண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கொள் என்னும் வேர்ச்சொல்",
+          "gloss": "ஏற்றுக்கொண்ட"
         },
         {
           "form": "விரதங்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரதம்",
+          "urichol": "பன்மைப் பெயர்",
+          "etymology": "சமஸ்கிருத வழிச் சொல்",
+          "gloss": "நோன்புகள்"
         },
         {
           "form": "உள்ளுடையத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் உடை",
+          "urichol": "வினை எச்சம்",
+          "etymology": "உள்ளே நினைத்து",
+          "gloss": "மனத்தில் நினைத்து"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "தாக்கருந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாங்கு + அருமை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தாங்க முடியாத",
+          "gloss": "தாக்குவதற்கு அரிய"
         },
         {
           "form": "துன்பங்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்பம்",
+          "urichol": "பன்மைப் பெயர்",
+          "etymology": "துன்பு என்னும் வேர்ச்சொல்",
+          "gloss": "துயரங்கள்"
         },
         {
           "form": "தாந்தலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் + தலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாம் முன்பு வந்து",
+          "gloss": "தாம் எதிர்ப்பட்டு"
         },
         {
           "form": "வந்தக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "காரண வினை எச்சம்",
+          "etymology": "வந்து + கால் (காலப் பொருள் விகுதி)",
+          "gloss": "வந்தால்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "நீக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீக்கு",
+          "urichol": "வினை எச்சம்",
+          "etymology": "நீக்குதல்",
+          "gloss": "விலக்கி"
         },
         {
           "form": "நிறூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிலைபெறச் செய்யும்",
+          "gloss": "நிலைநிறுத்தும்"
         },
         {
           "form": "உரவோரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரம்",
+          "urichol": "பெயர்ச்சொல் + ஏ (அசை நிலை)",
+          "etymology": "உரம் (வலிமை) உடையவர்",
+          "gloss": "மன உறுதி உடையவரே"
         },
         {
           "form": "நல்லொழுக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + ஒழுக்கம்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "நல்ல + ஒழுக்கம்",
+          "gloss": "சிறந்த நடத்தை"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "காக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கா",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "காத்தல்",
+          "gloss": "பாதுகாக்கும்"
         },
         {
           "form": "திருவத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செல்வம் அல்லது பேறு உடைய",
+          "gloss": "பேறுடைய"
         },
         {
           "form": "தவர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தவத்தோர்",
+          "gloss": "பெரியோர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "விரதம்",
+      "category": "பண்பாடு",
+      "description": "வாழ்வில் கடைப்பிடிக்கக்겠ென மனத்தால் ஏற்றுக்கொண்ட நன்னெறிகள் அல்லது தவ ஒழுக்கங்கள்.",
+      "sourceVerse": "naladiyar_057",
+      "references": []
+    },
+    {
+      "title": "உரவோர்",
+      "category": "சொல்",
+      "description": "மன உறுதி அல்லது அறிவுடையவர்கள்.",
+      "sourceVerse": "naladiyar_057",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:40.145944+00:00"
+  },
+  "yazhi_urai": "மனசுல உறுதி கொண்டு ஒரு விரதம் இருந்தா, அப்புறம் எவ்வளவுதான் கஷ்டம் வந்தாலும் அதைத் தாங்கிக்கிட்டு அந்த நெறியை விடாமக் காப்பாத்துறவங்கதான் உண்மையான நல்லவர்கள். கஷ்டம் வந்தப்போ விலகிப் போகாம, உறுதியா நிக்கிறவங்கதான் ஒழுக்கத்தைக் காக்கிற பாக்கியசாலிகளாவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:40.145944+00:00"
+  },
+  "transliteration": "ūkkithām koṇḍa virataṅkaḷ uḷḷuṭaiyat\ntākkarun tuṅkaḷ tāntalai vantakkāl\nnīkki niṟūum uravōrē nallozhukkam\nkākkum thiruvat thavar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:40.145944+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கான இலக்கண விதிப்படி அழகாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:40.145944+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:40.145944+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:40.145944+00:00"
+  }
 }

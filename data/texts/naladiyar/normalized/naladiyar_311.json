@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மெய்ஞ்ஞானக் கோட்டி உறழ்வழி விட்டாங்கோர்\nஅஞ்ஞானந் தந்திட் டதுவாங் கறத்துழாய்க்\nகைஞ்ஞானங் கொண்டொழுகுங் காரறி வாளர்முன்\nசொன்ஞானஞ் சோர விடல்.",
-  "urai": null,
+  "urai": "மெய்யான ஞானம் வழங்கும் அவையைக் கைவிட்டு, அறியாமையைத் தந்து அதையே அறமாகக் கொண்டு ஒழுகும் அறியாமை உடையவரின் முன்பு நமது சொன்ஞானத்தைச் சோர விடக்கூடாது. அதாவது, உண்மையான அறிவைக் கல்லாத மதியிலிகளிடம் உயர்ந்த ஞானக் கருத்துக்களைக் கூறக்கூடாது. அவர்களின் அறியாமையை உணர்ந்து, தகுதியானவர்களிடம் மட்டுமே அறிவுரைகளைக் கூற வேண்டும்.",
   "english": "Cast not pearls before swine. Decline entirely to utter words of wisdom before heretics (காரறிவாளர் = men of darkened knowledge — men who professing to be wise, have their understanding darkened), who having forsaken the way pertaining to the assemblies of true wisdom, have there laid down propositions of unwisdom, and propagating them diligently, live in accordance with their own shallow wisdom!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மெய்ஞ்ஞானக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெய்ஞ்ஞானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மெய் + ஞானம்",
+          "gloss": "உண்மையான அறிவு"
         },
         {
           "form": "கோட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோட்டி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சபை அல்லது அவை",
+          "gloss": "சபை"
         },
         {
           "form": "உறழ்வழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறழ்வழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாறுபட்ட வழி",
+          "gloss": "தவறான வழி"
         },
         {
           "form": "விட்டாங்கோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விட்டு + அங்கு + ஓர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீக்கிவிட்டு",
+          "gloss": "கைவிட்டு அங்கே ஒரு"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "அஞ்ஞானந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்ஞானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவு இன்ாமை",
+          "gloss": "அறியாமை"
         },
         {
           "form": "தந்திட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தந்து + இட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொடுத்து",
+          "gloss": "வழங்கி"
         },
         {
           "form": "டதுவாங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அது + ஆம்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அதுவாகிய",
+          "gloss": "அதுவேயான"
         },
         {
           "form": "கறத்துழாய்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + துழாய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அறத்தைத் தேடி",
+          "gloss": "அறமாக எண்ணி"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "கைஞ்ஞானங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைஞ்ஞானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொய்ஞ்ஞானம் / கீழ் ஞானம்",
+          "gloss": "கீழான அறிவு"
         },
         {
           "form": "கொண்டொழுகுங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொண்டு + ஒழுகும்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொண்டு நடக்கும்",
+          "gloss": "கொண்டு நடக்கும்"
         },
         {
           "form": "காரறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கார் + அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இருண்ட அறிவு",
+          "gloss": "அறியாமை அறிவு"
         },
         {
           "form": "வாளர்முன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாளர் + முன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடையவர் முன்",
+          "gloss": "அத்தகையோர் முன்பு"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "சொன்ஞானஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொன்ஞானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல்லின் அறிவு",
+          "gloss": "அறிவுரைகளை"
         },
         {
           "form": "சோர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சோறுதல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விழுதல் / வீணாதல்",
+          "gloss": "வீணாகப் போகுமாறு"
         },
         {
           "form": "விடல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடுதல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கைவிடுதல்",
+          "gloss": "கூறாதொழிதல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அவையறிதல்",
+      "category": "பண்பாடு",
+      "description": "கேட்போரின் தகுதி அறிந்து கல்வி மற்றும் ஞானக் கருத்துக்களைக் கூற வேண்டும் என்னும் பண்டைய தமிழ்ப் பண்பாட்டை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_311",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.976518+00:00"
+  },
+  "yazhi_urai": "மெய்ஞானத்தை விட்டுவிட்டு அறியாமையே வடிவாக நடக்கும் முட்டாள்கள் முன், நல்ல ஞானமான சொற்களைச் சொல்லி வீணடிக்கக் கூடாது. தகுதி இல்லாதவர்களிடம் அறிவுரைகளைக் கூறுவது பயனற்ற செயலாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.976518+00:00"
+  },
+  "transliteration": "meyññānak kōṭṟi uṟaḻvaḻi viṭṭāṅkōr\naññāṉan thanthiṭ ṭaduvāṅ kaṟattuḻāyk\nkaiññāṇaṅ koṇṭoḻuguṅ kāraṟi vāḷarmuṉ\nsoṉñāṇaṅ sōra viṭal.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.976518+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவருதல் எதுகை மற்றும் மோனை நயங்கள் வெண்பாவிற்கே உரிய விதிகளின்படி அழகுற அமைந்துள்ள.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.976518+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.976518+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.976518+00:00"
+  }
 }

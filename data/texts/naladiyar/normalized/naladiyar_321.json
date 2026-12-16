@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அருளின் அறமுரைக்கும் அன்புடையார் வாய்ச்சொல்\nபொருளாகக் கொள்வர் புலவர் - பொருளல்லா\nஏழை அதனை இகழ்ந்துரைக்கும் பாற்கூழை\nமுழை சுவையுணரா தாங்கு.",
-  "urai": null,
+  "urai": "அன்பு கொண்டு அருளுடன் அறத்தை எடுத்துச் சொல்லும் பெரியோர்களின் வாய்ச்சொற்களை அறிஞர்கள் மதிப்புமிக்க உண்மையாக ஏற்றுக்கொள்வர். ஆனால், அறிவில்லாத ஏழையோ, அதனைப் பழித்துரைப்பான். இது, அன்னத்தில் சமைத்த பாற்கஞ்சியின் சுவையைத் தாழம்பூவின் இதழ் (அல்லது கரண்டி - பாற்கூழை முழை) உணராது போmறு போன்றதாகும்.",
   "english": "Only the wise value the wise. Men of sense receive as a reality the words from the mouth of the loving ones who graciously teach virtue. The (ignorant)wretch, himself unreal, speaks (of virtue) with contempt. Just so the ladle distinguishes not the flavour of the rice boiled in milk.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அருளின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருள்",
+          "urichol": "பெயارெச்சம் / ஆறாம் வேற்றுமை உருபு",
+          "etymology": "அருள் என்னும் சொல்லின் வடிவம்",
+          "gloss": "அருள் நிறைந்த"
         },
         {
           "form": "அறமுரைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அறத்தைச் சொல்லும்",
+          "gloss": "அறத்தை உரைக்கும்"
         },
         {
           "form": "அன்புடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்பு",
+          "urichol": "பーபெயர்",
+          "etymology": "அன்பைக் உடையவர்",
+          "gloss": "அன்பு உடையவர்கள்"
         },
         {
           "form": "வாய்ச்சொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாய் + சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாயால் கூறப்படும் சொல்",
+          "gloss": "வாய்மொழிச் சொல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பொருளாகக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொருளாகக் கொள்ளுதல்",
+          "gloss": "பொருளாக"
         },
         {
           "form": "கொள்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "முற்று வினை",
+          "etymology": "ஏற்றுக்கொள்வர்",
+          "gloss": "ஏற்றுக்கொள்வார்கள்"
         },
         {
           "form": "புலவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புலவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவுடையோர்",
+          "gloss": "அறிஞர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பொருளல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம் / குறிப்புப் பெயரெச்சம்",
+          "etymology": "பொருள் + அல்லா (இன்மைப் பொருள்)",
+          "gloss": "பயனற்ற / அறிவில்லாத"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஏழை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏழை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவிலி",
+          "gloss": "அறிவற்றவன்"
         },
         {
           "form": "அதனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அது",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அந்தச் சொல்லை",
+          "gloss": "அதை"
         },
         {
           "form": "இகழ்ந்துரைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இகழ் + உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பழித்துச் சொல்லும்",
+          "gloss": "பழித்துரைக்கும்"
         },
         {
           "form": "பாற்கூழை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால் + கூழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாலில் காய்ச்சிய கூழ்",
+          "gloss": "பாற்கஞ்சி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "முழை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முழை",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "கரண்டி அல்லது இதழ் குறிக்கும் சொல்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "சுவையுணரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுவை + உணர்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "சுவை அறியாத",
+          "gloss": "சுவை அறியாமல்"
         },
         {
           "form": "தாங்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாங்கு",
+          "urichol": "உவம உருபு",
+          "etymology": "போல",
+          "gloss": "போல"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புல்லறிவாண்மை",
+      "category": "பண்பாடு",
+      "description": "அறிவிலா மக்கள் நல்லோரின் சொற்களை மதிக்காமல் இகழ்வதை உவமைப் படுத்தி விளக்கும் பண்பாட்டுக் கருத்து.",
+      "sourceVerse": "naladiyar_321",
+      "references": []
+    },
+    {
+      "title": "கரண்டி உவமை",
+      "category": "பண்பாடு",
+      "description": "உணவுடன் எப்போதும் இருக்கும் கரண்டி அதன் சுவையை அறியாதது போல, நல்லோருடன் பழகியும் அறிவிலி பண்பை அறிய மாட்டான்.",
+      "sourceVerse": "naladiyar_321",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.103389+00:00"
+  },
+  "yazhi_urai": "அன்பா அறம் சொல்றவங்க வாக்கறிஞர்கள் மதிக்க, அறிவு இல்லாதவன் அதை மட்டம் தட்டிப் பேசுவான். அது எப்படினா, பாலில் காய்ச்சிய சோற்றின் சுவையை கரண்டி அறியாத மாதிரிதான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.103389+00:00"
+  },
+  "transliteration": "aruḷiṉ ṟaṟamuṟaikkuṉ aṉpuṭaiyār vāyccol\nporuḷākak koḷvar pulavar - poruḷallā\nēḻai ataṉaiikaḻnturaikkum pārkūḻai\nmuḻai suvaiyuṇarā tāṅku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.103389+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்டுள்ள இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் சிறப்பாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.103389+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:51.103389+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:36.373547+00:00"
+  }
 }

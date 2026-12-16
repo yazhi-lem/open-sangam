@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மான அருங்கலம் நீக்கி இரவென்னும்\nஈன இளிவினால் வாழ்வேன்மன் - ஈனத்தால்\nஊட்டியக் கண்ணும் உறுதிசேர்ந் திவ்வுடம்பு\nநீட்டித்து நிற்கும் எனின்.",
-  "urai": null,
+  "urai": "மானமாகிய அரிய அணியை நீக்கிவிட்டுப் பிறரிடம் சென்று இரத்தல் என்னும் இழிவான செயலால் நான் உயிர்வாழ்வேனோ? அவ்வாறு இழிவான வழியில் உணவளித்தாலும், இந்த உடம்பு எக்காலத்தும் உறுதி பெற்று நிலைத்து நிற்கும் என்றால் அத்தகைய வாழ்வை ஏற்பேன்; ஆனால் உடல் நிலைக்காது என்பதால் மானம் இழந்து இரத்தல் கூடாதாம்.",
   "english": "Why should man maintain the perishable body by dishonourable begging ? Parting with honour's jewel I might still consent to live a suppliant's life of shame, if when maintained by such disgrace, this body could abide in strength and last for length of days.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மான",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மானம்",
+          "urichol": "பெயரடை",
+          "etymology": "மானம் என்ற சொல்லிலிருந்து பிறந்தது",
+          "gloss": "மரியாதை அல்லது பெருமை"
         },
         {
           "form": "அருங்கலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருங்கலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அருமை + கலம்",
+          "gloss": "அரிய அணிகலன் போன்ற மானம்"
         },
         {
           "form": "நீக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீக்கு என்பதன் எச்சம்",
+          "gloss": "துறந்து அல்லது அகற்றி"
         },
         {
           "form": "இரவென்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரவு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இரவு + என்னும்",
+          "gloss": "பிச்சை எடுத்தல் என்று சொல்லப்படும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஈன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈனம்",
+          "urichol": "பெயரடை",
+          "etymology": "ஈனம் என்பதன் வடிவம்",
+          "gloss": "இழிவான"
         },
         {
           "form": "இளிவினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இளிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இளிவு + ஆல்",
+          "gloss": "இழிவுத் தன்மையால்"
         },
         {
           "form": "வாழ்வேன்மன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினைமுற்று + அசை",
+          "etymology": "வாழ்வேன் + மன்",
+          "gloss": "உயிர்வாழ்வேனோ? (வாழ மாட்டேன்)"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஈனத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஈனம் + ஆல்",
+          "gloss": "இழிவான செயலால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஊட்டியக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஊட்டு என்பதன் வடிவம்",
+          "gloss": "உணவளித்த"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடப்பொருள் உருபு",
+          "gloss": "விடத்தும் அல்லது இருப்பினும்"
         },
         {
           "form": "உறுதிசேர்ந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறுதிசேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உறுதி + சேர்",
+          "gloss": "வலிமை பெற்று"
         },
         {
           "form": "திவ்வுடம்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "து + உடம்பு (இது உடம்பு என்பதன் திரிபு)",
+          "gloss": "இந்த உடல்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "நீட்டித்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீட்டி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீட்டு என்பதன் வடிவம்",
+          "gloss": "நீண்ட காலம் தங்கி"
         },
         {
           "form": "நிற்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "பயனிலை",
+          "etymology": "நில் என்பதன் எதிர்காலப் பெயரெச்சம்",
+          "gloss": "நிலைபெறும்"
         },
         {
           "form": "எனின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனின்",
+          "urichol": "conditional",
+          "etymology": "என் என்பதன் வினையெச்சம்",
+          "gloss": "என்றால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மானம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் உயிரைவிட மானமே பெரிதாக மதிக்கப்பட்டது; பிச்சை எடுத்தல் இழிவான செயலாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_040",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:07.223917+00:00"
+  },
+  "yazhi_urai": "மானத்தை விட்டுவிட்டுப் பிச்சை எடுத்து உயிர்வாழ்வதில் என்ன பயன்? அந்த இழிவான பிச்சைச் சோற்றைத் தின்றாலும் இந்த உடல் நிலைக்கப் போவதில்லை, அதனால் மானத்தை விடுவது தவறு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:07.223917+00:00"
+  },
+  "transliteration": "māna aruṅkalam nīkki iraveṉṉum\nīṉa iḷiviṉāl vāḻveṉmaṉ - īṉattāl\nūṭṭiyak kaṇṇum உறுतिsērndh ivvuḍambu\nnīṭṭittu niṟkum eṉiṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:07.223917+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:07.223917+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:07.223917+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:07.223917+00:00"
+  }
 }

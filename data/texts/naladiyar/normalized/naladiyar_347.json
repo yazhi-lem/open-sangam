@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மைதீர் பசும்பொன்மேல் மாண்ட மணியழுத்திச்\nசெய்த தெனினுஞ் செருப்புத்தன் காற்கேயாம்\nஎய்திய செல்வத்த ராயினும்  கீழ்களைச்\nசெய்தொழிலால் காணப் படும்.",
-  "urai": null,
+  "urai": "குற்றம் இல்லாத தூய பொன்னில் சிறந்த மணிகளைப் பதித்துச் செய்தாலும், செருப்பு ஒருவருடைய காலுக்கே உரியதாகும். அதுபோல, கீழ்மக்கள் எத்தகைய பெரிய செல்வத்தைப் பெற்றವರாயினும், அவர்கள் செய்யும் தொழிலைக் கொண்டே அவர்களின் கீழ்மைத் தன்மை அறியப்படும்.",
   "english": "The slipper. Though made of faultless yellow gold, enwrought with choicest pearls, the slipper serves but for one's foot; though the base be deemed prosperous through the wealth they have gained, their baseness will be seen by their actions.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மைதீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மை + தீர்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "மை (குற்றம்) நீங்கிய",
+          "gloss": "குற்றமற்ற"
         },
         {
           "form": "பசும்பொன்மேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பசும்பொன் + மேல்",
+          "urichol": "பெயரிடைச்சொல் தொடர்",
+          "etymology": "பசிய (தூய) பொன் மீது",
+          "gloss": "தூய தங்கத்தின் மீது"
         },
         {
           "form": "மாண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாள் / மாண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மாட்சிமைப்பட்ட, சிறப்பான",
+          "gloss": "சிறந்த"
         },
         {
           "form": "மணியழுத்திச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மணி + அழுத்து + இ + ச்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மணி பதித்து",
+          "gloss": "மணி பதித்து"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "செய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உருவாக்கப்பட்ட",
+          "gloss": "செய்த"
         },
         {
           "form": "தெனினுஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "து + எனினும் + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆனாலும்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "செருப்புத்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செருப்பு + தன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காலணி தன்னுடைய",
+          "gloss": "செருப்புடைய"
         },
         {
           "form": "காற்கேயாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால் + ஏ + ஆம்",
+          "urichol": "இடைச்சொல் தொடர்",
+          "etymology": "காலுக்கே ஆகும்",
+          "gloss": "காலுக்கே உரியதாகும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "எய்திய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எй",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அடைந்த, பெற்ற",
+          "gloss": "பெற்ற"
         },
         {
           "form": "செல்வத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம் + அ",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "செல்வத்தையுடைய",
+          "gloss": "செல்வத்தை உடையவராக"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு + இனும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆனாலும்",
+          "gloss": "இருந்தாலும்"
         },
         {
           "form": "கீழ்களைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்மக்களைச்",
+          "urichol": "பன்மைப் பெயர்ச்சொல்",
+          "etymology": "கீழ்மக்களை",
+          "gloss": "கீழ்மக்களை"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "செய்தொழிலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய் + தொழில்",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "அவர்கள் செய்யும் செயலால்",
+          "gloss": "செய்யும் செயலால்"
         },
         {
           "form": "காணப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "செயப்படுபொருள் குன்றிய வினை",
+          "etymology": "அறியப்படும்",
+          "gloss": "அறியப்படும்"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பயனிலை",
+          "etymology": "செயப்படு பொருள்",
+          "gloss": "தெரியவரும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "செருப்பு உவமை",
+      "category": "பண்பாடு",
+      "description": "தங்கத்தால் செய்யப்பட்டு மணிகள் பதிக்கப்பட்டிருந்தாலும் செருப்பு காலில் அணியப்படும் தாழ்ந்த பொருள்தான்; அதைப் போலத்தான் தீய குணமுடைய மனிதர்களின் செல்வமும் எத்தகைய உயர்வுடையதாயினும் அவர்களின் செயல்களால் தாழ்ந்தவராகவே கருதப்படுவர்.",
+      "sourceVerse": "naladiyar_347",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:41.429374+00:00"
+  },
+  "yazhi_urai": "தங்கத்துல மணியைப் பதிச்சுச் செஞ்சாலும் செருப்பு காலில்தானே அணியப்படும். அதுபோலத்தான் கீழ்மக்களும் எவ்வளவோ செல்வந்தர்களா இருந்தாலும், அவங்களோட செயல்களை வச்சுத்தான் அவங்களோட குணத்தப் புரிஞ்சுக்க முடியும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:41.429374+00:00"
+  },
+  "transliteration": "maitīr pacumpoṉmēl māṇṭa maṇiyaḻuttic\nceyta teṉi-yuc ceṟupputtaṉ kārkēyām\neytiya selvatta rāyiṉum kīḻkaḷaic\nceytolilāl kāṇa p-aṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:41.429374+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இந்நான்கு அடிப் பாடலில் முதல் எழுத்துகள் ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்துகள் ஒன்றிவரும் எதுகையும் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:41.429374+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:41.429374+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:41.429374+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உள்ளம் ஒருவன் உழையதா ஒண்ணுதலார்\nகள்ளத்தாற் செய்யுங் கருத்தெல்லாந் - தெள்ளி\nஅறிந்த விடத்தும் அறியாராம் பாவம்\nசெறிந்த உடம்பி னவர்.",
-  "urai": null,
+  "urai": "ஒளியுள்ள நெற்றியை உடைய பொது மகளிரின் மனம் ஒருவனிடம் இருக்க, அவர்கள் வஞ்சனையால் செய்யும் கபடுகளைத் தெளிவாக அறிந்த இடத்தும், காமத்தால் கண் மூடப்பட்டவர்கள் அறியாதவர்கள் ஆவர். பாவங்கள் நிறைந்த உடம்பை உடைய அந்தப் பொது மகளிர் செய்யும் சூழ்ச்சிகளை ஆண்கள் தெரிந்து கொண்டும் ஏமாறுகின்றனர். இது காமத்தின் மயக்கத்தால் அறிவு கெட்டுப் போவதைக் காட்டுகிறது.",
   "english": "Lust blinds men. Though the dupes clearly discern and know the guileful intentions entertained by the bright browed ones, even where their minds are (apparently) set upon some persons, they whose bodies are full of sin do not recognise it! 39 . கற்புடை மகளிர் / Ch. 39. Chaste Matronhood",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உள்ளம்",
-          "root": null,
+          "root": "உள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உள்ளுதல் என்பதிலிருந்து வந்தது",
+          "gloss": "மனம்"
         },
         {
           "form": "ஒருவன்",
-          "root": null,
+          "root": "ஒரு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒன்று என்ற எண்ணின் அடிச்சொல்",
+          "gloss": "ஒரு ஆண்"
         },
         {
           "form": "உழையதா",
-          "root": null,
+          "root": "உழை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இடம் என்னும் பொருளில் வரும் சொல்",
+          "gloss": "இடத்தில் இருக்க"
         },
         {
           "form": "ஒண்ணுதலார்",
-          "root": null,
+          "root": "ஒள்நுதல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒள் + நுதல் = ஒளியுள்ள நெற்றி",
+          "gloss": "ஒளியுள்ள நெற்றியை உடைய மகளிர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கள்ளத்தாற்",
-          "root": null,
+          "root": "கள்ளம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வஞ்சனை குறிக்கும் சொல்",
+          "gloss": "வஞ்சனையால்"
         },
         {
           "form": "செய்யுங்",
-          "root": null,
+          "root": "செய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செய்தல் என்னும் தொழிற்படு சொல்",
+          "gloss": "செய்கின்ற"
         },
         {
           "form": "கருத்தெல்லாந்",
-          "root": null,
+          "root": "கருத்து+எல்லாம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "எண்ணங்கள் அனைத்தும்",
+          "gloss": "எண்ணங்கள் அனைத்தையும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தெள்ளி",
-          "root": null,
+          "root": "தெள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தெளிதல் அடிச்சொல்",
+          "gloss": "தெளிவாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அறிந்த",
-          "root": null,
+          "root": "அறி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அறிதல் என்னும் செயல்",
+          "gloss": "தெரிந்து கொண்ட"
         },
         {
           "form": "விடத்தும்",
-          "root": null,
+          "root": "இடம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காலம் அல்லது இடம்",
+          "gloss": "சமயத்திலும்"
         },
         {
           "form": "அறியாராம்",
-          "root": null,
+          "root": "அறி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அறிய மாட்டார்கள் போலும்",
+          "gloss": "அறியாதவர்கள் ஆவர்"
         },
         {
           "form": "பாவம்",
-          "root": null,
+          "root": "பாவம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தீவினை",
+          "gloss": "தீவினை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "செறிந்த",
-          "root": null,
+          "root": "செறி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நிறைந்திருத்தல்",
+          "gloss": "நிறைந்த"
         },
         {
           "form": "உடம்பி",
-          "root": null,
+          "root": "உடம்பு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உடல்",
+          "gloss": "உடலை"
         },
         {
           "form": "னவர்.",
-          "root": null,
+          "root": "அவர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சுட்டுப் பெயர்",
+          "gloss": "உடையவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொது மகளிர்",
+      "category": "பண்பாடு",
+      "description": "பண்டைய காலத்தில் விலைமகளிர் அல்லது பரத்தையர் என வர்ணிக்கப்பட்ட பொது மகளிர், பொருள் நோக்கில் வஞ்சனையுடன் நடப்பவர்கள் என்பதை இப்பாடல் விவரிக்கிறது.",
+      "sourceVerse": "naladiyar_380",
+      "references": []
+    },
+    {
+      "title": "காம மயக்கம்",
+      "category": "பண்பாடு",
+      "description": "பெண்களின் வஞ்சனையைத் தெளிவாக அறிந்திருந்தும், காம இன்பத்தால் ஆண்கள் அதனைப் பொருட்படுத்தாமல் ஏமாந்து போவதைக் கூறும் சமூக உளவியல்.",
+      "sourceVerse": "naladiyar_380",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:47.563420+00:00"
+  },
+  "yazhi_urai": "பொதுமகளிர் மனம் ஒருவனிடம் இருக்கும் போது, அவர்கள் செய்யும் வஞ்சனைகளைத் தெரிந்து கொண்டாலும் காமத்தால் மயங்கிய ஆண்கள் அதை அறியாதவர்கள் போல ஏமாந்து போவார்கள். அவர்கள் பாவம் நிறைந்த உடம்பை உடையவர்கள் ஆவர்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:47.563420+00:00"
+  },
+  "transliteration": "uḷḷam oruvan uḻaiyatā oṇṇutalār\nkaḷḷattāṟ ceyyuṅ karuttellān - teḷḷi\naṟinta viṭattum aṟiyārām pāvam\nceṟinta uṭampi ṉavar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:47.563420+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பா விதிப்படி செம்மையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:47.563420+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:47.563420+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:47.563420+00:00"
+  }
 }

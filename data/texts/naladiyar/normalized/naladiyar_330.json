@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "என்னேமற் றிவ்வுடம்பு பெற்றும் அறம்நினையார்\nகொன்னே கழிப்பர்தம் வாழ்நாளை - அன்னோ\nஅளவிறந்த காதற்றம் ஆருயி ரன்னார்க்\nகொளஇழைக்கும் கூற்றமும் கண்டு.",
-  "urai": null,
+  "urai": "அருமையான மனித உடலைப் பெற்றும் அறநெறிகளை நினையாமல், அறியாமையால் தங்கள் வாழ்நாளை வீணாகக் கழிக்கிறார்கள் மடவர்கள். தமக்கு உசுிரைப் போல மிகவும் பிரியமான உறவினர்களைக் கூற்றுவன் (இயமன்) வந்து கொல்வதைக் கண்ணெதிரே பார்த்தும், மனிதர்கள் மரணம் பற்றிக் கவலைப்படாமல் வாழ்வது வியப்பிற்குரியது. இது அவர்களின் புல்லறிவைக் காட்டுகிறது.",
   "english": "Friends hurried away; the unwise heed it not. Though they have gained a human frame, of virtue think they not! In vain they spent their days. Alas! and yet they see death eagerly hasting to snatch away those infinitely dear, like to their very souls! Why is this so? 34 . பேதைமை /  Ch. 34. Utter Folly",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "என்னேமற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "அசைநிலை / வியப்பு",
+          "etymology": "என் + ஏ + மற்று",
+          "gloss": "என்னே வியப்பு"
         },
         {
           "form": "றிவ்வுடம்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இவ் + உடம்பு",
+          "gloss": "இந்த மனித உடல்"
         },
         {
           "form": "பெற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெறு + உம்",
+          "gloss": "பெற்றிருந்தும்"
         },
         {
           "form": "அறம்நினையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "அறம் + நினை + ஆர்",
+          "gloss": "அறநெறியைச் சிந்திக்காதவர்கள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கொன்னே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "கொன் + ஏ",
+          "gloss": "வீணாக"
         },
         {
           "form": "கழிப்பர்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "வினைமுற்று",
+          "etymology": "கழிப்பர் + தம்",
+          "gloss": "போக்கிவிடுவர் தம்முடைய"
         },
         {
           "form": "வாழ்நாளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழ் + நாள் + ஐ",
+          "gloss": "வாழும் நாட்களை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அன்னோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்னோ",
+          "urichol": "இடைச்சொல் (இரக்கக் குறிப்பு)",
+          "etymology": "அன்னோ",
+          "gloss": "ஐயோ (இரக்கக் குறிப்பு)"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அளவிறந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளவு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அளவு + இறந்த",
+          "gloss": "அளவு கடந்த / எல்லையற்ற"
         },
         {
           "form": "காதற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காதல் + அற்றம் (ஐயப்பாடு)",
+          "gloss": "அன்பு மிகுந்த / ஐயப்பாடு"
         },
         {
           "form": "ஆருயி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயிர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆர் + உயிர் (அருமையான உயிர்)",
+          "gloss": "அருமையான உயிர்"
         },
         {
           "form": "ரன்னார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்னார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயிர் + அன்னார் + கு",
+          "gloss": "உயிரைப் போன்றவர்களுக்கு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கொளஇழைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கொள + இழைக்கும்",
+          "gloss": "உயிரைக் கவரத் திட்டமிடும்"
         },
         {
           "form": "கூற்றமும்",
-          "root": null,
-          "urichol": null,
+          "root": "கூற்றுவன்",
+          "urichol": "பெயர்ச்சொல்",
           "etymology": null,
-          "gloss": null
+          "gloss": "இயமனையும்"
         },
         {
           "form": "கண்டு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "காண் + து",
+          "gloss": "பார்த்தும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புல்லறிவாண்மை",
+      "category": "பண்பாடு",
+      "description": "அறிவுடையோர் அறநெறியில் வாழ்ந்து நற்கதி அடைவர்; புல்லறிவுடையோர் வாழ்நாளை வீணாகக் கழிப்பர் என்ற பண்டையத் தமிழர்களின் அறக்கோட்பாடு இங்கு விளக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_330",
+      "references": []
+    },
+    {
+      "title": "கூற்றுவன்",
+      "category": "பண்பாடு",
+      "description": "உயிரைக் கவரும் இயமனை (கூற்றுவன்) கண்டு அஞ்சி அறநெறியில் நடக்க வேண்டும் என்ற ஆன்மீக ও பண்பாட்டுக் கருத்து வெளிப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_330",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:05.292114+00:00"
+  },
+  "yazhi_urai": "மனுஷ பிறவி கிடைச்சும், அறத்தைச் சிந்திக்காம வீண் நாள்களைக் கழிக்குறாங்க மனுஷங்க. உசுிர்போல அன்பானவங்க சေாவதைக் கண்ணால பார்த்தும், கூற்றுவன் வந்து உயிரை எடுக்குறான்னு தெரிஞ்சும் கூட புத்தி இல்லாம இருக்காங்களே, இது என்ன ஆச்சரியம்!",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:05.292114+00:00"
+  },
+  "transliteration": "eṉṉēmṟ iVVuḍampu peṟṟum aṟamniṉaiyār\nkoṉṉē kaḻippartam vāḻnāḷai - aṉṉō\naḷaviṟanta kātaṟṟam āruyi raṉṉārk\nkoḷaiḻaikkum kūṟṟamum kaṇṭu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:05.292114+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பாகும். நான்கு அடிகளைக் கொண்ட இப்பாடலில் மோனை, எதுகை மற்றும் இயைபு நயங்கள் வெண்பாவிற்கான விதிகளின்படி சீராக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:05.292114+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:05.292114+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:05.292114+00:00"
+  }
 }

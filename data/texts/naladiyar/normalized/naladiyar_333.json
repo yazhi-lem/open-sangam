@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "குலந்தவம் கல்வி குடிநம்முப் பைந்தும்\nவிலங்காமல் எய்தியக் கண்ணும் - நலஞ்சான்ற\nமையறு தொல்சீர் உலகம் அறியாமை\nநெய்யிலாப் பாற்சோற்றின் நேர்.",
-  "urai": null,
+  "urai": "ஒருவர் உயர்ந்த குடிப்பிறப்பு, தவம், கல்வி, நற்குடி, வயது ஆகிய ஐந்தும் குறையாமல் பெற்றிருந்தாலும், உலகறியும் குற்றமற்ற பழைய நற்பண்புகளை அறியாதிருப்பது, நெய் இல்லாத பாற்சோற்றைப் போன்றதாகும். அதாவது, பல சிறப்புகளை உடையவராக இருந்தாலும் அறிவு மற்றும் நற்பண்புகள் இல்லாவிட்டால் அந்தச் சிறப்புகள் யாவும் பயனற்றதாகிவிடும்.",
   "english": "A high tone of manners and morals. Though a man be of good caste, have performed deeds of ascetic virtue, acquired learning, is of good family and attained a ripe old age, so that in these five points he is faultless; yet his ignorance of what is thoroughly good, without stain, sanctioned by ancient precedent, and of good renown in the world's ways, will render all his advantages like thin, watery milk with boiled rice.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "குலந்தவம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குலம் + தவம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குலப் பிறப்பும் தவமும் இணைந்த கூட்டுச் சொல்",
+          "gloss": "உயர்ந்த குடிப்பிறப்பும் தவச் சிறப்பும்"
         },
         {
           "form": "கல்வி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கற்றல் என்னும் தொழிற்பெயர் அடி",
+          "gloss": "அறிவு நூல்களைக் கற்றல்"
         },
         {
           "form": "குடிநம்முப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி + மூப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நற்குடியும் முதுமையும் சேர்ந்த வடிவம்",
+          "gloss": "பெருமைக்குரிய குடியும் முதிர்ந்த வயதும்"
         },
         {
           "form": "பைந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐந்தும்",
+          "urichol": "எண்ணுப்பெயர்",
+          "etymology": "ஐந்து + உம்",
+          "gloss": "கூறப்பட்ட ஐந்தும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "விலங்காமல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விலங்கு",
+          "urichol": "எச்சம்",
+          "etymology": "விலகுதல் என்பதன் எதிர்மறை வினையெச்சம்",
+          "gloss": "குறையாமல்"
         },
         {
           "form": "எய்தியக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெறுதல் என்னும் பொருள் தரும் சொல்",
+          "gloss": "பெற்றிருந்தாலும்"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடப்பொரு உம் உருபு",
+          "gloss": "இடத்தும் / பொழுதும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நலஞ்சான்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நலம் + சால்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நலங்கள் நிறைந்த என்னும் பொருள்",
+          "gloss": "நன்மைகள் நிறைந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மையறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மை + அறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "குற்றம் நீங்கிய என்னும் பொருள்",
+          "gloss": "குற்றமற்ற"
         },
         {
           "form": "தொல்சீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொன்மை + சீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழமையான சிறப்பு",
+          "gloss": "பழமையான புகழை உடைய"
         },
         {
           "form": "உலகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உலக மக்கள்",
+          "gloss": "உலகம் போற்றும்"
         },
         {
           "form": "அறியாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிதல் என்பதன் எதிர்மறை",
+          "gloss": "நற்பண்புகளை அறியாதிருத்தல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நெய்யிலாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய் + இல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நெய் இல்லாத நிலை",
+          "gloss": "நெய் இல்லாத"
         },
         {
           "form": "பாற்சோற்றின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால் + சோறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாலில் சமைத்த சோறு",
+          "gloss": "பால்சோற்றை விட / போன்ற"
         },
         {
           "form": "நேர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நேர்",
+          "urichol": "உவம உருபு",
+          "etymology": "ஒப்பாகும் என்னும் பொருள்",
+          "gloss": "ஒப்பாகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஐந்து சிறப்புகள்",
+      "category": "பண்பாடு",
+      "description": "குலம், தவம், கல்வி, குடி, வயது ஆகிய ஐந்தும் ஒரு மனிதனின் உயர்வுக்குத் தேவையான அடிப்படைச் சிறப்புகளாகக் கருதப்படுகின்றன.",
+      "sourceVerse": "naladiyar_333",
+      "references": []
+    },
+    {
+      "title": "நெய்யிலாப் பாற்சோறு",
+      "category": "பண்பாடு",
+      "description": "பால் சோறு சுவையான உணவு என்றாலும், அதில் நெய் சேர்க்காவிட்டால் அதன் சுவை குறைந்துவிடும்; அதைப் போல நற்பண்பில்லாத அறிவு பயனற்றது.",
+      "sourceVerse": "naladiyar_333",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:14.086015+00:00"
+  },
+  "yazhi_urai": "நல்ல குலம், தவம், கல்வி, குடும்பப் பெருமை, வயது ஆகிய ஐந்தும் முழுமையாக இருந்தாலும், உலகிற்குத் தேவையான நல்ல பண்புகளை அறியாமல் இருப்பவர் நெய் இல்லாத பாற்சோற்றைப் போன்றவராவார். எவ்வளவுதான் பெருமைகள் இருந்தாலும் நல்லறிவு இல்லாவிட்டால் வாழ்வில் சுவை இருக்காது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:14.086015+00:00"
+  },
+  "transliteration": "kulantavam kalvi kutinamup paintum\nvilankamal eyatiyak kannum - nalanṟānṟa\nmaiyaṟu tolciṟ ulakam aṟiyāmai\nneyyilāp pāṟcoṟṟin nēr.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:14.086015+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் மற்றும் இரண்டாம் அடிகளிலும், மூன்று மற்றும் நான்காம் அடிகளிலும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:14.086015+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:14.086015+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:14.086015+00:00"
+  }
 }

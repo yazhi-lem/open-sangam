@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கட்கினியாள், காதலன் காதல் வகைபுனைவாள்,\nஉட்குடையாள், ஊர்நாண் இயல்பினாள், - உட்கி\nஇடனறிந் தூடி இனிதின் உணரும்\nமடமொழி மாதராள் பெண்.",
-  "urai": null,
+  "urai": "கண்களுக்கு இனியவளாகவும், கணவன் விரும்பும் வகையில் தன்னை அலங்கரித்துக் கொள்பவளாகவும், நாணம் உடையவளாகவும், ஊரார் அறியும் நாணத்தை இயல்பாகக் கொண்டவளாகவும் விளங்குபவள் மனைவி ஆவாள். அச்சத்துடன் தகுந்த இடம் அறிந்து ஊடல் கொண்டு, பின்னர் அதனை இனிதப் புரிந்து கொள்ளும் இளமையான சொற்களைப் பேசும் பெண்களே உண்மையான மனைவியாவர். இத்தகைய நற்பண்புகளைக் கொண்டவரே இல்வாழ்க்கைக்குரிய பெண் ஆவர்.",
   "english": "The wife : 'placens uxor.' She is sweet to the eye, and adorned in the way that a lover loves; she enforces awe: her virtue shames the village folk; she is submissive; but in fitting place is stern, yet sweetly relents :—such a soft-voiced dame is a wife.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கட்கினியாள்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + இனியாள்",
+          "urichol": "பெயரெச்சம் / குறிப்புப் பெயரெச்சம்",
+          "etymology": "கண் (கண்களுக்கு) + இனியாள் (இனியவள்)",
+          "gloss": "கண்களுக்கு இனியவள்"
         },
         {
           "form": "காதலன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காதல் என்னும் சொல்லிலிருந்து பிறந்தவன்",
+          "gloss": "கணவன்"
         },
         {
           "form": "காதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்பு,விருப்பம்",
+          "gloss": "விருப்பம்"
         },
         {
           "form": "வகைபுனைவாள்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வகை + புனை",
+          "urichol": "வினைமுற்று / வினையாலணையும் பெயர்",
+          "etymology": "முறையாகத் தன்னை அலங்கரித்துக் கொள்பவள்",
+          "gloss": "வகைபுனைவாள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உட்குடையாள்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உட்கு + உடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாணம் அல்லது அச்சம் உடையவள்",
+          "gloss": "நாணம் உடையவள்"
         },
         {
           "form": "ஊர்நாண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊர் + நாண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊரார் அறியும் நாணம்",
+          "gloss": "ஊர் நாணும் இயல்பு"
         },
         {
           "form": "இயல்பினாள்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இயல்பை உடையவள்",
+          "gloss": "இயல்பை உடையவள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உட்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உட்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அஞ்சி, நாணி",
+          "gloss": "நாணி"
         }
       ]
     },
@@ -98,28 +98,28 @@
       "words": [
         {
           "form": "இடனறிந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம் + அறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தகுந்த இடத்தை அறிந்து",
+          "gloss": "இடம் அறிந்து"
         },
         {
           "form": "தூடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஊடல் கொண்டு (ஒலி மாறுதல்)",
+          "gloss": "ஊடி"
         },
         {
           "form": "இனிதின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிமை",
+          "urichol": "இடைச்சொல் / உரிச்சொல்",
+          "etymology": "இனிமையாக",
+          "gloss": "இனிமையாக"
         },
         {
           "form": "உணரும்",
-          "root": null,
+          "root": "உணர்",
           "urichol": null,
           "etymology": null,
           "gloss": null
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மடமொழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மடம் + மொழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவும் இளமையும் மிக்க சொற்கள்",
+          "gloss": "மென்மையான சொற்களைப் பேசும்"
         },
         {
           "form": "மாதராள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாதர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெண்",
+          "gloss": "பெண்"
         },
         {
           "form": "பெண்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெண் தன்மையை உடையவள்",
+          "gloss": "மனைவி / பெண்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மனைவியின் இலக்கணம்",
+      "category": "பண்பாடு",
+      "description": "குடும்ப வாழ்வில் மனைவியிடமிருக்க வேண்டிய நாணம், அடக்கம், கணவன் மீது கொள்ளும் காதல் மற்றும் தகுந்த காலத்தில் ஊடல் கொள்ளும் திறன் ஆகியவை சங்க மற்றும் அற இலக்கியங்களில் சிறப்பிக்கப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_384",
+      "references": []
+    },
+    {
+      "title": "ஊடல் பண்பாடு",
+      "category": "பண்பாடு",
+      "description": "தலைவனும் தலைவியும் ஊடிக்கொள்ளும் இடமும் நேரமும் அறிந்து நடப்பது இல்வாழ்க்கையின் சிறப்பு அம்சம் ஆகும்.",
+      "sourceVerse": "naladiyar_384",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:02.153247+00:00"
+  },
+  "yazhi_urai": "கணவனுக்குப் பிடித்த மாதிரி நடந்து, ஊருக்கு அடங்கி, கோபப்பட வேண்டிய இடத்தில் கோபப்பட்டு, அன்பாகப் பேசும் பெண்ணே உண்மையான மனைவியாவாள். அவள் கணவனின் அன்பை முழுமையாகப் பெற்று குடும்பத்தை நடத்தும் நல்ல பண்பு கொண்டவள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:02.153247+00:00"
+  },
+  "transliteration": "kaṭkiṉiyāḷ, kātalaṉ kātal vakaipuṉaivāḷ,\nuṭkuṭaiyāḷ, ūrṇāṇ iyalpiṉāḷ, - uṭki\niṭaṉariṉ tūṭi iṉitiṉ uṇarum\nmaṭamoli mātirāḷ peṇ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:02.153247+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்துகள் ஒன்றி வருவது எதுகை எனப்படும் (எ.கா: கட்கினியாள் - உட்குடையாள்). மோனை மற்றும் எதுகை நயங்கள் செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:02.153247+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:02.153247+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:52.147614+00:00"
+  }
 }

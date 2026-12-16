@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அரும்பெறற் கற்பின் அயிராணி யன்ன\nபெரும்பெயர்ப் பெண்டி ரெனினும் - விரும்பிப்\nபெறுநசையால் பின்னிற்பா ரின்மையே பேணும்\nநறுநுதலாள் நன்மைத் துணை.",
-  "urai": null,
+  "urai": "அரிதாகப் பெறும் கற்புடைமையில் இந்திரனின் மனைவியான அயிராணியைப் போன்ற பெரிய புகழைக் கொண்ட பெண்களாகவே இருப்பினும், அவர்களை விரும்பிப் பெறும் ஆசையால் அவர் பின்னால் நிற்பவர்கள் எவரும் இல்லாதிருத்தலையே பாதுகாத்துக் கொள்ளும், நறுமணம் கமழும் நெற்றியை உடைய பெண்ணின் நன்மையே ஒருவர்க்கு நல்ல துணையாகும். இது கற்புடைமை மற்றும் ஒழுக்கத்தின் சிறப்பைக் கூறும் பாடலாகும். அத்தகைய பெண்களின் தனித்தன்மை அவர்களைப் பாதுகாக்கும் அரணாக அமைகிறது.",
   "english": "Freedom from temptation. Though women live famed as Ayirani for rarest gift of chastity, absence of men that stand enamoured of their charms is a help in way of good to those of fragrant brow who guard themselves.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அரும்பெறற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரும்பெறு",
+          "urichol": "ஈறுபோந்த பெயரெச்சம்",
+          "etymology": "அருமை + பெறு",
+          "gloss": "அரிதாகப் பெறும்"
         },
         {
           "form": "கற்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கற்பு",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "கற்பு என்பதன் இன் உருபு ஏற்கும் வடிவம்",
+          "gloss": "கற்பில்"
         },
         {
           "form": "அயிராணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அயிராணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புராணப் பெயர் (இந்திரன் மனைவி)",
+          "gloss": "அயிராணி"
         },
         {
           "form": "யன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்ன",
+          "urichol": "உவம உருபு",
+          "etymology": "போல என்னும் பொருள் தரும் உவம உருபு",
+          "gloss": "போன்ற"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பெரும்பெயர்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை + பெயர்",
+          "urichol": "பெயரடை",
+          "etymology": "பெரிய என்ற பண்புப்பெயரும் பெயர் என்ற சொல்லும் புணர்Iந்தது.",
+          "gloss": "பெரிய புகழыடைய"
         },
         {
           "form": "பெண்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெண்டிர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெண்டிர் என்பதன் ஈறு குறுகியது",
+          "gloss": "பெண்கள்"
         },
         {
           "form": "ரெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனில்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எனினும் என்னும் இசைவுப் பொருள்",
+          "gloss": "என்றாலும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விரும்பிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரும்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விரும்பு + <bos>4",
+          "gloss": "விரும்பி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெறுநசையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நசை",
+          "urichol": "மூன்றாம் வேற்றுமை",
+          "etymology": "பெறுதல் + நசை (ஆசை)",
+          "gloss": "பெறும் ஆசையால்"
         },
         {
           "form": "பின்னிற்பா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்னிற்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "பின் + நிற்பார்",
+          "gloss": "பின்னால் நிற்பவர்"
         },
         {
           "form": "ரின்மையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்மை",
+          "urichol": "ஏகார இடைச்சொல்",
+          "etymology": "இன்மை + ஏ",
+          "gloss": "இல்லாமையே"
         },
         {
           "form": "பேணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேணு",
+          "urichol": "செயப்படுபொருள் பெயரெச்சம்",
+          "etymology": "பேணுதல் (காத்தல்)",
+          "gloss": "பாதுகாக்கும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நறுநுதலாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நறுநுதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நறுமை + நுதல் + ஆல்",
+          "gloss": "நறுநுதலாள்"
         },
         {
           "form": "நன்மைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்மை",
+          "urichol": "பண்புப் பெயர்",
+          "etymology": "நல் + மை",
+          "gloss": "நன்மையான"
         },
         {
           "form": "துணை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துணை",
+          "gloss": "துணை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அயிராணி",
+      "category": "பண்பாடு",
+      "description": "இந்திரனின் மனைவியான அயிராணி (சச்சி) கற்பின் ஒழுக்கத்திற்குச் சான்றாகப் புராணங்களில் குறிப்பிடப்படுபவள்.",
+      "sourceVerse": "naladiyar_381",
+      "references": []
+    },
+    {
+      "title": "நறுநுதலாள்",
+      "category": "சொல்",
+      "description": "நறுமணம் பொருந்திய நெற்றியை உடையவள் என்று பெண்களின் அழகையும் நற்பண்பையும் குறிக்கும் பெயர்ச்சொல்.",
+      "sourceVerse": "naladiyar_381",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.496895+00:00"
+  },
+  "yazhi_urai": "இந்திரனின் மனைவி அயிராணியைப் போல கற்பில் பெரிய புகழ்பெற்ற பெண்களாக இருந்தாலும், அவர்களை விரும்பிக் பின் தொடரும் ஆண்கள் எவரும் இல்லாதவாறு தம்மைப் பாதுகாத்துக் கொள்ளும் நல்ல பெண்களின் நட்பே வாழ்க்கைக்குச் சிறந்த துணையாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.496895+00:00"
+  },
+  "transliteration": "arumperaṟkaṟpin ayirāṇiy aṉṉa\nperumpeyarpeṇṭir eṉiṉum - virumbip\npeṟuṉacayāl piṉṉiṟpā riṉmaiṟē pēṇum\nnaṟunutalāḷ naṉmait tuṇai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.496895+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்த வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் அடிதோறும் சீர்பொருந்தி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.496895+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:49.496895+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:51.292362+00:00"
+  }
 }

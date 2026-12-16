@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஓதியும் ஓதார் உணர்விலார் ஓதாதும்\nஓதி யனையார் உணர்வுடையார் - தூய்தாக\nநல்கூர்ந்தும் செல்வர் இரவாதார், செல்வரும்\nநல்கூர்ந்தார் ஈயா ரெனின்.",
-  "urai": null,
+  "urai": "நூல்களைப் படித்தும் அறிவில்லாதவர்கள் படிக்காதவர்களைப் போன்றவரே ஆவர். நூல்களைப் படிக்காவிட்டாலும் அறிவுடையவர்கள் படித்தவர்களைப் போன்றவரே ஆவர். யாரிடமும் சென்று இரவாமல் வாழ்பவர்கள் வறுமையுற்றிருந்தாலும் செல்வரே ஆவர். பிறர்க்கு ஈயாத செல்வர்கள் வறுமையுற்றவர்களே ஆவர்.",
   "english": "The unintelligent never learn; the intelligent perceive without learning. Men void of understanding, though they learn, learn not! Men of understanding, though unlearned, are as men learned! They are rich, though utter paupers, who never beg; the rich are paupers if they bestow nothing !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஓதியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓது",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஓது + உம்",
+          "gloss": "படித்தும்"
         },
         {
           "form": "ஓதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓது",
+          "urichol": "படர்க்கை வினைமுற்று",
+          "etymology": "ஓது + ஆர்",
+          "gloss": "படிக்காதவர்"
         },
         {
           "form": "உணர்விலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்வு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உணர்வு + இல் + ஆர்",
+          "gloss": "அறிவு இல்லாதவர்"
         },
         {
           "form": "ஓதாதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓது",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஓது + அது + உம்",
+          "gloss": "படிக்காவிட்டாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஓதி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓது",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஓது + இ",
+          "gloss": "படித்து"
         },
         {
           "form": "யனையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஐ + அனையார்",
+          "gloss": "போன்றவர்"
         },
         {
           "form": "உணர்வுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்வு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உணர்வு + உடை + ஆர்",
+          "gloss": "அறிவுடையவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தூய்தாக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூய்மை",
+          "urichol": "உரிச்சொல்",
+          "etymology": "தூய்மை + ஆக",
+          "gloss": "தூய்மையாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நல்கூர்ந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கூர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நல்கூர் + தும்",
+          "gloss": "வறுமையுற்றிருந்தும்"
         },
         {
           "form": "செல்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம் + அர்",
+          "gloss": "செல்வர்கள்"
         },
         {
           "form": "இரவாதார்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இர",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இரவு + ஆதார்",
+          "gloss": "யாசகம் பெறாதவர்"
         },
         {
           "form": "செல்வரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம் + உம்",
+          "gloss": "செல்வந்தர்களும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "நல்கூர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கூர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல்கூர் + தார்",
+          "gloss": "வறியவர்"
         },
         {
           "form": "ஈயா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "ஈ + ஆ",
+          "gloss": "கொடுக்காத"
         },
         {
           "form": "ரெனின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனின்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எனின்",
+          "gloss": "என்றால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நன்றியில் செல்வம்",
+      "category": "பண்பாடு",
+      "description": "செல்வம் என்பது பிறர்க்கு உதவும் போதே முழுமை பெறுகிறது என்பதை இப்பாடல் வலியுறுத்துகிறது. கல்வி என்பது வெறும் வாசிப்பன்று, அது வாழ்வியலைப் புரிந்து கொள்ளும் அறிவுடைமையாகும்.",
+      "sourceVerse": "naladiyar_270",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:13.507847+00:00"
+  },
+  "yazhi_urai": "படிக்கலைன்னாலும் அறிவு இருக்கிறவங்க படிச்சவங்களுக்குச் சமம். மத்தவங்ககிட்ட போய் எதையுமே கேட்காம இருக்கிறவங்க ஏழையா இருந்தாலும் செல்வந்தர்களே. ஆனா, செல்வம் இருந்தும் மத்தவங்களுக்குக் கொடுக்காதவங்க ஏழையைவிடக் கேவலமானவங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:13.507847+00:00"
+  },
+  "transliteration": "ōtiyūm ōtār uṇarvilār ōtātūm\nōti yanaiyār uṇarvutaiyār - tūytāka\nnalkūrintum selvar iravātār, selvarum\nnalkūrintār īya renin.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:13.507847+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் அடியில் 'ஓதியும்' என்ற சொல்லுக்கும் இரண்டாம் அடியில் 'ஓதாதும்' என்ற சொல்லுக்கும் மோனை வந்துள்ளது. இரண்டாம் சீர்களில் எதுகை நயம் அமைந்து செப்பல் ஓசை பெற்றுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:13.507847+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:13.507847+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:13.507847+00:00"
+  }
 }

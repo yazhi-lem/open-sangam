@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "விடுவிலா வையத்து மன்னிய மூன்றில்\nநடுவண தெய்த இருதலையும் எய்தும்\nநடுவண தெய்தாதான் எய்தும் உலைப்பெய்து\nஅடுவது போலும் துயர்.",
-  "urai": null,
+  "urai": "குற்றமில்லாத உலகில் நிலைபெற்ற அறம், பொருள், இன்பம் என்னும் மூன்றில், நடுநாயகமாகிய பொருளைப் பெற்றவர் ஏனைய அறம், இன்பம் ஆகிய இருவழியையும் அடைவர். பொருளைப் பெறாதவரோ, கொதிக்கும் உலையில் இடப்பட்ட உயிரைப் போலத் துன்பத்தை அடைவர். இது வாழ்வின் உண்மையை உணர்த்தும் அறநெறியாகும்.",
   "english": "Wealth the essential things. Virtue, wealth, and pleasure. Of the three things that endure upon this faultless earth, he who gains the midmost gains the two extremes also. He who gains not the midmost gains the cruel smart that the turtle feels when put into the pot to boil.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "விடுவிலா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடுவில்",
+          "urichol": "ஈறு கெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "விடு + வில் + ஆ",
+          "gloss": "குற்றமில்லாத"
         },
         {
           "form": "வையத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "வையம் என்னும் சொல்லின் உருபு ஏற்ற வடிவம்",
+          "gloss": "உலகத்தில்"
         },
         {
           "form": "மன்னிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மன்னு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நிலைபெற்ற",
+          "gloss": "நிலைபெற்ற"
         },
         {
           "form": "மூன்றில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூன்று",
+          "urichol": "எண் பெயர், ஐந்தாம் வேற்றுமை",
+          "etymology": "மூன்று + இல்",
+          "gloss": "மூன்றில்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "நடுவண",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நடுவில் உள்ள",
+          "gloss": "நடுவில் உள்ள"
         },
         {
           "form": "தெய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெய்",
+          "urichol": "வினையெச்சம்/பெயரெச்சம்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "இருதலையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இருதலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இரண்டு + தலை + உம்",
+          "gloss": "இரண்டு முனைகளையும் (அறம், இன்பம்)"
         },
         {
           "form": "எய்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "முற்றெச்சம்/செய்கை",
+          "etymology": "அடையும்",
+          "gloss": "அடையும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "நடுவண",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நடுவில் உள்ள",
+          "gloss": "நடுவில் உள்ள"
         },
         {
           "form": "தெய்தாதான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெய்",
+          "urichol": "எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "எய்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "வினைமுற்று",
+          "etymology": "அடையும்",
+          "gloss": "அடையும்"
         },
         {
           "form": "உலைப்பெய்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலை + பெய்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உலையில் இட்டு",
+          "gloss": "உலையில் இட்டு"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "அடுவது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "வேகவைப்பது",
+          "gloss": "வேகவைப்பது போன்ற"
         },
         {
           "form": "போலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "போன்ற",
+          "gloss": "போல"
         },
         {
           "form": "துயர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துயர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்பம்",
+          "gloss": "துன்பத்தை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அறம், பொருள், இன்பம்",
+      "category": "பண்பாடு",
+      "description": "வாழ்வியலில் மனிதன் அடைய வேண்டிய முப்பிரிவுகளாக அறம், பொருள், இன்பம் ஆகியவை சங்க இலக்கியக் காலம் தொட்டு போற்றப்பட்டு வந்துள்ளன.",
+      "sourceVerse": "naladiyar_114",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.075504+00:00"
+  },
+  "yazhi_urai": "இந்த உலகத்துல நிலைச்சிருக்கிற அறம், பொருள், இன்பம் மூணுல, நடுவுல இருக்கிற பொருளைச் சேர்த்தவங்க மத்த ரெண்டையும் சேர்த்த மாதிரிதான். பொருளைச் சேர்க்காதவங்க, சூடான பாத்திரத்துல போட்டு வேகவைக்கப்படுற ஆமை மாதிரி ரொம்பத் துன்பப்படுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.075504+00:00"
+  },
+  "transliteration": "viṭuvilā vaiyattu manniya mūnṟil\nnaṭuvaṇa teyita irutalaiyum eydum\nnaṭuvaṇa teytātān eydum ulaippeytu\naṭuvatu pōlum tuyar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.075504+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.075504+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.075504+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.075504+00:00"
+  }
 }

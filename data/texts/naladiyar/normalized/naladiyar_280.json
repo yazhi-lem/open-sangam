@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஈட்டலும் துன்பமற் றீட்டிய வொண்பொருளைக்\nகாத்தலும் ஆங்கே கடுந்துன்பம் - காத்தல்\nகுறைபடில் துன்பம் கெடில்துன்பம் துன்பக்கு\nஉறைபதி மற்றைப் பொருள்.",
-  "urai": null,
+  "urai": "செல்வத்தைச் சேர்ப்பதும் பெருந்துன்பமாகும்; சேர்த்த ஒளியமைந்த பொருளைப் பாதுகாப்பதும் கடுமையான துன்பமாகும். பாதுகாக்கும் பொருள் குறைந்தாலும் துன்பம் உண்டாகும்; முற்றிலும் அழிந்தாலும் துன்பமே ஆகும். எனவே, செல்வமானது துன்பங்கள் தங்குவதற்குரிய வீடாகும்.",
   "english": "Wealth is the source of many sorrows. Gathering it together is trouble, and even so the guarding of resplendent wealth is severe trouble. If the guarded heap diminish, it is trouble. If it perish, it is trouble. Wealth is trouble's very dwelling-place!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஈட்டலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈட்டு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஈட்டு + அல் + உம்",
+          "gloss": "சேர்த்தலும்"
         },
         {
           "form": "துன்பமற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்பம் + அற்று (சந்தி விகாரம்)",
+          "gloss": "துன்பமே"
         },
         {
           "form": "றீட்டிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஈட்டிய (விகாரப்பட்டு நின்றது)",
+          "gloss": "சேர்த்த"
         },
         {
           "form": "வொண்பொருளைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒண்பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒமை + பொருள் (ஒளிபொருந்திய செல்வம்)",
+          "gloss": "ஒளிபொருந்திய செல்வத்தை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "காத்தலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கா",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "காப்பு + அல் + உம்",
+          "gloss": "பாதுகாத்தலும்"
         },
         {
           "form": "ஆங்கே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "சுட்டு வேர்ச்சொல்",
+          "gloss": "அப்படியே / அங்கே"
         },
         {
           "form": "கடுந்துன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடுந்துன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடுமை + துன்பம்",
+          "gloss": "மிகப்பெரிய துன்பம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "காத்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கா",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கா + தல்",
+          "gloss": "பாதுகாத்தல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "குறைபடில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறைபடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "குறை + படு + இன்",
+          "gloss": "குறைந்தால்"
         },
         {
           "form": "துன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்பம்",
+          "gloss": "துன்பம்"
         },
         {
           "form": "கெடில்துன்பம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடுதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கெடின் + துன்பம்",
+          "gloss": "அழிந்தால் துன்பம்"
         },
         {
           "form": "துன்பக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்பம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்பம் + கு (V) - ஐயப்பாடு",
+          "gloss": "துன்பத்திற்கு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உறைபதி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறைபதி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உறை + பதி",
+          "gloss": "தங்குமிடம்"
         },
         {
           "form": "மற்றைப்",
-          "root": null,
+          "root": "மற்று",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மற்று என்னும் சொல்லின் திரிபு",
+          "gloss": "வேறுபட்ட / கூறப்பட்டவை அல்லாத பிற"
         },
         {
           "form": "பொருள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருள்",
+          "gloss": "செல்வம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உறைபதி",
+      "category": "பண்பாடு",
+      "description": "உறைபதி என்பது தங்குமிடம் அல்லது இருப்பிடம் எனப்பொருள்படும். செல்வம் என்பது துன்பம் தங்கும் வீடு என்று இப்பாடல் குறிப்பிடுகிறது.",
+      "sourceVerse": "naladiyar_280",
+      "references": []
+    },
+    {
+      "title": "ஈட்டுதல்",
+      "category": "சொல்",
+      "description": "பொருளைச் சேகரித்தல் அல்லது சம்பாதித்தல் ஈட்டுதல் எனப்படும்.",
+      "sourceVerse": "naladiyar_280",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:33.127530+00:00"
+  },
+  "yazhi_urai": "பணத்தைச் சேர்க்கிறது ரொம்ப கஷ்டம், சேர்த்ததைக் காப்பாத்துறதும் பெரிய கஷ்டம். அது குறைஞ்சுபோனா கவலை, முழுசா தொலைஞ்சுபோனாலும் கவலை. மொத்தத்துல செல்வம்ங்குறது கவலைகள் எல்லாம் தங்குற ஒரு வீடு மாதிரி.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:33.127530+00:00"
+  },
+  "transliteration": "īṭṭalum tuṉbamar ṟīṭṭiya voṇporuḷaik\nkāttalum āṅkē kaḍuntuṅbam - kāttal\nkuṟai-paḍil tuṉbam keḍil-tuṉbam tuṉbakku\nuṟai-pati maṟṟaip poruḷ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:33.127530+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் இப்பாடலில் அழகுடன் அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:33.127530+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:33.127530+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:21.990399+00:00"
+  }
 }

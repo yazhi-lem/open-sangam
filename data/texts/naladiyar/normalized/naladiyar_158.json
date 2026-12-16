@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பிறர்மறை யின்கண் செவிடாய்த் திறனறிந்து\nஏதிலா ரிற்கண், குருடனாய்த் தீய\nபுறங்கூற்றின் மூகையாய் நிற்பானேல், யாதும்\nஅறங்கூற வேண்டா அவற்கு.",
-  "urai": null,
+  "urai": "மற்றவர்களின் ரகசியங்களைக் கேட்கும் போது செவிடாகவும், அயலாரின் மனைதியைக் காணும் போது குருடாகவும், தீமையான புறங்கூறல்களைச் செப்பும் போது ஊமையாகவும் ஒருவன் தகுந்த முறை அறிந்து நிற்பானாயின், அவனுக்கு வேறு எந்த அறத்தையும் போதிக்க வேண்டிய அவசியமில்லை. இத்தகைய நற்பண்புகளை இயல்பாகக் கொண்டவன் எவ்வித அறவுரையும் இன்றித் தானே உயர்ந்தவனாக விளங்குவான்.",
   "english": "When a man should be deaf, blind, and dumb. Deaf to others' secrets, blind to his neighbour's wife, dumb to evil backbiting—if, knowing what is befitting, a man thus abides, it is not necessary to teach him any virtuous precepts.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பிறர்மறை",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பிறருடைய இரகசியம்",
+          "gloss": "மற்றவர்களின் இரகசியம்"
         },
         {
           "form": "யின்கண்",
-          "root": null,
+          "root": "இடைச்சொல் (ஏழாம் வேற்றுமை உருபு)",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இடத்தில் என்னும் பொருள் தரும் உருபு",
+          "gloss": "இடத்தில்"
         },
         {
           "form": "செவிடாய்த்",
-          "root": null,
+          "root": "பெயரெச்சம் / குறிப்பு வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செவிடு போன்று நடந்து",
+          "gloss": "செவிடு போலக் கொண்டு"
         },
         {
           "form": "திறனறிந்து",
-          "root": null,
+          "root": "வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "முறையை உணர்ந்து",
+          "gloss": "தன்மையை அறிந்து"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "ஏதிலா",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அயலார் அல்லது தொடர்பில்லாதவர்",
+          "gloss": "அயலாரின்"
         },
         {
           "form": "ரிற்கண்,",
-          "root": null,
+          "root": "இடைச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இடத்தில்",
+          "gloss": "இடத்தில்"
         },
         {
           "form": "குருடனாய்த்",
-          "root": null,
+          "root": "குறிப்பு வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "குருடு போல ஆகி",
+          "gloss": "குருடு போலக் கொண்டு"
         },
         {
           "form": "தீய",
-          "root": null,
+          "root": "பெயரெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தீமை தருகின்ற",
+          "gloss": "தீமையான"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "புறங்கூற்றின்",
-          "root": null,
+          "root": "பெயர்ச்சொல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "முதுகின் பின்னால் பேசுவது",
+          "gloss": "புறம்பேசுவதில்"
         },
         {
           "form": "மூகையாய்",
-          "root": null,
+          "root": "குறிப்பு வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஊமை போல ஆகி",
+          "gloss": "ஊமையைப் போல"
         },
         {
           "form": "நிற்பானேல்,",
-          "root": null,
+          "root": "வினையெச்சம் / நிபந்தனை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நிற்பவன் ஆவான் என்றால்",
+          "gloss": "நிற்பாரானால்"
         },
         {
           "form": "யாதும்",
-          "root": null,
+          "root": "அடுக்குத் தொடர் / குறிப்பு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "எந்த ஒன்றும்",
+          "gloss": "எந்தவிதமான"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "அறங்கூற",
-          "root": null,
+          "root": "வினையெச்சம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அறநெறியைச் சொல்லுதல்",
+          "gloss": "அறத்தைச் சொல்ல"
         },
         {
           "form": "வேண்டா",
-          "root": null,
+          "root": "எதிர்மறை வினைமுற்று",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தேவை இல்லை",
+          "gloss": "தேவை இல்லை"
         },
         {
           "form": "அவற்கு.",
-          "root": null,
+          "root": "பெயர்ச்சொல் (நான்காம் வேற்றுமை)",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அந்த மனிதனுக்கு",
+          "gloss": "அவனுக்கு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புறங்கூறாமை",
+      "category": "பண்பாடு",
+      "description": "மற்றவர்கள் இல்லாதபோது அவர்களைப் பற்றிக் குறைகூறிப் பேசுவது தீய பழக்கம் எனச் சங்க இலக்கியங்களும் அறநூல்களும் கண்டிக்கின்றன; அத்தகைய புறங்கூற்றினை விலக்குவதே மேன்மக்களின் இயல்பாகும்.",
+      "sourceVerse": "naladiyar_158",
+      "references": []
+    },
+    {
+      "title": "ஐம்புல அடக்கம்",
+      "category": "பண்பாடு",
+      "description": "தீயவற்றைக் கேட்காமை, காணாமை, பேசாமை ஆகிய மூன்றும் ஒரு மனிதனின் உயரிய ஒழுக்கத்தைக் குறிக்கும் அறநெறிகளாகக் கருதப்படுகின்றன.",
+      "sourceVerse": "naladiyar_158",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:44.043670+00:00"
+  },
+  "yazhi_urai": "மத்தவங்க ரகசியத்தைக் கேட்காம செவிடா, அடுத்தவங்க வீட்டைப் பார்க்காம குருடா, தீமையான புறம்பேசலைச் சொல்லாம ஊமையா யாராவது இருந்தா, அவங்களுக்கு எந்த அறமும் சொல்லித் தர வேண்டியதே இல்லை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:44.043670+00:00"
+  },
+  "transliteration": "piṟarmṟai yiṉkaṇ ceviṭāyt tiṟaṉariṅtu\nētilā riṟkaṇ, kuruṭaṉāyt tīya\npuṟaṅ kūṟṟiṉ mūkaiyāy niṟpāṉēl, yātum\naṟaṅkūṟa vēṇṭā avaṟku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:44.043670+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட நாலடியார் பாடலாகும். முதல் எழுத்து ஒன்றிவருவது மோனை; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை ஆகும். அடிதோறும் சீர்கள் வெண்பாவிற்கான தளைகளில் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:44.043670+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:44.043670+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:44.043670+00:00"
+  }
 }

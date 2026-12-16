@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உறைப்பருங் காலத்தும் ஊற்றுநீர்க் கேணி\nஇறைத்துணினும் ஊராற்றும் என்பர் - கொடைக்கடனும்\nசாஅயக் கண்ணும் பெரியார்போல் மற்றையார்\nஆஅயக் கண்ணும் அரிது.",
-  "urai": null,
+  "urai": "பெருமை மிக்கவர்கள் வறண்ட காலத்திலும் பிறருக்குக் கொடுத்து உதவுவர். இது நிலத்தடியில் ஊற்று ஊறும் நீர்க்கேணி, மழை இல்லாத வறண்ட காலத்திலும் தன்னை இறைத்து, ஊரின் நீர்த் தேவையைப் பூர்த்தி செய்வதைப் போன்றது. வறுமை காரணமாகத் தளர்ந்த நிலையிலும் பெரியவர்கள் பிறருக்குக் கொடை வழங்குவர்; ஆனால், செல்வம் பெற்ற காலத்தில்கூட மற்ற சாதாரண மனிதர்களால் அத்தகைய கொடையை வழங்குவது அரிதாகும்.",
   "english": "Good men are unfailing fountains of beneficence. The well of springing water serves the town that draws and drinks, even in time when rains are scant; so great men in adverse hour dispense due gifts that others give not even in their best estate.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உறைப்பருங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறைப்பு + அரும்காலம்",
+          "urichol": "பெயரடை",
+          "etymology": "உறைத்தல் + அருமை",
+          "gloss": "வறண்ட / கடுமையான"
         },
         {
           "form": "காலத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காலம் என்னும் சொல்லின் ஏழாம் வேற்றுமை உருபு",
+          "gloss": "காலத்திலும்"
         },
         {
           "form": "ஊற்றுநீர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊற்றுநீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊற்று + நீர்",
+          "gloss": "ஊற்று நீரைக் கொண்ட"
         },
         {
           "form": "கேணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கிணறு",
+          "gloss": "கிணறு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இறைத்துணினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இறை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இறைத்து + உனும்",
+          "gloss": "தண்ணீரை இறைத்தாலும்"
         },
         {
           "form": "ஊராற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊர் + ஆற்று",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஊரின் தாகத்தைத் தீர்க்கும்",
+          "gloss": "ஊரின் துயரம் தீர்க்கும்"
         },
         {
           "form": "என்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்பது",
+          "urichol": "வினைமுற்று",
+          "etymology": "சொல்வர்",
+          "gloss": "என்று கூறுவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கொடைக்கடனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடை + கடன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கொடையாகிய கடமையும்",
+          "gloss": "வழங்க வேண்டிய கடமையும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சாஅயக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தளர்ந்த",
+          "gloss": "வறுமையால் தளர்ந்த"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடப்பொருள் உருபு",
+          "gloss": "நிலையிலும்"
         },
         {
           "form": "பெரியார்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரியார்",
+          "urichol": "உவம உருபு",
+          "etymology": "பெரியவர்களைப் போல",
+          "gloss": "பெரியோர்களைப் போல"
         },
         {
           "form": "மற்றையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்றையார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மற்ற சாதாரண மனிதர்",
+          "gloss": "மற்றவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஆஅயக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெற்ற",
+          "gloss": "செல்வம் பெற்ற"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடப்பொருள் உருபு",
+          "gloss": "காலத்திலும்"
         },
         {
           "form": "அரிது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிது",
+          "urichol": "குறிப்புவினைமுற்று",
+          "etymology": "அருமை",
+          "gloss": "செய்வது கடினம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஊற்றுநீர்க் கேணி",
+      "category": "பண்பாடு",
+      "description": "வறட்சிக் காலத்திலும் வ வராத ஊற்றுநீர்க் கிணற்றை வள்ளல்களுக்கு உவமையாகக் கூறுவது சங்ககால மரபு.",
+      "sourceVerse": "naladiyar_184",
+      "references": []
+    },
+    {
+      "title": "கொடைக்கடன்",
+      "category": "சொல்",
+      "description": "வள்ளல்கள் வறுமையுற்ற காலத்திலும் கைவிடாது செய்ய வேண்டிய கடமையாகக் கொடை கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_184",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.532133+00:00"
+  },
+  "yazhi_urai": "தண்ணீர் வற்றும் காலத்திலும்கூட ஊற்றுக்கிணறு ஊருக்குத் தண்ணீர் தருவது போல, நல்லவர்கள் தங்களுக்குக் கஷ்டம் வந்தாலும் மற்றவர்களுக்கு உதவி செய்வார்கள். ஆனால், சாதாரண மனிதர்களிடம் செல்வம் இருந்தாலும் அவர்கள் மற்றவர்களுக்குக் கொடுப்பது ரொம்பக் கடினம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.532133+00:00"
+  },
+  "transliteration": "uṟaipparuṅ kālattaum ūṟṟunīrk kēṇi\niṟaittuṇiṇum ūrāṟṟum eṉpar - koṭaikkaṭaṉum\nsāayak kaṇṇum periyārpōl maṟṟaiyār\nāayak kaṇṇும் aritu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.532133+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் கொண்டு சீராக அமைக்கப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.532133+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.532133+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.532133+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அம்பும் அழலும் அவிர்கதிர் ஞாயிறும்\nவெம்பிச் சுடினும் புறம்சுடும் - வெம்பிக்\nகவற்றி மனத்தைச் சுடுதலால், காமம்\nஅவற்றினும் அஞ்சப் படும்.",
-  "urai": null,
+  "urai": "அம்பும், நெருப்பும், ஒளிரும் கதிர்களை உடைய சூரியனும் ஆகிய மூன்றும் கொதித்துச் சுட்டாலும், ஒருவரின் உடலின் புறப்பகுதியை மட்டுமே சுடும். ஆனால், காமமானது உள்ளத்தைக் கொதித்து, கவலைப்படச் செய்து மனத்தையே சுடுவதால், அந்த இயற்கையான தீயைக் காட்டிலும் கொடியதாக அஞ்சப்பட வேண்டியது.",
   "english": "Lust the most deadly enemy. Arrow and fire and sun with glistening rays may rage and burn; but these burn the outer man alone. Lust rages and distracts and burns the mind, and is more to be feared than they.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அம்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அம்பு (எய்வது)",
+          "gloss": "அம்பும்"
         },
         {
           "form": "அழலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அழல் (நெருப்பு)",
+          "gloss": "நெருப்பும்"
         },
         {
           "form": "அவிர்கதிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவிர்கதிர்",
+          "urichol": "பெயரடை",
+          "etymology": "அவிர் (ஒளிர்) + கதிர்",
+          "gloss": "ஒளிரும் கதிர்களை உடைய"
         },
         {
           "form": "ஞாயிறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஞாயிறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஞாயிறு (சூரியன்)",
+          "gloss": "சூரியனும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வெம்பிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெம்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வெம்பு (கொதி/சூடேறு)",
+          "gloss": "கொதித்து"
         },
         {
           "form": "சுடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுடு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "சுடு + இனும்",
+          "gloss": "சுட்டாலும்"
         },
         {
           "form": "புறம்சுடும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புறம்சுடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "புறம் + சுடு",
+          "gloss": "புறத்தே சுடும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வெம்பிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெம்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வெம்பு (மனக்கொதிப்பு)",
+          "gloss": "கொதித்து"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கவற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கவற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கவற்று (கவலைப்படச் செய்)",
+          "gloss": "கவலை அடையச் செய்து"
         },
         {
           "form": "மனத்தைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம்",
+          "gloss": "மனத்தை"
         },
         {
           "form": "சுடுதலால்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சுடு + தல் + ஆல்",
+          "gloss": "சுடுவதால்"
         },
         {
           "form": "காமம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காமம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காமம் (விருப்பம்/ஆசை)",
+          "gloss": "காமமானது"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அவற்றினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவற்று",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அவை + இனும்",
+          "gloss": "அவற்றை விடவும்"
         },
         {
           "form": "அஞ்சப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அஞ்சு (பயப்படு)",
+          "gloss": "பயப்படத்"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "வினைமுற்று",
+          "etymology": "படு",
+          "gloss": "தக்கது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புறம்சுடுதல்",
+      "category": "பண்பாடு",
+      "description": "அம்பு, நெருப்பு, சூரியன் போன்றவை உடலின் புற உறுப்புகளை மட்டுமே பாதிக்கும் தன்மையைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_089",
+      "references": []
+    },
+    {
+      "title": "காமம்",
+      "category": "சொல்",
+      "description": "இங்குத் தகாத ஆசை மற்றும் பிறர்மனை நயத்தல் என்ற பொருளில் இச்சொல் கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_089",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:37.068737+00:00"
+  },
+  "yazhi_urai": "அம்பு, தீ, சூரியன் ஆகிய மூன்றும் நம் உடலைத்தான் சுடும். ஆனால், ஆசை நம் மனத்தையே சுட்டுத் துன்புறுத்துவதால், அவற்றை விடக் காமம் மிகவும் பயப்பட வேண்டிய ഒന്നாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:37.068737+00:00"
+  },
+  "transliteration": "ambum aḻalum avirkatir ṅāyiṟum\nvempic cuṭiḻum puṟamcuṭum - vempik\nkaʋaṟṟi maṉattaic cuṭutalāl, kāmam\naʋṟṟiḻum añcap paṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:37.068737+00:00"
+  },
+  "poetics": "இது நாலடியாரின் முப்பால்களில் ஒன்றான காமத்துப்பால் பகுதியில் இடம்பெறும் வெண்பா யாப்பாகும். இந்நூல் வெண்பாக்களால் ஆனது என்பதால், இப்பாடல் நான்கு அடிகளைக் கொண்டு வெண்பா இலக்கணத்திற்கு ஏற்ப அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:37.068737+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:37.068737+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:37.068737+00:00"
+  }
 }

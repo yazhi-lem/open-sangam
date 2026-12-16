@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மன்றம் கறங்க மணப்பறை யாயின\nஅன்றவர்க் காங்கே பிணப்பறையாய்ப் - பின்றை\nஒலித்தலும் உண்டாமென்று உய்ந்துபோம் ஆறே\nவலிக்குமாம் மாண்டார் மனம்.",
-  "urai": null,
+  "urai": "மன்றத்தில் ஆரவாரித்து ஒலித்த திருமண முழவுகள், அதே நாளில் அந்த மனிதருக்கே பிணத்தைச் சுமக்குமுன் ஒலிக்கும் இறுதிப் பறை முழவுகளாக மாறுவதும் உண்டு. இந்த உலக வாழ்க்கையின் நிலையாமையை உணர்ந்த பெரியோரின் மனம், பிறவிப் பிணியிலிருந்து தப்பிப் பிழைத்துச் செல்லும் வழியையே சிந்தித்து வலிமை பெறும். திருமண முழவு சவ முழவாக மாறுவது மனித வாழ்க்கையின் கண நேர மாற்றத்தையும் நிலையாமையையும் சுட்டுகிறது. எனவே, மாண்டார் (அறிவுடையோர்) இவ்வுலகப் பற்றிலிருந்து விடுபட்டு உய்வழியை நாடுவதே உயர்ந்த செயலாகும்.",
   "english": "Mutability of earthly joys. The marriage drums that sounded out in the festive hall, there and that very day have served for him as funeral drums! Men of lofty minds will note that thus it haps, and will strive to gain the way to escape.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மன்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மன்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொதுஇடம் / சபை",
+          "gloss": "அவை அல்லது பொதுஇடம்"
         },
         {
           "form": "கறங்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கறங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒலித்தல்",
+          "gloss": "ஒலிக்க"
         },
         {
           "form": "மணப்பறை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மணம் + பறை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "திருமணத்தில் கொட்டும் பறை",
+          "gloss": "திருமண முழவு"
         },
         {
           "form": "யாயின",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஆகின",
+          "gloss": "ஆனவை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அன்றவர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று + அவர் + க்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்றைய தினத்தில் அந்த மனிதருக்கு",
+          "gloss": "அன்றைய நாளில் அவருக்கு"
         },
         {
           "form": "காங்கே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காம் + ஏ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அங்கேயே / அந்த இடத்திலேயே",
+          "gloss": "அங்கேயே"
         },
         {
           "form": "பிணப்பறையாய்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிணம் + பறை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இறந்தவர்க்கான பறை",
+          "gloss": "சாவுப் பறையாக"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பின்றை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்றை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பின்னர் / பின்பு",
+          "gloss": "பின்னர்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒலித்தலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒலி",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சத்தமிடுதல்",
+          "gloss": "ஒலிப்பதும்"
         },
         {
           "form": "உண்டாமென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு + ஆம் + என்று",
+          "urichol": "கூட்டுச்சொல்",
+          "etymology": "நிகழலாம் என்று",
+          "gloss": "உண்டு என்று"
         },
         {
           "form": "உய்ந்துபோம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய் + போ",
+          "urichol": "கூட்டுவினை",
+          "etymology": "பிழைத்துச் செல்லும்",
+          "gloss": "ஈடேறிப் போகும்"
         },
         {
           "form": "ஆறே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வழி",
+          "gloss": "வழியைத் தான்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வலிக்குமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வலி",
+          "urichol": "வினைமுற்று",
+          "etymology": "விரும்புமாம் / சிந்திக்குமாம்",
+          "gloss": "நாடும்"
         },
         {
           "form": "மாண்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாள்",
+          "urichol": "பெயரெச்சம் / மாண்புடையார்",
+          "etymology": "அறிவுடையோர் / பெரியோர்",
+          "gloss": "அறிவுடையவரின்"
         },
         {
           "form": "மனம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள்ளம்",
+          "gloss": "உள்ளம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மணப்பறை மற்றும் பிணப்பறை",
+      "category": "பண்பாடு",
+      "description": "தமிழர்களின் பண்பாட்டில் திருமண நிகழ்வுகளுக்கு ஒரு வகையான முழவும், இறப்பு நிகழ்வுகளுக்கு வேறு வகையான பறை முழவும் பயன்படுத்தப்படும் மரபுண்டு.",
+      "sourceVerse": "naladiyar_023",
+      "references": []
+    },
+    {
+      "title": "உய்ந்துபோம் ஆறு",
+      "category": "வரலாறு",
+      "description": "பிறவிப் பெருங்கடலில் இருந்து நீங்கி, ஈடேற்றம் பெறும் முக்தி வழியைக் குறிக்கும் ஆன்மீகச் சொல் வழக்கு.",
+      "sourceVerse": "naladiyar_023",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:33.466747+00:00"
+  },
+  "yazhi_urai": "கல்யாணத்துக்குக் கொட்டிய முரசு, அதே ஆளுக்கு அன்றைக்கே சாவுக் கொட்டாவிப் பறையாக மாறுவதும் உண்டு. இதைப் புரிந்து கொண்ட அறிவுள்ள மனிதர்களின் மனம், இந்த உலகத்தைவிட்டு தப்பிப் போகும் வழியைப் பற்றித்தான் யோசிக்கும். வாழ்க்கை ரொம்ப நிலையற்றது என்பதை இந்தப்பாடல் தெளிவாகச் சொல்கிறது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:33.466747+00:00"
+  },
+  "transliteration": "manṟam kaṟaṅka maṇappaṟai yāyiṉa\naṉṟavark kāṅkē piṇappaṟaiyāyp - piṉṟai\nolittalum uṇṭām-eṉṟu uyndupōm āṟē\nvalikkumām māṇṭār maṉam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:33.466747+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. முதல் அடியின் இரண்டாம் சீருக்கும் இரண்டாம் அடியின் இரண்டாம் சீருக்கும் இடையே எதுகை மோனை நயங்கள் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:33.466747+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:33.466747+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:33.466747+00:00"
+  }
 }

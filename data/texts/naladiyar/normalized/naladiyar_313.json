@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சொற்றாற்றுக் கொண்டு சுனைத்தெழுதல் காமுறுவர்,\nகற்றாற்றல் வன்மையும் தாம்தேறார் - கற்ற\nசெலவுரைக்கும ஆறறியார் தோற்ப தறியார்\nபலவுரைக்கும் மாந்தர் பலர்.",
-  "urai": null,
+  "urai": "பேசும் திறமையை மட்டுமே கொண்டு பல வாதங்களை எடுத்துவைக்க விரும்புவோர் பலர் உள்ளனர். அவர்கள் தங்களின் கல்வி ஆற்றலின் வலிமையையும் அறிய மாட்டார்கள்; தாங்கள் கற்ற கல்வியை மற்றவர் மனத்தில் பதியும் வகையில் சொல்லும் முறையையும் அறிய மாட்டார்கள்; தாம் அவையில் தோற்பதையும் அறிய மாட்டார்கள். இவ்வாறு தகுதி இல்லாமல் பலவற்றைப் பேசும் மனிதர்கள் உலகில் பலராக உள்ளனர்.",
   "english": "Vain babblers. Many are the men that utter many things,—who long to raise up (in debate), from mere love of talking and an itching tongue; who do not themselves apprehend the power and might of learning; who know not the way to utter with penetrating force whatthey have learnt; and who know not what defeat means.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சொற்றாற்றுக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல் + ஆற்றல்",
+          "urichol": "பெயரடை / கூட்டுச் சொல்",
+          "etymology": "சொல்லின் ஆற்றல்",
+          "gloss": "பேச்சுத் திறமையை"
         },
         {
           "form": "கொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொள் என்னும் வேரிலிருந்து உருவானது",
+          "gloss": "அடிப்படையாகக் கொண்டு"
         },
         {
           "form": "சுனைத்தெழுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுனை + எழுதல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பொங்கி எழுதல் / முளைத்து எழுதல்",
+          "gloss": "பொங்கி எழுதலை"
         },
         {
           "form": "காமுறுவர்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காமுறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "வ விரும்புதல்",
+          "gloss": "விரும்புவார்கள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கற்றாற்றல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல் + ஆற்றல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கல்வியின் வலிமை",
+          "gloss": "கற்ற கல்வியின் வலிமையை"
         },
         {
           "form": "வன்மையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வன்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வலிமை + உம்",
+          "gloss": "வலிமையையும்"
         },
         {
           "form": "தாம்தேறார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான் + தேறு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "தெளிவு பெற மாட்டார்கள்",
+          "gloss": "தாமே அறிய மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கல் என்னும் பகுதியிலிருந்து வந்தது",
+          "gloss": "கற்றுக்கொண்ட"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "செலவுரைக்கும",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செலவு + உரை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சென்று படியச் சொல்லும்",
+          "gloss": "மற்றவர் மனதில் பதியச் சொல்லும்"
         },
         {
           "form": "ஆறறியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு + அறியார்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம் / வினைமுற்று",
+          "etymology": "ஆறு (வழி) + அறியார் (தெரியாதவர்)",
+          "gloss": "செல்லும் வழியை அறியாதவர்கள் (இங்கு: கருத்து வெளிப்படுத்தும் முறையை அறியாதவர்கள்)"
         },
         {
           "form": "தோற்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோல்",
+          "urichol": "செயссெ எச்சம்",
+          "etymology": "தோல்வி அடைதல்",
+          "gloss": "தோல்வி அடைவதை"
         },
         {
           "form": "தறியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "து + அறி",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "தான் + அறியார் என்பதன் சந்தி",
+          "gloss": "அறிய மாட்டார்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பலவுரைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல + உரை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பல சொற்களைச் சொல்லும்",
+          "gloss": "பலவற்றைப் பேசும்"
         },
         {
           "form": "மாந்தர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாந்தர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனிதர்கள்",
+          "gloss": "மனிதர்கள்"
         },
         {
           "form": "பலர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல",
+          "urichol": "அடுக்கு / குறிப்புப் பெயரடை",
+          "etymology": "பல எண்ணிக்கையினர்",
+          "gloss": "பலர் உள்ளனர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அவையில் பேசுதல்",
+      "category": "பண்பாடு",
+      "description": "முறையாகக் கற்காமல் அவையில் பேசுபவர்கள் தங்களின் அறியாமையையும் தோல்வியையும் உணராமல் பேசுவர் என்பதை இப்பாடல் சுட்டுகிறது.",
+      "sourceVerse": "naladiyar_313",
+      "references": []
+    },
+    {
+      "title": "கல்விப் பயன்",
+      "category": "சொல்",
+      "description": "கற்ற கல்வியின் ஆற்றலைத் 'தேறார்' (தெளிவு பெறார்) என்றும், அதன் பயனைச் 'செலவுரைக்கும்' (சென்று பதியும் படி உரைத்தல்) என்றும் குறிப்பிடுகிறது.",
+      "sourceVerse": "naladiyar_313",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.937829+00:00"
+  },
+  "yazhi_urai": "சரியாகக் கற்காமலேயே வெறும் பேச்சைக் கொண்டு எதிலாவது வாதாட நினைப்பவர்கள் பலர் உண்டு. அவர்களுக்குத் தாம் கற்ற கல்வியின் பலமும் தெரியாது; அதை எப்படிப் புரிய வைப்பது என்பதும் தெரியாது; தான் தோற்றுப்போவதையும் அவர்கள் உணர்வதில்லை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.937829+00:00"
+  },
+  "transliteration": "soṟṟāṟṟuk koṇṭu suṉaith-teḻutal kāmuṟuvar,\nkaṟṟāṟṟal vaṉmaiyum tām-tēṟār - kaṟṟa\nselavuraikkum āṟṟ-aṟiyār tōṟpa t-aṟiyār\npalavuraikkum māntar palar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.937829+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட நாலடியார் பாடலாகும். பாடலில் முதலெழுத்துகள் ஒன்றி வருவது எதுகையாகவும் (சொற்றாற்றுக் - கற்றாற்றல்/கற்ற, செலவுரைக்கும் - பலவுரைக்கும்), முதல் சீரின் எழுத்துகள் ஒத்து வருவது மோனையாகவும் அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.937829+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:40.937829+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:31.158727+00:00"
+  }
 }

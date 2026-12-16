@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மூப்புமேல் வாராமை முன்னே அறவினையை\nஊக்கி அதன்கண் முயலாதான் - நூக்கிப்\nபுறத்திரு போகென்னும் இன்னாச்சொல் இல்லுள்\nதொழுத்தையால் கூறப் படும்.",
-  "urai": null,
+  "urai": "முதுமைத் பருவம் அடைவதற்கு முன்பாகவே, ஒருவர் அறச்செயல்களைச் செய்வதற்கான முயற்சியில் ஈடுபட வேண்டும். அவ்வாறு அறவழியில் நிற்காதவன், தன் இல்லத்திலேயே உள்ள ஏவலாளிகளால் 'புறத்தே போ' என்று விரட்டப்பட்டு, தள்ளப்பட்டு இகழ்ச்சியான சொற்களுக்கு ஆளாவான். இது அவனது அறிவற்ற தன்மையைக் காட்டும். இளமையிலேயே அறம் செய்யாதவர் முதுமையில் படும் துயரத்தை இப்பாடல் விளக்குகிறது.",
   "english": "Dishonoured old age. He who before old age comes, has not undertaken and zealously carried out works of virtue, will be pushed about in the house addressed in harsh language, and bidden to get on one side or to go out, by even the maid-servants.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மூப்புமேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூப்பு",
+          "urichol": "பெயரெச்ச விகுதி பெற்றது",
+          "etymology": "மூப்பு + மேல்",
+          "gloss": "முதுமை"
         },
         {
           "form": "வாராமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "வா + ஆமை",
+          "gloss": "வராதபடி"
         },
         {
           "form": "முன்னே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முன்",
+          "urichol": "இடைச்சொல் / காலம்",
+          "etymology": "முன் + ஏ",
+          "gloss": "காலத்திற்கு முன்பே"
         },
         {
           "form": "அறவினையை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறவினை",
+          "urichol": "ஐந்தாம் வேற்றுமை / செயப்படுபொருள்",
+          "etymology": "அறம் + வினை",
+          "gloss": "தருமச் செயலை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஊக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஊக்குதல்",
+          "gloss": "முயன்று"
         },
         {
           "form": "அதன்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அதில் + கண்",
+          "gloss": "அதில்"
         },
         {
           "form": "முயலாதான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முயல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "முயலாது + ஆன்",
+          "gloss": "முயற்சி செய்யாதவன்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நூக்கிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நூக்குதல்",
+          "gloss": "தள்ளி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "புறத்திரு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புறம்",
+          "urichol": "இடம்",
+          "etymology": "புறத்து + இரு",
+          "gloss": "வெளியே இரு"
         },
         {
           "form": "போகென்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போ",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "போ + என்னும்",
+          "gloss": "சென்றுவிடு என்று சொல்லும்"
         },
         {
           "form": "இன்னாச்சொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்னாச்சொல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "இன்மை + சொல் (ஐயப்பாடு)",
+          "gloss": "துன்பம் தரும் சொல்"
         },
         {
           "form": "இல்லுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "ஏழாம் வேற்றுமை",
+          "etymology": "இல் + உள்",
+          "gloss": "வீட்டிற்குள்ளே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தொழுத்தையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழுத்தை",
+          "urichol": "மூன்றாம் வேற்றுமை",
+          "etymology": "தொழுத்தை + ஆல்",
+          "gloss": "வேலைக்காரியால்"
         },
         {
           "form": "கூறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "செயப்படுபொருள் குன்றிய வினை",
+          "etymology": "கூறுதல்",
+          "gloss": "சொல்லப்படப்"
         },
         {
           "form": "படும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பயனிலை",
+          "etymology": "படுதல்",
+          "gloss": "வன்சொல்லுக்கு ஆளாவான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தொழுத்தை",
+      "category": "பண்பாடு",
+      "description": "இல்லத்தில் வேலை செய்யும் ஏவலாளி அல்லது பணிப்பெண் குறிக்கப்படுகிறார்.",
+      "sourceVerse": "naladiyar_326",
+      "references": []
+    },
+    {
+      "title": "புல்லறிவாண்மை",
+      "category": "சொல்",
+      "description": "அறிவில்லாத செயல்களைச் செய்யும் தன்மை மற்றும் சிறுமையான அறிவு.",
+      "sourceVerse": "naladiyar_326",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.695332+00:00"
+  },
+  "yazhi_urai": "வயசாகுதுக்கு முன்னாலேயே நல்ல காரியங்களைச் செய்யணும்; செய்யாதவன் வீட்ல இருக்குற வேலைக்காரங்களுக்கே ஏளனமா பேசுபட்டு, வெளிய போனு துரத்தப்படுவான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.695332+00:00"
+  },
+  "transliteration": "mūppumēl vārāmai munnē aṟaviṉaiyai\nūkki adaṉkaṇ muyalātāṉ - nūkkip\npuṟattiru pōkeṉṉum iṉṉāccol illuḷ\ntoḻuttaiyāl kūṟap paḍum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.695332+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதலடி இரண்டாம் சீரில் எதுகை நயம் பொருந்தியுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.695332+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.695332+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.695332+00:00"
+  }
 }

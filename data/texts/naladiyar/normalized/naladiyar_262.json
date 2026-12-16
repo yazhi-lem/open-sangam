@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அள்ளிக்கொள் வன்ன குறுமுகிழ வாயினும்\nகள்ளிமேல் கைந்நீட்டார் சூடும்பூ அன்மையால்\nசெல்வம் பெரிதுடைய ராயினும் கீழ்களை\nநள்ளார் அறிவுடை யார்.",
-  "urai": null,
+  "urai": "கள்ளிச் செடியில் அள்ளிக்கொள்ளத்தக்க அளவில் அழகிய சிறிய முட்டுகள் பல தோன்றினாலும், அவை சூடிக்கொள்ளும் பூக்கள் அல்ல என்பதால் எவரும் கள்ளிச் செடியின் மீது கையை நீட்ட மாட்டார்கள். அதுபோல, அறிவுடையவர்கள் கீழ Makkal (கீழானவர்கள்) அளவிலr பெரிய செல்வம் உடையவராக இருந்தாலும், அவர்களிடம் நட்பு கொள்ள மாட்டார்கள். செல்வம் எத்தகையதாக இருப்பினும், குணமிலாத கீழானவர்களுடன் அறிவுடையோர் உறவு கொள்ளார் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "None pluck the Kalli flowers. The wise approach not the base. Men reach not out their band to the Kalli (Cactus), though it bears delicate round buds by the handful, because these are not flowers they can weave into a garland to crown themselves withal; so wise people from no friendships with the base however great their wealth may be.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அள்ளிக்கொள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அள்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "அள்ளுதல் என்ற செயலிலிருந்து",
+          "gloss": "அள்ளிக்கொள்ளத்தக்க"
         },
         {
           "form": "வன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வள்/வண்",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "வளம், அழகு குறிப்பது",
+          "gloss": "அழகிய"
         },
         {
           "form": "குறுமுகிழ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறுமை + முகிழ்",
+          "urichol": "பெயரடை",
+          "etymology": "குறிய மொட்டு",
+          "gloss": "சிறிய மொட்டுகள்"
         },
         {
           "form": "வாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இருப்பினும்",
+          "gloss": "இருந்தாலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கள்ளிமேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கள்ளி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கள்ளிச் செடி",
+          "gloss": "கள்ளிச் செடியின் மீது"
         },
         {
           "form": "கைந்நீட்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை + நீட்டு",
+          "urichol": "வினைமுற்று",
+          "etymology": "கையை நீட்டுதல்",
+          "gloss": "கையை நீட்ட மாட்டார்கள்"
         },
         {
           "form": "சூடும்பூ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சூடு + பூ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தலைக்குச் சூடும் பூ",
+          "gloss": "அணிந்துகொள்ளும் மலர்"
         },
         {
           "form": "அன்மையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்மை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல்லாமை",
+          "gloss": "அன்மையால் (இல்லாததால்)"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வது, பெருமை",
+          "gloss": "செல்வம், பொருள்"
         },
         {
           "form": "பெரிதுடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிது + உடை",
+          "urichol": "பெயரடை",
+          "etymology": "பெரிய உடைய",
+          "gloss": "நிறைய உடைய"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "கீழ்களை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழானவர்கள்",
+          "gloss": "கீழான குணமுடையாரை"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "நள்ளார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நட்பு கொள்ளாமை",
+          "gloss": "நட்பு கொள்ள மாட்டார்கள்"
         },
         {
           "form": "அறிவுடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு + உடை",
+          "urichol": "பெயரடை",
+          "etymology": "அறிவுடையோர்",
+          "gloss": "அறிவுள்ள"
         },
         {
           "form": "யார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்",
+          "urichol": "விகுதி/பெயர்",
+          "etymology": "அறிவினார்",
+          "gloss": "பெரியோர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கள்ளிச் செடியின் பயனின்மை",
+      "category": "பண்பாடு",
+      "description": "கள்ளிச் செடியில் முட்டுகள் இருந்தாலும் சூடிக்கொள்ள உதவாது என்பதால் எவரும் அதை நாடுவதில்லை, இது பண்பாட்டு ஒப்பீடாகக் கழிகிறது.",
+      "sourceVerse": "naladiyar_262",
+      "references": []
+    },
+    {
+      "title": "கீழார் நட்பு",
+      "category": "பண்பாடு",
+      "description": "செல்வம் எவ்வளவிருந்தாலும், கீழான குணமுடையோருடன் அறிவுடையோர் நட்பு கொள்ளக்கூடாது என்ற அறக்கருத்து வலியுறுத்தப்படுகிறது.",
+      "sourceVerse": "naladiyar_262",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.323516+00:00"
+  },
+  "yazhi_urai": "கள்ளிச் செடியில் பூக்கள் இருந்தாலும், யாரும் அதைத் தொட்டுப் பறித்துச் சூடிக்கொள்ள மாட்டார்கள். அதேபோல், கீழானவர்களிடம் எவ்வளவுதான் செல்வம் இருந்தாலும், அறிவுள்ளவர்கள் அவர்களிடம் நட்பு வைத்துக் கொள்ள மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.323516+00:00"
+  },
+  "transliteration": "aḷḷikkoḷ vannoṉa kuṟumukiḷ vāyiṉum\nkaḷḷimēl kaiṉṉīṭṭār sūṭumpū aṉmaiynāl\nselvam perituṭaiya rāyiṉum kīḻkaḷai\nnaḷḷār aṟivuṭai yār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.323516+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செம்படமாக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.323516+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.323516+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:58.323516+00:00"
+  }
 }

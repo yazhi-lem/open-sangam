@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "என்னானும் ஒன்றுதம் கையுறப் பெற்றக்கால்\nபின்னாவ தென்று பிடித்திரா - முன்னே\nகொடுத்தார் உயப்போவர் கோடில்தீக் கூற்றம்\nதொடுத்தாறு செல்லும் சுரம்.",
-  "urai": null,
+  "urai": "ஒருவன் எப்பொருளையேனும் தன் கையில் பெற்றால், அதனைப் பின்னாளில் உதவும் என்று எண்ணிப் பற்றிக் கொண்டிருக்கக் கூடாது; அதனை முற்கூட்டியே பிறருக்குக் கொடுத்து உதவ வேண்டும். அவ்வாறு கொடுக்காதவர்கள், கோடி கணக்கான தீய கூற்றவன் (எமன்) தன் தொழிலைத் தொடுத்து அழைத்துச் செல்லும் கொடிய பாலைவன வழியில் தப்பிக்க முடியாது; கொடுத்தவர்களே அச்சுரத்திலிருந்து உய்தி பெறுவர்.",
   "english": "Give before death comes. When you have gained and hold in hand any single thing, retain it not with the thought, ‘This will serve some other day!’ Those who have given betimes shall escape the desert road along which death, an unyielding foe, drags his captives away.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "என்னானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எது + ஆனும்",
+          "urichol": "இடைச்சொல் / அசைச்சொல்",
+          "etymology": "எது என்னும் சொல்லோடு ஆனும் என்னும் அசை சேர்ந்து வந்தது",
+          "gloss": "எப்பொருளையாவது"
         },
         {
           "form": "ஒன்றுதம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று + தம",
+          "urichol": "பெயரடை",
+          "etymology": "ஒன்று என்னும் எண்ணும் பெயரும் தம என்பதும் சேர்ந்தது",
+          "gloss": "ஒன்றை தாமே"
         },
         {
           "form": "கையுறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை + உறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கையில் சேரும்படி",
+          "gloss": "கையில் கிடைக்கப்"
         },
         {
           "form": "பெற்றக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெற்றால் என்னும் பொருள் தரும் காலம் பற்றியது",
+          "gloss": "பெற்றால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பின்னாவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின் + ஆவது",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பின்னே ஆவது",
+          "gloss": "பின்னே உதவும்"
         },
         {
           "form": "தென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று என்பதன் திரிபு",
+          "gloss": "என்று"
         },
         {
           "form": "பிடித்திரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிடி + இரா",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "பிடித்து இராதே",
+          "gloss": "பற்றிக் கொண்டிருக்காமல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "முன்னே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முன்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "முன்பாக",
+          "gloss": "முன்பே"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கொடுத்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொடுத்தவர்கள்",
+          "gloss": "தானம் செய்தவர்"
         },
         {
           "form": "உயப்போவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உய்ந்து போவர்",
+          "gloss": "தப்பிப் பிழைப்பவர்"
         },
         {
           "form": "கோடில்தீக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோடு + இல் + தீ",
+          "urichol": "பெயரடை",
+          "etymology": "கொடிய தீ போன்ற",
+          "gloss": "கொடிய தீய"
         },
         {
           "form": "கூற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூற்று (எமன்)",
+          "gloss": "எமன்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தொடுத்தாறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடுத்து + ஆறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வழிநடத்திச் செல்லும் பாதை",
+          "gloss": "அமைத்துச் செல்லும் வழி"
         },
         {
           "form": "செல்லும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "போகும்",
+          "gloss": "செல்லும்"
         },
         {
           "form": "சுரம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கொடிய பாலை நில வழி.",
+          "gloss": "பாலை நிலம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூற்றம்",
+      "category": "பண்பாடு",
+      "description": "உயிரை எடுக்கும் எமனைச் சங்க இலக்கியங்கள் மற்றும் நீதி இலக்கியங்கள் 'கூற்றம்' எனக் குறிப்பிடுகின்றன.",
+      "sourceVerse": "naladiyar_005",
+      "references": []
+    },
+    {
+      "title": "சுரம்",
+      "category": "பண்பாடு",
+      "description": "கொடிய பாலைவன வழியைக் குறிக்கும் சொல் 'சுரம்' எனப்படும்; இது மரணத்தின் வழியைக் குறிக்கப் உருவகமாகப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_005",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.645829+00:00"
+  },
+  "yazhi_urai": "நமக்குக் கிடைக்கும் பொருளைப் பிற்காலத்திற்கு என்று சேர்த்து வைக்காமல், உடனே மற்றவர்களுக்குக் கொடுத்து விட வேண்டும். அப்படிச் செய்யாதவர்கள் எமன் அழைத்துச் செல்லும் கொடிய பாலை வழியில் தப்பிக்க முடியாது, கொடுத்தவர்களே தப்புவர்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.645829+00:00"
+  },
+  "transliteration": "ennānum oṉṟutam kaiyuṟap peṟṟakkāl\npinnāva teṉṟu piṭittirā - muṉṉē\nkoṭuttār uyappōvar kōṭiltīk kūṟṟam\ntoṭuttāṟu cellum suram.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.645829+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நான்கு அடிப் பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கான விதிகளின்படி சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.645829+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213354Z-36056d",
+    "generatedAt": "2026-12-07T21:34:04.645829+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213534Z-7f4aef",
+    "generatedAt": "2026-12-07T21:35:45.971059+00:00"
+  }
 }

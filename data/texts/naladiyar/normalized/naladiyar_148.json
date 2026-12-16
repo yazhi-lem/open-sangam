@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஒருபுடை பாம்பு கொளினும் ஒருபுடை\nஅங்கண்மா ஞாலம் விளக்குறூஉம் - திங்கள்போல்\nசெல்லாமை செவ்வனேர் நிற்பினும் ஒப்புரவிற்கு\nஒல்கார் குடிப்பிறந் தார்.",
-  "urai": null,
+  "urai": "ராகு பாம்பால் நிலவு ஒருபுறம் விழுங்கப்பட்டாலும், அது தன் ஒளியைக் கொண்டு பெரிய உலகத்திற்கு வெளிச்சம் தருகிறது. அதைப் போல, நல்ல குடிப்பிறந்தவர்கள் தமக்குத் தாழ்வு நிலையோ வறுமையோ நேர்ந்தாலும், பிறருக்குச் செய்யும் உதவிகளிலிருந்து ஒருபோதும் பின்வாங்க மாட்டார்கள். உயர்ந்தோர் எக்காலத்திலும் கைமாறு கருதாது அறம் செய்வதை விட்டுவிட மாட்டார்கள்.",
   "english": "The moon when half in the serpent's mouth still gives light. Like the moon which affords light to the fair and spacious earth with one side, while the dragon holds the other, the nobly born do not become remiss in works of seemly benevolence, though poverty (inability) stand fronting them.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஒருபுடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருபுடை",
+          "urichol": "இடைச்சொல் / குறிப்பு",
+          "etymology": "ஒரு + புடை",
+          "gloss": "ஒருபுறம்"
         },
         {
           "form": "பாம்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "படு - பாம்பு (படமெடுப்பது)",
+          "gloss": "பாம்பு (இங்கு இராகுவைக் குறிக்கும்)"
         },
         {
           "form": "கொளினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொள் + இனும்",
+          "gloss": "கொண்டாலும் / பற்றினாலும்"
         },
         {
           "form": "ஒருபுடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருபுடை",
+          "urichol": "இடைச்சொல் / குறிப்பு",
+          "etymology": "ஒரு + புடை",
+          "gloss": "மறுபுறம்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அங்கண்மா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அங்கண்மா",
+          "urichol": "பெயரடை",
+          "etymology": "அம் + கண் + மா",
+          "gloss": "அழகிய பெரிய"
         },
         {
           "form": "ஞாலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஞாலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஞால்தல் (தொங்குதல்)",
+          "gloss": "உலகம்"
         },
         {
           "form": "விளக்குறூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளக்கு",
+          "urichol": "வினையெச்சம் / செய்யுளிசை அளபெடை",
+          "etymology": "விளக்கு + ஊஉம்",
+          "gloss": "விளங்கும் / ஒளிதரும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "திங்கள்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திங்கள்",
+          "urichol": "உவம உருபு",
+          "etymology": "திங்கள் + போல்",
+          "gloss": "சந்திரனைப் போல"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "செல்லாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "செல் + ஆய் + மை",
+          "gloss": "செல்லாமை / வறுமை"
         },
         {
           "form": "செவ்வனேர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செவ்வன் + நேர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செவ்வை + நேர்",
+          "gloss": "நேராக / எதிரில்"
         },
         {
           "form": "நிற்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நில் + பினும்",
+          "gloss": "நின்றாலும்"
         },
         {
           "form": "ஒப்புரவிற்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒப்புரவு",
+          "urichol": "பெயர்ச்சொல் (நான்காம் வேற்றுமை)",
+          "etymology": "ஒப்புரவு + கு",
+          "gloss": "பிறர்க்கு உதவி செய்வதற்கு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "ஒல்கார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒல்கு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "ஒல்கு + ஆர்",
+          "gloss": "தளர மாட்டார்கள் / கைவிட மாட்டார்கள்"
         },
         {
           "form": "குடிப்பிறந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடிப்பிற",
+          "urichol": "பெயரடை",
+          "etymology": "குடி + பிறத்தல்",
+          "gloss": "உயர்ந்த குடியில் பிறந்த"
         },
         {
           "form": "தார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார்",
+          "urichol": "பெயர்ச்சொல் (பலர்பால் வினைமுற்று விகுதியுடன்)",
+          "etymology": "தார் (அவர்)",
+          "gloss": "அவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "திங்கள் மற்றும் பாம்பு",
+      "category": "பண்பாடு",
+      "description": "சந்திர கிரகணத்தைக் குறிக்கும் தொன்ம நம்பிக்கையாக, ராகு பாம்பு சந்திரனைப் பற்றுவதைக் கூறுவது சங்க கால மரபு.",
+      "sourceVerse": "naladiyar_148",
+      "references": []
+    },
+    {
+      "title": "ஒப்புரவு",
+      "category": "சொல்",
+      "description": "உலகத்தோடு ஒத்து வாழ்வது, அதாவது பிறருக்குத் தேவையான உதவிகளைச் செய்து உதவுதல் எனப் பொருள்படும்.",
+      "sourceVerse": "naladiyar_148",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:24.196373+00:00"
+  },
+  "yazhi_urai": "பாம்பு முழுமையாக விழுங்கினாலும் சந்திரன் எப்படி தன் ஒளியைக் கொடுத்து உலகத்தை விளக்குகிறதோ, அதுபோல நல்ல குடும்பத்தில் பிறந்தவர்கள் வறுமை வந்தாலும் மற்றவர்களுக்கு உதவி செய்வதை எப்போதுமே நிறுத்த மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:24.196373+00:00"
+  },
+  "transliteration": "orupuṭai pāmpu koḷiṉum orupuṭai\naṅkaṇmā ṅālam viḷakṟūum - tiṅkaṟpōl\nsellāmai cevveṉēr niṟpiṉum oppuraviṟku\nolkār kuṭipiṟan tār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:24.196373+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:24.196373+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:24.196373+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:24.196373+00:00"
+  }
 }

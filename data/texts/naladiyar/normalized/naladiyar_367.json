@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "செந்நெல்லா லாய செழுமுளை மற்றுமச்\nசெந்நெல்லே யாகி விளைதலால் - அந்நெல்\nவயனிறையக் காய்க்கும் வளவய லூர\nமகனறிவு தந்தை யறிவு.",
-  "urai": null,
+  "urai": "செந்நெல்லின் செழுமையான முளை மீண்டும் செந்நெல்லாகவே வளர்ந்து விளைவதைப் போல, செழிப்பான வயல்களை உடைய ஊரின் தலைவனே! மகனின் அறிவு என்பது தந்தையின் அறிவைப் போன்றே இருக்கும். இது மரபணு மற்றும் வளர்ப்பின் வழியாகப் பண்புகள் தொடர்வதைக் குறிக்கிறது. தந்தை எத்தகையவரோ, அவரது மகனும் அத்தகைய அறிவையும் இயல்பையும் பெறுவான்.",
   "english": "Like father, like son! The red grain's swelling germ in after time grows up and yields that same red grain.— O fertile crofted village lord, whose fields are filled with ripening crops of that same grain !—Wisdom of son is wisdom of the sire.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "செந்நெல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செந்நெல்",
+          "urichol": "பெயர்ச்சொல் (ஈறு கெட்ட எதிர்மறை பெயரெச்சம் போன்று வந்துள்ளது)",
+          "etymology": "செம்மை + நெல்",
+          "gloss": "செந்நெல்லின்"
         },
         {
           "form": "லாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "இடைச்சொல் / பகுதி",
+          "etymology": "சந்தி மற்றும் சாரியை",
+          "gloss": "ஆகிய"
         },
         {
           "form": "செழுமுளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செழுமுளை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செழுமை + முளை",
+          "gloss": "செழிப்பான முளை"
         },
         {
           "form": "மற்றுமச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அசைநிலை அல்லது அடுக்கைத் குறிக்கும் சொல்",
+          "gloss": "மற்றும் அந்த"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செந்நெல்லே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செந்நெல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செம்மை + நெல் + ஏ (அசைநிலை)",
+          "gloss": "செந்நெல்லாகவே"
         },
         {
           "form": "யாகி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆ + கி",
+          "gloss": "ாகி"
         },
         {
           "form": "விளைதலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளை",
+          "urichol": "தொழிற்பெயர் (ஐந்தாம் வேற்றுமை உருபு)",
+          "etymology": "விளை + தல் + ஆல்",
+          "gloss": "விளைவதால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அந்நெல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அந்நெல்",
+          "urichol": "சுட்டுப் பெயர்ச்சொல்",
+          "etymology": "அ + நெல்",
+          "gloss": "அந்த நெல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வயனிறையக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வயல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வயல் + நிறைய",
+          "gloss": "வயல் நிறைய"
         },
         {
           "form": "காய்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "காய் + கும்",
+          "gloss": "விளையும்/காய்க்கும்"
         },
         {
           "form": "வளவய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வளம்",
+          "urichol": "பெயர்ச்சொல் பகுதி",
+          "etymology": "வளம் + வயல்",
+          "gloss": "வளப்பமான வயல்"
         },
         {
           "form": "லூர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊர்",
+          "urichol": "விளிப் பெயர்ச்சொல்",
+          "etymology": "ஊர் + அ",
+          "gloss": "ஊரின் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "மகனறிவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மகன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மகன் + அறிவு",
+          "gloss": "மகனின் அறிவு"
         },
         {
           "form": "தந்தை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தந்தை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தந்தை",
+          "gloss": "தந்தையின்"
         },
         {
           "form": "யறிவு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவு",
+          "gloss": "அறிவே ஆகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மரபு மற்றும் அறிவு",
+      "category": "பண்பாடு",
+      "description": "தந்தையின் அறிவு மகனிடம் இயல்பாக அமையும் என்ற கருத்து, பழங்காலத் தமிழ்ச் சமூகத்தில் மரபு வழிக் கல்விக்கும் குடும்பப் பண்பாட்டுக்கும் கொடுக்கப்பட்ட முக்கியத்துவத்தைக் காட்டுகிறது.",
+      "sourceVerse": "naladiyar_367",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:20.894449+00:00"
+  },
+  "yazhi_urai": "நல்ல நெல் விதை முளைச்சு, மறுபடியும் அதே நெல்லாதான் விளையும். அதுபோலத்தான், வயல் வளம் மிக்க ஊத்துக்காரரே, அப்பாவோட புத்திதான் மகனுக்கும் இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:20.894449+00:00"
+  },
+  "transliteration": "sennellā lāya seḻumuḷai maṟrumac\nsennellē yāgi viḷaitalāl - an-nel\nvaya-niṟayak kāykkum vaḷavaya lūra\nmakan-aṟivu tantai yaṟivu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:20.894449+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் சிறப்பாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:20.894449+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:20.894449+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:41.617009+00:00"
+  }
 }

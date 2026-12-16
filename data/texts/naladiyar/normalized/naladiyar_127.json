@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "யாஅர் ஒருவர் ஒருவர்தம் உள்ளத்தைத்\nதேருந் துணைமை யுடையவர் - சாரல்\nகனமணி நின்றிமைக்கும் நாடகேள் மக்கள்\nமனம்வேறு செய்கையும் வேறு.",
-  "urai": null,
+  "urai": "மலைச்சாரலில் பெரிய மணிகள் ஒளிரும் நாட்டின் தலைவனே, ஒரு மனிதனின் உள்ளத்தை மற்றொரு மனிதன் ஆராய்ந்து அறியும் திறன் படைத்தவர் எவர்? மக்களின் மனத்தில் நினைப்பது ஒன்று, அவர்களின் செயல் வேறுவிதமாக இருப்பது வேறு. எனவே, ஒருவரின் மனதை எளிதில் அறிந்து கொள்ள முடியாது.",
   "english": "Man cannot fathom other men's minds. What single man has power to search and clearly know the inmost self of other men? Lord of the land where weighty gems glisten on mountain slope, O hear ! — Men's minds are otherwise, and otherwise their deeds.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "யாஅர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "யார் என்னும் சொல்லின் அளபெடை",
+          "gloss": "எவர்"
         },
         {
           "form": "ஒருவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒன் + வர்",
+          "gloss": "ஒரு மனிதர்"
         },
         {
           "form": "ஒருவர்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒருவர் + தம் (சாரியை)",
+          "gloss": "மற்றொருவருடைய"
         },
         {
           "form": "உள்ளத்தைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்ளம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள் + அம்",
+          "gloss": "மனத்தை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தேருந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தேர் + தல்",
+          "gloss": "ஆராய்ந்து அறியும்"
         },
         {
           "form": "துணைமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துணை + மை",
+          "gloss": "திறன் / தன்மை"
         },
         {
           "form": "யுடையவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உடைமை",
+          "gloss": "உடையவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "சாரல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாரல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மலைச்சாரல்",
+          "gloss": "மலைப்பக்கச் சரிவு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கனமணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கனம் + மணி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய மணி / ஒளி மணி",
+          "gloss": "பெரிய மணிகள்"
         },
         {
           "form": "நின்றிமைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்-இமை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று + இமைக்கும்",
+          "gloss": "ஒளிரும்"
         },
         {
           "form": "நாடகேள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு + கேள்",
+          "urichol": "விளி / வினை",
+          "etymology": "நாட்டை உடையவனே கேள்",
+          "gloss": "நாட்டின் தலைவனே கேள்"
         },
         {
           "form": "மக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மண் + கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனிதர்கள்",
+          "gloss": "மனிதர்கள்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "மனம்வேறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம் + வேறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனமும் வேறு",
+          "gloss": "மனம் வேறாக"
         },
         {
           "form": "செய்கையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செய் + கை + உம்",
+          "gloss": "செயல்களும்"
         },
         {
           "form": "வேறு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேறு",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மாறுபடுதல்",
+          "gloss": "மாறுபட்டவை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மனம் வேறு செய்கை வேறு",
+      "category": "பண்பாடு",
+      "description": "மனிதர்களின் அகமும் புறமும் முரண்படுவதை விளக்கும் நீதி நெறிக்கருத்து இதுவாகும்.",
+      "sourceVerse": "naladiyar_127",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:37.708675+00:00"
+  },
+  "yazhi_urai": "மலைநாட்டின் தலைவனே, மத்தவங்க மனசுல என்ன இருக்குன்னு சரியா தெரிஞ்சுக்கிறவங்க யாருமே இல்லை. மனுஷங்களோட மனசுல ஒன்னு ஓடும், ஆனா அவங்களோட செயல்கள் வேற மாதிரி இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:37.708675+00:00"
+  },
+  "transliteration": "yāar oruvar oruvartam uḷḷattaith\ntērun tuṇaimai yuṭaiyavar - sāral\nkanamaṇi niṉṟimikkum nāṭakēḷ makkal\nmanamvēṟu seykaiyum vēṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:37.708675+00:00"
+  },
+  "poetics": "இந்நாடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. இரண்டாம் சீரிலும் முதல் சீரிலும் மோனை மற்றும் எதுகை நயங்கள் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:37.708675+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:37.708675+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:37.708675+00:00"
+  }
 }

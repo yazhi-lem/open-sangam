@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பொன்னே கொடுத்தும் புணர்தற் கா஢யாரைக்\nகொன்னே தலைக்கூடப் பெற்றிருந்தும் - அன்னோ\nபயனில் பொழுதாக் கழிப்பரே, நல்ல\nநயமில் அறிவி னவர்.",
-  "urai": null,
+  "urai": "பொன்னைக் கொடுத்தாலும் அணுகுவதற்கு அரிய பெரியோர்களை, எந்த முயற்சியும் இன்றி எளிதாக அருகில் சேர்த்துப் பழகும் வாய்ப்பைப் பெற்றிருந்தும், நற்பண்பு இல்லாத அறிவற்ற மனிதர்கள் அந்த விலைமதிப்பற்ற பொழுதை எத்தகைய பயனும் இல்லாமல் வீணாகக் கழிப்பார்கள். இது மிகவும் வியப்புக்குரிய துயரமாகும். பெரியோர்களின் கூட்டத்தைப் பெற்றும் அதைப் பயன்படுத்தத் தெரியாதவர்களின் அறியாமையை இப்பாடல் விளக்குகிறது.",
   "english": "Waste of golden opportunities. Although those whose (pretended) wisdom is without moral excellence have gained access to men to whom approach is difficult even by gifts of gold alas! they pass away (the precious moments) as mere waste time.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பொன்னே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொன் என்னும் அடியிலிருந்து பிறந்தது",
+          "gloss": "தங்கம்"
         },
         {
           "form": "கொடுத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "வினை எச்சம்",
+          "etymology": "கொடு + தும்",
+          "gloss": "வழங்கினாலும்"
         },
         {
           "form": "புணர்தற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புணர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புணர் + தல்",
+          "gloss": "சேர்தற்கு"
         },
         {
           "form": "கா஢யாரைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காது/ஐயப்பாடு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கொன்னே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொன்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "வீண் என்னும் பொருளில் வருவது",
+          "gloss": "வீணாக / சும்மா"
         },
         {
           "form": "தலைக்கூடப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைக்கூடு",
+          "urichol": "வினை எச்சம்",
+          "etymology": "தலை + கூடு",
+          "gloss": "ஒன்றுகூட / சந்திக்க"
         },
         {
           "form": "பெற்றிருந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினை எச்சம்",
+          "etymology": "பெறு + இருந்தும்",
+          "gloss": "அடைந்திருந்தும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அன்னோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்னோ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இரக்கக் குறிப்புச் சொல்",
+          "gloss": "ஐயோ"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பயனில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன்",
+          "urichol": "பெயரடை",
+          "etymology": "பயன் இல்",
+          "gloss": "பயனற்ற"
         },
         {
           "form": "பொழுதாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொழுது + ஆ",
+          "gloss": "காலமாக"
         },
         {
           "form": "கழிப்பரே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "வினைமுற்று",
+          "etymology": "கழி + பர் + ஏ",
+          "gloss": "போக்குவாரோ"
         },
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரடை",
+          "etymology": "நல் என்னும் அடி",
+          "gloss": "நல்ல"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நயமில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நயம்",
+          "urichol": "பெயரடை",
+          "etymology": "நயம் இல்",
+          "gloss": "பண்பில்லாத"
         },
         {
           "form": "அறிவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறி + வி",
+          "gloss": "அறிவை உடைய"
         },
         {
           "form": "னவர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "சுட்டுப் பெயரடை",
+          "etymology": "அவர் என்னும் சொல்",
+          "gloss": "அத்தகையவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பெரியாரைப் பிழையாமை",
+      "category": "பண்பாடு",
+      "description": "அறிவிலும் பண்பிலும் மேம்பட்ட பெரியோர்களை அணுகி அவர்களுடன் பழகுவது வாழ்வின் மிகச் சிறந்த பேறு என்பதை இப்பண்பாட்டுக் குறிப்பு வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_162",
+      "references": []
+    },
+    {
+      "title": "காலம் தாழ்த்தாமை",
+      "category": "சொல்",
+      "description": "கிடைத்தற்கரிய பொன்னான வாய்ப்பைப் பயன்படுத்தாமல் காலத்தைப் பாழாக்குவது அறிவற்றவர்களின் இயல்பு என விவரிக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_162",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:41.853302+00:00"
+  },
+  "yazhi_urai": "பொன் கொடுத்துத்தான் பார்க்க முடியும் என்ற பெரியோர்களைச் சும்மாவே அருகில் பார்க்கும் வாய்ப்பு கிடைத்தாலும், நல்ல பண்பில்லாத முட்டாள்கள் அந்த நல்ல நேரத்தைப் பயனில்லாமல் வீணடித்துவிடுவார்கள். இது ரொம்பவும் வருந்தத்தக்க செயலாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:41.853302+00:00"
+  },
+  "transliteration": "ponnē koḍuttum puṇartaṟ kãniyāraik\nkonnē thalaikūḍap peṟṟirundum - annō\npayaṉil pozhudāk kazhipparē, nalla\nnayamil aṟivi ṉavar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:41.853302+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் இப்பாடலில் அழகுறப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:41.853302+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:41.853302+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:41.853302+00:00"
+  }
 }

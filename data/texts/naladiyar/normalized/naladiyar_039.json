@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வைகலும் வைகல் வரக்கண்டும் அஃதுணரார்\nவைகலும் வைகலை வைகுமென் றின்புறுவர்\nவைகலும் வைகல்தம் வாழ்நாள்மேல் வைகுதல்\nவைகலை வைத்துணரா தார்.",
-  "urai": null,
+  "urai": "ஒவ்வொரு நாளும் கழிந்து செல்வதை நேரில் பார்த்தும், மக்கள் அதனை உணராமல் இருக்கின்றனர். மாறாக, ஒவ்வொரு நாளும் தமக்கு நீடித்து நிலைக்கும் என்று எண்ணி மகிழ்ச்சி அடைகின்றனர். உண்மையில், ஒவ்வொரு நாளும் தங்களுடைய வாழ்நாளில் இருந்து குறைகிறது என்பதை உணராமல் அறியாமையில் வாழ்கின்றனர்.",
   "english": "Days pass. Daily they see the passing day added to the sum of the days gone by, as a day that is spent from out the store of their days, yet daily, as they see day dawn, they say joyously, 'This day will abide with us till the close of day?’",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "பெயர்ச்சொல் (நாள்தோறும்)",
+          "etymology": "வைகுதல் என்னும் சொல்லிலிருந்து பிறந்தது",
+          "gloss": "நாள்தோறும்"
         },
         {
           "form": "வைகல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாள் அல்லது பொழுது",
+          "gloss": "நாள்"
         },
         {
           "form": "வரக்கண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரு",
+          "urichol": "வினையெச்சம் + உம்",
+          "etymology": "வருதல் என்பதன் திரிபு",
+          "gloss": "வந்துகொண்டிருப்பதை கண்டும்"
         },
         {
           "form": "அஃதுணரார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஃது + உணர்",
+          "urichol": "வினமுற்று",
+          "etymology": "அதை அறியாதவர்கள்",
+          "gloss": "அதை அறியாதவர்கள்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாள்தோறும்",
+          "gloss": "நாள்தோறும்"
         },
         {
           "form": "வைகலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "பெயர்ச்சொல் (இரண்டாம் வேற்றுமை)",
+          "etymology": "நாளை",
+          "gloss": "நாளை"
         },
         {
           "form": "வைகுமென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகு + என்",
+          "urichol": "வினைச்செச்சம்",
+          "etymology": "நிலைக்கும் என்று",
+          "gloss": "நிலைக்கும் என்று"
         },
         {
           "form": "றின்புறுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்புறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "இன்பம் + உறு",
+          "gloss": "மகிழ்ச்சி அடைவர்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாள்தோறும்",
+          "gloss": "நாள்தோறும்"
         },
         {
           "form": "வைகல்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல் + தm",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாள்கள் தம்",
+          "gloss": "நாட்கள் தம்"
         },
         {
           "form": "வாழ்நாள்மேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழும் நாளின் மேல்",
+          "gloss": "வாழ்நாளின் மீது"
         },
         {
           "form": "வைகுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "தங்குதல் அல்லது கழிதல்",
+          "gloss": "கழிந்து செல்லுதல்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "வைகலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாளை",
+          "gloss": "நாளை"
         },
         {
           "form": "வைத்துணரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைத்து + உணரா",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மனத்தில் வைத்து அறியாத",
+          "gloss": "மனத்தில் கொண்டு அறியாத"
         },
         {
           "form": "தார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார்",
+          "urichol": "ஈற்றுப் போலி",
+          "etymology": "அறியாதவர்கள்",
+          "gloss": "அறியாதவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "காலம் கழிதல்",
+      "category": "பண்பாடு",
+      "description": "வாழ்நாள் நாள்தோறும் குறைந்து வருவதை உணர்ந்து அறம் செய்ய வேண்டும் என்ற அற இலக்கியக் கருத்து இப்பாடலில் வலியுறுத்தப்படுகிறது.",
+      "sourceVerse": "naladiyar_039",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:11.044739+00:00"
+  },
+  "yazhi_urai": "தினமும் நாள்கள் ஓடிக்கொண்டிருப்பதை பார்த்தும் மக்கள் அதைப் புரிந்துகொள்வதில்லை. ஒவ்வொரு நாளும் நிலைத்து நிற்கும் என்று நினைத்து மகிழ்கிறார்கள். தங்கள் வாழ்நாளில் இருந்து நாள்கள் குறைந்துவருகிறது என்பதை அவர்கள் உணர்வதே இல்லை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:11.044739+00:00"
+  },
+  "transliteration": "vaikalum vaikal varakkaṇṭum aḵtuṇarār\nvaikalum vaikalai vaikumen ṟiṉpuṟuvar\nvaikalum vaikaltam vāḻnāḻmēl vaikutal\nvaikalai vaittuṇarā thār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:11.044739+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் சீர்கள் வெண்பா தளைகளுடன் வந்துள்ளன. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:11.044739+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:11.044739+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:11.044739+00:00"
+  }
 }

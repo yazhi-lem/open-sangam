@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பொத்தநூற் கல்லும் புணர்பிரியா அன்றிலும்போல்\nநித்தலும் நம்மைப் பிரியலம் என்றுரைத்த\nபொற்றொடியும் போர்த்தகர்க்கோ டாயினாள் நன்னெஞ்சே\nநிற்றியோ போதியோ நீ.",
-  "urai": null,
+  "urai": "நூலில் கோக்கப்பட்ட மணியும், ஒருபோதும் பிரியாத அன்றில் பறவையும் போல, எக்காலத்திலும் உன்னைப் பிரியமாட்டோம் என்று பொய்யாகச் சொன்ன பொன்வளையல் அணிந்த பரத்தை, இப்போது போர்க்களத்து ஆட்டுக்கிடாயின் கொம்பைப் போலப் பகைமை கொண்டுள்ளாள். அத்தகையவளிடம் இன்னும் இன்பம் தேடி நிற்பாயோ அல்லது இகழ்ந்துவிட்டுப் போவாயோ, என் நல்ல நெஞ்சே! விலைமகளிரின் வஞ்சகமான அன்பைக் கண்டு ஏமாறாமல் அவர்களிடம் செல்வதை விட்டு விலகுமாறு நெஞ்சிற்குத் தலைவன் கூறுவதாக இப்பாடல் அமைகிறது.",
   "english": "Feigned love becomes open hostility. ‘We will never part, like the precious stone strung on its thread, or the Andril,' said the damsel with golden bracelets: she has now become the horn of a fighting ram (she angrily repels me). Dear heart! dost linger still, or wilt thou go?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பொத்தநூற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொத்து + நூல்",
+          "urichol": "பெயரடை",
+          "etymology": "துளையிடப்பட்ட நூலில் கோக்கப்பட்ட",
+          "gloss": "துளையிட்ட நூலில்"
         },
         {
           "form": "கல்லும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மணி அல்லது கல்",
+          "gloss": "மணியும்"
         },
         {
           "form": "புணர்பிரியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புணர் + பிரி",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "சேர்தல் பிரியாமை",
+          "gloss": "சேர்ந்து பிரியாத"
         },
         {
           "form": "அன்றிலும்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்றில் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "அன்றில் பறவையைப் போல",
+          "gloss": "அன்றில் பறவையைப் போல"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "நித்தலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நித்தலும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எப்பொழுதும், நாடோறும்",
+          "gloss": "எப்பொழுதும்"
         },
         {
           "form": "நம்மைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாம்",
+          "urichol": "பதவு",
+          "etymology": "நம்மை என்ற பொருளில்",
+          "gloss": "நம்மை"
         },
         {
           "form": "பிரியலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிரி",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "பிரிய மாட்டோம்",
+          "gloss": "பிரிய மாட்டோம்"
         },
         {
           "form": "என்றுரைத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + உரைத்த",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்று சொன்ன",
+          "gloss": "என்று சொன்ன"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "பொற்றொடியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொன் + தொடி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொன் வளையல் அணிந்தவள்",
+          "gloss": "பொன்வளையல் அணிந்தவளும்"
         },
         {
           "form": "போர்த்தகர்க்கோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போர் + தகர் + கோடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "போரிடும் ஆட்டுக்கிடாயின் கொம்பு",
+          "gloss": "போரிடும் ஆட்டுக்கடா கொம்பினை"
         },
         {
           "form": "டாயினாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு + இன் + ஆல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "போல் ஆனாள்",
+          "gloss": "போல ஆயினாள்"
         },
         {
           "form": "நன்னெஞ்சே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + நெஞ்சு",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "நல்ல நெஞ்சே",
+          "gloss": "நல்ல நெஞ்சே"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "நிற்றியோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினா வினைமுற்று",
+          "etymology": "நிற்பாயோ",
+          "gloss": "நிற்பாயோ"
         },
         {
           "form": "போதியோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போ",
+          "urichol": "வினா வினைமுற்று",
+          "etymology": "செல்வாயோ",
+          "gloss": "சென்று விடுவாயோ"
         },
         {
           "form": "நீ.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீ",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "முன்னிலைப் பெயர்",
+          "gloss": "நீ"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அன்றில் பறவை",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியங்களில் அன்றில் பறவைகள் எப்போதும் ஜோடியாகவே வாழுமென்றும், ஒன்றைவிட்டு ஒன்று பிரியாது என்றும் நம்பப்படுகிறது.",
+      "sourceVerse": "naladiyar_376",
+      "references": []
+    },
+    {
+      "title": "பொற்றொடி",
+      "category": "பண்பாடு",
+      "description": "பொன்னால் செய்யப்பட்ட வளையல் அல்லது தொடியை அணிந்தவள் என்று பொருள்படும்; இப்பாடலில் பரத்தையைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_376",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:52.875073+00:00"
+  },
+  "yazhi_urai": "உன்னை விட்டு ஒருபோதும் பிரிய மாட்டோம்னு பொய் சொன்னவள், இப்போ ஆட்டுக்கடா கொம்பு மாதிரி உன்னை எதிர்த்துப் பகைக்கிறா. என் நல்ல நெஞ்சே, நீ இன்னும் அங்கேதான் நிற்கப் போறீயா, இல்லோட்டு அங்கிருந்து கிளம்பி வரப் போறீயா?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:52.875073+00:00"
+  },
+  "transliteration": "poththanuṟk kallum puṇarpiriyā aṉṟilumpōl\nniththalum nammaip piriyalam eṉṟuraiththa\npotṟoṭiyum pōrththakarkō ṭāyiṉāḷ naṉṉeñcē\nniṟṟiyō pōthiyō nī.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:52.875073+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் இன்னிசை வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்துகள் ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்துகள் ஒன்றிவரும் எதுகையும் சீர்பொருந்த யாக்கப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:52.875073+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:52.875073+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:52.875073+00:00"
+  }
 }

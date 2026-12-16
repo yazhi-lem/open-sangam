@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நிலநலத்தால் நந்திய நெல்லேபோல் தத்தம்\nகுலநலத்தால் ஆகுவர் சான்றோர் - கலநலத்தைத்\nதீவளி சென்று சிதைத்தாங்குச் சான்றாண்மை\nதீயினம் சேரக் கெடும்.",
-  "urai": null,
+  "urai": "நிலத்தின் சிறப்பால் செழித்து வளரும் நெல்லைப் போல, சான்றோர்கள் அவரவர் குலத்தின் சிறப்பால் மேன்மை அடைவர். காற்று வந்து கப்பலின் அழகையும் வலிமையையும் அழிப்பது போல, சான்றாண்மை குணமானது தீயவர்களின் சேர்க்கையால் அழிந்துபோம்.",
   "english": "Good tribal associations maintain excellence, and evil ones wreck it. As Nel that flourishes through the goodness of the soil, good men become illustrious by the excellence of their respective clanships. Goodness perishes when it comes near evil associates, as the tornado advances and destroys the excellence of the ship.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நிலநலத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலம் + நலம்",
+          "urichol": "பெயர்ச்சொல், மூன்றாம் வேற்றுமை",
+          "etymology": "நிலத்தின் நன்மை",
+          "gloss": "நிலத்தின் சிறப்பால்"
         },
         {
           "form": "நந்திய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நந்தி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வளர்ந்த, செழித்த",
+          "gloss": "செழித்து வளர்ந்த"
         },
         {
           "form": "நெல்லேபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெல் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "நெல்லினைப் போல",
+          "gloss": "நல்லைப் போல"
         },
         {
           "form": "தத்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தத்தம்",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அவரவர்",
+          "gloss": "அவரவர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "குலநலத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குலம் + நலம்",
+          "urichol": "பெயர்ச்சொல், மூன்றாம் வேற்றுமை",
+          "etymology": "குடும்பத்தின் சிறப்பு",
+          "gloss": "குலத்தின் சிறப்பால்"
         },
         {
           "form": "ஆகுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "மாறுவர் / பெறுவர்",
+          "gloss": "ஆவர்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நற்குணம் நிறைந்தவர்",
+          "gloss": "பெரியோர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கலநலத்தைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலம் + நலம்",
+          "urichol": "பெயர்ச்சொல், இரண்டாம் வேற்றுமை",
+          "etymology": "கப்பலின் அழகு/சிறப்பு",
+          "gloss": "கப்பலின் சிறப்பை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தீவளி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ + வளி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கொடிய காற்று / புயல்",
+          "gloss": "புயல்காற்று"
         },
         {
           "form": "சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "போய்",
+          "gloss": "சென்று"
         },
         {
           "form": "சிதைத்தாங்குச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிதைத்து + ஆங்கு",
+          "urichol": "உவம உருபு",
+          "etymology": "அழித்தது போல",
+          "gloss": "அழித்தது போல"
         },
         {
           "form": "சான்றாண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றாண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சான்றோரின் தன்மை",
+          "gloss": "சான்றோர் தன்மை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தீயினம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை + இனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீயவர்களின் கூட்டம்",
+          "gloss": "தீய கூட்டம்"
         },
         {
           "form": "சேரக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒன்று சேர",
+          "gloss": "சேர்ந்தால்"
         },
         {
           "form": "கெடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அழியும்",
+          "gloss": "அழிந்துவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நல்லினம் சேர்தல்",
+      "category": "பண்பாடு",
+      "description": "மனிதனின் குணநலன்கள் அவன் சேரும் நண்பர்கள் மற்றும் கூட்டமைப்பைப் பொறுத்தே அமையும் என்பதை இப்பாடல் அறிவுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_179",
+      "references": []
+    },
+    {
+      "title": "சான்றாண்மை",
+      "category": "சொல்",
+      "description": "சான்றோர் ஒழுகும் ஒழுக்க நெறிகளையும் நற்குணங்களையும் குறிப்பதாகும்.",
+      "sourceVerse": "naladiyar_179",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:53.927222+00:00"
+  },
+  "yazhi_urai": "நல்ல மண் எப்படி நெல்லை நல்லா வளர்க்குதோ, அது மாதிரி நல்ல குலத்துல பிறந்தவங்க சான்றோரா மாறுவாங்க. ஆனா, புயல்காற்று கப்பலை அழிக்கிறது போல, தீயவங்க கூட சேர்ந்தா ஒருவனோட நல்ல குணங்கள் எல்லாம் கெட்டுப்போயிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:53.927222+00:00"
+  },
+  "transliteration": "nilanalattāl nantiya nellēpōl tattam\nkulanalaattāl āguvar sāṉṟōr - kalanalatait\ntīvaḷi ceṉṟu citaittāṅkuc sāṉṟāṇmai\ntīyiṉam sērak keṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:53.927222+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும் (எ.கா. நிலநலத்தால் - தீவளி). இரண்டாவது எழுத்து ஒன்றிவருவது எதுகை எனப்படும் (எ.கா. நிலநலத்தால் - கலநலத்தைத்).",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:53.927222+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:53.927222+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:53.927222+00:00"
+  }
 }

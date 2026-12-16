@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இற்பிறப் பெண்ணி இடைதிரியா ரென்பதோர்\nநற்புடை கொண்டமை யல்லது - பொற்கேழ்\nபுனலொழுகப் புள்ளிரியும் பூங்குன்ற நாட\nமனமறியப் பட்டதொன் றன்று.",
-  "urai": null,
+  "urai": "பொன் போன்ற நிறம் கொண்ட அருவி நீர் பாய, அதனால் பறவைகள் அஞ்சி எழும் அழகிய மலைநாடனே! ஒருவருடன் நட்பு கொள்ளும்போது அவர்களின் குடிச்சிறப்பை ஆராய்ந்து, அவர்கள் எக்காலத்திலும் தன் நெறியில் இருந்து மாறாதவர்கள் என்று நம்புவது ஒரு நல்ல அடிப்படையாகும். ஆனால், அதனைத் தாண்டி ஒருவரின் முழு மனத்தையும் நாம் தெளிவாக அறிந்துவிட்டோம் என்று உறுதியாகக் கூறுவது எவராலும் முடியாத செயலாகும். மனிதர்களின் மனநிலை மாறுபடக்கூடியது என்பதால், ஒருவரின் மனதை முழுமையாக அறிந்தது என்று நம்புதல் இயலாத காரியமாகும்.",
   "english": "Examine the lineage of a candidate for your friendship. Lord of the land of flowery hills, where wild-fowl golden in hue fly, scared by the rush of the waterfall. Regarding the mobility of their birth—these will not swerve:—To say thus is a good ground of confidence—(a good position to take up); but to say ‘their minds are known,' is not any (i. e. real ground).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இற்பிறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் பிறப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல் (வீடு/குடி) + பிறப்பு",
+          "gloss": "குடிப்பிறப்பு"
         },
         {
           "form": "பெண்ணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எண்ணி என்பதன் விகாரம்",
+          "gloss": "ஆராய்ந்து"
         },
         {
           "form": "இடைதிரியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை திரி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இடை + திரி + ஆ",
+          "gloss": "நிலைமாறாத"
         },
         {
           "form": "ரென்பதோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்ப",
+          "urichol": "அசைச்சொல்",
+          "etymology": "என்பர் + தோர்",
+          "gloss": "என்று சொல்லப்படும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நற்புடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் புடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நன்மை + புடை (இடம்/பக்கம்)",
+          "gloss": "நல்ல வழி"
         },
         {
           "form": "கொண்டமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொள் + தமை",
+          "gloss": "கொண்ட தன்மை"
         },
         {
           "form": "யல்லது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்லது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அல் + து",
+          "gloss": "அன்றி"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பொற்கேழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொன் கேள்",
+          "urichol": "உவம உருபு",
+          "etymology": "பொன் + கேள் (நிறம்)",
+          "gloss": "பொன் போன்ற நிறம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "புனலொழுகப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புனல் ஒழுகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "புனல் + ஒழுகு + அ",
+          "gloss": "நீர் பெருக்கெடுத்துப் பாய"
         },
         {
           "form": "புள்ளிரியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புள் இரி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புள் (பறவை) + இரி (அஞ்சுதல்) + உம்",
+          "gloss": "பறவைகள் அஞ்சி எழும்"
         },
         {
           "form": "பூங்குன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூங் குன்றம்",
+          "urichol": "விளிச்சொல்",
+          "etymology": "பூ + குன்றம்",
+          "gloss": "மலர் செறிந்த மலையையுடையவனே"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளிச்சொல்",
+          "etymology": "நாடனே என்பதன் ஈறு குறைந்தது",
+          "gloss": "நாடனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மனமறியப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம் அறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மனம் + அறி + அ",
+          "gloss": "மனத்தை அறிந்துகொள்ள"
         },
         {
           "form": "பட்டதொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பட்டது + ஒன்று",
+          "gloss": "நிகழ்ந்த ஒன்று"
         },
         {
           "form": "றன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அல் + து + அன்று",
+          "gloss": "அன்று (அல்ல)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பாராய்தல்",
+      "category": "பண்பாடு",
+      "description": "ஒருவருடன் நட்பு கொள்ளும்போது அவர்களின் குடிப்பிறப்பு மற்றும் ஒழுக்கத்தை ஆராய்ந்து தெளிவதே தமிழர்களின் பாரம்பரிய நட்பியல் நெறியாகும்.",
+      "sourceVerse": "naladiyar_212",
+      "references": []
+    },
+    {
+      "title": "மனம் அறிதல்",
+      "category": "சொல்",
+      "description": "மனிதர்களின் மாறுபட்ட மனநிலையை எவராலும் முழுமையாகக் கணிக்க முடியாது என்ற உளவியல் உண்மையை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_212",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.898201+00:00"
+  },
+  "yazhi_urai": "அருவி பாயும் அழகான மலைநாடனே! ஒருவர்க்குக் குடிச்சிறப்பை ஆராய்ந்து அவர் தன் நிலையிலிருந்து மாறாதவர் என்று நம்பி நட்பு கொள்வது மட்டுமே சரியானது. மற்றபடி, 'அவர் மனதை நாங்கள் நன்றாக அறிவோம்' என்று உறுதியாகச் சொல்வது உண்மையான காரியமன்று, ஏமாற்றத்தையே தரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.898201+00:00"
+  },
+  "transliteration": "iṟpiṟap peṇṇi iṭaitiriyā reṇpatōr\nnaṟpuṭai koṇṭamai yallatup - poṟkēḻ\npuṇalozhukap puḷḷiriyum pūṅkuṉṟa nāṭa\nmaṉamaṟiyap paṭṭatoṉ ṟaṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.898201+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நாலடி வெண்பா யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் மூன்று அடிகோள் முச்சீர் அளவடிகளாகவும், இறுதி அடி நாற்சீர் கொண்டு ஈற்றுச் சீர் காசு என்னும் வாய்பாட்டில் முடிந்துள்ளது. மோனை மற்றும் எதுகை நயங்கள் பாடலில் சீராக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.898201+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.898201+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:27.898201+00:00"
+  }
 }

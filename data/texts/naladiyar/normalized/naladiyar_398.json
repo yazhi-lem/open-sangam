@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடக்கருங் கானத்துக் காளைபின் நாளை\nநடக்கவும் வல்லையோ என்றி - சுடர்த்தொடீஇ\nபெற்றா னொருவன் பெருங்குதிரை அந்நிலையே\nகற்றான் அஃதூரும் ஆறு.",
-  "urai": null,
+  "urai": "ஒளிமிக்க வளையல்களை அணிந்த தலைவியே, கடத்தற்கு அரிய காட்டில் உன் தலைவனின் பின்னே நாளை நீ நடந்து செல்லவும் வல்லவையா என்று தோழி கேட்கிறாள். அதற்குத் தலைவி, ஒருவன் பெருங்குதிரையைப் பெற்றால் அந்நிலையே அதனைச் செலுத்தும் முறையைக் கற்றுக் கொள்வான் என்று கூறுகிறாள். காதலின் பெருமிதத்தால் எத்தகைய கடினமான செயலையும் உடնாகக் கற்றுக்கொள்ள முடியும் என்பதே இதன் பொருளாகும். காமநுதலியல் துறையைச் சார்ந்த இப்பாடல் தலைவியின் காதலின் ஆழத்தையும் மன உறுதியையும் வெளிப்படுத்துகிறது.",
   "english": "The confidante demands of the bride if she can endure to walk after her beloved through the desert, she replies : 'Thou hast said, O maiden with burnished brace - lets ! have you strength to walk on the morrow after your beloved? When one (a warrior) has obtained a splendid horse, that very instant he has learned how to ride it! (his enthusiasm teaches him).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,30 +23,30 @@
       "words": [
         {
           "form": "கடக்கருங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ககட + அருமை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கடக்க + அரும் + கு",
+          "gloss": "கடத்தற்கு அரிய"
         },
         {
           "form": "கானத்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "கானம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "காட்டில் உள்ள",
           "gloss": null
         },
         {
           "form": "காளைபின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "காளை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காதலனின் பின்னே",
           "gloss": null
         },
         {
           "form": "நாளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "நாளை",
+          "urichol": "காலத்தைக் குறிக்கும் சொல்",
+          "etymology": "நாளை என்னும் நாள்",
           "gloss": null
         }
       ]
@@ -57,23 +57,23 @@
       "words": [
         {
           "form": "நடக்கவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "நட",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நடத்தலும் கூட",
           "gloss": null
         },
         {
           "form": "வல்லையோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "வல்",
+          "urichol": "வினாவெதிர் மறை",
+          "etymology": "வல்லமை உடையவளாய் இருப்பாயோ",
           "gloss": null
         },
         {
           "form": "என்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "எண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று கேட்பாய்",
           "gloss": null
         },
         {
@@ -85,9 +85,9 @@
         },
         {
           "form": "சுடர்த்தொடீஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "சுடர்த்தொடி",
+          "urichol": "விளிச்சொல்",
+          "etymology": "ஒளிவிடும் வளையல் அணிந்தவளே",
           "gloss": null
         }
       ]
@@ -98,30 +98,30 @@
       "words": [
         {
           "form": "பெற்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "பெறு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "பெற்றால்",
           "gloss": null
         },
         {
           "form": "னொருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "ஒருவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒரு மனிதன்",
           "gloss": null
         },
         {
           "form": "பெருங்குதிரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "பெருமை + குதிரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய குதிரை",
           "gloss": null
         },
         {
           "form": "அந்நிலையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "அந்நிலை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அப்பொழுதே",
           "gloss": null
         }
       ]
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கற்றான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "கல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "கற்றுக் கொண்டான்",
           "gloss": null
         },
         {
           "form": "அஃதூரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "அஃது + ஊர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அதைச் செலுத்தும்",
           "gloss": null
         },
         {
           "form": "ஆறு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "ஆறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முறை அல்லது வழி",
           "gloss": null
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கானம்",
+      "category": "பண்பாடு",
+      "description": "கானம் என்பது பாலை நிலத்தைக் குறிக்கும். கொடிய வழியைக் கடந்து தலைவனுடன் செல்லும் தலைவியின் காதலை இது காட்டுகிறது.",
+      "sourceVerse": "naladiyar_398",
+      "references": []
+    },
+    {
+      "title": "சுடர்த்தொடி",
+      "category": "சொல்",
+      "description": "ஒளிவிடும் வளையல்களை அணிந்தவள் என்று பொருள்படும். இது சங்க இலக்கியங்கள் மற்றும் நீதி நூல்களில் தலைவியைக் குறிக்கும் விளிச்சொல்.",
+      "sourceVerse": "naladiyar_398",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:33.818925+00:00"
+  },
+  "yazhi_urai": "தோழியே, காட்டில் உன் காதலனுடன் நடந்து போக உன்னால் முடியுமா என்று கேட்கிறாய். நல்ல குதிரை கிடைத்தால் அதைப் ஓட்டக் கற்றுக்கொள்வது கடினமா என்ன? காதலில் தலைவனுடன் செல்ல எனக்கும் அந்த ஆர்வம் தானாக வந்துவிடும் என்கிறாள் தலைவி.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:33.818925+00:00"
+  },
+  "transliteration": "kaṭakkaruṅ kāṉatuk kāḷaipin nāḷai\nnaṭakkavum vallaiyō enṟi - suṭartoṭīi\npeṟṟā ṉoruvaṉ peruṅkutirai aṉṉilaiyē\nkaṟṟāṉ aḵtūrum āṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:33.818925+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒத்து வரும் மோனை நயமும், இரண்டாம் எழுத்துக்கள் ஒத்து வரும் எதுகை நயமும் சீர்பட அமைந்துள்ள பாடலாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:33.818925+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:33.818925+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:33.818925+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "என்பாய் உகினும் இயல்பிலார் பின்சென்று\nதம்பா டுரைப்பரோ தம்முடையார் - தம்பாடு\nஉரையாமை முன்னுணரும் ஒண்மை யுடையார்க்கு\nஉரையாரோ தாமுற்ற நோய்.",
-  "urai": null,
+  "urai": "உள்ளம் குன்றி எலும்பு மட்டுமே எஞ்சும்படி உடல் மெலிந்தாலும், இயல்பு இல்லாதவர்களின் பின்னே சென்று தம்முடைய நிலையைச் சொல்வார்களோமானம் உடையவர்கள்? தம்முடைய துன்பத்தை, வாய் திறந்து சொல்லாமலேயே முன்னமே அறிந்து கொள்ளும் அறிவுடையவர்களிடம் தாங்கள் அடைந்த துன்பத்தை அவர்கள் சொல்லாமல் இருப்பார்களோ? மாட்டார்கள், அத்தகையோரிடமே கூறுவர்.",
   "english": "High-minded men complain not to the unsympathizing. Will (honourable men who are) 'masters of themselves' follow graceless men to tell of their sufferings, tbough fallen away to mere skeletons ? Do they not (rather) tell the pain they have felt to those enlightened souls that understand their sufferings before they speak ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "என்பாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்பு",
+          "urichol": "பெயரெச்சம் / வினையெச்சம்",
+          "etymology": "என்பு + ஆய்",
+          "gloss": "எலும்பு மட்டுமே எஞ்சும்படி"
         },
         {
           "form": "உகினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உகி",
+          "urichol": "இடைச்சொல் (உம்)",
+          "etymology": "உகி + இன் + உம்",
+          "gloss": "உதிர்ந்து வீடினாலும் / மெலிந்தாலும்"
         },
         {
           "form": "இயல்பிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இயல்பு + இலார்",
+          "gloss": "நல்ல குணம் இல்லாதவர்கள்"
         },
         {
           "form": "பின்சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பின் + சென்று",
+          "gloss": "பின்னே சென்று"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தம்பா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + பாடு",
+          "urichol": "பெயரிடைச்சொல் / இரண்டாம் வேற்றுமைத் தொகை",
+          "etymology": "தம்முடைய வருத்தத்தை அல்லது நிலையை",
+          "gloss": "தம்முடைய நிலை"
         },
         {
           "form": "டுரைப்பரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினைமுற்று + வினா",
+          "etymology": "டு + உரைப்பர் + ஓ",
+          "gloss": "சொல்வார்களோ"
         },
         {
           "form": "தம்முடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்முடைய",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம்முடை + ஆர்",
+          "gloss": "மானம் உடையவர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தம்பாடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமபாடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம் + பாடு",
+          "gloss": "தம்முடைய நிலை / துன்பம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உரையாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "உரை + அாமை",
+          "gloss": "சொல்லாமல் இருத்தல்"
         },
         {
           "form": "முன்னுணரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முன்னுணர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முன் + உணரும்",
+          "gloss": "முன்னமே அறிந்து கொள்ளும்"
         },
         {
           "form": "ஒண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒண் + மை",
+          "gloss": "அறிவு / நுண்ணறிவு"
         },
         {
           "form": "யுடையார்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடையார் + க்கு",
+          "gloss": "உடையவர்களுக்கு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உரையாரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினைமுற்று + வினா",
+          "etymology": "உரையார் + ஓ",
+          "gloss": "சொல்லாமல் இருப்பார்களோ"
         },
         {
           "form": "தாமுற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்-உறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தாம் + உற்ற",
+          "gloss": "தாம் அடைந்த"
         },
         {
           "form": "நோய்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நோய்",
+          "gloss": "துன்பம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மானமும் தன் மதிப்பும்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் மானம் என்பது உயிரைவிட மேலானதாகக் கருதப்பட்டது. தகுதியற்றவர்களிடம் தன் நிலையைச் சொல்லி இறங்கிப் போவதை மானம் உடையவர்கள் செய்ய மாட்டார்கள்.",
+      "sourceVerse": "naladiyar_292",
+      "references": []
+    },
+    {
+      "title": "உள்ளம் அறிதல்",
+      "category": "பண்பாடு",
+      "description": "சொல்லாமலேயே அடுத்தவர் துயரத்தை முகப்பார்வை கொண்டு உணரும் நுண்ணறிவுடைய சான்றோர்களைத் தமிழ்ச் சமூகம் போற்றியது.",
+      "sourceVerse": "naladiyar_292",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:03.032168+00:00"
+  },
+  "yazhi_urai": "மானம் உள்ளவர்கள், குணம் கெட்டவர்களிடம் போய் தங்களின் கஷ்டத்தைச் சொல்ல மாட்டார்கள். தங்களின் கஷ்டத்தை வாய்விட்டுச் சொல்லாமலேயே முன்கூட்டியே புரிந்து கொள்ளும் நல்ல அறிவுடையவர்களிடம் போய் தங்கள் துன்பத்தைச் சொல்வார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:03.032168+00:00"
+  },
+  "transliteration": "enpāy ukiṇum iyalpilār piṉceṉṟu\ntampā ṭuraipparō tammuṭaiyār - tampāṭu\nuraiyāmai muṉṇuṇarum oṇmai yuṭaiyārkku\nuraiyārō tāmuṟṟa nōy.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:03.032168+00:00"
+  },
+  "poetics": "இந்நாடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. இதில் அடிதோறும் மோனை மற்றும் இரண்டாம் எழுத்து ஒத்திருக்கும் எதுகை நயங்கள் அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:03.032168+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:03.032168+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:25.601309+00:00"
+  }
 }

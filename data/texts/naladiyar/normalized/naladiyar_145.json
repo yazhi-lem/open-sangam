@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்லாமை அச்சம் கயவர் தொழிலச்சம்\nசொல்லாமை யுள்ளுமோர் சோர்வச்சம் - எல்லாம்\nஇரப்பார்க்கொன் றீயாமை அச்சம் மரத்தாரிம்\nமாணாக் குடிப்பிறந் தார்.",
-  "urai": null,
+  "urai": "நற்குடியில் பிறந்தவர்கள் கல்வி கற்காமல் இருப்பதை நினைத்து அஞ்சுவர்; தாழ்ந்த மக்களின் செயல்களைச் செய்வதற்குக் பயப்படுவர். சொல்லக்கூடாத சொற்களைத் தவறாகச் சொல்லிவிடுவோமோ என்று உள்ளத்தாலும் அஞ்சுவர். மேலும், தம்மிடம் வந்து இரந்து நிற்பவர்களுக்குப் பொருள் த ̈யாமல் இருப்பதை நினைத்தும் அஞ்சுவர். இத்தகைய நற்பண்புகள் இல்லாத கீழ்மக்களின் பிறப்பு மரங்களைப் போன்றது என்று இப்பாடல் விளக்குகிறது.",
   "english": "These four pious fears exist only among the really worthy. Dread of unlearned ignorance; dread of the work that base men do; dread of forgetful slip in words which one must not utter; dread of not giving to those that ask: those who are born of a race not so distinguished by conscientious fears are as trees.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்லாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "கல் + ஆமை",
+          "gloss": "கல்வி கற்காமல் இருத்தல்"
         },
         {
           "form": "அச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அச்சுதல் அடிப்பட்டது",
+          "gloss": "பயம்"
         },
         {
           "form": "கயவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கயம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழ் மக்கள்",
+          "gloss": "பண்பாடில்லாத தாழ்ந்த மனிதர்கள்"
         },
         {
           "form": "தொழிலச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழில் + அச்சம்",
+          "urichol": "புணர்ச்சிச் சொல்",
+          "etymology": "தொழில் + அச்சம்",
+          "gloss": "தீய தொழில்களைச் செய்வதற்கான பயம்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சொல்லாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "சொல் + ஆமை",
+          "gloss": "கூறத்தகாதவற்றைச் சொல்லாமை"
         },
         {
           "form": "யுள்ளுமோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "இடைச்சொல்/அசை",
+          "etymology": "உள்ளும் + ஓர்",
+          "gloss": "உள்ளத்திலும் உள்ள"
         },
         {
           "form": "சோர்வச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சோர்வு + அச்சம்",
+          "urichol": "புணர்ச்சிச் சொல்",
+          "etymology": "சோர்வு + அச்சம்",
+          "gloss": "மனம் தளர்ந்து பிழை நேருமோ என்ற பயம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "அடுக்கு/பெயர்ச்சொல்",
+          "etymology": "முழுமைப் பொருள்",
+          "gloss": "இவை அனைத்தும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இரப்பார்க்கொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரப்பார்",
+          "urichol": "புணர்ச்சிச் சொல்",
+          "etymology": "இரப்பவர்க்கு + ஒன்று",
+          "gloss": "யாசிப்பவர்களுக்கு"
         },
         {
           "form": "றீயாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "ஈ + ஆமை",
+          "gloss": "பொருள் வழங்காமை"
         },
         {
           "form": "அச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பயம்",
+          "gloss": "பயம்"
         },
         {
           "form": "மரத்தாரிம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மரம்",
+          "urichol": "புணர்ச்சிச் சொல்",
+          "etymology": "மரத்தார் + இம் (ஈறு கெட்டது)",
+          "gloss": "மரங்களைப் போன்றவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மாணாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாண்",
+          "urichol": "பெயரடை",
+          "etymology": "மாட்சி + அ",
+          "gloss": "சிறப்பில்லாத"
         },
         {
           "form": "குடிப்பிறந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி + பிற",
+          "urichol": "புணர்ச்சிச் சொல்",
+          "etymology": "குடி + பிறந்த",
+          "gloss": "குடியில் பிறந்த"
         },
         {
           "form": "தார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார்",
+          "urichol": "விகுதி/பெயர்ச்சொல்",
+          "etymology": "அவர்கள் என்னும் குறிப்பு",
+          "gloss": "மனிதர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடியில் பிறந்தவர்கள் எவற்றிற்கெல்லாம் அஞ்ச வேண்டும் என்பதைச் சமுதாய நெறியாக இப்பாடல் பேசுகிறது.",
+      "sourceVerse": "naladiyar_145",
+      "references": []
+    },
+    {
+      "title": "மரம் போன்றவர்",
+      "category": "பண்பாடு",
+      "description": "பயனற்ற மரத்திற்கு ஒப்பிடப்படும் இழிமக்கள், உணர்வுமின்றி வெறும் உடலால் மட்டுமே வாழ்பவர்கள் ஆவர்.",
+      "sourceVerse": "naladiyar_145",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541833+00:00"
+  },
+  "yazhi_urai": "நல்ல குடும்பத்துல பிறந்தவங்க படிக்காம இருக்கவும், தப்பானவங்க மாதிரி நடந்துக்கவும் பயப்படுவாங்க. வாய தவறி ஒரு கெட்ட வார்த்தை சொல்லிடக்கூடாதுன்னு மனசுக்குள்ளயே ரொம்பக் கவலைப்படுவாங்க. வர்றவங்களுக்கு இல்லாததைக்கூட குடுக்காம இருக்க பயப்படுவாங்க. இந்த பயமெல்லாம் இல்லாதவங்க மனுஷங்களே இல்ல, மரத்துக்குச் சமம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541833+00:00"
+  },
+  "transliteration": "kallāmai accam kayavar tolilaccam\nsollāmai yuḷḷumōr cōrvaccam - ellām\nirappārkkon ṟīyāmai accam marattārim\nmāṇāk kuṭipiṟan tār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541833+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நாலடி வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541833+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541833+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541833+00:00"
+  }
 }

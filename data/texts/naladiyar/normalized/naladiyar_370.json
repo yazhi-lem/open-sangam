@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "புதுப்புனலும் பூங்குழையார் நட்பும் இரண்டும்\nவிதுப்புற நாடின்வே றல்ல - புதுப்புனலும்\nமாரி அறவே அறுமே, அவரன்பும்\nவாரி அறவே அறும்.",
-  "urai": null,
+  "urai": "புதிய வெள்ள நீரும், அழகிய குழைகளைக் (காதணிகளை) அணியும் பெண்களின் நட்பும் ஆகிய இரண்டும் ஆராய்ந்து பார்த்தால் வேறுபட்டவை அல்ல. புதிய வெள்ளமானது மழை நின்றவுடன் முற்றிலுமாக வற்றிப் போய்விடும்; அதுபோலவே, விலைமாதரின் அன்பும் பொருள் வளம் தீர்ந்தவுடன் முற்றிலுமாக அழிந்துவிடும்.",
   "english": "The wantons' love. ‘The mountain freshed, and the love of those adorned With pendant jewels rare examined calmly prove To differ nought: that fails when rains that feed it fail; And love of these fails too, when income fails !’",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "புதுப்புனலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புதுப்புனல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புதுமை + புனல்",
+          "gloss": "புதிய வெள்ள நீரும்"
         },
         {
           "form": "பூங்குழையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூங்குழையார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பூ + குழை + ஆர்",
+          "gloss": "அழகிய காதணி அணிந்த பெண்கள்"
         },
         {
           "form": "நட்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ந நட்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நண்பு என்பதன் திரிபு",
+          "gloss": "நட்பும்"
         },
         {
           "form": "இரண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரண்டு",
+          "urichol": "எண் பெயர்",
+          "etymology": "இரண்டு + உம்",
+          "gloss": "இரண்டு காரியங்களும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "விதுப்புற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விதுப்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விது + புற",
+          "gloss": "விரைவாக / ஆராய்ந்து"
         },
         {
           "form": "நாடின்வே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நாடு + இன் + வேறு",
+          "gloss": "ஆராய்ந்து பார்த்தால் வேறு"
         },
         {
           "form": "றல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "ஈறு கெட்ட எதிர்மறைப் பெயரெச்சம் / குறிப்பு வினையெச்சம்",
+          "etymology": "அல் (இல்லை என்னும் பொருள் தரும் குறிப்புச் சொல்)",
+          "gloss": "வேறு அல்ல (வேறுபட்டவை அல்ல)"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "புதுப்புனலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புதுப்புனல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புதுமை + புனல்",
+          "gloss": "புதிய வெள்ள நீரும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மாரி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாரி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாரி (மழை)",
+          "gloss": "மழை"
         },
         {
           "form": "அறவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அறு + ஏ",
+          "gloss": "முற்றிலுமாக"
         },
         {
           "form": "அறுமே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அறு + ஏ",
+          "gloss": "இல்லாமல் போய்விடும்"
         },
         {
           "form": "அவரன்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர் அன்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அவர் + அன்பு + உம்",
+          "gloss": "அவர்களது அன்பும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வாரி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாரி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாரி (வருவாய்)",
+          "gloss": "செல்வம் / வருவாய்"
         },
         {
           "form": "அறவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அறு + ஏ",
+          "gloss": "முற்றிலுமாக"
         },
         {
           "form": "அறும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அறு",
+          "gloss": "இல்லாமல் போகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பூங்குழையார்",
+      "category": "பண்பாடு",
+      "description": "குழை எனப்படும் காதணியை அணிந்த பெண்களைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_370",
+      "references": []
+    },
+    {
+      "title": "வாரி",
+      "category": "சொல்",
+      "description": "இங்கு வாரி என்பது வருவாய் அல்லது செல்வம் வ வற்றுவதைக் குறிக்கும்.",
+      "sourceVerse": "naladiyar_370",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:38.001660+00:00"
+  },
+  "yazhi_urai": "புது வெள்ளமும் விலைமாதர் நட்பும் ஒண்ணுதான். மழை நின்ன உடனே வெள்ளம் வர்றது நின்னுடும்; அதே மாதிரி நம்ம்கிட்ட பணம் தீர்ந்த உடனே அவங்களோட அன்பும் இல்லாமப் போயிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:38.001660+00:00"
+  },
+  "transliteration": "putupuṇalum pūṅkuḻaiyār naṭpum iraṇṭum\nvitupuṟa nāṭinvē ṟalla - putupuṇalum\nmāṟi aṟavē aṟumē, avaraṉpum\nvāṟi aṟavē aṟum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:38.001660+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. நான்கு அடிகளை உடையது. முதல் எழுத்து ஒன்றி வருவது மோனை ஆகும்; இரண்டாம் எழுத்து ஒன்றி வருவது எதுகை ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:38.001660+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:38.001660+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:47.829025+00:00"
+  }
 }

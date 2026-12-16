@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அருகல தாகிப் பலபழுத்தக் கண்ணும்\nபொரிதாள் விளவினை வாவல் குறுகா\nபெரிதணிய ராயினும் பீடிலார் செல்வம்\nகருதும் கடப்பாட்ட தன்று.",
-  "urai": null,
+  "urai": "பக்கத்திலேயே இருந்து பல பழங்கள் பழுத்திருந்தாலும், வெடித்த தண்டினைக் கொண்ட விளாாமரத்தின் பழங்களை வௌவால் நெருங்காது. அதுபோல, உறவினர்கள் என்று சொல்லிக் கொண்டு அருகில் இருந்தாலும், பெருமை இல்லாத கீழோர்களின் செல்வம் யாரிடமும் பயன்படும் தன்மை உடையது அன்று. இப்பாடல் தகுதியற்றவர்களின் செல்வம் எவருக்கும் உதவாது என்ற கருத்தைக் கூறுகிறது.",
   "english": "The bat approaches not the Feronia with its dry stem, though it be nigh at hand and bear abundant fruit; so, although mean people are very close at hand, their wealth is not a thing that can be counted upon.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அருகல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருகு",
+          "urichol": "இடைச்சொல்/பெயரெச்சம்",
+          "etymology": "அருகு என்பதன் திரிபு",
+          "gloss": "அருகில்"
         },
         {
           "form": "தாகிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாகி + ப்",
+          "gloss": "ஆகி"
         },
         {
           "form": "பலபழுத்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பல + பழுத்த",
+          "gloss": "நிறைய பழுத்த"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஏழாம் வேற்றுமை உருபு",
+          "gloss": "இடத்தும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பொரிதாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொரிதாள்",
+          "urichol": "பெயரடை",
+          "etymology": "பொரி + தாள்",
+          "gloss": "வெடித்த தண்டினை உடைய"
         },
         {
           "form": "விளவினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விளா + இனை",
+          "gloss": "விளாமரத்தை"
         },
         {
           "form": "வாவல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வௌவால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வௌவால் என்பதன் மருூஉ",
+          "gloss": "வௌவால்"
         },
         {
           "form": "குறுகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறுகு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "குறுகாத",
+          "gloss": "நெருங்காத"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "பெரிதணிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அணி",
+          "urichol": "உரிச்சொல் தொடர்",
+          "etymology": "பெரிது + அணிய",
+          "gloss": "மிக அருகில்"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆர் + ஆயினும்",
+          "gloss": "இருந்தாலும்"
         },
         {
           "form": "பீடிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பீடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பீடு + இல் + ஆர்",
+          "gloss": "பெருமை இல்லாதவர்கள்"
         },
         {
           "form": "செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல் + அம்",
+          "gloss": "செல்வம்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கருதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருது",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கருது + உம்",
+          "gloss": "நம்பத்தக்க"
         },
         {
           "form": "கடப்பாட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடப்பாடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடப்பாடு + அ",
+          "gloss": "தன்மையை உடைய"
         },
         {
           "form": "தன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "து அன் கெட்டது",
+          "gloss": "அன்று"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "விளாமரமும் வௌவாலும்",
+      "category": "பண்பாடு",
+      "description": "விளாம்பழம் தோற்றத்தில் பழுத்திருந்தாலும் வௌவால் அதனை விரும்பாது உண்பதில்லை என்ற இயற்கைக் குறிப்பு இப்பாடலில் உவமையாகப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_261",
+      "references": []
+    },
+    {
+      "title": "பீடிலார் செல்வம்",
+      "category": "சொல்",
+      "description": "பீடு என்றால் பெருமை அல்லது தகுதி. பீடிலார் என்பது பெருமை மற்றும் நல்ல பண்புகள் இல்லாதவர்களைக் குறிக்கும்.",
+      "sourceVerse": "naladiyar_261",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:07.838430+00:00"
+  },
+  "yazhi_urai": "பக்கத்துலேயே விளாமரத்துல நிறைய பழங்கள் பழுத்துத் தொங்கினாலும், வௌவால் அதைத் தேடிப் போகாது. அதுமாதிரி, பக்கத்துலேயே சொந்தக்காரங்க மாதிரி இருந்தால்கூட, குணம் இல்லாதவங்களோட செல்வம் யாருக்கும் உதவாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:07.838430+00:00"
+  },
+  "transliteration": "arukala thākip palapaḻuthak kaṇṇum\nporithāḷ viḷaviḻai vāval kurukā\nperithaṇiya rāyiṇum pīṭilār selvam\nkaruthum kaḍappāṭṭa thaṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:07.838430+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். இவ்வெண்பாவில் சீர்கள் வெண்டளை தட்டி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:07.838430+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:07.838430+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:07.838430+00:00"
+  }
 }

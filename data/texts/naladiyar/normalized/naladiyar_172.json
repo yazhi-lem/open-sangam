@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அறிமின் அறநெறி அஞ்சுமின் கூற்றம்\nபொறுமின் பிறர்கடுஞ்சொல் போற்றுமின் வஞ்சம்\nவெறுமின் வினைதீயார் கேண்மை எஞ்ஞான்றும்\nபெறுமின் பெரியார்வாய்ச் சொல்.",
-  "urai": null,
+  "urai": "அறநெறிகளை நன்கு அறிந்து பின்பற்றுங்கள்; உயிரைக் கவரும் கூற்றத்திற்குக் (இயமனுக்கு) அஞ்சுங்கள்; பிறர் கூறும் கடுஞ்சொற்களைப் பொறுத்துக் கொள்ளுங்கள்; வஞ்சகச் செயல்களைச் செய்யாமல் தவிருங்கள். தீய செயல்களைச் செய்பவர்களின் நட்பை எக்காலத்திலும் வெறுத்து ஒதுக்குங்கள்; பெரியோர்களின் வாயிலிருந்து வரும் நல்ல சொற்களை எப்போதும் பெற்று அதன்படி நடவுங்கள்.",
   "english": "Six precepts. Know virtue's path ! Dread death! Beat others' words severe! Beware ye practise no deceit! Friendship detest with men of evil deeds! Daily get gain of words that fall from greatmen's lips!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அறிமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "வல்விகுதி பெற்ற ஏவல் வினைமுற்று",
+          "etymology": "அறிதல் என்னும் பகுதியிலிருந்து வந்தது",
+          "gloss": "நன்கு அறிந்து கொள்ளுங்கள்"
         },
         {
           "form": "அறநெறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறநெறி",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "அறம் + நெறி",
+          "gloss": "அறவழி"
         },
         {
           "form": "அஞ்சுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்சு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "அஞ்சுதல் என்னும் பகுதியிலிருந்து வந்தது",
+          "gloss": "பயப்படுங்கள்"
         },
         {
           "form": "கூற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூற்று என்பதன் பெண்பால் அல்லது பொதுப்பெயர் வடிவம்",
+          "gloss": "எமன்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பொறுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "பொறுத்தல் என்பதன் ஏவல் வடிவம்",
+          "gloss": "பொறுத்துக் கொள்ளுங்கள்"
         },
         {
           "form": "பிறர்கடுஞ்சொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறர்கடுஞ்சொல்",
+          "urichol": "தொகைநிலைத் தொடர்",
+          "etymology": "பிறர் + கடும் + சொல்",
+          "gloss": "மற்றவர்கள் கூறும் கடுமையான சொற்கள்"
         },
         {
           "form": "போற்றுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போற்று",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "போற்றுதல் என்பதன் வடிவம்",
+          "gloss": "காத்துக்கொள்ளுங்கள் / கவனமாக இருங்கள்"
         },
         {
           "form": "வஞ்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வஞ்சித்தல் செயலைக் குறிப்பது",
+          "gloss": "வஞ்சகம் / ஏமாற்றுதல்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வெறுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெறு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "வெறுத்தல் என்பதன் வடிவம்",
+          "gloss": "வெறுத்து ஒதுக்குங்கள்"
         },
         {
           "form": "வினைதீயார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினைதீயார்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "வினை + தீயார்",
+          "gloss": "தீய செயல்களைச் செய்பவர்கள்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "கேள் என்பதிலிருந்து பிறந்த பெயர்",
+          "gloss": "நட்பு"
         },
         {
           "form": "எஞ்ஞான்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஞ்ஞான்று",
+          "urichol": "இடைச்சொல் / காலப்பெயர்",
+          "etymology": "எஞ்ஞான்று + உம்",
+          "gloss": "எக்காலத்திலும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "பெறுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "பெறுதல் என்பதன் வடிவம்",
+          "gloss": "பெற்றுக் கொள்ளுங்கள்"
         },
         {
           "form": "பெரியார்வாய்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரியார்",
+          "urichol": "பெயர்ச்சொல் / ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பெரியவர் + வாய் + ச் (சந்தி)",
+          "gloss": "பெரியோர்களின் வாயிலிருந்து"
         },
         {
           "form": "சொல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல்லுதல் செயலடியாகப் பிறந்த பெயர்",
+          "gloss": "வார்த்தை / அறிவுரை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நல்லினம் சேர்தல்",
+      "category": "பண்பாடு",
+      "description": "பெரியோர்களின் நட்பைப் பெற்று, தீயவர்களின் நட்பை விலக்குவது தமிழ்ப் பண்பாட்டின் விழுமியமாகக் கருதப்படுகின்றது.",
+      "sourceVerse": "naladiyar_172",
+      "references": []
+    },
+    {
+      "title": "கூற்றம்",
+      "category": "சொல்",
+      "description": "கூற்றம் என்பது எமன் அல்லது மரணத்தைக் குறிக்கும் சங்க இலக்கியச் சொல் ஆகும்.",
+      "sourceVerse": "naladiyar_172",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.112655+00:00"
+  },
+  "yazhi_urai": "நல்ல அறவழிகளைத் தெரிஞ்சு நடந்துக்கோங்க; சாவைப் பார்த்துப் பயப்படுங்க; மத்தவங்க சொல்ற கடுஞ்சொற்களைப் பொறுத்துக்கோங்க; வஞ்சகம் பண்ணாதீங்க. தீயவங்க கூட வச்சுக்கிற நட்பை என்னைக்கும் வெறுங்க; பெரியவங்க சொல்ற நல்ல அறிவுரைகளைக் கேட்டு நடந்துக்கோங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.112655+00:00"
+  },
+  "transliteration": "aṟimiṉ aṟaneṟi añcumiṉ kūṟṟam\npoṟumiṉ piṟarkaṟuñcol pōṟṟumiṉ vañcam\nveṟumiṉ viṉaitīyār kēṇmai eññāṉṟum\npeṟumiṉ periyārvāyc\nsol.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.112655+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்ட இப்பாடலில் மோனை மற்றும் எதுகை நயங்கள் செம்படமாக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.112655+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:59.112655+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:36.235005+00:00"
+  }
 }

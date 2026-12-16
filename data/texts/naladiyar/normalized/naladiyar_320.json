@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இற்பிறப் பில்லா ரெனைத்துநூல் கற்பினும்\nசொற்பிறரைக் காக்குங் கருவியரோ? - இற்பிறந்த\nநல்லறி வாளர் நவின்றநூல் தேற்றாதார்\nபுல்லறிவு தாமறிவ தில்.",
-  "urai": null,
+  "urai": "நல்ல குடியில் பிறவாதவர்கள் எத்தனை நூல்களைக் கற்ற போதிலும், பிறருடைய சொற்றவறுகளைத் திருத்திப் பாதுகாக்கும் வல்லமை உடையவராவாரோ? ஆக மாட்டார்கள். நல்ல குடிப்பிறப்பும் நல்ல அறிவும் உடையவர்கள், தாங்கள் கற்ற நூல்களை அறியாதவர்களின் சிறிய அறிவை எடுத்துச் சொல்லி இகழ மாட்டார்கள்.",
   "english": "Critics. Will those who are not of high family, however they may study learned works, be fit instruments to guard others from faults of speech? And men of good family who are well learned will not (seem to) be aware of the deficiencies of those who do not comprehend the works they talk of. 33 . புல்லறிவாண்மை / Ch. 33. Insufficient Knowledge",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இற்பிறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் பிறப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல் (வீடு/குடி) + பிறப்பு",
+          "gloss": "நல்ல குடும்பப் பிறப்பு"
         },
         {
           "form": "பில்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "இல் + ஆ (இல்லாத)",
+          "gloss": "இல்லாத"
         },
         {
           "form": "ரெனைத்துநூல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐயப்பாடு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "கற்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "கல் + பின் + உம்",
+          "gloss": "கற்ற போதிலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சொற்பிறரைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல் பிறர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல் + பிறர் + ஐ",
+          "gloss": "பிறருடைய சொற்றவறை"
         },
         {
           "form": "காக்குங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கா",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கா + கு + ம்",
+          "gloss": "காக்கும்"
         },
         {
           "form": "கருவியரோ?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருவி",
+          "urichol": "வினா விடைச்சொல்",
+          "etymology": "கருவி + அர் + ஓ",
+          "gloss": "வல்லவர் ஆவாரோ?"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இற்பிறந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் பிற",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இல் + பிறந்த",
+          "gloss": "நல்ல குடியில் பிறந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நல்லறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல் + அறிவு",
+          "gloss": "நல்ல அறிவு"
         },
         {
           "form": "வாளர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆள்",
+          "urichol": "பெயர்ச்சொல் விகுதி",
+          "etymology": "உடையவர்",
+          "gloss": "உடையவர்கள்"
         },
         {
           "form": "நவின்றநூல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நவில் நூல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நவின்ற + நூல்",
+          "gloss": "பயின்ற நூல்களை"
         },
         {
           "form": "தேற்றாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேற்று",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "தேற்று + அதார்",
+          "gloss": "தெளியாதவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "புல்லறிவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல் அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புல் (சிறிய) + அறிவு",
+          "gloss": "சிறிய அறிவு"
         },
         {
           "form": "தாமறிவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் அறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாம் + அறிவது",
+          "gloss": "தாம் அறியும்"
         },
         {
           "form": "தில்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "அசைச்சொல் / எதிர்மறை",
+          "etymology": "து + இல்",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பும் கல்வியும்",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியத்திலும் பிற்கால அறவிலக்கியங்களிலும் நல்ல குடிப்பிறப்பும் (இற்பிறப்பு) அதற்கேற்ற கல்வியும் ஒருவரின் ஒழுக்கத்திற்கும் அறிவுக்கும் அடிப்படை எனக் கருதப்பட்டன.",
+      "sourceVerse": "naladiyar_320",
+      "references": []
+    },
+    {
+      "title": "புல்லறிவு",
+      "category": "சொல்",
+      "description": "நூல்களைத் தெளிந்து அறியாத சிறிய அறிவைக் குறிக்கும் சொல் 'புல்லறிவு' எனப்படுகிறது.",
+      "sourceVerse": "naladiyar_320",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:47.888864+00:00"
+  },
+  "yazhi_urai": "நல்ல குடும்பத்தில் பிறக்காதவங்க எத்தினி நூப் படிச்சாலும், மத்தவங்களோட பிழைகளைக் காப்பாத்துற கருவிகளா இருக்க முடியாது. ஆனா நல்ல குடும்பத்துல பிறந்த அறிவாளிகள், நூல்களைக் கத்துக்காதவங்களோட குறைச்சலான அறிவை பெருசா கண்டுக்க மாட்டாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:47.888864+00:00"
+  },
+  "transliteration": "iṟpiṟap pillā reṉaittuṉūl kaṟpiṉum\ncoṟpiṟaraik kākkuṅ karuviyarō? - iṟpiṟanta\nnaḷaṟi vāḷar naviṉṟanūl tēṟṟātār\npuḷḷaṟivu tāmaṟiva til.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:47.888864+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை ஆகும். முதலெழுத்து ஒன்றிவருவது மோனை ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:47.888864+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:47.888864+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:35.392201+00:00"
+  }
 }

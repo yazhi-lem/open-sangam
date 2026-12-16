@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "புறுத்துத்தன் இன்மை நலிய அகத்துத்தன்\nநன்ஞானம் நீக்கி நிறீஇ ஒருவனை\nஈயாய் எனக்கென் றிரப்பானேல் அந்நிலையே\nமாயானோ மாற்றி விடின்.",
-  "urai": null,
+  "urai": "வறுமை தன் வெளி உடம்பை வருத்த, தன் உள்ளத்தில் உள்ள நல்ல ஞானத்தை நீக்கி, ஒருவரிடம் சென்று 'எனக்குக் கொடு' என்று இரந்து கேட்பானாயின், அப்படிப்பட்ட இழிவான நிலையில் பிச்சை கேட்கும் அந்த நொடியே உயிர் நீங்க மாட்டானோ, மறுத்துவிட்டால்?",
   "english": "Mendicancy is unmitigated misery. Want wastes his outward frame; he lays aside wisdom, his inward being's good; and so resolving, begs of some stranger, saying, 'Give to me.’— If then the boon be refused, must he not that very instant die?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "புறுத்துத்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புறம்",
+          "urichol": "பெயரடை / ஐயப்பாடு",
+          "etymology": "புறத்து + தன்",
+          "gloss": "வெளி உடம்பு தன்"
         },
         {
           "form": "இன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்மை",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "இன் - இன்மை",
+          "gloss": "வறுமை"
         },
         {
           "form": "நலிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நலி",
+          "urichol": "செயப்படுபொருள் / வினையெச்சம்",
+          "etymology": "நலிதல்",
+          "gloss": "வருத்த"
         },
         {
           "form": "அகத்துத்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அகம்",
+          "urichol": "பெயரடை",
+          "etymology": "அகத்து + தன்",
+          "gloss": "உள்ளம் தன்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "நன்ஞானம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஞானம்",
+          "urichol": "பெயரடை",
+          "etymology": "நன்மை + ஞானம்",
+          "gloss": "நல்ல அறிவு"
         },
         {
           "form": "நீக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீக்குதல்",
+          "gloss": "விலக்கி"
         },
         {
           "form": "நிறீஇ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறு",
+          "urichol": "சொல்லிலக்கணம் / ஐயப்பாடு",
+          "etymology": "நிறுவுதல் என்பதன் எச்சம்",
+          "gloss": "நிறுத்தி"
         },
         {
           "form": "ஒருவனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒன்று - ஒருவன்",
+          "gloss": "மற்றொரு மனிதனை"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "ஈயாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "ஏவல் வினை",
+          "etymology": "ஈதல்",
+          "gloss": "கொடுப்பாயாக"
         },
         {
           "form": "எனக்கென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனக்கு",
+          "urichol": "சொற்றொடர்",
+          "etymology": "எனக்கு + என்",
+          "gloss": "எனக்கு என்று"
         },
         {
           "form": "றிரப்பானேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இра",
+          "urichol": "பந்த உத்தி",
+          "etymology": "என்று + இரப்பான் + ஏல்",
+          "gloss": "என்று யாசிப்பானானால்"
         },
         {
           "form": "அந்நிலையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அ அந்த + நிலை + ஏ",
+          "gloss": "அப்பொழுதே"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "மாயானோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாய்",
+          "urichol": "வினா வினைமுற்று",
+          "etymology": "மாய் + ஆன் + ஓ",
+          "gloss": "உயிர் துறக்க மாட்டானோ"
         },
         {
           "form": "மாற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மாற்றுதல்",
+          "gloss": "மறுத்து"
         },
         {
           "form": "விடின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "நிபந்தனை",
+          "etymology": "விடுதல்",
+          "gloss": "விட்டால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இரவச்சம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் பிச்சை எடுப்பது (இரத்தல்) உயிரை விடக் கேடான இழிவான செயலாகக் கருதப்பட்டது என்பதை இப்பகுதி விளக்குகிறது.",
+      "sourceVerse": "naladiyar_308",
+      "references": []
+    },
+    {
+      "title": "ஞானம் நீக்குதல்",
+      "category": "சொல்",
+      "description": "வறுமையின் காரணமாக ஒருவன் தன்மானத்தையும் அறிவையும் இழந்து பிச்சை எடுக்கத் துணிகிறான் என்பதை அகத்துத்தன் நன்ஞானம் நீக்கி என்கிறது.",
+      "sourceVerse": "naladiyar_308",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:26.392569+00:00"
+  },
+  "yazhi_urai": "வறுமையால உடல் மெலிஞ்சு, மனசுல இருக்கிற நல்ல அறிவையும் விட்டுட்டு, ஒருத்தர்கிட்ட போய் 'எனக்கு எதாவது கொடு'னு பிச்சைக்காரனா நிக்கிறவன், அப்படி கேட்டும் அவங்க தரலைனு சொன்னா, அந்த அவமானத்தால அப்பவே செத்துட மாட்டானா?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:26.392569+00:00"
+  },
+  "transliteration": "puṟuttuttan iṉmai naliya akattuttaṉ\nnaññāṉam nīkki ṟīī oruvaṉai\nīyāy eṉakkeṉ ṟirappāṉēl aṉṉilaiyē\nmāyāṉō māṟṟi viḍiṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:26.392569+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்தது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பகுதிகளுக்கு ஏற்பப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:26.392569+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:26.392569+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:26.392569+00:00"
+  }
 }

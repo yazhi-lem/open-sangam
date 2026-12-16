@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சாய்ப்பறிக்க நீர்திகழும் தண்வய லூரன்மீது\nஈப்பறக்க நொந்தேனும் யானேமன் - தீப்பறக்கத்\nதாக்கி முலைபொருத தண்சாந் தணியகலம்\nநோக்கி யிருந்தேனும் யான்.",
-  "urai": null,
+  "urai": "குளிர்ந்த வயல் வளமுடைய ஊரவனின் மீது ஈ மொய்த்தால் கூட மனம் நொந்து வருந்தியவள் நானே. ஆனால், தற்போது தீ பறக்குமாறு மார்போடு மார்பு தழுவி வேறு மகளிர் புணர்ந்த குளிர்ச்சியான சந்தனம் பூசிய அவனது அகன்ற மார்பகத்தைப் பார்த்துக் கொண்டு பொறுமையுடன் வாழ்கின்றவளும் யானே ஆவேன்.",
   "english": "Meek complainings (to her maid). 'I am she, forsooth, that felt a pang when a fly alighted on the lord of the town, surrounded by cool rice-fields over which the waters gleam, where they pluck the rich grass! And I am she who have lived to look upon his breast adorned with cool sandal-wood paste, which has been warmly embraced by others.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சாய்ப்பறிக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாய் + பறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "புல் அல்லது கலைகளைச் சாய்த்துப் பறித்தல்",
+          "gloss": "பறிப்பதற்காக"
         },
         {
           "form": "நீர்திகழும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர் + திகழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நீர் விளங்கும்",
+          "gloss": "நீர் விளங்குகின்ற"
         },
         {
           "form": "தண்வய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + வயல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "குளிர்ந்த வயல்",
+          "gloss": "குளிர்ந்த வயல்"
         },
         {
           "form": "லூரன்மீது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊரன் + மீது",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "ஊரையுடைய தலைவன் மீது",
+          "gloss": "ஊரன் மீது"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஈப்பறக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ + பற",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஈக்கள் பறக்கும்படி",
+          "gloss": "ஈ பறக்க"
         },
         {
           "form": "நொந்தேனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நொந்து + ஏம் + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வருந்தியவளும்",
+          "gloss": "வருந்தியவளும்"
         },
         {
           "form": "யானேமன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யான் + ஏமன்",
+          "urichol": "அசைநிலை",
+          "etymology": "யானே",
+          "gloss": "நானே"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தீப்பறக்கத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ + பற",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தீ பறக்கும்படி",
+          "gloss": "தீ பறக்க"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தாக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மோதி / நெருங்கி",
+          "gloss": "தாக்கி"
         },
         {
           "form": "முலைபொருத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முலை + பொரு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மார்பு பொருந்திய",
+          "gloss": "மார்பு பொருந்திய"
         },
         {
           "form": "தண்சாந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + சாந்து",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "குளிர்ந்த சந்தனம்",
+          "gloss": "குளிர்ந்த சந்தனம்"
         },
         {
           "form": "தணியகலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தணி + அகலம்",
+          "urichol": "பெயரடை",
+          "etymology": "அகன்ற மார்பு",
+          "gloss": "அகன்ற மார்பு"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "நோக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூக்கு / நோக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பார்த்து",
+          "gloss": "பார்த்து"
         },
         {
           "form": "யிருந்தேனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இருந்து + ஏம் + உம்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இருக்கின்றவளும்",
+          "gloss": "இருக்கின்றவளும்"
         },
         {
           "form": "யான்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யான்",
+          "urichol": "தன்னிலை ஒருமைப் பெயர்",
+          "etymology": "நான்",
+          "gloss": "நான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கற்புடை மகளிர்",
+      "category": "பண்பாடு",
+      "description": "தலைவன் பரத்தையிடம் பிரிந்து சென்றாலும், அவனது செயலை எண்ணி வருந்தும் தலைவியின் கற்புணர்ச்சியையும் ஏமாற்றத்தையும் வெளிப்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_389",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.954188+00:00"
+  },
+  "yazhi_urai": "என் கணவன் மேல் ஒரு ஈ மொய்த்தாலே தாங்காமல் வருந்தியவள் நான். ஆனால், இப்போது மற்ற பெண்களுடன் கூடிவிட்டு வந்த அவனது மார்பைப் பார்த்துக்கொண்டும் உயிரோடு இருக்கிறேனே!",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.954188+00:00"
+  },
+  "transliteration": "cāypparikka nīrtikalum taṇvaya lūranmītu\nīppaṟakka nontēnum yānēmaṉ - tīppaṟakkat\ntākki mulaiporuta taṇcān taṇiyakalam\nnōkki yiruntēnum yān.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.954188+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருதல் மோனை எனப்படும். இரண்டாம் எழுத்து ஒன்றிவருதல் எதுகை எனப்படும். நாலடியாரின் இலக்கண விதிப்படி இது வெண்பாவாக வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.954188+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.954188+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:07.954188+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கண்மூன் றுடையானும் காக்கையும் பையரவும்\nஎன்னீன்ற யாயும் பிழைத்ததென் - பொன்னீன்ற\nகோங்கரும் பன்ன முலையாய் பொருள்வயின்\nபாங்கனார் சென்ற நெறி.",
-  "urai": null,
+  "urai": "பொன்னைப் போன்ற கோங்கரும்பைப் போன்ற முலைகளை உடையவளே! பொருள் தேடுவதற்காக என் தலைவர் சென்ற வழியில்தான் நெற்றிக்கண்ணை உடைய சிவனும், காக்கையும், படம் எடுத்த பாம்பும், என்னைப் பெற்ற தாயும் என்ன குற்றம் செய்தார்கள்? அவர்கள் அனைவரும் என் காதலர் சென்ற வழியைப் காப்பவர்களாக இருக்க, அவர் இன்னும் வராமல் இருப்பதற்குக் காரணம் என்ன?",
   "english": "The lady complains of her lover's long absence The triple-eyed (Civan), the crow, the hooded snake; the mother that bare me: what have these done amiss ? Maiden whose bosom bears the Gongu buds, all gold! The way my lover went for wealth is my pain.’",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கண்மூன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கண் + மூன்று",
+          "gloss": "மூன்று கண்கள்"
         },
         {
           "form": "றுடையானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "வினைச்சொல்",
+          "etymology": "உடையவன் + உம்",
+          "gloss": "உடையவனும்"
         },
         {
           "form": "காக்கையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காக்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காக்கை + உம்",
+          "gloss": "காக்கையும்"
         },
         {
           "form": "பையரவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பை + அரவு + உம்",
+          "gloss": "படமுடைய பாம்பும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "என்னீன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈன்று",
+          "urichol": "வினைச்சொல்",
+          "etymology": "என் + ஈன்ற",
+          "gloss": "என்ற பெற்ற"
         },
         {
           "form": "யாயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "யாய் + உம்",
+          "gloss": "தாயும்"
         },
         {
           "form": "பிழைத்ததென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிழை",
+          "urichol": "வினைச்சொல்",
+          "etymology": "பிழைத்தது + என்",
+          "gloss": "செய்த குற்றம் யாது"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பொன்னீன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொன் + ஈன்ற",
+          "gloss": "பொன் போன்ற"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கோங்கரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோங்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கோங்கு + அரும்பு",
+          "gloss": "கோங்கு அரும்பு"
         },
         {
           "form": "பன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பன்னு",
+          "urichol": "உவம உருபு",
+          "etymology": "பன்னுதெல்",
+          "gloss": "போன்ற"
         },
         {
           "form": "முலையாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முலை + ஆய்",
+          "gloss": "மார்பகங்களை உடையவளே"
         },
         {
           "form": "பொருள்வயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருள் + வயின்",
+          "gloss": "பொருள் நிமித்தம்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பாங்கனார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாங்கன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாங்கன் + ஆர்",
+          "gloss": "தலைவன்/தோழன்"
         },
         {
           "form": "சென்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "சென்ற",
+          "gloss": "போன"
         },
         {
           "form": "நெறி.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெறி",
+          "gloss": "வழி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கண்மூன்றுடையான்",
+      "category": "பண்பாடு",
+      "description": "நெற்றிக்கண்ணைக் கொண்ட சிவனைக் குறிக்கிறது. தமிழ்ப் பண்பாட்டில் சகுனம் பார்க்கும் வழக்கம் நெடுங்காலமாக உள்ளது.",
+      "sourceVerse": "naladiyar_400",
+      "references": []
+    },
+    {
+      "title": "கோங்கரும்பு",
+      "category": "சொல்",
+      "description": "கோங்கின் அரும்பு போன்ற முலைகளைக் குறிக்கும் உவமை உருபு.",
+      "sourceVerse": "naladiyar_400",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.961910+00:00"
+  },
+  "yazhi_urai": "தங்க நிற கோங்கு அரும்பு போன்ற மார்பகங்களை உடையவளே! பொருள் தேடச் சென்ற என் தலைவன் சென்ற வழியில் உள்ள சிவபெருமான், காக்கா, பாம்பு மற்றும் என்னைப் பெற்ற தாய் ஆகியோர் என்ன பிழை செய்தார்கள் என்று தலைவி வருந்துகிறாள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.961910+00:00"
+  },
+  "transliteration": "kaṇmūn ṟuṭaiyānum kākkaiyum paiyaravum\nennīṉṟa yāyum piḻaitthaten - poṉṉīṉṟa\nkōṅgarum panna mulaiyāy poruḻvayiṉ\npāṅgaṉār ceṉṟa neṟi.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.961910+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்ட வெண்பா ஆகும். பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கான இலக்கண விதிகளின்படி சீராக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.961910+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.961910+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:29.961910+00:00"
+  }
 }

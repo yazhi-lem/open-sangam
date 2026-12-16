@@ -76,3 +76,24 @@ test('glossary: unverified record without meta still labelled; verified is not',
   assert.match(glossaryBadgeLabel({ verified: false }, word), /Not yet verified/)
   assert.equal(glossaryBadgeLabel({ verified: true, etymologyMeta: { model: 'm' } }, word), null)
 })
+
+test('generated study layers are labelled AI drafts with their model', () => {
+  const v = {
+    transliteration: 'x',
+    poetics: 'y',
+    culturalNotes: [{ title: 't', description: 'd' }],
+    transliterationMeta: { model: 'm' },
+    poeticsMeta: { model: 'm' },
+    notesMeta: { model: 'm' },
+    verified: false,
+  }
+  for (const field of ['transliteration', 'poetics', 'notes']) {
+    assert.deepEqual(layerStatus(v, field), { status: 'ai-draft', model: 'm' })
+    assert.match(draftBadgeLabel(v, field), /AI draft/)
+  }
+})
+
+test('notes layer is missing when culturalNotes is empty', () => {
+  assert.equal(layerStatus({ culturalNotes: [] }, 'notes').status, 'missing')
+  assert.equal(layerStatus({ culturalNotes: [{ title: 't', description: 'd' }] }, 'notes').status, 'unverified')
+})

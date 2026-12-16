@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/yazhi-lem/open-sangam/data/schema/annotation_schema.json",
+  "title": "Yazhi Content Annotation",
+  "description": "Standalone contract for one annotation record, as stored and reviewed by the annotation platform. The shape is the same object that document_schema.json embeds at document.annotations[]; this file only exists so the platform API can validate a single annotation without loading a whole document. Load it with the resolver in backend/python/normalizer/model_v3.py so the relative $ref resolves.",
+  "version": "3.0.0",
+  "allOf": [
+    {
+      "$ref": "document_schema.json#/definitions/annotation"
+    }
+  ]
+}

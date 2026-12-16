@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பொற்கலத்துப் பெய்த புலியுகிர் வான்புழுக்கல்\nஅக்காரம் பாலோ டமரார்கைத் துண்டலின்\nஉப்பிலிப் புற்கை உயிர்போல் கிளைஞர்மாட்டு\nஎக்காலத் தானு மினிது.",
-  "urai": null,
+  "urai": "பொன்னால் செய்யப்பட்ட பாத்திரத்தில் இடப்பட்ட, புலியின் நகம் போன்ற வெண்மையான சோற்றினை, சர்க்கரையோடும் பாலோடும் அன்பில்லாதவர்களின் கையால் உண்பதை விட, உப்பில்லாத கூழ் ஆனாலும் உயிரைப் போன்ற உறவினர்களுடன் உண்பது எக்காலத்திலும் மிகவும் இனிமையானதாகும். அன்பில்லாதவர்கள் தரும் உயர்ந்த உணவை விட, அன்பு கொண்ட உறவினருடன் உண்ணும் எளிய உணவே சிறந்தது என்பதை இப்பாடல் விளக்குகிறது. உறவினர்களின் அன்போடு உண்ணும் எளிய உணவுடன் ஒப்பிடும் போது பகைவர் தரும் விருந்தும் பொருளற்றதாகிறது.",
   "english": "Hard fare with kindred, better than a feast without love. More sweet than rice, though white as tiger's claw with milk and sugar served on plate of gold, by loveless hands, is any tasteless mess, in any dish, when shared with kindred dear as life.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பொற்கலத்துப்",
-          "root": null,
+          "root": "பொற்கலம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பொன் + கலம்",
+          "gloss": "பொன் பாத்திரத்தில்"
         },
         {
           "form": "பெய்த",
-          "root": null,
+          "root": "பெய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பெய் என்னும் வேர்ச்சொல்",
+          "gloss": "இடப்பட்ட"
         },
         {
           "form": "புலியுகிர்",
-          "root": null,
+          "root": "புலியுகிர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புலி + உகிர்",
+          "gloss": "புலியின் நகம் போன்ற (வெண்மையான நெல்)"
         },
         {
           "form": "வான்புழுக்கல்",
-          "root": null,
+          "root": "வான்புழுக்கல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வான் + புழுக்கல்",
+          "gloss": "வெண்மையான சோறு"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "அக்காரம்",
-          "root": null,
+          "root": "அக்காரம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வடமொழிச் திரிபு",
+          "gloss": "சர்க்கரை"
         },
         {
           "form": "பாலோ",
-          "root": null,
+          "root": "பால்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பால் + ஓ",
+          "gloss": "பாலோடு"
         },
         {
           "form": "டமரார்கைத்",
-          "root": null,
+          "root": "அமரார்கை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அமராளர் + கை (சந்தி பெற்று வந்தது)",
+          "gloss": "அன்பில்லாதவர்களின் கையால்"
         },
         {
           "form": "துண்டலின்",
-          "root": null,
+          "root": "உண்டு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உண்டு + இன்",
+          "gloss": "உண்பதை விட"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "உப்பிலிப்",
-          "root": null,
+          "root": "உப்பு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உப்பு + இல்",
+          "gloss": "உப்பில்லாத"
         },
         {
           "form": "புற்கை",
-          "root": null,
+          "root": "புற்கை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புல் + கை (சிறு உணவு / கூழ்)",
+          "gloss": "எளிய கூழ்"
         },
         {
           "form": "உயிர்போல்",
-          "root": null,
+          "root": "உயிர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உயிர் + போல்",
+          "gloss": "உயிரைப் போன்ற"
         },
         {
           "form": "கிளைஞர்மாட்டு",
-          "root": null,
+          "root": "கிளைஞர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கிளைஞர் + மாட்டு",
+          "gloss": "உறவினர்களிடத்து"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "எக்காலத்",
-          "root": null,
+          "root": "எக்காலம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "எ + காலம்",
+          "gloss": "எந்தக் காலத்திலும்"
         },
         {
           "form": "தானு",
-          "root": null,
+          "root": "தான்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தான் + உ",
+          "gloss": "தானும்"
         },
         {
           "form": "மினிது.",
-          "root": null,
+          "root": "இனிது",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "இனிமை + து",
+          "gloss": "மிகவும் இனிமையானது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சுற்றந்தழால்",
+      "category": "பண்பாடு",
+      "description": "உறவினர்களை அரவணைத்து அவர்களுடன் இணைந்து வாழ்வதின் சிறப்பை இப்பண்பாட்டுக் குறிப்பு வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_206",
+      "references": []
+    },
+    {
+      "title": "உணவுப் பண்பாடு",
+      "category": "பண்பாடு",
+      "description": "உணவின் தரத்தை விட, அதை வழங்குபவரின் அன்பும் உறவும் எவ்வளவு முக்கியம் என்பதைச் சங்க மற்றும் பிற்காலச் சமூகம் மதித்தது.",
+      "sourceVerse": "naladiyar_206",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:21.849355+00:00"
+  },
+  "yazhi_urai": "தங்கத் தட்டில் வச்ச நல்ல சோற்றைப் பகைவங்க கிட்டேர்ந்து சாப்பிடுறதை விட, உப்பு இல்லாத கூழா இருந்தாலும் நம்ம சொந்தக்காரங்க கூட சேர்ந்து சாப்பிடுறது தான் எப்பவுமே ரொம்ப நல்லசு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:21.849355+00:00"
+  },
+  "transliteration": "poṟkaḷatup peyta puliyukir vānpuḻukkal\nakkāram pālo ṭamarārkaik tuṇṭalin\nuppilip puṟkai uyirpōl kiḷeñarmāṭṭu\nekkālat tānu minitu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:21.849355+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்துக்கள் ஒன்றி வரும் மோனை நயமும், இரண்டாம் எழுத்துக்கள் ஒன்றி வரும் எதுகை நயமும் சீர்பட அமைந்துள்ள விதியைப் பின்பற்றியது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:21.849355+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:21.849355+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:21.849355+00:00"
+  }
 }

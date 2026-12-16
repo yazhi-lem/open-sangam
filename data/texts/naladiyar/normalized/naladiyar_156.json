@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கடித்துக் கரும்பினைக் கண்தகர நூறி\nஇடித்துநீர் கொள்ளினும் இன்சுவைத்தே யாகும்\nவடுப்பட வைதிறந்தக் கண்ணும் குடிப்பிறந்தார்\nகூறார்தம் வாயிற் சிதைந்து.",
-  "urai": null,
+  "urai": "கரும்பைக் கடித்து, அதன் கணுக்கள் சிதையுமாறு நொறுக்கி, இடித்துச் சாறு பிழிந்தாலும் அது தனது இன்சுவையை இழக்காமல் இனிப்பதாகவே இருக்கும். அதுபோல, உயர்ந்த குடிப்பிறந்தவர்கள் தம்மைப் படுமாறு கடுமையாக வசைபாடினாலும், தங்களது ஒழுக்கத்திலிருந்து சிதைந்து இழிவான சொற்களைத் தம் வாயால் பேச மாட்டார்கள்.",
   "english": "Sugar-cane, crush it as you will, is ever sweet. Although you bite the sugar-cane, crush it till its joints are broken, grind it, and express its juice, it still will be sweet. The highly born, even when men have passed by abusing them so as to wound, never lose their self-respect so as to utter from their mouth (words of abuse).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கடித்துக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கடி + த் + உ",
+          "gloss": "கடித்து"
         },
         {
           "form": "கரும்பினைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரும்பு",
+          "urichol": "பெயрэச்சம் / இரண்டாம் வேற்றுமை",
+          "etymology": "கரும்பு + ஐ",
+          "gloss": "கரும்பினை"
         },
         {
           "form": "கண்தகர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + தகர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண் (கணு) துகள/சிதைய",
+          "gloss": "கணுக்கள் சிதைய"
         },
         {
           "form": "நூறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நூறு + இ",
+          "gloss": "நொறுக்கி"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "இடித்துநீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடி + நீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இடித்து + நீர்",
+          "gloss": "இடித்துச் சாறு"
         },
         {
           "form": "கொள்ளினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "கொள் + இன் + உம்",
+          "gloss": "பெற்றாலும்"
         },
         {
           "form": "இன்சுவைத்தே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்சுவை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இனிமை + சுவை + த் + ஏ",
+          "gloss": "இனிப்பான சுவையையுடையதே"
         },
         {
           "form": "யாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஆ + கும்",
+          "gloss": "ஆகும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வடுப்பட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வடு + படு + அ",
+          "gloss": "புண்படும்படி"
         },
         {
           "form": "வைதிறந்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வைகுதல் / திட்டுதல்",
+          "gloss": "திட்டிப் பேசிய"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடப்பொருத்து உருபு",
+          "gloss": "காலத்திலும் / இடத்திலும்"
         },
         {
           "form": "குடிப்பிறந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி + பிற",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குடி + பிறந்தார்",
+          "gloss": "உயர்ந்த குடும்பத்தில் பிறந்தவர்கள்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "கூறார்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூறார் + தம்",
+          "gloss": "சொல்ல மாட்டார்கள்"
         },
         {
           "form": "வாயிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாய் + இன்",
+          "gloss": "வாயிலிருந்து"
         },
         {
           "form": "சிதைந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிதை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சிதை + த் + உ",
+          "gloss": "தரம் கெட்டு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடும்பத்தில் பிறந்தவர்கள் எவ்வளவு பெரிய துன்பம் அல்லது அவமானம் நேர்ந்தாலும், தமது பண்பட்ட தன்மையைக் கைவிட மாட்டார்கள் என்ற தமிழர்களின் விழுமியம்.",
+      "sourceVerse": "naladiyar_156",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:31.520507+00:00"
+  },
+  "yazhi_urai": "கரும்பை எப்படி இடித்துச் சாறு பிழிந்தாலும் அது இனிப்பாகவே இருக்கும். அதைப் போல நல்ல குடும்பத்தில் பிறந்தவர்கள், மற்றவர்கள் தங்களைப் புண்படும்படி திட்டினாலும், தங்கள் வாயிலிருந்து கெட்ட சொற்களைச் சொல்லித் தரம் தாழ்ந்து பேச மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:31.520507+00:00"
+  },
+  "transliteration": "kaṭittuk karumpinaiḵ kaṇṭakara nūṟi\nitittuṇīr koḷḷiṇum iñcuvaitthē yākum\nvaṭuppaṭa vaitiṟantak kaṇṇum kuṭipiṟantār\nkūṟārtam vāyiṟ citaintu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:31.520507+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:31.520507+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:31.520507+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:31.520507+00:00"
+  }
 }

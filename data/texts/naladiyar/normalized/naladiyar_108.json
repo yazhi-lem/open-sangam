@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அறியாரும் அல்லர் அறிவ தறிந்தும்\nபழியோடு பட்டவை செய்தல் - வளியோடி\nநெய்தல் நறவுயிர்க்கும் நீள்கடல் தண்சேர்ப்ப\nசெய்த வினையான் வரும்.",
-  "urai": null,
+  "urai": "பரந்த கடலையுடைய குளிர்ந்த கடற்கரைத் தலைவனே! நல்லவை யாவை என்பதை அறிந்தவராகவும், அறியாதவர் அல்லராகவும் இருந்துகொண்டு, பழியைத் தரும் செயல்களைச் செய்வது முற்பிறப்பில் செய்த தீவினையின் பயனாலேயே உண்டாகும். அறிவுடையவர்கள்கூடத் தீவினைகளின் இயல்பு அறிந்து தவறு செய்வது அவரவர் முற்பிறப்புச் செயல்களின் விளைவே ஆகும். இதுவே மனிதர்களின் அறியாமைக்குக் காரணமான விதியின் வலியைக் காட்டுகிறது.",
   "english": "Why even wise men sin. They are not ignorant; but, though what man should know they know, yet they do deeds that bring guilt to their souls. — Lord of the wide sea's pleasant shore, where breezes breathe the lily's fragrance round ! — This comes from former deeds.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அறியாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "இறந்தகால வினையாலணையும் பெயர்",
+          "etymology": "அறிதல் என்னும் பகுதியிலிருந்து உருவானது",
+          "gloss": "அறியாதவர்களும்"
         },
         {
           "form": "அல்லர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "மறுதலைப் பொருள் தரும் சொல்",
+          "gloss": "அவர் அல்லர்"
         },
         {
           "form": "அறிவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "ஈறுகட்ட எதிர்மறை பெயரெச்சம் / பெயரெச்ச விகுதி",
+          "etymology": "அறிதல் என்பதன் அடி",
+          "gloss": "அறிய வேண்டியவற்றை"
         },
         {
           "form": "தறிந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "இடைச்சொல் சேர்ந்த வினையெச்சம்",
+          "etymology": "அறிதல் என்னும் சொல்லின் திரிபு",
+          "gloss": "நன்றாக அறிந்தும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பழியோடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழி",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "பழி என்ற சொல்லிலிருந்து",
+          "gloss": "பழியோடு"
         },
         {
           "form": "பட்டவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பலவின்பால் வினைமுற்றுப் பெயர்",
+          "etymology": "படுதல் என்னும் வினை",
+          "gloss": "பொருந்தியவற்றை"
         },
         {
           "form": "செய்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "செய்தல் என்னும் செயல்",
+          "gloss": "செய்தல்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வளியோடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வளி",
+          "urichol": "இடைச்சொல் சேர்ந்த பெயர்",
+          "etymology": "வளி (காற்று) என்ற வேர்",
+          "gloss": "காற்றோடு கூடி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நெய்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய்தல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெய்தல் மலர்/நிலம்",
+          "gloss": "நெய்தல் பூவின்"
         },
         {
           "form": "நறவுயிர்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நறவு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மணம்/தேன் என்ற பொருள்",
+          "gloss": "தேன் மணக்கின்ற"
         },
         {
           "form": "நீள்கடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீள் + கடல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "நீண்ட கடல்",
+          "gloss": "பரந்த கடல்"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + சேர்ப்பு",
+          "urichol": "விளி, உரிச்சொல்",
+          "etymology": "குளிர்ந்த கடற்கரையையுடையோனே",
+          "gloss": "குளிர்ந்த சேர்ப்பனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "செய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செய் என்னும் அடி",
+          "gloss": "முன் செய்த"
         },
         {
           "form": "வினையான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை",
+          "urichol": "மூன்றாம் வேற்றுமை",
+          "etymology": "வினை (செயல்)",
+          "gloss": "தீவினையின் பயனால்"
         },
         {
           "form": "வரும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "வினைமுற்று",
+          "etymology": "வருதல் என்னும் செயல்",
+          "gloss": "வந்து சேரும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பழவினை",
+      "category": "பண்பாடு",
+      "description": "முற்பிறப்பில் செய்த நல்வினை மற்றும் தீவினைகளின் பயன்கள் தற்பிறப்பில் மனிதர்களை வந்து சேரும் என்ற சங்க கால மற்றும் அற இலக்கியக் கோட்பாடு.",
+      "sourceVerse": "naladiyar_108",
+      "references": []
+    },
+    {
+      "title": "நெய்தல் நறவு",
+      "category": "சொல்",
+      "description": "நெய்தல் மலரின் தேன் மணத்தைக் குறிக்கும் தொடர்; கடலோரச் சூழலின் இயற்கை அழகை விவரிக்கிறது.",
+      "sourceVerse": "naladiyar_108",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:09.647933+00:00"
+  },
+  "yazhi_urai": "குளிர்ந்த கடற்கரைத் தலைவனே! எதைச் செய்ய வேண்டும் என்று நல்லா அறிந்திருந்தும், சிலபேர் பழிவரும் காரியங்களை வேண்டுமென்றே செய்வார்கள். அப்படிச் செய்வது அவர்கள் முற்பிறப்பில் செய்த பாவங்களின் பலனால்தான் நடக்கிறது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:09.647933+00:00"
+  },
+  "transliteration": "aṟiyārum allar aṟiva ṟiṟinthum\npaḻiyōṭu paṭṭavai seythal - vaḻiyōṭi\nneythal naṟavuṟikkum nīḷkaṭal taṇsēṟpa\nseytha viṉaiyāṉ varum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:09.647933+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துகள் ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்துகள் ஒன்றிவரும் எதுகை நயமும் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:09.647933+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:09.647933+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:09.647933+00:00"
+  }
 }

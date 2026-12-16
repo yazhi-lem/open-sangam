@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெறுவதொன் றின்றியும் பெற்றானே போலக்\nகறுவுகொண் டேலாதார் மாட்டும் - கறுவினால்\nகோத்தின்னா கூறி உரையாக்கால் பேதைக்கு\nநாத்தின்னும் நல்ல சுனைத்து.",
-  "urai": null,
+  "urai": "ஒரு பயனும் அடையாதபோதும், ஏதோ பெரும்பேறு பெற்றவனைப் போல, தம்மோடு பகைக்கத் தகுதியற்றவர்களிடத்தும் காரணமின்றிப் பகை கொண்டு சினமுடன் தீய சொற்களைக் கோத்துச் சொல்லாவிட்டால், பேதையின் நாக்கு அரித்துத் தின்னும் இயல்புடையது. அதாவது, முட்டாள்களுக்குத் தீய சொற்களைச் சொல்வது என்பது அவர்களின் இயல்பான தாகம் போல உடன்பட்ட ஒன்றாகும். தீயவை கூறுவதைத் தவிர்த்தால் அவர்களுக்கு உள்ளூரப் பொறுக்க முடியாத நச்சரிப்பு உண்டாகும்.",
   "english": "A fool angry without cause, longs to abuse. If the fool, though nothing is to be gained (by such conduct), acting as though he had gained something, waxing wroth against those who disdain (or are unable) to contend with him, cannot say and utter forth in his wrath a string of evil words a grievous itching will gnaw his tongue.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெறுவதொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையெச்சம் / பெயரெச்ச விகுதி",
+          "etymology": "பெறுதல் என்னும் பகுதியிலிருந்து வந்தது",
+          "gloss": "பெறுவது ஒன்று"
         },
         {
           "form": "றின்றியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இன்மை என்னும் சொல்லின் எச்சம்",
+          "gloss": "இல்லாமல் இருந்தும்"
         },
         {
           "form": "பெற்றானே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "பெயரெச்சம் + ஏகாரம்",
+          "etymology": "பெற்றான் + ஏ",
+          "gloss": "பெற்றவனைப் போல"
         },
         {
           "form": "போலக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "போலுதல் என்னும் அடி",
+          "gloss": "போல"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கறுவுகொண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கறுவு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கறுவுதல் (சினத்தல்)",
+          "gloss": "சினத்தைக் கொண்டு"
         },
         {
           "form": "டேலாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏலா",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஏலாதார் (தகுதியற்றவர்)",
+          "gloss": "ஏற்காதவர்"
         },
         {
           "form": "மாட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாட்டு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இடம் குறிக்கும் சொல்",
+          "gloss": "இடத்தும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கறுவினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கறுவு",
+          "urichol": "கருவிப் பொருள்",
+          "etymology": "சினத்தினால்",
+          "gloss": "சினத்தினால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கோத்தின்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கோத்து + இன்னா",
+          "gloss": "தீய சொற்களைத் தொடுத்து"
         },
         {
           "form": "கூறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சொல்லுதல்",
+          "gloss": "சொல்லி"
         },
         {
           "form": "உரையாக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உரையாமை + கால்",
+          "gloss": "சொல்லாவிட்டால்"
         },
         {
           "form": "பேதைக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவற்றவன்",
+          "gloss": "அறிவிலிக்கு"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "நாத்தின்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நா",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "நா + தின்னும்",
+          "gloss": "நாக்கு அரிக்கும்"
         },
         {
           "form": "நல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "உரிச்சொல் / குறிப்பு",
+          "etymology": "பண்பாட்டு வழக்கு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "சுனைத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுனை",
+          "urichol": "வினைமுற்று",
+          "etymology": "சுனைத்தல் (அரித்தல்/நொத்தல்)",
+          "gloss": "இயல்பாக உடையது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பேதைமை",
+      "category": "பண்பாடு",
+      "description": "அறிவுடையோர் எவரிடத்தும் சினமின்றிப் பொறுமையைக் கடைப்பிடிப்பர்; ஆனால் பேதையோ காரணமின்றிச் சினந்து தீய சொற்களைப் பேசுவதையே தன் இயல்பாகக் கொண்டுள்ளான் என்பதை விளக்கும் பண்பாட்டுப் பாடல்.",
+      "sourceVerse": "naladiyar_335",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:16.975056+00:00"
+  },
+  "yazhi_urai": "முட்டாள்களுக்கு எந்த லாபமும் இல்லாவிட்டாலும், எதையோ சாதித்தது போல இல்லாதவர்களிடம் கூட சண்டை பிடித்துக் கெட்ட வார்த்தைகளைப் பேசத் தோன்றும். அப்படிப் பேசவில்லை என்றால், அவர்களின் நாக்கு அரித்துத் தின்ன ஆரம்பித்துவிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:16.975056+00:00"
+  },
+  "transliteration": "peruvat̤onṟinṟiyum peṟṟāṉē pōlak\nkaṟuvukoṇ ṭēlātār māṭṭum - kaṟuvināl\nkōttiṉṉā kūṟi uṟaiyākkāl pētaikku\nnāttiṉṉum nalla sunaitthu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:16.975056+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:16.975056+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:16.975056+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:16.975056+00:00"
+  }
 }

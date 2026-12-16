@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "யானை எருத்தம் பொலியக் குடைநிழற்கீழ்ச்\nசேனைத் தலைவராய்ச் சென்றோரும் - ஏனை\nவினைஉலப்ப வேறாகி வீழ்வர்தாம் கொண்ட\nமனையாளை மாற்றார் கொள.",
-  "urai": null,
+  "urai": "யானையின் கழுத்தின் மீது விளங்கும் படியும், வெண்கொற்றக் குடையின் நிழலில் சேனைகளின் தலைவர்களாகச் சென்றவர்களும், தமக்குரிய முற்பிறப்பு வினை முடியும்போது அந்நிலையிலிருந்து மாறி வீழ்ச்சியடைவர். அப்போது அவர்கள் விரும்பி மணந்த மனைவியரை அவர்களின் பகைவர்கள் கைப்பற்றிக் கொள்வர். இப்பாடல் செல்வம் மற்றும் அதிகாரத்தின் நிலையாமையைத் தெளிவாக எடுத்துரைக்கிறது.",
   "english": "Mighty warriors fall. Those who rode resplendent forth on the neck of an elephant, beneath the state umbrella's shade, as the leaders of the host, when 'other deeds' destroy, shallchange and fall, while foes lead away their wives as captives.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "யானை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யானை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருவிலங்கைக் குறிக்கும் சொல்",
+          "gloss": "யானை"
         },
         {
           "form": "எருத்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எருத்தம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கழுத்துப்பகுதியைக் குறிக்கும் சொல்",
+          "gloss": "கழுத்து"
         },
         {
           "form": "பொலியக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொலி",
+          "urichol": "செய்து என் எச்சம்",
+          "etymology": "விளங்குதல் என்னும் பொருளுடையது",
+          "gloss": "விளங்கும்படி"
         },
         {
           "form": "குடைநிழற்கீழ்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடைநிழல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குடையின் நிழல்",
+          "gloss": "வெண்கொற்றக் குடையின் நிழலில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சேனைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "படையைக் குறிக்கும் சொல்",
+          "gloss": "படை"
         },
         {
           "form": "தலைவராய்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முன்னணியில் நிற்பவர்",
+          "gloss": "தலைவர்களாக"
         },
         {
           "form": "சென்றோரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "சென்றவர் + உம்",
+          "gloss": "சென்றவர்களும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஏனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏனை",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "மற்றைய",
+          "gloss": "மற்ற"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வினைஉலப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை + உலப்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செயல் அல்லது ஊழ்வினை கெட",
+          "gloss": "வினை முடிய"
         },
         {
           "form": "வேறாகி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நிலைமாறுதல்",
+          "gloss": "நிலைமாறி"
         },
         {
           "form": "வீழ்வர்தாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீழ்",
+          "urichol": "வினைமுற்று + அசை",
+          "etymology": "வீழ்ச்சியடைதல்",
+          "gloss": "வீழ்ச்சியடைவர்"
         },
         {
           "form": "கொண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மணந்து கொண்ட",
+          "gloss": "மணம் செய்துகொண்ட"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மனையாளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனைவாழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனைவி",
+          "gloss": "மனைவியை"
         },
         {
           "form": "மாற்றார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பகைவரைக் குறிக்கும் சொல்",
+          "gloss": "பகைவர்கள்"
         },
         {
           "form": "கொள.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கவர்ந்து கொள்ள",
+          "gloss": "கைப்பற்றிச் செல்ல"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வெண்கொற்றக் குடை",
+      "category": "பண்பாடு",
+      "description": "அரசர்களின் உயர் அதிகாரத்தினதும் மாண்பினதும் அடையாளமாக வெண்கொற்றக் குடை நிழலில் செல்வது அக்கால வழக்கம்.",
+      "sourceVerse": "naladiyar_003",
+      "references": []
+    },
+    {
+      "title": "வினை",
+      "category": "வரலாறு",
+      "description": "முற்பிறப்பில் செய்த செயல்களின் பயனே (ஊழ்வினை) மனிதர்களின் இalழ்-வீழ்ச்சிக்குக் காரணம் என்ற பண்டைய தமிழ்ச் சிந்தனையை இது குறிக்கிறது.",
+      "sourceVerse": "naladiyar_003",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:39.168038+00:00"
+  },
+  "yazhi_urai": "யானை மேல ஏறி, பெரிய குடை நிழல்ல படைகளுக்குத் தலைவனா போனவங்க கூட, விதி முடியும்போது நிலைமை மாறி வீழ்ந்துடுவாங்க. அப்ப அவங்களோட மனைவியரைப் பகைவர்கள் தூக்கிட்டுப் போயிடுவாங்க. இதான் செல்வத்தோட நிலையாமை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:39.168038+00:00"
+  },
+  "transliteration": "yāṉai eruttam poliyak kuṭainiḻaṟkīḻc\nśēṉait talaivarāyc ceṉṟōrum - ēṉai\nviṉaiulappa vēṟāki vīḻvartām koṇṭa\nmaṉaiyāḷai māṟṟār koḷa.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:39.168038+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செவ்வனே பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:39.168038+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213428Z-146529",
+    "generatedAt": "2026-12-07T21:34:39.168038+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213534Z-7f4aef",
+    "generatedAt": "2026-12-07T21:35:40.224402+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மாண்ட குணத்தொடு மக்கட்பே றில்லெனினும்\nபூண்டான் கழித்தற் கருமையால் - பூண்ட\nமிடியென்னும் காரணத்தின் மேன்முறைக் கண்ணே\nகடியென்றார் கற்றறிந் தார்.",
-  "urai": null,
+  "urai": "சிறந்த குணங்களும் பிள்ளைச் செல்வமும் இல்லாவிட்டாலும், இல்லறத் தொடர்பை விட்டு விலகுவது மிகவும் கடினமாகும். எனவே, குடும்ப வாழ்க்கையால் வரும் துன்பம் என்னும் காரணத்தினால், முற்காலத்தைச் சேர்ந்த கற்றறிந்த அறிஞர்கள் திருமணத்தைக் 'கடி' (துன்பம் அல்லது விலக்கத்தக்கது) என்று கூறினர். மனைவியால் வரும் துன்பத்தைக் கருதித் துறவறத்தை நாடுவதே சிறந்தது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Marriage to be dreaded. Though your wife possess no excellence and bear no child, it is hard to get rid of the marriage bond. For this cause since he who weds puts sorrow on, in olden days the learned made marriage a synonym of dread.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மாண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மாள் - மாண் - மாண்ட",
+          "gloss": "சிறந்த"
         },
         {
           "form": "குணத்தொடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குணம்",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "குணம் + தொடு",
+          "gloss": "குணங்களுடன்"
         },
         {
           "form": "மக்கட்பே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மக்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்கள் + பேறு (பேறு என்பது அடுத்த சொல்லுடன் சேர்ந்துள்ளது)",
+          "gloss": "பிள்ளைச் செல்வம்"
         },
         {
           "form": "றில்லெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல் + எனினும்",
+          "gloss": "இல்லாவிட்டாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பூண்டான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பூண் - பூண்டான்",
+          "gloss": "தொடர்பை ஏற்றவன்"
         },
         {
           "form": "கழித்தற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கழி + தல் + அ",
+          "gloss": "நீக்குதற்குக்"
         },
         {
           "form": "கருமையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரிது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அரிது என்பதன் திரிபு அல்லது கடிமை",
+          "gloss": "கடினமாதலால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பூண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பூண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பூண் - பூண்ட",
+          "gloss": "மேற்கொண்ட"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மிடியென்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மிடி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மிடி + என்னும்",
+          "gloss": "துன்பம் என்னும்"
         },
         {
           "form": "காரணத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காரணம்",
+          "urichol": "ஐந்தாம் வேற்றுமை",
+          "etymology": "காரணம் + இன்",
+          "gloss": "காரணத்தினால்"
         },
         {
           "form": "மேன்முறைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேன்முறை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேல் + முறை +க்",
+          "gloss": "முற்காலத்து"
         },
         {
           "form": "கண்ணே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கண் + ஏ",
+          "gloss": "இடத்தில் (அவர்களிடம்)"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "கடியென்றார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடி",
+          "urichol": "வினைமுற்று",
+          "etymology": "கடிதல் என்னும் செயலிலிருந்து உருவானது",
+          "gloss": "தீது அல்லது அச்சம் என்று கூறினர்"
         },
         {
           "form": "கற்றறிந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கற் + அறி + ந்",
+          "gloss": "கல்வி கற்று அறிந்த"
         },
         {
           "form": "தார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தார் (பெரியோர்)",
+          "gloss": "அறிஞர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "திருமணம் பற்றிய பார்வை",
+      "category": "பண்பாடு",
+      "description": "துறவு நிலையைச் சார்ந்த பழந்தமிழ் இலக்கியங்களில் இல்லற வாழ்க்கையும் அதனால் ஏற்படும் பிணைப்புகளும் சில சமயங்களில் துறவிக்குத் தடையாகக் கருதப்பட்டன.",
+      "sourceVerse": "naladiyar_056",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.108414+00:00"
+  },
+  "yazhi_urai": "நல்ல குணமும் குழந்தையும் இல்லாவிட்டாலும் மனைவியை விட்டுப் பிரிவது கடினம். இதனால் வரும் துன்பத்தால்தான், பெரியவர்கள் திருமணத்தைக் 'கடி' அதாவது துன்பம் தரும் செயல் என்று சொன்னார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.108414+00:00"
+  },
+  "transliteration": "māṇṭa kuṇattotu makkaṭpē ṟilleniṉum\npūṇṭāṉ kaḷittaṟ karumaiyāl - pūṇṭa\nmiṭyeṉṉum kāraṇattiṉ mēṉmuṟaik kaṇṇē\nkiṭyeṉṟār kaṟṟariṉ ṯār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.108414+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.108414+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.108414+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:32.612681+00:00"
+  }
 }

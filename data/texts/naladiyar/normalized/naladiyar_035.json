@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கரும்பாட்டிக் கட்டி சிறுகாலைக் கொண்டார்\nதுரும்பெழுந்து வேம்கால் துயராண் டுழவார்\nவருந்தி உடம்பின் பயன்கொண்டார் கூற்றம்\nவருங்கால் பரிவ திலர்.",
-  "urai": null,
+  "urai": "கரும்பைப் பிழிந்து சாற்றைக் காலையிலேயே பெற்றுக் கொண்டவர்கள், அதன் சக்கையான துரும்பு குவிந்து எரியும்போது எந்தத் துயரமும் அடைவதில்லை. அதுபோல, இந்த உடம்பினால் அடைய வேண்டிய அறமாகிய பயனை முன்கூட்டியே அடைந்தவர்கள், கூற்றுவன் (இயமன்) வரும் காலத்தில் எந்தத் துக்கமும் அடைய மாட்டார்கள். வாழ்நாளின் முற்பகுதியிலேயே அறம் செய்து நற்பயனைப் பெற்றவர்கள் இறப்புக்கு அஞ்ச மாட்டார்கள்.",
   "english": "The same. The body only sapless stalks. Those who have pressed the sugar-cane, and early taken the juice, when the refuse heaped up burns, will suffer no grief: those who have toiled and gained the fruit won from embodied existence will feel no pangs when death shall come.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கரும்பாட்டிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரும்பு + ஆட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கரும்பைப் பிழிந்து",
+          "gloss": "கரும்பைப் பிழிந்து"
         },
         {
           "form": "கட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கட்டு",
+          "urichol": "பெயரெச்சம் / வினையெச்சம்",
+          "etymology": "சாற்றைக் கொண்டு / வெல்லக்கட்டி போன்ற பயன்",
+          "gloss": "சாற்றை (அல்லது பயனை)"
         },
         {
           "form": "சிறுகாலைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுகாலை",
+          "urichol": "காலம் குறிக்கும் பெயர்",
+          "etymology": "முன்பகுதி / காலை நேரம்",
+          "gloss": "முன்பகுதிக் காலத்தில் (இளமையில்)"
         },
         {
           "form": "கொண்டார்",
-          "root": null,
-          "urichol": null,
+          "root": "கொள்",
+          "urichol": "படர்க்கை வினைமுற்று",
           "etymology": null,
-          "gloss": null
+          "gloss": "பெற்றுக் கொண்டனர்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "துரும்பெழுந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துரும்பு + எழு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சக்கை துரும்பாக எழுந்து",
+          "gloss": "சக்கை துரும்பு குவிந்து"
         },
         {
           "form": "வேம்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேகு + கால்",
+          "urichol": "வினையெச்சம் / காலம்",
+          "etymology": "எரியும் காலம்",
+          "gloss": "எரியும் காலத்தில்"
         },
         {
           "form": "துயராண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துயர் + ஆண்டு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "துயரத்தை அடைதல்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "டுழவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழவார்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "துன்பம் அடைய மாட்டார்கள்",
+          "gloss": "துன்பம் அடைய மாட்டார்கள்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வருந்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வருந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முயன்று / துன்பப்பட்டு",
+          "gloss": "முயன்று"
         },
         {
           "form": "உடம்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல் (ஐந்தாம் வேற்றுமை)",
+          "etymology": "உடலால்",
+          "gloss": "உடம்பால்"
         },
         {
           "form": "பயன்கொண்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன் + கொள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "பயனைப் பெற்றவர்கள்",
+          "gloss": "பயனைப் பெற்றவர்கள்"
         },
         {
           "form": "கூற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இயமன் / சாவு",
+          "gloss": "இயமன்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "வருங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரு + கால்",
+          "urichol": "காலம் குறிக்கும் இடைச்சொல்",
+          "etymology": "வரும் காலத்தில்",
+          "gloss": "வரும் காலத்தில்"
         },
         {
           "form": "பரிவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரி",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "துன்பப்படுதல் / இரங்குதல்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "திலர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலர் / திலர்",
+          "urichol": "எதிர்மறை வினைமுற்று விகுதி",
+          "etymology": "இல்லை / உடையவர் அல்லர்",
+          "gloss": "இல்லாதவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கரும்பு உவமை",
+      "category": "பண்பாடு",
+      "description": "கரும்பின் சாற்றைப் பிழிந்துவிட்டுச் சக்கையைத் தூக்கி எறிவதைப் போல, உடம்பின் மூலமாக அறத்தைப் பெற்று அதன் பயனை அடைவதை விளக்கும் உவமைப் பண்பாடு.",
+      "sourceVerse": "naladiyar_035",
+      "references": []
+    },
+    {
+      "title": "கூற்றம்",
+      "category": "சொல்",
+      "description": "உயிரை எடுக்கும் இயமனை அல்லது சாவை 'கூற்றம்' என்று சங்க இலக்கியங்களும் அற இலக்கியங்களும் குறிப்பிடுகின்றன.",
+      "sourceVerse": "naladiyar_035",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:59.600385+00:00"
+  },
+  "yazhi_urai": "காலையிலேயே கரும்பைப் பிழிந்து சாற்றை எடுத்துக்கொண்டால், சக்கை எரிந்தால் கவலைப்படத் தேவையில்லை. அதுபோல, இளமையிலேயே உடம்பால் செய்ய வேண்டிய அறத்தைச் செய்து முடித்தவர்கள், சாவு வரும்போது கவலைப்பட மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:59.600385+00:00"
+  },
+  "transliteration": "karumbāṭṭik kaṭṭi siṟukālaik koṇḍār\nturumbeḻuntu vēmkāl tuyarāṇ டுழவார்\nvarunti uḍampin payankoṇḍār kūṟṟam\nvaruṅkāl pariva thilar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:59.600385+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. பாடலில் அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:59.600385+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:59.600385+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215345Z-511772",
+    "generatedAt": "2026-12-07T21:53:46.507041+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அங்கண் விசும்பின் அகனிலாப் பாரிக்கும்\nதிங்களும் சான்றோரும் ஒப்பர்மன் - திங்கள்\nமறுவாற்றும், சான்றோரஃ தாற்றார் தெருமந்து\nதேய்வர் ஒருமா சுறின்.",
-  "urai": null,
+  "urai": "அழகிய இடத்தையுடைய வானத்தில் அகன்ற நிலவைப் பரப்பும் சந்திரனும், பெரியோர்களும் ஒருவருக்கொருவர் ஒத்தவராவர். ஆனால், சந்திரன் தன் உடலில் களங்கத்தைக் தாங்கிக் கொள்ளும்; சான்றோரோ ஒரு சிறிய குற்றம் நேர்ந்தாலும் மனம் தளர்ந்து வருந்தி மெலிந்து போவர். பிறை நிலவு தன் களங்கத்தோடு வாழ்வது போல சான்றோர் குற்றத்தோடு வாழ மாட்டார்கள்.",
   "english": "The good cannot endure a stain. The moon that diffuses light through heaven's fair realms, and truly worthy men are alike: yet that endures a spot, while the truly worthy endure it. not; — perplexed and sad they pine away if but one stain appear.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அங்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம் + கண்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "அழகிய இடம்",
+          "gloss": "அழகிய இடம்"
         },
         {
           "form": "விசும்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விசும்பு",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "வானம்",
+          "gloss": "வானத்தின்"
         },
         {
           "form": "அகனிலாப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அகம் + நிலா",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம் / அகன்ற நிலவு",
+          "etymology": "அகன்ற நிலவு",
+          "gloss": "அகன்ற நிலவை"
         },
         {
           "form": "பாரிக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாரி",
+          "urichol": "செயەப்பெயர்/வினையெச்சம்",
+          "etymology": "பரப்புதல்",
+          "gloss": "பரப்பும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "திங்களும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திங்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சந்திரன்",
+          "gloss": "சந்திரனும்"
         },
         {
           "form": "சான்றோரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவுடையோர்",
+          "gloss": "பெரியோர்களும்"
         },
         {
           "form": "ஒப்பர்மன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒப்பு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஒப்பாவர்",
+          "gloss": "ஒப்பாவார்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "திங்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திங்கள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சந்திரன்",
+          "gloss": "சந்திரன்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மறுவாற்றும்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறு + ஆற்று",
+          "urichol": "வினைமுற்று",
+          "etymology": "களங்கத்தைத் தாங்கும்",
+          "gloss": "களங்கத்தைத் தாங்கும்"
         },
         {
           "form": "சான்றோரஃ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர் + அஃது",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "சான்றோரோ",
+          "gloss": "சான்றோரோ"
         },
         {
           "form": "தாற்றார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாள் + ஆர்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "தாங்க மாட்டார்",
+          "gloss": "தாங்க மாட்டார்கள்"
         },
         {
           "form": "தெருமந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெருமந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மனம் தளர்ந்து",
+          "gloss": "மனம் தளர்ந்து"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தேய்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "மெலிவர்",
+          "gloss": "மெலிந்து போவர்"
         },
         {
           "form": "ஒருமா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருமா",
+          "urichol": "அளவுப் பெயர்",
+          "etymology": "ஒரு சிறு அளவு / குற்றம்",
+          "gloss": "ஒரு சிறிய"
         },
         {
           "form": "சுறின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுகு / சுறு",
+          "urichol": "வினையெச்சம்/பந்தம்",
+          "etymology": "உண்டாயின்",
+          "gloss": "குற்றம் உண்டானால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மதி மற்றும் சான்றோர் ஒப்பீடு",
+      "category": "பண்பாடு",
+      "description": "நிலவின் களங்கத்தையும் சான்றோரின் மாசற்ற தன்மையையும் ஒப்பிட்டுப் பேசும் உயர்ந்த பண்பாட்டுக் குறிப்பு இது.",
+      "sourceVerse": "naladiyar_151",
+      "references": []
+    },
+    {
+      "title": "மாசு",
+      "category": "சொல்",
+      "description": "மாசு என்பது இங்கே நெறி தவறிய குற்றத்தைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_151",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.059242+00:00"
+  },
+  "yazhi_urai": "நிலவும் நல்லவர்களும் பார்க்க ஒன்று போலத் தான் இருப்பார்கள். ஆனால் நிலவு தன் மீது கரையை வைத்துக் கொள்ளும்; நல்லவர்கள் தங்கள் மீது ஒரு சின்னக் குற்றம் கூட வந்தால் தாங்காமல் மிகவும் வருந்துவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.059242+00:00"
+  },
+  "transliteration": "aṅkaṇ visumbiṉ akaṉilāp pārikkum\ntiṅkaḷum sāṉṟōrum opparmaṉ - tiṅkaḷ\nmaṟuvāṟṟum, sāṉṟōraḥ tāṟṟār terumantu\ntēyvar orumā suṟiṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.059242+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடலாகையால் வெண்பா யாப்பில் அமைந்தது. நான்கு அடிகளைக் கொண்ட இந்நேரிசை வெண்பாவில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.059242+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.059242+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:22.059242+00:00"
+  }
 }

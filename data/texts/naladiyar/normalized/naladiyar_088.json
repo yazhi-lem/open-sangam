@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பரவா, வெளிப்படா, பல்லோர்கண் தங்கா\nஉரவோர்கண் காமநோய் ஓஓ.\nகொடிதே. விரவாருள் நாணுப் படல்அஞ்சி யாதும்\nஉரையாதுஉள் ஆறி விடும்.",
-  "urai": null,
+  "urai": "அறிவுடையோரிடத்துத் தோன்றும் காமநோயானது மற்றவர்களிடம் பரவுவதும் இல்லை; வெளிப்படுவதும் இல்லை; பலரிடத்து நிலைபெறுவதும் இல்லை. அது மிகவும் கொடியது. எனினும், பகைவரிடையே இகழ்ச்சி அடைதற்கு அஞ்சி, எதையும் வெளியில் சொல்லாமல், தன் உள்ளேயே அடங்கித் தணிந்துவிடும்.",
   "english": "The passions of virtuous men are under control. The disease of lust in men mighty (in wisdom) gains not ascendancy, is not revealed, does not remain fixed on many objects. O! it is a cruel conflict; but fearing to incur shame in the midst of their foes, they say nothing about it, and it is extinguished within them.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பரவா,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரவு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "பரவுதல் என்னும் சொல்லிலிருந்து பிறந்தது",
+          "gloss": "பரவுவது இல்லாமல்"
         },
         {
           "form": "வெளிப்படா,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெளிப்படு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "வெளி + படு",
+          "gloss": "வெளிப்படாத"
         },
         {
           "form": "பல்லோர்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பலர் + கண்",
+          "gloss": "பலரிடத்து"
         },
         {
           "form": "தங்கா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தங்கு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "தங்குதல் என்பதன் எதிர்மறை",
+          "gloss": "நிலைபெறாத"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உரவோர்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரவோர்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "உரம் + ஓர் + கண்",
+          "gloss": "அறிவுடையோரிடத்து"
         },
         {
           "form": "காமநோய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காமநோய்",
+          "urichol": "பெயரெச்சம்/கூட்டுப் பெயர்",
+          "etymology": "காமம் + நோய்",
+          "gloss": "விருப்பம் அல்லது இச்சை ஆகிய நோய்"
         },
         {
           "form": "ஓஓ.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓ",
+          "urichol": "வியப்பு அல்லது இரக்கத் இடைச்சொல்",
+          "etymology": "அசைக் குறிப்புச் சொல்",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -84,38 +84,38 @@
       "words": [
         {
           "form": "கொடிதே.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடிது",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "கொடுமை என்பதன் அடிச்சொல்",
+          "gloss": "மிகவும் கொடியது"
         },
         {
           "form": "விரவாருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரவார்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "விரவுதல் அற்றார் (பகைவர்)",
+          "gloss": "பகைவரிடையே"
         },
         {
           "form": "நாணுப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாணு",
+          "urichol": "தொகுதிப் பெயர்",
+          "etymology": "நாணுதல்",
+          "gloss": "நாணம் அல்லது வெட்கம்"
         },
         {
           "form": "படல்அஞ்சி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு + அஞ்சு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "படுதல் + அஞ்சுதல்",
+          "gloss": "அடைவதற்கு அஞ்சி"
         },
         {
           "form": "யாதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "முற்றமை",
+          "etymology": "யாது என்னும் Pronoun",
+          "gloss": "எதையும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "உரையாதுஉள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை + உள்",
+          "urichol": "வினையெச்சம் + பெயர்",
+          "etymology": "உரையாது + உள்",
+          "gloss": "சொல்லாமல் உள்ளே"
         },
         {
           "form": "ஆறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆறுதல் (தணிதல்)",
+          "gloss": "தணிந்து"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "துணைவினை",
+          "etymology": "விடுதல்",
+          "gloss": "ஒழிந்துவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உரவோர்",
+      "category": "பண்பாடு",
+      "description": "மனக் கட்டுப்பாடு உடைய அறிவுடையோர்களைச் சங்க இலக்கியங்கள் 'உரவோர்' என்று போற்றுகின்றன.",
+      "sourceVerse": "naladiyar_088",
+      "references": []
+    },
+    {
+      "title": "காமநோய்",
+      "category": "சொல்",
+      "description": "பிறர்மனை நயத்தலாகிய காம இச்சையை அறிஞர்கள் நோய் என்று குறிப்பிட்டுள்ளனர்.",
+      "sourceVerse": "naladiyar_088",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:35.513575+00:00"
+  },
+  "yazhi_urai": "நல்ல அறிவுள்ளவர்களுக்கு ஏற்படும் காம ஆசை யாரிடமும் பரவாது, வெளியே தெரியாது, யாரிடமும் தங்காது. அது ரொம்பக் கொடியது என்றாலும், பகைவர் மத்தியில் அவமானப்பட்டுவிடக் கூடாது என்று பயந்து, எதையுமே சொல்லாமல் உள்ளுக்குள்ளேயே அடங்கிவிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:35.513575+00:00"
+  },
+  "transliteration": "paravā, veḷippaḍā, pallōrkaṇ taṅkā\nuraVōrkaṇ kāmanōy ōō.\nkoḍitē. viravāruḷ nāṇup paḍalañci yātum\nuraiyātuuḷ āṟi viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:35.513575+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செவ்வனே பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:35.513575+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:35.513575+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:35.513575+00:00"
+  }
 }

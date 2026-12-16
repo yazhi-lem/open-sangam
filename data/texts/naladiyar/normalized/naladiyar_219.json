@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தெளிவிலார் நட்பின் பகைநன்று சாதல்\nவிளியா அருநோயின் நன்றால் - அளிய\nஇகழ்தலின் கோறல் இனிதேமற் றில்ல\nபுகழ்தலின் வைதலே நன்று.",
-  "urai": null,
+  "urai": "அறிவுடையோர் அல்லாதவருடன் கொள்ளும் நட்பைக் காட்டிலும் பகையே சிறந்தது. தீராத கடுமையான நோயை விட இறந்துவிடுவது நல்லது. ஒருவரை இரக்கமின்றி இகழ்வதை விடக் கொல்லுதலே இனியது. தகுதியற்றவரைப் புகழுதலை விட அவரை வசைபாடுதலே நல்லது.",
   "english": "Four bad things. Better hate than friendship of the ignorant. Better death than disease which comes on yielding to no remedy. Sweeter is killing thin contempt that breaks the spirit. Better abuse than undeserved praise.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தெளிவிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெளிவு",
+          "urichol": "பெயரெச்சம் / எதிர்மறை",
+          "etymology": "தெளிவு இல் + ஆர்",
+          "gloss": "அறிவில்லாதவர்"
         },
         {
           "form": "நட்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்பு",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "நட்பு + இன்",
+          "gloss": "நட்பைக் காட்டிலும்"
         },
         {
           "form": "பகைநன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பகை + நன்று",
+          "gloss": "பகை நன்மையானது"
         },
         {
           "form": "சாதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சா",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சா + தல்",
+          "gloss": "இறத்தல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "விளியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளி",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "விளி + ஆ",
+          "gloss": "குறையாத / தீராத"
         },
         {
           "form": "அருநோயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருநோய்",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "அருமை + நோய் + இன்",
+          "gloss": "கடுமையான நோயைக் காட்டிலும்"
         },
         {
           "form": "நன்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நன்று + ஆல்",
+          "gloss": "நன்றாகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அளிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளி",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "அளி + அ",
+          "gloss": "இரக்கத்திற்குரிய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இகழ்தலின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இகழ்",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "இகழ் + தல் + இன்",
+          "gloss": "அவமதிப்பைக் காட்டிலும்"
         },
         {
           "form": "கோறல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொல் + தல் (கோறல் எனத் திரிந்தது)",
+          "gloss": "கொல்லுதல்"
         },
         {
           "form": "இனிதேமற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிது",
+          "urichol": "இடைச்சொல் கலப்பு",
+          "etymology": "இனிது + ஏ + மற்று",
+          "gloss": "இனிமையானதே"
         },
         {
           "form": "றில்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல் / அசைநிலை",
+          "etymology": "அசைநிலையாக வந்த சொல்",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "புகழ்தலின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகழ்",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "புகழ் + தல் + இன்",
+          "gloss": "புகழுவதைக் காட்டிலும்"
         },
         {
           "form": "வைதலே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "வை + தல் + ஏ",
+          "gloss": "திட்டுவதே"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நன்று",
+          "gloss": "சிறந்தது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பாராய்தல்",
+      "category": "பண்பாடு",
+      "description": "யாரோடு நட்பு கொள்ள வேண்டும், யாரைத் தவிர்க்க வேண்டும் என்பதை ஆராய்ந்து அறியும் தமிழர் நெறியை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_219",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.933115+00:00"
+  },
+  "yazhi_urai": "அறிவில்லாதவங்க கூட நட்பு வைக்கிறதை விட பகையே ரொம்ப நல்லது. தீராத நோயால் கஷ்டப்படுறதை விட சாகுறதே மேல். மத்தவங்களை அவமதிக்கிறதை விடக் கொல்றது நல்லது. தகுதி இல்லாதவங்களைப் புகழுவதை விடத் திட்டுறது நல்லது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.933115+00:00"
+  },
+  "transliteration": "teḷivilār naṭpin pakainaṉṟu cātal\nviḷiyā aru-nōyiṉ naṉṟāl - aḷiya\nikaḻtaliṉ kōṟal iṉitē-maṟ-ṟilla\npukaḻtaliṉ vaitalē naṉṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.933115+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.933115+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:37.933115+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:59.890818+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஆற்றும் துணையும் அறிவினை உள்ளடக்கி\nஊக்கம் உரையார் உணர்வுடையார் - ஊக்கம்\nஉறுப்பினால் ஆராயும் ஒண்மை யுடையார்\nகுறிப்பின்கீழ்ப் பட்ட துலகு.",
-  "urai": null,
+  "urai": "அறிவுடையவர்கள் தாம் செய்யும் செயலை நிறைவேற்றும் அளவுவரை தமது அறிவையும் எண்ணத்தையும் வெளிப்படுத்தாமல் மறைத்து வைத்துக் கொள்வார்கள். மற்றவர்களின் ஊக்கத்தை அவர்களின் உடல் உறுப்புகளின் குறிப்புகள் மூலமாக ஆராயும் திறன் கொண்டவர்களின் குறிப்புக்கேற்பவே இந்த உலகமே அடங்கி நடக்கும். செயல் நிறைவேறும் வரை திட்டங்களை ரகசியமாக வைத்திருப்பதும், எதிரியின் உடல் மொழி மூலம் அவன் திட்டத்தை அறிவதுமே சிறந்த அரசியல் தந்திரமாகும்.",
   "english": "Reserve as to your own plans, and skill in detecting those of others. Till the time for action comes men of understanding keep close within themselves their wisdom and speak not of their designs (ஊக்கம் = What they are labouring to effect). The world is subject to the nod of the brilliant (diplomatists) who search out (and know) men's designs from outward indications (lit. from) their members, i.e. from eye, gesture, tone, expression etc.).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஆற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆற்றுதல் என்னும் பகுதியிலிருந்து வந்தது",
+          "gloss": "செய்துமுடிக்கும்"
         },
         {
           "form": "துணையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "இடைச்சொல் / பெயர்ச்சொல்",
+          "etymology": "அளவு என்னும் பொருளில் வந்தது",
+          "gloss": "அளவுவரை"
         },
         {
           "form": "அறிவினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு ஏற்ற பெயர்ச்சொல்",
+          "etymology": "அறி + இன் + ஐ",
+          "gloss": "அறிவை"
         },
         {
           "form": "உள்ளடக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்ளடக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உள் + அடக்கு",
+          "gloss": "வெளிப்படுத்தாமல் அடக்கி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஊக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊக்கு என்பதன் அடி",
+          "gloss": "செயல் திட்டம் / உறுதி"
         },
         {
           "form": "உரையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "உரைத்தல் என்பதன் எதிர்மறை",
+          "gloss": "கூற மாட்டார்கள்"
         },
         {
           "form": "உணர்வுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்வு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உணர் + உடை + ஆர்",
+          "gloss": "அறிவுடையவர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஊக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மன எழுச்சி அல்லது எண்ணம்",
+          "gloss": "எண்ணத்தை / திட்டத்தை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உறுப்பினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறுப்பு",
+          "urichol": "மூன்றாம் வேற்றுமைப் பெயர்",
+          "etymology": "உடலின் உறுப்புகள்",
+          "gloss": "உடல் உறுப்புகளின் மூலம்"
         },
         {
           "form": "ஆராயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆராய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஆராய் + உம",
+          "gloss": "கண்டறியும்"
         },
         {
           "form": "ஒண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒள் + மை (அறிவு, தெளிவு)",
+          "gloss": "திறமை"
         },
         {
           "form": "யுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உடைமைப் பொருள்",
+          "gloss": "உடையவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "குறிப்பின்கீழ்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறிப்பு",
+          "urichol": "ஏழாம் வேற்றுமைத் தொகை",
+          "etymology": "குறிப்பு + கீழ்",
+          "gloss": "விருப்பத்திற்குள் / கட்டுப்பாட்டில்"
         },
         {
           "form": "பட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "படுதல்",
+          "gloss": "உட்பட்ட"
         },
         {
           "form": "துலகு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துலகு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உலகத்தைக் குறிக்கும் சொல்",
+          "gloss": "இந்த உலகம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஊக்கம்",
+      "category": "பண்பாடு",
+      "description": "இங்கு ஊக்கம் என்பது செயல் செய்யும் திட்டம் அல்லது மன உறுதி என்ற பொருளில் ஆளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_196",
+      "references": []
+    },
+    {
+      "title": "உறுப்பு ஆராய்தல்",
+      "category": "வரலாறு",
+      "description": "உடல் அசைவுகள், கண் பார்வை மற்றும் முகத்தோற்றங்களைக் கொண்டு எதிரியின் எண்ணத்தை அறிவது பண்டைய அரசியல் மற்றும் உளவியல் கலையாக இருந்தது.",
+      "sourceVerse": "naladiyar_196",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:48.070159+00:00"
+  },
+  "yazhi_urai": "விவேகமானவங்க தாம் செய்யப் போற காரியத்தை முடிக்கிற வரைக்கும் யார்கிட்டேயும் சொல்ல மாட்டாங்க. மத்தவங்களோட உடல் அசைவை வச்சு அவங்க மனசுல இருக்கிறதை கண்டுபிடிக்கிற திறமைக்காரங்களோட கட்டுப்பாட்டுலதான் இந்த உலகமே இருக்கு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:48.070159+00:00"
+  },
+  "transliteration": "āṟṟum tuṇaiyum aṟiviṉai uḷḷaṭakki\nūkkam uraiyār uṇarvuṭaiyār - ūkkam\nuṟuppiṉāl ārāyum oṇmai yuṭaiyār\nkuṟippiṉkīḻp paṭṭa tulaku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:48.070159+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் அடியில் உள்ள மோனை (ஆற்றும் - ஊக்கம்) மற்றும் இரண்டாம் சீர்களில் அமைந்துள்ள எதுகைச் சிறப்புகள் இதன் செய்யுட் கட்டமைப்பை அழகுபடுத்துகின்றன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:48.070159+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:48.070159+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:48.070159+00:00"
+  }
 }

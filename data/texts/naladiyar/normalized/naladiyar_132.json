@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இம்மை பயக்குமால் ஈயக் குறைவின்றால்\nதம்மை விளக்குமால் தாமுளராக் கேடின்றால்\nஎம்மை யுலகத்தும் யாம்காணேம் கல்விபோல்\nமம்மர் அறுக்கும் மருந்து.",
-  "urai": null,
+  "urai": "கல்வி மனிதருக்குப் பிறவிப் பயனைத் தந்து, பிறர்க்குக் கொடுத்தாலும் குறையாமல், கற்றோரின் புகழை விளக்கி, அவர் உள்ளவரை அழியாமல் நிலைத்து நிற்கும் தன்மையது. உலகத்தில் அறியாமையாகிய மயக்கத்தைப் போக்குகின்ற மருந்தாகக் கல்வியைத் தவிர வேறு எதனையும் நாம் கண்டதில்லை. கல்வி என்பது மனிதனின் அறியாமையை நீக்கி அவனுக்குச் சிறந்த வழிகாட்டும் மாமருந்தாகும்.",
   "english": "The remedy for bewilderment Since in this world it yields fruit; since given it grows not less ; since it makes men illustrious; since it perishes not as long as (its possessors) themselves exist; in any world we see not any medicine that, like learning, removes the delusions of sense.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இம்மை",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "இந்தப்பிறப்பு",
+          "gloss": "இப்பிறப்பு"
         },
         {
           "form": "பயக்குமால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பய",
+          "urichol": "வினைமுற்று + அசைநிலை",
+          "etymology": "பயனைத் தரும்",
+          "gloss": "பயனைத் தரும்"
         },
         {
           "form": "ஈயக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொடுத்தல்",
+          "gloss": "கொடுத்தால்"
         },
         {
           "form": "குறைவின்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறை",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "குறைவு + இல்",
+          "gloss": "குறையாது"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "தம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம்மை",
+          "gloss": "தம்மை"
         },
         {
           "form": "விளக்குமால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளக்கு",
+          "urichol": "வினைமுற்று + அசைநிலை",
+          "etymology": "பிரகாசமாக்கும்",
+          "gloss": "விளங்கச் செய்யும்"
         },
         {
           "form": "தாமுளராக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் உள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாம் உள்ளவரை",
+          "gloss": "தாம் உள்ளவரை"
         },
         {
           "form": "கேடின்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேடு",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "அழிவு இன்மை",
+          "gloss": "அழிவு இல்லை"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "எம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எம்மால்",
+          "gloss": "எந்த"
         },
         {
           "form": "யுலகத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகம்",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "உலகத்து + உம்",
+          "gloss": "உலகத்திலும்"
         },
         {
           "form": "யாம்காணேம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாம் காண்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "யாம் கண்டிலோம்",
+          "gloss": "நாம் காணவில்லை"
         },
         {
           "form": "கல்விபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்வி",
+          "urichol": "உமம உருபு",
+          "etymology": "கல்வி + போல்",
+          "gloss": "கல்வியைப் போல"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "மம்மர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மம்மர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மயக்கம்",
+          "gloss": "மயக்கம்/அறியாமை"
         },
         {
           "form": "அறுக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நீக்கும்",
+          "gloss": "போக்கும்"
         },
         {
           "form": "மருந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மருந்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மருந்து",
+          "gloss": "மருந்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கல்வியின் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "பண்டைய தமிழ்ச் சமூகம் கல்வியைக் கொடுத்தாலும் குறையாத அழியாச் செல்வமாகவும், அறியாமை நீக்கும் மருந்தாகவும் போற்றியது.",
+      "sourceVerse": "naladiyar_132",
+      "references": []
+    },
+    {
+      "title": "மம்மர்",
+      "category": "சொல்",
+      "description": "மம்மர் என்பது அறியாமை அல்லது மயக்கம் என்னும் பொருளைத் தரும் சங்க இலக்கியச் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_132",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:46.533658+00:00"
+  },
+  "yazhi_urai": "கல்வி என்பது இந்த உலகத்துல நமக்கு நல்ல பலன்களைத் தரும்; மத்தவங்களுக்குக் கொடுத்தாலும் குறையாது. அது நம்ம பெருமையைக் கூட்டுறதோட, நம்ம உயிருள்ளவரை அழியாம இருக்கும். இந்த உலகத்துல மனுஷங்களோட அறியாமையை நீக்குற ஒரே மருந்து கல்விதான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:46.533658+00:00"
+  },
+  "transliteration": "immai payakkumāl īyak kuṟaivinṟāl\ntammai viḷakkumāl tāmuḷarāk kēdinṟāl\nemmai yulakattum yām kāṇēm கல்வி(kalvipōl)\nmammar aṟukkum maruntu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:46.533658+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பாகும். இதில் அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:46.533658+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:46.533658+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:46.533658+00:00"
+  }
 }

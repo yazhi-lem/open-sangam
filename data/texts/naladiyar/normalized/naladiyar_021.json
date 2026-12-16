@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மலைமிசைத் தோன்றும் மதியம்போல் யானைத்\nதலைமிசைக் கொண்ட குடையர் - நிலமிசைத்\nதுஞ்சினார் என்றெடுத்துத் தூற்றப்பட் டாரல்லால்\nஎஞ்சினார் இவ்வுலகத் தில்.",
-  "urai": null,
+  "urai": "மலை மீது தோன்றும் நிலவைப் போல, யானையின் மீது வைக்கப்பட்டுள்ள வெண்குடைக் கவிழ்க்கப்பட்ட நிழலில் வாழ்ந்த அரசர்களும் கூட, இந்த உலகத்தில் இறந்துவிட்டார்கள் என்று சொல்லி அலறப்பட்டு (அழப்பட்டு) நின்றார்களே தவிர, இவ்வுலகில் சாவாமல் நிலைத்திருந்தவர்கள் யாருமே இல்லை. பெரிய செல்வர்களானாலும் மரணம் நிச்சயம் என்பதை இப்ப பாடல் விளக்குகிறது.",
   "english": "Mighty kings die. Even kings that rode on elephants beneath the state umbrella's shade, like the moon appearing over some bill, have had their names proclaimed on earth as dead ;— not any in this world have escaped.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மலைமிசைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலை + மிசை",
+          "urichol": "இடைச்சொல் / ஏழாம் வேற்றுமை உருபு",
+          "etymology": "மலை மீது",
+          "gloss": "மலை மீது"
         },
         {
           "form": "தோன்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தோன்றுதல் செயல்",
+          "gloss": "தோன்றும்"
         },
         {
           "form": "மதியம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதி + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "நிலவைப் போன்றது",
+          "gloss": "நிலவைப் போல"
         },
         {
           "form": "யானைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யானை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "யானை விலங்கு",
+          "gloss": "யானையின்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தலைமிசைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை + மிசை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தலை மேல்",
+          "gloss": "உச்சி மீது"
         },
         {
           "form": "கொண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கொண்ட செயல்",
+          "gloss": "ஏந்திய"
         },
         {
           "form": "குடையர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குடையை உடையவர்",
+          "gloss": "வெண்குடை உடைய அரசர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நிலமிசைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலம் + மிசை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பூமி மீது",
+          "gloss": "பூமி மீது"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "துஞ்சினார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துஞ்சு",
+          "urichol": "வினைமுற்று",
+          "etymology": "உறங்குதல் / இறத்தல்",
+          "gloss": "இறந்தார்கள்"
         },
         {
           "form": "என்றெடுத்துத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + எடுத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சொல்லி எடுத்து",
+          "gloss": "என்று கூறி"
         },
         {
           "form": "தூற்றப்பட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பரப்பப்படுதல் / அழப்படுதல்",
+          "gloss": "அழுது பேசப்பட்ட"
         },
         {
           "form": "டாரல்லால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அலால்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அல்லாமல்",
+          "gloss": "அவர் அல்லாமல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "எஞ்சினார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஞ்சு",
+          "urichol": "வினைமுற்று",
+          "etymology": "மீதியிருத்தல்",
+          "gloss": "மிஞ்சியவர்கள் (சாவாமல் இருந்தவர்கள்)"
         },
         {
           "form": "இவ்வுலகத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இவ்வுலகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இந்த உலகம்",
+          "gloss": "இந்த உலகத்தில்"
         },
         {
           "form": "தில்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தில்",
+          "urichol": "இசைநிறை / அசைச்சொல்",
+          "etymology": "இடம் குறிக்கும் அசை",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வெண்குடை",
+      "category": "பண்பாடு",
+      "description": "அரசர்களின் உயர் அதிகாரத்தினதும் வெற்றியினதும் அடையாளமாக வெண்குடை போற்றப்பட்டது. யானையின் மேல் செல்வது அரசப் பெருமையைக் குறிக்கும்.",
+      "sourceVerse": "naladiyar_021",
+      "references": []
+    },
+    {
+      "title": "துஞ்சினார்",
+      "category": "சொல்",
+      "description": "சங்க இலக்கியத்தில் 'துஞ்சுதல்' என்பது உறங்குதலைக் குறிப்பினும், மரணமடைவதைக் குறிக்கும் சொல்லாகவும் பரவலாகப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_021",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:28.467208+00:00"
+  },
+  "yazhi_urai": "மலைமேல உதிக்குற நிலா மாதிரி, யானை மேல ஏறி கொடை பிடிச்சுகிட்டு திரிஞ்ச பெரிய அரசர்களும் கூட செத்துட்டாங்கன்னு சொல்லி அழப்பட்டாங்களே தவிர, இந்த உலகத்துல சாவாம மிச்சம் இருந்தவங்க யாருமே இல்லை. யாக்கையும் செல்வமும் நிலைநிற்காது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:28.467208+00:00"
+  },
+  "transliteration": "malaimicait tōṇṟum matiyampōl yāṉait\nthalaimicaik koṇṭa kuṭaiyar - nilamicait\ntuñciṉār eṇṟeṭuttut tūṟṟappat ṭārallāl\neñciṉār ivvulatat thil.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:28.467208+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் இரண்டு அடிகளிலும் அடுத்த இரண்டு அடிகளிலும் மோனை மற்றும் எதுகை நயங்கள் செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:28.467208+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:28.467208+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:28.467208+00:00"
+  }
 }

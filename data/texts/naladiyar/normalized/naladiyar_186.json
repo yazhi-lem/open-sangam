@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெருவரை நாட பெரியோர்கட் டீமை\nகருநரைமேற் சூடேபோல் தோன்றும் - கருநரையைக்\nகொன்றன்ன இன்னா செயினும் சிறியார்மேல்\nஒன்றானும் தோன்றாக் கெடும்.",
-  "urai": null,
+  "urai": "பெரிய மலைகளை உடைய நாடனே, சான்றோரிடம் செய்யும் சிறிய தீங்கானது கரிய காளையின் மீது இடப்பட்ட சூட்டைப் போல மிகத் தெளிவாகத் தோன்றும். ஆனால், சிறிய தன்மையுடையவர் கரிய காளையைக் கொல்வது போன்ற கொடிய தீங்குகளைச் செய்தாலும், அவற்றின் மீது எந்தத் தீங்கும் தெரியாமல் மறைந்துவிடும்.",
   "english": "Faults are conspicuous in great persons. Lord of the lofty hills! Any evil in men of moral greatness shows like a brand on a mighty bull; but although mean men do painful deeds, like the slaughter of that same mighty bull, none of these attracts attention.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெருவரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை + வரை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பெரிய மலை",
+          "gloss": "பெரிய மலை"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி, பெயர்ச்சொல்",
+          "etymology": "நாட்டை உடையவனே",
+          "gloss": "நாட்டை உடையவனே"
         },
         {
           "form": "பெரியோர்கட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரியோர்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பெரியோரிடத்து",
+          "gloss": "சான்றோரிடம்"
         },
         {
           "form": "டீமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீமையான செயல்",
+          "gloss": "தீமை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கருநரைமேற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருநரை + மேல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கரிய மாட்டின் மேல்",
+          "gloss": "கரிய காளையின் மேல்"
         },
         {
           "form": "சூடேபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சூடு + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "சூடு இடுவதைப் போல",
+          "gloss": "சூட்டைப் போல"
         },
         {
           "form": "தோன்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "வினைமுற்று",
+          "etymology": "வெளிப்படும்",
+          "gloss": "தெரியும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கருநரையைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருநரை",
+          "urichol": "இரண்டாம் வேற்றுமை",
+          "etymology": "கரிய காளையை",
+          "gloss": "கரிய காளையை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கொன்றன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கொன்றதைப் போன்ற",
+          "gloss": "கொன்றாற் போன்ற"
         },
         {
           "form": "இன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்னா",
+          "urichol": "உரிச்சொல்",
+          "etymology": "துன்பம் தரும்",
+          "gloss": "கொடிய தீங்குகளை"
         },
         {
           "form": "செயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "செய்தாலும்",
+          "gloss": "செய்தாலும்"
         },
         {
           "form": "சிறியார்மேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறியார் + மேல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குணம் குறைந்தவர் மீது",
+          "gloss": "சிறியவர் மீது"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "ஒன்றானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "சிறிதும் கூட",
+          "gloss": "சிறிதும் கூட"
         },
         {
           "form": "தோன்றாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "தோன்றாமல்",
+          "gloss": "தெரியாமல்"
         },
         {
           "form": "கெடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "மறைந்து போகும்",
+          "gloss": "மறைந்துவிடும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கருநரைச் சூடு",
+      "category": "பண்பாடு",
+      "description": "கரிய நிறமுடைய காளையின் (நரை என்பது இங்கு விலங்கைக் குறிக்கும்) மீது அடையாளத்திற்காகச் சூடு போடும் வழக்கம் பண்டைக் காலத்தில் இருந்ததை இது காட்டுகிறது.",
+      "sourceVerse": "naladiyar_186",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:39.221729+00:00"
+  },
+  "yazhi_urai": "பெரிய மலைநாடனே, நல்லவர்களின் சின்னத் தப்பு கூட மாட்டுமேல போடுற சூடு மாதிரி உடனே தெரிஞ்சிடும். ஆனா கெட்டவங்க எவ்வளவோ பெரிய தப்பு செஞ்சாலும் அது யாருக்கும் தெரியாம மறைஞ்சு போயிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:39.221729+00:00"
+  },
+  "transliteration": "peruvarai naada periyorkat tiimai\nkarunaraimer suudepol tonrum - karunaraiyait\nkonranna inna seyinum siriyar-mel\nonranum tonrak kedum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:39.221729+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நான்கு அடி வெண்பாவில் மோனை, எதுகை மற்றும் இயைபு நயங்கள் சீர்மை குறையாமல் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:39.221729+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:39.221729+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:39.221729+00:00"
+  }
 }

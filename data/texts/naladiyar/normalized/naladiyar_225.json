@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இன்னா செயினும் விடற்பால ரல்லாரைப்\nபொன்னாகப் போற்றிக் கொளல்வேண்டும் - பொன்னொடு\nநல்லிற் சிதைத்ததீ நாடோ றும் நாடித்தம்\nஇல்லத்தில் ஆக்குத லால்.",
-  "urai": null,
+  "urai": "நமக்குத் தீமை செய்தாலும், நாம் கைவிடக்கூடாத தகுதியுடைய நல்லவர்களைப் பொன்னைப் போலப் போற்றிப் பாதுகாக்க வேண்டும். எவ்வாறு எனில், பொன்னோடு சேர்த்து வீட்டையும் எரித்து அழித்த நெருப்பை, அது தீமை செய்தபோதிலும், நாள்தோறும் தேடிச் சென்று நம் வீடுகளில் நாம் மீண்டும் மூட்டிப் பயன்படுத்துகிறோம் அல்லவா? அதுபோலவே நட்பைப் பேண வேண்டும்.",
   "english": "Forsake not friends though they wrong you. Though those, from whom you may not part, do grievous things, O maid who art as Lakshmi! you must still cherish your chosen friends—fire destroys men's wealth and happy homes, yet is it sought there and kindled every day.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்",
+          "urichol": "இடைய The / பெயரெச்சம்",
+          "etymology": "இன்மை -> இன்னா",
+          "gloss": "தீமை / துன்பம்"
         },
         {
           "form": "செயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய் + இன் + உம்",
+          "gloss": "செய்தாலும்"
         },
         {
           "form": "விடற்பால",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "விடு + தல் + பால் + அ",
+          "gloss": "நீக்கத்தக்க"
         },
         {
           "form": "ரல்லாரைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "எதிர்மறை வினையாலணையும் பெயர்",
+          "etymology": "அல் + ஆர் + ஐ + ப்",
+          "gloss": "அல்லாதவரை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பொன்னாகப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொன் + ஆக + ப்",
+          "gloss": "பொன் போல"
         },
         {
           "form": "போற்றிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "போற்று + இக்",
+          "gloss": "பாதுகாத்து"
         },
         {
           "form": "கொளல்வேண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "விதிப்பானை / வினைமுற்று",
+          "etymology": "கொள் + அல் + வேண்டும்",
+          "gloss": "பெற்றுக்கொள்ள வேண்டும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பொன்னொடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொன் + ஒடு",
+          "gloss": "பொன்னோடு"
         }
       ]
     },
@@ -98,38 +98,38 @@
       "words": [
         {
           "form": "நல்லிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல் + இல் + த்",
+          "gloss": "வீட்டில்"
         },
         {
           "form": "சிதைத்ததீ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிதை / தீ",
+          "urichol": "பெயரெச்சம் / பெயர்",
+          "etymology": "சிதை + த + தீ",
+          "gloss": "அழித்த நெருப்பு"
         },
         {
           "form": "நாடோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாள் + தோறும்",
+          "gloss": "நாள்தோறும்"
         },
         {
           "form": "றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "றும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தோறும் என்பதன் பகுதி",
+          "gloss": "தோறும்"
         },
         {
           "form": "நாடித்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நாடு + இ + தம்",
+          "gloss": "தேடித் தம்முடைய"
         }
       ]
     },
@@ -139,30 +139,83 @@
       "words": [
         {
           "form": "இல்லத்தில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல் + அம் + தில்",
+          "gloss": "வீட்டில்"
         },
         {
           "form": "ஆக்குத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆக்கு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஆக்கு + தல்",
+          "gloss": "உண்டாக்குதல்"
         },
         {
           "form": "லால்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தால் + ஆல்",
+          "gloss": "காரணத்தால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நெருப்பு உவமை",
+      "category": "பண்பாடு",
+      "description": "வீட்டைச் சிதைத்த நெருப்பைக் கூட நாம் தினமும் தேடிச் சென்று பயன்படுத்துவது போல, தீமை செய்த நண்பரையும் கைவிடாமல் போற்ற வேண்டும் என்ற உவமைப் பண்பாடு இதில் வெளிப்படுகிறது.",
+      "sourceVerse": "naladiyar_225",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:53.884184+00:00"
+  },
+  "yazhi_urai": "நம்ம நண்பர்கள் நமக்கு ஏதாவது தப்பு செஞ்சாவுடனே அவங்களை கைவிட்டுடக் கூடாது. நம்ம வீட்டை எரிச்ச நெருப்பு நமக்குக் கெடுதல் செஞ்சாலும், அதை மறுபடியும் தினமும் நம்ம வீட்டுல பற்ற வச்சுப் பயன்படுத்துறோம்ல? அதுபோலத்தான் அவங்களையும் பொன்ன மாதிரி போற்றிப் பாதுகாக்கனும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:53.884184+00:00"
+  },
+  "transliteration": "innā ceyiṉum viṭṟpāla rallāraip\npoṉṉākap pōṟṟik koḷalvēṇṭum - poṉṉoṭu\nnalṟiṟ citaittatī nāṭō ṟum nāṭittam\nillattil ākkuṟa lāl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:53.884184+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:53.884184+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:53.884184+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:53.884184+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "காவா தொருவன்தன் வாய்திறந்து சொல்லும்சொல்\nஓவாதே தன்னைச் சுடுதலால் - ஓவாதே\nஆய்ந்தமைந்த கேள்வி அறிவுடையார் எஞ்ஞான்றும்\nகாய்ந்தமைந்த சொல்லார் கறுத்து.",
-  "urai": null,
+  "urai": "ஒருவன் தன் வாயைக் காத்துக்கொள்ளாமல் சினந்து சொல்லும் சொற்கள், அவனது வாழ்க்கையில் எப்பொழுதும் அவனையே சுட்டுத் துன்புறுத்தும். அதனால், நல்ல நூல்களை ஆராய்ந்து கற்ற அறிவுடையவர்கள், எக்காலத்திலும் கோபம்கொண்டு கடினமான சொற்களைப் பேச மாட்டார்கள். கோபப்பட்டாலும் அவர்கள் அமைதியைக் கைவிடாமல் தகுதியான சொற்களையே கூறுவர்.",
   "english": "Rashness in speech hurts one's self. If a man open his mouth and speak unguarded words, his words will ceaselessly burn his soul. The wise who ceaselessly hear, and ponder well and calmly, even in their wrath, will never give utterance to words of fire.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "காவா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கா",
+          "urichol": "செய்யுமெச்சம் / வினையெச்சம்",
+          "etymology": "காத்தல் என்பதன் திரிபு",
+          "gloss": "காத்துக்கொள்ளாமல்"
         },
         {
           "form": "தொருவன்தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "து + ஒருவன் + தன்",
+          "urichol": "பெயரிடைச்சொல் / புணர்ச்சி",
+          "etymology": "து (சாரியை) + ஒருவன் + தன்",
+          "gloss": "ஒருவன் தன்"
         },
         {
           "form": "வாய்திறந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாய் + திற",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வாயைத் திறந்து என்னும் பொருளில் வந்தது",
+          "gloss": "வாயைத் திறந்து"
         },
         {
           "form": "சொல்லும்சொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயரெச்சம் + பெயர்",
+          "etymology": "சொல்லுகின்ற சொல்",
+          "gloss": "சொல்லும் சொல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஓவாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓவு",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "ஓவுதல் (நீங்குதல்) அற்றது",
+          "gloss": "நீங்காமல் / எப்பொழுதும்"
         },
         {
           "form": "தன்னைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "தற்பெயர்",
+          "etymology": "தன் என்னும் சொல்லின் இரண்டாம் வேற்றுமை உருபு ஏற்ற வடிவம்",
+          "gloss": "தன்னை"
         },
         {
           "form": "சுடுதலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சுடுதல் என்னும் தொழிலைக் குறிப்பது",
+          "gloss": "சுடுவதால் / துன்புறுத்துவதால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஓவாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓவு",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "ஓவுதல் அற்றது",
+          "gloss": "எப்பொழுதும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஆய்ந்தமைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆய் + அமை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நன்றாக ஆராய்ந்து பொருந்திய",
+          "gloss": "ஆராய்ந்து தெளிந்த"
         },
         {
           "form": "கேள்வி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கேட்டல் மூலமாகப் பெற்ற கல்வி அறிவு",
+          "gloss": "நூல் அறிவு / கல்வி"
         },
         {
           "form": "அறிவுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவை உடையவர்கள்",
+          "gloss": "அறிவுடைய பெரியோர்"
         },
         {
           "form": "எஞ்ஞான்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஞ்ஞான்று",
+          "urichol": "காலஇடைச்சொல்",
+          "etymology": "எப்பொழுதும் என்னும் பொருள் தரும் சொல்",
+          "gloss": "எக்காலத்திலும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "காய்ந்தமைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காய் + அமை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சினந்து (காய்ந்து) அமைந்த",
+          "gloss": "கோபமுற்றபோதிலும்"
         },
         {
           "form": "சொல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சொல்ல மாட்டார்கள்",
+          "gloss": "சொல்ல மாட்டார்"
         },
         {
           "form": "கறுத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சினந்து / கோபம் கொண்டு",
+          "gloss": "சினம்கொண்டு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கேள்வி",
+      "category": "பண்பாடு",
+      "description": "பண்டைய காலத்தில் கல்வி என்பது குருவின் வாயிலாகக் கேட்டுப் கற்கும் முறையைக் குறிப்பதால், கல்வி அறிவுடையோரை 'கேள்வி அறிவுடையார்' என அழைத்தனர்.",
+      "sourceVerse": "naladiyar_063",
+      "references": []
+    },
+    {
+      "title": "சினம் இன்மை",
+      "category": "பண்பாடு",
+      "description": "சினம் ஒருவனை அழிக்கும் தீய குணம் என்பதால், நாலடியார் போன்ற அறநூல்கள் சினத்தைக் கட்டுப்படுத்துவதையே மிகச்சிறந்த அறமாக வலியுறுத்துகின்றன.",
+      "sourceVerse": "naladiyar_063",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.332949+00:00"
+  },
+  "yazhi_urai": "மனம் போன போக்கில் வாயைத் திறந்து பேசும் வார்த்தைகள் நம்மை நாமே சுட்டுக் கொள்வது போலத் துன்பத்தைத் தரும். அதனால், நல்ல அறிவுடையவர்கள் எவ்வளவு கோபம் வந்தாலும் அடுத்தவர்களைப் புண்படுத்தும் வகையில் கடுமையாகப் பேச மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.332949+00:00"
+  },
+  "transliteration": "kāvā toruvanthan vāytirantu sollumsol\nōvātē tannaic cuṭutalāl - ōvātē\nāyntamainta kēḷvi aṟivuṭaiyār eññāṇṟum\nkāyntamainta sollār kaṟuttu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.332949+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் சொல்லுக்கும் இரண்டாம் சீரின் தொடக்கத்திற்கும் மோனை வந்துள்ளது. அடிகள்தோறும் இரண்டாம் எழுத்து ஒன்றிவரும் வகையில் எதுகை அமைந்து அழகூட்டுகிறது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.332949+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.332949+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:53.332949+00:00"
+  }
 }

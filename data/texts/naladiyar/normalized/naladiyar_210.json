@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "விருப்பிலார் இல்லத்து வேறிருந் துண்ணும்\nவெருக்குக்கண் வெங்கருனை வேம்பாம் - விருப்புடைத்\nதன்போல்வா ரில்லுள் தயங்குநீர்த் தண்புற்கை\nஎன்போ டியைந்த அமிழ்து.",
-  "urai": null,
+  "urai": "நம்மிடம் அன்பு இல்லாதவர்களின் இல்லத்தில் ஒதுங்கி இருந்து உண்ணும், பூனையின் கண் போன்ற நிறமுடைய சுவையான கறி உணவானது வேப்பம்போல கசக்கும். ஆனால், நம்மிடம் அன்பு கொண்ட சமமான உறவினர்களின் இல்லத்தில் உண்ணும், தெளிந்த நீரைப் போன்ற குளிர்ந்த கூழானது எலும்போடு பொருந்தும் அமிழ்தைப் போன்றதாகும். பகைவரிடம் உண்ணும் விருந்தைக் காட்டிலும் அன்பானவரிடம் உண்ணும் எளிய கூழே சிறந்தது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Better fast with friends than feast with foes. The savoury fried curry, (in colour) like a cat's eye, which one eats seated a part in the house of those who are without affection, will be bitter as margosa; but cold gruel (weak and insipid), like clear water, in the house of affectionate equals, is ambrosia that cleaves to the bones.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "விருப்பிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விருப்பு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "விருப்பு + இல் + ஆர்",
+          "gloss": "அன்பு இல்லாதவர்கள்"
         },
         {
           "form": "இல்லத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்லம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இல்லத்து",
+          "gloss": "வீட்டில்"
         },
         {
           "form": "வேறிருந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேறு + இருந்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வேறுபட்டிருந்து என்னும் பொருளில் வந்தது",
+          "gloss": "தனித்திருந்து"
         },
         {
           "form": "துண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ + உண் + உம்கெடுதல் / சந்தி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உண்ணும் / சாப்பிடும்",
+          "gloss": "உண்ணும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வெருக்குக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெருக்கு",
+          "urichol": "ஆவிகைப் பொருள் / உவமை",
+          "etymology": "வெருக்கு + கண்",
+          "gloss": "பூனையின் கண்"
         },
         {
           "form": "வெங்கருனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருனை",
+          "urichol": "பெயரடை",
+          "etymology": "வெம்மை + கருனை",
+          "gloss": "சுவையான கறி"
         },
         {
           "form": "வேம்பாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேம்பு",
+          "urichol": "பயனிலை",
+          "etymology": "வேம்பு + ஆம்",
+          "gloss": "வேப்பம்போல் கசக்கும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விருப்புடைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விருப்பு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "விருப்பு + உடைத்து",
+          "gloss": "அன்பு உடைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தன்போல்வா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் + போல் + வார்",
+          "urichol": "பெயரெச்சத் தொடர் / பலர்பால் வினைமுற்றுப் பெயர்",
+          "etymology": "தம்மைப் போன்ற அன்புடையவர்கள்",
+          "gloss": "தம்மைப் போன்றவர்கள்"
         },
         {
           "form": "ரில்லுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடப்பெயர்",
+          "etymology": "இல் + உள்",
+          "gloss": "வீட்டினுள்ளே"
         },
         {
           "form": "தயங்குநீர்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தயங்கு + நீர்",
+          "urichol": "பண்புத்தொகை / பெயரெச்சம்",
+          "etymology": "தயங்கும் (அசைந்தாடும் அல்லது தெளிந்த) நீர்",
+          "gloss": "தெளிந்த நீரைக் போன்ற"
         },
         {
           "form": "தண்புற்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புற்கை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "தண் + புற்கை",
+          "gloss": "குளிர்ந்த கூழ்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "என்போ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எலும்பு",
+          "urichol": "பெயர்",
+          "etymology": "என்பு + ஒடு",
+          "gloss": "எலும்போடு"
         },
         {
           "form": "டியைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இயைந்த",
+          "gloss": "பொருந்திய"
         },
         {
           "form": "அமிழ்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அமிழ்து",
+          "urichol": "பெயர்",
+          "etymology": "அமிழ்து",
+          "gloss": "அமிர்தம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சுற்றந்தழால்",
+      "category": "பண்பாடு",
+      "description": "உறவினர்களோடும் அன்பானவர்களோடும் இணைந்து வாழ்வதையும், அவர்கள் தரும் எளிய உணவையும் ஏற்பது உயர்ந்த பண்பாடாக சங்க இலக்கியங்கள் கூறுகின்றன.",
+      "sourceVerse": "naladiyar_210",
+      "references": []
+    },
+    {
+      "title": "புற்கை",
+      "category": "சொல்",
+      "description": "புற்கை என்பது கஞ்சி அல்லது கூழ் போன்ற எளிய நீரார உணவைக் குறிக்கும் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_210",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:23.304041+00:00"
+  },
+  "yazhi_urai": "நம்ம மேல அன்பு இல்லாதவங்க வீட்ல போய் சாப்பிடுற நல்ல உணவுகூட வேப்பிலை மாதிரி கசப்பாத்தான் இருக்கும். ஆனா, நம்ம மேல அன்பு வச்சவங்க வீட்ல கொடுக்குற தண்ணி போல இருக்கிற சாதாரணக் கூவுகூட அமிர்தம் மாதிரி ரொம்ப நல்லா இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:23.304041+00:00"
+  },
+  "transliteration": "virippilār illattu vēṟirun tuṇṇum\nverukukkaṇ veṅkaruṉai vēmpām - virippuṭait\ntaṉpōlvā rilluḷ tayaṅkunīrt taṇpuṟkai\neṇpō ḑiyainta amiḻdu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:23.304041+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை நயமும், இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை நயமும் கொண்டு அழகாகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:23.304041+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:23.304041+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215410Z-dce0d4",
+    "generatedAt": "2026-12-07T21:54:12.993932+00:00"
+  }
 }

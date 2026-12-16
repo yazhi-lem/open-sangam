@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வேம்பின் இலையுள் கனியினும் வாழைதன்\nதீஞ்சுவை யாதும் திரியாதாம் ஆங்கே\nஇனந்தீ தெனினும் இயல்புடையார் கேண்மை\nமனந்தீதாம் பக்கம் அரிது.",
-  "urai": null,
+  "urai": "வேப்ப மரத்தின் இலைகளுக்கு இடையே வாழைக்கனி பழுத்தாலும், அவ்வாழைப்பழத்தின் இனிய சுவை சிறிதும் மாறுபடாது. அதுபோல, இனம் தீயது என்று சொல்லப்பட்டாலும், நல்ல இயல்புடையோரின் நட்பு ஒருவரின் மனத்திற்குத் தீமை தருவது எக்காலத்திலும் அரிதாகும். இயல்பான நற்குணங்கள் கொண்டவர்கள் தீய சூழலில் வாழ்ந்தாலும் தங்கள் தன்மையை மாற்றிக் கொள்ள மாட்டார்கள் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Good men not affected by corrupt influences. Though ripened amid margosa leaves the fruit of the plantain loses no atom of its sweet flavour. Even so the friendship of men of noble mood, although their race be evil, can hardly work ill to the mind.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வேம்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேம்பு",
+          "urichol": "பெயர்ச்சொல் (ஆறாம் வேற்றுமை உருபு)",
+          "etymology": "வேம்பு மரத்தைக் குறிக்கும் சொல்",
+          "gloss": "வேப்ப மரத்தின்"
         },
         {
           "form": "இலையுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இலை",
+          "urichol": "பெயர்ச்சொல் (ஏழாம் வேற்றுமை உருபு)",
+          "etymology": "இலை என்பதன் உள்ளே",
+          "gloss": "இலைகளுக்கு இடையே"
         },
         {
           "form": "கனியினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கனி",
+          "urichol": "வினைச்சொல் (உம்மை)",
+          "etymology": "கனிதல் என்பதிலிருந்து வந்தது",
+          "gloss": "பழுத்த போதிலும்"
         },
         {
           "form": "வாழைதன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழை மரத்தைக் குறிப்பது",
+          "gloss": "வாழைப்பழத்தின்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "தீஞ்சுவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீஞ்சுவை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "தீமை + சுவை என்பது மாறி இனிய சுவை",
+          "gloss": "இனிய சுவை"
         },
         {
           "form": "யாதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "அடுக்குத் தொடர் / குறிப்பு",
+          "etymology": "எதுவும் என்னும் பொருளில்",
+          "gloss": "சிறிதும்"
         },
         {
           "form": "திரியாதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரி",
+          "urichol": "வினைச்சொல்",
+          "etymology": "மாறுபடுதல்",
+          "gloss": "மாறுபடாது"
         },
         {
           "form": "ஆங்கே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அங்கு என்பதன் நீட்சி",
+          "gloss": "அதைப்போல"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "இனந்தீ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூட்டம் அல்லது சூழல்",
+          "gloss": "தீய இனம்"
         },
         {
           "form": "தெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனும",
+          "urichol": "வினைச்சொல் (உம்மை)",
+          "etymology": "என்று கூறினாலும்",
+          "gloss": "என்று கூறினாலும்"
         },
         {
           "form": "இயல்புடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்பு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நல்இயல்பு உடையவர்",
+          "gloss": "நல்ல இயல்புடையவர்கள்"
         },
         {
           "form": "கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நட்பு",
+          "gloss": "நட்பு"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "மனந்தீதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனத்திற்குத் தீமை",
+          "gloss": "மனத்திற்குத் தீமை தரும்"
         },
         {
           "form": "பக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இடம் அல்லது பால்",
+          "gloss": "காரணம் / தன்மை"
         },
         {
           "form": "அரிது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிது",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "கடினம் / இயலாது",
+          "gloss": "அரிதானது (இயலாது)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வேம்பும் வாழையும்",
+      "category": "பண்பாடு",
+      "description": "இயற்கைக் கூறுகளான கசப்பான வேம்பையும், இனிய வாழையையும் உவமையாகப் பயன்படுத்தி நல்லோரின் இயற்கையான குணத்தை விளக்கும் முறை சங்க இலக்கிய மரபாகும்.",
+      "sourceVerse": "naladiyar_244",
+      "references": []
+    },
+    {
+      "title": "கேண்மை",
+      "category": "சொல்",
+      "description": "கேண்மை என்ற சொல் நட்பு அல்லது உறவு முறையைக் குறிக்கும் சங்க இலக்கியச் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_244",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.752997+00:00"
+  },
+  "yazhi_urai": "வேப்பிலைக்கு நடுவுல வாழைப்பழம் பழுத்தாலும், அதோட இனிப்பு சுவை மாறவே மாறாது. அதுமாதிரி நல்ல குணமுள்ளவங்களோட நட்பு, சுற்றியுள்ளவங்க கெட்டவங்களா இருந்தாலும் நம்ம மனசுக்கு எப்போதுமே தீமை தராது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.752997+00:00"
+  },
+  "transliteration": "vēmpin ilaiyuḷ kaniyiṉum vāḻaitan\ntiñcuvai yātum tiriyātām āṅkē\niṉantī teṉiṉum iyalpuṭaiyār kēṇmai\nmaṉantītām pakkam aritu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.752997+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒன்றி வருவது மோனை (எ.கா: வேம்பின் - வாழைதன்), இரண்டாம் எழுத்துக்கள் ஒன்றி வருவது எதுகை (எ.கா: வேம்பின் - இனந்தீ) ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.752997+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.752997+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:25.752997+00:00"
+  }
 }

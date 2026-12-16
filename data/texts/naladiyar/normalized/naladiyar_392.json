@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தம்மமர் காதலர் தார்சூழ் அணியகலம்\nவிம்ம முயங்கும் துணையில்லார்க் - கிம்மெனப்\nபெய்ய எழிலி முழங்கும் திசையெல்லாம்\nநெய்தல் அறைந்தன்ன நீர்த்து.",
-  "urai": null,
+  "urai": "தம்மை விரும்பிய காதலரது மாலை அணிந்த அகன்ற மார்பினைப் பொருந்தத் தழுவிக்கொள்ளும் துணை இல்லாத பெண்களுக்கு, கார்கால மேகங்கள் 'கிம்' என்று ஒலித்தவாறே மழை பெய்வது, திசைகள் எங்கும் நெய்தல் பறை அறைந்ததைப் போன்ற தன்மையுடையது. காதலரைப் பிரிந்திருக்கும் பெண்களுக்கு, இடி முழக்கத்துடன் பெய்யும் மழைத்துளிகள் துன்பத்தைத் தந்து வருத்தும் பறை ஓசையைப் போல ஒலிக்கின்றன. பிரிவாற்றாமையால் வாடும் தலைவியின் காமத்துயரைக் கார்காலம் எவ்வாறு தீவிரப்படுத்துகிறது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The Lonely one ‘To those who were wont to strain in close embrace their own beloved whose broad breast was girt with garlands, when the rains patter down, it is as though one beat the funeral drum through all the regions where the muttering of the thunder is heard from out the clouds; since they are deprived of their loved one's society.'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தம்மமர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + அமர்",
+          "urichol": "புணர்ச்சி",
+          "etymology": "தம்மை விரும்பிய",
+          "gloss": "தம்மை விரும்பிய"
         },
         {
           "form": "காதலர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்புடையவர்",
+          "gloss": "காதலர்"
         },
         {
           "form": "தார்சூழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார் + சூழ்",
+          "urichol": "வினையெச்சம்/பெயரடை",
+          "etymology": "மாலை சூழப்பட்ட",
+          "gloss": "மாலை சூடிய"
         },
         {
           "form": "அணியகலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அணி + அகலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அழகிய மார்பு",
+          "gloss": "அழகிய மார்பு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "விம்ம",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விம்மு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நிறைய, பொருந்த",
+          "gloss": "பொருந்த"
         },
         {
           "form": "முயங்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முயங்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தழுவும்",
+          "gloss": "தழுவுகின்ற"
         },
         {
           "form": "துணையில்லார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை + இல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துணை இல்லாதவர்க்கு",
+          "gloss": "துணை இல்லாத பெண்களுக்கு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கிம்மெனப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிம்",
+          "urichol": "ஒலிக்குறிப்பு",
+          "etymology": "ஒலிக்குறிப்புச் சொல்",
+          "gloss": "கிம் என்று ஒலிக்குமாறு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெய்ய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மழை பொழிதல்",
+          "gloss": "பெய்ய"
         },
         {
           "form": "எழிலி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழிலி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேகம்",
+          "gloss": "மேகம்"
         },
         {
           "form": "முழங்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முழங்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஒலிக்கும்",
+          "gloss": "முழங்குகின்ற"
         },
         {
           "form": "திசையெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திசை + எல்லாம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எல்லாத் திசைகளிலும்",
+          "gloss": "திசைகள் எங்கும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நெய்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய்தல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒரு வகை பறை / நிலம்",
+          "gloss": "நெய்தல் பறை"
         },
         {
           "form": "அறைந்தன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறை + அனைய",
+          "urichol": "உவம உருபு",
+          "etymology": "அடித்தாற் போன்ற",
+          "gloss": "அடித்ததைப் போன்ற"
         },
         {
           "form": "நீர்த்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீர்மை",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "தன்மையது",
+          "gloss": "தன்மையுடையது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நெய்தல் பறை",
+      "category": "பண்பாடு",
+      "description": "துன்பச் செய்தியையோ அல்லது போர்க்காலச் செய்தியையோ அறிவிக்க முழக்கப்படும் ஒரு வகையான பறை நெய்தல் பறை எனப்படும்.",
+      "sourceVerse": "naladiyar_392",
+      "references": []
+    },
+    {
+      "title": "கார் காலம்",
+      "category": "பண்பாடு",
+      "description": "காதலரைப் பிரிந்த தலைவிகளுக்குத் துன்பத்தைத் தரும் பருவகாலமாக கார் காலம் (மழைக்காலம்) சங்க இலக்கியங்களிலும் அற இலக்கியங்களிலும் குறிப்பிடப்படுகிறது.",
+      "sourceVerse": "naladiyar_392",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:13.716477+00:00"
+  },
+  "yazhi_urai": "காதலரை அருகில் வைத்துத் தழுவ முடியாத பெண்களுக்கு, மழை பெய்து இடி இடிக்கும் ஓசை துயரத்தைத் தரும் பறை போலக் கேட்கும். மேகங்கள் முழங்கி மழை பெய்யும்போது, பிரிந்திருக்கும் காதலியைத் துன்பம் வாட்டும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:13.716477+00:00"
+  },
+  "transliteration": "thammamar kaadhalar thaarsuzh aniyakalam\nvimma muyangkum thunaiyillaark - kimmenap\npeyya ezhili muzhangum thisaiyellam\nneydhal ahraintranna neerthu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:13.716477+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை (தம்மமர் - விம்ம; பெய்ய - நெய்தல்), இரண்டாம் எழுத்து ஒன்றி வருவது எதுகை (தம்மமர் - எழிலி / தார்சூழ் - பெய்ய - ஐயப்பாடு இருக்கலாம், மூலத்தின் அடிப்படி வெண்பா விதிப்படி அமைந்துள்ளது).",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:13.716477+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:13.716477+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:13.716477+00:00"
+  }
 }

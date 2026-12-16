@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "செய்கை யழிந்து சிதல்மண்டிற் றாயினும்\nபெய்யா ஒருசிறை பேரில் உடைத்தாகும்\nஎவ்வ முழந்தக் கடைத்துங் குடிப்பிறந்தார்\nசெய்வர் செயற்பா லவை.",
-  "urai": null,
+  "urai": "வீட்டின் கட்டமைப்பு அழிந்து, கரையான் புற்று மூடினாலும், பெரிய மாளிகையானது மழையைத் தாங்கும் ஒரு பகுதியையாவது உடையதாக விளங்கும். அதுபோல, துன்பம் மிகக் கடுமையாக வருத்தினாலும், உயர்ந்த குடிப்பிறந்தவர்கள் தமக்குரிய கடமைகளைச் செய்யத் தவற மாட்டார்கள். குடிப்பிறந்தார் எப்பொழுதும் செய்யத்தக்க நற்செயல்களை மட்டுமே செய்வர்.",
   "english": "High-born men do their duty always. Though its frame-work has perished, and thronging white ants infest it, in a spacious mansion some room will still afford shelter from the rain. Thus, although want annoys them, the nobly born even yet will do what should be done.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "செய்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பெயரெச்சம் / தொழில் பெயர்",
+          "etymology": "செய் பகுதி தொழிற்பெய விகுதி பெற்றது",
+          "gloss": "செயல் அல்லது அமைப்பு"
         },
         {
           "form": "யழிந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அழி என்னும் வேர்ச்சொல்",
+          "gloss": "அழிந்து"
         },
         {
           "form": "சிதல்மண்டிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிதல் மண்டு",
+          "urichol": "பெயரெச்சம் / வினையெச்சம்",
+          "etymology": "சிதல் (கரையான்) + மண்டி (செறிந்து)",
+          "gloss": "கரையான் மொய்த்து"
         },
         {
           "form": "றாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும் என்னும் சொல் சந்தி பெற்று வந்தது",
+          "gloss": "ஆனாலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பெய்யா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெய்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "பெய்யாத என்னும் சொல்லின் ஈறு கெட்டது",
+          "gloss": "மழை பெய்யாத (பகுதி)"
         },
         {
           "form": "ஒருசிறை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருசிறை",
+          "urichol": "பெயரடை / இடப்பொருள்",
+          "etymology": "ஒரு + சிறை (இடம், பக்கம்)",
+          "gloss": "ஒரு பகுதி"
         },
         {
           "form": "பேரில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிய இல்",
+          "urichol": "பெயர்ப்பகுதி",
+          "etymology": "பெரிய + இல் (வீடு, மாளிகை)",
+          "gloss": "பெரிய வீட்டில்"
         },
         {
           "form": "உடைத்தாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடைமை",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "உடைத்து + ஆகும்",
+          "gloss": "உடையதாக இருக்கும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "எவ்வ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எவ்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எவ்வம் என்ற சொல்லின் ஈறு தொகுத்தல் விகாரம் பெற்றது",
+          "gloss": "துன்பம்"
         },
         {
           "form": "முழந்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முழங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முழங்க என்னும் சொல்லின் திரிபு",
+          "gloss": "வருத்திக் கொண்டிருந்தாலும்"
         },
         {
           "form": "கடைத்துங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கடைத்து + உம்",
+          "gloss": "காலத்திலும்"
         },
         {
           "form": "குடிப்பிறந்தார்",
-          "root": null,
+          "root": "குடிப்பிறப்பு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "குடி + பிறந்தார்",
+          "gloss": "உயர்ந்த குடிப்பிறந்தவர்கள்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "செய்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செய் பகுதி எதிர்கால வினைமுற்று விகுதி பெற்றது",
+          "gloss": "செய்வார்கள்"
         },
         {
           "form": "செயற்பா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செயற்பாடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "செய் + தல் + பாடு",
+          "gloss": "செய்யத்தக்கன"
         },
         {
           "form": "லவை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவை",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அவை என்னும் சுட்டுப்பெயர்",
+          "gloss": "அவற்றை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடிப்பிறந்தவர்கள் வறுமை நிலையிலும், எத்தகைய துன்பத்திலும் தங்கள் நற்பண்புகளையும் கடமைகளையும் கைவிட மாட்டார்கள் என்ற தமிழரின் விழுமியம் இதில் விளக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_147",
+      "references": []
+    },
+    {
+      "title": "சிதல் மண்டுதல்",
+      "category": "சொல்",
+      "description": "சிதல் என்றால் கரையான் என்று பொருள். கரையான் மொய்த்து அழிப்பதைக் குறிக்கும் உவமைப் பகுதியாகும்.",
+      "sourceVerse": "naladiyar_147",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541320+00:00"
+  },
+  "yazhi_urai": "பழைய வீடு இடிஞ்சு, கரையான் அரிச்சாலும், பெரிய வீட்டுல மழையில இருந்து தப்பிக்க ஒரு இடமாவது மிஞ்சியிருக்கும். அதுபோலவே, எவ்வளவோ கஷ்டங்கள் வந்தாலும், நல்ல குடும்பத்துல பிறந்தவங்க அவங்களுக்கு வேண்டிய நல்ல காரியங்களை விடாம செய்வாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541320+00:00"
+  },
+  "transliteration": "seykai yaḻintu cital maṇṭirṟāyiṉum\nceyyā oruciṟai pēril uṭaittākum\nevva muḻantakaṭattuṅ kuṭipiṟantār\nseyvar ceyaṟpā lavai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541320+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்ததால் வெண்பா யாப்பில் (நாலடி வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும், முதல் எழுத்து ஒன்றிவரும் மோனையும் பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541320+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541320+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:17.541320+00:00"
+  }
 }

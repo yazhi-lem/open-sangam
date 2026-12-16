@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உடாஅதும் உண்ணாதும் தம்உடம்பு செற்றும்\nகெடாஅத நல்லறமும் செய்யார் - கொடாஅது\nவைத்தீட்டி னார்இழப்பர், வான்தோய் மலைநாட\nஉய்த்தீட்டும் தேனீக் கா஢.",
-  "urai": null,
+  "urai": "வானம் தவழும் மலைநாடனே, தாமும் உடுத்தாமலும் உண்ணாமலும் தம் உடலை வருத்திக் கொடிய துன்பத்திற்கு உள்ளாக்கி, அழியாத நல்லறங்களையும் செய்யாமல், யாருக்கும் எதையும் கொடுக்காமல் செல்வத்தைச் சேர்த்து வைப்பவர்கள் அதனை இழந்து விடுவர். இது தேனீக்கள் தாம் வருந்திச் சேர்த்து வைக்கும் தேனை இழப்பதைப் போன்றது ஆகும். பொருள் சேர்த்துப் பயனடையாமல் பிறருக்குக் கொடுக்காமல் சேமிப்பவர், இறுதியில் அதனை இழப்பார்கள் என்பதைத் தேனீக்களின் வாழ்க்கை நமக்கு உணர்த்துகிறது.",
   "english": "The miser like the honey-bee. Those who stint in clothes and food, and mortify their bodies, yet do not deeds of deathless virtue, and bestow nothing, hoarding shall suffer loss:— Lord of the cloud-capped hills !--this the hoarding honey-bee attests.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உடாஅதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடு",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "உடு + ஆது + உம்",
+          "gloss": "உடுத்தாமலும்"
         },
         {
           "form": "உண்ணாதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உண் + தாது + உம்",
+          "gloss": "உண்ணாமலும்"
         },
         {
           "form": "தம்உடம்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம் + உடம்பு",
+          "gloss": "தமது உடலை"
         },
         {
           "form": "செற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செற்று + உம்",
+          "gloss": "வருத்தியும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கெடாஅத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடாது",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கெடா + அத",
+          "gloss": "அழியாத"
         },
         {
           "form": "நல்லறமும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்லறம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல் + அறம் + உம்",
+          "gloss": "நல்ல அறங்களையும்"
         },
         {
           "form": "செய்யார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செய் + ஆர்",
+          "gloss": "செய்ய மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கொடாஅது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொடு + ஆது",
+          "gloss": "பிறர்க்குக் கொடுக்காமல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வைத்தீட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை ஈட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வைத்து + ஈட்டி",
+          "gloss": "சேர்த்து வைத்து"
         },
         {
           "form": "னார்இழப்பர்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழ",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஈட்டினார் + இழப்பர்",
+          "gloss": "சேர்த்தவர் இழந்துவிடுவர்"
         },
         {
           "form": "வான்தோய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான் தோய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வான் + தோய்",
+          "gloss": "வானைத் தொடும்"
         },
         {
           "form": "மலைநாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலைநாடு",
+          "urichol": "விளி",
+          "etymology": "மலைநாடு + அ",
+          "gloss": "மலைநாட்டின் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உய்த்தீட்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய் ஈட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உய்த்து + ஈட்டும்",
+          "gloss": "வருந்திச் சேர்க்கும்"
         },
         {
           "form": "தேனீக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேனீ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தேன் + ஈ",
+          "gloss": "தேனீக்கள்"
         },
         {
           "form": "கா஢.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தேனீ உவமை",
+      "category": "பண்பாடு",
+      "description": "தேனீக்கள் தமக்காகச் சேர்க்கும் தேனைப் பிறர் பறித்துக் கொள்வது போல, உழைத்துச் சேர்க்கும் பொருளைப் பிறருக்குக் கொடுக்காமல் தாங்களே வைத்திருப்பவர்கள் இறுதியில் அதனை இழப்பர் என்ற வாழ்வியல் உண்மை உவமை மூலம் விளக்கப்பட்டுகிறது.",
+      "sourceVerse": "naladiyar_010",
+      "references": []
+    },
+    {
+      "title": "செல்வம் நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "உண்ணாமலும் உடுத்தாமலும் செல்வத்தைச் சேமித்து வைப்பதில் பயனில்லை; அறவழியில் செலவிடாத செல்வம் நிலைக்காது என்ற நாலடியாரின் அடிப்படைக் கருத்து வெளிப்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_010",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.431745+00:00"
+  },
+  "yazhi_urai": "மலைநாட்டுத் தலைவா! தின்னாம, உடுக்காம, உடம்பை வருத்திக்கிட்டு, யாருக்கும் எதையும் கொடுக்காம, அறம் செய்யாம பணத்தைச் சேர்த்து வைக்கிறவங்க அதை இழந்துடுவாங்க. இது எப்படிப்பட்டதைன்னா, தேனீ கஷ்டப்பட்டுச் சேர்க்கிற தேனை மத்தவங்க எடுத்துக்கிற மாதிரிதான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.431745+00:00"
+  },
+  "transliteration": "uṭāatuM uṇṇātum tam uṭampu ceṟṟum\nkeṭāata nallaramoM ceyyār - koṭāatu\nvaittīṭi ṇār iḻappar, vāntōy malenāṭa\nuyttīṭṭum tēnīk kāḻ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.431745+00:00"
+  },
+  "poetics": "இந்நாடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் இரண்டு அடிகளும் இறுதி இரண்டு அடிகளும் இயைந்து வந்துள்ளன. சீர்கள் மற்றும் மோனை, எதுகை விதிகளுக்கு ஏற்ப வெண்பாவின் இலக்கணத்துடன் இயைந்து வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.431745+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.431745+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.431745+00:00"
+  }
 }

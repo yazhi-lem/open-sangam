@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கோதை யருவிக் குளர்வரை நன்னாட\nபேதையொடு யாதும் உரையற்க - பேதை\nஉரைக்கிற் சிதைந்துரைக்கும் ஒல்லும் வகையான்\nவழக்கிக் கழிதலே நன்று.",
-  "urai": null,
+  "urai": "குளிர்ந்த மலைகளில் அருவிகள் மாலை போல விழும் வளமான நாட்டின் தலைவனே! அறிவற்ற மூடர்களுடன் எந்தச் செயலையும் பேச வேண்டாம். அவர்களுடன் பேசினால் அவர்கள் உன் சொற்களைத் திரித்துச் சிதைத்துச் சொல்வார்கள். எனவே, இயன்ற வரை அவர்களுடன் பேசுவதைத் தவிர்த்து, அங்கிருந்து விலகிச் செல்வதே மிகச் சிறந்த செயலாகும்.",
   "english": "Don't argue with the foolish. Lord of the pleasant land, where down the cool mountains the streams fall as garlands!— With a fool hold no converse. If you speak with him, in replying he will pervert your words. To slip away from him as best you can is well.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கோதை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாலை போன்ற வடிவம்",
+          "gloss": "மாலை"
         },
         {
           "form": "யருவிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மலை உச்சியிலிருந்து நீர் வீழும் அமைப்பு",
+          "gloss": "அருவியை உடைய"
         },
         {
           "form": "குளர்வரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குளிர்வரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குளிர்ந்த + வரை (மலை)",
+          "gloss": "குளிர்ந்த மலை"
         },
         {
           "form": "நன்னாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி, பெயர்ச்சொல்",
+          "etymology": "நல்ல + நாடு",
+          "gloss": "நல்ல நாட்டை உடையவனே"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பேதையொடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவுடையோர் அல்லாதார்",
+          "gloss": "அறிவற்றவனுடன்"
         },
         {
           "form": "யாதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "புணர்ச்சி, பெயர்ச்சொல்",
+          "etymology": "எதுவும் என்னும் பொருள்",
+          "gloss": "எதையும்"
         },
         {
           "form": "உரையற்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினைச்சொல் (வியங்கோள் எதிர்மறை)",
+          "etymology": "பேசாதே",
+          "gloss": "பேச வேண்டாம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பேதை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவற்றவன்",
+          "gloss": "அறிவற்றவன்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உரைக்கிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினைச்சொல் (இடைநிலை)",
+          "etymology": "பேசினால்",
+          "gloss": "பேசினால்"
         },
         {
           "form": "சிதைந்துரைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிதைவு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "சிதைத்து + உரைக்கும்",
+          "gloss": "மாற்றிச் சொல்வான்"
         },
         {
           "form": "ஒல்லும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இயலும்",
+          "gloss": "இயன்ற"
         },
         {
           "form": "வகையான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முறை",
+          "gloss": "வழியில்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "வழக்கிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வழக்கு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "நீக்கி / விலகி",
+          "gloss": "விலகி"
         },
         {
           "form": "கழிதலே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சென்றுவிடுதல்",
+          "gloss": "சென்றுவிடுதலே"
         },
         {
           "form": "நன்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நல்லது",
+          "gloss": "நல்லது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொறையுடைமை",
+      "category": "பண்பாடு",
+      "description": "அறிவிலிகளிடம் வாதம் செய்வதைத் தவிர்த்து, அமைதியாக விலகிச் செல்வது பெரியோர்களின் பண்பாகக் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_071",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:59.857738+00:00"
+  },
+  "yazhi_urai": "அருவி கொட்டும் குளிர் மலைநாட்டின் தலைவனே, முட்டாள்களிடம் எதையும் பேசாதே. பேசினால் அவர்கள் சொற்களை மாற்றிப் பேசுவார்கள்; எனவே, அவர்களிடம் இருந்து எப்படியாவது தப்பித்து ஓடிவிடுவதுதான் நல்லது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:59.857738+00:00"
+  },
+  "transliteration": "gōtai yaruvik kuḷarvarai nannāṭa\npēthaiyoṭu yāthum uraiyarka - pēthai\nuraikkiṟ sithainthuraikkum ollum vakaiyān\nvaḷakkik kaḻithalē nanṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:59.857738+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:59.857738+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:59.857738+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:59.857738+00:00"
+  }
 }

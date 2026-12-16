@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வற்றிமற் றாற்றப் பசிப்பினும் பண்பிலார்க்கு\nஅற்றம் அறிய உரையற்க - அற்றம்\nமறைக்கும் துணையார்க் குரைப்பவே தம்மைத்\nதுறக்கும் துணிவிலா தார்.",
-  "urai": null,
+  "urai": "உடம்பு வற்றி மிகவும் பசி எடுத்தாலும், பண்பு இல்லாதவர்களிடம் சென்று நமது வறுமையைச் சொல்லக் கூடாது. நம் வறுமையை மறைத்து உதவும் தன்மை உடையவர்களிடமே, உலக இன்பங்களைத் துறக்கும் துணிவு இல்லாதவர்கள் தங்கள் குறைகளைக் கூறுவர். பசித் துயரம் பெரிதாக இருந்தாலும் தகுதியற்றவர்களிடம் யாசகம் கேட்டல் கூடாது.",
   "english": "Bear want Though sore wasted with hunger, let not men tell out their destitution to ungracious churls. Those indeed who lack resolution to deny themselves may tell their wants to those who are able and willing to save them from destitution.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வற்றிமற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வற்று",
+          "urichol": "வினையெச்சம் + அசை",
+          "etymology": "வற்றுதல் என்பதன் திரிபு",
+          "gloss": "உடம்பு வற்றி"
         },
         {
           "form": "றாற்றப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "உரிச்சொல் தொடர்",
+          "etymology": "மிகுதியாக என்னும் பொருள் தರುವುದು",
+          "gloss": "மிகவும்"
         },
         {
           "form": "பசிப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பசி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பசி என்ற சொல்லிலிருந்து பிறந்தது",
+          "gloss": "பசி எடுத்தாலும்"
         },
         {
           "form": "பண்பிலார்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்பு",
+          "urichol": "பெயரெச்ச விகுதி",
+          "etymology": "பண்பு இல்லாதவர்",
+          "gloss": "பண்பு இல்லாதவர்க்கு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வறுமை அல்லது குறை",
+          "gloss": "வறுமை"
         },
         {
           "form": "அறிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அறிதல்",
+          "gloss": "அறியும்படி"
         },
         {
           "form": "உரையற்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வியங்கோள் வினைமுற்று",
+          "etymology": "சொல்லுதல்",
+          "gloss": "சொல்ல வேண்டாம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மறைக்கத்தக்க குறை",
+          "gloss": "குறையை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மறைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மறைத்தல்",
+          "gloss": "மறைத்து உதவும்"
         },
         {
           "form": "துணையார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உதவி செய்பவர்",
+          "gloss": "துணையாய் இருப்பவர்க்கு"
         },
         {
           "form": "குரைப்பவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினைமுற்று + அசை",
+          "etymology": "கூறுதல்",
+          "gloss": "கூறுவர்"
         },
         {
           "form": "தம்மைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "பதவு",
+          "etymology": "தன்னை",
+          "gloss": "தம்மை"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "துறக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துற",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "துறத்தல்",
+          "gloss": "துறக்கும்"
         },
         {
           "form": "துணிவிலா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணிவு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "துணிவு இல்லாத",
+          "gloss": "துணிவு இல்லாத"
         },
         {
           "form": "தார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார்",
+          "urichol": "விகுதி",
+          "etymology": "அவர் என்னும் விகுதி",
+          "gloss": "மனிதர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பண்பிலார்",
+      "category": "பண்பாடு",
+      "description": "பிறர் துயர் கண்டு இரங்கும் பண்பு இல்லாத கீழ்மக்களிடம் வறுமையைக் கூறக்கூடாது என்பது சங்க கால நெறி.",
+      "sourceVerse": "naladiyar_078",
+      "references": []
+    },
+    {
+      "title": "துறக்கும் துணிவு",
+      "category": "பண்பாடு",
+      "description": "உலகப் பற்றுகளைத் துறக்கும் வலிமை இல்லாத சாதாரண மனிதர்களின் இயல்பை இப்பாடல் பேசுகிறது.",
+      "sourceVerse": "naladiyar_078",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:27.389356+00:00"
+  },
+  "yazhi_urai": "பசியால் உடல் மெலிந்தாலும், நல்ல குணமில்லாதவர்களிடம் போய் உங்களது கஷ்டத்தைச் சொல்லாதீர்கள். கஷ்டத்தைப் போக்கி மறைத்துதவும் நல்லவர்களிடம் மட்டுமே, பற்றுகளை விட முடியாத சாதாரண மனிதர்கள் தங்கள் குறைகளைச் சொல்வார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:27.389356+00:00"
+  },
+  "transliteration": "vaṟṟiṟṟ maṟṟāṟṟap pasippiṉum paṇpilārkku\naṟṟam aṟiya uraiyaṟka - aṟṟam\nmaṟaikkum tuṇaiyārk kuraippavē tammait\ntuṟakkum tuṇivilā tār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:27.389356+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் அடியின் இரண்டாம் சீருக்கும் இரண்டாம் அடியின் இரண்டாம் சீருக்கும் எதுகை ஒத்து வந்துள்ளது. அடிதோறும் மோனை நயங்கள் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:27.389356+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:27.389356+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:27.389356+00:00"
+  }
 }

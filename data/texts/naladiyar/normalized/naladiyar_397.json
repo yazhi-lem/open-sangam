@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஓலைக் கணக்கர் ஒலியடங்கு புன்செக்கர்\nமாலைப் பொழுதில் மணந்தார் பிரிவுள்ளி\nமாலை பரிந்திட் டழுதாள் வனமுலைமேல்\nகோலஞ்செய் சாந்தந் திமிர்ந்து.",
-  "urai": null,
+  "urai": "ஓலைகளில் எழுதும் கணக்கர்களின் ஓசை அடங்கிய சிறிய செவ்வானம் தோன்றும் மாலைப் பொழுதில், தன்னை மணந்து பிரிந்த தலைவனின் பிரிவை நினைத்து வருந்தினாள். அவள் தன் மாலையைப் பறித்து எறிந்துவிட்டு, அழகிய தனது மார்பின் மீது பூசியிருந்த சந்தனத்தைத் தேய்த்து அழித்துக்கொண்டு அழுதாள். இது தலைவனின் பிரிவைத் தாங்க முடியாத தலைவியின் துயரத்தைக் குறிக்கிறது.",
   "english": "Grief of the deserted wife When those who con the palm leaf scrolls had ceased, in eve's din twilight hour, she thought of her absent spouse! and weeping plucked the flowers from out her wreath, and brushed the odorous sandal from her lovely breast!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஓலைக்",
-          "root": null,
+          "root": "ஓலை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பனை ஓலை",
+          "gloss": "பனை ஓலையிலான"
         },
         {
           "form": "கணக்கர்",
-          "root": null,
+          "root": "கணக்கு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கணக்கு எழுதுபவர்",
+          "gloss": "கணக்கு எழுதுவோர்"
         },
         {
           "form": "ஒலியடங்கு",
-          "root": null,
+          "root": "ஒலி அடங்கு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒலி ஒடுங்குதல்",
+          "gloss": "ஓசை அடங்கிய"
         },
         {
           "form": "புன்செக்கர்",
-          "root": null,
+          "root": "புன்செக்கர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "புமை+செக்கர்",
+          "gloss": "சிறிய செவ்வானம்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "மாலைப்",
-          "root": null,
+          "root": "மாலை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மாலை நேரம்",
+          "gloss": "மாலைக்காலத்து"
         },
         {
           "form": "பொழுதில்",
-          "root": null,
+          "root": "பொழுது",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காலம்",
+          "gloss": "வேளையில்"
         },
         {
           "form": "மணந்தார்",
-          "root": null,
+          "root": "மணம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "திருமணம் செய்தவர்",
+          "gloss": "நம்மை மணந்து கொண்டவரின்"
         },
         {
           "form": "பிரிவுள்ளி",
-          "root": null,
+          "root": "பிரிவு உள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பிரிவை நினைத்து",
+          "gloss": "பிரிவை நினைத்து"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "மாலை",
-          "root": null,
+          "root": "மாலை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பூமாலை",
+          "gloss": "பூமாலையைப்"
         },
         {
           "form": "பரிந்திட்",
-          "root": null,
+          "root": "பரி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பறித்தல்",
+          "gloss": "பறித்து எறிந்து"
         },
         {
           "form": "டழுதாள்",
-          "root": null,
+          "root": "அழுது",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அழுதல்",
+          "gloss": "அழுது புலம்பினாள்"
         },
         {
           "form": "வனமுலைமேல்",
-          "root": null,
+          "root": "வனம்+முலை+மேல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அழகிய மார்பின் மீது",
+          "gloss": "அழகிய மார்பின் மீது"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கோலஞ்செய்",
-          "root": null,
+          "root": "கோலம் செய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அழகு செய்த",
+          "gloss": "அழகு செய்த"
         },
         {
           "form": "சாந்தந்",
-          "root": null,
+          "root": "சாந்து",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சந்தனம்",
+          "gloss": "சந்தனக் கலவையை"
         },
         {
           "form": "திமிர்ந்து.",
-          "root": null,
+          "root": "திமிர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "தேய்த்தல்",
+          "gloss": "தேய்த்து அழித்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஓலைக் கணக்கர்",
+      "category": "பண்பாடு",
+      "description": "பண்டைக் காலத்தில் ஓலைச்சுவடிகளில் கணக்கு எழுதும் பள்ளிக்கூட ஆசிரியர்கள் அல்லது கணக்கர்களைக் குறிக்கும் மரபு.",
+      "sourceVerse": "naladiyar_397",
+      "references": []
+    },
+    {
+      "title": "சாந்தம் திமிர்ந்து",
+      "category": "பண்பாடு",
+      "description": "பிரிவால் துயருறும் தலைவி தன் அழகைக் கைவிட்டு, சந்தனத்தை அழித்துத் துன்ப வெளிப்பாட்டைச் செய்யும் சங்க கால வழக்கம்.",
+      "sourceVerse": "naladiyar_397",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.100021+00:00"
+  },
+  "yazhi_urai": "பள்ளிக்கூடத்து ஓலை எழுதும் கணக்கர்களின் சத்தம் ஒடுங்கிய மாலை வேளையில், தன்னை விட்டுப் பிரிந்த கணவனை நினைத்து தலைவி அழுது புலம்பினாள். அணிந்திருந்த மாலையைக் கிழித்தெறிந்துவிட்டு, தன் மார்பில் பூசியிருந்த சந்தனக் கலவையையும் அழித்துக்கொண்டு மிகவும் வருந்தினாள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.100021+00:00"
+  },
+  "transliteration": "ōlaik kaṇakkar oliyaḍaṅku puṉsekkar\nmālaip poḻutil maṇantār pirivuḷḷi\nmālai parintiṭ ṭaluḻāḷ vaṉamulaimēl\nkōlañcey sāntan timirntu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.100021+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் கொண்டு சீர்படத் தொடுக்கப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.100021+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.100021+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.100021+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உறற்பால நீக்கல் உறுவர்க்கும் ஆகா,\nபெறற்பா லனையவும் அன்னவாம் மாரி\nவறப்பின் தருவாரும் இல்லை, அதனைச்\nசிறப்பின் தணிப்பாரும் இல்.",
-  "urai": null,
+  "urai": "ஒருவருக்கு வர வேண்டிய தீவினைகளை எவராலும் தடுத்து நீக்க முடியாது; அதேபோல் சேர வேண்டிய நல்வினைகளும் தாமே வந்து சேரும். மழைக் காலத்தில் மழை பெய்யாமல் வறண்டு போனால் அதனைத் தருபவரும் இல்லை; மாறாக அது மிகுதியாகப் பெய்யும் போது அதன் சிறப்பைக் குறைத்துத் தணிப்பவரும் இல்லை.",
   "english": "What must be, must be. Not even saints can drive away predestined ills; and all the fated gain must needs accrue. In time of drought who can bestow the rain ? Or who can check its rich abundance when it falls?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உறற்பால",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு",
+          "urichol": "பெயரெச்சம் / வினையாலணையும் பெயர்",
+          "etymology": "உறு + al + பால்",
+          "gloss": "அடையத்தக்க இயல்பினை உடையவை"
         },
         {
           "form": "நீக்கல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீக்கு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "நீக்கு + al",
+          "gloss": "தவிர்த்தல்"
         },
         {
           "form": "உறுவர்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறுவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உறுவர் + கும்",
+          "gloss": "பெரியோர்க்கும் / வல்லவர்க்கும்"
         },
         {
           "form": "ஆகா,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "ஆ + ɡā",
+          "gloss": "முடியாது"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பெறற்பா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பெறு + al + pāl",
+          "gloss": "அடையத் தகுந்த"
         },
         {
           "form": "லனையவும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனைய",
+          "urichol": "உவம உருபு",
+          "etymology": "anaiya + vum",
+          "gloss": "அத்தகையவையும்"
         },
         {
           "form": "அன்னவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்ன",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "anna + vām",
+          "gloss": "அத்தகைய தன்மையவாகும்"
         },
         {
           "form": "மாரி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாரி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "māri",
+          "gloss": "மழை"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வறப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வறப்பு",
+          "urichol": "தொழிற்பெயர் / இன் உருபு",
+          "etymology": "vaṟappu + in",
+          "gloss": "வறட்சி காலத்தில்"
         },
         {
           "form": "தருவாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தரு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "taru + vār + um",
+          "gloss": "தருபவரும்"
         },
         {
           "form": "இல்லை,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இறப்பு எதிர்மறை",
+          "etymology": "illai",
+          "gloss": "இல்லை"
         },
         {
           "form": "அதனைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அது",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "ataṉai + c",
+          "gloss": "அதை"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "சிறப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ciṟappu + in",
+          "gloss": "பெருக்கத்தை / மிகுதியை"
         },
         {
           "form": "தணிப்பாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தணி",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "taṇi + p + ār + um",
+          "gloss": "குறைப்பவரும்"
         },
         {
           "form": "இல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இறப்பு எதிர்மறை",
+          "etymology": "il",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பழவினை",
+      "category": "பண்பாடு",
+      "description": "முற்பிறப்பில் செய்த வினைக்கேற்ப இப் பிறப்பில் இal மற்றும் நன்மைகள் வந்தடையும் என்ற இந்தியத் தத்துவக் கோட்பாட்டை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_104",
+      "references": []
+    },
+    {
+      "title": "மழை உவமை",
+      "category": "பண்பாடு",
+      "description": "இயற்கையின் சீற்றத்தையோ அருளையோ மனிதனால் மாற்ற முடியாது என்பதற்கு மழையின் வறட்சியும் பெருக்கமும் உவமையாகக் கூறப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_104",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:02.183891+00:00"
+  },
+  "yazhi_urai": "நமக்கு வர வேண்டியது எதைச் செய்தாலும் வந்துதான் சேரும், வராதது வராது. மழை வறண்டால் பெய்விக்க முடியாது, அதிகமாகப் பெய்தால் தடுக்கவும் முடியாது; எல்லாமே விதியின் படியே நடக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:02.183891+00:00"
+  },
+  "transliteration": "uṟṟarpāla nīkkal uṟuvarkkum Ākā,\npeṟaṟpā lanaiyavum annavām māri\nvaṟappin taruvārum illai, ataṉaic\nciṟappin taṇippārum il.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:02.183891+00:00"
+  },
+  "poetics": "இந்நாடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:02.183891+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:02.183891+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:02.183891+00:00"
+  }
 }

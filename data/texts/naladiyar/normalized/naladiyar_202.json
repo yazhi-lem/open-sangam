@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அழன்மண்டு போழ்தின் அடைந்தவர்கட் கெல்லாம்\nநிழல்மரம்போல் நேரொப்பத் தாங்கிப் - பழுமரம்போல்\nபல்லார் பயன்துய்ப்பத் தான்வருந்தி வாழ்வதே\nநல்லாண் மகற்குக் கடன்.",
-  "urai": null,
+  "urai": "கொடும் வெயில் சுட்டெரிக்கும் காலத்தில் தன்னைச் சார்ந்து வருபவர்களுக்கு நிழல் தரும் மரத்தைப் போல, தன்னிடம் அடைக்கலம் அடைந்தவர்களை வேறுபாடு பாராமல் தாங்க வேண்டும். பழுத்த மரம் பலருக்குத் தன் பயனை வழங்குவது போல, தான் வருந்தினாலும் பலரும் பயன்பெறும் வகையில் வாழ்வதே சிறந்த ஆணின் கடமையாகும்.",
   "english": "Good friends like trees that afford both shade and fruit. To yield ready protection alike to all, as a tree affords shade to those that seek its shelter when the heat grows fierce; and to live toiling so that many may enjoy the gain, resembling thus a fruit producing tree, is the duty of the manly man.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அழன்மண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழல்+மண்டு",
+          "urichol": "வினையெச்சத் தொடர்",
+          "etymology": "அழல் (வெப்பம்/நெருப்பு) மண்டுதல் (நிறைதல்/பரவுதல்)",
+          "gloss": "வெப்பம் மிகுந்த"
         },
         {
           "form": "போழ்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பொழுது என்பதன் திரிபு",
+          "gloss": "காலத்தில்"
         },
         {
           "form": "அடைந்தவர்கட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடைபவர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அடைதல் + விகாரம்",
+          "gloss": "சார்ந்தவர்க்கு"
         },
         {
           "form": "கெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கும் + எல்லாம்",
+          "gloss": "அனைவருக்கும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நிழல்மரம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிழல்மரம்",
+          "urichol": "உவம உருபு",
+          "etymology": "நிழலையுடைய மரம் போன்றது",
+          "gloss": "நிழல் தரும் மரத்தைப் போல"
         },
         {
           "form": "நேரொப்பத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நேர்",
+          "urichol": "இடைச்சொல் / உவம உருபு",
+          "etymology": "நேர் + ஒப்ப",
+          "gloss": "வேறுபாடு இன்றி அனைவருக்கும் சமமாக"
         },
         {
           "form": "தாங்கிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாங்குதல்",
+          "gloss": "பாதுகாத்து"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பழுமரம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழுமரம்",
+          "urichol": "உவம உருபு",
+          "etymology": "பழம் + மரம் + போல்",
+          "gloss": "பழங்கள் நிறைந்த மரத்தைப் போல"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பல்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல",
+          "urichol": "பலர் பால் வினைமுற்று",
+          "etymology": "பலர் + ஆர்",
+          "gloss": "பலர்"
         },
         {
           "form": "பயன்துய்ப்பத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயன்",
+          "urichol": "பெயரெச்ச விகுதி பெற்றது",
+          "etymology": "பயன் + துய்ப்ப",
+          "gloss": "பலரும் (தமது) பயனை நுகரும்படி"
         },
         {
           "form": "தான்வருந்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்+வருந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தான் கஷ்டப்பட்டு",
+          "gloss": "தான் துன்புற்று"
         },
         {
           "form": "வாழ்வதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "வாழ்தல் + ஏ (அசை)",
+          "gloss": "வாழ்வதே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நல்லாண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்ல ஆண்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "நன்மை + ஆண்",
+          "gloss": "சிறந்த ஆண்மகனுக்கு"
         },
         {
           "form": "மகற்குக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மகன்",
+          "urichol": "நான்காம் வேற்றுமை உருபு",
+          "etymology": "மகன் + கு",
+          "gloss": "மகனுக்கு"
         },
         {
           "form": "கடன்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடமை",
+          "gloss": "கடமையாகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மரங்களின் உவமை",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் மரங்கள் பிறருக்கு நிழலும் கனியும் தந்து உதவும் தன்மையின் குறியீடாகப் போற்றப்படுகின்றன.",
+      "sourceVerse": "naladiyar_202",
+      "references": []
+    },
+    {
+      "title": "நல்லாண்மகன் கடன்",
+      "category": "பண்பாடு",
+      "description": "சுற்றத்தாரையும் அடைந்தோரையும் தாங்கி வாழ்வதே ஆண்மகனின் முதன்மைக் கடனாகச் சங்க இலக்கியங்களும் அறநூல்களும் கூறுகின்றன.",
+      "sourceVerse": "naladiyar_202",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:03.175047+00:00"
+  },
+  "yazhi_urai": "வெயிலில் கஷ்டப்பட்டு வருபவர்களுக்கு மரம் நிழல் தருவது போல, நம்மிடம் வருபவர்களைக் கைவிடாமல் காப்பாற்ற வேண்டும். பழம் தரும் மரம் போல, தான் கஷ்டப்பட்டாலும் மற்றவர்கள் சந்தோஷமாக வாழ உதவுவதே நல்ல மனிதனின் கடமையாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:03.175047+00:00"
+  },
+  "transliteration": "aḻanmaṇṭu pōḻtin aṭaintavarkaṭ kellām\nniḻalmarampōl nēroppat tāṅkip - paḻumarampōl\npallār payantuyppat tāṉvarunti vāḻvatē\nnallāṇ makaṟkuk kaṭan.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:03.175047+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:03.175047+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:03.175047+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:54.860781+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இன்னா செயினும் விடுதற் கா஢யாரைத்\nதுன்னாத் துறத்தல் தகுவதோ - துன்னருஞ்சீர்\nவிண்குத்து நீள்வரை வெற்ப. களைபவோ\nகண்குத்திற் றென்றுதங் கை.",
-  "urai": null,
+  "urai": "வானத்தைத் தொடும் உயர்ந்த மலையை உடைய தலைவனே! நமக்குத் தீமை செய்தாலும், நாம் விரும்பிப் பழகிய நண்பர்களைக் கைவிடுவது தகுமா? நம் கண் குத்தியது என்பதற்காகத் தமக்கு உதவியாக இருக்கும் włas சொந்தக் கையை வெட்டி எறிவார்களா? அதுபோல, நண்பர்களின் பிழைகளைப் பொறுத்துக்கொள்ள வேண்டும்.",
   "english": "Friends are not to be forsaken on account of their faults. When those from whom it is hard to part do evil things should men at once renounce them?—Lord of the lengthening hills that pierce the sky, whence rarest giftsdescend !—Do men cut off their hand because it pricked their eye?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்",
+          "urichol": "இடையீடு / குறிப்பு",
+          "etymology": "இன் - தீமை",
+          "gloss": "தீமை"
         },
         {
           "form": "செயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய் + இன் + உம்",
+          "gloss": "செய்தாலும்"
         },
         {
           "form": "விடுதற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "விடு + தல்",
+          "gloss": "கைவிடுவதற்கு"
         },
         {
           "form": "கா஢யாரைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "துன்னாத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்னு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "துன்னு + அ + த்",
+          "gloss": "பொருந்தாத / பிரியும்"
         },
         {
           "form": "துறத்தல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துற",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "துற + தல்",
+          "gloss": "நீக்குதல்"
         },
         {
           "form": "தகுவதோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகு",
+          "urichol": "வினாச் சொல்",
+          "etymology": "தகு + அது + ஓ",
+          "gloss": "முறையோ"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "துன்னருஞ்சீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துன்னு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "துன் + அருமை + சீர்",
+          "gloss": "நெருங்குவதற்கு அரிய புகழை உடைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "விண்குத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விண்",
+          "urichol": "பெயரடை",
+          "etymology": "விண் + குத்து",
+          "gloss": "வானத்தைத் தொடும்"
         },
         {
           "form": "நீள்வரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீள்",
+          "urichol": "பெயரடை",
+          "etymology": "நீள் + வரை",
+          "gloss": "உயர்ந்த மலை"
         },
         {
           "form": "வெற்ப.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெற்பு",
+          "urichol": "விளி",
+          "etymology": "வெற்பு + அ",
+          "gloss": "மலைத் தலைவனே"
         },
         {
           "form": "களைபவோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "களை",
+          "urichol": "வினாச் சொல்",
+          "etymology": "களை + ப + ஓ",
+          "gloss": "நீக்குவார்களோ"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "கண்குத்திற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "பெயர்",
+          "etymology": "கண் + குத்து + இன்",
+          "gloss": "கண்ணைக் குத்தியது"
         },
         {
           "form": "றென்றுதங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று + தன்",
+          "gloss": "என்று தம்"
         },
         {
           "form": "கை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை",
+          "urichol": "பெயர்",
+          "etymology": "கை",
+          "gloss": "கையை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பில் பிழை பொறுத்தல்",
+      "category": "பண்பாடு",
+      "description": "உடன் பழகிய நண்பர்கள் அறியாமல் செய்யும் தீங்குகளையும், குறைகளையும் தன் உடலின் உறுப்பு செய்த குற்றமாகவே கருதிப் பொறுத்துக்கொள்ள வேண்டும் என்ற உயர்ந்த பண்பாடு இதில் விளக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_226",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:59.396907+00:00"
+  },
+  "yazhi_urai": "நண்பர்கள் தவறு செய்தாலும் அவர்களை விட்டுவிடக் கூடாது. கண் குத்தியது என்று நம்ம கையையா வெட்டிடுவோம்? உயர்ந்த மலையகத் தலைவனே, நட்பில் பிழை செய்தால் பொறுத்துக்கொள்ள வேண்டும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:59.396907+00:00"
+  },
+  "transliteration": "innā ceyiṉum viṭutaṟkāṉyārait\ntuṉṉāt tuṟattal takuvatō - tuṉṉaruñcīr\nviṇkuttu nīḷvarai veṟpa. kaḷaipavō\nkaṇkuṟṟir reṇṟutaṅ kai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:59.396907+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. முதல் மற்றும் இரண்டாம் சீர்களில் எதுகை மற்றும் மோனை நயங்கள் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:59.396907+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:59.396907+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:59.396907+00:00"
+  }
 }

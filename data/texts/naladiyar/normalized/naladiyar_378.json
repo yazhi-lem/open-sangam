@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஏமாந்த போழ்தின் இனியார்போன் றின்னாராய்த்\nதாமார்ந்த போதே தகர்கோடாம் - மானோக்கின்\nதந்நெறிப் பெண்டிர் தடமுலை சேராரே,\nசெந்நெறிச் சேர்துமென் பார்.",
-  "urai": null,
+  "urai": "பொருளைப் பெற்றுக் கொள்ளும் காலத்தே தமக்கு வேண்டியவர் போல இனியவராக நடந்து, பொருள் நிறைந்தவுடனே போர்க் கோட்டினை உடைய ஆட்டைப் போலப் பகைவராக மாறுபவர் பொதுமகளிர் ஆவர். மான் போன்ற பார்வையை உடைய அத்தகைய பொதுமகளிரின் பெரிய முலைகளை, நல்வழியில் நடப்போம் என்று கூறுபவர்கள் சேர மாட்டார்கள்.",
   "english": "Bought embraces. Those whose avowed purpose it is to walk in the way of rectitude seek not the embrace of the fascinating, fawn-eyed damsels, who walk in a way of their own' who are pleasant when gratified with gifts, and when they are filled( =when no more gifts are to be expected) are like the horn of the fighting ram.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஏமாந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏமாந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஏமுறு - ஏமாந்த",
+          "gloss": "பொருள் பெற்றுக் மகிழ்ந்த"
         },
         {
           "form": "போழ்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "பொழுது என்பதன் திரிபு",
+          "gloss": "காலத்தே"
         },
         {
           "form": "இனியார்போன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனியவர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இனிமை - இனியவர் போல்",
+          "gloss": "நண்பரைப் போல"
         },
         {
           "form": "றின்னாராய்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்னார்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இன்னார் அல்லர் ஆய்",
+          "gloss": "பகைவராக மாறி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தாமார்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தாம் + ஆர்ந்த",
+          "gloss": "தாம் நிறைவுற்ற"
         },
         {
           "form": "போதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பொழுது என்பதன் குறுக்கம்",
+          "gloss": "அக்காலத்திலேயே"
         },
         {
           "form": "தகர்கோடாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தகர் கோடு ஆம்",
+          "gloss": "ஆட்டின் கொம்பைப் போல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மானோக்கின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மான்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மான் + நோக்கு",
+          "gloss": "மான் போன்ற பார்வையை உடைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தந்நெறிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன்நெறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தன் + நெறி",
+          "gloss": "தம்முடைய வழியில் நடக்கும்"
         },
         {
           "form": "பெண்டிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெண்டிர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெண் என்பதன் பன்மை",
+          "gloss": "மகளிர்"
         },
         {
           "form": "தடமுலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தடம் + முலை",
+          "gloss": "பெரிய மார்பினை"
         },
         {
           "form": "சேராரே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சேர் - சேரார்",
+          "gloss": "பொருந்த மாட்டார்கள்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "செந்நெறிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செந்நெறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செம்மை + நெறி",
+          "gloss": "நல்வழியில்"
         },
         {
           "form": "சேர்துமென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சேர்தும் + என்",
+          "gloss": "சேருவோம் என்று"
         },
         {
           "form": "பார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பார்ப்போர் / உலகம்",
+          "gloss": "சொல்பவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொது மகளிர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "பொருளுக்காக மட்டும் அருகில் இருந்துவிட்டு, பொருள் முடிந்தவுடன் விலகிச் செல்லும் விலைமாதர்களின் இயல்பை இப்ப பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_378",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.903219+00:00"
+  },
+  "yazhi_urai": "பொருள் தரும்போது மட்டும் அன்பாக இருந்துவிட்டு, பொருள் முடிந்ததும் ஆட்டுக் கிடா போல முட்டிப் பகைக்கும் பொதுமகளிரை நல்வழி நடப்பவர்கள் நாட மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.903219+00:00"
+  },
+  "transliteration": "ēmāntha pōzhthin iniyārpōn ṟinnārāyth\nthāmārntha pōthē thakarkōdām - mānōkkin\nthannērip pendir thadamulai sērārē,\nsennērich sērthumen pār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.903219+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். இப்பாடலில் முதலெழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்போலப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.903219+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.903219+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.903219+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இம்மி யரிசித் துணையானும் வைகலும்\nநும்மில் இயைவ கொடுத்துண்மின் - உம்மைக்\nகொடாஅ தவரென்பர் குண்டுநீர் வையத்(து)\nஅடாஅ அடுப்பி னவர்.",
-  "urai": null,
+  "urai": "தினந்தோறும் உங்களால் இயன்ற அளவு இம்மி அளவிலான அரிசியாக இருந்தாலும், உங்களது வீட்டில் உள்ளவற்றைக் பிறருக்குக் கொடுத்துவிட்டு உண்பீராக. இந்த ஆழமான நீரால் சூழப்பட்ட உலகில், மற்றவர்களுக்குக் கொடுக்காதவர்கள் என்போர், முன்பு மறுமைக்குக் கொடுக்காதவர்களே ஆவர்; அவர்கள் இவ்வுலகில் அடுப்பில் எரியும் நெருப்பைக் காணாதவர்கள் (வறுமை உடையவர்கள்) என்று உலகத்தவர் கூறுவர். ஈகைப் பண்பு இல்லாதவர்கள் மறுமையிலும் இவ்வுலகிலும் வறுமை அடைவர் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Give according to your power. Daily having given somewhat, though but the fraction of a grain of rice, according to your ability, eat ye (your own food). Those who gave not in that world, men say on this earth girt by deep waters are those on whose hearth nothing is cooked.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இம்மி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இம்மி",
+          "urichol": "அளவுப்பெயர்",
+          "etymology": "மிகச்சிறிய அளவு",
+          "gloss": "மிகச்சிறிய அளவு"
         },
         {
           "form": "யரிசித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிசி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தானிய வகை",
+          "gloss": "அரிசியின்"
         },
         {
           "form": "துணையானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அளவுப் பொருள்",
+          "gloss": "அளவைகূপட"
         },
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "காலப்பெயர்",
+          "etymology": "நாள்",
+          "gloss": "தினந்தோறும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நும்மில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "நும்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நமது / உமது இல்லம்",
           "gloss": null
         },
         {
           "form": "இயைவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொருந்துதல்",
+          "gloss": "உள்ளவற்றை"
         },
         {
           "form": "கொடுத்துண்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு + உண்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொடுத்து + உண்ணுங்கள்",
+          "gloss": "கொடுத்துவிட்டு உண்ணுங்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உம்மைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உம்மை",
+          "urichol": "காலப்பெயர்",
+          "etymology": "மறுமை",
+          "gloss": "மறுமையில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கொடாஅ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "கொடுக்காத",
+          "gloss": "கொடுக்காத"
         },
         {
           "form": "தவரென்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தவறியவர் / இல்லாதவர்",
+          "gloss": "அவர்கள் என்பர்"
         },
         {
           "form": "குண்டுநீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குண்டு + நீர்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "ஆழமான நீர்",
+          "gloss": "ஆழமான நீர்"
         },
         {
           "form": "வையத்(து)",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வையம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உலகம்",
+          "gloss": "உலகத்தில்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அடாஅ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சமைக்கப்படாத",
+          "gloss": "எரியாத / சமைக்காத"
         },
         {
           "form": "அடுப்பி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடுப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சமைக்குமிடம்",
+          "gloss": "அடுப்பையுடைய"
         },
         {
           "form": "னவர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அவர்கள்",
+          "gloss": "அவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகை மற்றும் மறுமைப் பயன்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் பிறருக்குக் கொடுத்து உண்ணும் வழக்கம் (விருந்தோம்பல் மற்றும் ஈகை) மிகச் சிறந்தது எனக் கருதப்பட்டது. இவ்வுலகில் பிறருக்குக் கொடுக்காதவர்கள் மறுமையிலும் நற்பேறு பெற மாட்டார்கள் என்பது இப்பாடலின் கருத்தாகும்.",
+      "sourceVerse": "naladiyar_094",
+      "references": []
+    },
+    {
+      "title": "அடாஅ அடுப்பு",
+      "category": "சொல்",
+      "description": "அடாஅ அடுப்பு என்பது எரியூட்டப்படாத அல்லது உணவு சமைக்கப்படாத அடுப்பைக் குறிக்கும். இது வறுமையின் உச்ச நிலையைக் குறிக்கப் பயன்படுத்தப்படும் உவமையாகும்.",
+      "sourceVerse": "naladiyar_094",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:43.688246+00:00"
+  },
+  "yazhi_urai": "தினமும் உங்களிடம் இருப்பதை, கொஞ்சமாக இருந்தாலும் பிறருக்குக் கொடுத்துவிட்டு சாப்பிடுங்கள். பிறருக்குக் கொடுக்காதவர்கள் மறுமையிலும் பயனடைய மாட்டார்கள்; அவர்கள் இந்த உலகத்தில் அடுப்பில் உணவு சமைக்கக்கூட வழியில்லாத ஏழைகள் என்று மக்கள் கூறுவர்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:43.688246+00:00"
+  },
+  "transliteration": "immi yarisit tuṇaiyāṉum vaigalum\nnummil iyaiva koṭuttuṇmin - ummaik\nkoṭāa thavareṉpar kuṇṭunīr vaiyat(thu)\naṭāa aṭupi ṉavar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:43.688246+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இந்நாலடியார் பாடல் 4 அடிகளைக் கொண்டுள்ளது. முதலடி முதல் நான்காம் அடி வரை வெண்பாவிற்குரிய மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:43.688246+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:43.688246+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:43.688246+00:00"
+  }
 }

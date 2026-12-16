@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எஞ்ஞான்றும் எங்கணவர் எந்தோள்மேற் சேர்ந்தெழினும்\nஅஞ்ஞான்று கண்டேம்போல் நாணுதுமால் - எஞ்ஞான்றும்\nஎன்னை கெழீஇயினர் கொல்லோ பெருள்நசையால்\nபன்மார்பு சேர்ந்தொழுகு வார்.",
-  "urai": null,
+  "urai": "எங்கள் கணவர் எக்காலத்திலும் எமது தோள்களைப் புல்லி எழுவாராயினும், அன்றைக்குக் கண்டவரைப் போலோம் நாணம் கொள்கின்றோம். பொருள் ஆசையால் பலரது மார்பினைச் சேர்ந்து நடப்பவர்கள், எத்தகைய நட்பினைக் கொண்டுள்ளாரோ அறியோம்.",
   "english": "The modest woman cannot understand shamelessness. ‘Whenever our spouse takes us in his embrace, we feel a timid shame as if we saw him then for the first time and they (wantons) daily, through desire of gain, submit to the embraces of many! How can this be?'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எஞ்ஞான்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஞ்ஞான்று",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "எ + ஞான்று + உம்",
+          "gloss": "எக்காலத்திலும்"
         },
         {
           "form": "எங்கணவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எம் + கணவர்",
+          "urichol": "பெயருருபு",
+          "etymology": "எங்கள் + கணவர்",
+          "gloss": "எங்கள் கணவர்"
         },
         {
           "form": "எந்தோள்மேற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எம் + தோள் + மேல்",
+          "urichol": "வேற்றுமைத் தொகை",
+          "etymology": "எம் + தோள் + மேல்",
+          "gloss": "எமது தோளின் மீது"
         },
         {
           "form": "சேர்ந்தெழினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர் + எழு + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "சேர்ந்து + எழு + உம்",
+          "gloss": "கூடி எழுந்தாராயினும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அஞ்ஞான்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஞ்ஞான்று",
+          "urichol": "சுட்டுக்காலம்",
+          "etymology": "அ + ஞான்று",
+          "gloss": "அக்காலத்தில்"
         },
         {
           "form": "கண்டேம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "கண்டோம் + போல்",
+          "gloss": "கண்டவரைப் போல"
         },
         {
           "form": "நாணுதுமால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாணுதல் + மால்",
+          "urichol": "அசைநிலை",
+          "etymology": "நாணுதும் + ஆல்",
+          "gloss": "நாணம் கொள்கின்றோம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எஞ்ஞான்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஞ்ஞான்று",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "எ + ஞான்று + உம்",
+          "gloss": "எக்காலத்திலும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "என்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னை",
+          "urichol": "வினா/வியப்புச் சொல்",
+          "etymology": "என்னை",
+          "gloss": "எவ்வாறு"
         },
         {
           "form": "கெழீஇயினர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெழீஇ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கெழீஇயினர்",
+          "gloss": "பொருந்தியவர்"
         },
         {
           "form": "கொல்லோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "ஐயப் பொருள்",
+          "etymology": "கொல் + ஓ",
+          "gloss": "கொல்லோ"
         },
         {
           "form": "பெருள்நசையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள் + நசை",
+          "urichol": "மூன்றாம் வேற்றுமை",
+          "etymology": "பொருள் + நசை + ஆல்",
+          "gloss": "பொருள் ஆசையால்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "பன்மார்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல + மார்பு",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பல + மார்பு",
+          "gloss": "பலரது மார்பினை"
         },
         {
           "form": "சேர்ந்தொழுகு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர் + ஒழுகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சேர்ந்து + ஒழுகு",
+          "gloss": "சேர்ந்து நடக்கும்"
         },
         {
           "form": "வார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வார்",
+          "urichol": "வினைமுற்று",
+          "etymology": "வார்",
+          "gloss": "மகளிர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கற்புடை மகளிர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "கணவனுடன் எவ்வளவு காலம் கூடி வாழ்ந்தடினும், அவனிடம் என்றும் புதிய காதலும் நாணமும் கொண்டு விளங்குவதே கற்புடைப் பெண்களின் மாண்பு.",
+      "sourceVerse": "naladiyar_385",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:47.019785+00:00"
+  },
+  "yazhi_urai": "எங்கள் கணவன்மார் எப்போ எங்களை அணைச்சாலும், நாங்க இப்பதான் முதல் முறையா பார்க்கிற மாதிரி வெட்கப்படுவோம். ஆனா, பணம் காசுக்காகப் பல ஆண்களைச் சேர்றவங்க எப்படிப்பட்டவங்களோ?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:47.019785+00:00"
+  },
+  "transliteration": "eññāṉṟum eṅkaṇavar entōḷmēṟ cērnteḻiṉum\ntaññāṉṟu kaṇṭēmpōl nāṇuturmāl - eññāṉṟum\nennai keḻīyiṉar kollō peruḷnacaiyāl\npaṉmārpu cērṇtoḻuku vār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:47.019785+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:47.019785+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:47.019785+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:47.019785+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஊருள் எழுந்த உருகெழு செந்தீக்கு\nநீருள் குளித்தும் உயலாகும் - நீருள்\nகுளிப்பினும் காமம் சுடுமேகுன் றேறி\nஒளிப்பினும் காமம் சுடும்.",
-  "urai": null,
+  "urai": "ஊருக்குள் தோன்றிய அச்சத்தை ஊட்டும் சிவந்த தீயிலிருந்து தப்பிக்க நீருக்குள் குளித்து தப்ப முடியும். ஆனால் நீருக்குள் குளித்தாலும் காமம் சுடும்; மலையின் மீது ஏறி மறைந்தாலும் காமம் சுடும்.",
   "english": "Fire and lust. From the ruddy fire that fiercely rises in the village you may scape by bathing in water. — Although you bathe in water, lust will burn; and though you climb the hill and hide you there, still lust will burn!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஊருள்",
-          "root": null,
+          "root": "ஊர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஊர் + உள்",
+          "gloss": "ஊருக்குள்"
         },
         {
           "form": "எழுந்த",
-          "root": null,
+          "root": "எழு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "எழு + த",
+          "gloss": "தோன்றிய"
         },
         {
           "form": "உருகெழு",
-          "root": null,
+          "root": "உரு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உரு + கெழு",
+          "gloss": "அச்சம் தரும் / அழகு பொருந்திய"
         },
         {
           "form": "செந்தீக்கு",
-          "root": null,
+          "root": "செந்தீ",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "செம்மை + தீ + கு",
+          "gloss": "சிவந்த தீக்கு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நீருள்",
-          "root": null,
+          "root": "நீர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நீர் + உள்",
+          "gloss": "நீருக்குள்"
         },
         {
           "form": "குளித்தும்",
-          "root": null,
+          "root": "குளி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "குளித்து + உம்",
+          "gloss": "குளித்தாலும்"
         },
         {
           "form": "உயலாகும்",
-          "root": null,
+          "root": "உயல்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உயல் + ஆகும்",
+          "gloss": "தப்ப முடியும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நீருள்",
-          "root": null,
+          "root": "நீர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "நீர் + உள்",
+          "gloss": "நீருக்குள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "குளிப்பினும்",
-          "root": null,
+          "root": "குளி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "குளிப்பின் + உம்",
+          "gloss": "குளித்த போதிலும்"
         },
         {
           "form": "காமம்",
-          "root": null,
+          "root": "காமம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காமம்",
+          "gloss": "காம ஆசை"
         },
         {
           "form": "சுடுமேகுன்",
-          "root": null,
+          "root": "சுடு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சுடும் + ஏ + குன்று",
+          "gloss": "சுடும் குன்றின்"
         },
         {
           "form": "றேறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏறு",
+          "urichol": "வினையெச்சம் (குன்றேறி என்பதன் ஈற்று அசை)",
+          "etymology": "ஏறு என்னும் சொல்லின் திரிபு",
+          "gloss": "ஏறி"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "ஒளிப்பினும்",
-          "root": null,
+          "root": "ஒளி",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒளிப்பின் + உம்",
+          "gloss": "மறைந்தாலும்"
         },
         {
           "form": "காமம்",
-          "root": null,
+          "root": "காமம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காமம்",
+          "gloss": "காம ஆசை"
         },
         {
           "form": "சுடும்.",
-          "root": null,
+          "root": "சுடு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "சுடும்",
+          "gloss": "வருத்தும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பிறர்மனை நயவாமை",
+      "category": "பண்பாடு",
+      "description": "மற்றவனின் மனைவியை விரும்பும் காமமானது எங்கு சென்று மறைந்தாலும் அழகாக்காது, தீயை விடக் கொடியதாக சுடும் என்ற அறக்கருத்தை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_090",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:42.256105+00:00"
+  },
+  "yazhi_urai": "ஊருக்குள்ள தீ பிடித்தா தண்ணியில குளிச்சு தப்பிக்கலாம். ஆனா காமத்துல இருந்து மட்டும் தண்ணியில குளிச்சோ இல்ல மலையில போய் ஒந்திட்டோ தப்பிக்கவே முடியாது, அது எங்குமிருந்தும் சுடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:42.256105+00:00"
+  },
+  "transliteration": "uuruḷ eḻunta urukeḻu centiikku\nniiruḷ kulittum uyalaakum - niiruḷ\nkuḷippiṇum kaamam cuṭumekun\nṟeṟi oḷippiṇum kaamam cuṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:42.256105+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்தது. முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் சீராக அமைந்துள்ள வெண்பாவாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:42.256105+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:42.256105+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:37.161173+00:00"
+  }
 }

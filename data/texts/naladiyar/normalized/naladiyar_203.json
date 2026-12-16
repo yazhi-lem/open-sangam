@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அடுக்கல் மலைநாட. தற்சேர்ந் தவரை\nஎடுக்கல மென்னார் பெரியோர் - அடுத்தடுத்து\nவன்காய் பலபல காய்ப்பினும் இல்லையோ\nதன்காய் பொறுக்கலாக் கொம்பு.",
-  "urai": null,
+  "urai": "மலைகள் ஒன்றுடன் ஒன்று அடுக்கியுள்ள நாட்டை உடையவனே! பெரியோர்கள் தம்மைச் சார்ந்த உறவினர்களைத் தாங்குவதற்குக் கைவிட மாட்டார்கள். மரக்கிளையானது தன் மீது பல காய்கள் அடுத்தடுத்து நெருக்கமாகக் காய்த்தாலும், அவற்றின் எடையைப் பொறுக்காமல் விடுவதில்லையே! அதுபோலவே பெரியோரும் தம் சுற்றத்தாரைத் தாங்குவர்.",
   "english": "The magnanimous never refuse to support their kindred. The bough sustains all its fruits. Lord of the land where mountains piled on mountains rise! the great demur not to support their kith and kin ;—there is no bough but will support the fruit it bears, though clustered thick great fruits and many cling thereon.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அடுக்கல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடுக்கு",
+          "urichol": "பெயரெச்சம் / தொழிற்பெயர்",
+          "etymology": "அடுக்குதல் செயலடியாகப் பிறந்தது",
+          "gloss": "மலை அடுக்கு"
         },
         {
           "form": "மலைநாட.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலைநாடு",
+          "urichol": "விளி, பெயர்ச்சொல்",
+          "etymology": "மலையை உடைய நாடு",
+          "gloss": "மலைநாட்டை உடையவனே"
         },
         {
           "form": "தற்சேர்ந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் + சேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தம்மைச் சேர்ந்தவர்",
+          "gloss": "தம்மைச் சார்ந்த"
         },
         {
           "form": "தவரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + வரை (ஐயப்பாடு)",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உறவினர் / ஐயப்பாடு",
+          "gloss": "உறவினரை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எடுக்கல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எடு",
+          "urichol": "இடைச்சொல் / பகுதி",
+          "etymology": "எடுத்தல்",
+          "gloss": "தாங்குதலை"
         },
         {
           "form": "மென்னார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெல் + ஆர்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "மதிக்காதவர் / மாட்டார்",
+          "gloss": "மாட்டார்கள்"
         },
         {
           "form": "பெரியோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிய",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவுடையோர்",
+          "gloss": "பெரியவர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அடுத்தடுத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடு",
+          "urichol": "மடுக்குத் தொடர்",
+          "etymology": "தொடர்ச்சியாக",
+          "gloss": "தொடர்ந்து"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வன்காய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வன்மை + காய்",
+          "urichol": "பெயரடை",
+          "etymology": "வலிய காய்",
+          "gloss": "உறுதியான காய்"
         },
         {
           "form": "பலபல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல",
+          "urichol": "அடுக்குத்தொடர்",
+          "etymology": "பல என்ற சொல் அடுக்கியது",
+          "gloss": "பலவான"
         },
         {
           "form": "காய்ப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காய்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "காய்த்தாலும்",
+          "gloss": "காய்த்த போதிலும்"
         },
         {
           "form": "இல்லையோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "வினா இடைச்சொல்",
+          "etymology": "இல்லை + ஓ",
+          "gloss": "இல்லையா"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தன்காய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன் + காய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தனது காய்",
+          "gloss": "தனது காய்"
         },
         {
           "form": "பொறுக்கலாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "பொறுக்க இயலாத",
+          "gloss": "தாங்க இயலாத (அல்லது தாங்கும்)"
         },
         {
           "form": "கொம்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மரக்கிளை",
+          "gloss": "மரக்கிளை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சுற்றந்தழால்",
+      "category": "பண்பாடு",
+      "description": "உறவினர்களைக் கைவிடாமல் தாங்கிப் பாதுகாப்பது தமிழ்ப் பண்பாட்டின் உயர்ந்த அறமாகப் போற்றப்படுகிறது.",
+      "sourceVerse": "naladiyar_203",
+      "references": []
+    },
+    {
+      "title": "இயற்கை உவமை",
+      "category": "சொல்",
+      "description": "மரக்கிளை தன் காய்களைச் சுமையாகக் கருதாமல் தாங்குவது போல், பெரியவர்கள் உறவினர்களைத் தாங்குவர் என்ற உவமை கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_203",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:12.676251+00:00"
+  },
+  "yazhi_urai": "அடுக்கிய மலைகளை உடைய நாடனே, பெரியவர்கள் தம்மைச் சேர்ந்தவர்களைக் கைவிட மாட்டார்கள். மரமானது தன் கிளையில் பல காய்கள் காய்த்தாலும் அவற்றைத் தாங்காமல் விடுவதில்லை; அதைப் போலப் பெரியவர்களும் தம் சுற்றத்தாரைத் தாங்குவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:12.676251+00:00"
+  },
+  "transliteration": "aṭukkal malai nāṭa. taṟcērntavarai\neṭukkalam ennār periyōr - aṭuttaṭuttu\nvaṉkāy palapala kāyppiṉum illaiyō\ntaṉkāy poṟukkalāk kombu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:12.676251+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. முதல் மற்றும் இரண்டாம் சீர்களில் மோனை அமைந்துள்ளன. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் பெற்றுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:12.676251+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:12.676251+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:12.676251+00:00"
+  }
 }

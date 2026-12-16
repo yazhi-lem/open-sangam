@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பல்லா ரறியப் பறையறைந்து நாள்கேட்டுக்\nகல்யாணம் செய்து கடிபுக்க - மெல்லியல்\nகாதல் மனையாளும் இல்லாளா என்ஒருவன்\nஏதில் மனையாளை நோக்கு.",
-  "urai": null,
+  "urai": "பலரும் அறியுமாறு பறை அறைந்து, நல்ல நாள் கேட்டு, முறைப்படி திருமணம் செய்து தன் இல்லத்திற்கு வந்த மெல்லிய இயல்பினைக் கொண்ட அன்பு மனைவியாகிய சொந்த இல்லாள் இருக்க, ஒருவன் பிறருக்கு உரியவளாகிய மனையாளை விரும்பிப் பார்ப்பது ஏன்?",
   "english": "Why should a man who has his own wife look at his neighbour's ? While his loving wife dwells in his home, the tender one whom he espoused, — seeking (out an auspicious) day, and sounding the drum, for many folks to know,—and 'whom he guards as his own, what means a man's glance at another's wife?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல",
+          "urichol": "பல + ஆர்",
+          "etymology": "பல்லோர் என்பதன் ஈறு கெட்டது",
+          "gloss": "பலர்"
         },
         {
           "form": "ரறியப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "அறிய + அ",
+          "etymology": "அறிதல் என்னும் பகுதியிலிருந்து பிறந்தது",
+          "gloss": "அறியும் படி"
         },
         {
           "form": "பறையறைந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பறை அறை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பறை கொட்டி அறிவித்தல்",
+          "gloss": "பறை கொட்டி"
         },
         {
           "form": "நாள்கேட்டுக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள் கேள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மங்கல நாள் குறித்துக் கேட்டல்",
+          "gloss": "நாள் கேட்டு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கல்யாணம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்யாணம்",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "மணம் செய்துகொள்ளுதல்",
+          "gloss": "திருமணம்"
         },
         {
           "form": "செய்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்தல் என்னும் வினை",
+          "gloss": "செய்து"
         },
         {
           "form": "கடிபுக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடிபுகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கடி (மணம்) + புகு (அடைதல்)",
+          "gloss": "மணம் செய்து புகுந்த"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மெல்லியல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெல்லியல்",
+          "urichol": "அன்மொழித்தொகை",
+          "etymology": "மென்மை + இயல்",
+          "gloss": "மெல்லிய இயல்புடையவள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "காதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்பு அல்லது பற்று",
+          "gloss": "அன்பான"
         },
         {
           "form": "மனையாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனை",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "மனைக்குரியவள்",
+          "gloss": "மனைவியும்"
         },
         {
           "form": "இல்லாளா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல்லத்திற்கு உரியவள்",
+          "gloss": "மனைவியாக"
         },
         {
           "form": "என்ஒருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என் + ஒருவன்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "ஏன் + ஒருவன்",
+          "gloss": "ஏன் ஒருவன்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "ஏதில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏதில்",
+          "urichol": "உரிச்சொல் / குறிப்பு",
+          "etymology": "பிறர்க்குரிய அல்லது அயலான",
+          "gloss": "அயலான"
         },
         {
           "form": "மனையாளை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனை",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு",
+          "etymology": "மனைவி என்னும் சொல்",
+          "gloss": "மனைவியை"
         },
         {
           "form": "நோக்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோக்கு",
+          "urichol": "வினையெச்சம் / முற்று",
+          "etymology": "பார்த்தல்",
+          "gloss": "பார்பது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பறையறைந்து திருமணம்",
+      "category": "பண்பாடு",
+      "description": "பண்டைய காலத்தில் ஊருக்கு அறிவிக்கும் வகையில் பறை அறைந்து மங்கல நாள்களைத் தீர்மானித்து திருமணம் செய்யும் வழக்கம் இருந்தது.",
+      "sourceVerse": "naladiyar_086",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.268574+00:00"
+  },
+  "yazhi_urai": "ஊரே அறிய முறையாத் திருமணம் செய்து, நம்ம வீட்ல அன்பான மனைவியும் இருக்கா. அப்படி இருக்கிறப்போ, ஒருவன் பிறர் மனைவியைப் பார்ப்பது சரியல்ல.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.268574+00:00"
+  },
+  "transliteration": "pallā raṟiyap paṟaiyaṟaintu nāḷkēṭṭuk\nkalyāṇam ceytu kaṭipukka - melliyal\nkātal maṉaiyāḷum illāḷā eṉoruvaṉ\nētil maṉaiyāḷai nōkku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.268574+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.268574+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.268574+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:32.268574+00:00"
+  }
 }

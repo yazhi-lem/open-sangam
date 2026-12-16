@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நயவார்கண் நல்குரவு நாணின்று கொல்லோ\nபயவார்கண் செல்வம் பரம்பப் பயின்கொல்\nவியவாய்காண் வேற்கண்ணாய் இவ்விரண்டும் ஆங்கே\nநயவாது நிற்கு நிலை.",
-  "urai": null,
+  "urai": "நல்ல குணங்கள் இல்லாதவர்களிடம் செல்வம் பெருகுவதும், நல்லவர்களிடம் வறுமை நிலைப்பது உலகத்தில் இயல்பாக நடக்கிறது. வேல் போன்ற கண்களை உடையவளே, செல்வம் தகுதியற்றவர்களிடமும், வறுமை தகுதியுடையவர்களிடமும் தங்குவதை வியந்து பார்க்க வேண்டாம். இது உலகத்தில் எவ்வித நியாயமும் இன்றி நீதி தவறி நிலைபெற்றுள்ள ஒரு நிலையாகும்.",
   "english": "Poverty with the good, and prosperity with the mean. Has poverty, that bides with men of righteous souls, no shame? Does wealth to ungenerous men stick like glue?O thou of dart-like eye, with wonder see that thus, no just discernment made, these two abide !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நயவார்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நய-",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "நய (விரும்பு) + ஆர் + கண்",
+          "gloss": "பண்பில்லாதவர்களிடம்"
         },
         {
           "form": "நல்குரவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்குரவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல்கு + ரவு",
+          "gloss": "வறுமை"
         },
         {
           "form": "நாணின்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நாண் + இன்றி",
+          "gloss": "வெட்கமின்றி"
         },
         {
           "form": "கொல்லோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்",
+          "urichol": "அசைச்சொல் / ஐயப் பொருள்",
+          "etymology": "கொல் + ஓ",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "பயவார்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயவா",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பயவா + ஆர் + கண்",
+          "gloss": "பயனற்றவர்களிடம்"
         },
         {
           "form": "செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல் + வம்",
+          "gloss": "செல்வம்"
         },
         {
           "form": "பரம்பப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரம்பு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பரம்புதல்",
+          "gloss": "பரவுமாறு"
         },
         {
           "form": "பயின்கொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயில்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பயில் + கொல்",
+          "gloss": "பழகியுள்ளதோ"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "வியவாய்காண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விய",
+          "urichol": "ஏவல் வினை",
+          "etymology": "வியவாது + காண்",
+          "gloss": "ஆச்சரியப்படாதே"
         },
         {
           "form": "வேற்கண்ணாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேற்கண்",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "வேல் + கண் + ஆய்",
+          "gloss": "வேல் போன்ற கண்ணை உடையவளே"
         },
         {
           "form": "இவ்விரண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இது",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "இ + இரண்டும்",
+          "gloss": "இந்த இரண்டும்"
         },
         {
           "form": "ஆங்கே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆங்கு + ஏ",
+          "gloss": "அப்படியே"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "நயவாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நய",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "நய + து",
+          "gloss": "விரும்பாமல்"
         },
         {
           "form": "நிற்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நிற்குதல்",
+          "gloss": "நிலைபெறும்"
         },
         {
           "form": "நிலை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நில் + ஐ",
+          "gloss": "தன்மை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நன்றியில் செல்வம்",
+      "category": "பண்பாடு",
+      "description": "பயனற்றவர்களிடம் செல்வம் சேர்வதும், நல்லவர்களிடம் வறுமை இருப்பதும் செல்வம் குறித்த தமிழர்களின் நெறிசார்ந்த பார்வையைக் காட்டுகிறது.",
+      "sourceVerse": "naladiyar_267",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:12.470044+00:00"
+  },
+  "yazhi_urai": "நல்லவங்க கிட்ட வறுமையும், கெட்டவங்க கிட்ட செல்வமும் இருக்கிறதை நினைச்சு நீ ஆச்சரியப்படத் தேவையில்லை. இது உலகத்துல எந்த நியாயமும் இல்லாம காலம் காலமாக நடந்துட்டு வர்ற ஒரு நிலை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:12.470044+00:00"
+  },
+  "transliteration": "nayavārkaṇ nalkuravu nāṇiṉṟu kollō\npayavārkaṇ selvam parampap payiṉkol\nviyavāykaāṇ vēṟkaṇṇāy ivviraṇḍum āṅgē\nnayavātu niṟku nilai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:12.470044+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சேர்ந்ததால் வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் இப்பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:12.470044+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:12.470044+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:12.470044+00:00"
+  }
 }

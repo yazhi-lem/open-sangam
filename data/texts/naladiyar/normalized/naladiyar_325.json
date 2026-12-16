@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எய்தி யிருந்த அவைமுன்னர்ச் சென்றெள்ளி\nவைதான் ஒருவன் ஒருவனை - வைய\nவயப்பட்டான் வாளா இருப்பானேல், வைதான்\nவியத்தக்கான் வாழும் எனின்.",
-  "urai": null,
+  "urai": "நிறைந்த சபையின் முன்னால் சென்று ஒருவன் மற்றொருவனை இகழ்ந்து அவதூறு செய்தான். அத்தகைய பழியுரைக்கு ஆளானவன் அமைதியாக வாளாது இருப்பானேயானால், அவனை வைதான் பிழைத்து வாழ்வது வியப்பிற்குரியது. வசைச்சொற்களைத் தாங்கும் பொறுமையின் மூலம் வைபவனைத் தன் செயலே அழித்துவிடும்.",
   "english": "The evil tongue. A man has gone before the assembly that had gathered together, and contemning another has reviled him. Now if the reviled one remain silent, the reviler is to be wondered at if he survive; (for abuse is his very life, and the patience of the reviled one has closed his mouth.)",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எய்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எய்து + இ",
+          "gloss": "சேர்ந்து"
         },
         {
           "form": "யிருந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இருந்த (தொகுத்தல் விகாரம்)",
+          "gloss": "இருந்த"
         },
         {
           "form": "அவைமுன்னர்ச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவைமுன்னர்",
+          "urichol": "இடப்பெயர்",
+          "etymology": "அவை + முன்னர்",
+          "gloss": "சபையின் முன்"
         },
         {
           "form": "சென்றெள்ளி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செலவு/எள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சென்று + எள்ளி",
+          "gloss": "சென்று இகழ்ந்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வைதான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "வினைமுற்று",
+          "etymology": "வை + த் + ஆன்",
+          "gloss": "பழித்தான்"
         },
         {
           "form": "ஒருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒருமைப் பெயர்",
+          "gloss": "ஒரு மனிதன்"
         },
         {
           "form": "ஒருவனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன்",
+          "urichol": "இரண்டாம் வேற்றுமைப் பெயர்",
+          "etymology": "ஒருவன் + ஐ",
+          "gloss": "மற்றொருவனை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வை + அ",
+          "gloss": "பழிக்குமாறு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வயப்பட்டான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வயப்படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வயப்பட்டு + ஆன்",
+          "gloss": "வசப்பட்டவன்/ஆளானவன்"
         },
         {
           "form": "வாளா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாளா",
+          "urichol": "குறிப்பு வினையெச்சம்",
+          "etymology": "சும்மா",
+          "gloss": "அமைதியாக"
         },
         {
           "form": "இருப்பானேல்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "செயப்படுபொருள்",
+          "etymology": "இருப்பான் + ஏல்",
+          "gloss": "இருந்தால்"
         },
         {
           "form": "வைதான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வைத்தான்",
+          "gloss": "பழித்தவன்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "வியத்தக்கான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விய",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வியப்பு + தக்கான்",
+          "gloss": "வியப்புக்கு உரியவன்"
         },
         {
           "form": "வாழும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வாழ் + உம்",
+          "gloss": "உயிர்வாழும்"
         },
         {
           "form": "எனின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனின்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எனின்",
+          "gloss": "என்றால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அவை நாகரிகம்",
+      "category": "பண்பாடு",
+      "description": "சபையில் ஒருவரை ஒருவர் இகழ்ந்து பேசுவது பழிப்பான செயலாகும். பெரியோர் கூடியிருக்கும் இடத்தில் பொறுமையைக் கடைப்பிடிப்பதே மேலோர் பண்பு.",
+      "sourceVerse": "naladiyar_325",
+      "references": []
+    },
+    {
+      "title": "பொறுமையின் வலிமை",
+      "category": "பண்பாடு",
+      "description": "தன்னை இகழ்ந்து பேசுபவருக்கு எதிர்த்துப் பேசாமல் அமைதியாக இருப்பது, அத்தகைய தீயவனின் வஞ்சனையை அவனுக்கே எதிராகத் திருப்பிவிடும்.",
+      "sourceVerse": "naladiyar_325",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.506671+00:00"
+  },
+  "yazhi_urai": "கூடியிருக்கும் சபை மத்தியில் ஒருவன் இன்னொருவனைத் தনিத்து இகழ்ந்து பேசுகிறான். அந்தப் பழிச்சொல்லைக் கேட்டவன் கோபப்படாமல் அமைதியாக இருந்தால், அவதூறு செய்தவன் உயிர்வாழ்வதே பெரிய வியப்பாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.506671+00:00"
+  },
+  "transliteration": "eythi yirunta avaimunnarç cenrelli\nvaithān oruvan oruvani - vaiya\nvayappattān vāḷā irupānēl, vaithān\nviyathakkān vālum enin.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.506671+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் வெண்பா விதிப்படி செம்மையாகப் பாடப்பட்டுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.506671+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.506671+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:56.506671+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்லாது நீண்ட ஒருவன் உலகத்து\nநல்லறி வாள ரிடைப்புக்கு - மெல்ல\nஇருப்பினும் நாயிருந் தற்றே, இராஅது\nஉரைப்பினும் நாய்குரைத் தற்று.",
-  "urai": null,
+  "urai": "கல்வி கற்காமல் உடலளவில் மட்டும் வளர்ந்த ஒருவன், உலகத்திலுள்ள சிறந்த அறிவுடையவர்களின் அவைக்குச் சென்று சேர்ந்தால், அவன் அமைதியாக அமர்ந்திருந்தாலும் அது ஒரு நாய் அங்கே அமர்ந்திருப்பதைப் போன்றதாகும். அவ்வாறு சும்மா இராமல் பேசத் தொடங்கினாலும், அது ஒரு நாய் குரைப்பதைப் போன்றதே ஆகும். கல்வி அறிவில்லாதவனின் மௌனமும் பேச்சும் நாயின் செயலையே ஒத்திருக்கும்.",
   "english": "An ignorant man is a mere cur! When a man who has grown up without learning enters the society of the wise, if he sit still, it is as if a dog sat there; and if he rise to speak, it is as though a dog barked.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்லாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கல் + ஆது",
+          "gloss": "கல்வி கற்காமல்"
         },
         {
           "form": "நீண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "நீள் + த (விகுதி பெற்ற பெயரெச்சம்)",
+          "gloss": "வளர்ந்த"
         },
         {
           "form": "ஒருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒறு/ஒன்று",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "ஒரு + அன்",
+          "gloss": "ஒரு மனிதன்"
         },
         {
           "form": "உலகத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "உலகம் + து",
+          "gloss": "உலகத்தில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நல்லறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + அறிவு",
+          "urichol": "புணர்ச்சி நிலைத் திரிபு",
+          "etymology": "நல் + அறிவு என்பதில் அறிவு என்பது அறிவாளர் என நீண்டுள்ளது",
+          "gloss": "நல்ல அறிவுடைய"
         },
         {
           "form": "வாள",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆளர்",
+          "urichol": "பெயர் விகுதி",
+          "etymology": "ஆள் + அ",
+          "gloss": "உடையவர்களுடைய"
         },
         {
           "form": "ரிடைப்புக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "ஏழாம் வேற்றுமைப் பொருள்",
+          "etymology": "இடை + புக்கு",
+          "gloss": "இடத்திற்குச் சென்று"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மெல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெல்",
+          "urichol": "உரிச்சொல் / குறிப்பு வினையெச்சம்",
+          "etymology": "மெல் + அ",
+          "gloss": "அமைதியாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இருப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இரு + பினும்",
+          "gloss": "இருந்தாலும்"
         },
         {
           "form": "நாயிருந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாய் + இரு",
+          "urichol": "புணர்ச்சி",
+          "etymology": "நாய் + இருந்து",
+          "gloss": "நாய் இருந்தது"
         },
         {
           "form": "தற்றே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்று",
+          "urichol": "உவம உருபு",
+          "etymology": "அத்து + ஏ",
+          "gloss": "போன்றதாகும்"
         },
         {
           "form": "இராஅது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இரா + ஆது",
+          "gloss": "சும்மா இராமல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உரைப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உரை + பினும்",
+          "gloss": "பேசினாலும்"
         },
         {
           "form": "நாய்குரைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாய் + குரை",
+          "urichol": "புணர்ச்சி",
+          "etymology": "நாய் + குரைத்து",
+          "gloss": "நாய் குரைத்த"
         },
         {
           "form": "தற்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்று",
+          "urichol": "உவம உருபு",
+          "etymology": "அத்து + உ",
+          "gloss": "போன்றது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கல்வியின் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியங்களிலும் நீதி நூல்களிலும் கல்வி கற்காதவனின் அறியாமை கடுமையாகச் சாடப்படுகிறது. அறிவுடையோர் அவையில் கல்வி அறிவற்றவனின் நிலை எள்ளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_254",
+      "references": []
+    },
+    {
+      "title": "உவமை நயம்",
+      "category": "இலக்கணம்",
+      "description": "கல்வியற்றவனின் இருப்பு மற்றும் பேச்சை நாயின் இருப்புடனும் குரைப்புடனும் ஒப்பிட்டு இகழ்வது இப்பாடலின் உவமைச் சிறப்பாகும்.",
+      "sourceVerse": "naladiyar_254",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:41.184402+00:00"
+  },
+  "yazhi_urai": "படிக்காத ஒருவன் அறிவுள்ளவர்கள் மத்தியில் போய்ச் உட்கார்ந்தால், அவன் பேசாமல் உட்கார்ந்திருந்தாலும் நாய் உட்கார்ந்த மாதிரிதான்; வாய் திறந்து பேசினாலும் நாய் குரைத்த மாதிரிதான். அறிவில்லாதவனின் இருப்புக்கும் பேச்சுக்கும் எந்த மதிப்பும் இல்லை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:41.184402+00:00"
+  },
+  "transliteration": "kallātu nīṇṭa oruvan ulakattu\nnallarivāḷar iṭaippukku - mellā\nirippinum nāyirun tatrē, irāatu\nuraippinum nāykuraith thatru.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:41.184402+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர் மற்றும் அடிதோறும் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:41.184402+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:41.184402+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:41.184402+00:00"
+  }
 }

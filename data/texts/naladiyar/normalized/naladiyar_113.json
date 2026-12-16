@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "காலாடு போழ்தில் கழிகிளைஞர் வானத்து\nமேலாடு மீனின் பலராவர் - ஏலா\nஇடரொருவர் உற்றக்கால் ஈர்ங்குன்ற நாட\nதொடர்புடையேம் என்பார் சிலர்.",
-  "urai": null,
+  "urai": "ஈரமான குன்றுகளை உடைய நாடனே! ஒருவன் செல்வம் பெற்று வாழும் காலத்தில் அவனுடன் உறவாடுபவர்கள் வானத்தில் இயங்கும் மீன்களைப் போலப் பலராவர். ஆனால், அவன் துன்பம் வந்துற்ற காலத்தில், அவனுடன் உறவுடையோம் என்று சொல்லுபவர்கள் மிகச் சிலரே ஆவர். இது உலகியல் இயல்பு ஆகும்.",
   "english": "Friends in adverse and prosperous time. When a man moves prosperonsly on, devoted kinsfolk are countless as shining stars that move in the upper heaven. But when grievous affliction haps,—Lord of the dripping hills !—few claim close alliance with him.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "காலாடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால் + ஆடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கால் (காலம்/காற்று) ஆடும் காலம்",
+          "gloss": "செழிப்பான காலம்"
         },
         {
           "form": "போழ்தில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பொழுது என்னும் சொல்லின் திரிபு",
+          "gloss": "காலத்தில்"
         },
         {
           "form": "கழிகிளைஞர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி + கிளைஞர்",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "மிக்க சுற்றத்தார்",
+          "gloss": "மிகுந்த உறவினர்"
         },
         {
           "form": "வானத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான்",
+          "urichol": "ஆறாம் வேற்றுமை உருபு",
+          "etymology": "வான் என்பதன் ஏழாம்/ஆறாம் வேற்றுமை வடிவம்",
+          "gloss": "வானத்தில் உள்ள"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மேலாடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல் + ஆடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மேலே இயங்கும்",
+          "gloss": "உயரே சஞ்சரிக்கும்"
         },
         {
           "form": "மீனின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மீன்",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "மீனை விட / மீன்களைப் போல",
+          "gloss": "மீன்களைப் போல"
         },
         {
           "form": "பலராவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர் + ஆவர்",
+          "urichol": "பาสு வினைமுற்று",
+          "etymology": "பலர் ஆவர்",
+          "gloss": "பலராவார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஏலா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏல்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "பொருந்தாத / தாங்க முடியாத",
+          "gloss": "தங்கும் இயல்பு இல்லா (அல்லது தாங்க முடியாத)"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இடரொருவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடர் + ஒருவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "துன்பத்தை ஒருவர்",
+          "gloss": "துன்பத்தை ஒருவர்"
         },
         {
           "form": "உற்றக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு + கால்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "துன்பம் அடைந்த காலத்தில்",
+          "gloss": "அடைந்த காலத்தில்"
         },
         {
           "form": "ஈர்ங்குன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈரம் + குன்றம்",
+          "urichol": "விளி",
+          "etymology": "ஈரமான மலைகளை உடைய",
+          "gloss": "குளிர்ந்த குன்றுகளை உடையவனே"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி",
+          "etymology": "நாட்டை உடையவனே",
+          "gloss": "நாடனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தொடர்புடையேம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு + உடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உறவு உடையோம்",
+          "gloss": "உறவுடையோம்"
         },
         {
           "form": "என்பார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்பது",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "என்பு + ஆர் (பன்மை விகுதி - கூறுபவர்)",
+          "gloss": "சொல்வார்கள்"
         },
         {
           "form": "சிலர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சில",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிலர் என்னும் அஃறிணை/உயர்திணைப் பெயர்",
+          "gloss": "சிலரே"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உறவினர் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "செல்வக் காலத்தில் சுற்றத்தாராகக் கூடும் மக்கள், வறுமை அல்லது துன்பக் காலத்தில் விலகிச் செல்வர் என்ற பண்டைத் தமிழகத்தின் உலகியல் உண்மையை இப்பாடல் சுட்டுகிறது.",
+      "sourceVerse": "naladiyar_113",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.076113+00:00"
+  },
+  "yazhi_urai": "நம்மால் நல்லா இருக்க முடியும் போது, நம்ம கூட சொந்தம் கொண்டாட நிறைய பேர் வருவாங்க. ஆனா, கஷ்ட காலம் வந்தா நம்ம கூட நிக்கிறதுக்கு ரொம்பக் கொஞ்ச பேருதான் இருப்பாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.076113+00:00"
+  },
+  "transliteration": "kāLāṭu pōḻtil kaḻikiḻaiñar vāṉattu\nmēlāṭu mīṉin palarāvar - ēla\niṭaroruvar uṟṟakkāl īrṅkuṉṟa nāṭa\ntoṭarpuṭaiyēm eṇbār silar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.076113+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்தமையால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நான்கு அடி வெண்பாவில் மோனை மற்றும் எதுகை நயங்கள் செம்மையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.076113+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:15.076113+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:38.844924+00:00"
+  }
 }

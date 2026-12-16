@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெறுவது கொள்பவர் தோள்போல் நெறிப்பட்டுக்\nகற்பவர்க் கெல்லாம் எளியநூல் - மற்றம்\nமுறிபுரை மேனியர் உள்ளம்போன் றியார்க்கும்\nஅறிதற் கா஢ய பொருள்.",
-  "urai": null,
+  "urai": "பணம் பெற்றுக் கொண்டு இன்பம் தருபவர்களின் தோள்களைப் போல, நெறிப்படி கற்பவர்களுக்கு நூல்கள் எளிமையானவையாக இருக்கும். ஆனால், தளிரைப் போன்ற மேனியை உடைய பரத்தையரின் உள்ளத்தைப் போல, அந்த நூல்களின் உண்மையான பொருள் யாருக்கும் எளிதில் அறிய முடியாத கடினமானதாக இருக்கும். கல்வி கற்க எளிதானாலும், அதன் உட்பொருளைப் புரிந்துகொள்வது கடினம் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The letter easy, the meaning hard. Like the charms of those who sell their love for what they gain, the sacred texts are easy to those who rightly learn then; but like the minds of these whose forms are soft as tender shoots, the meaning is hard to all.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெறுவது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "பெறு + அது",
+          "gloss": "கிடைப்பதைப்"
         },
         {
           "form": "கொள்பவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கொள் + பவர்",
+          "gloss": "பெற்றுக்கொள்பவர்"
         },
         {
           "form": "தோள்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோள்",
+          "urichol": "உவம உருபு",
+          "etymology": "தோள் + போல்",
+          "gloss": "தோள்களைப் போல"
         },
         {
           "form": "நெறிப்பட்டுக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நெறிப்பட்டு + த்",
+          "gloss": "முறைப்படி நடந்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கற்பவர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கற்பவர் + க்",
+          "gloss": "கற்பவர்களுக்கு"
         },
         {
           "form": "கெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எலாம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கு + எல்லாம்",
+          "gloss": "அனைவருக்கும்"
         },
         {
           "form": "எளியநூல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூல்",
+          "urichol": "பெயரடை",
+          "etymology": "எளிய + நூல்",
+          "gloss": "கற்க எளிய நூல்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "அசைநிலை/இடைச்சொல்",
+          "etymology": "மற்று + அம்",
+          "gloss": "ஆனால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "முறிபுரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முறி",
+          "urichol": "உவமை",
+          "etymology": "முறி + புரை",
+          "gloss": "தளிர் போன்ற"
         },
         {
           "form": "மேனியர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேனி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேனி + அர்",
+          "gloss": "உடலை உடையவர்"
         },
         {
           "form": "உள்ளம்போன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்ளம்",
+          "urichol": "உவம உருபு",
+          "etymology": "உள்ளம் + போல் + ன்",
+          "gloss": "உள்ளத்தைப் போல"
         },
         {
           "form": "றியார்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "றி + யார்க்கும்",
+          "gloss": "எல்லாருக்கும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "அறிதற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "அறிதல் + த்",
+          "gloss": "அறிவதற்கு"
         },
         {
           "form": "கா஢ய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரி",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "பொருள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருள்",
+          "gloss": "உள்ளடக்கம் அல்லது அர்த்தம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அவையறிதல்",
+      "category": "பண்பாடு",
+      "description": "அறிவோர் அவையில் பேசும் முறையையும், நூல்களின் உண்மையான பொருளை அறிந்துகொள்ளும் சிரமத்தையும் இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_317",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:45.941264+00:00"
+  },
+  "yazhi_urai": "பணம் வாங்கிக்கிட்டு அன்பு காட்டுறவங்க தோள் மாதிரி, நூல்களைக் கற்குறதுக்கு ரொம்ப எளிசு. ஆனா, தளிர்போன்ற மேனி உடையவங்களோட மனசு மாதிரி, அந்த நூல்களின் உண்மையான அர்த்தத்தைப் புரிஞ்சுக்கிறது யாருக்கும் ரொம்பக் கடினமான விஷயம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:45.941264+00:00"
+  },
+  "transliteration": "peruvathu kolpavar tholpol nerippattuk\nkarpavark kellama eliyanul - matram\nmuripurai meniyar ullambon riyarkkum\narithar kaniya porul.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:45.941264+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளால் அமைந்துள்ளது. முதலடி முதல் சொல்லும் இரண்டாம் அடி முதல் சொல்லும் மோனை நயம் பெற்று வந்துள்ளன. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் இதில் பயின்று வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:45.941264+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:45.941264+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:45.941264+00:00"
+  }
 }

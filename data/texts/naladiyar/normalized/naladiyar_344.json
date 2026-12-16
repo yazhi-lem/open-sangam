@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தினையனைத்தே யாயினும் செய்தநன் றுண்டால்\nபனையனைத்தா உள்ளுவர் சான்றோர் - பளையனைத்\nதென்றும் செயினும் இலங்கருவி நன்னாட\nநன்றில நன்றறியார் மாட்டு.",
-  "urai": null,
+  "urai": "இலங்கு அருவிகளைக் கொண்ட நல்ல நாட்டின் தலைவனே! சான்றோர் தமக்குச் செய்த சிறிய நன்மையை தினை அளவடிவத்தில் இருப்பினும், அதனைப் பனை அளவு பெரிதாகக் கருதுவர். ஆனால், நன்றியை அறியாத கீழ்மக்களுக்குப் பனை அளவு எத்தகைய நன்மைகளை எக்காலத்திலும் செய்தாலும், அது நன்மையாக மதிக்கப்படாது.",
   "english": "Small benefits seem great to the wise ; and vice versa. Lord of the goodly land of glistening torrents ! The excellent will deem any favour done them, though small as a grain of millet, to be large as a palm tree. You may constantly confer favours huge as a palm tree, but they are not benefits, when conferred on those who are not grateful.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தினையனைத்தே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தினை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தினை + அனையது + ஏ",
+          "gloss": "தினை அளவေ့"
         },
         {
           "form": "யாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆகிலும் என்பதன் சுருக்கம்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "செய்தநன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய்த + நன்",
+          "gloss": "செய்த நல்ல"
         },
         {
           "form": "றுண்டால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உண்டு + ஆல்",
+          "gloss": "உண்டென்றால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பனையனைத்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பனை + அனையது + ஆ",
+          "gloss": "பனை அளவாக"
         },
         {
           "form": "உள்ளுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உள்ளுதல்",
+          "gloss": "நினைப்பார்கள்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஓர்",
+          "gloss": "அறிவுடையோர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பளையனைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பனை + அனையது",
+          "gloss": "பனை போன்ற அளவில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தென்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்றும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்றும் + து",
+          "gloss": "எக்காலத்திலும்"
         },
         {
           "form": "செயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய் + இனும்",
+          "gloss": "செய்தாலும்"
         },
         {
           "form": "இலங்கருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இலங்கு + அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இலங்கும் அருவி",
+          "gloss": "ஒளிரும் அருவி"
         },
         {
           "form": "நன்னாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + நாடு",
+          "urichol": "விளி",
+          "etymology": "நல்ல நாடு + அ",
+          "gloss": "நல்ல நாட்டையுடையவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நன்றில",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நன்று + இல",
+          "gloss": "நன்மை இல்லாதவை"
         },
         {
           "form": "நன்றறியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்றி + அறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நன்றியை அறியாதவர்",
+          "gloss": "நன்றியுணர்வு இல்லாதவர்"
         },
         {
           "form": "மாட்டு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாட்டு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இடம்",
+          "gloss": "இடத்தில்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தினை மற்றும் பனை உவமை",
+      "category": "பண்பாடு",
+      "description": "மிகச்சிறிய தினை அளவிலான உதவியையும், மிகப்பெரிய பனை அளவாகக் கருதும் சான்றோரின் நன்றியுணர்வைப் பண்பாட்டு அடிப்படையில் இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_344",
+      "references": []
+    },
+    {
+      "title": "நன்றியிலார் குணம்",
+      "category": "பண்பாடு",
+      "description": "நன்றி அறியாதவர்க்கு எவ்வளவு பெரிய உதவிகள் செய்தாலும் அவை பயனற்றவை என்ற வாழ்வியல் உண்மையை உரைக்கிறது.",
+      "sourceVerse": "naladiyar_344",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.115338+00:00"
+  },
+  "yazhi_urai": "அருவிகள் பாயும் நாட்டின் தலைவனே! நல்லவர்கள் தனக்குச் செய்த சிறிய உதவியைப் பனைபோல் பெரிதாக மதிப்பார்கள். ஆனால், குணம் கெட்டவர்களுக்கு எவ்வித உதவிகள் செய்தாலும் அது அவர்களுக்கு நன்மையாகத் தெரியாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.115338+00:00"
+  },
+  "transliteration": "tinaiyanaittē yāyinum seythanan ṟuṇṭāl\npanaiyanaitthā uḷḷuvar sāṉṟōr - paḷaiyanaith\ntheṉṟum ceyiṉum ilaṅkaruvi naṉṇāṭa\nnaṉṟila naṉṟaṟiyār māṭṭu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.115338+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பறந்து அழகுற வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.115338+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.115338+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:35.115338+00:00"
+  }
 }

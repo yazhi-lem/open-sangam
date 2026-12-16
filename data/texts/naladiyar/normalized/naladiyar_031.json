@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அகத்தாரே வாழ்வார்என் றண்ணாந்து நோக்கிப்\nபுகத்தாம் பெறாஅர் பறங்கடை பற்றி\nமிகத்தாம் வருந்தி இருப்பரே மேலைத்\nதவத்தால் தவம்செய்யா தார்.",
-  "urai": null,
+  "urai": "முன்பிறவியில் செய்த தவத்தின் பயனாய் மனிதப் பிறவி எடுத்தும், இப் பிறவியில் தவம் செய்யாதவர்கள், வீடுபேற்று இன்மையால் வீட்டுக்குள் செல்வோரே உண்மையான வாழ்க்கை வாழ்வோர் என்று வியந்து பார்ப்பர். தாங்கள் உள்ளே நுழைய முடியாததால், முற்றத்தின் வாசலைப் பற்றிக் கொண்டு மிகவும் வருந்தி நிற்பார்கள். முற்பிறப்புத் தவமில்லாததால் இக்காலத்தில் தவம் செய்யத் தவறியவர்களின் நிலையே இதுவாகும்.",
   "english": "The door closed. Too late. ‘Yet those within are blest,' so saying, they look up, but obtain no entrance: their place is at the outer gate. There will they suffer much, who thro' lack of former penitence do no penance now. [In a former state penance won for them a human shape. As men they have now failed.]",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அகத்தாரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "அகம்",
+          "urichol": "பெயரிடைச்சொல் / ஏகார விகுதி",
+          "etymology": "அகம் என்பதிலிருந்து உருவானது",
           "gloss": null
         },
         {
           "form": "வாழ்வார்என்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினைமுற்று + என",
+          "etymology": "வாழ்வார் + என்று",
+          "gloss": "வாழ்க்கை வாழ்வோர் என்று"
         },
         {
           "form": "றண்ணாந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அண்ணாந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அண்ணா + து",
+          "gloss": "தலை நிமிர்ந்து"
         },
         {
           "form": "நோக்கிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நோக்கு + இப்",
+          "gloss": "பார்த்து"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "புகத்தாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "வினையெச்சம் + அசை",
+          "etymology": "புகுதல் என்பதிலிருந்து",
+          "gloss": "உள்ளே நுழைய"
         },
         {
           "form": "பெறாஅர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம் / பலர்பால் வினைமுற்று",
+          "etymology": "பெறாதவர்",
+          "gloss": "பெறாதவர்கள்"
         },
         {
           "form": "பறங்கடை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புறங்கடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புறம் + கடை (மருவியது)",
+          "gloss": "வெளி வாசல் / முற்றம்"
         },
         {
           "form": "பற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பற்று + இ",
+          "gloss": "பற்றிக் கொண்டு"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "மிகத்தாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மிக",
+          "urichol": "உரிச்சொல் + அசை",
+          "etymology": "மிகுதலிலிருந்து",
+          "gloss": "மிகவும்"
         },
         {
           "form": "வருந்தி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வருந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வருந்து + இ",
+          "gloss": "துன்பப்பட்டு"
         },
         {
           "form": "இருப்பரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "வினையெச்சம் / அசைநிலை",
+          "etymology": "இருத்தல் என்னும் செயலைக் குறிக்கும் சொல்",
+          "gloss": "வருந்தி நிற்பார்கள்"
         },
         {
           "form": "மேலைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "மேல் என்பதன் திரிபு",
+          "gloss": "முற்பிறப்புச்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "தவத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவம்",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "தவம் + ஆல்",
+          "gloss": "தவத்தின் பயனாய்"
         },
         {
           "form": "தவம்செய்யா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவம் செய்",
+          "urichol": "எதிர்மறை பெயரெச்சம்",
+          "etymology": "தவம் + செய் + ஆ",
+          "gloss": "தவம் செய்யாத"
         },
         {
           "form": "தார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார்",
+          "urichol": "பலர்பால் வினைமுற்று விகுதி",
+          "etymology": "அவர்கள் என்னும் பொருளது",
+          "gloss": "மனிதர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மேலைத் தவம்",
+      "category": "பண்பாடு",
+      "description": "முற்பிறவியில் செய்த தவத்தின் பயனாகவே இம்மை வாழ்வில் மனிதப் பிறவியும் நல்வாழ்வும் கிடைக்கிறது என்ற சமண, பௌத்த மற்றும் இந்து சமயக் கருத்துக்களை இப்பாடல் ஒலிக்கிறது.",
+      "sourceVerse": "naladiyar_031",
+      "references": []
+    },
+    {
+      "title": "புறங்கடை",
+      "category": "சொல்",
+      "description": "புறம் + கடை என்பது பறங்கடை என மருவி வந்துள்ளது; வீட்டின் வெளி வாசல் அல்லது முற்றம் என்று பொருள்.",
+      "sourceVerse": "naladiyar_031",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.713388+00:00"
+  },
+  "yazhi_urai": "முன்னாடி தவம் செய்யாதவங்க, இப்போ தவம் செஞ்சு வீடுபேறு அடைஞ்சவங்களை பார்த்து வியந்து நிப்பாங்க. உள்ளே போக முடியாம வாசல்லயே நின்னு ரொம்ப கஷ்டப்படுவாங்க. முற்பிறவியில தவம் பண்ணாதவங்க இப்போ தவம் செய்யாம இப்படித்தான் கஷ்டப்படுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.713388+00:00"
+  },
+  "transliteration": "akattāṟē vālvār-eṉṟ aṇṇāntu nōkkip\npukattam peṟāar paṟaṅkaṭai paṟṟi\nmikattam varunti irupparē mēlait\ntavattāl tavamseyyā tār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.713388+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒத்து வரும் மோனை நயமும், இரண்டாம் எழுத்துக்கள் ஒத்து வரும் எதுகை நயமும் கொண்டு சிறப்பாகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.713388+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:56.713388+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:29.006786+00:00"
+  }
 }

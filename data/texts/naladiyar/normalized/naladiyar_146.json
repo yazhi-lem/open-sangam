@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இனநன்மை இன்சொல்ஒன் றீதல்மற் றேனை\nமனநன்மை என்றிவை யெல்லாம் - கனமணி\nமுத்தோ டிமைக்கு முழங்குவரித் தண்சேர்ப்ப\nஇற்பிறந்தார் கண்ணே யுள.",
-  "urai": null,
+  "urai": "பெருமைமிக்க முத்துக்களும் ஒளிவிடும் மணிகளும் ஒலிக்கின்ற அலைகளை உடைய குளிர்ந்த கடற்சேர்ப்பனே! நல்லோருடன் பழகுதல், இன்சொல் கூறுதல், ஈகை குணம், மற்றும் குற்றமற்ற மனநன்மை ஆகிய நல்ல குணங்கள் யாவும் நல்ல குடிமக்களிடத்தே மட்டுமே காணப்படும்.",
   "english": "The fine qualities of the high-born. Lord of the roaring salt-sea's cool shore, where gleam rare gems with pearls!Association with the good, pleasant speech, a liberal hand, and purity of mind, —all these are only found among the nobly born.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இனநன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனம் + நன்மை",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "நல்லோருடன் கூடிய இணக்கம்",
+          "gloss": "நல்லினத்தோடு பழகுதல்"
         },
         {
           "form": "இன்சொல்ஒன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிமை + சொல் + ஒன்று",
+          "urichol": "பெயர்த்தொகுதி",
+          "etymology": "இனிமையான சொல் கூறுதல்",
+          "gloss": "இனிய சொற்களைச் சொல்லுதல்"
         },
         {
           "form": "றீதல்மற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈதல் + மற்று",
+          "urichol": "இடைச்சொல் / புணர்ச்சி விகாரம்",
+          "etymology": "ஈதல் (கொடுத்தல்) என்னும் சொல்லும் மற்று என்னும் அசைச்சொல்லும் சேர்ந்தது",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "றேனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று + ஏனை",
+          "urichol": "இடைச்சொல் / சுட்டுப் பெயர்",
+          "etymology": "மற்று என்னும் அசைச்சொல்லும் ஏனை (மற்றைய) என்னும் சொல்லும் சேர்ந்தது",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மனநன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம் + நன்மை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "தூய உள்ளம்",
+          "gloss": "மனத்தூய்மை"
         },
         {
           "form": "என்றிவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + இவை",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "கூறப்பட்ட இந்த",
+          "gloss": "என்று சொல்லப்படும் இவை"
         },
         {
           "form": "யெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லாம்",
+          "urichol": "அடுக்குத்தொடர் / அஃறிணைப் பெயர்",
+          "etymology": "முழுமையும்",
+          "gloss": "அனைத்தும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கனமணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கனம் + மணி",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பெரிய அல்லது அருமையான மணி",
+          "gloss": "அரிய மணி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "முத்தோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முத்து + ஓ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடலில் விளையும் முத்து",
+          "gloss": "முத்துக்களோடும்"
         },
         {
           "form": "டிமைக்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இமைக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒளிர்கின்ற",
+          "gloss": "ஒளிரும்"
         },
         {
           "form": "முழங்குவரித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முழங்கு + வரி + தண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒலியெழுப்பும் அலைகளை உடைய",
+          "gloss": "முழங்கும் வரிகளைக் கொண்ட"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + சேர்ப்பன்",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "குளிர்ந்த கடற்சேர்ப்பன் தலைவன்",
+          "gloss": "குளிர்ந்த கடற்சேர்ப்பனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "இற்பிறந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் + பிறந்தார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல்ல குடும்பத்தில் பிறந்தோர்",
+          "gloss": "உயர்குடியில் பிறந்தவர்"
         },
         {
           "form": "கண்ணே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + ஏ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடம் குறிக்கும் ஏகாரம்",
+          "gloss": "இடத்து மட்டுமே"
         },
         {
           "form": "யுள.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "உள்ளன",
+          "gloss": "காணப்படும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர் குடியில் பிறந்தவர்கள் என்று கருதப்படுவோர் மேற்கண்ட நல்ல குணங்களைக் கொண்டிருக்க வேண்டும் என்பதை இப்பண்பாட்டுக் குறிப்பு விளக்குகிறது.",
+      "sourceVerse": "naladiyar_146",
+      "references": []
+    },
+    {
+      "title": "ஈகை மற்றும் இன்சொல்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் இன்சொல் கூறுதலும் இல்லாதவர்க்கு ஈதலும் மிகச் சிறந்த நற்குணங்களாகப் போற்றப்படுகின்றன.",
+      "sourceVerse": "naladiyar_146",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:16.016329+00:00"
+  },
+  "yazhi_urai": "அலைகள் மோதும் குளிர்ந்த கடற் கரைக்கு உரியவனே! நல்லவர்களுடன் பழகுதல், இனிமையாகப் பேசுதல், வாரி வழங்குதல், நல்ல மனம் கொண்டிருத்தல் ஆகிய உயர் குணங்கள் எல்லாமே நல்ல குடும்பத்தில் பிறந்தவர்களிடம் மட்டுமே இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:16.016329+00:00"
+  },
+  "transliteration": "inaṉaṉmai iṉsoloṉ ṟītalmaṟ ṟēṉai\nmaṉaṉmai eṉṟivai yellām - kaṉamaṇi\nmuṭṭhō ṟimaikku muḻaṅkuvarit taṇsēṟpa\niṟpiṟantāṟ kaṇṇē yuḷa",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:16.016329+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்துக்கள் ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்துக்கள் ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ள விதியைப் பின்பற்றுகிறது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:16.016329+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:16.016329+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:43.574315+00:00"
+  }
 }

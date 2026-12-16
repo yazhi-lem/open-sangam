@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மனைப்பாசம் கைவிடாய் மக்கட்கென் றேங்கி\nஎனைத்தூழி வாழ்தியோ, நெஞ்சே - எனைத்தும்\nசிறுவரையே யாயினும் செய்தநன் றல்லால்\nஉறுபயனோ இல்லை உயிர்க்கு.",
-  "urai": null,
+  "urai": "நெஞ்சமே, நீ இல்லத்தின் மீது வைத்துள்ள பற்றைக் கைவிடாமல், மக்களுக்காக ஏங்கிப் பல ஊழிக்காலம் வாழப் போகிறாயோ? மனிதன் செய்யும் எத்துணை சிறிய நன்மையாக இருந்தாலும், அதையன்றி உயிர்க்குப் பயன் தரும் வேறு எப்பொருளும் இல்லை. செய்த அறம் மட்டுமே உயிரை உயர்த்தும்; மற்ற பற்றுகள் பயனற்றவை.",
   "english": "To do good is life's gain. O mind! thou leavest not the bonds of home. How many cycles, pray, with thou live yearning still for children? Save the good he has done, however small its measure may be, there is no true result to any living soul. அறத்துப்பால் முற்றும்.   End of Part I. பகுதி 2. பொருட்பால் /  PART II. ON WEALTH",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மனைப்பாசம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனை + பாசம்",
+          "urichol": "பெயரெச்சம் / பெயர்ச்சொல்",
+          "etymology": "மனை (வீடு) மற்றும் பாசம் (பற்று) சேர்ந்த கூட்டுச் சொல்",
+          "gloss": "வீட்டுப் பற்று"
         },
         {
           "form": "கைவிடாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைவிடு",
+          "urichol": "எதிர்மறை ஏவல் வினைமுற்று",
+          "etymology": "கைவிடு என்னும் வினைச்சொல் எதிர்மறையில் வருவது",
+          "gloss": "கைவிடாதே"
         },
         {
           "form": "மக்கட்கென்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மக்கள் + என்று + என்",
+          "urichol": "பெயர்ச்சொல் + இடைச்சொல்",
+          "etymology": "மக்கள் என்று எண்ணி என்னும் பொருளில் வந்தது",
+          "gloss": "மக்களுக்காக என்று"
         },
         {
           "form": "றேங்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஏங்குதல் என்பதன் திரிபு",
+          "gloss": "ஏங்கி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எனைத்தூழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனைத்து + ஊழி",
+          "urichol": "இடைச்சொல் + பெயர்ச்சொல்",
+          "etymology": "எத்தனை ஊழிக்காலம் என்னும் பொருள்கொண்டது",
+          "gloss": "எத்தனை ஊழிக்காலம்"
         },
         {
           "form": "வாழ்தியோ,",
-          "root": null,
+          "root": "வாழ்",
           "urichol": null,
           "etymology": null,
           "gloss": null
         },
         {
           "form": "நெஞ்சே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சு",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "மனதைக் குறிக்கும் சொல்",
+          "gloss": "மனமே"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எனைத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனைத்து",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எப்பொழுதும் / சிறிதளவும்",
+          "gloss": "சிறிதளவும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சிறுவரையே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுவரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மிகச் சிறிய அளவு",
+          "gloss": "சிறிய அளவே"
         },
         {
           "form": "யாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும் என்னும் பொருள்கொண்டது",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "செய்தநன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய் + நன்மை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செய்த நன்மைகள்",
+          "gloss": "செய்த நல்ல"
         },
         {
           "form": "றல்லால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்லால்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தவிர என்னும் பொருள் தரும்",
+          "gloss": "அல்லாமல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உறுபயனோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு + பயன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மிக்க பயன்",
+          "gloss": "உண்மையான பயன்"
         },
         {
           "form": "இல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்லை",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "இன்மைப் பொருள் தரும் சொல்",
+          "gloss": "இல்லை"
         },
         {
           "form": "உயிர்க்கு.",
-          "root": null,
-          "urichol": null,
+          "root": "உயிர்",
+          "urichol": "வேற்றுமை உருபேற்ற பெயர்",
           "etymology": null,
-          "gloss": null
+          "gloss": "உயிருக்கு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மனைப்பாசம்",
+      "category": "பண்பாடு",
+      "description": "வீடு மற்றும் குடும்பம் மீது மானிடர் கொண்டுள்ள பற்றினைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_130",
+      "references": []
+    },
+    {
+      "title": "நன்மை",
+      "category": "சொல்",
+      "description": "உயிருக்கு உறுதுணையாய் நிற்கும் அறச்செயல்களைக் குறிக்கும் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_130",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:43.030982+00:00"
+  },
+  "yazhi_urai": "மனமே, குடும்பப் பற்றை விட்டுவிட்டுப் பிள்ளைகளுக்காக ஏங்கி எக்காலமும் வாழ முடியுமா? நாம் செய்யும் சிறிய நல்ல காரியங்களைத் தவிர, இந்த உயிருக்கு வேறு எந்தப் பயனும் கிடையாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:43.030982+00:00"
+  },
+  "transliteration": "manaippaasam kaividaay makkatk'en rēṅki\nenaithuuzhi vaazhdiyo, neñcē - enaithum\nsiruvaraiyae yaayinum seythanan rallaal\nurupayano illai uyirkku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:43.030982+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் மரபுக்கேற்ப வெண்பா யாப்பில் (நேரிசை வெண்பா) நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் முதலெழுத்து ஒன்றி வருவது மோனை ஆகும்; இரண்டாம் எழுத்து ஒன்றி வருவது எதுகை ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:43.030982+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:43.030982+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:40.689509+00:00"
+  }
 }

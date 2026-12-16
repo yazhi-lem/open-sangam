@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "விளக்கொளியும் வேசையர் நட்பும் இரண்டும்\nதுளக்கற நாடின்வே றல்ல - விளக்கொளியும்\nநெய்யற்ற கண்ணே அறுமே, அவரன்பும்\nகையற்ற கண்ணே அறும்.",
-  "urai": null,
+  "urai": "விளக்கின் ஒளியும் விலைமகளிரின் நட்பும் ஆகிய இரண்டும் ஐயமற ஆராய்ந்து பார்த்தால் வேறுபட்டவை அல்ல. விளக்கின் ஒளியானது நெய் தீர்ந்த வுடனே அணைந்துவிடும்; அதுபோலவே, விலைமகளிரின் அன்பும் பொருள் இல்லாத நிலை வந்த வுடனே இல்லாது போய்விடும்.",
   "english": "The wantons' mercenary character. The lamp's light and harlot's love examined well are seen to differ not a whit; the lamp's light goes out when the feeding oil is consumed ! and the harlot's love is spent when the lavish hand has spent its wealth.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "விளக்கொளியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளக்கு + ஒளி",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "விளக்கின் வெளிச்சம்",
+          "gloss": "விளக்கின் ஒளியும்"
         },
         {
           "form": "வேசையர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேசை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விலைமகளிர்",
+          "gloss": "விலைமகளிரின்"
         },
         {
           "form": "நட்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ந நட்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உறவு",
+          "gloss": "நட்பும்"
         },
         {
           "form": "இரண்டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரண்டு",
+          "urichol": "எண்ணுப்பெயர்",
+          "etymology": "இரு பொருள்கள்",
+          "gloss": "ஆகிய இரண்டும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "துளக்கற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துளக்கு + அற",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஐயமின்றி / குறைவின்றி",
+          "gloss": "ஐயமற"
         },
         {
           "form": "நாடின்வே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு + இன் + வேறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆராய்ந்து பார்த்தால்",
+          "gloss": "ஆராய்ந்தால் வேறு"
         },
         {
           "form": "றல்ல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "ஈறு கெட்ட எதிர்மறைப் பெயரெச்சம் / ஐயப்பாடு",
+          "etymology": "அல் + அ",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விளக்கொளியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளக்கு + ஒளி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீப வெளிச்சம்",
+          "gloss": "விளக்கின் ஒளியும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நெய்யற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய் + அற்ற",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "எண்ணெய் இல்லாத",
+          "gloss": "நெய் இல்லாத"
         },
         {
           "form": "கண்ணே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடத்தில் / பொழுதில்",
+          "gloss": "இடத்திலே"
         },
         {
           "form": "அறுமே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "நின்றுவிடும்",
+          "gloss": "அற்றுப் போய்விடும்"
         },
         {
           "form": "அவரன்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர் + அன்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அவர்களின் அன்பு",
+          "gloss": "அவர்களுடைய அன்பும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கையற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை + அற்ற",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பொருள் இழந்த",
+          "gloss": "பொருள் இல்லாத"
         },
         {
           "form": "கண்ணே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பொழுதில்",
+          "gloss": "காலத்திலே"
         },
         {
           "form": "அறும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "நின்றுவிடும்",
+          "gloss": "முடிந்துவிடும்."
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வேசையர் நட்பு",
+      "category": "பண்பாடு",
+      "description": "பொருளை எதிர்பார்த்து மட்டுமே கொள்ளப்படும் தற்காலிக உறவு விலைமகளிர் நட்பு எனப்படுகிறது.",
+      "sourceVerse": "naladiyar_371",
+      "references": []
+    },
+    {
+      "title": "விளக்கு ஒப்புமை",
+      "category": "பண்பாடு",
+      "description": "பொருளுள்ளவரை விளங்கும் நட்பை, எண்ணெய் உள்ளவரை எரியும் விளக்குடன் ஒப்பிடும் சங்க இலக்கிய மரபு.",
+      "sourceVerse": "naladiyar_371",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.754102+00:00"
+  },
+  "yazhi_urai": "தீபத்தின் வெளிச்சமும் விலைமாதரின் அன்பும் ஒரே மாதிரிதான். விளக்கில் எண்ணெய் தீர்ந்தால் வெளிச்சம் நின்றுவிடும்; அதுபோலவே, கையில் பணம் தீர்ந்தால் விலைமாதரின் அன்பும் முடிந்துவிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.754102+00:00"
+  },
+  "transliteration": "viḷakkoḷiyum vēsaiyar naṭpum iraṇṭum\ntuḷakkara nāḍinvē ṟalla - viḷakkoḷiyum\nneyyarra kaṇṇē aṟumē, avaranpum\nkaiyarra kaṇṇē aṟum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.754102+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்தது. இரண்டாம் சீரின் முதலெழுத்து ஒன்றிவருதல் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவருதல் எதுகை நயமும் கொண்டு அழகு சேர்க்கிறது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.754102+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:25.754102+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:49.009774+00:00"
+  }
 }

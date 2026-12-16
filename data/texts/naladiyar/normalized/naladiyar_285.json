@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பிறந்த குலமாயும் பேராண்மை மாயும்\nசிறந்ததங் கல்வியும் மாயும் - கறங்கருவி\nகன்மேல் க்ழுஉங் கணமலை நன்னாட\nஇன்மை தழுவப்பட் டார்க்கு.",
-  "urai": null,
+  "urai": "ஒலிக்கும் அருவிகள் பாறைகளின் மீது வீழும் வளமான மலைநாட்டின் தலைவனே! ஒருவரைப்贫மை (வறுமை) வந்து தழுவிக் கொண்டால், அவர் பிறந்த குலத்தின் பெருமை அழியும், அவரது ஆண்மையும் மறைந்துபோகும்; அவர் கற்ற சிறந்த கல்வியின் பயனும் இல்லாமல் போய்விடும்.",
   "english": "Nothing benefits the poor man. Lord of the pleasant land of clustering hills whose crags are washed by sounding waterfalls !—Their race is nought, their manly prowess is nought, their rare learning is nought, when men are held in poverty's embrace.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பிறந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிற",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பிறத்தல் என்ற வினைப்பகுதியில் இருந்து வந்தது",
+          "gloss": "பிறந்த"
         },
         {
           "form": "குலமாயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குலம்",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "குலம் என்ற சொல்லுடன் உம் சேர்ந்து நின்றது",
+          "gloss": "குலப்பெருமையும் அழியும்"
         },
         {
           "form": "பேராண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேராண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய + ஆண்மை",
+          "gloss": "பெருமை மிக்க ஆண்மை"
         },
         {
           "form": "மாயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "மாய் என்ற சொல்லின் வடிவம்",
+          "gloss": "அழியும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சிறந்ததங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறந்த",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சிற - சிறந்த",
+          "gloss": "மேலானதான"
         },
         {
           "form": "கல்வியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்வி",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "கல் என்ற வேரிலிருந்து உருவானது",
+          "gloss": "கல்வியும்"
         },
         {
           "form": "மாயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "மாய் என்ற சொல்லின் வடிவம்",
+          "gloss": "அழியும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கறங்கருவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கறங்கு + அருவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒலிக்கும் அருவி",
+          "gloss": "ஒலிக்கும் அருவி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கன்மேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல் + மேல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கல் (பாறை) மேல்",
+          "gloss": "பாறையின் மேல்"
         },
         {
           "form": "க்ழுஉங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழுவு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கழுவுகின்ற",
+          "gloss": "கழுவுகின்ற"
         },
         {
           "form": "கணமலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கணம் + மலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூட்டமான மலை",
+          "gloss": "மலைத் கூட்டங்களைக் கொண்ட"
         },
         {
           "form": "நன்னாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + நாடு",
+          "urichol": "விளி, பெயர்ச்சொல்",
+          "etymology": "நல்ல நாட்டை உடையவனே",
+          "gloss": "நல்ல நாட்டையுடையவனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "இன்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல்லாமை என்ற சொல்லின் வடிவம்",
+          "gloss": "வறுமை"
         },
         {
           "form": "தழுவப்பட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தழுவு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "தழுவப்பட்ட",
+          "gloss": "தழுவப்பட்ட"
         },
         {
           "form": "டார்க்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அர் + கு",
+          "urichol": "வேற்றுமை உருபு",
+          "etymology": "உடையவர்க்கு",
+          "gloss": "மக்களுக்கு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வறுமையின் கொடுமை",
+      "category": "பண்பாடு",
+      "description": "தமிழ்ச் சமூகத்தில் வறுமை என்பது ஒரு மனிதனின் குலம், கல்வி, ஆண்மை ஆகிய அனைத்துச் சிறப்புகளையும் மங்கச் செய்யும் கொடிய நிலையாகக் கருதப்பட்டது என்பதை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_285",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:45.934645+00:00"
+  },
+  "yazhi_urai": "அருவி கொட்டும் மலைநாடனே! வறுமை வந்து சேர்ந்துவிட்டால், ஒருவருடைய குலப்பெருமை, ஆண்மை, மற்றும் அவர் கற்ற கல்வி ஆகிய அனைத்தும் இல்லாமல் அழிந்துபோகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:45.934645+00:00"
+  },
+  "transliteration": "piṟanta kulamāyum pērāṇmai māyum\nsiṟantataṅ kalviyum māyum - kaṟaṅkaruvi\nkanmēl kḻuuṅ kaṇamulai naṉṉāṭa\niṉmai taḻuvappaṭ ṭārkku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:45.934645+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நான்கு அடிகளில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவின் இலக்கணத்திற்கேற்ப வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:45.934645+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:45.934645+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:45.934645+00:00"
+  }
 }

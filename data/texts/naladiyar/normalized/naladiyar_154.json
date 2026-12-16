@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "செல்வுழிக் கண்ணொருநாள் காணினும் சான்றவர்\nதொல்வழிக் கேண்மையிற் றோன்றப் புரிந்தியாப்பர்\nநல்வரை நாட. சிலநாள் அடிப்படின்\nகல்வரையும் உண்டாம் நெறி.",
-  "urai": null,
+  "urai": "நல்ல மலர்களை உடைய நாட்டிற்குரியவனே! உயர்ந்த சான்றோர்கள், தாங்கள் செல்லும் வழியில் ஒருநாள் மட்டுமே ஒருவரைக்கண்டாலும், அதனைப் பழைமையான நட்பைப் போலத் தோன்றுமாறு விரும்பி அன்பு செய்வார்கள். அது எத்தகையது என்றால், சில நாள்கள் தொடர்ந்து நடந்தால் பாறைகள் நிறைந்த மலையிலும் ஒரு பாதை உண்டாவது போன்றது ஆகும்.",
   "english": "The good never forget even a casual acquaintance. Lord of the land of goodly hills ! —If trodden for a few days a path is formed over even the craggy hill; so excellent persons, though they have seen (worthy) men only for one day, as they were travelling, will bind them to their soul, exhibiting all the marks of an ancient friendship.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "செல்வுழிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செல் + உழிக்",
+          "gloss": "செல்லும் வழியின்கண்"
         },
         {
           "form": "கண்ணொருநாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "கண் + ஒரு + நாள்",
+          "gloss": "ஒருநாள் கண்டாலும்"
         },
         {
           "form": "காணினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "காண் + இனும்",
+          "gloss": "கண்டபோதிலும்"
         },
         {
           "form": "சான்றவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சால் + ஆர் + அர்",
+          "gloss": "உயர்ந்தோர்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "தொல்வழிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொல்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "தொல் + வழி",
+          "gloss": "பழைய வழியைப் போல"
         },
         {
           "form": "கேண்மையிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேண்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கேண்மை + இன்",
+          "gloss": "நட்பைப் போல"
         },
         {
           "form": "றோன்றப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தோன்று + அப்",
+          "gloss": "விளங்குமாறு"
         },
         {
           "form": "புரிந்தியாப்பர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புரி",
+          "urichol": "வினைமுற்று",
+          "etymology": "புரிந்து + யாப்பர்",
+          "gloss": "விரும்பிச் சேர்த்துக்கொள்வர்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "நல்வரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "நல் + வரை",
+          "gloss": "நல்ல மலை"
         },
         {
           "form": "நாட.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி",
+          "etymology": "நாடு + அ",
+          "gloss": "நாட்டை உடையவனே"
         },
         {
           "form": "சிலநாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சில",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சில + நாள்",
+          "gloss": "சில நாள்கள்"
         },
         {
           "form": "அடிப்படின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடிபடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "அடி + படு",
+          "gloss": "காலால் மிதிக்கப்பட்டால்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கல்வரையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கல் + வரை + உம்",
+          "gloss": "கல் மலையிலும்"
         },
         {
           "form": "உண்டாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உண்டு + ஆம்",
+          "gloss": "உண்டாகும்"
         },
         {
           "form": "நெறி.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெறி",
+          "gloss": "வழி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சான்றோர் பண்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்தோர்கள் ஒருநாள் கண்டவரிடத்தும் பழைமையான நட்போடு பழகுவர் என்ற பண்பாட்டுக் கருத்து இப்பாடலில் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_154",
+      "references": []
+    },
+    {
+      "title": "இயற்கை உவமை",
+      "category": "பண்பாடு",
+      "description": "தொடர்ந்து நடப்பதால் மலையிலும் வழி தோன்றுவது போல, தொடர் பழக்கத்தினால் நட்பு வளரும் என்ற உவமை கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_154",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:28.069353+00:00"
+  },
+  "yazhi_urai": "நல்ல மலைகளை உடைய தலைவனே! சான்றோர்கள் ஒரு நாள் மட்டும் பார்த்தவர்களாக இருந்தாலும், பழகுவதற்கு இனிய பழைய நண்பர்களைப் போல அன்போடு பழகுவார்கள். சில நாள்கள் தொடர்ந்து நடந்தால் பாறைக் மலையிலும் வழி உண்டாவது போல, அவர்களின் அன்பு நாளடைவில் பெருகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:28.069353+00:00"
+  },
+  "transliteration": "selvuḻik kaṇṇoru nāḷ kāṇiḻum sāṇṟavar\ntolvaḻik kēṇmaiyiṟ ṟōṉṟap purintiyāppaṟ\nnalvarai nāḍa. sila nāḷ aḍaṭpiṉ\nkalvaraiyum uṇḍām neṟi.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:28.069353+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தமையால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் இப்பாடலில் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:28.069353+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:28.069353+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:35.751769+00:00"
+  }
 }

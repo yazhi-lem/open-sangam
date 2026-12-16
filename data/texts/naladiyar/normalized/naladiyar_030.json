@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கேளாதே வந்து கிளைகளாய் இல்தோன்றி\nவாளாதே போவரால் மாந்தர்கள் - வாளாதே\nசேக்கை மரன்ஒழியச் சேண்நீங்கு புள்போல\nயாக்கை தமர்க்கொழிய நீத்து.",
-  "urai": null,
+  "urai": "மனிதர்கள் எவரும் அழைக்காமலேயே இவ்வுலகில் உறவினர்களாக வந்து தம் வீட்டில் தோன்றி, இறுதியில் யாரிடமும் சொல்லாமல் பிரிந்து செல்வர். கூடுள்ள மரத்தை விட்டுப் பறவை ದೂರச் செல்வது போல, தம் உடலை உறவினர்களுக்கு விட்டுவிட்டு உயிர் பிரிந்து செல்லும். இவ்வுலகில் மனிதர்களின் உறவும் வாழ்வும் நிலையற்றவை என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "All human relationships merely temporary. Unasked men come, appear in the home as kinsmen, and then silently go. As the bird silently deserts the tree where its nest yet remains, and goes far off, so these leave but their body to their friends.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கேளாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கேள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கேள் + ஆ + தே",
+          "gloss": "யாரும் கேட்காமல் (அடிக்காமல்/அழைக்காமல்)"
         },
         {
           "form": "வந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வந்து",
+          "gloss": "வந்து"
         },
         {
           "form": "கிளைகளாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிளை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கிளை + கள் + ஆய்",
+          "gloss": "உறவினர்களாக"
         },
         {
           "form": "இல்தோன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இல் + தோன்றி",
+          "gloss": "வீட்டில் தோன்றி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வாளாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாளா",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வாளா + தே",
+          "gloss": "சும்மா / பேசாமல்"
         },
         {
           "form": "போவரால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போ",
+          "urichol": "வினைமுற்று",
+          "etymology": "போவர் + ஆல்",
+          "gloss": "செல்வார்கள்"
         },
         {
           "form": "மாந்தர்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாந்தர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மாந்தர் + கள்",
+          "gloss": "மனிதர்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வாளாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாளா",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வாளா + தே",
+          "gloss": "சும்மா / பேசாமல்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சேக்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேக்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சேக்கை",
+          "gloss": "கூடு / படுக்கை"
         },
         {
           "form": "மரன்ஒழியச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மரம் + ஒழிய + ச்",
+          "gloss": "மரம் எஞ்சியிருக்க"
         },
         {
           "form": "சேண்நீங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சேண் + நீங்கு",
+          "gloss": "தொலைவில் நீங்கும்"
         },
         {
           "form": "புள்போல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புள்",
+          "urichol": "உவம உருபு",
+          "etymology": "புள் + போல",
+          "gloss": "பறவையைப் போல"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "யாக்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாக்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "யாக்கை",
+          "gloss": "உடல்"
         },
         {
           "form": "தமர்க்கொழிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தமர் + கு + ஒழிய",
+          "gloss": "உறவினர்கள் எஞ்சும்படி"
         },
         {
           "form": "நீத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீத்து",
+          "gloss": "விட்டுவிட்டு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "யாக்கை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "உடலின் நிலையாமையையும் மனித உறவுகளின் தற்காலிகத் தன்மையையும் தமிழ் இலக்கியங்கள் பலவும் வலியுறுத்துகின்றன.",
+      "sourceVerse": "naladiyar_030",
+      "references": []
+    },
+    {
+      "title": "புள் போல",
+      "category": "சொல்",
+      "description": "புள் என்பது பறவையைக் குறிக்கும் சங்ககாலச் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_030",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:47.617678+00:00"
+  },
+  "yazhi_urai": "யாரும் கூப்பிடாமலேயே உறவினர்களாக்கிக்கொண்டு வீட்டிற்கு வரும் மனிதர்கள், இறுதியில் யாரிடமும் சொல்லாமலேயே உலகை விட்டுப் போய்விடுவார்கள். மரத்தை விட்டுப் பறவை பறந்து செல்வது போல, அவர்கள் உடலை மட்டும் விட்டுவிட்டுப் பிரிந்து செல்வார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:47.617678+00:00"
+  },
+  "transliteration": "kēḷātē vantu kiḷaihaḷāy iltōṉṟi\nvāḷātē pōvarāl māntarkaḷ - vāḷātē\nsēkkai maraṉoḻiyac sēṇnīṅku puḷpōla\nyākkai tamaṟkoḻiya nīttu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:47.617678+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பொருத்தமாகக் கொண்டு பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:47.617678+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:47.617678+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:47.617678+00:00"
+  }
 }

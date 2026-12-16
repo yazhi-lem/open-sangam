@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உளநாள் சிலவால் உயிர்க்கேமம் இன்றால்,\nபலர்மன்னுந் தூற்றும் பழியால், - பலருள்ளும்\nகண்டாரோ டெல்லாம் நகாஅ தெவனொருவன்\nதண்டித் தனிப்பகை கோள்.",
-  "urai": null,
+  "urai": "மனிதனின் வாழும் நாட்கள் மிகவும் சிலவே ஆகும்; அவனது உயிருக்கு நிலையான பாதுகாப்பும் இல்லை. பலரும் பழித்துத் தூற்றும் தீய செயல்களையும் அவன் செய்கிறான். அத்தகைய நிலையில், பலரோடும் சேர்ந்து இணக்கமாகச் சிரிக்காமல், ஒருவன் மட்டும் தனித்து மாறுபட்டுப் பகை கொள்வது எதற்காக?",
   "english": "Misanthropy. Since being's days are few, and life no safeguardowns, and guilt by many blamed is rife, mid many men, why, laughing not with all they see, should any sulk apart, and nurse a sullen hate ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உளநாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + நாள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உள்ள நாட்கள்",
+          "gloss": "வாழும் நாட்கள்"
         },
         {
           "form": "சிலவால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சில",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "சில + ஆல்",
+          "gloss": "சிலவே ஆகும்"
         },
         {
           "form": "உயிர்க்கேமம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயிர் + கேமம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயிரின் பாதுகாப்பு",
+          "gloss": "உயிருக்குரிய பாதுகாப்பு"
         },
         {
           "form": "இன்றால்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இன்மை + ஆல்",
+          "gloss": "இல்லை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பலர்மன்னுந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர் + மன்னு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பலரும் நிலைபெற்ற",
+          "gloss": "பலரும் நிலைத்திருக்கும்"
         },
         {
           "form": "தூற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பழித்துச் சொல்லும்",
+          "gloss": "பழித்துரைக்கும்"
         },
         {
           "form": "பழியால்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழிச் செயல்",
+          "gloss": "பழியினால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பலருள்ளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர் + உள்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பலருக்குள்ளும்",
+          "gloss": "பலர் நடுவிலும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கண்டாரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண்டாரோடு",
+          "gloss": "பார்த்தவர்களுடன்"
         },
         {
           "form": "டெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "அடுக்குத் தொடர்",
+          "etymology": "எல்லாரும்",
+          "gloss": "எல்லாரோடும்"
         },
         {
           "form": "நகாஅ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நகை",
+          "urichol": "செய்யுளிசை அளபெடை",
+          "etymology": "சிரித்து",
+          "gloss": "சிரிக்காமல்"
         },
         {
           "form": "தெவனொருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எவன் + ஒருவன்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "எவன் ஒருவன்",
+          "gloss": "எவன் ஒருவன்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தண்டித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்டி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தனித்து",
+          "gloss": "தனித்து"
         },
         {
           "form": "தனிப்பகை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தனி + பகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தனித்த பகை",
+          "gloss": "தனித்துப் பகைத்தல்"
         },
         {
           "form": "கோள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "தொழில் பெயர்",
+          "etymology": "கொள்ளுதல்",
+          "gloss": "கொள்ளுதல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புல்லறிவாண்மை",
+      "category": "பண்பாடு",
+      "description": "அறிவற்றவர்கள் செய்யும் பயனற்ற செயல்களையும், அதனால் விளையும் தீங்குகளையும் சுட்டிக்காட்டும் இயல்புடையது இப்பாடல்.",
+      "sourceVerse": "naladiyar_324",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:59.469990+00:00"
+  },
+  "yazhi_urai": "நாம வாழுற நாளு கொஞ்சம்தான், உயிருக்கு உறுதியும் இல்ல. எல்லாரும் தூத்துற பளியும் நம்ம மேல இருக்கு. அப்படி இருக்கும்போது, எல்லாரும் கூடச் சேர்ந்து சிரிக்காம, ஒருத்தன் மட்டும் எதுக்குத் தனித்துப் பகைச்சுக்கணும்?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:59.469990+00:00"
+  },
+  "transliteration": "uḷanāḷ silavāl uyirkkēmam inṟāl,\npalarmannun tūṟṟum paḻiyāl, - palaruḷḷum\nkaṇṭārō ṭellām nakāa ṉevaḻoruvaḻ\ntaṇṭit taḻippakai kōḷ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:59.469990+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நாலடி வெண்பா) அமைந்தது. நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:59.469990+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:59.469990+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:59.469990+00:00"
+  }
 }

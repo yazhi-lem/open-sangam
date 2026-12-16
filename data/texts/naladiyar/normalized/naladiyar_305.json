@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கரவாத திண்ணன்பின கண்ணன்னார் கண்ணும்\nஇரவாது வாழ்வதாம் வாழ்க்கை - இரவினை\nஉள்ளுங்கால் உள்ளம் உருகுமால் என்கொலோ\nகொள்ளுங்கால் கொள்வார் குறிப்பு.",
-  "urai": null,
+  "urai": "மறைவின்றிப் பொருளைத் தந்து உதவும் கண்களைப் போன்ற அன்புடையவரிடத்திலும் சென்று கேட்காமல், இரவாமல் வாழ்வதே சிறந்த வாழ்க்கையாகும். இரவுக் கொடையைக் குறித்து நினைக்கும் போதே உள்ளம் வெட்கத்தால் உருகுகின்றது; அப்படிப்பட்ட நிலையில், பொருளைப் பெற்றுக்கொள்ளும் போது அதைக் கொடுப்பவர்களின் மனநிலைதான் என்னவோ?",
   "english": "Mendicancy is always painful. To live asking naught even from those dear as an eye, whose love is sure, and who never refuse, is happy life. Since the mind dissolves in shame at the very thought of beggary,— when men receive alms, what are the receivers' thoughts, I pray ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கரவாத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரவா",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "கரத்தல் (மறைத்தல்) என்பதன் எதிர்மறை",
+          "gloss": "மறைக்காத / வஞ்சிக்காத"
         },
         {
           "form": "திண்ணன்பின",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திண் அன்பு",
+          "urichol": "பண்புத்தொகை / அஃறிணைப் பன்மை",
+          "etymology": "திண்மை + அன்பு",
+          "gloss": "உறுதியான அன்பினை உடைய"
         },
         {
           "form": "கண்ணன்னார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "உவம உருபு ஏற்றுவந்த பெயர்",
+          "etymology": "கண் + அன்னாார்",
+          "gloss": "கண்ணைப் போன்றவர்கள்"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடப்பற்று ஏழாம் வேற்றுமை உருபு",
+          "etymology": "வேற்றுமை உருபு சேர்ந்த சொல்",
+          "gloss": "இடத்திலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இரவாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரவு",
+          "urichol": "செய்து என் எச்சம்",
+          "etymology": "இரத்தல் (கேட்டல்) என்பதன் எதிர்மறை",
+          "gloss": "யாசகம் கேட்காமல்"
         },
         {
           "form": "வாழ்வதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினையாலணையும் பெயர் / அசை",
+          "etymology": "வாழ் + து + ஆம்",
+          "gloss": "வாழ்வதாகும்"
         },
         {
           "form": "வாழ்க்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "வாழ் + கை",
+          "gloss": "வாழ்க்கை முறை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இரவினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரவு",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு ஏற்ற சொல்",
+          "etymology": "இரவு + ஐ",
+          "gloss": "யாசகம் கேட்பதை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உள்ளுங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "காலம் காட்டும் வினையெச்சம்",
+          "etymology": "உள் + உம்கால்",
+          "gloss": "நினைக்கும் போது"
         },
         {
           "form": "உள்ளம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள்ளுதல் என்பதன் அடி",
+          "gloss": "மனம்"
         },
         {
           "form": "உருகுமால்",
-          "root": null,
+          "root": "உருக்கு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உருக்கு என்னும் வேரிலிருந்து பிறந்த சொல்",
+          "gloss": "மனம் தளர்ந்து வருந்தும்"
         },
         {
           "form": "என்கொலோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "என் + கொல் + ஓ",
+          "gloss": "என்னவோ"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கொள்ளுங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "காலம் காட்டும் வினையெச்சம்",
+          "etymology": "கொள் + உம்கால்",
+          "gloss": "பெற்றுக்கொள்ளும் போது"
         },
         {
           "form": "கொள்வார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "பலர்பால் வினைமுற்று",
+          "etymology": "கொள் + வார்",
+          "gloss": "பெற்றுக்கொள்பவர்"
         },
         {
           "form": "குறிப்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குறித்தல்",
+          "gloss": "உள்ளக்கருத்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இரவச்சம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் பிறரிடம் சென்று பொருள் கேட்டுப் பெறுவது (இரத்தல்) இகழ்ச்சியாகவும் அவமானமாகவும் கருதப்பட்டது.",
+      "sourceVerse": "naladiyar_305",
+      "references": []
+    },
+    {
+      "title": "கண்ணன்னார்",
+      "category": "சொல்",
+      "description": "கண்ணைப் போன்றவர்கள் என்று உவமையாகக் கூறப்பட்ட அன்பான உறவினர்களைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_305",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:23.797683+00:00"
+  },
+  "yazhi_urai": "நம் கண்ணைப் போல அன்பானவர்களிடம் கூட எதையுமே போய் கேட்காமல் வாழ்வதுதான் உண்மையான வாழ்க்கை. யாசகம் கேட்பதை நினைத்தாலே மனம் உருகுகிறது; அப்படியிருக்கும் போது, பிச்சை வாங்கும் போது கொடுப்பவர்களின் மனம் எப்படி இருக்குமோ என்று கவலை ஏற்படுகிறது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:23.797683+00:00"
+  },
+  "transliteration": "karavāta tiṇṇaṉpiṉ kaṇṇaṉṉār kaṇṇum\niravātu vāḻvatām vāḻkkai - iraviṉai\nuḷḷuṅkāl uḷḷam urukumāl eṉkoḷo\nkoḷḷuṅkāl koḷvār kuṟippu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:23.797683+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியார் நூலைச் சார்ந்த வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:23.797683+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:23.797683+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:30.686782+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெயற்பால் மழைபெய்யாக் கண்ணும் உலகம்\nசெயற்பால செய்யா விடினும் - கயற்புலால்\nபுன்னை கடியும் பொருகடல் தண்சேர்ப்ப.\nஎன்னை உலகுய்யு மாறு.",
-  "urai": null,
+  "urai": "மழை பெய்ய வேண்டிய காலத்தில் பெய்யாமல் பொய்த்தாலும், உலகத்தில் வாழும் மக்கள் தம்மால் செய்யப்பட வேண்டிய அறச்செயல்களைச் செய்யாமல் விட்டாலும், கடலலைகள் மோதுகின்ற குளிர்ந்த கடற்சேர்ப்பனே, இந்த உலகம் தப்பிப்பிழைக்கும் வழிதான் யாது? கயல் மீன்களின் நாற்றத்தைப் புன்னை மரத்தின் நறுமணம் போக்கும் கடற்கரைக்குரிய தலைவனே, இக்கட்டான இக்காலத்திலும் ஈகை அறம் கைவிடப்படலாகாது என்பதை இப்பாடல் உணர்த்துகிறது.",
   "english": "In troublous time charity must not be omitted. Even when the rain rains not in due season, if all the world should fail in virtuous actions that ought to be done, —Lord of the warring sea's cool shore, where acrid fume of fish in Punnai's perfume dies! - how scapes the world?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெயற்பால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெய்",
+          "urichol": "பெயارெச்சம் / தொழிற்பெயர் விகுதி",
+          "etymology": "பெய் + அற்பால்",
+          "gloss": "பெய்ய வேண்டிய காலத்தில்"
         },
         {
           "form": "மழைபெய்யாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மழைபெய்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "மழை + பெய்து + ஆ",
+          "gloss": "மழை பெய்யாத"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல் (இடப்பொருள் உருபு)",
+          "etymology": "கண் + உம்",
+          "gloss": "மிடத்தும் / காலத்திலும்"
         },
         {
           "form": "உலகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உலகு",
+          "gloss": "உலகம்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செயற்பால",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பலவின்பால் வினைமுற்று / குறிப்புப் பெயரெச்சம்",
+          "etymology": "செய் + அற்பால",
+          "gloss": "செய்யத்தக்க அறங்களை"
         },
         {
           "form": "செய்யா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "எதிர்மறை பெயரெச்சம்",
+          "etymology": "செய் + ஆ",
+          "gloss": "செய்யாமல்"
         },
         {
           "form": "விடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "இடைச்சொல் (உம்மை)",
+          "etymology": "விடு + இன் + உம்",
+          "gloss": "போனாலும் / விட்டாலும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கயற்புலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கயல் + புலால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கயல் (மீன்) + புலால் (நாற்றம்)",
+          "gloss": "கயல் மீனின் நாற்றம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "புன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புன்னை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புன்னை மரம்",
+          "gloss": "புன்னை மரம்"
         },
         {
           "form": "கடியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடி",
+          "urichol": "வினைமுற்று / பெயரெச்சம்",
+          "etymology": "கடி + உம்",
+          "gloss": "போக்கும்"
         },
         {
           "form": "பொருகடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொரு + கடல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருதல் (அடித்தல்/மோதுதல்) + கடல்",
+          "gloss": "அலைமோது கடல்"
         },
         {
           "form": "தண்சேர்ப்ப.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்மை + சேர்ப்பன்",
+          "urichol": "விளி, நெய்தல் நிலத் தலைவன்",
+          "etymology": "குளிர்ந்த + சேர்ப்பன்",
+          "gloss": "குளிர்ந்த கடற்சேர்ப்பனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "என்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எாண் / என்",
+          "urichol": "வினாச்சொல்",
+          "etymology": "என் + ஐ",
+          "gloss": "என்ன என்று"
         },
         {
           "form": "உலகுய்யு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகு + உய்",
+          "urichol": "வினையெச்சம் / ஈறுகெட்டது",
+          "etymology": "உலகு + உய்வு",
+          "gloss": "உலகம் பிழைப்பதற்கு"
         },
         {
           "form": "மாறு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாறு",
+          "urichol": "வினாச்சொல் / பெயர்ச்சொல்",
+          "etymology": "மாறு",
+          "gloss": "வழிதான் யாது?"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகை அறம்",
+      "category": "பண்பாடு",
+      "description": "இயற்கை பொய்த்தாலும், மனிதர்கள் அறம் செய்யாவிட்டாலும் ஈகை போன்ற நற்பண்புகள் எக்காலத்திலும் கைவிடப்படலாகாது என்ற தமிழரின் உயர்ந்த வாழ்வியல் நெறியைக் குறிக்கிறது.",
+      "sourceVerse": "naladiyar_097",
+      "references": []
+    },
+    {
+      "title": "கடற்சேர்ப்பன்",
+      "category": "சொல்",
+      "description": "நெய்தல் நிலத் தலைவனைக் குறிக்கும் சங்க இலக்கிய மரபுச் சொல் ஆகும்.",
+      "sourceVerse": "naladiyar_097",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:48.023449+00:00"
+  },
+  "yazhi_urai": "மழையே பெய்யாவிட்டாலும், மக்களும் செய்ய வேண்டிய நன்மைகளைச் செய்யாவிட்டாலும், குளிர்ச்சியான கடற்சேர்ப்பனே, இந்த உலகம் பிழைக்க வழிதான் என்ன? மீன் நாற்றத்தைப் புன்னை மணம் மாற்றும் கடற்கரைத் தலைவனே, எத்தகைய காலத்திலும் ஈகைத் தன்மையை விடக்கூடாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:48.023449+00:00"
+  },
+  "transliteration": "peyaṟpāl maḻaipeyyāk kaṇṇum ulakam\nseyaṟpāla seyyā viṭiṇum - kayaṟpulāl\npuṉṉai kaṭiyum porukaṭal taṇsēṟpa.\neṉṉai ulakuyyu māṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:48.023449+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:48.023449+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:48.023449+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:48.023449+00:00"
+  }
 }

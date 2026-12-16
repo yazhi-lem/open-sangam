@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஏற்றகைம் மாற்றாமை என்னானும் தாம்வரையாது\nஆற்றாதார்க் கீவதாம் ஆண்கடன் - ஆற்றின்\nமலிகடல் தண்சேர்ப்ப மாறீவார்க் கீதல்\nபொலிகடன் என்னும் பெயர்த்து.",
-  "urai": null,
+  "urai": "தம்மிடம் வந்து கையேந்தவர்களின் வறுமையைப் போக்க, தம்மால் இயன்ற வரை வரம்பின்றி வழங்குவதே ஆணின் கடமையாகும். செழிப்பான கடலைச் சூழ்ந்த குளிர்ந்த கடற்சேர்ப்பனே! தனக்குத் திரும்பத் தருபவர்க்குப் பொருள் வழங்குவது என்பது வட்டிக்குக் கொடுப்பதைப் போன்ற வியாபாரமாகும், ஈகையாகாது.",
   "english": "Give to him who cannot recompense thee. Denying to no out-stretched hand, to give to needy men as he hath power, is duty of a man.—Lord of the swelling sea's cool shore !—A gift to those that can return the gift is usury !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஏற்றகைம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏற்பு + கை",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "ஏற்கும் கையை உடைய",
+          "gloss": "கையேந்திய கையை"
         },
         {
           "form": "மாற்றாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாற்று",
+          "urichol": "எதிர்மறைத் தொழிற்பெயர்",
+          "etymology": "மாற்றாமல் இருத்தல்",
+          "gloss": "திருப்பிக் கொடுக்காமல் இருத்தல்"
         },
         {
           "form": "என்னானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எது + ஆனும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எவ்வாறு ஆயினும்",
+          "gloss": "எவ்வளவாயினும்"
         },
         {
           "form": "தாம்வரையாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் + வரையாது",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வரையறை செய்யாமல்",
+          "gloss": "தாம் அளவுபடுத்தாமல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஆற்றாதார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வல்லமை இல்லாதவர்",
+          "gloss": "வறுமையால் இயலாதவர்க்கு"
         },
         {
           "form": "கீவதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈவது + ஆம்",
+          "urichol": "வினைமுற்று",
+          "etymology": "கொடுப்பது ஆகும்",
+          "gloss": "வழங்குவது"
         },
         {
           "form": "ஆண்கடன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆண் + கடன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆண்மகனின் கடமை",
+          "gloss": "ஆண்களின் கடமை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஆற்றின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "முறைப்படி",
+          "gloss": "நெறிமுறையாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மலிகடல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலி + கடல்",
+          "urichol": "பெயரடை",
+          "etymology": "நிறைந்த கடல்",
+          "gloss": "செழிப்பான கடல்"
         },
         {
           "form": "தண்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண் + சேர்ப்பன்",
+          "urichol": "விளி",
+          "etymology": "குளிர்ந்த கடற்சேர்ப்பன்",
+          "gloss": "குளிர்ந்த கடற்கரைத் தலைவனே"
         },
         {
           "form": "மாறீவார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாறு + ஈவார்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மாறிக்கொடுப்போர்",
+          "gloss": "திருப்பிக் கொடுப்பவர்க்கு"
         },
         {
           "form": "கீதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈதல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொடுத்தல்",
+          "gloss": "பொருள் வழங்குதல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பொலிகடன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொலி + கடன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வட்டியாகப் பெருகும் கடன்",
+          "gloss": "வட்டி வியாபாரம்"
         },
         {
           "form": "என்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்று சொல்லப்படும்",
+          "gloss": "என்று கூறப்படும்"
         },
         {
           "form": "பெயர்த்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெயர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெயர் உடையது",
+          "gloss": "தன்மையது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஆண்கடன்",
+      "category": "பண்பாடு",
+      "description": "வறியவர்களுக்கு ஈந்து உதவுவது ஆணுக்கான தலையாய கடமை என்று சங்க இலக்கியப் பண்பாடு வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_098",
+      "references": []
+    },
+    {
+      "title": "பொலிகடன்",
+      "category": "பண்பாடு",
+      "description": "வட்டிக்குக் கொடுத்துப் பெருக்கும் முறை 'பொலிகடன்' எனப்பட்டது; இதனைத் தருமத்தோடு ஒப்பிட்டு வள்ளன்மையை விளக்குகிறது இப்பாடல்.",
+      "sourceVerse": "naladiyar_098",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:49.373170+00:00"
+  },
+  "yazhi_urai": "பதிலுக்கு எதையும் எதிர்பார்க்காமல், கையேந்தி நிற்பவர்களுக்கு நம்மால் முடிந்ததை வழங்குவதே உண்மையான ஈகையாகும். திரும்பக் கிடைக்கும் என்று நினைத்து ஒருவருக்குப் பொருள் கொடுப்பது வட்டிக்குக் காசு தருவது போல வணிகமாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:49.373170+00:00"
+  },
+  "transliteration": "ēṟṟakaim māṟṟāmai eṉṉāṉum tāmvaraiyātu\nāṟṟātārk kīvatām āṇkaḍaṉ - āṟṟiṉ\nmalikaḍal taṇsēṟpa māṟīvārk kīdal\npolikaḍaṉ eṉṉum peyaṟṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:49.373170+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நாலடி வெண்பா) அமைந்த நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை நயங்களும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்களும் சீராக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:49.373170+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:49.373170+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:49.373170+00:00"
+  }
 }

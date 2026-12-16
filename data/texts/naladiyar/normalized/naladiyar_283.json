@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்லோங் குயர்வரைமேல் காந்தள் மலராக்கால்\nசெல்லாவாம் செம்பொறி வண்டினம் - கொல்லைக்\nகலாஅற் கிளிகடியுங் கானக நாட\nஇலாஅஅர்க் கில்லை தமர்.",
-  "urai": null,
+  "urai": "கல்மலை மீதுள்ள காந்தள் மலர்கள் மலராத காலத்தில், செவ்விய புள்ளிகளை உடைய வண்டுக் கூட்டங்கள் அங்கே செல்லாமல் வேறு இடம் செல்லும். கொல்லையில் உள்ள கிளிகளைக் கவண்கற்களை எறிந்து விரட்டும் கானகநாடனே! செல்வம் இல்லாதவர்க்கு இவ்வுலகில் உறவினர் என்று யாரும் இல்லை.",
   "english": "All abandon the needy. When on the high hill's crags the Kanthal blooms no more, the crimson-spotted beetle tribe seek not its boughs;—Lord of the hills wherefrom they scare parrots with stones! — the needy have no kin.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்லோங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயரடை",
+          "etymology": "கல் + ஓங்கு",
+          "gloss": "பாறைகள் ஓங்கிய"
         },
         {
           "form": "குயர்வரைமேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயர்வரை",
+          "urichol": "இடப்பெயர்",
+          "etymology": "உயர் + வரை + மேல்",
+          "gloss": "உயர்ந்த மலையின் மீது"
         },
         {
           "form": "காந்தள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காந்தள்",
+          "urichol": "பெயர்ப்பெயர்",
+          "etymology": "காந்தள் மலர்",
+          "gloss": "காந்தள் மலர்"
         },
         {
           "form": "மலராக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மலர் + ஆக்கால் (அல்லாதக்கால்)",
+          "gloss": "மலராத காலத்தில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செல்லாவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செல் + ஆய் + ஆம்",
+          "gloss": "செல்ல மாட்டா"
         },
         {
           "form": "செம்பொறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செம்பொறி",
+          "urichol": "பெயரடை",
+          "etymology": "செம்மை + பொறி",
+          "gloss": "செந்நிறப் புள்ளிகள்"
         },
         {
           "form": "வண்டினம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வண்டு",
+          "urichol": "பெயர்ப்பெயர்",
+          "etymology": "வண்டு + இனம்",
+          "gloss": "வண்டுக் கூட்டம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கொல்லைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல்லை",
+          "urichol": "பெயர்ப்பெயர்",
+          "etymology": "கொல்லை நிலம்",
+          "gloss": "புனத்து நிலம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கலாஅற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கல் + ஆல் (அளபெடை)",
+          "gloss": "கல்லால் எறிந்து"
         },
         {
           "form": "கிளிகடியுங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிளி",
+          "urichol": "வினைத்தொகை",
+          "etymology": "கிளி + கடி + உம்",
+          "gloss": "கிளிகளை விரட்டும்"
         },
         {
           "form": "கானக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கானகம்",
+          "urichol": "பெயர்ப்பெயர்",
+          "etymology": "கானகம்",
+          "gloss": "காட்டுப் பகுதி"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி",
+          "etymology": "நாடன்",
+          "gloss": "நாட்டையுடையவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "இலாஅஅர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இலா",
+          "urichol": "பெயர்ப்பெயர்",
+          "etymology": "இலார் + அர்க் (அளபெடை)",
+          "gloss": "இல்லாதவர்க்கு"
         },
         {
           "form": "கில்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இன்மை",
+          "etymology": "இல் + இல்லை",
+          "gloss": "இல்லை"
         },
         {
           "form": "தமர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தமர்",
+          "urichol": "பெயர்ப்பெயர்",
+          "etymology": "தமர்",
+          "gloss": "உறவினர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வறுமையும் உறவும்",
+      "category": "பண்பாடு",
+      "description": "செல்வமில்லாத வறுமை நிலையில் உள்ளவர்களுக்கு உலகில் யாரும் உறவாக இருக்க மாட்டார்கள் என்ற உலகியல் உண்மையை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_283",
+      "references": []
+    },
+    {
+      "title": "இயற்கை உவமை",
+      "category": "பண்பாடு",
+      "description": "மலர்கள் மலராதபோது வண்டுகள் வராத இயல்பை உவமையாகக் கொண்டு மனிதர்களின் உலகியலை இப்பாடல் பேசுகிறது.",
+      "sourceVerse": "naladiyar_283",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.746978+00:00"
+  },
+  "yazhi_urai": "காந்தள் மலராதபோது வண்டுகள் அங்கே போகாது. அதுபோல, வறுமை வந்தவர்க்கு யாருமே உறவு இல்லை என்று இந்நாலடியார் பாடல் கூறுகின்றது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.746978+00:00"
+  },
+  "transliteration": "kallōṅ kuyarvaraimēl kāntal malarākkāl\nsellāvām sempoṟi vaṇḍiṉam - kollaik\nkalāaṟ ḵiḷikaḍiyuṅ kāṉaka nāḍa\nilāaṟk - illai tamar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.746978+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. பாடலில் அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.746978+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.746978+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:51.746978+00:00"
+  }
 }

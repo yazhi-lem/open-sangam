@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "விரிநிற நாகம் விடருள தேனும்\nஉருமின் கடுஞ்சினம் சேணின்றும் உட்கும்\nஅருமை யுடைய அரண்சேர்ந்தும் உய்யார்\nபெருமை யுடையார் செறின்.",
-  "urai": null,
+  "urai": "பல்வேறு நிறங்களைக் கொண்ட நாகப் பாம்பு மலைக்குகையில் வாழ்ந்தாலும், அது தொலைவிலிருந்து இடியின் கடுமையான கோபத்தால் பயந்து நடுங்கும். அதுபோல, பெரிய குணமும் ஆற்றலும் உடையவர்கள் கோபங்கொண்டால், எürத்தகைய அருமையான அரண்களைச் சேர்ந்திருந்தாலும் எவரும் தப்ப முடியாது. பெரியோரின் கோபத்திற்கு ஆளானவர்கள் எங்கு மறைந்தாலும் தப்பிக்க இயலாது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "None safe from the wrath of the great. The serpent rich of hue, though it dwell in the mountain-cleft, from far is frighted by the thunderbolt's fierce wrath; so men escape not though hid in strongholds hard to reach, when those great in virtue are wroth.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "விரிநிற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விரி - நிறை",
+          "urichol": "பெயரடை",
+          "etymology": "பரந்த அல்லது பல்வேறு நிறங்களை உடைய",
+          "gloss": "பரந்த/பல்வேறு நிறமுள்ள"
         },
         {
           "form": "நாகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாம்பு",
+          "gloss": "பாம்பு"
         },
         {
           "form": "விடருள",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடர் - உளது",
+          "urichol": "பெயரெச்சம்/இடம்",
+          "etymology": "மலைப்பிளவு அல்லது குகையிடத்து",
+          "gloss": "மலைக்குகையில் உள்ள"
         },
         {
           "form": "தேனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேனும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உம் என்னும் இழிவு சிறப்பு விகுதி பெற்ற சொல்",
+          "gloss": "ஆனாலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "உருமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உருமு",
+          "urichol": "பெயர்ச்சொல் (ஐந்தாம் வேற்றுமை)",
+          "etymology": "இடியின்",
+          "gloss": "இடியின்"
         },
         {
           "form": "கடுஞ்சினம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடுமை - சினம்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "கடுமையான கோபம்",
+          "gloss": "கடுமையான கோபம்"
         },
         {
           "form": "சேணின்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேண் - நின்று - உம்",
+          "urichol": "இடைச்சொல்/வினையெச்சம்",
+          "etymology": "தொலைவிலிருந்து",
+          "gloss": "தொலைவிலிருந்து"
         },
         {
           "form": "உட்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உட்கு",
+          "urichol": "வினையெச்சம்/பெயரெச்சம்",
+          "etymology": "அஞ்சும்",
+          "gloss": "அஞ்சும்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "அருமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அடைய முடியாத தன்மை / கடினம்",
+          "gloss": "அரிய தன்மை"
         },
         {
           "form": "யுடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "பவதியிடைச்சொல்",
+          "etymology": "கொண்ட",
+          "gloss": "கொண்ட"
         },
         {
           "form": "அரண்சேர்ந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரண் - சேர் - உம்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பாதுகாப்பான கோட்டையை அடைந்திருந்தும்",
+          "gloss": "கோட்டையைச் சேர்ந்திருந்தும்"
         },
         {
           "form": "உய்யார்",
-          "root": null,
+          "root": "உய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "உய் (பிழைத்துச் செல்) என்னும் பகுதியிலிருந்து உருவானது",
+          "gloss": "தப்ப மாட்டார்கள்"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "பெருமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயர்ந்த குணம்/ஆளுமை",
+          "gloss": "பெருமை"
         },
         {
           "form": "யுடையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடையவர்கள்",
+          "gloss": "உடையவர்கள்"
         },
         {
           "form": "செறின்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செறு",
+          "urichol": "வினையெச்சம் (conditional)",
+          "etymology": "கோபித்தால்",
+          "gloss": "கோபித்தால்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பெரியாரைப் பிழையாமை",
+      "category": "பண்பாடு",
+      "description": "பெரியோர்களின் கோபத்திற்கு ஆளாகுபவர்கள் எங்கு பாதுகாப்புத் தேடினாலும் தப்ப முடியாது என்ற ஒழுக்க நெறியை இப்பாடல் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_164",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:46.927579+00:00"
+  },
+  "yazhi_urai": "மலைக்குகையில் இருக்கும் பாம்பு இடி மின்னலைக் கண்டு தொலைவிலிருந்தே நடுங்கும். அதுபோல, பெரியோர்கள் கோபித்துக் கொண்டால் எவ்வளவு பாதுகாப்பான கோட்டையில் ஒளிந்திருந்தாலும் தப்பிக்க முடியாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:46.927579+00:00"
+  },
+  "transliteration": "viriniṟa nākam viṭaruḷa tēṉum\nurumiṉ kaṭuñciṉam sēṇiṉṟum uṭkum\narumai yuṭaiya araṇsērntum uyyār\nperumai yuṭaiyār seṟiṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:46.927579+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:46.927579+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:46.927579+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:46.625602+00:00"
+  }
 }

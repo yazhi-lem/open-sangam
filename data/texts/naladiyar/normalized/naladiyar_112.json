@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தக்காரும் தக்கவ ரல்லாரும் தந்நீர்மை\nஎக்காலும் குன்றல் இலராவர் - அக்காரம்\nயாவரே தின்னினும் கையாதாம் கைக்குமாம்\nதேவரே தின்னினும் வேம்பு.",
-  "urai": null,
+  "urai": "நற்குணங்களை உடையோரும், அத்தகைய குணங்கள் இல்லாதவரும் எக்காலத்திலும் தம் இயல்பிலிருந்து குறைவதில்லை. சர்க்கரையை யார் தின்றாலும் அது கசக்காது. அதுபோல, தேவர்கள் தின்றாலும் வேப்பிலை கசக்கும் தன்மையிலிருந்து மாறாது. மனிதர்களின் இயற்கையான நல்ல அல்லது தீய குணங்கள் எப்போதும் மாறுவதில்லை என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Natures change not. Men of worth, and men unworthy too, retain their natures ever unchanged. Whoever they be that eat it, sugar can never grow bitter; and margosa is bitter even when eaten by gods.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தக்காரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தக்கார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தகுதி உடையவர் + உம்",
+          "gloss": "தகுதி உடையோரும்"
         },
         {
           "form": "தக்கவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தக்கவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தகுதி உடையவர்",
+          "gloss": "தகுதி உடையவர்"
         },
         {
           "form": "ரல்லாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்லார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அல்லாதவர் + உம்",
+          "gloss": "அவர் அல்லாதவரும்"
         },
         {
           "form": "தந்நீர்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம் + நீர்மை",
+          "gloss": "தம் இயல்பு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எக்காலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எம்காலம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எப்பொழுதும்",
+          "gloss": "எப்பொழுதும்"
         },
         {
           "form": "குன்றல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குன்று",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "குன்றுதல்",
+          "gloss": "குறைதல்"
         },
         {
           "form": "இலராவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இலர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "இலர் + ஆவர்",
+          "gloss": "இல்லாதவராவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அக்காரம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அக்காரம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சர்க்கரை",
+          "gloss": "சர்க்கரை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "யாவரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாவர்",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "யாவர் + ஏ",
+          "gloss": "யார்தான்"
         },
         {
           "form": "தின்னினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தின் + இனும்",
+          "gloss": "உண்டாலும்"
         },
         {
           "form": "கையாதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை",
+          "urichol": "விடை",
+          "etymology": "கெடாதாம்",
+          "gloss": "கசக்காது"
         },
         {
           "form": "கைக்குமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைப்பு",
+          "urichol": "வினைமுற்று",
+          "etymology": "கைக்கும் + ஆம்",
+          "gloss": "கசக்கும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தேவரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தேவர் + ஏ",
+          "gloss": "வானவரே"
         },
         {
           "form": "தின்னினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தின் + இனும்",
+          "gloss": "உண்டாலும்"
         },
         {
           "form": "வேம்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வேப்பமரம்",
+          "gloss": "வேப்பிலை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இயற்கை குணம்",
+      "category": "பண்பாடு",
+      "description": "மனிதர்களின் அடிப்படை குணங்கள் சூழ்நிலைக்கு ஏற்ப மாறுவதில்லை என்பதைச் சர்க்கரை மற்றும் வேம்பின் உதாரணம் மூலம் விளக்கியுள்ளனர்.",
+      "sourceVerse": "naladiyar_112",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.365864+00:00"
+  },
+  "yazhi_urai": "நல்லவர்களும் கெட்டவர்களும் எப்போவும் தங்கள் இயல்பை மாற்றிக் கொள்ள மாட்டார்கள். சர்க்கரை யாரு சாப்பிட்டாலும் இனிக்கும், வேப்பிலை தேவர்கள் சாப்பிட்டாலும் கசக்கும். அவரவர் குணம் எப்போவும் மாறாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.365864+00:00"
+  },
+  "transliteration": "takkārum takkava rallārum tannīrmai\nekkālum kuṉṟal ilarāvar - akkāraam\nyāvarē tiṉṉiṉum kaiyātām kaikkumām\ntēvarē tiṉṉiṉum vēmbu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.365864+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நாலடியார் பாடல் ஆகும். இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒன்றி வரும் மோனையும், இரண்டாம் எழுத்துக்கள் ஒன்றி வரும் எதுகையும் இப்பாடலில் அழகு சேர்க்கின்றன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.365864+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.365864+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:10.365864+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பலநாளும் பக்கத்தா ராயினும் நெஞ்சில்\nசிலநாளும் ஒட்டாரோ டொட்டார் - பலநாளும்\nநீத்தா ரெனக்கை விடலுண்டோ , தந்நெஞ்சத்\nதியாத்தாரோ டியாத்த தொடர்பு.",
-  "urai": null,
+  "urai": "பல நாட்கள் அருகில் வசித்தாலும், உள்ளத்தால் பொருந்தாதவர்களுடன் பழகிய நட்பு சில நாட்களிலேயே நீங்கிவிடும். ஆனால், தம் நெஞ்சோடு நெஞ்சம் பொருந்தி இணைந்தவர்களுடன் கொண்ட நட்பை, அவர்கள் பல நாட்கள் பிரிந்து சென்றார்கள் என்பதற்காகக் கைவிட்டுவிட முடியுமோ? முடியாது. உள்ளத்தால் இணைந்த உண்மையான நட்பு காலத்தால் பிரிந்தாலும் நீங்காது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Friends are not to be forsaken because long severed Though men dwell side by side for many days when their souls cleave not (are not congenial) for even a few days they retain not their friendship. But is it possible to let go attachment's well-knit ties, though those to whom one's soul is knit dwell many days afar?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பலநாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலநாள்",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "பல + நாள் + உம்",
+          "gloss": "அநேக நாட்கள்"
         },
         {
           "form": "பக்கத்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பக்கம்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பக்கம் + த்தார்",
+          "gloss": "அருகில் இருப்பவர்"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல் (எச்ச உம்மை)",
+          "etymology": "ஆகும் + ஆயினும் என்பதன் சுருக்கம்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "நெஞ்சில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "நெஞ்சு + இல்",
+          "gloss": "மனத்தில்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சிலநாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிலநாள்",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "சில + நாள் + உம்",
+          "gloss": "குறைந்த நாட்களும்"
         },
         {
           "form": "ஒட்டாரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒட்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஒட்டு + ஆர் + ஓ",
+          "gloss": "பொருந்தாதவர்களுடன்"
         },
         {
           "form": "டொட்டார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒட்டு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "ஒட்டு + ஆர்",
+          "gloss": "பொருந்த மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பலநாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலநாள்",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "பல + நாள் + உம்",
+          "gloss": "பல நாட்களாக"
         }
       ]
     },
@@ -98,24 +98,24 @@
       "words": [
         {
           "form": "நீத்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீத்து + ஆர்",
+          "gloss": "பிரிந்து சென்றவர்"
         },
         {
           "form": "ரெனக்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று + கை",
+          "gloss": "என்று சொல்லி"
         },
         {
           "form": "விடலுண்டோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விடுதல் + உண்டோ",
+          "gloss": "கைவிட முடியுமோ"
         },
         {
           "form": ",",
@@ -126,10 +126,10 @@
         },
         {
           "form": "தந்நெஞ்சத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்நெஞ்சு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம் + நெஞ்சம்",
+          "gloss": "தம்முடைய நெஞ்சத்தோடு"
         }
       ]
     },
@@ -139,30 +139,83 @@
       "words": [
         {
           "form": "தியாத்தாரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயற்று/இயை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இயைத்து + ஆர் + ஓ",
+          "gloss": "பொருந்தினவரோடு"
         },
         {
           "form": "டியாத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இயைத்த",
+          "gloss": "பிணைக்கப்பட்ட"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொடர்பு",
+          "gloss": "நட்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பாராய்தல்",
+      "category": "பண்பாடு",
+      "description": "உள்ளத்தால் பொருந்தாதவர்களுடன் பழகும் நட்பு நிலைக்காது என்றும், மனத்தால் இணைந்த நட்பு பிரிவிலும் தொடரும் என்றும் சங்க இலக்கியக் காலம் தொட்டே தமிழ்ச் சமூகம் நட்பின் ஆழத்தை மதித்து வந்துள்ளது.",
+      "sourceVerse": "naladiyar_214",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:28.554565+00:00"
+  },
+  "yazhi_urai": "பக்கத்தில் பல நாள் கூட இருந்தாலும் மனசு ஒட்டாதவங்க நட்பு சீக்கிரமே முறிஞ்சுடும். ஆனா, மனசாரப் பழகினவங்க ரொம்ப நாள் பிரிஞ்சிருந்தாலும் அவங்களோட நட்பை நாம என்னைக்கும் கைவிடக்கூடாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:28.554565+00:00"
+  },
+  "transliteration": "pala nāḷum pakkattā rāyiṉum neñjil\nsila nāḷum oṭṭārō ṭoṭṭār - pala nāḷum\nnīttā reṉakkai viṭaluṇḍō , taṉṉeñcat\n-tiyāttārō diyātta ta-to-darbu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:28.554565+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும், இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். பாடலில் அடிதோறும் சீர்கள் வெண்பா விதிகளுக்கு ஏற்பப் பொருந்தியுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:28.554565+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:28.554565+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:57.673683+00:00"
+  }
 }

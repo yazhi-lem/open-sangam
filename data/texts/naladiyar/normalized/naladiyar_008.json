@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "செல்வர்யாம் என்றுதாம் செல்வுழி எண்ணாத\nபுல்லறி வாளர் பெருஞ்செல்வம் - எல்லில்\nகருங்கொண்மூ வாய்திறந்த மின்னுப்போல் தோன்றி\nமருங்கறக் கெட்டு விடும்.",
-  "urai": null,
+  "urai": "\"யாம் செல்வர்\" என்று செருக்குற்று, தாங்கள் மறுமைக்குச் செல்லும் வழியை எண்ணிப் பாராத அற்ப அறிவு உடையோரின் பெருஞ்செல்வமானது, இரவில் கரிய மேகம் பிளந்து காட்டும் மின்னலைப் போலத் தோன்றி, சுவடு தெரியாமல் முற்றிலும் அழிந்துவிடும். நிலையற்ற இச்செல்வத்தைக் கொண்டு மனிதர்கள் பெருமை கொள்ளக்கூடாது என்பதை இப்பாடல் விளக்குகிறது. மின்னல் தோன்றி மறையும் தன்மையது போலச் செல்வமும் நிலையற்றது.",
   "english": "The wealth of the foolish like the lightning's flash. The ample wealth of men of mean understanding, who say, ' We're rich,' yet ponder not their path and end, appears, and perishes, and leaves no trace; like the flash, when the black thunder-cloud by night opens its mouth.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "செல்வர்யாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வத்தை உடையவர் + யாம்",
+          "gloss": "நாங்கள் செல்வந்தர்கள்"
         },
         {
           "form": "என்றுதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று + தாம்",
+          "gloss": "என்று தாமே"
         },
         {
           "form": "செல்வுழி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செல் + உழி",
+          "gloss": "செல்லும் வழியை"
         },
         {
           "form": "எண்ணாத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "எண் + ஆத",
+          "gloss": "சிந்திக்காத"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "புல்லறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல்",
+          "urichol": "உரிச்சொல்",
+          "etymology": "புல் + அறிவு (அடிசிதைவு)",
+          "gloss": "அற்பமான அறிவு"
         },
         {
           "form": "வாளர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடையவர்",
+          "gloss": "உடையவர்கள்"
         },
         {
           "form": "பெருஞ்செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை + செல்வம்",
+          "gloss": "பெரிய செல்வம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எல்லில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எலி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இரவு என்னும் பொருள் தರುವ சொல்",
+          "gloss": "இரவில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கருங்கொண்மூ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொண்மூ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கருமை + கொண்மூ (மேகம்)",
+          "gloss": "கரிய மேகம்"
         },
         {
           "form": "வாய்திறந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வாய் + திறந்த",
+          "gloss": "பிளந்த"
         },
         {
           "form": "மின்னுப்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மின்",
+          "urichol": "உவம உருபு",
+          "etymology": "மின்னல் + போல்",
+          "gloss": "மின்னலைப் போல"
         },
         {
           "form": "தோன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தோன்று + இ",
+          "gloss": "தோன்றி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மருங்கறக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மருங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மருங்கு + அற",
+          "gloss": "சுவடு இல்லாமல்"
         },
         {
           "form": "கெட்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கெடு + உ",
+          "gloss": "அழிந்து"
         },
         {
           "form": "விடும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "வினைமுற்று",
+          "etymology": "விடு + உம்",
+          "gloss": "போகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "செல்வம் நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "மனிதனின் செல்வம் மின்னலைப் போன்றது, நிலையற்றது என்பதும், மறுமையை எண்ணிப் பார்த்தல் வேண்டும் என்பதும் பழந்தமிழ்ச் சமூகத்தின் ஆன்மீக மற்றும் அறக் கருத்துக்களாகும்.",
+      "sourceVerse": "naladiyar_008",
+      "references": []
+    },
+    {
+      "title": "புல்லறிவு",
+      "category": "சொல்",
+      "description": "புல் + அறிவு = புல்லறிவு; அற்பமான அல்லது தாழ்ந்த அறிவு கொண்டவர்களைக் குறிக்கும் சொல்லாகும்.",
+      "sourceVerse": "naladiyar_008",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:09.987831+00:00"
+  },
+  "yazhi_urai": "\"நாங்கள் பெரிய பணக்காரர்கள்\" என்று தற்பெருமை பேசி, நல்ல வழிகளைப் பற்றி யோசிக்காத முட்டாள்களின் செல்வம் நிலைக்காது. இரவில் கரிய மேகம் திறந்துகட்டும் மின்னலைப் போல திடீரென்று தோன்றி, சுவடு இல்லாமல் மறைந்துவிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:09.987831+00:00"
+  },
+  "transliteration": "selvaryam enṟu tham selvuzi eṇṇatha\npullari vaḷar peruñcelvam - ellil\nkaruṅkoṇmu vaythiṟantha minnupol thoṉṟi\nmaruṅgaṟak keṭṭu viṭum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:09.987831+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ள அழகிய பாவகையாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:09.987831+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:09.987831+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:09.987831+00:00"
+  }
 }

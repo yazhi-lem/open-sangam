@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உறுபுலி ஊனிரை யின்றி ஒருநாள்\nசிறுதேரை பற்றியும் தின்னும் - அறிவினால்\nகாற்றொழில் என்று கருதற்க கையினால்\nமேற்றொழிலும் ஆங்கே மிகும்.",
-  "urai": null,
+  "urai": "வலிமையான புலியானது தனக்குரிய இறைச்சியாகிய உணவு கிடைக்காத ஒரு நாளில், சிறிய தேரையைப் பிடித்தும் தின்னும். அதுபோல, தனது அறிவினால் தனக்குக் கிடைத்த தொழிலைக் குறைவானது என்று கருத வேண்டாம்; திறமையுள்ள கைகளுக்கு உயர்வான தொழிலும் அங்கே மிகையாக வந்து சேரும்.",
   "english": "Stoop to conquer. The huge tiger, when lacking flesh for food one day, may even seize a little frog and eat it. Think not 'By (all my) knowledge I only gain menial tasks;\" to the skillful hand nobler employments shall even there abound.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உறுபுலி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு + புலி",
+          "urichol": "பெயரடை + பெயர்",
+          "etymology": "வலிமையான புலி",
+          "gloss": "வலிமையான புலி"
         },
         {
           "form": "ஊனிரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊன் + இரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இறைச்சியாகிய உணவு",
+          "gloss": "இறைச்சி உணவு"
         },
         {
           "form": "யின்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல்லாமல்",
+          "gloss": "இல்லாமல்"
         },
         {
           "form": "ஒருநாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒரு + நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒரு குறிப்பிட்ட நாள்",
+          "gloss": "ஒரு நாள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சிறுதேரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை + தேரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறிய தேரை (தவளை)",
+          "gloss": "சிறிய தேரை"
         },
         {
           "form": "பற்றியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பற்று",
+          "urichol": "வினையெச்சம் + உம்",
+          "etymology": "பிடித்தும்",
+          "gloss": "பிடித்தும்"
         },
         {
           "form": "தின்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தின்",
+          "urichol": "வினைமுற்று",
+          "etymology": "உண்ணும்",
+          "gloss": "உண்ணும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அறிவினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவின் மூலமாக",
+          "gloss": "அறிவினால்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "காற்றொழில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ் + தொழில்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாழ்ந்த தொழில் (பாடலில் காற்றொழில் என உள்ளது)",
+          "gloss": "தாழ்ந்த தொழில்"
         },
         {
           "form": "என்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என",
+          "gloss": "என்று"
         },
         {
           "form": "கருதற்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருது",
+          "urichol": "எதிர்மறை வியங்கோள் வினைமுற்று",
+          "etymology": "நினைக்க வேண்டாம்",
+          "gloss": "கருத வேண்டாம்"
         },
         {
           "form": "கையினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கையினை உடைய",
+          "gloss": "கையினால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மேற்றொழிலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல் + தொழில்",
+          "urichol": "பெயர்ச்சொல் + உம்",
+          "etymology": "உயர்ந்த தொழிலும்",
+          "gloss": "உயர்ந்த தொழிலும்"
         },
         {
           "form": "ஆங்கே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அவ்விடத்திலேயே",
+          "gloss": "அங்கு"
         },
         {
           "form": "மிகும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மிகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "நிறைவாகக் கிடைக்கும்",
+          "gloss": "மிகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தாளாண்மை",
+      "category": "பண்பாடு",
+      "description": "முயற்சியைக் கைவிடாமல் எந்த நிலையிலும் உழைக்க வேண்டும் என்ற உயர்ந்த பண்பாட்டை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_193",
+      "references": []
+    },
+    {
+      "title": "புலியின் செயல்",
+      "category": "பண்பாடு",
+      "description": "வலிமை மிக்க விலங்கான புலி, தன் நிலைக்குத் தாழ்ந்த உணவான தேரையையும் சூழ்நிலை காரணமாக உண்பதை உவமையாகக் கையாண்டுள்ளனர்.",
+      "sourceVerse": "naladiyar_193",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.103905+00:00"
+  },
+  "yazhi_urai": "பெரிய புலிக்குச் சாப்பிட இறைச்சி கிடைக்கலன்னா, அது ஒரு நாள் சின்னத் தவளையையும் பிடிச்சுத் தின்னும். அதனால நம்ம அறிவுக்கேத்த சின்ன வேலைதானேன்னு நினைக்காதீங்க; உழைக்கிற கைக்கு என்னைக்கும் பெரிய வேலைகளும் தேடி வரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.103905+00:00"
+  },
+  "transliteration": "uṟupuli ūṉirai yiṉṟi oru nāḷ\nsiṟutērai paṟṟiyum tiṉṉum - aṟiviṉāl\nkāṟṟoḻil eṟṟu karutaṟka kaiyiṉāl\nmēṟṟoḻilum āṅkē mikum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.103905+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.103905+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.103905+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:47.103905+00:00"
+  }
 }

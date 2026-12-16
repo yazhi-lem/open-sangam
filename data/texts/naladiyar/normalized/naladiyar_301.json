@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நம்மாலே யாவரிந் நல்கூர்ந்தார் எஞ்ஞான்றும்\nதம்மாலாம் ஆக்கம் இலரென்று - தம்மை\nமருண்ட மனத்தார்பின் செல்பவோ தாமும்\nதெருண்ட அறிவி னவர்.",
-  "urai": null,
+  "urai": "தெளிந்த அறிவை உடையவர்கள், 'நம்மைத் தவிர வேறு எவராலும் இவ்பேதைமை உடையவர்கள் எக்காலத்திலும் தமக்குரிய செல்வத்தைப் பெற இயலாது' என்று எண்ணிப் பெருமை கொள்ளும் மருண்ட மனத்தினரான ஈவோரின் பின்னே சென்று இரந்து நிற்பாரோ? நிற்க மாட்டார். தம் முயற்சியால் ஆக்கம் தேடிக்கொள்ள முடியாத வறுமையாளர் என்று பிறர் இகழ்ந்து பேசும் நிலை இருப்பினும், அறிவுடையோர் ஒருபோதும் யாசகம் கேட்டுப் பிறரை நாடிச் செல்ல மாட்டார்கள். சுயமரியாதையைவிட்டு இழிவுபடுத்தும் செல்வர்களிடம் கையேந்துவதை அவர்கள் அறவே தவிர்ப்பர்.",
   "english": "Ignorant condescending patrons. Will men themselves possessed of clear discerning knowledge follow after those who have yielded themselves up to mental bewilderment, and who (erroneously) say (of suppliants), ‘These poor folks depend entirely on us, evermore are they without resources in themselves ?'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நம்மாலே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாம்",
+          "urichol": "பெயரிடைச்சொல் / ஏழாம் வேற்றுமை உருபு விரி",
+          "etymology": "நாம் + ஆல் + ஏ",
+          "gloss": "நம்மைத் தவிர வேறு எவராலும்"
         },
         {
           "form": "யாவரிந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாவர்",
+          "urichol": "வினாப்பெயர்",
+          "etymology": "யாவர் + இன் (ஐந்தாம் வேற்றுமை)",
+          "gloss": "எவர்களிடமிருந்து / எவரால்"
         },
         {
           "form": "நல்கூர்ந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்கூர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "நல்கூர் + தார்",
+          "gloss": "வறுமையுற்றவர்கள்"
         },
         {
           "form": "எஞ்ஞான்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எஞ்ஞான்று",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "எஞ்ஞான்று + உம்",
+          "gloss": "எக்காலத்திலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தம்மாலாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்",
+          "urichol": "தகவுப்பெயர்",
+          "etymology": "தம் + ஆல் + ஆம்",
+          "gloss": "தமக்குத் தாமே செய்யத்தக்க"
         },
         {
           "form": "ஆக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆக்கு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஆக்கு + அம்",
+          "gloss": "செல்வம் / உருவாக்கம்"
         },
         {
           "form": "இலரென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இறந்தகால வினையெச்சம்",
+          "etymology": "இல் + அர் + என்று",
+          "gloss": "இல்லாதவர்கள் என்று"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "தன்சுட்டுப் பெயர்",
+          "etymology": "தாம் + ஐ",
+          "gloss": "தம்மை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மருண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மருள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மருள் + அண்ட (மருண்ட)",
+          "gloss": "அறியாமை கொண்ட"
         },
         {
           "form": "மனத்தார்பின்",
-          "root": null,
-          "urichol": null,
+          "root": "மனம்",
+          "urichol": "பெயரெச்ச விகுதி பெற்ற பெயர்ச்சொல் / ஏழாம் வேற்றுமை உருபு",
           "etymology": null,
-          "gloss": null
+          "gloss": "மயங்கிய மனம் உடையவர்களின் பின்னே"
         },
         {
           "form": "செல்பவோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினாவினைமுற்று",
+          "etymology": "செல் + ப + ஓ",
+          "gloss": "சென்று இரப்பர்களோ?"
         },
         {
           "form": "தாமும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "அசைச்சொல் / உயர்வுப்பெயர்",
+          "etymology": "தாம் + உம்",
+          "gloss": "அவர்களும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தெருண்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெருள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தெருள் + <bos>9 (தெருண்ட)",
+          "gloss": "தெளிந்த"
         },
         {
           "form": "அறிவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவு + இன்",
+          "gloss": "அறிவுடைய"
         },
         {
           "form": "னவர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "அவர்",
+          "gloss": "மனிதர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இரவச்சம்",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் பிச்சை எடுத்தல் அல்லது பிறரிடம் கையேந்தி நிற்றல் (இரத்தல்) மிகவும் இழிவான செயலாகக் கருதப்பட்டது. தன்மானம் காத்தல் உயிர் வாழ்வதை விட முக்கியமானது என்ற உயரிய நெறியை இப்பாடல் பேசுகிறது.",
+      "sourceVerse": "naladiyar_301",
+      "references": []
+    },
+    {
+      "title": "மருண்ட மனத்தார்",
+      "category": "சொல்",
+      "description": "பொருளாதார வறுமையால் வாடுபவர்களை இகழ்ந்து, தங்களை உயர்ந்தவர்களாகவும் பிறரைத் தமக்குக் கீழானவர்களாகவும் கருதும் அறியாமை நிறைந்த மனநிலை 'மருண்ட மனம்' எனப்படுகிறது.",
+      "sourceVerse": "naladiyar_301",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:15.627966+00:00"
+  },
+  "yazhi_urai": "தெளிவான அறிவுள்ள நல்லவர்கள், வறுமையால் வாடுபவர்கள் தமக்குத் தாங்களே செல்வம் தேடிக் கொள்ள முடியாதவர்கள் என்று அறியாமையால் எள்ளிப்பேசும் மனிதர்களின் பின்னால் போய் நிற்க மாட்டார்கள். தன்மானம் உள்ளவர்கள் ஒருபோதும் பிறரிடம் கையேந்தி நிற்க மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:15.627966+00:00"
+  },
+  "transliteration": "nammālē yāvarin nalkūrntār eññāṉṟum\ntammālām ākkam ilareṉṟu - tammai\nmaruṇṭa maṉattārpiṉ selbavō tāmum\nteṟuṇṭa aṟivi ṉavar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:15.627966+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீர்பட அமைந்து இதன் ஓசையைக் கூட்டுகின்றன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:15.627966+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:15.627966+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:27.239765+00:00"
+  }
 }

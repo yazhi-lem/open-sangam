@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கழுநீருள் காரட கேனும் ஒருவன்\nவிழுமிதாக் கொள்ளின் அமிழ்தாம் - விழுமிய\nகுய்த்துவையார் வெண்சோறே யாயினும் மேவாதார்\nகைத்துண்டல் காஞ்சிரங் காய்.",
-  "urai": null,
+  "urai": "அன்பற்றவர்கள் தரும் சுவையான வெண்சோறும் உயர்ந்த கறிகளேயாயினும், அது நச்சுத் தன்மையுடைய காஞ்சிரங்காயைப் போன்றதாகும். ஆனால், அன்போடு அளிக்கும் கழுநீரில் வெந்த கரியே ஆனாலும், அதனை ஒருவர் அன்போடு ஏற்றுக்கொண்டால் அதுவே அமிழ்தாகும். நட்பின் உயர்வைச் சுட்டும் இந்நாலடியார் பாடல், உணவைக் காட்டிலும் அளிப்பவரின் அன்பே முக்கியம் என்பதை வலியுறுத்துகிறது.",
   "english": "A dinner of herbs with affection is ambrosia. The greatest delicacies without it, nux vomica. If one receive you courteously, though what he gives is but rank herbs dressed in water in which rice had been washed, it is ambrosia. To eat from the hands of those who love us not, though it be white rice with rich spicy condiments, is nux vomica.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கழுநீருள்",
-          "root": null,
+          "root": "கழுநீர்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கழுவு + நீர்",
+          "gloss": "அரிசி கழுவிய நீரில்"
         },
         {
           "form": "காரட",
-          "root": null,
+          "root": "கார்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கார் (கறி) + அட",
+          "gloss": "கறி சேர்ந்து வெந்து"
         },
         {
           "form": "கேனும்",
-          "root": null,
+          "root": "கேழ்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "ஒருவன்",
-          "root": null,
+          "root": "ஒருவன்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஒரு + அன்",
+          "gloss": "எந்த மனிதனும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "விழுமிதாக்",
-          "root": null,
+          "root": "விழுமியது",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "விழுமியது + ஆ",
+          "gloss": "சிறந்ததாக"
         },
         {
           "form": "கொள்ளின்",
-          "root": null,
+          "root": "கொள்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கொள் + இன்",
+          "gloss": "ஏற்றுக்கொண்டால்"
         },
         {
           "form": "அமிழ்தாம்",
-          "root": null,
+          "root": "அமிழ்து",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "அமிழ்து + ஆம்",
+          "gloss": "அமிழ்தைப் போன்றதாகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விழுமிய",
-          "root": null,
+          "root": "விழுமியது",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "விழுமம் + இய",
+          "gloss": "உயர்ந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "குய்த்துவையார்",
-          "root": null,
+          "root": "குய்த்துவை",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஐயப்பாடு",
+          "gloss": "சுவையூட்டப்பட்ட கறிகளையுடைய"
         },
         {
           "form": "வெண்சோறே",
-          "root": null,
+          "root": "வெண்சோறு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "வெண்மை + சோறு + ஏ",
+          "gloss": "வெள்ளையான சோறே"
         },
         {
           "form": "யாயினும்",
-          "root": null,
+          "root": "ஆகு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "ஆ + ஆயினும்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "மேவாதார்",
-          "root": null,
+          "root": "மேவு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "மேவு + அதார்",
+          "gloss": "விரும்பாதவர்கள் / அன்பில்லாதவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கைத்துண்டல்",
-          "root": null,
+          "root": "கைத்து உண்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கை + து + உண் + தல்",
+          "gloss": "கையிலிருந்து உண்பது"
         },
         {
           "form": "காஞ்சிரங்",
-          "root": null,
+          "root": "காஞ்சிரம்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காஞ்சிரம் + காய்",
+          "gloss": "எட்டி மரத்தின்"
         },
         {
           "form": "காய்.",
-          "root": null,
+          "root": "காய்",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "காய்",
+          "gloss": "காயாகும் (நச்சுக்காய்)."
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "காஞ்சிரங்காய்",
+      "category": "பண்பாடு",
+      "description": "காஞ்சிரம் என்பது எட்டி மரத்தின் காயைக் குறிக்கும்; இது கடுமையான நச்சுத் தன்மை கொண்ட கசப்பான பொருளாகும்.",
+      "sourceVerse": "naladiyar_217",
+      "references": []
+    },
+    {
+      "title": "கழுநீர்",
+      "category": "பண்பாடு",
+      "description": "சமைப்பதற்காக அரிசியைக் கழுவிய நீர்தான் கழுநீர் எனப்படும்; இதில் கறியிட்டுச் சமைப்பது ஏழைகளின் எளிய உணவைக் குறிக்கும்.",
+      "sourceVerse": "naladiyar_217",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:33.633425+00:00"
+  },
+  "yazhi_urai": "நம்ம மேல அன்பு இல்லாதவங்க குடுக்குற நல்ல சோறும் கறியும் விஷம் மாதிரி கசக்கும். ஆனா, அன்பு வச்சவங்க குடுக்குற சாதாரணக் கஞ்சியும் கூட அமிழ்தம் மாதிரி ரொம்ப நல்லாருக்கும். இதான் நட்புல முக்கியமான விஷயம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:33.633425+00:00"
+  },
+  "transliteration": "kaḻunīruḷ kāraṭa kēṉum oruvaḻ\nviḻumitāk koḷḷiṉ amiḻtām - viḻumiya\nquyṟvuvaiyār veṇcōṟē yāyiḻum mēvātār\nkaittuṇṭal kāñciṟaṅ kāy.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:33.633425+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக அமைந்துள்ளமை இதன் சிறப்பாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:33.633425+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:33.633425+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:33.633425+00:00"
+  }
 }

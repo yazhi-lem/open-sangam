@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எத்துணை யானும் இயைந்த அளவினால்\nசிற்றறஞ் செய்தார் தலைப்படுவர் - மற்றைப்\nபெருஞ்செல்வம் எய்தியக்கால் பின்னறிதும் என்பார்\nஅழிந்தார் பழிகடலத் துள்.",
-  "urai": null,
+  "urai": "தம்மிடம் உள்ள பொருள் எத்தகைய அளவினதாக இருப்பினும், தமக்கு இயன்ற அளவில் சிறிய அறங்களைச் செய்பவர்கள் உயர்ந்த நிலையை அடைவர். அதற்கு மாறாக, பெரிய செல்வத்தைப் பெற்ற பிறகு பிற்காலத்தில் அறம் செய்வோம் என்று கூறுபவர்கள், பழி என்னும் கடலில் வீழ்ந்து அழிந்து போவர். ஈகை குணத்தைக் கைவிட்டுப் பின்னால் செய்யலாம் என்பவர்கள் பழியைச் சேர்ப்பார்கள் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Give what you can, when you can. Whatever the measure be, those who do even lesser acts of charity to the measure of their power shall attain to excellence. But those who, when they have obtained great wealth. say 'we will be wise (and give) by and by,' are lost in a sea of guilt.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எத்துணை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எத்துணை",
+          "urichol": "வினா அடை",
+          "etymology": "எ - துணை",
+          "gloss": "எவ்வளவு"
         },
         {
           "form": "யானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "அசை நிலை",
+          "etymology": "யான் + உம்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "இயைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இயை + த",
+          "gloss": "பொருந்திய / கூடிய"
         },
         {
           "form": "அளவினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளவு",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "அளவு + இன் + ஆல்",
+          "gloss": "அளவுக்கு ஏற்ப"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "சிற்றறஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிற்றறம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சிறு + அறம்",
+          "gloss": "சிறிய அறம்"
         },
         {
           "form": "செய்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "செய் + தார்",
+          "gloss": "செய்கிறவர்கள்"
         },
         {
           "form": "தலைப்படுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைப்படு",
+          "urichol": "வினைமுற்று",
+          "etymology": "தலை + படுவர்",
+          "gloss": "மேலான நிலையை அடைவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மற்றைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "மற்று + ஐ",
+          "gloss": "மற்றைய / அதற்கு மாறான"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெருஞ்செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருஞ்செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெருமை + செல்வம்",
+          "gloss": "большой большой செல்வம் / மிக்க செல்வம்"
         },
         {
           "form": "எய்தியக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எய்து + கால்",
+          "gloss": "டைந்தால் / பெற்றால்"
         },
         {
           "form": "பின்னறிதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்",
+          "urichol": "வினைமுற்று",
+          "etymology": "பின் + அறிதும்",
+          "gloss": "பின்னர் அறிவோம் / செய்வோம்"
         },
         {
           "form": "என்பார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "என்பு + ஆர்",
+          "gloss": "என்று கூறுபவர்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அழிந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழி",
+          "urichol": "வினைமுற்று",
+          "etymology": "அழி + தார்",
+          "gloss": "கெட்டுப் போவர்"
         },
         {
           "form": "பழிகடலத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழி + கடல்",
+          "gloss": "பழி என்னும் கடலின்"
         },
         {
           "form": "துள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "உள்",
+          "gloss": "கண்ணே / உள்ளே"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகைச் சிதறல்",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கிய காலம் தொட்டே தமிழ்ச் சமூகத்தில் வறுமையிலும் இயன்றதைச் செய்யும் ஈகைக்குணம் போற்றப்பட்டுள்ளது என்பதை இந்நாலடியார் உறுதிப்படுத்துகிறது.",
+      "sourceVerse": "naladiyar_272",
+      "references": []
+    },
+    {
+      "title": "பழிகடல்",
+      "category": "சொல்",
+      "description": "பழியை ஒரு கடலாக உருவகம் செய்து, அதில் மூழ்கி அழிதல் என்ற உவமை நயம் கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_272",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:19.115958+00:00"
+  },
+  "yazhi_urai": "நம்மால் முடிந்த சின்ன உதவியைக் கூட உடனே செய்யணும்; அப்புறம் பெரிய பணக்கார ஆன பிறகு செஞ்சுக்கலாம்னு தள்ளிப் போடுறவங்க, பழி என்கிற கடலில் விழுந்து கெட்டுப் போயிடுவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:19.115958+00:00"
+  },
+  "transliteration": "eththuṇai yāṉum iyaைntha aḷaviṉāl\nsiṟṟaṟañ ceytār talaippaḍuvar - maṟṟaip\nperuñcelvam eythiyakkāl piṉṉaṟitum eṉbār\naḷintār paṉikadaṟat thul.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:19.115958+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ள விதிகளுக்கு உட்பட்டது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:19.115958+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:19.115958+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:44:19.115958+00:00"
+  }
 }

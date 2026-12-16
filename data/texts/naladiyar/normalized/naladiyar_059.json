@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மெய்வாய்கண் மூக்குச் செவியெனப் பேர்பெற்ற\nஐவாய வேட்கை அவாவினைக் - கைவாய்\nகலங்காமல் காத்துய்க்கும் ஆற்றல் உடையான்\nவிலங்காது வீடு பெறும்.",
-  "urai": null,
+  "urai": "உடல், வாய், கண், மூக்கு, செவி என்னும் ஐவகைப் பொறிகள் வழியாகச் செல்லும் ஆசைகளின் வேட்கையை, மனம் கலங்காமல் முறைப்படி காத்துச் செலுத்தும் ஆற்றல் உடையவன், தடையின்றி முக்தியைப் பெறுவான். ஐம்புலன்களின் வழியே வரும் ஆசைகளை அடக்கி ஆள்பவரே துறவு நிலையை அடைந்து வீடுபேற்றைப் பெற முடியும் என்பதை இப்பாடல் விளக்குகிறது. பற்றுகளைத் துறந்து மனதை ஒருமுகப்படுத்துவதே துறவறத்தின் அடிப்படையாகும்.",
   "english": "Repression of sensuous emotions. He who undisturbed, in the ordered way of right, has power to guard and guide the desires and lusts that find entrance by the five sense-gates, called 'body, mouth, eye, nose, and ear' - unfailing shall gain 'release.'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மெய்வாய்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெய் + வாய் + கண்",
+          "urichol": "பெயரடை / கூட்டுப் பெயர்",
+          "etymology": "உடல், வாய், கண் என்னும் மூன்று புலன்களைக் குறிக்கும் சொல்",
+          "gloss": "உடல், வாய், கண்"
         },
         {
           "form": "மூக்குச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூக்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஐம்புலன்களில் ஒன்றாகிய மூக்கைக் குறிக்கும் சொல்",
+          "gloss": "மூக்கு"
         },
         {
           "form": "செவியெனப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செவி",
+          "urichol": "பெயர்ச்சொல் + என",
+          "etymology": "காது என்னும் உறுப்பைக் குறிக்கும் சொல்",
+          "gloss": "செவி என்று"
         },
         {
           "form": "பேர்பெற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேர் + பெறு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பெயர் பெற்ற / அழைக்கப்படுகின்ற",
+          "gloss": "பெயர் பெற்ற"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஐவாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐந்து + வாய்",
+          "urichol": "பெயரடை",
+          "etymology": "ஐந்து வழிகளைக் கொண்ட புலன்கள்",
+          "gloss": "ஐந்து வாயிலokat / ஐவகை"
         },
         {
           "form": "வேட்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேட்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விருப்பம் அல்லது ஆசை",
+          "gloss": "ஆசை"
         },
         {
           "form": "அவாவினைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவா",
+          "urichol": "பெயரெச்ச விகுதி பெற்ற இரண்டாம் வேற்றுமை உருபு ஏற்ற சொல்",
+          "etymology": "அவா - ஆசை என்னும் பொருளில் வரும் தமிழ்ச் சொல்",
+          "gloss": "ஆசையை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கைவாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை + வாய்",
+          "urichol": "இடைச்சொல் / உவம உருபு",
+          "etymology": "முறையாக அல்லது கைவசமாக",
+          "gloss": "முறையாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கலங்காமல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலங்கு",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "மனம் தளராமல் அல்லது குழம்பாமல்",
+          "gloss": "கலங்காமல்"
         },
         {
           "form": "காத்துய்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காத்து + உய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "காத்துச் செலுத்தும்",
+          "gloss": "காத்துச் செலுத்தும்"
         },
         {
           "form": "ஆற்றல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்றல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வலிமை அல்லது திறன்",
+          "gloss": "வலிமை"
         },
         {
           "form": "உடையான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடை",
+          "urichol": "அடுக்கு வினை / குறிப்புப் பெயரெச்சம்",
+          "etymology": "க， உடையவன்",
+          "gloss": "உடையவன்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "விலங்காது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விலங்கு",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "தடையின்றி",
+          "gloss": "தடையின்றி"
         },
         {
           "form": "வீடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வீடுபேறு / முக்தி",
+          "gloss": "வீடுபேறு"
         },
         {
           "form": "பெறும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "முற்றுவினை",
+          "etymology": "அடையும்",
+          "gloss": "பெறுவான்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஐம்புலன்கள்",
+      "category": "பண்பாடு",
+      "description": "மெய் (உடல்), வாய், கண், மூக்கு, செவி என்பவை மனிதனின் ஐம்புலன்கள் எனப்படுகின்றன. இவற்றின் வழியே பிறக்கும் ஆசைகளை அடக்குவதே துறவறத்தின் முதன்மை நிலையாகும்.",
+      "sourceVerse": "naladiyar_059",
+      "references": []
+    },
+    {
+      "title": "வீடுபேறு",
+      "category": "பண்பாடு",
+      "description": "பிறவிப் பிணியிலிருந்து விடுதலை பெற்று முக்தி அல்லது மோட்சம் அடைவதைக் குறிக்கும் ஆன்மீகச் சொல்.",
+      "sourceVerse": "naladiyar_059",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:47.417614+00:00"
+  },
+  "yazhi_urai": "மெய், வாய், கண், மூக்கு, செவி என்ற ஐந்து புலன்கள் மூலம் வரும் ஆசைகளை மனம் கலங்காமல் தடுத்துக் காப்பாற்றும் வலிமை உடையவன், எந்தத் தடையும் இல்லாமல் வீடுபேற்றைப் பெறுவான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:47.417614+00:00"
+  },
+  "transliteration": "meyvāykaṇ mūkkuc ceviyenap pērpeṟṟa\naivāya vēṭkai avāvinaik - kaivāy\nkalaṅgāmal kāttuṟṟukkum āṟṟal uḍaiyān\nviḷaṅgātu vīḍu peṟum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:47.417614+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட நாலடி வெண்பா ஆகும். இது வெண்பா யாப்பில் இயற்றப்பட்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:47.417614+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:47.417614+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:32.792923+00:00"
+  }
 }

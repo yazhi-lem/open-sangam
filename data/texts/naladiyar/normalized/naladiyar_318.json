@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "புத்தகமே சாலத் தொகுத்தும் பொருடெரியார்\nஉய்த்தக மெல்லா நிறைப்பினும் - மற்றவற்றைப்\nபோற்றும் புலவரும் வேறே பொருடெரிந்து\nதேற்றும் புலவரும் வேறு.",
-  "urai": null,
+  "urai": "பல நூல்களை மிகுதியாகச் சேர்த்து வைத்திருந்தும், அவற்றின் உண்மையான பொருளை அறியாதவர்கள் தன் வீடு முழுவதும் அவற்றை நிரப்பினாலும், அதனால் எந்தப் பயனும் இல்லை. ஏடுகளைப் பாதுகாத்து வைத்துப் போற்றும் அறிஞர்கள் வேறு வகைப்பட்டவர்கள்; நூல்களின் உண்மையான பொருளை நன்கு அறிந்து, மற்றவர்களுக்குத் தெளிவுபடுத்தும் வல்லமை பெற்ற அறிஞர்களோ முற்றிலும் வேறுபட்டவர்கள் ஆவர். வெறும் நூல்களைச் சேர்ப்பதைக் காட்டிலும் அவற்றின் பொருளை அறிந்து உணர்வதே அறிவுடைய செயலாகும். இப்பாடல் அவையறிதல் என்ற தலைப்பில் உண்மையான கல்வி அறிவின் சிறப்பை விளக்குகிறது.",
   "english": "Book collectors and scholars. Although men gather together books in abundance, and, not understanding their contents, fill the whole house with them; the sages who merely take care of books are of one sort, and the sages who understand their contents, and make them clear to others, are of another sort.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "புத்தகமே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புத்தகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழிச் சிதைவு / ஏட்டுச்சுவடி",
+          "gloss": "நூல் அல்லது ஏடு"
         },
         {
           "form": "சாலத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சால",
+          "urichol": "உரிச்சொல்",
+          "etymology": "சால = மிகுதியாக",
+          "gloss": "மிகவும்"
         },
         {
           "form": "தொகுத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொகு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தொகு + த் + உ + உம்",
+          "gloss": "சேகரித்திருந்தும்"
         },
         {
           "form": "பொருடெரியார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள் + தெரி + ஆர்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "பொருள் என்ற சொல்லும், அறிதல் என்ற பொருளுடைய தெரி என்ற வேர்ச்சொல்லும் இணைந்து உருவானது",
+          "gloss": "பொருளை அறியாதவர்கள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உய்த்தக",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "மெல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "அடைமொழி",
+          "etymology": "அகம் + எல்லாம் என்பதன் மருூஉ",
+          "gloss": "முழுவதும்"
         },
         {
           "form": "நிறைப்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நிறை + ப் + பின் + உம்",
+          "gloss": "நிரப்பினாலும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மற்றவற்றைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "சுட்டுப்பெயர்",
+          "etymology": "மற்று + அவற்று + ஐ",
+          "gloss": "அந்த நூல்களை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "போற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "போற்று + உம்",
+          "gloss": "பாதுகாக்கும்"
         },
         {
           "form": "புலவரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புலவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புலமை + உ + உம்",
+          "gloss": "அறிஞர்களும்"
         },
         {
           "form": "வேறே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேறு",
+          "urichol": "உரிச்சொல்",
+          "etymology": "வேறு + ஏ",
+          "gloss": "வேறுபட்டவரே"
         },
         {
           "form": "பொருடெரிந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருள்தெரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொருள் + தெரி + த் + உ",
+          "gloss": "பொருளை அறிந்து"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தேற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தேற்று + உம்",
+          "gloss": "தெளிவுபடுத்தும்"
         },
         {
           "form": "புலவரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புலவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புலவர் + உம்",
+          "gloss": "அறிஞர்களும்"
         },
         {
           "form": "வேறு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வேறு",
+          "gloss": "வேறுபட்டவர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கல்வியும் அறிவும்",
+      "category": "பண்பாடு",
+      "description": "பொருளறியாமல் நூல்களைச் சேகரிப்பதை விட, கற்றவற்றின் பொருளை அறிந்து தெளிவதே உயர்ந்த கல்வி எனச் சங்க இலக்கிய மரபு போற்றுகிறது.",
+      "sourceVerse": "naladiyar_318",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.021385+00:00"
+  },
+  "yazhi_urai": "நூல்களை சும்மா குவித்து வீடு முழுக்க வைத்திருப்பதால் மட்டும் அறிவாளியாகிவிட முடியாது. வெறும் புத்தகங்களைப் பாதுகாத்து வைப்பவர்கள் ஒரு வகையானவர்கள் என்றால், அந்த நூல்களின் அர்த்தத்தை புரிந்து கொண்டு மற்றவர்களுக்கு விளக்குபவர்கள் முற்றிலும் வேறுபட்டவர்கள் ஆவர்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.021385+00:00"
+  },
+  "transliteration": "puttakamē cālat tokuttum poruṭeriyār\nuyttaka mellā niṟaippiṷum - maṟṟavaṟṟaip\npōṟṟum pulavarum vēṟē poruṭerintu\ntēṟṟum pulavarum vēṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.021385+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.021385+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.021385+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:34.581444+00:00"
+  }
 }

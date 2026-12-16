@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பொழிப்பகல நுட்பநூ லெச்சமிந் நான்கின்\nகொழித்தகலங் காட்டாதார் சொற்கள் - பழிப்பில்\nநிரையாமா சேர்க்கும் நெடுங்குன்ற நாட\nஉரையாமோ நூலிற்கு நன்கு?",
-  "urai": null,
+  "urai": "குற்றமில்லாத மலைநாடனே, சுருக்கிச் சொல்லுதல், விரித்துரைத்தல், நுட்பமாக விளக்குதல், எஞ்சியவற்றைக் கூறுதல் என்னும் நான்கு முறைகளையும் ஆராய்ந்து, நூலின் உண்மையான பொருளை விளக்கத் தெரியாதவர்களின் சொற்கள், சிறந்த நூலுக்குப் பொருத்தமான உரையாய் அமையுமோ? அமையாது. நூலின் பொருளை முழுமையாக உணர்ந்து உரைக்காதவர்களின் விளக்கம் ஒருபோதும் நல்ல உரையாகாது.",
   "english": "A perfect commentary. Lord of the land of long chains of hills where the wild cattle assemble in herds! Is that a good commentary to a faultless composition, which consists of the words of those who do not sift it thoroughly, in the four divisions of summary, amplification, minute exposition, and supplementary information, and thus exhibit the full import?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பொழிப்பகல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழிப்பு + அகலம்",
+          "urichol": "பெயரெடை / கூட்டுச்சொல்",
+          "etymology": "பொழிப்பும் அகலமும்",
+          "gloss": "சுருக்கமும் விரிவுமாகிய முறைகள்"
         },
         {
           "form": "நுட்பநூ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுட்பம் + நூல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நுட்பமான நூல்",
+          "gloss": "நுட்பமான நூல் பொருள்"
         },
         {
           "form": "லெச்சமிந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எச்சம் + இன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எஞ்சிய பகுதி",
+          "gloss": "எச்சப் பொருளும்"
         },
         {
           "form": "நான்கின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நான்கு",
+          "urichol": "எண் பெயர்",
+          "etymology": "நான்கு எண்ணிக்கை",
+          "gloss": "நான்கு வகைகளின்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கொழித்தகலங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொழித்து + அகலம்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆராய்ந்து வெளிப்படுத்துதல்",
+          "gloss": "ஆராய்ந்து வெளிப்படுத்தும்"
         },
         {
           "form": "காட்டாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காட்டு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "காட்டாதவர்",
+          "gloss": "விளக்கிக் கூற இயலாதவர்களின்"
         },
         {
           "form": "சொற்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சொல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சொல் - சொற்கள்",
+          "gloss": "வார்த்தைகள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பழிப்பில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழிப்பு",
+          "urichol": "பெயரடை",
+          "etymology": "பழி இல்லாத",
+          "gloss": "குற்றமற்ற"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நிரையாமா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறை + ஆமா",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "சேர்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "பேரெச்சம்",
+          "etymology": "சேரும்",
+          "gloss": "பொருந்தச் செய்யும்"
         },
         {
           "form": "நெடுங்குன்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெடுமை + குன்றம்",
+          "urichol": "விளி",
+          "etymology": "உயர்ந்த மலை",
+          "gloss": "உயர்ந்த மலையை உடையவனே"
         },
         {
           "form": "நாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "விளி",
+          "etymology": "நாட்டை உடையவன்",
+          "gloss": "நாடனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "உரையாமோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை + ஆம் + ஓ",
+          "urichol": "வினா விடை",
+          "etymology": "உரை ஆகுமோ",
+          "gloss": "உரையாக மாறுமோ?"
         },
         {
           "form": "நூலிற்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நூல்",
+          "urichol": "பெயர்ச்சொல் (நான்காம் வேற்றுமை)",
+          "etymology": "நூல்",
+          "gloss": "சிறந்த நூலுக்கு"
         },
         {
           "form": "நன்கு?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்கு",
+          "urichol": "குறிப்புவினை",
+          "etymology": "நன்மை",
+          "gloss": "பொருத்தமானதாய்?"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நான்கு உரை முறைகள்",
+      "category": "பண்பாடு",
+      "description": "பொழிப்பு (சுருக்குதல்), அகலம் (விரித்தல்), நுட்பம் (நுணுக்கமாய் விளக்குதல்), எச்சம் (எஞ்சியதைச் சொல்லுதல்) என்பவை ஒரு நூலுக்கு உரை காணும் அல்லது விளக்கும் நான்கு முறைகளாகும்.",
+      "sourceVerse": "naladiyar_319",
+      "references": []
+    },
+    {
+      "title": "அவையறிதல்",
+      "category": "பண்பாடு",
+      "description": "அறிஞர்கள் நிறைந்த அவையில் ஒரு நூலின் பொருளை எவ்விதப் பிழையும் இன்றி, முழுமையாக ஆராய்ந்து சொல்ல வேண்டியதன் அவசியத்தை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_319",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.516594+00:00"
+  },
+  "yazhi_urai": "மலைநாடனே, நூலின் பொருளைச் சுருக்கியும் விரித்தும் நுட்பமாகவும் எஞ்சியவற்றையும் ஆராய்ந்து சொல்லத் தெரியாதவர்களின் சொற்கள், நல்ல நூலுக்குச் சிறந்த உரையாகுமா? ஆகாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.516594+00:00"
+  },
+  "transliteration": "pozhippakala nuṭpanu lēccamin nāṅkin\nkozhittakalaṅ kāṭṭātār orkaḷ - pazhippil\nniraiyāmā sērkkuṅ neṭuṅkuṟṟa nāṭa\nuraiyāmō nūliṟku naṅku?",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.516594+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பா ஆகும். பாடலில் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.516594+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.516594+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:46.516594+00:00"
+  }
 }

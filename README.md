@@ -85,7 +85,8 @@ destroys a field another script produced ([`docs/data/pipeline-scripts.md`](./do
 |---|---:|---|
 | Works in the reader | 20 | 18 Sangam (Eight Anthologies + Ten Idylls) + Tirukkural + Naladiyar |
 | Records | 4,399 | Verse → Line → Word; 2,489 Sangam |
-| Modern Tamil prose (urai) | 2,653 records | Sangam source prose; reuse terms being confirmed |
+| Modern Tamil prose (urai) | 3,053 records | 2,653 Sangam source prose (reuse terms being confirmed) + 400 Naladiyar machine drafts |
+| Naladiyar study layers | 400/400 records | urai, yazhi_urai, transliteration, poetics, notes and 6,008 word glosses drafted by the Avai studio (`ai/generate_study_layers.py`), `verified: false` |
 | English | 1,762 records | 1,330 Kural + 400 Naladiyar (public-domain Pope/Ellis) · 32 Sangam machine drafts, `verified: false` |
 | Scholar-verified | 0 | the Q4 launch scope is Maduraikanchi lines 1–100 |
 | Lines missing in the source | 0 | gaps filled from Project Madurai; `data/schema/known_line_gaps.json` is empty and CI fails if it changes unannounced |

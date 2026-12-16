@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கழிந்தார் இடுதலை கண்டார்நெஞ் சுட்கக்\nகுழிந்தாழ்ந்த கண்ணவாய்த் தோன்றி - ஒழிந்தாரைப்\nபோற்றி நெறிநின்மின் இற்றிதன் பண்பென்று\nசாற்றுங்கொல் சாலச் சிரித்து.",
-  "urai": null,
+  "urai": "இறந்து போனவர்களின் குழிகள் போன்ற கண்களையுடைய வெந்தலை ஓடுகளைக் கண்டவர்கள் மனம் நடுங்குவர். அந்த மண்டை ஓடுகள், உயிருடன் எஞ்சியிருப்பவர்களைப் பார்த்து, அறநெறியில் நிலைத்து நில்லுங்கள்; மனித உடலின் உண்மையான இயல்பு இதுதான் என்று சொல்லி உரக்கச் சிரிப்பதைப் போலக் காட்சியளிக்கின்றன. நிலையாமையை உணர்த்தும் இத்தகைய மண்டை ஓடுகள் உலகத்தவர்க்கு நல்வழி காட்டுகின்றன.",
   "english": "The eyeless skulls teach. The skulls of the dead, at the sight of which the gazer fears, with deep cavernous eyes appear, and grinning say to those who still survive, 'Guard well! In virtue's path stand fast. This is the body's grace and worth.''",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கழிந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழி",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கழிதல் (இறத்தல்) என்ற செயலிலிருந்து உருவானது",
+          "gloss": "இறந்து போனவர்கள்"
         },
         {
           "form": "இடுதலை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடுதலை",
+          "urichol": "பெயrச்சொல்",
+          "etymology": "இடு (சுடுகாட்டில் இடப்பட்ட) + தலை (மண்டை ஓடு)",
+          "gloss": "மண்டை ஓடு"
         },
         {
           "form": "கண்டார்நெஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண்",
+          "urichol": "பெயெச்சம் + பெயர்",
+          "etymology": "கண்டார் + நெஞ்சம்",
+          "gloss": "பார்த்தவர்களின் மனம்"
         },
         {
           "form": "சுட்கக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுட்க",
+          "urichol": "செய்து என் எச்சம்",
+          "etymology": "சுட்குதல் (அஞ்சுதல்/சுருங்குதல்)",
+          "gloss": "அஞ்சும்படி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "குழிந்தாழ்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குழி",
+          "urichol": "பெயெச்சம்",
+          "etymology": "குழிந்து + ஆழ்ந்த",
+          "gloss": "உள்ளே குழிந்து போன"
         },
         {
           "form": "கண்ணவாய்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "பெயர்",
+          "etymology": "கண்களை உடையதாக",
+          "gloss": "கண் குழிகளை உடையதாக"
         },
         {
           "form": "தோன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தோன்றுதல் (காட்சியளித்தல்)",
+          "gloss": "காட்சியளித்து"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஒழிந்தாரைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒழி",
+          "urichol": "பெயராலணையும் பெயர்",
+          "etymology": "ஒழிதல் (எஞ்சியிருத்தல்)",
+          "gloss": "உயிருடன் எஞ்சியிருப்பவர்களை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "போற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "போற்றுதல் (காத்தல்/கவனமாய் இருத்தல்)",
+          "gloss": "காத்து"
         },
         {
           "form": "நெறிநின்மின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெறி",
+          "urichol": "ஏவல் வினை",
+          "etymology": "நெறி (அறநெறி) + நில்",
+          "gloss": "அறநெறியில் நிலைத்து நில்லுங்கள்"
         },
         {
           "form": "இற்றிதன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இற்று",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "இற்று (இத்தகையது) + இதன்",
+          "gloss": "இதன் தன்மை இத்தகையது"
         },
         {
           "form": "பண்பென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்பு",
+          "urichol": "பெயர் + இடைச்சொல்",
+          "etymology": "பண்பு + என்று",
+          "gloss": "இயல்பு என்று"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "சாற்றுங்கொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாற்று",
+          "urichol": "வினைமுற்று + ஐய வினா",
+          "etymology": "சாற்றுதல் (கூறுதல்)",
+          "gloss": "சொல்லுமோ"
         },
         {
           "form": "சாலச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சால",
+          "urichol": "உரிச்சொல்",
+          "etymology": "சால (மிகப் பெரிது)",
+          "gloss": "மிகவும்"
         },
         {
           "form": "சிரித்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிரி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சிரித்தல்",
+          "gloss": "சிரித்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "உடலின் நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "இறந்தவர்களின் மண்டை ஓடுகளைக் கொண்டு மனித உடலின் நிலையாமையைச் சிந்திப்பது இந்தியத் தத்துவ மரபிலும் சங்க இலக்கியங்களிலும் காணலாகும் பொதுவான ஒரு கருத்தாகும்.",
+      "sourceVerse": "naladiyar_049",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.325337+00:00"
+  },
+  "yazhi_urai": "செத்துப் போனவர்களின் மண்டை ஓட்டைப் பார்த்தாலே மனுஷங்களுக்கு பயம் வரும். அந்த ஓடுகள், 'இன்னும் உயிரோட இருக்கிறவங்களே, நல்ல வழியில வாழுங்க, மனுஷ வாழ்க்கையோட உண்மை இதுதான்'னு சத்தமா சிரிச்சுச் சொல்ற மாதிரி இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.325337+00:00"
+  },
+  "transliteration": "kaḷiṅntār iṭutalai kaṇṭārñeñ cuṭkak\nkuḷiṅtāḻnta kaṇṇavāyt tōṉṟi - oḻintāraip\npōṟṟi neṟiniṉmiṉ iṟṟitaḻ paṇpeṉṟu\nsāṟṟuṅkol sālac ciriத்து.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.325337+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும், முதல் எழுத்து ஒன்றிவரும் மோனை நயமும் பாடலில் அழகாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.325337+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.325337+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:26.325337+00:00"
+  }
 }

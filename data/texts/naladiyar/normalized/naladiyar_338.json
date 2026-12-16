@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நல்லவை நாடொறும் எய்தார் அறஞ்செய்யார்\nஇல்லாதார்க் கியாதொன்றும் ஈகலார் - எல்லாம்\nஇனியார்தோள் சேரார் இசைபட வாழார்\nமுனியார்கொல் தாம்வாழும் நாள்.",
-  "urai": null,
+  "urai": "அறிவுடையோர் போற்றத்தக்க நல்ல செயல்களை நாடொறும் செய்யாதவர்கள், அறநெறியைக் கடைப்பிடிக்காதவர்கள், வறியவர்களுக்கு எதையும் ஈயாதவர்கள் பேதைகளாவர். அவர்கள் இன்பம் தரும் இனியாரின் தோள்களைத் தழுவாதவர்கள்; புகழுடன் வாழாதவர்கள்; இவர்கள் தாம் வாழும் நாள்களை நினைத்துத் தாமே வெறுப்படைய மாட்டார்களோ? இத்தகையோர் வாழ்நாள் வீணானதாகும்.",
   "english": "Fools make all life sad for themselves. No good each day they gain; nor deed of virtue do; nothing to needy men impart; nor know they joy of loved ones' sweet embrace ; devoid of fame they live: do such not loathe the days they live?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நல்லவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பவப்பெயர்",
+          "etymology": "நன்மை தரும் செயல்கள்",
+          "gloss": "நல்ல செயல்களை"
         },
         {
           "form": "நாடொறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நாள் + தோறும்",
+          "gloss": "நாளும்தோறும்"
         },
         {
           "form": "எய்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எய்து",
+          "urichol": "வினைமுற்று",
+          "etymology": "பெறாதவர்",
+          "gloss": "அடையாதவர்"
         },
         {
           "form": "அறஞ்செய்யார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "அறம் + செய்யார்",
+          "gloss": "அறம் செய்யாதவர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இல்லாதார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இல்லாதவர் +க்கு",
+          "gloss": "வறியவர்களுக்கு"
         },
         {
           "form": "கியாதொன்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "பதப்பிரிப்பு",
+          "etymology": "யாது + ஒன்றும்",
+          "gloss": "எது ஒன்றையும்"
         },
         {
           "form": "ஈகலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "கொடை வழங்காதவர்",
+          "gloss": "கொடுக்காதவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முழுமையும்",
+          "gloss": "அனைத்தும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "இனியார்தோள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இனிமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இனியவர் + தோள்",
+          "gloss": "இன்பம் தரும் உறவினரின் தோள்களை"
         },
         {
           "form": "சேரார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "அடையாதவர்",
+          "gloss": "பொருந்தாதவர்"
         },
         {
           "form": "இசைபட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இசை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "புகழ் உண்டாக",
+          "gloss": "புகழ் உண்டாகும்படி"
         },
         {
           "form": "வாழார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "வாழாதவர்",
+          "gloss": "வாழாதவர்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "முனியார்கொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முனி",
+          "urichol": "வினாப்பொருள்",
+          "etymology": "வெறுக்கமாட்டார்களோ",
+          "gloss": "வெறுக்க மாட்டார்களோ"
         },
         {
           "form": "தாம்வாழும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாம் + வாழும்",
+          "gloss": "தாம் வாழ்கின்ற"
         },
         {
           "form": "நாள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காலம்",
+          "gloss": "நாட்களை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பேதைமை",
+      "category": "பண்பாடு",
+      "description": "அறமும் ஈகையும் இல்லாத வாழ்க்கை பயனற்றது என்ற தமிழர் வாழ்வியல் அறத்தை இப்பாடல் எடுத்துரைக்கிறது.",
+      "sourceVerse": "naladiyar_338",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:22.293435+00:00"
+  },
+  "yazhi_urai": "நல்ல காரியங்களைச் செய்யாமல், அறம் வளர்க்காமல், ஏழைகளுக்குத் தானம் தராமல் வாழும் முட்டாள்கள், தங்களின் வாழ்க்கையைத் தாங்களே வெறுக்க மாட்டார்களா? புகழும் இல்லாமல், அன்பானவர்களின் அரவணைப்பும் இல்லாமல் வாழும் இவர்களின் வாழ்க்கை வீணாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:22.293435+00:00"
+  },
+  "transliteration": "nallavai nāṭoṟum eydār aṟañceyyār\nillādārk kiyādoṉṟum īgalār - ellām\niṇiyārtoḷ sērār isaipaḍa vāžār\nmuṉiyārkol tāmvāžum nāḷ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:22.293435+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் அடியின் தொடக்கத்திற்கும் இரண்டாம் அடியின் தொடக்கத்திற்கும் மோனை நயம் அமைந்துள்ளது. அடிகள்தோறும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயம் சிறப்பாகப் பயின்று வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:22.293435+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:22.293435+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:22.293435+00:00"
+  }
 }

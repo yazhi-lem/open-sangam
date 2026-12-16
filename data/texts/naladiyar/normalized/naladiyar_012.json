@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நட்புநார் அற்றன நல்லாரும் அஃகினார்\nஅற்புத் தளையும் அவிழ்ந்தன - உட்காணாய்\nவாழ்தலின் ஊதியம் என்னுண்டாம்? வந்ததே\nஆழ்கலத் தன் ன கலி.",
-  "urai": null,
+  "urai": "நட்புணர்வின் பிணைப்புகள் அறுந்துவிட்டன; நல்லவர்களும் உலகில் குறைந்துவிட்டனர். அன்பின் கட்டுகளும் அவிழ்ந்து போயின. இவற்றை உட்கண்டு ஆராய்ந்து பார்த்தால், இந்த வாழ்க்கையினால் கிடைக்கும் பயன் என்ன இருக்க முடியும்? கலம் கடலில் ஆழ்வதைப் போல மரணக் கூக்குரல் வந்துவிட்டது.",
   "english": "All is vanity. Served are the ties of friendship; minished are the  pleasant ones; love's bonds are loosened too; then look within and say, what profit is there in this joyous life of thine ? The cry comes up as from a sinking ship!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நட்புநார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்பு + நார்",
+          "urichol": "பெயரெச்சம் / கூட்டுச் சொல்",
+          "etymology": "நட்பாகிய நார்",
+          "gloss": "நட்புணர்வு"
         },
         {
           "form": "அற்றன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அறு + தனர் + அ",
+          "gloss": "அறுந்துவிட்டன"
         },
         {
           "form": "நல்லாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்லார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல் + ஆர் + உம்",
+          "gloss": "நல்லவர்களும்"
         },
         {
           "form": "அஃகினார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஃகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அஃகு + இன் + ஆர்",
+          "gloss": "சுருங்கிப் போயினர் (குறைந்தனர்)"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அற்புத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அ அன்பு / அற்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்பு என்பதன் திரிபு",
+          "gloss": "அன்பு"
         },
         {
           "form": "தளையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தளை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தளை + உம்",
+          "gloss": "கட்டுகளும்"
         },
         {
           "form": "அவிழ்ந்தன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவிழ்",
+          "urichol": "வினைமுற்று",
+          "etymology": "அவிழ் + த் + த் + அன",
+          "gloss": "அவிழ்ந்துவிட்டன"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உட்காணாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + காண்",
+          "urichol": "ஏவல் வினை",
+          "etymology": "உள் + காண் + ஆய்",
+          "gloss": "உள்ளே ஆராய்ந்து பார்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வாழ்தலின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "பெயர்ச்சொல் (ஐந்தாம் வேற்றுமை)",
+          "etymology": "வாழ் + தல் + இன்",
+          "gloss": "வாழ்க்கையைக் காட்டிலும்"
         },
         {
           "form": "ஊதியம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊதியம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊதியம்",
+          "gloss": "பயன்"
         },
         {
           "form": "என்னுண்டாம்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண் / என் + உண் + ஆம்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "என் + உண்டாம்",
+          "gloss": "என்ன இருக்க முடியும்?"
         },
         {
           "form": "வந்ததே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "வினைமுற்று",
+          "etymology": "வா + த்(ந்)து + ஏ",
+          "gloss": "வந்துவிட்டதே"
         }
       ]
     },
@@ -132,37 +132,97 @@
       "words": [
         {
           "form": "ஆழ்கலத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆழ் + கலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆழும் கலம்",
+          "gloss": "ஆழ்கலத்தின் (மூழ்கும் கப்பல்)"
         },
         {
           "form": "தன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தன்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "தன்",
+          "gloss": "தன்"
         },
         {
           "form": "ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ன",
+          "urichol": "இடைச்சொல்",
+          "etymology": "சாரியை",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "கலி.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கலி",
+          "gloss": "ஆரவாரம் / துன்பம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இளமை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "வாழ்க்கையின் நிலையாமையையும், உறவுகளும் நட்பும் காலப்போக்கில் நீங்குவதையும் சுட்டிக்காட்டி ஆன்ம லாபத்தைத் தேட வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_012",
+      "references": []
+    },
+    {
+      "title": "ஆழ்கலம்",
+      "category": "சொல்",
+      "description": "கடலில் மூழ்கும் கப்பலை ஒப்பிட்டு வாழ்க்கையின் அழிவுத் தன்மையை உவமைப்படுத்தியுள்ளது.",
+      "sourceVerse": "naladiyar_012",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.358461+00:00"
+  },
+  "yazhi_urai": "நட்பும் அன்பும் இந்த உலகில் குறைந்துவிட்டன. இதைப் பார்த்தால் இந்த வாழ்க்கையால் என்ன பயன் இருக்கப் போகிறது? கடலில் கலம் மூழ்குவதைப் போல ஆபத்து வந்துவிட்டது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.358461+00:00"
+  },
+  "transliteration": "naṟpuṇār aṟṟana nallārum aḵkinār\narpuṯ taḷaiyum aviḻntana - uṭkāṇāy\nvāḻtalin ūtiyam eṉuṇṭām? vantatē\nāḻkalat taṉ ṉa kali.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.358461+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.358461+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.358461+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:15.358461+00:00"
+  }
 }

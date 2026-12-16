@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "காழாய கொண்டு கசடற்றார் தஞ்சாரல்\nதாழாது போவாம் எனஉரைப்பின் - கீழ்தான்\nஉறங்குவாம் என்றெழுந்து போமாம், அஃதன்றி\nமறங்குமாம் மற்றொன் றுரைத்து.",
-  "urai": null,
+  "urai": "குற்றமற்ற பெரியோர்களின் மலைச்சாரலை நோக்கி, நாம் தாமதமின்றிச் செல்வோம் என்று கீழ்மக்களிடம் கூறினால், அவர்கள் உடனே உறங்குவோம் என்று கூறி எழுந்து செல்வார்கள்; அல்லது அந்தப் பேச்சை விட்டுவிட்டு வேறு ஏதாவது மாறுபட்ட சொற்களைக் கூறி அப்பொருளை மறைப்பார்கள். கீழ்மக்கள் எப்போதுமே நல்லோரின் நட்பைப் பெற விரும்ப மாட்டார்கள் என்பதை இப்பாடல் விளக்குகிறது. அவர்களின் இயல்பு எப்போதும் அறிவுரைகளைக் கேட்க மறுப்பதாகவே அமையும்.",
   "english": "The base will not seek the company of the wise and good. If you say to the base man, ‘Let us without delay go to seek refuge with faultless sages possessors of mature wisdom,' he will probably get up and make off, exclaiming, 'Let us go and slumber,!’ or he will perhaps demur, and change the subject.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "காழாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காழ்",
+          "urichol": "பெயரெச்சம் / குறிப்பு",
+          "etymology": "காழ் என்னும் சொல்லிலிருந்து உருவானது",
+          "gloss": "பயனற்ற / முதிர்ச்சியற்ற"
         },
         {
           "form": "கொண்டு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொள் என்னும் வேர்ச்சொல்",
+          "gloss": "ஏற்றுக்கொண்டு"
         },
         {
           "form": "கசடற்றார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கசடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கசடு அற்றார்",
+          "gloss": "குற்றமற்ற சான்றோர்"
         },
         {
           "form": "தஞ்சாரல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தஞ்சம் + சாரல்",
+          "gloss": "சரடடையத்தக்க மலைச்சாரல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தாழாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாழ்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாழ் + ஆது",
+          "gloss": "தாமதிக்காமல்"
         },
         {
           "form": "போவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போ",
+          "urichol": "வினைச்சொல்",
+          "etymology": "போ + ஆம்",
+          "gloss": "செல்வோம்"
         },
         {
           "form": "எனஉரைப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "நிபந்தனை வினை",
+          "etymology": "என + உரைப்பின்",
+          "gloss": "என்று கூறினால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கீழ்தான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழ்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கீழ் + தான்",
+          "gloss": "கீழ்மகனாகிய அவனோ"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உறங்குவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறங்கு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "உறங்கு + ஆம்",
+          "gloss": "தூங்குவோம்"
         },
         {
           "form": "என்றெழுந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "என்று + எழுந்து",
+          "gloss": "என்று சொல்லி எழுந்து"
         },
         {
           "form": "போமாம்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போ",
+          "urichol": "வினைச்சொல்",
+          "etymology": "போம் + ஆம்",
+          "gloss": "சென்றுவிடுவான்"
         },
         {
           "form": "அஃதன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஃது",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அஃது + அன்றி",
+          "gloss": "அதுவன்றி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "மறங்குமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மறங்கு",
+          "urichol": "வினைச்சொல்",
+          "etymology": "ஐப்பாட்டு",
+          "gloss": "ஐப்பாடு"
         },
         {
           "form": "மற்றொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "அடைமொழி",
+          "etymology": "மற்று + ஒன்று",
+          "gloss": "வேறொன்றை"
         },
         {
           "form": "றுரைத்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உரைத்து",
+          "gloss": "கூறி (மறைப்பான்)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கீழ்மக்களின் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "குற்றமற்ற சான்றோர்களை நாடிச் சென்று அறிவுரை பெறுவதை விரும்பாமல், தூக்கத்தையோ அல்லது பேச்சை திசை திருப்புவதையோ கீழ்மக்கள் வழக்கமாகக் கொண்டுள்ளனர் என்பதை இப்பண்பாட்டுக் குறிப்பு காட்டுகிறது.",
+      "sourceVerse": "naladiyar_342",
+      "references": []
+    },
+    {
+      "title": "தஞ்சாரல்",
+      "category": "சொல்",
+      "description": "தஞ்சம் + சாரல் என்பது புணர்ந்து, refuge அல்லது சரணடையத்தக்க மலைச்சாரல் என்ற பொருளைத் தருகிறது.",
+      "sourceVerse": "naladiyar_342",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:29.979577+00:00"
+  },
+  "yazhi_urai": "நல்லவர்கள் இருக்குமிடம் போவோம் என்று சொன்னால், கீழ்மக்கள் தூங்கப் போகிறோம் என்று எழுந்து ஓடுவார்கள். இல்லையென்றால், பேச்சை மாற்றி வேறு எதையாவது பேசி அந்த இடத்தை விட்டு நழுவுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:29.979577+00:00"
+  },
+  "transliteration": "kāḻāya koṇṭu kasaṭṟār tañcāral\ntāḻātu pōvām eṉauṟaippiṉ - kīḻtāṉ\nuṟaṅguvām eṉṟeḻuntu pōmām, aḵḏaṉṟi\nmaṟaṅgumām maṟṟoṉ ṟuraiittu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:29.979577+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. பாடலில் முதலடியும் இரண்டாம் அடியும், மூன்றாம் அடியும் நான்காம் அடியும் இயைபு மற்றும் எதுகை நயங்களுடன் பொருந்தியுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:29.979577+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:29.979577+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:29.979577+00:00"
+  }
 }

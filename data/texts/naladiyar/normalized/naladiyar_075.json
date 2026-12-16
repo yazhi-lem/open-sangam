@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வேற்றுமை யின்றிக் கலந்திருவர் நட்டக்கால்\nதேற்றா ஓழுக்கம் ஒருவன்கண் உண்டாயின்\nஆற்றும் துணையும் பொறுக்க பொறானாயின்\nதூற்றாதே தூர விடல்.",
-  "urai": null,
+  "urai": "வேறுபாடில்லாமல் மனம்கலந்து நட்புக் கொண்ட இருவரில் ஒருவனிடம் தெளிவற்ற அல்லது முறையற்ற ஒழுக்கம் உண்டானால், மற்றவன் தன்னால் இயன்றவரை அதனைப் பொறுத்துக் கொள்ள வேண்டும். ஒருவேளை அவனால் பொறுத்துக் கொள்ள முடியாத நிலை ஏற்பட்டால், அவனது குறையைப் பழி தூற்றாமல், யாரிடமும் சொல்லாமல், அமைதியாக நட்பிலிருந்து விலகிவிட வேண்டும். இதுவே நண்பனிடம் நடந்து கொள்ளும் முறையாகும்.",
   "english": "If a friend act doubtfully, forgive or quietly withdraw. When two with strict accord unite in friendship's bond, if one betray the other's confidence by unkind act, this latter should endure as best he may. And if he can't endure, he should not divulge it, but withdraw himself.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வேற்றுமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேற்றுமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வேறு என்னும் சொல்லிலிருந்து பிறந்தது",
+          "gloss": "வேறுபாடு"
         },
         {
           "form": "யின்றிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இல் என்பதன் திரிபு",
+          "gloss": "இல்லாமல்"
         },
         {
           "form": "கலந்திருவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலந்து + இருவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கூடிய இரண்டு பேர்",
+          "gloss": "மனம் கலந்த இருவர்"
         },
         {
           "form": "நட்டக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்டு + கால்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நட்புச் செய்த காலம் / நட்பு கொண்ட போது",
+          "gloss": "நட்புக்கொண்ட காலத்து"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "தேற்றா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தெளிவு இல்லாத",
+          "gloss": "தெளிவில்லாத / முறையற்ற"
         },
         {
           "form": "ஓழுக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒழுக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒழுகு என்பதன் அடி",
+          "gloss": "ஒழுக்கம் / செயல்"
         },
         {
           "form": "ஒருவன்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன் + கண்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இடத்தில் என்னும் பொருள்",
+          "gloss": "ஒருவனிடத்தில்"
         },
         {
           "form": "உண்டாயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு + ஆயின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இருப்பின்",
+          "gloss": "உண்டானால்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "ஆற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "முடியும் என்னும் பொருள்",
+          "gloss": "இயன்ற"
         },
         {
           "form": "துணையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அளவு",
+          "gloss": "அளவுவரை"
         },
         {
           "form": "பொறுக்க",
-          "root": null,
+          "root": "பொறு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "பொறுத்தல் என்னும் அடிச்சொல்லிலிருந்து பிறந்தது",
+          "gloss": "பொறுத்துக் கொள்ள வேண்டும்"
         },
         {
           "form": "பொறானாயின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறான் + ஆயின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொறுக்க இயலாவிட்டால்",
+          "gloss": "பொறுக்கமாட்டான் ஆயின்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "தூற்றாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூற்று",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "பழிதூற்றுதல்",
+          "gloss": "பழித்துப் பேசாமல்"
         },
         {
           "form": "தூர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நீங்குதல்",
+          "gloss": "நீங்கி"
         },
         {
           "form": "விடல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கைவிடுதல்",
+          "gloss": "கைவிடுக"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பில் பொறுமை",
+      "category": "பண்பாடு",
+      "description": "நண்பர்களின் இடையே கருத்து வேறுபாடோ அல்லது பிழையோ ஏற்படும் போது, அதனை உடனடியாக முறித்துக் கொள்ளாமல் பொறுமை காக்க வேண்டும் என்ற தமிழரின் உயர்ந்த பண்பாட்டை இது விளக்குகிறது.",
+      "sourceVerse": "naladiyar_075",
+      "references": []
+    },
+    {
+      "title": "நட்பு விலகல்",
+      "category": "பண்பாடு",
+      "description": "பொறுக்க முடியாத சூழலில் நட்பைக் கைவிட்டாலும், அவர்களின் குறைகளை வெளியில் தூற்றிப் பேசாமல் விலக வேண்டும் என்ற அறநெறியை இப்பகுதி வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_075",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.078078+00:00"
+  },
+  "yazhi_urai": "நண்பர்கள் இருவரும் வேறுபாடில்லாமல் மனம் ஒத்து பழகும்போது, ஒருவன் தவறு செய்தால் முடிந்தவரை பொறுத்துக் கொள்ள வேண்டும். அப்படிப் பொறுக்க முடியாவிட்டால், அவனைப் பற்றி யாரிடமும் புறம் பேசாமல், அமைதியாக நட்பை விட்டு விலகிவிட வேண்டும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.078078+00:00"
+  },
+  "transliteration": "vēṟṟumai yiṉṟik kalantiruvar naṭṭakkَالَ\ntēṟṟā oḻukkam oruvaṉkaṇ uṇṭāyiṉ\nāṟṟum tuṇaiyum poṟukka poṟāṉāyiṉ\ntūṟṟātē tūra viṭal.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.078078+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் சிறப்பாக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.078078+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:12.078078+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:35.313436+00:00"
+  }
 }

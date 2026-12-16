@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஆகா தெனினும் அகத்துநெய் யுண்டாகின்\nபோகா தெறும்பு புறஞ்சுற்றும் - யாதும்\nகொடாஅ ரெனினும் உடையாரைப் பற்றி\nவிடாஅர் உலகத் தவர்.",
-  "urai": null,
+  "urai": "எண்ணெய் பாத்திரத்தின் உள்ளே நெய் இருந்தாலும், எறும்புகளுக்கு அது கிடைக்காது என்றாலும், பாத்திரத்தின் புறத்தே எறும்புகள் சுற்றித் திரியும். அதைப் போல, ஏழைகளுக்கு எதையும் வழங்க மாட்டோம் என்று கைம்மாறாகக் கொடாமல் இருக்கும் செல்வந்தர்களாக இருந்தாலும், உலக மக்கள் அவர்களைப் பற்றிக் கொண்டு விடாமல் தொடர்வர். செல்வத்தின் மீதுள்ள பற்றால் மக்கள் செல்வந்தர்களைச் சூழ்ந்திருப்பதை இந்நிகழ்வு விளக்குகிறது.",
   "english": "Ants around the neck of the closed oil-jar. If there be ghi in the pot, though they cannot get at it, the ants will swarm without ceasing around the outside ; and so the people of the world will cling to and not leave the possessors of wealth, though these give them nothing.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஆகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல் / வினைமுற்று",
+          "etymology": "ஆகு என்பதன் எதிர்மறை வடிவம்",
+          "gloss": "கிடைக்காது"
         },
         {
           "form": "தெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எனினும் என்பதன் திரிபு",
+          "gloss": "என்றாலும்"
         },
         {
           "form": "அகத்துநெய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அகம் + நெய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உள்ளே இருக்கும் நெய்",
+          "gloss": "உள்ளே உள்ள நெய்"
         },
         {
           "form": "யுண்டாகின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்டு + ஆகின்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இருந்தால்",
+          "gloss": "இருந்தால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "போகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செல்லாத / கிடைக்காத",
+          "gloss": "செல்ல இயலாத"
         },
         {
           "form": "தெறும்பு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எறும்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எறும்பு என்னும் பூச்சி",
+          "gloss": "எறும்பு"
         },
         {
           "form": "புறஞ்சுற்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புறம் + சுற்று",
+          "urichol": "வினைச்சொல்",
+          "etymology": "வெளியே சுற்றிவருதல்",
+          "gloss": "புறத்தே சுற்றிவரும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "யாதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாது",
+          "urichol": "புதிய சொல்",
+          "etymology": "எதுவும்",
+          "gloss": "எதுவும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கொடாஅ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடு",
+          "urichol": "இசைநிறை அளபெடை",
+          "etymology": "கொடுக்காத",
+          "gloss": "கொடுக்க மாட்டார்கள்"
         },
         {
           "form": "ரெனினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எனு + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்றாலும்",
+          "gloss": "என்றாலும்"
         },
         {
           "form": "உடையாரைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடைமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செல்வம் உடையவர்",
+          "gloss": "செல்வமுடையவரை"
         },
         {
           "form": "பற்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பற்றிக்கொண்டு",
+          "gloss": "பற்றிக்கொண்டு"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "விடாஅர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "இசைநிறை அளபெடை",
+          "etymology": "விட மாட்டார்கள்",
+          "gloss": "கைவிட மாட்டார்கள்"
         },
         {
           "form": "உலகத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உலகில் உள்ள",
+          "gloss": "உலகத்தில் உள்ள"
         },
         {
           "form": "தவர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மக்கள்",
+          "gloss": "மனிதர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "செல்வம் மற்றும் மக்களியல்",
+      "category": "பண்பாடு",
+      "description": "செல்வம் யாரிடம் இருக்கிறதோ, அவர்கள் எதைக் கொடுக்காவிட்டாலும் மக்கள் அவர்களைச் சுற்றியே இருப்பார்கள் என்ற மனித இயல்பைச் சங்க இலக்கிய காலம் தொட்டு விளக்கும் சமூகக் கோட்பாடாகும்.",
+      "sourceVerse": "naladiyar_337",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:20.558616+00:00"
+  },
+  "yazhi_urai": "உள்ளே நெய் இருக்கு ஆனா எறும்புகளுக்கு கிடைக்காது, இருந்தாலும் பாத்திரத்தையே எறும்புகள் சுத்தி வரும். அது மாதிரி யாருக்கும் ஒன்னும் குடுக்காத பணக்காரங்க கிட்டயும் இந்த உலகத்துல இருக்குறவங்க அவங்கள விடாம புடிச்சுக்கிட்டு சுத்துவாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:20.558616+00:00"
+  },
+  "transliteration": "āgā teṉiṉum akattuṉey yuṇṭākiṉ\npōgā teṟumbu puṟañcuṟṟum - yātum\nkoṭāa reṉi᠎um uṭaiyāraip paṟṟi\nviṭāar ulakat thavar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:20.558616+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:20.558616+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:20.558616+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:20.558616+00:00"
+  }
 }

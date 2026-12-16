@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நாலாறும் ஆறாய் நனிசிறிதாய் எப்புறனும்\nமேலாறு மேலுறை சோரினும் - மேலாய\nவல்லாளாய் வாழும்ஊர் தற்புகழு மாண்கற்பின்\nஇல்லாள் அமர்ந்ததே இல்.",
-  "urai": null,
+  "urai": "நான்கு திசைகளும் வழிகளாகி, மிகவும் சிறியதாய், எப்புறமும் மேலே உள்ள கூரை வழியாக மழை நீர் கசிந்து சொட்டினாலும், உயர்ந்த நற்பண்புகளையும் புகழையும் உடைய கற்பில் சிறந்த மனைவியானவள் வீற்றிருக்கும் இடமே உண்மையான வீடாகும். வறுமையால் வீட்டின் நிலை மோசமாக இருந்தாலும், கற்புடைய மனைவியின் பெருமையால் அந்த இல்லம் சிறந்து விளங்கும் என்பதை இப்பாடல் விளக்குகிறது. மனைவியின் மாண்பே இல்லத்தின் சிறப்பைக் நிர்ணயிக்கிறது.",
   "english": "The real home! On every side the narrow dwelling lies open, on every part the rain drips down; yet, if the dame has noble gifts, praised by townsfolk for her modest worth, such a housewife's blest abode is indeed a home!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நாலாறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நால் + ஆறு",
+          "urichol": "பெயரெச்சம் / திசைப்பெயர்",
+          "etymology": "நான்கு திசைகளும்",
+          "gloss": "நான்கு திசைகளும் வழிகளாக"
         },
         {
           "form": "ஆறாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "செயப்படு பொருள் / உவம உருபு",
+          "etymology": "வழி போல",
+          "gloss": "வழிகளாக மாறி"
         },
         {
           "form": "நனிசிறிதாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நனி + சிறிது",
+          "urichol": "உரிச்சொற் தொடர்",
+          "etymology": "மிகவும் சிறியதாக",
+          "gloss": "மிகவும் சிறியதான"
         },
         {
           "form": "எப்புறனும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எப்புறம் + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "எல்லா பக்கங்களிலும்",
+          "gloss": "எப்பக்கமும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மேலாறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல் + ஆறு",
+          "urichol": "பெயர்",
+          "etymology": "மேற்பகுதி வழி",
+          "gloss": "மேற்பகுதி"
         },
         {
           "form": "மேலுறை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல் + உறை",
+          "urichol": "பெயர்",
+          "etymology": "மேற்கூரை",
+          "gloss": "மேற்கூரை"
         },
         {
           "form": "சோரினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சோறுதல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கசிந்து வீழ்தல்",
+          "gloss": "நீர் கசிந்து சொட்டினாலும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மேலாய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உயர்ந்த",
+          "gloss": "உயர்ந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வல்லாளாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வல்லாள்",
+          "urichol": "பெயர்",
+          "etymology": "வல்லமை உடையவள்",
+          "gloss": "ஆற்றல் அல்லது நற்பண்பு உடையவளாக"
         },
         {
           "form": "வாழும்ஊர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ் + ஊர்",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "வாழும் ஊரில் உள்ளோர்",
+          "gloss": "வாழும் ஊரிலுள்ள மக்கள்"
         },
         {
           "form": "தற்புகழு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + புகழ்",
+          "urichol": "வினைத்தொகை",
+          "etymology": "தன்னைப் புகழும்",
+          "gloss": "தன்னைப் புகழும்படியான"
         },
         {
           "form": "மாண்கற்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாண் + கற்பு",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "சிறந்த கற்பு",
+          "gloss": "மாண்பான கற்பினை உடைய"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "இல்லாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் + ஆள்",
+          "urichol": "பெயர்",
+          "etymology": "இல்லத்தை உடையவள்",
+          "gloss": "மனைவி"
         },
         {
           "form": "அமர்ந்ததே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அமர்",
+          "urichol": "வினைமுற்று + ஏ",
+          "etymology": "விரும்பி இருப்பது",
+          "gloss": "விரும்பி வாழ்கின்ற"
         },
         {
           "form": "இல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "பெயர்",
+          "etymology": "வீடு",
+          "gloss": "வீடு (உண்மையான வீடு)"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கற்பின் பெருமை",
+      "category": "பண்பாடு",
+      "description": "பொருளாதார வறுமையோ அல்லது வசிப்பிடக் குறைவோ ஒரு குடும்பத்தின் மதிப்பைத் தீர்மானிக்காது; அங்கு வாழும் கற்புடை மனைவியின் மாண்பே அந்த இல்லத்திற்கு உண்மையான புகழைத் தரும்.",
+      "sourceVerse": "naladiyar_383",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:53.269086+00:00"
+  },
+  "yazhi_urai": "வீடு ரொம்பச் சிறியதாக இருந்து, எங்கு பார்த்தாலும் கூரை வழியாக மழை கசிந்து நீர் கொட்டினாலும் கூட, ஊரார் புகழும் நல்ல கற்பைக் கொண்ட மனைவி வாழும் இடமே உண்மையான வீடு ஆகும். வறுமையான சூழலிலும் கற்புடை மனைவியே அந்த இல்லத்திற்கு அழகும் பெருமையும் சேர்ப்பவள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:53.269086+00:00"
+  },
+  "transliteration": "nālāṟum āṟāy nanisiṟitāy eppuṟaum\nmēlāṟu mēluṟai sōriṉum - mēlāya\nvallāḷāy vāḻumūr taṟpukaḻu māṇkaṟpiṉ\nillāḷ amarntatē il.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:53.269086+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். பாடலின் மோனை மற்றும் எதுகை விதிகள் செவ்வனே பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:53.269086+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:53.269086+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:53.269086+00:00"
+  }
 }

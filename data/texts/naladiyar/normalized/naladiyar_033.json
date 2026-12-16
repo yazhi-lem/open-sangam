@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வினைப்பயன் வந்தக்கால் வெய்ய உயிரா\nமனத்தின் அழியுமாம் பேதை - நினைத்ததனைத்\nதொல்லைய தென்றுணர் வாரே தடுமாற்றத்து\nஎல்லை இகந்தொருவு வார்.",
-  "urai": null,
+  "urai": "முன்னே செய்த வினையின் பயன் வந்து சேர்ந்த காலத்தில், அறிவற்ற பேதை தன் வாழ்வில் துன்பம் வந்ததை எண்ணி வெப்பு நோயை உண்டாக்கும் பெருமூச்சுவிட்டு, மனத்தால் தளர்ந்து போவான். ஆனால், இத்துன்பம் தொன்மையான வினையின் பயன் என்று ஆராய்ந்து உணரும் அறிஞர்களோ, அறியாமையாகிய தடுமாற்றத்தின் எல்லையைக் கடந்து அதிலிருந்து நீங்குவார்கள்.",
   "english": "The wise accept the sorrows of life as retributive. When the ‘fruit of deeds' is come, the fool sighs heavily, and all his soul dies out; but those who reflect and say, ,'Tis old desert,' will pass beyond the bound of life's perplexity, and escape (by devoting themselves to virtue).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வினைப்பயன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை + பயன்",
+          "urichol": "பெயரெச்சம் / இருபெயரொட்டுப் பண்புத்தொகை",
+          "etymology": "வினையின் விளைவு",
+          "gloss": "செய்த செயலின் விளைவு"
         },
         {
           "form": "வந்தக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வா",
+          "urichol": "காலம் காட்டும் வினையெச்சம்",
+          "etymology": "வந்து + கால்",
+          "gloss": "வந்த காலத்தில்"
         },
         {
           "form": "வெய்ய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வெய்",
+          "urichol": "பண்புப்பெயர் / குறிப்புப் பெயரெச்சம்",
+          "etymology": "வெப்பமான அல்லது சூடான",
+          "gloss": "வெப்பமான (பெருமூச்சு)"
         },
         {
           "form": "உயிரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயிர்",
+          "urichol": "செய்யுளிசை அளபெடை / வினையெச்சம்",
+          "etymology": "உயிரை விட்டு / பெருமூச்சு விட்டு",
+          "gloss": "உயிரை விடுவது போலப் பெருமூச்சுவிட்டு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மனத்தின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மனம்",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "மனத்தால்",
+          "gloss": "மனத்தால்"
         },
         {
           "form": "அழியுமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அழி",
+          "urichol": "வினைமுற்று",
+          "etymology": "அழிந்து போவான்",
+          "gloss": "மனம் தளர்ந்து போவான்"
         },
         {
           "form": "பேதை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேதை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவற்றவன்",
+          "gloss": "அறிவற்றவன்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நினைத்ததனைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நினை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நினைத்ததை",
+          "gloss": "இதனை எண்ணி"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தொல்லைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொல்லை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "பழையது / முற்பிறப்பு",
+          "gloss": "பழமையான (வினையின்)"
         },
         {
           "form": "தென்றுணர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தெரி + உணர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தெளிந்து உணரும்",
+          "gloss": "தெளிந்து உணரும்"
         },
         {
           "form": "வாரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வார்",
+          "urichol": "அசைச்சொல் / பெயர்ச்சொல்",
+          "etymology": "அத்தகையோர்",
+          "gloss": "அத்தகையவர்கள்"
         },
         {
           "form": "தடுமாற்றத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடுமாற்றம்",
+          "urichol": "ஆறாம் வேற்றுமை",
+          "etymology": "அறியாமைத் தடுமாற்றம்",
+          "gloss": "அறியாமையின்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "எல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வரம்பு",
+          "gloss": "எல்லையை"
         },
         {
           "form": "இகந்தொருவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இகந்து + ஒருவு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாண்டி நீங்குதல்",
+          "gloss": "கடந்து நீங்குவர்"
         },
         {
           "form": "வார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வார்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செல்பவர்கள் / நீங்குவார்கள்",
+          "gloss": "நீங்குவார்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வினைப்பயன்",
+      "category": "பண்பாடு",
+      "description": "முற்பிறப்பில் செய்த நல்வினை தீவினைகளின் பயன்களை இப்பிறப்பில் அனுபவிக்க வேண்டும் என்ற கருத்தை இது விளக்குகிறது.",
+      "sourceVerse": "naladiyar_033",
+      "references": []
+    },
+    {
+      "title": "பேதை",
+      "category": "சொல்",
+      "description": "அறிவு இல்லாதவனைக் குறிக்கும் சங்க மற்றும் நற்பண்பாட்டுச் சொல்.",
+      "sourceVerse": "naladiyar_033",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.982876+00:00"
+  },
+  "yazhi_urai": "கெட்டது நடந்தால் அறிவில்லாதவன் ஐயோ என்று அழுது சோர்ந்து போவான். ஆனால், விவேகமானவர்களோ இது நம் முற்பிறவி வினைப்பயன் என்று புரிந்து கொண்டு கவலையை விட்டு விலகி விடுவார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.982876+00:00"
+  },
+  "transliteration": "vinaippayan vantakkāl veyya uyirā\nmanattin aliyumām pētai - ninaittatanait\ntollaiya teṇṟuṇar vārē taṭumāṟṟattu\nellai ikantoruvu vār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.982876+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளால் அமைந்துள்ளது. இது சிந்தடி அல்லது குரங்கு தளை போன்ற வெண்பாவுக்கே உரிய இலக்கண அமைப்பைக் கொண்டுள்ளது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் சிறப்பாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.982876+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.982876+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:53.982876+00:00"
+  }
 }

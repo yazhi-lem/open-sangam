@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இரும்பார்க்குங் காலராய் ஏதிலார்க் காளாய்க்\nகரும்பார் கழனியுள் சேர்வர் - சுரும்பார்க்கும்\nகாட்டுளாய் வாழுஞ் சிவலும் குறும்பூமும்\nகூட்டுளாய்க் கொண்டுவைப் பார்.",
-  "urai": null,
+  "urai": "வண்டுகள் ஒலிக்கின்ற காடுகளில் வாழும் சிவல் மற்றும் குறும்பூம் ஆகிய பறவைகளைக் கூட்டில் அடைத்து வைப்பவர்கள், பிற்காலத்தில் இரும்புச் சங்கிலியால் கால்கள் கட்டப்பட்டுப் பகைவருக்கு அடிமைகளாகி, கரும்புகள் செறிந்த கழனிகளில் உழைத்துச் சேரும் துன்பத்தை அடைவர். தீய செயல்களைச் செய்வதால் விளையும் பாவமானது இத்தகைய கொடிய மறுபிறவித் துன்பத்தைத் தரும் என்பதை இப்பாடல் விளக்குகிறது. உயிர்களைத் துன்புறுத்துவது மனிதர்களைத் தீவினையாக்கிப் பிறவிப் பெருந்துன்பத்தில் ஆழ்த்தும்.",
   "english": "Penalty for imprisoning birds. Their legs in iron bound, as slaves to alien lords they will till the black and barren soil, who snared and kept in cages partridges and quails, that dwell in wilds where beetles hum amid the flowers.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இரும்பார்க்குங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரும்பு + பார்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இரும்பினால் கட்டப்படும்",
+          "gloss": "இரும்புச் சங்கிலியால் கட்டப்படுகின்ற"
         },
         {
           "form": "காலராய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கால்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கால் + ஆய்",
+          "gloss": "கால்களை உடையவராகி"
         },
         {
           "form": "ஏதிலார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏதிலார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஏதில் + ஆர்",
+          "gloss": "பகைவர்க்கு / அயலவர்க்கு"
         },
         {
           "form": "காளாய்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆள் + ஆய்",
+          "gloss": "அடிமைகளாய்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கரும்பார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரும்பு + ஆர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கரும்பு நிறைந்த",
+          "gloss": "கரும்புகள் நிறைந்த"
         },
         {
           "form": "கழனியுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழனி",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "கழனி + உள்",
+          "gloss": "வயல்களுக்குள்"
         },
         {
           "form": "சேர்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "வினைமுற்று",
+          "etymology": "சேர் + பவர்",
+          "gloss": "சென்று அடைவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "சுரும்பார்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுரும்பு + ஆர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வண்டுகள் ஒலிக்கின்ற",
+          "gloss": "வண்டுகள் ஒலிக்கின்ற"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "காட்டுளாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காடு + உள்",
+          "urichol": "இடம்",
+          "etymology": "காட்டில் உள்ள",
+          "gloss": "காட்டில் உள்ள"
         },
         {
           "form": "வாழுஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வாழ் + உம்",
+          "gloss": "வாழ்கின்ற"
         },
         {
           "form": "சிவலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிவல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புறா அல்லது காடை வகை",
+          "gloss": "சிவல் பறவையும்"
         },
         {
           "form": "குறும்பூமும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குறும்பூம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பறவை வகை",
+          "gloss": "குறும்பூம் பறவையும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கூட்டுளாய்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூடு + உள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கூட்டுள் + ஆய்",
+          "gloss": "கூட்டினுள் வைத்து"
         },
         {
           "form": "கொண்டுவைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொண்டுவை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கொண்டு + வை",
+          "gloss": "கைக்கொண்டு வைத்து"
         },
         {
           "form": "பார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தீவினையச்சம்",
+      "category": "பண்பாடு",
+      "description": "உயிர்களுக்குத் துன்பம் இழைப்பது தீவினையாகும் என்றும், அந்தத் தீவினை மறுபிறவியில் கடுமையான தண்டனையைப் பெற்றுத் தரும் என்றும் கூறும் சமணக் கருத்து நாலடியாரில் வலியுறுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_122",
+      "references": []
+    },
+    {
+      "title": "சிவல் மற்றும் குறும்பூம்",
+      "category": "சொல்",
+      "description": "சிவல் என்பது காடை வகையையும், குறும்பூம் என்பது ஒருவகைப் பறவையையும் (கவுதாரி போன்றது) குறிக்கும் சங்க காலச் சொற்களாகும்.",
+      "sourceVerse": "naladiyar_122",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:33.300706+00:00"
+  },
+  "yazhi_urai": "காட்டுப் பறவைகளைக் கூட்டில் அடைத்துத் துன்புறுத்துபவர்கள், மறுபிறவியில் காலில் இரும்பு விலங்கு மாட்டப்பட்டு, பகைவருக்கு அடிமைகளாகி கரும்பு வயல்களில் உழைக்க நேரிடும். எனவே, சிறிய உயிர்களுக்கும் துன்பம் செய்யாமல் வாழ வேண்டும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:33.300706+00:00"
+  },
+  "transliteration": "irumpaarkkuṅ kaalaray aethilark kaalayk\nkarumpaar kazaniyuḷ servar - surumparkkum\nkaattulay vazhuñ sivalum kurumpuumum\nkooṭṭulayk koṇṭuvaip paar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:33.300706+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:33.300706+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:33.300706+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:33.300706+00:00"
+  }
 }

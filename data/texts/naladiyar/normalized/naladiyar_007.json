@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தோற்றம்சால் ஞாயிறு நாழியா வைகலும்\nகூற்றம் அளந்துநும் நாளுண்ணும் - ஆற்ற\nஅறஞ்செய் தருளுடையீர் ஆகுமின் யாரும்\nபிறந்தும் பிறவாதா ரில்.",
-  "urai": null,
+  "urai": "ஒளி பொருந்திய ஞாயிற்றுக்கிழமையை நாழியாகக் கொண்டு, கூற்றம் (இயமன்) ஒவ்வொரு நாளும் உமது ஆயுள் நாள்களை அளந்து குறைத்துக் கொண்டிருக்கிறது. ஆதலால், அளவற்ற அறங்களைச் செய்து பிறரிடம் அன்பு உடையவராக இருங்கள். இ உலகத்தில் பிறந்துவிட்டு இறவாமல் இருக்கக்கூடியவர்கள் யாருமில்லை; ஆதலால் நிலையற்ற செல்வம் மற்றும் வாழ்வைக் கொண்டு அறம் செய்க.",
   "english": "Death inevitable. Death every day takes that fount of light the sun as a measure, metes out your days, and so devours.Do deeds of virtue full of kindly grace. Though all are born, none are exempt from death.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தோற்றம்சால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோற்றம் + சால்",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "தோற்றம் + சால் (நிறைந்த)",
+          "gloss": "ஒளி பொருந்திய"
         },
         {
           "form": "ஞாயிறு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஞாயிறு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சூரியன்",
+          "gloss": "சூரியன்"
         },
         {
           "form": "நாழியா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாழி",
+          "urichol": "இடைச்சொல் / கருவிப்பொருளில்",
+          "etymology": "நாழி என்னும் அளவுகோலால்",
+          "gloss": "அளக்கும் கருவியாக"
         },
         {
           "form": "வைகலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வைகல்",
+          "urichol": "காலம் உணர்த்தும் இடைச்சொல்",
+          "etymology": "நாள் தோறும்",
+          "gloss": "நாள்தோறும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கூற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்றம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எமன் / மரணம்",
+          "gloss": "எமன்"
         },
         {
           "form": "அளந்துநும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளந்து + நும்",
+          "urichol": "வினை எச்சம் + பெயர்",
+          "etymology": "அளந்து உமது",
+          "gloss": "அளந்து உமது"
         },
         {
           "form": "நாளுண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள் + உண்ணும்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நாளைக் கவர்கிறது",
+          "gloss": "வாழ்நாளைக் கழிக்கிறது"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஆற்ற",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "உரிச்சொல்",
+          "etymology": "மிகவும் / பெருமளவில்",
+          "gloss": "மிகுதியாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அறஞ்செய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறம் + செய்",
+          "urichol": "ஏவல் வினை",
+          "etymology": "அறம் செய்க",
+          "gloss": "தருமம் செய்"
         },
         {
           "form": "தருளுடையீர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தருள் + உடையீர்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "அன்பை உடையீர்",
+          "gloss": "அன்பு உடையவராக"
         },
         {
           "form": "ஆகுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "ஆகுங்கள்",
+          "gloss": "மாறுங்கள்"
         },
         {
           "form": "யாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "புதிய பெயர்ச்சொல்",
+          "etymology": "எவரும்",
+          "gloss": "எவரும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பிறந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பிறந்திருந்தும்",
+          "gloss": "பிறந்தும்"
         },
         {
           "form": "பிறவாதா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறவா",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "பிறக்காதவர்கள்",
+          "gloss": "பிறக்காதவர்"
         },
         {
           "form": "ரில்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல் / குறிப்பு வினைமுற்று",
+          "etymology": "இல்லை",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூற்றம்",
+      "category": "பண்பாடு",
+      "description": "உயிரைக் கவரும் எமனை அல்லது மரணத்தைக் குறிக்கும் சங்க மற்றும் நீதி இலக்கியச் சொல்.",
+      "sourceVerse": "naladiyar_007",
+      "references": []
+    },
+    {
+      "title": "நாழி",
+      "category": "பண்பாடு",
+      "description": "பண்டைய காலத்தில் தானியங்களை அளக்கப் பயன்படுத்தப்பட்ட முகத்தலளவை கருவி.",
+      "sourceVerse": "naladiyar_007",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.829090+00:00"
+  },
+  "yazhi_urai": "சூரியனை அளவுக் கருவியாக வைத்து, எமன் உங்களுடைய வாழ்நாளை ஒவ்வொரு நாளாகக் குறைத்துக் கொண்டே வருகிறான். அதனால் எல்லாரிடமும் இரக்கம் காட்டி நல்லறங்களைச் செய்யுங்கள். இந்த உலகத்தில் பிறந்துவிட்டு சாகாமல் இருக்கிறவர்கள் யாருமில்லை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.829090+00:00"
+  },
+  "transliteration": "tōṟṟamcāl ñāyiṟu nāḻiyā vaigalum\nkūṟṟam aḷandunum nāḷuṇṇum - āṟṟa\naṟañcey daruḷuḷīr āgumin yārum\npiṟandum piṟavādā ril.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.829090+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.829090+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.829090+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:04.829090+00:00"
+  }
 }

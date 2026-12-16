@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நன்னிலைக்கண் தன்னை நிறுப்பானும், தன்னை\nநிலைகலக்கிக் கீழிடு வானும் - நிலையினும்\nமேன்மே லுயர்த்து நிறுப்பானும், தன்னைத்\nதலையாகச் செய்வானும் தான்.",
-  "urai": null,
+  "urai": "ஒருவன் தன்னைச் சிறந்த நிலையில் நிலைநிறுத்திக் கொள்ளுபவனும் அவனே ஆவான். தனது நிலையைக் குலைத்துத் தன்னைத் தாழ்வான நிலையில் தள்ளுபவனும் அவனே ஆவான். இருந்த நிலையைக் காட்டிலும் மேலும் மேலும் உயர்த்தி நிறுத்துபவனும், தன்னைச் சமூகத்தில் தலைசிறந்தவனாகச் செய்துகொள்பவனும் அவன்தானே ஆவான். மனிதனின் உயர்வும் தாழ்வும் அவனது சொந்தச் செயலையே சார்ந்துள்ளது.",
   "english": "Men makes, unmakes, and ennobles himself. He that establishes a man in good, and he that disturbs that good position and casts him down, and he that more and more exalts a man and establishes him, and he that makes a man head (among men) is (the MAN) HIMSELF.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நன்னிலைக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்நிலை",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "நல் + நிலை + கண்",
+          "gloss": "நல்ல இடத்தில் / நல்ல நிலையில்"
         },
         {
           "form": "தன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு",
+          "etymology": "தன் + ஐ",
+          "gloss": "தன்னை"
         },
         {
           "form": "நிறுப்பானும்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "நிறுப்பு + ஆன் + உம்",
+          "gloss": "நிலைநிறுத்துபவனும்"
         },
         {
           "form": "தன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு",
+          "etymology": "தன் + ஐ",
+          "gloss": "தன்னை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நிலைகலக்கிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலைகலக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நிலை + கலக்கு + இ",
+          "gloss": "நிலையை மாற்றி / குலைத்து"
         },
         {
           "form": "கீழிடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கீழிடு",
+          "urichol": "வினைப்பகுதி",
+          "etymology": "கீழ் + இடு",
+          "gloss": "கீழே தள்ளுதல்"
         },
         {
           "form": "வானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான்",
+          "urichol": "வினையாலணையும் பெயர் விகுதி பெற்றது",
+          "etymology": "வான் + உம்",
+          "gloss": "செய்பவனும் (ஐயப்பாடு)"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நிலையினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலை",
+          "urichol": "ஐந்தாம் வேற்றுமைப் பொருள்",
+          "etymology": "நிலை + இன் + உம்",
+          "gloss": "இருந்த நிலையைக் காட்டிலும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மேன்மே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "அடுக்குத்தொடர்",
+          "etymology": "மேல் என்னும் சொல் இரட்டித்து வந்தது",
+          "gloss": "மேலும் மேலும்"
         },
         {
           "form": "லுயர்த்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயர்த்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உயர்த்து + உ",
+          "gloss": "உயர்த்தி"
         },
         {
           "form": "நிறுப்பானும்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிறு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "நிறுப்பு + ஆன் + உம்",
+          "gloss": "நிலைநிறுத்துபவனும்"
         },
         {
           "form": "தன்னைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "இரண்டாம் வேற்றுமை உருபு",
+          "etymology": "தன் + ஐ + த்",
+          "gloss": "தன்னையும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தலையாகச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலை",
+          "urichol": "வவம உருபு / பண்பு",
+          "etymology": "தலை + ஆ + ச்",
+          "gloss": "முதன்மை நிலைய Jக"
         },
         {
           "form": "செய்வானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "செய் + வான் + உம்",
+          "gloss": "செய்து கொள்பவனும்"
         },
         {
           "form": "தான்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தான்",
+          "urichol": "தன்மைச் சுட்டுப்பெயர்",
+          "etymology": "தான்",
+          "gloss": "அவனே"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தற்சார்பு",
+      "category": "பண்பாடு",
+      "description": "மனிதனின் வெற்றிக்கும் தோல்விக்கும் அவனது செயல்களே காரணம் என்ற பண்டைய தமிழ்ச் சமூகத்தின் தனிமனித ஒழுக்க மற்றும் பொறுப்புணர்வை இப்பண்பாட்டுக் குறிப்பு விளக்குகிறது.",
+      "sourceVerse": "naladiyar_248",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:36.353717+00:00"
+  },
+  "yazhi_urai": "ஒரு மனிதனை நல்ல நிலையில வைப்பதும், அவனோட நிலையை மாற்றித் கீழே தள்ளுவதும் அவன்தான். இன்னும் மேல கொண்டு போயி அவனையே தலைவனா ஆக்கிக்கிறதும் அவன்தான். நம்ம வாழ்க்கை நம்ம கையிலதான் இருக்கு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:36.353717+00:00"
+  },
+  "transliteration": "nannilaikkaṇ taṉṉai niṟuppāṉum, taṉṉai\nnilaikalakkik kīḻiṭu vāṉum - nilaiyiṉum\nmēṉmē luyarttu niṟuppāṉum, taṉṉait\ntalayākac ceyvāṉum tāṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:36.353717+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:36.353717+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:36.353717+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:11.666537+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பெருகுவது போலத் தோன்றிவைத் தீப்போல்\nஒருபொழுதுஞ் செல்லாதே நந்தும் - அருகெல்லாம்\nசந்தன நீள்சோலைச் சாரன் மலைநாட\nபந்தமி லாளர் தொடர்பு.",
-  "urai": null,
+  "urai": "சந்தன மரங்கள் நிறைந்த நீண்ட சோலைகளைக் கொண்ட மலைநாடனே! அன்பு இல்லாதவருடன் கொள்ளும் நட்பானது, வைக்கோல்போரில் பற்றவைத்த தீ போலப் பெரிதாக வளர்வது போல் தோன்றி, ஒரு கணமும் நிலைநிற்காமல் உடனே அழிந்துவிடும்.",
   "english": "Intimacy with those who have no sympathy is like fire in the stubble. Lord of the land where wide groves of Sandal cover the hilly slopes! Friendship with those who feel not its real obligation, like fire in the straw (suddenly) appears, seeming as though it would increase, but never advancing dies out.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பெருகுவது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெருகுதல் என்பதன் அடிச்சொல்",
+          "gloss": "வளர்வது"
         },
         {
           "form": "போலத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "போலுதல்",
+          "gloss": "போல"
         },
         {
           "form": "தோன்றிவைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "தோன்று + வை",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தோன்றுதல்",
           "gloss": null
         },
         {
           "form": "தீப்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ + போல்",
+          "urichol": "பெயர்ச்சொல் + உவம உருபு",
+          "etymology": "தீ",
+          "gloss": "நெருப்பைப் போல"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "ஒருபொழுதுஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருபொழுது",
+          "urichol": "கால இடைவெளி",
+          "etymology": "ஒரு + பொழுது",
+          "gloss": "ஒரு கணமும்"
         },
         {
           "form": "செல்லாதே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செல்லுதல்",
+          "gloss": "நிலைபெறாமல்"
         },
         {
           "form": "நந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நந்து",
+          "urichol": "வினைமுற்று",
+          "etymology": "நந்துதல்",
+          "gloss": "அழியும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அருகெல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அருகு + எல்லாம்",
+          "urichol": "இடப்பெயர்",
+          "etymology": "அருகு",
+          "gloss": "எல்லா பக்கமும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "சந்தன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சந்தனம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சந்தன மரம்",
+          "gloss": "சந்தன மர"
         },
         {
           "form": "நீள்சோலைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நீள் + சோலை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீண்ட சோலை",
+          "gloss": "நீண்ட சோலைகளை உடைய"
         },
         {
           "form": "சாரன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சாரல்",
+          "urichol": "இடப்பெயர்",
+          "etymology": "மலைச்சாரல்",
+          "gloss": "மலைச்சாரலை உடைய"
         },
         {
           "form": "மலைநாட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலைநாடு",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "மலை + நாடு",
+          "gloss": "மலைநாட்டிற்கு உரியவனே"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "பந்தமி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பந்தம்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "லாளர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆளர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடையவர்",
+          "gloss": "உடையவர்கள்"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொடர்பு கொள்ளுதல்",
+          "gloss": "நட்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கூடா நட்பு",
+      "category": "பண்பாடு",
+      "description": "அன்பில்லாத தீயவர்களின் நட்பு வைக்கோல் தீ போல விரைவில் அழிந்துவிடும் என்ற உவமை மூலம் அவர்களின் தன்மையை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_234",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.902924+00:00"
+  },
+  "yazhi_urai": "சந்தனச் சோலைகள் உள்ள மலைநாடனே! இரக்கம் இல்லாதவர்களின் நட்பு, வைக்கோல் தீ மாதிரி பெருகுவது போலத் தோன்றி உடனே அணைந்துவிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.902924+00:00"
+  },
+  "transliteration": "perukuvatu pōlat tōnṟivait tīppōl\nōrupoluṭuñ cellātē nantum - arukellām\nsantana nīḷsōlaic cāraṉ malenāṭa\npantamilaḷar torpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.902924+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பாகும். நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் எதுகை மற்றும் முதல் எழுத்து ஒன்றிவரும் மோனை நயங்கள் இதில் இடம்பெற்றுள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.902924+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.902924+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:10.902924+00:00"
+  }
 }

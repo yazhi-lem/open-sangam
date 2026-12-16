@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உடுக்கை உலறி உடம்பழிந்தக் கண்ணும்\nகுடிப்பிறப் பாளர்தம் கொள்கையில் குன்றார்\nஇடுக்கண் தலைவந்தக் கண்ணும் அரிமா\nகொடிப்புல் கறிக்குமோ மற்று.",
-  "urai": null,
+  "urai": "உடம்பு மெலிந்து ஆடைகள் பழையதாகித் தளர்ந்த காலத்திலும், உயர்ந்த குடியில் பிறந்தவர்கள் தமது நல்ல ஒழுக்கத்திலிருந்து குறைய மாட்டார்கள். அவர்களுக்குத் துன்பம் வந்து சேர்ந்தாலும், சிங்கம் பசியால் வாடினாலும் தரையில் கிடக்கும் புல்லைத் தின்னுமோ? தின்னாது.",
   "english": "In adversity noble men do not desert their principles. Though their clothes may be old and their body worn with want, men of noble birth diminish nothing of their due observances. Will the lion nibble the creeping grass although sorest need should assail him?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உடுக்கை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடு (அணி) + கை",
+          "gloss": "ஆடை"
         },
         {
           "form": "உலறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உலறுதல்",
+          "gloss": "சுருங்கி / தளர்ந்து"
         },
         {
           "form": "உடம்பழிந்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு + அழி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உடம்பு கெட்ட",
+          "gloss": "உடல் மெலிந்த"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஏழாம் வேற்றுமை உருபு",
+          "gloss": "காலத்திலும் / இடத்திலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "குடிப்பிறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி + பிறப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயர்ந்த குடும்பத்தில் பிறத்தல்",
+          "gloss": "உயர்குடிப் பிறப்பு"
         },
         {
           "form": "பாளர்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாளர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடையவர்",
+          "gloss": "உடையவர்களின்"
         },
         {
           "form": "கொள்கையில்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்கை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடைபிடிக்கும் நெறி",
+          "gloss": "ஒழுக்கத்திலிருந்து"
         },
         {
           "form": "குன்றார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குன்று",
+          "urichol": "வினைமுற்று",
+          "etymology": "குறைய மாட்டார்கள்",
+          "gloss": "குறையார்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "இடுக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடுக்கண்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இடுக்கு + கண்",
+          "gloss": "துன்பம்"
         },
         {
           "form": "தலைவந்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைவா",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மேல் வந்த",
+          "gloss": "வந்து அடைந்த"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "உருபு",
+          "gloss": "காலத்திலும்"
         },
         {
           "form": "அரிமா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிமா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அரி (சிங்கம்) + மா (விலங்கு)",
+          "gloss": "சிங்கம்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "கொடிப்புல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடி + புல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தரையில் படரும் புல்",
+          "gloss": "புல்"
         },
         {
           "form": "கறிக்குமோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கறி",
+          "urichol": "வினா வினைமுற்று",
+          "etymology": "கடித்தல்",
+          "gloss": "தின்னுமோ"
         },
         {
           "form": "மற்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மற்று",
+          "urichol": "அசடைச் சொல்",
+          "etymology": "அசைநிலை",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடியில் பிறந்தவர்கள் வறுமை வந்தாலும் தங்கள் மானத்தையும் நல்லொழுக்கத்தையும் கைவிட மாட்டார்கள் என்ற தமிழர்களின் உயர்ந்த பண்பாட்டை இது விளக்குகிறது.",
+      "sourceVerse": "naladiyar_141",
+      "references": []
+    },
+    {
+      "title": "அரிமா",
+      "category": "பண்பாடு",
+      "description": "சிங்கம் எத்தகைய பசி நிலையிலும் புல்லைத் தின்பதில்லை என்பது விலங்கு இயல்பாகவும் மானத்தின் குறியீடாகவும் பாடலில் கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_141",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:06.275634+00:00"
+  },
+  "yazhi_urai": "நல்ல குடும்பத்துல பிறந்தவங்க எவ்வளவோ கஷ்டப்பட்டாலும், வறுமையில வாடினாலும் அவங்களோட நல்ல குணத்தை என்னைக்கும் விட்டுக் கொடுக்க மாட்டாங்க. பசிச்சாலும் சிங்கம் புல்லைத் தின்னாது இல்லையா, அதுபோலத்தான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:06.275634+00:00"
+  },
+  "transliteration": "uṭukkai ulaṟi uṭampu-aḷintak kaṇṇum\nkuṭipiṟap pāḷartam koḷkaiyil kuṉṟār\nitukkaṇ talaivantak kaṇṇum arimā\nkoṭippul kaṟikkumō maṟṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:06.275634+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நாலடிப் பாடல் ஆகும். நான்கு அடிகளைக் கொண்டு, இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும், முதல் எழுத்து ஒன்றிவரும் மோனையும் பெற்று அழகாக வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:06.275634+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:06.275634+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:06.275634+00:00"
+  }
 }

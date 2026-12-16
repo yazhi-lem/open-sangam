@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "உறுபுனல் தந்துல கூட்டி அறுமிடத்தும்\nகல்லூற் றுழியூறும் ஆறேபோல் - செல்வர்\nபலர்க்காற்றிக் கெட்டுலந்தக் கண்ணும் சிலர்காற்றிச்\nசெய்வர் செயற்பா லவை.",
-  "urai": null,
+  "urai": "பெருமை உடையவர்கள் வறுமை உற்ற காலத்திலும் தம் கடமைகளைக் கைவிட மாட்டார்கள். மிகுந்த நீரைத் தந்து உலகத்தைக் காக்கும் ஆறு, நீர் வறண்டு போன காலத்திலும் அதன் மணலைத் தோண்டினால் நீர் ஊறித் தரும். அதைப் போலச் செல்வர்கள் தம்பால் செல்வம் உள்ள காலத்தில் பலருக்கும் உதவி செய்து, செல்வம் கெட்டு அழிந்த காலத்திலும் தம்மால் இயன்ற அளவில் சிலருக்கு உதவி செய்து செய்ய வேண்டிய அறங்களைச் செய்வார்கள்.",
   "english": "Great men do not neglect dutiesbecause of poverty. The river pours forth a mighty stream and feeds the world; and when it is dried up, if men dig in its bed, streams gush out! So good men when rich, give to many; and, when ruined, give still at least to some, and do what should be done.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "உறுபுனல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உறு + புனல்",
+          "urichol": "பெயரடை / புணர்ச்சி",
+          "etymology": "மிக்க நீர்",
+          "gloss": "மிக்க நீர்"
         },
         {
           "form": "தந்துல",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தந்து + உலகை (உலகு)",
+          "urichol": "வினைச்செச்சம்",
+          "etymology": "உலகிற்குத் தந்து",
+          "gloss": "உலகிற்குத் தந்து"
         },
         {
           "form": "கூட்டி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூட்டு",
+          "urichol": "வினைச்செச்சம்",
+          "etymology": "சேர்த்து / ஊட்டி",
+          "gloss": "ஊட்டி"
         },
         {
           "form": "அறுமிடத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறு + இடம் + தும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நீர் அறும் காலத்திலும்",
+          "gloss": "நீர் வற்றிய காலத்திலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கல்லூற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல் + ஊற்று",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கல்லை நீக்கி ஊறும் ஊற்று",
+          "gloss": "தோண்டிய ஊற்று"
         },
         {
           "form": "றுழியூறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உழி + ஊறும்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "இடத்தில் ஊறும்",
+          "gloss": "இடத்தில் ஊறும்"
         },
         {
           "form": "ஆறேபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு + ஏ + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "நதியைப் போல",
+          "gloss": "ஆற்றைப் போல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "செல்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பொருளுடையார்",
+          "gloss": "செல்வர்கள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பலர்க்காற்றிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர்க்கு + ஆற்றி",
+          "urichol": "வினைச்செச்சம்",
+          "etymology": "பலருக்கு உதவி செய்து",
+          "gloss": "பலருக்கு உதவி செய்து"
         },
         {
           "form": "கெட்டுலந்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கெட்டு + உலந்த",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செல்வம் கெட்டு அழிந்த",
+          "gloss": "வறுமையுற்ற"
         },
         {
           "form": "கண்ணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "இடத்திலும்",
+          "gloss": "காலத்திலும்"
         },
         {
           "form": "சிலர்காற்றிச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிலருக்கு + ஆற்றி",
+          "urichol": "வினைச்செச்சம்",
+          "etymology": "சிலருக்கு உதவி செய்து",
+          "gloss": "சிலருக்கு உதவி செய்து"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "செய்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினைச்சொல்",
+          "etymology": "செய்வார்கள்",
+          "gloss": "செய்வார்கள்"
         },
         {
           "form": "செயற்பா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செயல் + பாடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "செய்யத் தக்கவை",
+          "gloss": "செய்யத் தக்கவை"
         },
         {
           "form": "லவை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவை",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அந்தக் காரியங்களை",
+          "gloss": "அவற்றை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஆற்றின் உவமை",
+      "category": "பண்பாடு",
+      "description": "நீர் வற்றிய காலத்திலும் ஊற்றெடுக்கும் ஆற்றுடன் செல்வர்களின் நிலையாமை இல்லாத ஈகை மனம் ஒப்பிடப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_185",
+      "references": []
+    },
+    {
+      "title": "செயற்பாலவை",
+      "category": "சொல்",
+      "description": "செய்யத்தக்க அறங்கள் அல்லது கடமைகள் என்று பொருள்படும்.",
+      "sourceVerse": "naladiyar_185",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:19.546451+00:00"
+  },
+  "yazhi_urai": "பெரிய மனிதர்கள் தங்களிடம் பணம் இல்லாத போதும் நல்ல காரியங்களைச் செய்வதை நிறுத்த மாட்டார்கள். வறண்டு போன நதியில் குழி தோண்டினாலும் தண்ணீர் ஊறுவது போல, வசதி குறைந்தாலும் நல்லவர்கள் தங்களால் முடிந்த உதவிகளைப் பிறருக்குச் செய்வார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:19.546451+00:00"
+  },
+  "transliteration": "uṟupuṉal tandula kūṭṭi aṟumiṭattum\nkallūṟ ṟuḻiyūṟum āṟēpōl - selvar\npalarkkāṟṟik keṭṭulantak kaṇṇum silarkāṟṟic\nceyvar ceyṟpā lavai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:19.546451+00:00"
+  },
+  "poetics": "இந்நாடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் கொண்டு சீர்பட வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:19.546451+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:19.546451+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:19.546451+00:00"
+  }
 }

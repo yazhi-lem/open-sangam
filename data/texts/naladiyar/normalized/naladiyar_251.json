@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நுண்ணுணர் வின்மை வறுமை, அஃதுடைமை\nபண்ணப் பணைத்த பெருஞ்செல்வம் - எண்ணுங்கால்\nபெண்ணவாய் ஆணிழந்த பேடி யணியாளோ,\nகண்ணவாத் தக்க கலம்.",
-  "urai": null,
+  "urai": "நுண்ணிய அறிவு இல்லாமை என்பதே உண்மையான வறுமையாகும்; அந்த நுண்ணறிவு பெற்றிருப்பதே நன்கு வளர்ந்த பெரிய செல்வம் ஆகும். இதனை ஆராய்ந்து பார்க்கும்போது, ஆண்பால் தன்மை நீங்கிப் பெண்பால் தன்மை மிகுந்துள்ள பேடியானது, தனது கண்ணிற்க்கு உகந்த அணிகலன்களை அணிந்து கொள்ளாமல் இருப்பாளோ? அதுபோல, அறிவு இல்லாதவர்கள் பெருஞ்செல்வத்தைப் பெற்றாலும் அது பயனற்றதாகும்.",
   "english": "Lack of accurate perception is poverty. Mere externals are nothing. The want of refined knowledge is poverty, its possession is very great and abundant wealth. When one considers, will not a sexless creature, more woman than man, adorn herself with the jewels that her eye desires ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நுண்ணுணர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நுண்மை + உணர்வு",
+          "urichol": "பெயரடை",
+          "etymology": "நுண்ணிய + உணர்வு",
+          "gloss": "நுண்ணிய அறிவு"
         },
         {
           "form": "வின்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்மை",
+          "urichol": "ஈற்றுப்போலி",
+          "etymology": "இன்மை என்னும் சொல்லின் விகாரம்",
+          "gloss": "இல்லாமை"
         },
         {
           "form": "வறுமை,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வறுமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வறுமை என்பதன் அடிச்சொல்",
+          "gloss": "வறுமை"
         },
         {
           "form": "அஃதுடைமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அஃது + உடைமை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அதை + உடையது",
+          "gloss": "அதை உடையவராக இருத்தல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பண்ணப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பண்ணுதல் என்பதன் திரிபு",
+          "gloss": "நன்கு அமைய"
         },
         {
           "form": "பணைத்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பணை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பணைத்தல் (பெருத்தல்)",
+          "gloss": "வளர்ந்த"
         },
         {
           "form": "பெருஞ்செல்வம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெருமை + செல்வம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பெரிய + செல்வம்",
+          "gloss": "பெரிய செல்வம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எண்ணுங்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்ணு + கால்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எண்ணும் பொழுது",
+          "gloss": "ஆராய்ந்து பார்க்கும்போது"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பெண்ணவாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெண் + ஆய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெண்ணாக ஆய்ந்து",
+          "gloss": "பெண்பால் தன்மை பொருந்தி"
         },
         {
           "form": "ஆணிழந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆண் + இழந்த",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஆண்பால் தன்மை இழந்த",
+          "gloss": "ஆண்மை இழந்த"
         },
         {
           "form": "பேடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேடி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பேடி என்னும் சொல்",
+          "gloss": "அலி / பேடி"
         },
         {
           "form": "யணியாளோ,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அணி + ஆல் + ஓ",
+          "urichol": "வினைச்சொல்",
+          "etymology": "அணிய மாட்டாளோ",
+          "gloss": "அணிந்து கொள்ளாளோ"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கண்ணவாத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + ஆவா",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "கண்ணுக்கு உகந்த",
+          "gloss": "கண்ணுக்குத் தக்க"
         },
         {
           "form": "தக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தக்கது",
+          "gloss": "பொருத்தமான"
         },
         {
           "form": "கலம்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கலன் (அணிகலன்)",
+          "gloss": "அணிகலன்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அறிவே செல்வம்",
+      "category": "பண்பாடு",
+      "description": "பொருட்செல்வத்தை விட நுண்ணிய அறிவே உயர்ந்த செல்வம் என்று தமிழ்ச் சமூகம் கருதியதை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_251",
+      "references": []
+    },
+    {
+      "title": "பேடி",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியக் காலத்தில் குறிக்கப்படும் ஒரு பாலின அடையாளம் பற்றிய ஒப்பீடு.",
+      "sourceVerse": "naladiyar_251",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:42.978513+00:00"
+  },
+  "yazhi_urai": "நுண்ணிய அறிவு இல்லாததுதான் உண்மையான வறுமை; அறிவு இருப்பதே பெரிய செல்வம். ஆண்மை குன்றிய பேடி தனக்கு விரும்பிய நகைகளை அணிவது போல, அறிவில்லாதவர்கள் செல்வத்தைப் பெற்றாலும் அது அழகு தராது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:42.978513+00:00"
+  },
+  "transliteration": "nuṇṇuṇar vuṉmai varumai, aṙḏuṭaimai\npaṇṇap paṇaiththa peruñcelvam - eṇṇuṅkāl\npeṇṇavāy āṇiḻantha pēṭi yaṇiyāḷō,\nkaṇṇavāth thakka kalam.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:42.978513+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட அமைந்துள்ள அழகிய பாாடலாகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:42.978513+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:42.978513+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:42.978513+00:00"
+  }
 }

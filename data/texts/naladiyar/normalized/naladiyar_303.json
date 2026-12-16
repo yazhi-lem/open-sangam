@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இல்லாமை கந்தா இரவு துணிந்தொருவர்\nசெல்லாரும் அல்லர் சிறுநெறி - புல்லா\nஅகம்புகுமின் உண்ணுமின் என்பவர்மாட் டல்லான்\nமுகம்புகுதல் ஆற்றுமோ மேல்?",
-  "urai": null,
+  "urai": "வறுமையை அடிப்படையாகக் கொண்டு பிறரிடம் சென்று பிச்சை எடுக்கும் இழிவான வழியில் செல்பவர்கள் உலகத்தில் இல்லாமல் போய்விடவில்லை. ஆனால், உயர்வான குணம்கொண்ட பெரியோர், 'எங்கள் வீட்டிற்குள்ளே வாருங்கள்; விரும்பியதை உண்ணுங்கள்' என்று அன்போடு அழைத்து உபசரிப்பவர்களைத் தவிர, மற்றவர்களுடைய முகத்தைப் பார்த்துப் பொருள் கேட்கும் செயலைச் செய்யத் துணிவாரோ? மாட்டார்கள். மானமுள்ளவர்கள் வறுமையுற்றாலும் இரக்கும் இயல்புடையோரிடம் மட்டுமே செல்வர்; மற்றவர்களிடம் செல்ல மாட்டார்கள்.",
   "english": "Ask only of the courteous. There will never be wanting those who, with their destitution as their support (making it their excuse), will venture upon mendicancy, and tread the way of humiliation; but will the noble-minded man enter (as a suppliant) the presence of any save of those who will embrace him and say, 'Enter my dwelling, eat of my food ?'",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இல்லாமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்மை",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "இல்லாதிருத்தல்",
+          "gloss": "வறுமை"
         },
         {
           "form": "கந்தா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கந்து",
+          "urichol": "செய்துவிட்ட எச்சம்",
+          "etymology": "பற்றாகக் கொண்டு",
+          "gloss": "பற்றாகக்கொண்டு"
         },
         {
           "form": "இரவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இர",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பொருள் கேட்டல்",
+          "gloss": "பிச்சை எடுத்தல்"
         },
         {
           "form": "துணிந்தொருவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணி-",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "துணி + த் + உ + ம் + ஒரு + வர்",
+          "gloss": "துணிந்தவர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "செல்லாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்-",
+          "urichol": "இறந்தகால வினையெச்சம் / உம்மை",
+          "etymology": "செல் + ஆர் + உம்",
+          "gloss": "செல்லாதவர்களும்"
         },
         {
           "form": "அல்லர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "அல்லாதவர்",
+          "gloss": "அல்வர் அல்லர் (இல்லாமல் இல்லை)"
         },
         {
           "form": "சிறுநெறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுநெறி",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "இழிவான வழி",
+          "gloss": "இழிந்த வழி"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "புல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புல்",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "பொருந்தாத / அணைக்காத",
+          "gloss": "அன்போடு பொருந்தாமல் (ஐயப்பாடு)"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அகம்புகுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அகம் புகு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "வீட்டினுள் செல்லுங்கள்",
+          "gloss": "வீட்டிற்குள்ளே வாருங்கள்"
         },
         {
           "form": "உண்ணுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உண்",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "உணவு உட்கொள்ளுங்கள்",
+          "gloss": "உண்ணுங்கள்"
         },
         {
           "form": "என்பவர்மாட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்பவர்",
+          "urichol": "பெயரெச்சம் + இடப்பகுதி",
+          "etymology": "என்று சொல்பவர்களிடம்",
+          "gloss": "என்று சொல்வோரிடத்து"
         },
         {
           "form": "டல்லான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல் + ஆன்",
+          "urichol": "எதிர்மறை குறிப்பு",
+          "etymology": "அல்லாமல்",
+          "gloss": "அன்றி / அல்லாமல்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "முகம்புகுதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முகம் புகு",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "முகத்தைப் பார்த்துக் கேட்டல்",
+          "gloss": "முகத்தை நாடிச் சென்று கேட்டல்"
         },
         {
           "form": "ஆற்றுமோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆற்று",
+          "urichol": "வினையெச்சம் + வினா",
+          "etymology": "செய்கின்றாரோ",
+          "gloss": "செய்வார்களோ"
         },
         {
           "form": "மேல்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேலானவர்கள்",
+          "gloss": "மேலோர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இரவச்சம்",
+      "category": "பண்பாடு",
+      "description": "பிறரிடம் சென்று பொருள் கேட்டு நிற்றல் (இரத்தல்) இழிவானது என்றும், மானமுள்ள பெரியோர் அதனைச் செய்ய மாட்டார்கள் என்றும் இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_303",
+      "references": []
+    },
+    {
+      "title": "விருந்தோம்பல்",
+      "category": "பண்பாடு",
+      "description": "வீட்டிற்கு வருபவர்களை அகமகிழ்ந்து வரவேற்று உண்ணச் செய்யும் தமிழர்களின் உயர்ந்த பண்பாடு 'அகம்புகுமின் உண்ணுமின்' என்ற சொற்களால் விளக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_303",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:21.560563+00:00"
+  },
+  "yazhi_urai": "பசியால வறுமை வந்துடுச்சுன்னு மத்தவங்ககிட்ட கையேந்தி நிற்கிறவங்க இந்த உலகத்துல இருக்கத்தான் செய்றாங்க. ஆனா, மானம் உள்ள நல்லவங்க, 'எங்க வீட்டுக்குள்ள வாங்க, சாப்பிடுங்க'ன்னு அன்பா கூப்பிடுறவங்ககிட்ட மட்டும்தான் போவாங்களே தவிர, மத்தவங்ககிட்ட போய் நிக்க மாட்டாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:21.560563+00:00"
+  },
+  "transliteration": "illāmai kantā iravu tuṇintoruvar\nsellārum allar ciṟuneṟi - pullā\nakampukumin uṇṇumin enbavarmāt dallān\nmukampukutal āṟṟumō mēl?",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:21.560563+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்ட குறள்வெண்பா அல்லது சிந்தியல் வெண்பா வகையைச் சார்ந்தது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:21.560563+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:21.560563+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:29.363383+00:00"
+  }
 }

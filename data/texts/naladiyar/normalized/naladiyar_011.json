@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நரைவரும் என்றெண்ணி நல்லறி வாளர்\nகுழவி யிடத்தே துறந்தார் - புரைதீரா\nமன்னா இளமை மகிழ்ந்தாரே கோல்ஊன்றி\nஇன்னாங் கெழுந்திருப் பார்.",
-  "urai": null,
+  "urai": "முதுமையில் நரை கூடும் என்பதை உணர்ந்த நல்லறிவு உடையவர்கள், இளமைப் பருவத்திலேயே பற்றுகளைத் துறந்து துறவூகம் மேற்கொள்வர். குற்றமற்ற நிலையற்ற இளமையை மட்டுமே நம்பி இன்பம் அடைந்தவர்கள், பிற்காலத்தில் தளர்ந்து கையில் ஊன்றுகோலைக் கொண்டு துன்பத்துடன் எழுந்து நிற்பர். இளமையின் நிலையாமையை உணர்ந்து அறம் செய்தலே சிறந்தது என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Age will come. Be wise early \"Grey eld will come,’—the wise remembering this renounce the world even in tender age; but they who joy in youth, unstable, never free from fault, shall erewhile painfully rise up leaning on a staff.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நரைவரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நரை + வரும்",
+          "urichol": "வினைமுற்றுத் தொடர்",
+          "etymology": "நரைத்தல் + வருதல்",
+          "gloss": "முடி நரைத்து முதுமை வரும்"
         },
         {
           "form": "என்றெண்ணி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "என்று + எண்ணி",
+          "gloss": "என்று நினைத்து"
         },
         {
           "form": "நல்லறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + அறிவு",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "நல்ல + அறிவு",
+          "gloss": "சிறந்த அறிவு"
         },
         {
           "form": "வாளர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உடையவர்",
+          "gloss": "உடையவர்கள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "குழவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குழவி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மழலை / குழந்தை",
+          "gloss": "இளமைப் பருவம் / குழந்தை"
         },
         {
           "form": "யிடத்தே",
-          "root": null,
+          "root": "இடம்",
           "urichol": null,
           "etymology": null,
           "gloss": null
         },
         {
           "form": "துறந்தார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துறவு",
+          "urichol": "வினைமுற்று",
+          "etymology": "துறத்தல்",
+          "gloss": "துறவறம் பூண்டனர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "புரைதீரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புரை + தீ",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "குற்றம் + தீர்ந்த",
+          "gloss": "குற்றமில்லாத (அல்லது மாறாக)"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "மன்னா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மண்",
+          "urichol": "எதிர்மறை பெயரெச்சம்",
+          "etymology": "நிலைபெறாத",
+          "gloss": "நிலைபெறாத"
         },
         {
           "form": "இளமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இளமை",
+          "urichol": "பண்புப் பெயர்",
+          "etymology": "இளமைப் பருவம்",
+          "gloss": "இளமைப் பருவம்"
         },
         {
           "form": "மகிழ்ந்தாரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மகிழ்",
+          "urichol": "வினையாலணையும் பெயர் + ஏகாரம்",
+          "etymology": "மகிழ்ச்சி அடைந்தவர்",
+          "gloss": "இன்பத்தில் திளைத்தவர்"
         },
         {
           "form": "கோல்ஊன்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோல் + ஊன்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தடி + ஊன்றி",
+          "gloss": "ஊன்றுகோலைக் கொண்டு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "இன்னாங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இன்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "இன்னாமை",
+          "gloss": "துன்பத்துடன்"
         },
         {
           "form": "கெழுந்திருப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழு",
+          "urichol": "வினைமுற்று / செயப்படுபொருள்",
+          "etymology": "எழுந்து + இருத்தல்",
+          "gloss": "எழுந்திருக்கும்"
         },
         {
           "form": "பார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பார்",
+          "urichol": "வினைமுற்று",
+          "etymology": "பார்த்தல் / இருத்தல்",
+          "gloss": "நிலைமையை உணர்வார்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "துறவு நெறி",
+      "category": "பண்பாடு",
+      "description": "இளமையிலேயே உலக இன்பங்களைத் துறந்து ஞானத்தை நாடும் வழக்கம் பண்டைத் தமிழகத்தில் போற்றப்பட்டது.",
+      "sourceVerse": "naladiyar_011",
+      "references": []
+    },
+    {
+      "title": "இளமை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "இளமை என்பது நிலையற்றது, விரைவில் முதுமை வந்துவிடும் என்ற தத்துவார்த்த சிந்தனையை நாலடியார் வலியுறுத்துகிறது.",
+      "sourceVerse": "naladiyar_011",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:10.410941+00:00"
+  },
+  "yazhi_urai": "வயசானா நரை வரும்னு நெனைச்சு, அறிவாளிங்க சின்ன வயசுலயே உலகத்துல இருந்து விலகிருவாங்க. ஆனா, நிலைக்காத இளமையை வச்சுக்கிட்டு ஜாலியா இருக்கறவங்க, முதிர்ந்த வயசுல கம்பு ஊடிக்கிட்டு கஷ்டப்பட்டுதான் எந்திரிக்க வேண்டியிருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:10.410941+00:00"
+  },
+  "transliteration": "naraivarum enṟeṇṇi nallaṟi vāḷar\nkuḻavi yiṭattē tuṟandār - puraithīrā\nmaṹā iḷamai magiḻndārē kōlūnṟi\ninnāṅ keḻundirup pār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:10.410941+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றி வருவது மோனை (நரைவரும் - குழவி / புரைதீரா - மன்னா / கோல்ஊன்றி - இன்னாங்), இரண்டாம் எழுத்து ஒன்றி வருவது எதுகை (நரைவரும் - புரைதீரா / குழவி - மன்னா) ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:10.410941+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:10.410941+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:23.674679+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தாஞ்செய் வினையல்லால் தம்மொடு செல்வதுமற்று\nயாங்கணும் தேரின் பிறிதில்லை - ஆங்குத்தாம்\nபோற்றிப் புனைந்த உடம்பும் பயமின்றே\nகூற்றும்கொண் டோ டும் பொழுது.",
-  "urai": null,
+  "urai": "ஒருவர் தாம் செய்த வினைகளைத் தவிர, தம்முடன் கூட வருவது வேறு எங்குத் தேடினாலும் இல்லை. அதனைப் போலவே, தாமே பாதுகாத்து அழகுபடுத்திய இந்த உடம்பும், எமன் அதனைக் கொண்டு ஓடும் காலத்தில் சிறிதும் பயன் இல்லாததாகும். நாம் வாழும் காலத்தில் செய்யும் நல்வினை தீவினைகளே மறுமைக்குத் துணையாக வரும்.",
   "english": "Nothing accompanies in death but deeds. Save a man's deed: nought goes with him, search where you will. The body which men cherish so, and adorn, is itself profitless indeed when death shall seize and hurry off with it.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தாஞ்செய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம் + செய்",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "தாம் செய்த செயல்",
+          "gloss": "தாம் செய்த"
         },
         {
           "form": "வினையல்லால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை + அல்லால்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "வினையைத் தவிர்த்து",
+          "gloss": "வினைகளைத் தவிர"
         },
         {
           "form": "தம்மொடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + தொடு",
+          "urichol": "புணர்ச்சி விகாரம்",
+          "etymology": "தன்னோடு",
+          "gloss": "தம்முடன்"
         },
         {
           "form": "செல்வதுமற்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்வது + மற்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கூட வருவது",
+          "gloss": "கூடச் செல்வது"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "யாங்கணும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாங்கணும்",
+          "urichol": "இடப்பெயர்",
+          "etymology": "எவ்விடத்தும்",
+          "gloss": "எங்குத் தேடினாலும்"
         },
         {
           "form": "தேரின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஆராய்ந்து பார்த்தால்",
+          "gloss": "தேடிப் பார்த்தால்"
         },
         {
           "form": "பிறிதில்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறிது + இல்லை",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "வேறு ஒன்று இல்லை",
+          "gloss": "வேறு இல்லை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஆங்குத்தாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆங்கு + தாம்",
+          "urichol": "அடுக்குத் தொடர்",
+          "etymology": "அதைப்போலவே தாம்",
+          "gloss": "அதைப்போலத் தாமே"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "போற்றிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போற்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பாதுகாத்து",
+          "gloss": "பாதுகாத்து"
         },
         {
           "form": "புனைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புனை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அழகுசெய்த",
+          "gloss": "அழகுபடுத்திய"
         },
         {
           "form": "உடம்பும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ப் பகுதி",
+          "etymology": "உடல்",
+          "gloss": "உடலும்"
         },
         {
           "form": "பயமின்றே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பயம் + இன்று + ஏ",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பயன் இல்லாதது",
+          "gloss": "பயன் இல்லாததே"
         }
       ]
     },
@@ -132,37 +132,97 @@
       "words": [
         {
           "form": "கூற்றும்கொண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூற்று + கொள்",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "எமன் கொண்டு",
+          "gloss": "எமன் கொண்டு"
         },
         {
           "form": "டோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓடு",
+          "urichol": "விகுதிப் பகுதி",
+          "etymology": "ஓடுதல்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "டும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "காலம் காட்டும்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "பொழுது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழுது",
+          "urichol": "காலப் பெயர்",
+          "etymology": "சமயம்",
+          "gloss": "காலத்தில்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "வினைப்பயன்",
+      "category": "பண்பாடு",
+      "description": "மனிதன் தான் செய்யும் செயல்களின் (வினை) பயனை மட்டுமே தன் மரணத்திற்குப் பின்பும் தொடர்வதாகக் கொள்ளும் தமிழ்ப் பண்பாட்டை விளக்குகிறது.",
+      "sourceVerse": "naladiyar_120",
+      "references": []
+    },
+    {
+      "title": "உடம்பின் நிலைாமை",
+      "category": "பண்பாடு",
+      "description": "உடம்பு நிலையற்றது என்றும், கூற்றுவன் (எமன்) உயிரைக் கவரும்போது இந்த உடலால் எந்தப் பயனும் இல்லை என்ற தத்துவக் கருத்து கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_120",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.006421+00:00"
+  },
+  "yazhi_urai": "செத்தவங்க கூட அவங்க செஞ்ச பாவ புண்ணியம் மட்டும்தான் போகும், வேற எதுவும் போகாது. நாம எவ்வளவோ ஆசையாப் பாதுகாச்சு அழகுபடுத்துற இந்த உடம்புகூட, எமன் தூக்கிட்டுப் போறப்ப எந்தப் பயனும் இல்லாம போயிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.006421+00:00"
+  },
+  "transliteration": "tāñcey viṉaiyallāl tammoṭu selvatumṟṟu\nyāṅkaṇum tēṟin piṟitillai - āṅkuttām\npōṟṟip puṉainta uṭampum payamiṉṟē\nkūṟṟumkoṇ ṭō ṭum poḻutu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.006421+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை நயமும், இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை நயமும் கொண்டு சீராகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.006421+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.006421+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:25.006421+00:00"
+  }
 }

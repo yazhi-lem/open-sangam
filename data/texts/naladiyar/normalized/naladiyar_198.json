@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஈனமாய் இல்லிருந் தின்றி விளியினும்\nமானும் தலைவருவ செய்பவோ? - யானை\nவரிமுகம் புண்படுக்கும் வள்ளுகிர் நோன்றாள்\nஅரிமா மதுகை யவர்.",
-  "urai": null,
+  "urai": "யானையின் வரிகளை உடைய முகத்தைப் புண்படுத்தும் கூர்மையான நகங்களையும் வலிமையான தாள்களையும் உடைய சிங்கத்தின் வலிமையைப் போன்றவர்கள், இழிவான நிலையினை அடைந்து, தன் வீட்டிலேயே உணவு இல்லாமல் வறுமையால் அழிந்துபோக நேர்ந்தாலும், மானத்திற்கு இழிவான செயல்களைச் செய்வார்களோ? செய்ய மாட்டார்கள். வறுமை வந்தாலும் மானத்தை விட்டுக்கொடுத்துத் தாழ்வான செயல்களைச் செய்யக்கூடாது என்பதை இப்பாடல் விளக்குகிறது. பெருமை மிக்க சான்றோர்கள் எத்தகைய இக்கட்டான நிலையிலும் மானத்தையே பெரிதாகக் கருதுவர்.",
   "english": "Poverty but not dishonour. The lion's pointed claw and mighty foot will wound the spotted face of an elephant; those who have power like his , — though bereft of all, they die in want within their home, — will they do deeds that bring disgrace?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஈனமாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈனம்",
+          "urichol": "பெயரடை / குறிப்புப் பெயரெச்சம்",
+          "etymology": "ஈனம் - இழிவு",
+          "gloss": "இழிவானதாக"
         },
         {
           "form": "இல்லிருந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் + இரு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "இல்லிலிருந்து",
+          "gloss": "வீட்டிலிருந்து"
         },
         {
           "form": "தின்றி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தின்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உண்டு / பெற்று",
+          "gloss": "உண்ணாமல்"
         },
         {
           "form": "விளியினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளி",
+          "urichol": "இடைச்சொல் / எச்சம்",
+          "etymology": "விளிதல் - கெடுதல்",
+          "gloss": "அழிந்தாலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "மானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மானம் - பெருமை/ஒப்பு",
+          "gloss": "மானம்"
         },
         {
           "form": "தலைவருவ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைவரு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தலைவருதல் - நேருதல்",
+          "gloss": "இழிவானவை நேரும்படி"
         },
         {
           "form": "செய்பவோ?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினா வினைமுற்று",
+          "etymology": "செய் + ப + ஓ",
+          "gloss": "செய்வார்களோ?"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "யானை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யானை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "யானை என்னும் விலங்கு",
+          "gloss": "யானை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வரிமுகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வரி + முகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வரிகளை உடைய முகம்",
+          "gloss": "கோடுகளையுடைய முகம்"
         },
         {
           "form": "புண்படுக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புண்படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புண் + படுத்துதல்",
+          "gloss": "காயப்படுத்துகின்ற"
         },
         {
           "form": "வள்ளுகிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வள் + உகிர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வள்ளிய (கூர்மையான) உகிர் (நகம்)",
+          "gloss": "கூர்மையான நகம்"
         },
         {
           "form": "நோன்றாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நொள் + தாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நோன் (வலிமை) + தாள் (கால்)",
+          "gloss": "வலிமையான தாள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அரிமா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிமா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அரிமா - சிங்கம்",
+          "gloss": "சிங்கம்"
         },
         {
           "form": "மதுகை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மதுகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மதுகை - வலிமை/பெருமிதம்",
+          "gloss": "வலிமை"
         },
         {
           "form": "யவர்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "யார் + அவர்",
+          "gloss": "போன்றவர்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "அரிமா",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் அரிமா (சிங்கம்) என்பது பெருமை, வீரம் மற்றும் மானத்தின் குறியீடாகக் கருதப்படுகிறது.",
+      "sourceVerse": "naladiyar_198",
+      "references": []
+    },
+    {
+      "title": "தாளாண்மை",
+      "category": "பண்பாடு",
+      "description": "எத்தகைய துயர நிலையிலும் தன் முயற்சியையும் மானத்தையும் கைவிடாமல் வாழ்தலே தாளாண்மை எனப்படும்.",
+      "sourceVerse": "naladiyar_198",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:57.346547+00:00"
+  },
+  "yazhi_urai": "சிங்கம் போல வலிமையான நல்லவர்கள், வறுமையால் வீட்டில் பினிசியோடு வாழ்ந்து அழிந்தாலும் மானம் கெட்ட காரியங்களைச் செய்ய மாட்டார்கள். கஷ்ட காலம் வந்தாலும் மானத்தைக் காப்பாற்றிக் கொள்வதே வீரர்களின் குணமாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:57.346547+00:00"
+  },
+  "transliteration": "īnamāy illirun tiṉṟi viḷiyiṉum\nmānum talaivaruva ceybavō? - yāṉai\nvarimukam puṇpaḍukkum vaḷḷukir nōṉṟāḷ\narimā matukai yavar.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:57.346547+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் அடியின் இரண்டாம் சீருக்கும் இரண்டாம் அடியின் இரண்டாம் சீருக்கும் எதுகை ஒத்து வந்துள்ளது. பாடலின் முதலடியில் மோனை நயம் பயின்று வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:57.346547+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:57.346547+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:57.346547+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "புக்க விடத்தச்சம் போதரும் போதச்சம்\nதுய்க்கு மிடத்தச்சம் தோன்றாமல் காப்பச்சம்\nஎக்காலும் அச்சம் தருமால் எவன்கொலோ\nஉட்கான் பிறன்இல் புகல்.",
-  "urai": null,
+  "urai": "மற்றொருவனின் மனைவியிடம் செல்வது எக்காலத்திலும் அச்சத்தையே தரும். பிறன் இல்லத்தினுள் நுழைந்தால் அப்பொழுதே அச்சம் உண்டாகும்; அவ்விடத்திலிருந்து வெளியேறும்போதும் அச்சம் ஏற்படும்; இன்பம் துய்க்கும் பொழுதும் அச்சம் உண்டாகும்; தன் செயல் வெளிப்படாமல் காக்கும் பொழுதும் அச்சம் உண்டாகும். இத்தகைய தீய செயல்களின் விளைவாக எப்போதும் அச்சத்தையே தரும் செயலை, அறியாமையால் ஒருவன் செய்ய நினைப்பது எதற்காக?",
   "english": "Fear on every side. In entering in there's fear; in home returning fear; during enjoyment is fear; in guarding the secret is fear; it evermore brings fear: why shuns he not with dread the entrance of neighbour's house?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "புக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புகுதல் என்ற செயலிலிருந்து வந்தது",
+          "gloss": "நுழைந்த"
         },
         {
           "form": "விடத்தச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம் + அச்சம்",
+          "urichol": "புணர்ச்சி",
+          "etymology": "விடத்து + அச்சம்",
+          "gloss": "இடத்தில் அச்சம்"
         },
         {
           "form": "போதரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போதரு",
+          "urichol": "வினைமுற்று",
+          "etymology": "போந்து + வரும்",
+          "gloss": "வெளியேறும்"
         },
         {
           "form": "போதச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போது + அச்சம்",
+          "urichol": "புணர்ச்சி",
+          "etymology": "போதுதல் + அச்சம்",
+          "gloss": "செல்லும்போதும் அச்சம்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "துய்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துய்த்து",
+          "urichol": "இடைச்சொல்/வினையெச்சம்",
+          "etymology": "துய்த்தல்",
+          "gloss": "துய்க்கும்"
         },
         {
           "form": "மிடத்தச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம் + அச்சம்",
+          "urichol": "புணர்ச்சி",
+          "etymology": "இடத்தில் அச்சம்",
+          "gloss": "இடத்திலும் அச்சம்"
         },
         {
           "form": "தோன்றாமல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தோன்று",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "தோன்று + அல் + மான்",
+          "gloss": "வெளிப்படாமல்"
         },
         {
           "form": "காப்பச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காப்பு + அச்சம்",
+          "urichol": "புணர்ச்சி",
+          "etymology": "காத்தல் + அச்சம்",
+          "gloss": "காக்கும்போது அச்சம்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "எக்காலும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எக்காலம்",
+          "urichol": "கால இடைச்சொல்",
+          "etymology": "எப்பொழுதும்",
+          "gloss": "எப்பொழுதும்"
         },
         {
           "form": "அச்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அச்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அஞ்சுதல்",
+          "gloss": "பயம்"
         },
         {
           "form": "தருமால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தா",
+          "urichol": "அசைநிலை",
+          "etymology": "தரும் + ஆல்",
+          "gloss": "தரும்"
         },
         {
           "form": "எவன்கொலோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எவன்",
+          "urichol": "வினாச்சொல்",
+          "etymology": "எவன் + கொல் + ஓ",
+          "gloss": "என்ன காரணமோ"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "உட்கான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உட்கு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "அஞ்சாதவன்",
+          "gloss": "அஞ்சாமல்"
         },
         {
           "form": "பிறன்இல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பிறன் + இல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மற்றவன் வீடு",
+          "gloss": "மற்றவன் மனை"
         },
         {
           "form": "புகல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "தொழிற்பெயர்/வினையெச்சம்",
+          "etymology": "நுழைதல்",
+          "gloss": "நுழைவது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பிறர்மனை நயவாமை",
+      "category": "பண்பாடு",
+      "description": "மற்றவர் மனைவியை விரும்புவது எக்காலத்திலும் அச்சத்தையும் பழியையும் தரும் தீய செயல் என்பதை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_083",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:25.408862+00:00"
+  },
+  "yazhi_urai": "மத்தவன் வீட்டுக்குப் போனா எப்போதுமே பயம்தான். உள்ளே போகும்போதும், வரும்போதும், இன்பம் அனுபவிக்கும்போதும், ரகசியமாகக் காக்கும்போதும் பயம் இருக்கத்தான் செய்யும். இப்படி எப்போதும் பயத்தையே தரும் செயலை ஒருவன் ஏன் செய்ய நினைக்கிறான்?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:25.408862+00:00"
+  },
+  "transliteration": "pukka viṭattaccam pōtarum pōtaccam\ntuykku miṭattaccam tōnṟāmal kāppaccam\nekkālum accam tarumāl evankolō\nuṭkān piṟanil pukal.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:25.408862+00:00"
+  },
+  "poetics": "இது நாலடியார் பாட என்பதால் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. இந்நூல் நான்கு அடிகளை உடையது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் சிறப்பாக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:25.408862+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:25.408862+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:25.408862+00:00"
+  }
 }

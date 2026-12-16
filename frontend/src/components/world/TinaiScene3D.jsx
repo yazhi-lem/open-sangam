@@ -15,6 +15,7 @@ import { getVisualTheme } from '../../data/tinaiTheme'
 import { TINAI_WORLD } from '../../data/tinaiWorld'
 import { getEmojiTexture } from './emojiSprite'
 import { terrainHeight, scatterPoints, seededRandom, hashString } from './worldGen'
+import TinaiModels from './TinaiModels'
 
 const DETAIL_PRESETS = {
   high: { segments: 48, flora: 10, fauna: 6, dpr: [1, 1.75], antialias: true },
@@ -159,6 +160,11 @@ function SceneContents({ tinaiId, detail, meshOnly }) {
       {!meshOnly && visual.water && <WaterPlane visual={visual} />}
       {!meshOnly && visual.stars && <StarField />}
       {!meshOnly && visual.sun && <Sun color={visual.sun} />}
+
+      {/* Authored zone models are part of the landscape, so they show in meshOnly too. */}
+      <Suspense fallback={null}>
+        <TinaiModels tinaiId={tinaiId} terrainType={visual.terrain} />
+      </Suspense>
 
       {!meshOnly && world && (
         <>

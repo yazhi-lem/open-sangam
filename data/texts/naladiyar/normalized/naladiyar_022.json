@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வாழ்நாட் கலகா வயங்கொளி மண்டிலம்\nவீழ்நாள் படாஅ தெழுதலால் - வாழ்நாள்\nஉலவாமுன் ஒப்புர வாற்றுமின் யாரும்\nநிலவார் நிலமிசை மேல்.",
-  "urai": null,
+  "urai": "ஒளி பொருந்திய சூரிய மண்டலமானது வாழ்நாளைக் குறைப்பதாக இல்லாமல், தன் இயல்பான பொலிவுடன் வீழ்ச்சி அடையாமல் எவ்விதத் தவறும் இன்றி தினந்தோறும் தவறாமல் எழுகிறது. அதனால் மனிதர்களின் வாழ்நாள் முடிந்து அழியுமுன்பே, பிறருக்குச் செய்ய வேண்டிய அறம் மற்றும் ஒப்புரவுச் செயல்களைச் செய்வீர்களாக. ஏனென்றால், இவ்வுலகின் மீது நிலையായി எவரும் வாழப் போவதில்லை.",
   "english": "Time is fleeting,—use it As the measure of your days the shining orb each day unfailing rises; so before your joyous days have passed away, perform ye 'fitting deeds of grace'; for none abide on earth.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வாழ்நாட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழ் + நாள்",
+          "gloss": "வாழும் காலம்"
         },
         {
           "form": "கலகா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கலக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கலங்கு என்பதன் எதிர்மறை",
+          "gloss": "குழப்பம் செய்யாமல் / குறைக்காமல்"
         },
         {
           "form": "வயங்கொளி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வயங்கு + ஒளி",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பிரகாசிக்கும் ஒளி",
+          "gloss": "விளங்கும் ஒளி"
         },
         {
           "form": "மண்டிலம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மண்டலம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வட்ட வடிவம் (சூரியன்)",
+          "gloss": "சூரிய வட்டம்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வீழ்நாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீழ்நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வீழும் + நாள்",
+          "gloss": "அழியும் நாள்"
         },
         {
           "form": "படாஅ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம் / அளபெடை",
+          "etymology": "படு என்னும் சொல்லின் ஈறுகெட்டு, அளபெடுத்து வந்தது",
+          "gloss": "படாமல் / உண்டாகாமல்"
         },
         {
           "form": "தெழுதலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "து + எழுதல்",
+          "gloss": "தோன்றுவதால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "வாழ்நாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வாழ் + நாள்",
+          "gloss": "ஆயுள் காலம்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உலவாமுன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உலவு / உல",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அழியுமுன்",
+          "gloss": "குறையாத முன்னே"
         },
         {
           "form": "ஒப்புர",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒப்புரவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒத்து + உர",
+          "gloss": "உதவி செய்ய"
         },
         {
           "form": "வாற்றுமின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாற்று",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "செய்வீர்களாக",
+          "gloss": "செய்துமுடிக்க"
         },
         {
           "form": "யாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எவரும்",
+          "gloss": "எந்த மனிதரும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "நிலவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலவு",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "நிலைபெற மாட்டார்கள்",
+          "gloss": "நிலைத்திருக்க மாட்டார்கள்"
         },
         {
           "form": "நிலமிசை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிலம் + மிசை",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "பூமியின் மேல்",
+          "gloss": "இவ்வுலகின் மேல்"
         },
         {
           "form": "மேல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மேல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "மேலிடம்",
+          "gloss": "மேல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "யாக்கை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "மனித உடலும் வாழ்நாளும் நிலையற்றவை என்பதால், காலத்தை வீணடிக்காமல் அறச்செயல்களைச் செய்ய வேண்டும் என்னும் சமண மற்றும் சங்க இலக்கியப் பொதுவான வாழ்வியல் நெறி இங்கு வலியுறுத்தப்படுகிறது.",
+      "sourceVerse": "naladiyar_022",
+      "references": []
+    },
+    {
+      "title": "ஒப்புரவு",
+      "category": "சொல்",
+      "description": "உலகுக்குத் தகுந்தவாறு நடந்து கொள்ளுதல் மற்றும் பிறருக்கு உதவுதல் ஆகிய நற்பண்பைக் குறிக்கும் அறச்சொல்.",
+      "sourceVerse": "naladiyar_022",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:37.376019+00:00"
+  },
+  "yazhi_urai": "சூரியன் தினமும் தவறாமல் எழுந்து நமது வாழ்நாளைக் குறைத்துக் கொண்டே வருகிறது. அதனால் நமது ஆயுள் முடியுமுன்பு மற்றவர்களுக்கு உதவpre செய்ய வேண்டிய உதவிகளைச் செய்யுங்கள். இந்த உலகத்தில் யாரும் நிலையாக வாழ முடியாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:37.376019+00:00"
+  },
+  "transliteration": "vāḻnāṭ kalakā vayaṅkoḷi maṇṭilam\nvīḻnāl paṭāa teḻutalāl - vāḻnāl\nulavāmuṉ oppura vāṟṟumiṉ yāṟum\nnilavār nilamiśai mēl.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:37.376019+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் சொல்லுக்கும் இரண்டாம் சொல்லுக்கும் இடையேயான மோனை மற்றும் இரண்டாம் எழுத்து ஒத்துப் வரும் எதுகை நயங்கள் வெண்பா விதிப்படி அமைந்துள்ள.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:37.376019+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:37.376019+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:26.013653+00:00"
+  }
 }

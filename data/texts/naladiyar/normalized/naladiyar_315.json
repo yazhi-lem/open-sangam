@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வென்றிப் பொருட்டால் விலங்கொத்து மெய்கொள்ளார்\nகன்றிக் கறுத்தெழுந்து காய்வாரோ - டொன்றி\nஉரைவித் தகமெழுவார் காண்பவே, கையுள்\nசுரைவித்துப் போலுந்தம் பல்.",
-  "urai": null,
+  "urai": "வெற்றியை மட்டுமே நோக்கமாகக் கொண்டு, உண்மைப் பொருளை உணராமல், விலங்குகளைப் போலச் சண்டையிட்டுச் சீறி எழும் அறியாத சபையோருடன் சேர்ந்து வாதிட்டு அறிவுரை கூற முற்படுபவர்கள், தங்களது பற்கள் சுரைக்காய் விதைகளைப் போலத் தங்கள் கையிலேயே உதிரக் காண்பார்கள். அதாவது, அத்தகைய அவையில் பேச முற்படுபவர்கள் அடிபட்டுப் பற்களை இழப்பார்கள் என்று இந்நாலடியார் பாடல் எச்சரிக்கிறது. தகுதியற்ற சபையில் வாதாடுவது வீண் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Convincing arguments. They who arise to utter words of wisdom, having associated themselves with the assembly of those who rage and burn and fume with anger, like beasts, for the mere sake of victory, not understanding the truth, shall see their own teeth like pumpkin seeds in their hands!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வென்றிப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வென்றி",
+          "urichol": "பெயரடை",
+          "etymology": "வெல் என்னும் வேரிலிருந்து வந்தது",
+          "gloss": "வெற்றி"
         },
         {
           "form": "பொருட்டால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொருட்டு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "காரணப் பொருள் தரும் சொல்",
+          "gloss": "காரணமாக"
         },
         {
           "form": "விலங்கொத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விலங்கு + ஒத்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "விலங்குகளைப் போல ஒத்திருந்து",
+          "gloss": "விலங்கைப் போல"
         },
         {
           "form": "மெய்கொள்ளார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெய் + கொள் + ஆர்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "உண்மையை ஏற்றுக்கொள்ளாதவர்",
+          "gloss": "உண்மையை உணராதவர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "கன்றிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கன்றி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கோபத்தால் சிவந்து",
+          "gloss": "கோபித்து"
         },
         {
           "form": "கறுத்தெழுந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கறுத்து + எழுந்து",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சினந்து எழுந்து",
+          "gloss": "சினந்து சீறி"
         },
         {
           "form": "காய்வாரோ",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காய் + வார் + ஓ",
+          "urichol": "வினையாலணையும் பெயர் + ஐய வினா",
+          "etymology": "கோபிப்பவர்களுடன்",
+          "gloss": "சினப்பவர்களோடு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "டொன்றி",
-          "root": null,
-          "urichol": null,
+          "root": "ஒன்று",
+          "urichol": "இடைச்சொல் / புணர்ச்சி விகாரம்",
           "etymology": null,
-          "gloss": null
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உரைவித்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை + வித்து",
+          "urichol": "பெயரடை",
+          "etymology": "சொல் அறிவு",
+          "gloss": "சொல்லின் திறம்"
         },
         {
           "form": "தகமெழுவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகம் + எழுவார் (ஐயப்பாடு)",
+          "urichol": "வினைமுற்று",
+          "etymology": "சொல் திறம் பேசுவோர்",
+          "gloss": "வாதிட எழுபவர்"
         },
         {
           "form": "காண்பவே,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண் + பவே",
+          "urichol": "வினைமுற்று + அசை",
+          "etymology": "பார்ப்பார்கள்",
+          "gloss": "காண்பார்கள்"
         },
         {
           "form": "கையுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை + உள்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "கையினுள்ளே",
+          "gloss": "கையில்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "சுரைவித்துப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுரைவித்துறை",
+          "urichol": "உவமைப் பெயர்",
+          "etymology": "சுரைக்காயின் விதை",
+          "gloss": "சுரைக்காய் விதையைப்"
         },
         {
           "form": "போலுந்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போல் + உம் + தம்",
+          "urichol": "உவம உருபு + அசை",
+          "etymology": "போலத் தங்களது",
+          "gloss": "போலத் தங்களது"
         },
         {
           "form": "பல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பற்கள்",
+          "gloss": "பற்கள்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "சுரைவித்துப் போல் பல்",
+      "category": "பண்பாடு",
+      "description": "தகுதியற்ற சபையில் அறிவுரை கூறினால் வன்முறை வெடித்துப் பற்கள் உடைபடும் என்பதைச் சுரைக்காய் விதைகளைப் போல் கையில் பற்கள் விழும் என்று உவமையாகக் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_315",
+      "references": []
+    },
+    {
+      "title": "அவையறிதல்",
+      "category": "பண்பாடு",
+      "description": "பேசும் சபையின் தன்மையை அறிந்து அதற்கேற்பப் பேச வேண்டும் என்ற முதிர்ந்த அரசியல் மற்றும் சமூக அறவியலை இப்பகுதி பேசுகிறது.",
+      "sourceVerse": "naladiyar_315",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:42.778070+00:00"
+  },
+  "yazhi_urai": "வெற்றி ஒன்றையே குறிக்கோளாகக் கொண்டு விலங்குபோல் கோபத்துடன் சண்டையிடும் முட்டாள்களிடம் அறிவுரை கூறச் சென்றால், அடிபட்டு நம் பற்கள் சுரைக்காய் விதைபோல் கையில் விழும் நிலையை அடைவோம். எனவே, தகுதியற்ற சபையில் அறிவை வெளிப்படுத்த முயலக் கூடாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:42.778070+00:00"
+  },
+  "transliteration": "veṉṟip poruṭṭāl vilaṅkottu meykoḷḷār\nkantrik kaṟuṟeḻuntu kāyvāro - ṭoṉṟi\nuraivit thakameḻuvār kāṇpavē, kaiyuḷ\nsuraivit̪thup pōluṅtam pal.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:42.778070+00:00"
+  },
+  "poetics": "இந்நாற்பா நாலடியார் பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீராக அமைந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:42.778070+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:45:42.778070+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:32.772722+00:00"
+  }
 }

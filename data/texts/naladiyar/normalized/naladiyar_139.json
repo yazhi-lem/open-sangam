@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கல்லாரே யாயினும் கற்றாரைச் சேர்ந்தொழுகின்\nநல்லறிவு நாளுந் தலைப்படுவர் - தொல்சிறப்பின்\nஒண்ணிறப் பாதிரிப்பூச் சேர்தலால் புத்தோடு\nதண்ணீர்க்குத் தான்பயந் தாங்கு.",
-  "urai": null,
+  "urai": "ஒருவர் தாமே கல்வி கற்காவிட்டாலும், கற்றறிந்த பெரியோர்களைச் சார்ந்து அவர்களுடன் வாழ்ந்து வந்தால், நாளும் சிறந்த நல்லறிவைப் பெறுவர். இது, பழைய பெருமை வாய்ந்த ஒளியையுடைய பாதிரிப் பூவானது புதிய கலத்தோடு சேர்வதால், அக்கல் மூலம் அந்தத் தண்ணீருக்குத் தன் நறுமணத்தைத் தருவது போன்றதாகும். அறிவுடையோரின் கூட்டுறவு ஒருவருக்கு இயல்பாகவே நன்மையை ஊட்டும் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "The benefits of association with the learned. The pot impregnated with odour. Though themselves unlearned, if men live in association with the learned they advance daily in excellent knowledge. The new vessel, by contact with the Padri-flower of old renown and lustrous hue, imparts fragrance to the cold water it contains.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கல்லாரே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "கல் (கற்றுணர்) + ஆர் + ஏ",
+          "gloss": "கல்வி கற்காதவரே"
         },
         {
           "form": "யாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "யாது + ஆயினும்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "கற்றாரைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "பெயрэச்சம் / வினையாலணையும் பெயர்",
+          "etymology": "கார் -> கற் + ஆர் + ஐ",
+          "gloss": "கற்றறிந்தவர்களை"
         },
         {
           "form": "சேர்ந்தொழுகின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர் + ஒழுங்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சேர்ந்து + ஒழுகின்",
+          "gloss": "சேர்ந்து வாழ்ந்தால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நல்லறிவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நன்மை + அறிவு",
+          "gloss": "சிறந்த அறிவு"
         },
         {
           "form": "நாளுந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நாள் + உம்",
+          "gloss": "நாள்தோறும்"
         },
         {
           "form": "தலைப்படுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தலைப்படு",
+          "urichol": "வினைமுற்று",
+          "etymology": "தலை + படுவர்",
+          "gloss": "பெறுவார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தொல்சிறப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொல் + சிறப்பு",
+          "urichol": "பெயரடை",
+          "etymology": "தொன்மை + சிறப்பு + இன்",
+          "gloss": "பழமையான பெருமையையுடைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒண்ணிறப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒள் + நிறம்",
+          "urichol": "பெயரடை",
+          "etymology": "ஒள் (ஒளி) + நிறம் +ப்",
+          "gloss": "ஒளியையுடைய நிறம்"
         },
         {
           "form": "பாதிரிப்பூச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாதிரி + பூ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாதிரிமரம் + பூ",
+          "gloss": "பாதிரி மலர்"
         },
         {
           "form": "சேர்தலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "சேர் + தல் + ஆல்",
+          "gloss": "பொருந்துவதால்"
         },
         {
           "form": "புத்தோடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புதிது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "புதுமை + ஓடு",
+          "gloss": "புதிய கலத்தோடு (பானையோடு)"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தண்ணீர்க்குத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தண்ணீர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தண் + நீர் + கு",
+          "gloss": "நீருக்கு"
         },
         {
           "form": "தான்பயந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார் / பய",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தான் + பயந்து",
+          "gloss": "தான் தந்து"
         },
         {
           "form": "தாங்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாங்கு",
+          "urichol": "உவம உருபு",
+          "etymology": "தாங்கு + அ",
+          "gloss": "போல"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கல்வியின் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் அறிவுடையோரின் (கற்றாரின்) சேர்க்கை தனிமனிதனின் அறியாமையைப் போக்கி நல்லறிவை வழங்கும் ஆற்றல் உடையதாகக் கருதப்படுகின்றது.",
+      "sourceVerse": "naladiyar_139",
+      "references": []
+    },
+    {
+      "title": "பாதிரிப்பூ உவமை",
+      "category": "பண்பாடு",
+      "description": "புதிய மண்பானையில் பாதிரிப் பூவை வைக்கும்போது பானையில் உள்ள தண்ணீர் நறுமணம் பெறுவது போல, உயர்ந்தோரின் தொடர்பு எளியோரையும் உயர்த்தும் என்ற உவமை மரபு கையாளப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_139",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.357387+00:00"
+  },
+  "yazhi_urai": "நாம படிக்கலனாலும் பரவாயில்லை, படிச்சவங்க கூட சேர்ந்திருந்தாலே போதும், தினமும் நல்ல அறிவு நமக்குத் தேடி வரும். எப்படி பாதிரிப் பூவை ஒரு புதிய பானையில வைக்கும்போது அந்தத் தண்ணி நல்ல வாசனை வருதோ, அதே மாதிரிதான் இதுவும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.357387+00:00"
+  },
+  "transliteration": "kallāṟē yāyiṉum kaṟṟāraic cērntozhugiṉ\nnallarivu nāluṉ talaippuvar - tolsirappiṉ\noṇṇiṟap pātirippūc cērtalāl puttōṭu\ntaṇṇīrkuk tānpayan tāṅgu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.357387+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் எழுத்து ஒன்றிவருவது மோனை எனப்படும்; இரண்டாம் எழுத்து ஒன்றிவருவது எதுகை எனப்படும். இவ்வெண்பா மரபிற்கேற்ப இயைபு மற்றும் தொடை நயங்களைக் கொண்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.357387+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.357387+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:01.357387+00:00"
+  }
 }

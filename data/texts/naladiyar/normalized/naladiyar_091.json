@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இல்லா விடத்தும் இயைந்த அளவினால்\nஉள்ள விடம்போல் பெரிதுவந்து - மெல்லக்\nகொடையொடு பட்ட குணனுடைய மாந்தர்க்கு\nஅடையாவாம் ஆண்டைக் கதவு",
-  "urai": null,
+  "urai": "தன் செல்வம் இல்லாத காலத்திலும், தன்னிடம் உள்ள அளவிற்கு ஏற்ப, வளம் மிகுந்த காலத்தைப் போலவே பெரிதும் மகிழ்ந்து, வாலிய குணமுடன் பிறருக்குக் கொடை வழங்கும் இயல்புடைய நல்லவர்களுக்கு, மறு உலகத்தின் (சுவர்க்கத்தின்) கதவுகள் ஒருபோதும் அடைக்கப்படாது. வறுமை நிலையிலும் வக்கற்றவர்களாக இருக்காமல், இயன்ற உதவிகளைச் செய்பவர்களுக்கே உயர்வான உலகம் திறந்திருக்கும் என்பதை இப்பாடல் விளக்குகிறது. ஈகை என்பது செல்வத்தின் அளவைப் பொறுத்தது அல்ல, வழங்கும் உள்ளத்தின் பெருமையைப் பொறுத்தது என்பதே இதன் பொருளாகும்.",
   "english": "Unchilled by adversity the good do good : heaven's gate is open to them. Even in their adverse hour, up to the measure of their means, as in the prosperous times, with large rejoicing heart to give is their nature still. To such good men heaven's gate is never closed.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "இல்லாத என்னும் பொருளில் வந்தது",
+          "gloss": "இல்லாத"
         },
         {
           "form": "விடத்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம்",
+          "urichol": "இடைச்சொல் / ஏழாம் வேற்றுமை உருபுடன் உம்",
+          "etymology": "இடம் என்னும் சொல்லின் ஏழாம் வேற்றுமை வடிவம்",
+          "gloss": "காலத்திலும் / இடத்திலும்"
         },
         {
           "form": "இயைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பொருந்திய / கூடிய",
+          "gloss": "பொருந்திய / தகுந்த"
         },
         {
           "form": "அளவினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அளவு",
+          "urichol": "மூன்றாம் வேற்றுமைப் பெயருருபு",
+          "etymology": "அளவு என்னும் பெயர்ச்சொல்",
+          "gloss": "அளவினால்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "உள்ள",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இருக்கிற என்னும் பொருள் தர்வது",
+          "gloss": "உள்ள / இருக்கிற"
         },
         {
           "form": "விடம்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம் + போல் (ஐயப்பாடு)",
+          "urichol": "உவம உருபு",
+          "etymology": "இடம் என்ற சொல்லின் திரிபு அல்லது ஐயத்திற்குரிய வடிவம்",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "பெரிதுவந்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிது + உவ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மிகவும் மகிழ்ச்சியடைந்து",
+          "gloss": "மிகவும் மகிழ்ந்து"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "மெல்லக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெல்",
+          "urichol": "உரிச்சொல் / வினையெச்சம்",
+          "etymology": "மெதுவாக / அமைதியாக",
+          "gloss": "அமைதியாக / மென்மையாக"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கொடையொடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடை",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "ஈகைத் தன்மையுடன்",
+          "gloss": "கொடையுடன்"
         },
         {
           "form": "பட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "சார்ந்த / பொருந்திய",
+          "gloss": "பொருந்திய"
         },
         {
           "form": "குணனுடைய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குணம்",
+          "urichol": "உடை என்னும் இடைநிலை பெற்ற பெயரெச்சம்",
+          "etymology": "குணத்தை உடைய",
+          "gloss": "குணமுடைய"
         },
         {
           "form": "மாந்தர்க்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாந்தர்",
+          "urichol": "நான்காம் வேற்றுமைப் பன்மை",
+          "etymology": "மனிதர்கள்",
+          "gloss": "மக்களுக்கு"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "அடையாவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடை",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "அடைய மாட்டா",
+          "gloss": "அடையாதவை ஆகும்"
         },
         {
           "form": "ஆண்டைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆண்டு + அ",
+          "urichol": "இடப்பெயர் / சுட்டு",
+          "etymology": "அந்தக் காலத்தில் / அவ்விடத்தில்",
+          "gloss": "அவ்விடத்து"
         },
         {
           "form": "கதவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கதவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நுழைவு வாயில்",
+          "gloss": "கதவு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகை மற்றும் மறுமை",
+      "category": "பண்பாடு",
+      "description": "தமிழர் பண்பாட்டில் வறுமை நிலையிலும் பிறர்க்கு உதவும் கொடைத்தன்மை உயர்ந்த அறமாகப் போற்றப்படுகிறது. அத்தகைய ஈகை குணமுடையோருக்கு மறுமைப் பேறு அல்லது சுவர்க்கத்தின் கதவுகள் எப்போதும் திறந்திருக்கும் என்ற நம்பிக்கை இதில் வெளிப்படுகிறது.",
+      "sourceVerse": "naladiyar_091",
+      "references": []
+    },
+    {
+      "title": "ஆண்டை",
+      "category": "சொல்",
+      "description": "'ஆண்டை' என்பது அவ்விடத்தை அல்லது அந்த உலகத்தைக் குறிக்கும் இடப்பெயர்ச் சொல்லாகப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_091",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:38.517588+00:00"
+  },
+  "yazhi_urai": "நம்மகிட்ட பொருள் இல்லாதபோதும் கூட, இருக்கிற அளவுக்கு மத்தவங்களுக்கு மனசார உதவி செய்யணும். அப்படிப் பழக்கப்பட்ட நல்ல மனிதர்களுக்கு மேலோகத்துல இருக்குற கதவு எப்பவுமே அடைக்கப்படாம திறந்தே இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:38.517588+00:00"
+  },
+  "transliteration": "illā viṭattum iyainta aḷavināl\nuḷḷa viṭampōl perituvantu - mellak\nkoṭaiyoṭu paṭṭa kuṇaṉuṭaiya māntarkku\naṭaiyāvām āṇṭaik katavu",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:38.517588+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா (நேரிசை வெண்பா அல்லது குறள் வெண்பா) யாப்பில் அமைந்துள்ளது. முதல் மற்றும் மூன்றாம் சீர்களில் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீர்பட வந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:38.517588+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:38.517588+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:49:37.300381+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நாய்க்கால் சிறுவிரல்போல் நன்கணிய ராயினும்\nஈக்கால் துணையும் உதவாதார் நட்பென்னாம்?\nசேய்த்தானும் சென்று கொளல்வேண்டும், செய்விளைக்கும்\nவாய்க்கால் அனையார் தொடர்பு.",
-  "urai": null,
+  "urai": "நாய் காலின் சிறுவிரலைப் போல மிக அருகில் இருந்தாலும், ஈயின் கால் அளவுக்குக் கூட உதவாதவர்களின் நட்பு என்ன பயனைத் தரும்? வயலில் பயிர்களை விளையச் செய்யும் நீர்வாய்க்காலைப் போன்றவர்களின் நட்பைப் பெறுவதற்காக, தொலைவில் உள்ள இடத்திற்குக் சென்றும் அதனைப் பெற வேண்டும்.",
   "english": "Friendship of those who though near aid not. Of what value is the friendship of those who being very near like the little claw on a dog's leg, afford not help as much as a fly's foot? Though you go far to seek it, lay hold of the friendship of those who are like the water channel that causes the crops in the field to flourish.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நாய்க்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாய் + கால்",
+          "urichol": "பெயрэச்சம் / கூட்டுப் பெயர்",
+          "etymology": "நாய் என்பதன் கால்",
+          "gloss": "நாயின் கால்"
         },
         {
           "form": "சிறுவிரல்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுவிரல் + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "சிறுவிரலைப் போன்றது",
+          "gloss": "சிறுவிரலைப் போல"
         },
         {
           "form": "நன்கணிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன் + அணிய",
+          "urichol": "உரிச்சொடர் / குறிப்புப் பெயரெச்சம்",
+          "etymology": "நன்றாக அருகில்",
+          "gloss": "மிக அருகில்"
         },
         {
           "form": "ராயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு + ஆயினும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும் என்னும் சொல் இணைந்தது",
+          "gloss": "ஆனாலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "ஈக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ + கால்",
+          "urichol": "கூட்டுப் பெயர்",
+          "etymology": "ஈயின் கால்",
+          "gloss": "ஈயின் கால்"
         },
         {
           "form": "துணையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அளவைக் குறிக்கும் சொல்",
+          "gloss": "அளவிற்குக் கூட"
         },
         {
           "form": "உதவாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உதவு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "உதவு + ஆதார்",
+          "gloss": "உதவி செய்யாதவர்கள்"
         },
         {
           "form": "நட்பென்னாம்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நட்பு + என் + ஆம்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "நட்பினால் என்ன பயன்",
+          "gloss": "நட்பு என்ன பயன் தரும்?"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "சேய்த்தானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேய்மை",
+          "urichol": "இடைச்சொல் / பெயரெச்ச விகுதி",
+          "etymology": "சேய் (தொலைவு) + தான் + உம்",
+          "gloss": "தொலைவில் இருப்பினும்"
         },
         {
           "form": "சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சென்று என்னும் செயல்",
+          "gloss": "போய்"
         },
         {
           "form": "கொளல்வேண்டும்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள் + வேண்டும்",
+          "urichol": "வியங்கோள் / விதிகட்டளை",
+          "etymology": "பெறுதல் வேண்டும்",
+          "gloss": "பெற்றுக் கொள்ளுதல் வேண்டும்"
         },
         {
           "form": "செய்விளைக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய் + விளை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வயலில் விளையச் செய்யும்",
+          "gloss": "பயிரை விளைவிக்கும்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "வாய்க்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாய் + கால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நீர் செல்லும் வழி",
+          "gloss": "நீர்வாய்க்கால்"
         },
         {
           "form": "அனையார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனை",
+          "urichol": "சுட்டுப் பெயரெச்சம்",
+          "etymology": "அத்தகைய தன்மையாளர்",
+          "gloss": "போன்றவர்களின்"
         },
         {
           "form": "தொடர்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொடர்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தொடர்பு கொள்ளுதல்",
+          "gloss": "நட்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நட்பாராய்தல்",
+      "category": "பண்பாடு",
+      "description": "உதவாதவர்களின் நட்பைக் கைவிட்டு, உண்மையான உதவி செய்யும் நல்லோரின் நட்பைத் தேடிப் பெற வேண்டும் என்ற உயர்ந்த நட்பியல் நெறியைக் கூறுகிறது.",
+      "sourceVerse": "naladiyar_218",
+      "references": []
+    },
+    {
+      "title": "உவமைகள்",
+      "category": "சொல்",
+      "description": "பயனற்ற நட்பிற்கு நாயின் கால் சிறுவிரலும் ஈயின் காலும் உவமைகளாகவும், பயனுள்ள நட்பிற்கு வயல் வாய்க்கால் உவமையாகவும் கையாளப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_218",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:08.395208+00:00"
+  },
+  "yazhi_urai": "நாய் கால் விரல் மாதிரி பக்கத்துல இருந்தாலும், ஈ கால் அளவுக்கு கூட உதவி செய்யாதவங்க நட்பு இருந்து என்ன லாபம்? வயலுக்கு தண்ணீர் பாய்ச்சுற வாய்க்கால் மாதிரி உதவி பண்றவங்களோட நட்பை, அவங்க தூரத்துல இருந்தாலும் தேடிப் போய் நாம வச்சுக்கணும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:08.395208+00:00"
+  },
+  "transliteration": "nāyk-kāl ciṟu-viral-pōl nan-kaṇiya rāyiṇum\nīkkāl tuṇaiyum utavātār naṭp-eṉṉām?\ncēyt-tāṉum ceṉṟu koḷal-vēṇḍum, cey-viḷaikkum\nvāyk-kāl aṉaiyār to-darpu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:08.395208+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. நான்கு அடிகளைக் கொண்டது. முதல் எழுத்துக்கள் ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்துக்கள் ஒன்றிவரும் எதுகையும் முறையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:08.395208+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:08.395208+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215230Z-786f43",
+    "generatedAt": "2026-12-07T21:52:37.851080+00:00"
+  }
 }

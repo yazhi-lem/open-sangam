@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தங்கள் மரபில்லார் பின்சென்று தாமவரை\nஎங்கண் வணக்குதும் என்பவர் - புன்கேண்மை\nநற்றளிர்ப் புன்னை மலருங் கடற்சேர்ப்ப\nகற்கிள்ளிக் கையிழந் தற்று.",
-  "urai": null,
+  "urai": "நல்ல தளிர்களையுடைய புன்னை மரங்கள் மலரும் கடற்சேர்ப்பனே! தம்முடைய மரபுக்குப் பொருந்தாத கீழானவர்களின் பின்னே சென்று, தாமே அவர்களை வசப்படுத்திக் கொள்வோம் என்று முயற்சிப்பவர்களின் அற்பமான நட்பு, பாறையைக் கிள்ள முயன்று தன் கையை இழப்பதைப் போன்றதாகும்.",
   "english": "It is a hard thankless task to bend the worthless to our will. Lord of the sea-shore where the laurel with its bright foliage flowers! The poor (pretence of) intimacy enjoyed by those who follow after (wealthy but) utterly uncongenial men, and say 'we will bend them to our will,' is like loosing one's hand while digging into a rock.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தங்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம்",
+          "urichol": "பெயர்ப் பிரதிபெயர்",
+          "etymology": "தமக்கென்ற உரிச்சொல்",
+          "gloss": "தம்முடைய"
         },
         {
           "form": "மரபில்லார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மரபு",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "மரபு + இல்லார்",
+          "gloss": "குடிப்பிறப்பு இல்லாதவர் / தகுதி இல்லாதவர்"
         },
         {
           "form": "பின்சென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்செ செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பின் + சென்று",
+          "gloss": "பின்னே சென்று"
         },
         {
           "form": "தாமவரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "தாம் + அவரை",
+          "gloss": "தாமே அவர்களை"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எங்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எங்கு",
+          "urichol": "இடப்பெயர்",
+          "etymology": "எம் + கண்",
+          "gloss": "நம் வசம் / நம்மிடத்தில்"
         },
         {
           "form": "வணக்குதும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வணக்கு",
+          "urichol": "வினைமுற்று",
+          "etymology": "வணங்கு என்பதன் பிறவினை",
+          "gloss": "வசப்படுத்துவோம்"
         },
         {
           "form": "என்பவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "என்று + அவர்",
+          "gloss": "என்று கூறுபவர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "புன்கேண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புன்மை + கேண்மை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "புன்மை (அற்பம்) + கேண்மை (நட்பு)",
+          "gloss": "அற்பமான நட்பு"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நற்றளிர்ப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல் + தளிர்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "நன்மை + தளிர்",
+          "gloss": "நல்ல தளிரையுடைய"
         },
         {
           "form": "புன்னை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புன்னை",
+          "urichol": "பெயர்ப் பொருள்",
+          "etymology": "தாவரப் பெயர்",
+          "gloss": "புன்னை மரம்"
         },
         {
           "form": "மலருங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மலர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மலர் + உம்",
+          "gloss": "மலருகின்ற"
         },
         {
           "form": "கடற்சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடல் + சேர்ப்பன்",
+          "urichol": "விளி",
+          "etymology": "கடல் + சேர்ப்பு + அ",
+          "gloss": "கடற்கரைத் தலைவனே"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கற்கிள்ளிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல் + கிழி/கிள்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கல் + கிள்ளி",
+          "gloss": "பாறையைக் கிள்ளி"
         },
         {
           "form": "கையிழந்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை + இழ",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கை + இழந்த",
+          "gloss": "கையை இழந்த"
         },
         {
           "form": "தற்று.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அற்று",
+          "urichol": "உவம உருபு",
+          "etymology": "அத்து + அற்று",
+          "gloss": "தனைப் போன்றது"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "புன்னைச் சேர்ப்பன்",
+      "category": "பண்பாடு",
+      "description": "நெய்தல் நிலத் தலைவனைக் குறிக்கும் விளி இது. புன்னை மரங்கள் செழித்து வளர்ந்த கடற்கரைப் பகுதி நெய்தல் திணைக்கு உரியதாகும்.",
+      "sourceVerse": "naladiyar_336",
+      "references": []
+    },
+    {
+      "title": "கற்கிள்ளி கையிழந்தற்று",
+      "category": "சொல்",
+      "description": "இயலாத செயலைச் செய்ய முயன்று தமக்குத் தாமே தீங்கிழைத்துக் கொள்வதைக் குறிக்கும் பழமையான உவமை.",
+      "sourceVerse": "naladiyar_336",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:19.322880+00:00"
+  },
+  "yazhi_urai": "புன்னை மரங்கள் பூக்கும் கடற்கரைத் தலைவனே! தகுதி இல்லாதவர்களின் பின்னே போய் அவர்களை நம்மால் வளைக்க முடியும் என்று நம்புவது, பாறையைக் கிள்ளி தன் கையையே இழப்பதற்குச் சமம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:19.322880+00:00"
+  },
+  "transliteration": "taṅkaḷ marapillar piṉceṉṟu tāmavarai\neṅkaṇ vaṇakkutum eṉpatar - puṉkeṇmai\nnaṟṟḷirp puṉṉai malaruṅ kaṭaṟcērppa\nkaṟkiḷḷik kaiyiḻaṉ ṟaṟṟu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:19.322880+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நாலடி வெண்பா யாப்பில் நான்கு அடிகளாக அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனையும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகையும் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:19.322880+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:19.322880+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:46:19.322880+00:00"
+  }
 }

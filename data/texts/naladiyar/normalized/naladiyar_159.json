@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பன்னாளும் சென்றக்கால் பண்பிலார் தம்முழை\nஎன்னானும் வேண்டுப என்றிகழ்ப - என்னானும்\nவேண்டினும் நன்றுமற் றென்று விமுமியோர்\nகாண்டொறும் செய்வர் சிறப்பு.",
-  "urai": null,
+  "urai": "பண்பில்லாதவர்களிடம் பல நாட்கள் சென்றாலும், அவர்கள் நம்மிடம் எதையாவது கேட்கத்தான் வந்துள்ளனர் என்று எண்ணி இகழ்ந்து பேசுவர். ஆனால், சான்றோர்களோ அவர்கள் தங்களிடம் வந்து எதைக் கேட்டாலும் அது நல்லதே என்று கூறி, தம்மைக் காணும் பொழுதெல்லாம் அவர்களுக்குச் சிறப்புச் செய்வர். மேன்மக்களின் உயர்ந்த குணத்தை இப்பாடல் விளக்குகிறது. இது நாலடியாரில் மேன்மக்கள் எனும் அதிகாரத்தில் வரும் பாடலாகும்.",
   "english": "Seek the good they are always kind. They who are destitute of kindly courtesy, even after the lapse of many days, will contemn (those that visit them), saying, ‘they will ask something of us'. The excellent will treat them with distinction whenever they see them, saying, ‘if they ask something of us, it is well'.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பன்னாளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல் + நாள் + உம்",
+          "urichol": "இடைச்சொல் / பெயர்ச்சொல்",
+          "etymology": "பல நாட்கள் என்னும் பொருள் தரும் சொல்",
+          "gloss": "பல நாட்களிலும்"
         },
         {
           "form": "சென்றக்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செள் / செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சென்ற காலத்து / சென்றால்",
+          "gloss": "சென்ற இடத்து"
         },
         {
           "form": "பண்பிலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பண்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பண்பு இல்லாதவர்",
+          "gloss": "பண்பாடு இல்லாதவர்"
         },
         {
           "form": "தம்முழை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + உழை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "தம்மிடம் என்னும் பொருளில் வரும் இடம்",
+          "gloss": "தம்மிடத்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "என்னானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என் + ஆனும்",
+          "urichol": "அளவைச் சொல்",
+          "etymology": "ஏதேனும் ஒன்று",
+          "gloss": "எதையாவது"
         },
         {
           "form": "வேண்டுப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "வினையெச்சம் / குறிப்பு வினைமுற்று",
+          "etymology": "விரும்புவர் / கேட்பார்",
+          "gloss": "விரும்புவர்"
         },
         {
           "form": "என்றிகழ்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று + இகழ்ப",
+          "urichol": "வினைமுற்று",
+          "etymology": "என்று இகழ்ந்து பேசுவர்",
+          "gloss": "என்று இகழ்வர்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "என்னானும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என் + ஆனும்",
+          "urichol": "அளவைச் சொல்",
+          "etymology": "ஏதேனும் ஒன்று",
+          "gloss": "எதையாவது"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "வேண்டினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கேட்டாலும்",
+          "gloss": "வேண்டிக் கேட்டாலும்"
         },
         {
           "form": "நன்றுமற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று + மற்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நன்றே ஆகும்",
+          "gloss": "நல்லது என்று"
         },
         {
           "form": "றென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கூறி",
+          "gloss": "என்று"
         },
         {
           "form": "விமுமியோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விமுமியது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மேன்மக்கள் / சான்றோர்",
+          "gloss": "சான்றோர்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "காண்டொறும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காண் + தொறும்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "பார்க்கும் தோறும்",
+          "gloss": "காணும் பொழுதெல்லாம்"
         },
         {
           "form": "செய்வர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினைமுற்று",
+          "etymology": "செய்து காட்டுவர்",
+          "gloss": "செய்வார்கள்"
         },
         {
           "form": "சிறப்பு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உயர்வு / மரியாதை",
+          "gloss": "மரியாதை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மேன்மக்களின் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "பண்பில்லாதவர்கள் செய்யும் சிறுமைகளை மறந்து, சான்றோர்கள் யாவரிடமும் அன்பாகவும் சிறப்போடும் நடந்து கொள்வதே மேன்மக்களின் இயல்பாகும்.",
+      "sourceVerse": "naladiyar_159",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:50.351931+00:00"
+  },
+  "yazhi_urai": "பண்பில்லாதவங்ககிட்ட எத்தனை நாள் போனாலும், நம்மகிட்ட ஏதோ கேட்கத்தான் வராங்கன்னு சொல்லி தட்டிகழிப்பாங்க. ஆனா, நல்லவங்க அப்படி இல்லாம, அவங்க எதைக்கேட்டாலும் நல்லதுதான் அப்படின்னு சொல்லி, பார்க்கிறப்போதெல்லாம் உரிய சிறப்புச் செய்வாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:50.351931+00:00"
+  },
+  "transliteration": "pannāḷum seṉṟakkāl paṇpilār tammuḻai\nėṉṉāṉum vēṇṭupa eṉṟikaḻpa - eṉṉāᯗṉum\nvēṇṭiṇum naṉṟumaṟ ṟeṉṟu vimumiyōr\nkāṇṭoṟum seyvar ciṟappu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:50.351931+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்தது. இது நான்கு அடிகளைக் கொண்டது. முதல் அடியிலும் இரண்டாம் அடியிலும் மோனை மற்றும் எதுகை நயங்கள் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:50.351931+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:50.351931+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:50.351931+00:00"
+  }
 }

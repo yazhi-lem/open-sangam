@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தம்மை யிகழ்ந்தமை தாம்பொறுப்ப தன்றிமற்று\nஎம்மை இகழ்ந்த வினைப்பயத்தால் - உம்மை\nஎரிவாய் நிரயத்து வீழ்வர்கொல் என்று\nபரிவதூஉம் சான்றோர் கடன்.",
-  "urai": null,
+  "urai": "தம்மை இகழ்ந்து பேச1பவர்களைச் சான்றோர் பொறுத்துக் கொள்வதோடு அல்லாமல், தங்களை இகழ்ந்த அந்தத் தீய வினைப்பயனால் இவர்கள் மறுபிறப்பில் எரியும் நரகத்தில் வீழ்ந்து துன்புறுவரோ என்று கருதி இரங்குவதும் அவர்களின் கடமையாகும். தீமை செய்தவர்களுக்கும் தீங்கு நினைக்காமல் அவர்கள் மீது கருணை காட்டுவதே பெரியோர்களின் இயல்பாகும். கோபத்தைத் தவிர்க்கும் துறவற நெறியை இப்பாடல் விளக்குகிறது.",
   "english": "Forbearance and pity for evil-doers. To bear with those that speak contemptuous words; yea, more, to say, 'Ah, will these sink in the other world to hell, the place of fire, as fruit of their contemptuous words;' and to grieve, is duty of the perfect man.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "பெயர்ப் כיடைச்சொல் / இரண்டாம் வேற்றுமை உருபு",
+          "etymology": "தான் என்பதன் பன்மை வடிவம்",
+          "gloss": "தங்களை"
         },
         {
           "form": "யிகழ்ந்தமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இகழ்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "இகழ் + தல் + மை",
+          "gloss": "அவமதித்த தன்மையை"
         },
         {
           "form": "தாம்பொறுப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொறு",
+          "urichol": "செயّவென் எச்சம்",
+          "etymology": "தாம் + பொறுப்ப",
+          "gloss": "தாமே பொறுத்துக் கொள்வது"
         },
         {
           "form": "தன்றிமற்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்றி",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அன்றி + மற்று",
+          "gloss": "அல்லாமல் மேலும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "எம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாம்",
+          "urichol": "பெயர்ப் כיடைச்சொல்",
+          "etymology": "யாம் என்பதன் இரண்டாம் வேற்றுமை வடிவம்",
+          "gloss": "எங்களை"
         },
         {
           "form": "இகழ்ந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இகழ்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இகழ் + த",
+          "gloss": "அவமதித்த"
         },
         {
           "form": "வினைப்பயத்தால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வினை",
+          "urichol": "மூன்றாம் வேற்றுமைப் பெயர்",
+          "etymology": "வினை + பயன் + ஆல்",
+          "gloss": "தீவினையின் பயனால்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "உம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உம்மை",
+          "urichol": "இடைச்சொல் / மறுமை",
+          "etymology": "உம்மை (மறுபிறப்பு/மறுமை)",
+          "gloss": "மறுமை உலகத்தில்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "எரிவாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எரி",
+          "urichol": "பெயரடை / பண்புத்தொகை",
+          "etymology": "எரி + வாய்",
+          "gloss": "தீ எரிகின்ற இடமான"
         },
         {
           "form": "நிரயத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நிரயம்",
+          "urichol": "ஏழாம் வேற்றுமைப் பெயர்",
+          "etymology": "நிரயம் + து",
+          "gloss": "நரகத்தில்"
         },
         {
           "form": "வீழ்வர்கொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வீழ்",
+          "urichol": "வினைமுற்று + ஐய வினா",
+          "etymology": "வீழ்வர் + கொல்",
+          "gloss": "வீழ்வார்களோ"
         },
         {
           "form": "என்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "என்று",
+          "gloss": "என்று எண்ணி"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பரிவதூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரி",
+          "urichol": "தொழிற்பெயர் (அளபெடை)",
+          "etymology": "பரிவது + உம்",
+          "gloss": "இரங்குவதும்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பலர்பால் பெயர்",
+          "etymology": "சால் + ஓர்",
+          "gloss": "பெரியோர்களின்"
         },
         {
           "form": "கடன்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கடன் (கடமை)",
+          "gloss": "கடமையாகும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நரகம் (நிரயம்)",
+      "category": "பண்பாடு",
+      "description": "தீவினைகளின் பயனாக ஆன்மாக்கள் சென்று துன்பத்தை அனுபவிக்கும் இடமாக நரகம் (நிரயம்) என்ற கருத்து சங்க மற்றும் அற இலக்கியங்களில் பேசப்படுகிறது.",
+      "sourceVerse": "naladiyar_058",
+      "references": []
+    },
+    {
+      "title": "சான்றோர் கடன்",
+      "category": "பண்பாடு",
+      "description": "தமக்குத் தீங்கு செய்தவர்களுக்கும் கோபப்படாமல் இரக்கம் காட்டுவதே சான்றோர்களின் மிக உயர்ந்த கடமை என்று அற இலக்கியங்கள் வலியுறுத்துகின்றன.",
+      "sourceVerse": "naladiyar_058",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:41.276286+00:00"
+  },
+  "yazhi_urai": "நம்மைக் கேலி பண்ணிப் பேசறவங்களுக்காக நாம கோபப்படாமப் பொறுத்துக்கணும். அதுமட்டுமில்லாம, 'அய்யோ இவங்க நம்மைக் கேலி செஞ்ச பாவத்தால நரகத்துல போய் கஷ்டப்படுவாங்களே'னு நினைச்சு அவங்களுக்காக மனسுருங்கி வருத்தப்படறதும் நல்லவங்கட கடமையாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:41.276286+00:00"
+  },
+  "transliteration": "tammai yikaḻntamai tāmporuppa taṉṟimaṟṟu\nemmai ikaḻnta viṉaippayattāl - ummai\nerivāy nirayattu vīḻvarkol eṉṟu\nparivatūum sāṉṟōr kaṭaṉ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:41.276286+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் எழுத்துகள் ஒன்றி வருவது மோனை (தம்மை - எம்மை) மற்றும் இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை (தம்மை - எம்மைக் மற்றும் எரிவாய் - பரிவதூஉம்) ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:41.276286+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:41.276286+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:41.276286+00:00"
+  }
 }

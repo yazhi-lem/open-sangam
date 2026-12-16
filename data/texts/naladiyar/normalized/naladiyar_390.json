@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அரும்பவிழ் தாரினான் எம்அருளும் என்று\nபெரும்பொய் உரையாதி, பாண - கரும்பின்\nகடைக்கண் அனையம்நாம் ஊரற் கதனால்\nஇடைக்கண் அனையார்க் குரை.",
-  "urai": null,
+  "urai": "அரும்புகள் அவிழும் மாலையை அணிந்த தலைவன் நம்மை விரும்புவான் என்று பாணனே பெரிய பொய்யைக் கூறாதே. கரும்பின் அடி மற்றும் நுனிப் பகுதியை ஒத்தவர்கள் நாம் அல்லோம்; அவனுக்கு நாம் கரும்பின் கடைக்கண் போன்றவர்கள் ஆவோம். ஆதலால், அத்தகைய பொய்யான சொற்களை கரும்பின் இடைப்பகுதியைப் போன்ற இனிமையான பெண்களிடம் போய்ச் சொல்வாயாக.",
   "english": "The pining wife 'Minstrel , utter not a gross falsehood, saying that he who wears a garland of opening buds will favour us!’ ‘To the lord of the town we are as the (tasteless) tip of the sugar-cane ; therefore, tell (such a tale) to them who are like its middle (sweet, juicy) joints.' பொருட்பால் முற்றும் /  End of Part II பகுதி 3 . காமத்துப்பால் /  PART III. ON LOVE (OR PLEASURE)",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அரும்பவிழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரும்பு + அவிழ்",
+          "urichol": "வினைத்தொகை",
+          "etymology": "அரும்பு மலர்தல்",
+          "gloss": "மலர்-அவிழும்"
         },
         {
           "form": "தாரினான்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தார்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மாலை அணிந்தவன்",
+          "gloss": "மாலையணிந்தவன்"
         },
         {
           "form": "எம்அருளும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எம் + அருள்",
+          "urichol": "வினைமுற்று",
+          "etymology": "எம்மையும் கருதுவான்",
+          "gloss": "நம்மை விரும்புவான்"
         },
         {
           "form": "என்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கூறும் சொல்",
+          "gloss": "என்று சொல்லி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பெரும்பொய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரிய + பொய்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "மிகப்பெரிய பொய்",
+          "gloss": "பெரிய பொய்"
         },
         {
           "form": "உரையாதி,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரை",
+          "urichol": "எதிர்மறை ஏவல் வினை",
+          "etymology": "சொல்லாதே",
+          "gloss": "சொல்லாதே"
         },
         {
           "form": "பாண",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாணன்",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "பாணர் குலத்தவன்",
+          "gloss": "பாணனே"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "கரும்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரும்பு",
+          "urichol": "ஆறாம் வேற்றுமை உருபு",
+          "etymology": "கரும்புச் செடி",
+          "gloss": "கரும்பின்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "கடைக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நுனிப்பகுதி",
+          "gloss": "நுனிப்பகுதி"
         },
         {
           "form": "அனையம்நாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனை",
+          "urichol": "வினைமுற்று",
+          "etymology": "ஒத்திருக்கின்றோம்",
+          "gloss": "நாம் ஒத்திருக்கிறோம்"
         },
         {
           "form": "ஊரற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊரன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊருக்குத் தலைவன்",
+          "gloss": "ஊர்த்தலைவனின்"
         },
         {
           "form": "கதனால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கதம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அதனால்",
+          "gloss": "காரணத்தால்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "இடைக்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நடுப்பகுதி",
+          "gloss": "நடுப்பகுதி"
         },
         {
           "form": "அனையார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அனை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஒத்தவர்களுக்கு",
+          "gloss": "ஒத்தவர்களுக்கு"
         },
         {
           "form": "குரை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "ஏவல் வினைமுற்று",
+          "etymology": "சொல்வாயாக",
+          "gloss": "சொல்வாயாக"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கரும்பு உவமை",
+      "category": "பண்பாடு",
+      "description": "கரும்பின் இடைப்பகுதி இனிமையானது; நுனி மற்றும் அடிப் பகுதி சவைக்கத் தகாதது அல்லது சுவையற்றது. இதனைத் தலைவியின் நிலையோடு ஒப்பிட்டுப் பேசியுள்ளனர்.",
+      "sourceVerse": "naladiyar_390",
+      "references": []
+    },
+    {
+      "title": "பாணன் பங்கு",
+      "category": "பண்பாடு",
+      "description": "தலைவனின் தூதுவராகப் பாணர் செயல்பட்டனர்; தலைவியைத் தேற்றுவதற்காக அவர் கூறும் பொய்களைத் தலைவி மறுத்துரைக்கிறாள்.",
+      "sourceVerse": "naladiyar_390",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:15.112098+00:00"
+  },
+  "yazhi_urai": "பாணனே, அவன் நம்மை விரும்புவான் என்று பொய் சொல்லாதே. கரும்பின் சவைக்காத நுனி போலானவர்கள் நாம்; அதனால் கரும்பின் இனிமையான நடுப்பகுதி போன்றவர்களிடம் சென்று இந்தப் பொய்யைக் கூறு.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:15.112098+00:00"
+  },
+  "transliteration": "arumbavil thārinān emaruḷum enṟu\nperumpoy uraiyādi, pāṇa - karumbin\nkaṭaikkaṇ anaiyamnām ūrar kataṉāl\niṭaikkaṇ anaiyārk kurai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:15.112098+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட நாலடியார் வெண்பா யாப்பில் அமைந்துள்ளது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:15.112098+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:15.112098+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:15.112098+00:00"
+  }
 }

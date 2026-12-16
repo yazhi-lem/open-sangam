@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "எம்மை யறிந்திலிர் எம்போல்வார் இல்லென்று\nதம்மைத்தாம் கொள்வது கோளன்று - தம்மை\nஅரியரா நோக்கி அறனறியும் சான்றோர்\nபெரியராக் கொள்வது கோள்.",
-  "urai": null,
+  "urai": "எம்மைப் போன்றவர்கள் யாருமில்லை என்று எங்களைப்பற்றி நீங்களும் அறியவில்லை என்று தங்களைப் பற்றித் தாமே பெருமையாகப் பேசிக்கொள்வது உண்மையான மதிப்பு ஆகாது. அறத்தின் இயல்பை அறிந்த சான்றோர், பிறரை அரியவராக மதித்துப் போற்றி, அவர்களைப் பெரியவர்களாக ஏற்றுக்கொள்வதே உண்மையான மதிப்பாகும். தற்பெருமை பேசுவது பயனற்றது என்பதையும், சான்றோரின் அங்கீகாரமே மதிப்புக்குரியது என்பதையும் இப்பாடல் விளக்குகிறது.",
   "english": "Self-praise is no commendation. ‘You know not all our worth, for equals have we none:’ when self thus estimates itself, this is not ‘esteem’ ! When perfect men, proficients in virtue, regard any as dear, and esteem them as great, this is ‘esteem’ !",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "எம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யாம்",
+          "urichol": "பெயரிடைச்சொல் (இரண்டாம் வேற்றுமை உருபு ஏற்றது)",
+          "etymology": "யாம் என்பதன் இரண்டாம் வேற்றுமை வடிவம்",
+          "gloss": "எங்களை"
         },
         {
           "form": "யறிந்திலிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "இடைநிலை எதிர்மறை வினைமுற்று",
+          "etymology": "அறி + த் + இளிர்",
+          "gloss": "அறியவில்லை"
         },
         {
           "form": "எம்போல்வார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எம்போல்வார்",
+          "urichol": "பெயரெச்சம் / குறிப்பு வினைமுற்று",
+          "etymology": "எம் + போல் + வார்",
+          "gloss": "எங்களைப் போன்றவர்கள்"
         },
         {
           "form": "இல்லென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "இல் + என்று",
+          "gloss": "இல்லை என்று"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தம்மைத்தாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "்தன்னிலை / படர்க்கை tan-reflexive pronoun",
+          "etymology": "தம்மை + தாம்",
+          "gloss": "தங்களைத்தானே"
         },
         {
           "form": "கொள்வது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொள் + வது",
+          "gloss": "மதித்துக் கொள்வது"
         },
         {
           "form": "கோளன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோள்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "கோள் + அன்று",
+          "gloss": "மதிப்பு அன்று"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தம்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாம்",
+          "urichol": "பெயரிடைச்சொல்",
+          "etymology": "தம்மை",
+          "gloss": "தம்மை"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "அரியரா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அரிது",
+          "urichol": "பெயரெச்சம் / குறிப்பு",
+          "etymology": "அரியர் + ஆ (செய்து என் எச்சம்)",
+          "gloss": "அரியவராக"
         },
         {
           "form": "நோக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நோக்கு + இ",
+          "gloss": "பார்த்து"
         },
         {
           "form": "அறனறியும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறன் + அறி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அறன் + அறியும்",
+          "gloss": "அறத்தை அறியும்"
         },
         {
           "form": "சான்றோர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சான்றோர்",
+          "urichol": "பலர்பால் வினைமுற்றுப் பெயர்",
+          "etymology": "சால் + ஓர்",
+          "gloss": "பெரியோர்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பெரியராக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெரியர்",
+          "urichol": "பெயரெச்சம் / குறிப்பு",
+          "etymology": "பெரியர் + ஆக் (ஆகி)",
+          "gloss": "பெரியவராக"
         },
         {
           "form": "கொள்வது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொள் + வது",
+          "gloss": "ஏற்பது"
         },
         {
           "form": "கோள்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கோள் (கொள்ளப்படுவது)",
+          "gloss": "மதிப்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தற்பெருமை இன்மை",
+      "category": "பண்பாடு",
+      "description": "தங்களைப் பற்றித் தாமே புகழ்ந்து பேசுவது சான்றோர்களால் மதிக்கப்படாது என்ற பண்டைத் தமிழரின் நற்பண்பாட்டுக் கோட்பாட்டை இப்பாடல் விளக்குகிறது.",
+      "sourceVerse": "naladiyar_165",
+      "references": []
+    },
+    {
+      "title": "சான்றோர் மதிப்பீடு",
+      "category": "பண்பாடு",
+      "description": "அறன் அறிந்த சான்றோர்கள் ஒருவரைப் பெரியவராக ஏற்றுக்கொள்வதே உண்மையான மதிப்பு என்று சங்க மற்றும் நீதி இலக்கியங்கள் கூறுகின்றன.",
+      "sourceVerse": "naladiyar_165",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.170003+00:00"
+  },
+  "yazhi_urai": "எங்களை மாதிரி ஆட்கள் யாருமே இல்லைன்னு தங்களைப் பத்தித் தாங்களே பெருமையா பேசிக்கிறது எந்தவிதத்துலயும் மதிப்பு தராது. அறம் என்னன்னு நல்லா தெரிஞ்ச சான்றோர், ஒருத்தரை உயர்ந்தவரா மதிச்சு ஏத்துக்கறதுதான் உண்மையான பெருமை.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.170003+00:00"
+  },
+  "transliteration": "emmaiyiṟintilir empolvar illenṟu\ntammaittam koḷvatu koḷanṟu - tammai\nariyarā nōkki araṇaṟiyum sānṟōr\nperiyarāk koḷvatu koḷ.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.170003+00:00"
+  },
+  "poetics": "இப்பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டுள்ளது. முதல் மற்றும் இரண்டாம் சீர்களில் எதுகை மற்றும் மோனை நயங்கள் வந்துள்ளன. நாலடியார் நூலில் உள்ள அனைத்துப் பாடல்களும் வெண்பா வகையைச் சார்ந்தவை.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.170003+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.170003+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:49.170003+00:00"
+  }
 }

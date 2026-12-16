@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பாலால் கழீஇப் பலநாள் உணக்கினும்\nவாலிதாம் பக்கம் இருந்தைக் கிருந்தன்று\nகோலால் கடாஅய்க் குறினும் புகலொல்லா\nநோலா உடம்பிற் கறிவு.",
-  "urai": null,
+  "urai": "கரிய நிலக்கரியைப் பாலால் கழுவிப் பல நாட்கள் வெயிலில் காய வைத்தாலும், அது தன் இயற்கையான கருமை நீங்கி வெண்மையாக மாறுவதில்லை. அதுபோல, அறிவுறுத்தல்களைத் தடியால் அடித்துக் கற்பித்தாலும், ஒழுக்கமில்லாத உடலைக் கொண்ட அறியாமை உடையவர்க்குள் அறிவு புகுவதில்லை. இயல்பாகவே திருந்தாத தன்மையுடையவரிடம் நற்கல்வியும் அறிவும் சேராது என்பதை இப்பாடல் விளக்குகிறது. தீய தன்மைகளைக் கொண்டோரை எவ்வளவே முயன்றாலும் திருத்த இயலாது.",
   "english": "Learning requires discipline. Though you wash it with milk for many days and dry it, charcoal on no hypothesis becomes white ! So into the undisciplined body wisdom enters not, though you teach it, driving it in with a stick.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பாலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால்",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "பால் என்னும் சொல்லிலிருந்து உருவானது",
+          "gloss": "பாலினால்"
         },
         {
           "form": "கழீஇப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கழுவு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கழுவுதல் என்பதன் செய்யுள் வடிவம்",
+          "gloss": "கழுவி"
         },
         {
           "form": "பலநாள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலநாள்",
+          "urichol": "இடைச்சொல் / பெயரடை",
+          "etymology": "பல + நாள்",
+          "gloss": "பல நாட்கள்"
         },
         {
           "form": "உணக்கினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணக்கு",
+          "urichol": "இறந்தகால வினையெச்சம் / உம்மை",
+          "etymology": "உணக்குதல் என்பதன் வடிவம்",
+          "gloss": "காய வைத்தாலும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "வாலிதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாலிது",
+          "urichol": "குறிப்புப் பெயரெச்சம் / அசை",
+          "etymology": "தூய்மை / வெண்மைப் பொருள் தருவது",
+          "gloss": "வெண்மையாகுதல்"
         },
         {
           "form": "பக்கம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பக்கம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இடம் / பகுதி",
+          "gloss": "பக்கம் / இடம்"
         },
         {
           "form": "இருந்தைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இருந்தை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கரி குறிக்கும் சொல்",
+          "gloss": "நிலக்கரியின்"
         },
         {
           "form": "கிருந்தன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இரு",
+          "urichol": "வினையெச்சம் / குறிப்பு வினைமுற்று",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஆனது அன்று"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "கோலால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோல்",
+          "urichol": "பெயர்ச்சொல் (மூன்றாம் வேற்றுமை)",
+          "etymology": "தடி அல்லது பிரம்பு",
+          "gloss": "வடக்கால / தடியால்"
         },
         {
           "form": "கடாஅய்க்",
-          "root": null,
+          "root": "கடாவு",
           "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "etymology": "கடாவுதல் (செலுத்துதல், தூண்டுதல்) என்ற சொல்லின் எச்ச வடிவம்",
+          "gloss": "துரத்திச் செலுத்தி"
         },
         {
           "form": "குறினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கூறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சொல்லுதல் என்பதன் வடிவம்",
+          "gloss": "சொன்னாலும் / கற்பித்தாலும்"
         },
         {
           "form": "புகலொல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "புகுதல் + ஒல்லா",
+          "gloss": "நுழைவது இயலாது"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "நோலா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நோல்",
+          "urichol": "எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "தவம் / ஒழுக்கம் செய்யாத",
+          "gloss": "ஒழுக்கமில்லாத"
         },
         {
           "form": "உடம்பிற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உடம்பு",
+          "gloss": "உடலை உடையவனிடம்"
         },
         {
           "form": "கறிவு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறிவு என்பதன் போலி வடிவம்",
+          "gloss": "அறிவு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நிலக்கரி உவமை",
+      "category": "பண்பாடு",
+      "description": "கரியைப் பாலால் கழுவினாலும் வெண்மையாகாது என்பது இயற்கையை மாற்ற இயலாது என்ற உலகியற் உண்மையை விளக்கும் பழமையான உவமையாகும்.",
+      "sourceVerse": "naladiyar_258",
+      "references": []
+    },
+    {
+      "title": "நோலா உடம்பு",
+      "category": "சொல்",
+      "description": "நோல் தல் என்றால் தவம் அல்லது ஒழுக்கம் பேணுதல் என்று பொருள். நோலா உடம்பு என்பது ஒழுக்கம் மற்றும் கட்டுப்பாடில்லாத உடலைக் குறிக்கும்.",
+      "sourceVerse": "naladiyar_258",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.090711+00:00"
+  },
+  "yazhi_urai": "கரியைக் கொண்டு போய் பாலால கழுவி காய வச்சாலும் அது என்னைக்கு வெளப்பாகாது. அதுபோல, ஒழுங்கில்லாத உடம்புகாரங்களுக்கு எவ்வளவோ சொல்லிக் கொடுத்தாலும் அவங்களுக்கு புத்தி ஏறவே ஏறாது. இயற்கையான குணத்தை மாத்துறது ரொம்பக் கஷ்டம்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.090711+00:00"
+  },
+  "transliteration": "pālāl kaḻīp pala nāḷ uṇakkinum\nvālitām pakkam iruntaik kiruntanṟu\nkōlāl kaṭāayk kuṟiṇum pukalollā\nnōlā uṭampir kaṟivu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.090711+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்ததால் வெண்பா யாப்பில் அமைந்துள்ளது. இது நான்கு அடிகளைக் கொண்ட வெண்பா ஆகும். பாடலில் சீர்களுக்கு இடையேயான மோனை மற்றும் எதுகை நயங்கள் சிறப்பாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.090711+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.090711+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:14.268557+00:00"
+  }
 }

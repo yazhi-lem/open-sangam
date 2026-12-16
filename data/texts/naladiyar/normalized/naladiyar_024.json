@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "சென்றே எறிப ஒருகால் சிறுவரை\nநின்றே எறிப பறையினை - நன்றேகாண்\nமுக்காலைக் கொட்டினுள் மூடித்தீக் கொண்டுஎழுவர்\nசெத்தாரைச் சாவார் சுமந்து.",
-  "urai": null,
+  "urai": "இறந்தவரின் உடலைச் சுடுகாட்டிற்கு எடுத்துச் செல்லும்போது பறை முழக்கப்படும் சடங்கு மூன்று முறை நிகழும். முதல் முறை நடந்துகொண்டே முழக்குவர், இரண்டாம் முறை நின்றுகொண்டு முழக்குவர், மூன்றாவது முறை கொட்டியவுடன் உடலை மூடித் தீ மூட்டுவர். இறுதியில், தாமும் ஒருநாள் இறக்கப் போகும் மனிதர்களே இறந்தவரின் உடலைச் சுமந்து செல்வர்.",
   "english": "The funeral. They march and then strike once! A little while they wait, then strike the drum a second time. Behold, how fine! The third stroke sounds. They veil it, take the fire, and go forth :—the dying bear the deed!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "சென்றே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சென் + ஏ (அசைநிலை)",
+          "gloss": "நடந்து கொண்டே"
         },
         {
           "form": "எறிப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எறி",
+          "urichol": "பலர்ஹி வினைமுற்று",
+          "etymology": "எறிதல் (இங்கு முழக்குதலைக் குறிக்கும்)",
+          "gloss": "முழக்குவார்கள்"
         },
         {
           "form": "ஒருகால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒரு கால்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஒரு + கால் (முறை)",
+          "gloss": "ஒருமுறை"
         },
         {
           "form": "சிறுவரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுவரை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "சிறுமை + வரை",
+          "gloss": "சிறிது நேரம் கழித்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "நின்றே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நின்று + ஏ",
+          "gloss": "நின்று கொண்டே"
         },
         {
           "form": "எறிப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எறி",
+          "urichol": "பலர்ஹி வினைமுற்று",
+          "etymology": "எறிதல்",
+          "gloss": "முழக்குவார்கள்"
         },
         {
           "form": "பறையினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பறை",
+          "urichol": "பெயரெச்சம் / ஐ உருபு",
+          "etymology": "பறை + ஐ",
+          "gloss": "பறை வாத்தியத்தை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "நன்றேகாண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நன்று",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "நன்று + ஏ + காண்",
+          "gloss": "இது நல்லதோர் வியப்பு காண்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "முக்காலைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முக்கால்",
+          "urichol": "பெயரடை",
+          "etymology": "மூன்று + கால் (முறை)",
+          "gloss": "மூன்றாம் முறை"
         },
         {
           "form": "கொட்டினுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொட்டு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "கொட்டுதல் + உள்",
+          "gloss": "கொட்டிய உடனே"
         },
         {
           "form": "மூடித்தீக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மூடி + தீ + கொண்டு",
+          "gloss": "உடலை மூடித் தீயைக் கொண்டு"
         },
         {
           "form": "கொண்டுஎழுவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழு",
+          "urichol": "பலர்ஹி வினைமுற்று",
+          "etymology": "கொண்டு + எழுவர்",
+          "gloss": "சுமந்து செல்வார்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "செத்தாரைச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செத்து",
+          "urichol": "பெயர்ச்சொல் / ஐ உருபு",
+          "etymology": "செத்தவர் + ஐ",
+          "gloss": "இறந்தவர்களின் உடலை"
         },
         {
           "form": "சாவார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சாவையுடையவர்கள்",
+          "gloss": "இறக்கப் போகும் மனிதர்கள்"
         },
         {
           "form": "சுமந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சும",
+          "urichol": "வினையெச்சம்",
+          "etymology": "சுமத்தல்",
+          "gloss": "சுமந்து செல்வர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "இறுதிக்கடன் சடங்கு",
+      "category": "பண்பாடு",
+      "description": "இறந்தவர்களைச் சுடுகாட்டிற்கு எடுத்துச் செல்லும் போது பறை முழக்கும் வழக்கம் தொன்மைக் காலம் தொட்டுத் தமிழகத்தில் இருந்து வருகிறது. இதனை முக்காலை முழக்கம் என்று பிற்கால இலக்கியங்கள் குறிக்கின்றன.",
+      "sourceVerse": "naladiyar_024",
+      "references": []
+    },
+    {
+      "title": "யாக்கை நிலையாமை",
+      "category": "பண்பாடு",
+      "description": "மனித உடல் நிலையற்றது; தாமும் ஒருநாள் இறக்கப் போகிறோம் என்பதை அறியாமல் வாழும் மனிதர்களின் இயல்பை இப்பாடல் சுட்டுகிறது.",
+      "sourceVerse": "naladiyar_024",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.808963+00:00"
+  },
+  "yazhi_urai": "செத்தவங்க உடம்பைச் சுடுகாட்டுக்குத் தூக்கிட்டுப் போகும்போது மூணு தரம் பறை அடிப்போம். முதல்ல நடக்கும்போதும், ரெண்டாவது நிக்கும்போதும், மூணாவது கொட்டுனவுடனே தீய மூட்டிடுவாங்க. இந்த உலகத்துல சீக்கிரம் சாகப்போற மனிதர்கள் தான் செத்தவங்களோட உடம்பைச் சுமந்து போறாங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.808963+00:00"
+  },
+  "transliteration": "சென்றே எறிப ஒருகால் சிறுவரை\nநின்றே எறிப பறையினை - நன்றேகாண்\nமுக்காலைக் கொட்டினுள் மூடித்தீக் கொண்டுஎழுவர்\nசெத்தாரைச் சாவார் சுமந்து.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.808963+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் (நேரிசை வெண்பா) அமைந்துள்ளது. முதல் சொல்லான 'சென்றே' என்பதற்கும் இரண்டாம் அடியில் உள்ள 'நின்றே' என்பதற்கும் எதுகைச் சுவை பொருந்தியுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.808963+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.808963+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:36:38.808963+00:00"
+  }
 }

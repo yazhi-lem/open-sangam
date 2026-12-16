@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஆவே றுருவின வாயினும் ஆபயந்த\nபால்வே றுருவின அல்லவாம் - பால்போல்\nஒருதன்மைத் தாகும் அறநெறி ஆபோல்\nஉருவு பலகொளல் ஈங்கு.",
-  "urai": null,
+  "urai": "பசுக்கள் பல வண்ணங்களைக் கொண்டவையாக இருந்தாலும், அவைகள் தரும் பால் வெண்மை நிறமுடையதாக வேறுபடாமல் ஒன்றாகவே இருக்கும். அதைப் போலவே, அறநெறிகளைக் கூறும் சமயங்களும் பிரிவுகளும் பல வடிவங்களைக் கொண்டவையாக இங்கு காணப்பட்டாலும், அவற்றின் மூலமாக விளங்கும் அறநெறி மட்டும் பால் போல ஒரே தன்மையைக் கொண்டதாகும். பல்வேறு வடிவங்களைக் கொண்ட பசுக்களைப் போலச் சமயங்கள் பல்கிடினும், அவற்றின் தத்துவமான அறம் என்பது ஒன்றாகும்.",
   "english": "Cows of many colours, milk always white. Virtue one-many sects. Though cows in form are diverse, the milk they yield is not diverse. The way of virtue, like that milk, is one in nature, though the schools that teach it here are like those cows, of many forms.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஆவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஆ (பசு)",
+          "gloss": "பசுக்கள்"
         },
         {
           "form": "றுருவின",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரு",
+          "urichol": "பெயரெச்சம் / குறிப்புப் பெயரெச்சம்",
+          "etymology": "உரு + இனம்",
+          "gloss": "வடிவங்களைக் கொண்ட"
         },
         {
           "form": "வாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆவது + உம்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "ஆபயந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஆ + பயந்த",
+          "gloss": "பசுக்கள் தந்த"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பால்வே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பால் + வேறு",
+          "gloss": "பால் வேறு"
         },
         {
           "form": "றுருவின",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உரு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உரு + இனம்",
+          "gloss": "வடிவங்களைக் கொண்ட"
         },
         {
           "form": "அல்லவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அல்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "அல்ல + ஆம்",
+          "gloss": "அல்லவாம்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பால்போல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பால்",
+          "urichol": "உவம உருபு",
+          "etymology": "பால் + போல்",
+          "gloss": "பாலைப் போல"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஒருதன்மைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருதன்மை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒரு + தன்மை",
+          "gloss": "ஒரே தன்மையைக்"
         },
         {
           "form": "தாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு",
+          "urichol": "வினைமுற்று",
+          "etymology": "து + ஆம்",
+          "gloss": "உடையதாகும்"
         },
         {
           "form": "அறநெறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறநெறி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அறம் + நெறி",
+          "gloss": "அறத்தின் வழி"
         },
         {
           "form": "ஆபோல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆ",
+          "urichol": "உவம உருபு",
+          "etymology": "ஆ + போல்",
+          "gloss": "பசுவைப் போல"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "உருவு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உருவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உருவு",
+          "gloss": "வடிவங்களை"
         },
         {
           "form": "பலகொளல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல + கொள்",
+          "urichol": "வினையாலணையும் பெயர் / தொழிற்பெயர்",
+          "etymology": "பல + கொளல் (கொள்ளுதல்)",
+          "gloss": "பல வடிவங்களை ஏற்றுக்கொள்ளுதல்"
         },
         {
           "form": "ஈங்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈங்கு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஈங்கு",
+          "gloss": "இவ்வுலகில்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நிறம் வேறுபட்டாலும் பால் ஒன்று",
+      "category": "பண்பாடு",
+      "description": "பல்வேறு நிறமுள்ள பசுக்கள் ஒரே வெள்ளை நிறப் பாலைத் தருவது போல, பலவேறு சமய நெறிகள் இருந்தாலும் அறம் என்பது அனைத்துச் சமயங்களுக்கும் பொதுவானது என்ற உவமை மூலம் ஒற்றுமை பேசப்படுகிறது.",
+      "sourceVerse": "naladiyar_118",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:19.559922+00:00"
+  },
+  "yazhi_urai": "பசுக்களின் நிறம் வெவ்வேறாக இருந்தாலும் அவை தரும் பால் ஒரே மாதிரி வெள்ளையாகத்தான் இருக்கும். அதேபோல, உலகத்தில் அறநெறிகள் சொல்லும் வழிகள் பலவாக இருந்தாலும், அவற்றின் உண்மையான அறம் மட்டும் பால் போல ஒன்றாகவே இருக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:19.559922+00:00"
+  },
+  "transliteration": "āvē ṟuruviṉa vāyiṉum āpayantha\npālvē ṟuruviṉa allavām - pālpōl\norutaṉmait thākum aṟaneṟi āpōl\nuruvu palakoḷal īṅku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:19.559922+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். பாடலில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:19.559922+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:19.559922+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T215424Z-fba3c4",
+    "generatedAt": "2026-12-07T21:54:25.928477+00:00"
+  }
 }

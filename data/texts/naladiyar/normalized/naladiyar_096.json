@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நடுவூருள் வேதிகை சுற்றுக்கோட் புக்க\nபடுபனை யன்னர் பலர்நச்ச வாழ்வார்\nகுடிகொழுத்தக் கண்ணுங்கொடுத்துண்ணா மாக்கள்\nஇடுகாட்டுள் ஏற்றைப் பனை.",
-  "urai": null,
+  "urai": "ஊரின் நடுவே உள்ள மேடையில் நட்ட பல பயனைக் தரும் பனையைப் போன்றவர்கள், பலரும் விரும்பும்படி செல்வம் பெற்று வாழ்வாங்கு வாழ்வோர் ஆவர். தங்கள் குடும்பம் செழித்த காலத்திலும் பிறருக்குக் கொடுக்காமல் தாமே உண்ணும் மனிதர்கள், சுடுகாட்டில் உள்ள பயனில்லாத ஆண் பனையைப் போன்றவராவர். இது செல்வத்தைப் பிறருக்குக் கொடுத்து உதவும் ஈகைப் பண்பின் சிறப்பைக் கூறுகிறது. செல்வம் உள்ளபோது கொடுத்துதவாதவர் சுடுகாட்டுப் பனை போன்ற பயனற்றவர்.",
   "english": "The fertile and sterile palms. Those who live desired of many are as a fertile palm entered in the altar's enclosure in midmost of the town. Those who, even when their house grows great, give not before they eat, are like the sterile palm in the burning ground.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நடுவூருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நடு ஊர்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "நடு + ஊர் + உள்",
+          "gloss": "நடுவான ஊருக்குள்"
         },
         {
           "form": "வேதிகை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேதிகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வடமொழி திரிபு",
+          "gloss": "திண்ணை அல்லது மேடை"
         },
         {
           "form": "சுற்றுக்கோட்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுற்றுக்கோள்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சுற்று + கோள்",
+          "gloss": "சுற்றி வளைக்கப்பட்டுள்ள இடம்"
         },
         {
           "form": "புக்க",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புகு + அ",
+          "gloss": "சென்ற, நுழைந்த"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "படுபனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "படு பனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "படு (பயன் தரும்) + பனை",
+          "gloss": "பயன் தரும் பனை மரம்"
         },
         {
           "form": "யன்னர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்ன",
+          "urichol": "உவம உருபு",
+          "etymology": "அன்னர் என்பதன் திரிபு",
+          "gloss": "போன்றவர்"
         },
         {
           "form": "பலர்நச்ச",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பலர் நச்சு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பலர் + நச்ச",
+          "gloss": "பலரும் விரும்பும்படி"
         },
         {
           "form": "வாழ்வார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வாழ்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "வாழ் + வார்",
+          "gloss": "வாழ்வாங்கு வாழ்வோர்"
         }
       ]
     },
@@ -91,24 +91,24 @@
       "words": [
         {
           "form": "குடிகொழுத்தக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடி கொழுத்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "குடி (குடும்பம்) + கொழுத்த",
+          "gloss": "குடும்பம் செழித்த"
         },
         {
           "form": "கண்ணுங்கொடுத்துண்ணா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + கொடு + உண்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண் + உம் + கொடுத்து + உண்ணாத",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "மாக்கள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மா + க்கள்",
+          "gloss": "மக்களல்லாத விலங்கு போன்ற மனிதர்"
         }
       ]
     },
@@ -118,30 +118,83 @@
       "words": [
         {
           "form": "இடுகாட்டுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடுகாடு",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "இடுகாடு + உள்",
+          "gloss": "சுடுகாட்டுக்குள்"
         },
         {
           "form": "ஏற்றைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஏற்று",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "ஏற்றுப் பனை",
+          "gloss": "ஆண் பனை"
         },
         {
           "form": "பனை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பனை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பனை மரம்",
+          "gloss": "பனை மரம்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈகைச் சிறப்பு",
+      "category": "பண்பாடு",
+      "description": "செல்வத்தை வைத்துக் கொண்டு பிறருக்குக் கொடுக்காமல் தானும் உண்ணாது வாழும் நிலை இகழப்பட்டுள்ளது; ஊருக்கு நடுவில் உள்ள பயன்படும் பனை மரமும், சுடுகாட்டில் உள்ள பயனற்ற பனை மரமும் உவமைகளாகக் கையாளப்பட்டுள்ளன.",
+      "sourceVerse": "naladiyar_096",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:47.734949+00:00"
+  },
+  "yazhi_urai": "ஊருக்கு நடுவுல இருக்கிற நல்ல பனை மரம் மாதிரி, எல்லாரும் விரும்பும்படி வாழ்கிறவங்க நல்லவங்க. ஆனா, வசதி வந்தும் மத்தவங்களுக்குக் கொடுக்காம தின்னுக்கிறவங்க, சுடுகாட்டுல இருக்கிற பயனில்லாத ஆண் பனை மாதிரி வீணானவங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:47.734949+00:00"
+  },
+  "transliteration": "naḍuvūruḷ vēdikai suṟṟukōṭ pukka\npaḍupanai yannar palarnačča vāṻvār\nkuḍikoḻuttak kaṇṇuṅkoḍuṯuṇṇā mākkal\niḍukāṭṭuḷ ēṟṟaip panai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:47.734949+00:00"
+  },
+  "poetics": "இது வெண்பா யாப்பில் அமைந்த நான்கு அடிகளைக் கொண்ட பாடலாகும். முதல் எழுத்துகள் ஒன்றி வருவது மோனை (எ.கா: நடுவூருள் - குடிகொழுத்தக்), இரண்டாம் எழுத்துகள் ஒன்றி வருவது எதுகை (எ.கா: நடுவூருள் - குடிகொழுத்தக் அல்லது படுபனை - இடுகாட்டுள்) ஆகும்.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:47.734949+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:47.734949+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:47.734949+00:00"
+  }
 }

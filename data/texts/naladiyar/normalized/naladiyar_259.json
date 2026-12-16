@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பொழிந்தினிது நாறினும் பூமிசைதல் செல்லாது\nஇழிந்தவை காமுறூஉம் ஈப்போல், - இழிந்தவை\nதாங்கலந்த நெஞ்சினார்க் கென்னாகும் தக்கார்வாய்த்\nதேன்கலந்த தேற்றச்சொல் தேர்வு.",
-  "urai": null,
+  "urai": "நறுமணம் பரப்பித் தேன் பொழியும் மலர்களின் மீது அமர்ந்து உண்ணாமல், அசுத்தமானவற்றையே விரும்பிச் செல்லும் ஈயைப் போன்றவர்கள் இழிந்த சிந்தனைகளைக் கொண்ட மனிதர்கள் ஆவர். அத்தகையோரிடம் சான்றோர்களின் வாயிலிருந்து வெளிவரும் தேன் போன்ற தெளிவான அறிவுரைகளைக் கூறினாலும், அதனை அவர்களால் புரிந்து கொள்ள முடியாது. தீய இயல்புடையோர்க்கு நல்லவர்களின் அறிவுரைகள் எந்தப் பயனையும் தராது.",
   "english": "The fly desires not the fragrant honey. The base esteem not sweet and powerful words. To those whose minds are full of foul things, — like the fly which goes not to feed on the flower that pours forth sweetness and breathes perfume, but fixes its eager desire on ordure,—What clear comprehension can there be of the lucid words full of honied sweetness that issue from the mouths of the worthy?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பொழிந்தினிது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பொழி + இனிது",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பொழிதல் + இனிது",
+          "gloss": "நன்றாகப் பொழிந்து இனிமையாக"
         },
         {
           "form": "நாறினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாறு",
+          "urichol": "இடைச்சொல்",
+          "etymology": "நாறுதல் என்பதன் எச்சம்",
+          "gloss": "மணம் வீசினாலும்"
         },
         {
           "form": "பூமிசைதல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
+          "root": "பூ + மிசை + தல்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "பூவின் மேல் இருத்தல்",
           "gloss": null
         },
         {
           "form": "செல்லாது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செல்",
+          "urichol": "எதிர்மறை வினையெச்சம்",
+          "etymology": "செல்லாதது",
+          "gloss": "போகாமல்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "இழிந்தவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழி",
+          "urichol": "பெயரெச்சம் / பெயர்த் தன்மை",
+          "etymology": "இழிந்த + அய்",
+          "gloss": "தாழ்வான அசுத்தமான பொருட்கள்"
         },
         {
           "form": "காமுறூஉம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காம்",
+          "urichol": "செய்யுிசை அளபெடை",
+          "etymology": "விரும்புதல்",
+          "gloss": "விரும்புகின்ற"
         },
         {
           "form": "ஈப்போல்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஈ + போல்",
+          "urichol": "உவம உருபு",
+          "etymology": "ஈயைப் போன்றது",
+          "gloss": "ஈயைப் போல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "இழிந்தவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தாழ்வானவை",
+          "gloss": "தாழ்வான குணங்கள்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தாங்கலந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாங்கு + கலந்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பொருந்திய",
+          "gloss": "மனம் முழுவதும் நிறைந்த"
         },
         {
           "form": "நெஞ்சினார்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெஞ்சினை உடையவருக்கு",
+          "gloss": "மனம் உடையவர்களுக்கு"
         },
         {
           "form": "கென்னாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொல் + என்ன + ஆகும்",
+          "urichol": "வினாப்பொருள்",
+          "etymology": "என் + ஆகும்",
+          "gloss": "என்ன பயன் உண்டாகும்?"
         },
         {
           "form": "தக்கார்வாய்த்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தக்கார் + வாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சான்றோருடைய வாய்",
+          "gloss": "சான்றோர்களின் வாயிலிருந்து"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "தேன்கலந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேன் + கலந்து",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தேன் கலந்தத犹如",
+          "gloss": "தேன் போன்ற இன்சுவை கலந்த"
         },
         {
           "form": "தேற்றச்சொல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேற்று + சொல்",
+          "urichol": "கூட்டுப் பெயர்ச்சொல்",
+          "etymology": "தெளிவுபடுத்துகின்ற சொற்கள்",
+          "gloss": "தெளிவான அறிவுரைகள்"
         },
         {
           "form": "தேர்வு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேர்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "ஆராய்ந்து அறிதல்",
+          "gloss": "மதிப்பிடுதல் அல்லது தெளிவு பெறுதல்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "ஈயின் இயல்பு",
+      "category": "பண்பாடு",
+      "description": "மலரில் உள்ள தேனை உண்ணாமல் அழுகிய பொருள்களை நாடும் ஈ, தீயவர்களை உவமைப்படுத்தச் சங்க இலக்கியங்களிலும் பிற்கால நூல்களிலும் பரவலாகப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_259",
+      "references": []
+    },
+    {
+      "title": "தேற்றச்சொல்",
+      "category": "சொல்",
+      "description": "மனத் தெளிவைத் தரும் உறுதியான சொற்கள் அல்லது அறிவுரைகள் 'தேற்றச்சொல்' என அழைக்கப்படுகின்றன.",
+      "sourceVerse": "naladiyar_259",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.387672+00:00"
+  },
+  "yazhi_urai": "தேன் மணக்கும் மலரை விடுத்து அசுத்தத்தைத் தேடும் ஈயைப் போல, கெட்ட எண்ணம் கொண்டவர்கள் நல்லவர்களின் அறிவுரைகளை விரும்ப மாட்டார்கள். எவ்வளவு நல்ல விஷயங்களைச் சொன்னாலும், அவர்களின் மனதுக்கு அது ஏறாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.387672+00:00"
+  },
+  "transliteration": "pozhin^thinithu nāṟiṇum pūmisaihal sellaathu\nizhinthavai kaamuruuum eepol, - izhinthavai\nthaangaḷantha neñjinaark keṉṉaakum thakkaargvaayth\nthēṅkaḷantha thēṟṟachchol thērvu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.387672+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் இது வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. அடிதோறும் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.387672+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.387672+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:43:53.387672+00:00"
+  }
 }

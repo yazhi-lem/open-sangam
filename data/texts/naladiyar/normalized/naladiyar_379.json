@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "ஊறுசெய் நெஞ்சந்தம் உள்ளடக்கி ஒண்ணுதலார்\nதேறா மொழிந்த மொழிகேட்டுத் - தேறி\nஎமரென்று கொள்வாரும் கொள்பவே யார்க்கும்\nதமரல்லர் தம்உடம்பி னார்.",
-  "urai": null,
+  "urai": "தீய எண்ணங்களை மனத்திற்குள் மறைத்து வைத்துக்கொண்டு, பிரகாசமான நெற்றியைக் கொண்ட பொதுமகளிர் பொய்ம்மையாகக் கூறும் சொற்களை நம்பி ஏமாறுகின்றவர்கள் ஏமாறட்டும். அதனை நம்பி, 'இவர் நம் உறவினர்' என்று எண்ணித் தழுவிக்கொள்பவர்கள் தழுவிக்கொள்ளட்டும். ஆனால், இப் பொதுமகளிர் யாருக்கும் சொந்தமான உறவினர் அல்லர்; தங்களுடைய உடம்பை மட்டுமே மூலதனமாகக் கொண்டவர்கள் ஆவர்.",
   "english": "Let him be deceived that will. Let those accept (wantons' false love), who take them as their own believing the words uttered to inspire belief, by the bright-browed ones, who keep concealed within the cruelty that lurks in their heart. Those whose bodies are their sole wealth belong to none, (i. e. they have no souls to give!).",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "ஊறுசெய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊறு + செய்",
+          "urichol": "பெயரெச்சத் தொடர்",
+          "etymology": "தீங்கு செய்யும்",
+          "gloss": "தீங்கு செய்யும்"
         },
         {
           "form": "நெஞ்சந்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சம் + தம்மின்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம்",
+          "gloss": "தம் மனத்தை"
         },
         {
           "form": "உள்ளடக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + அடக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "உள்ளே அடக்குதல்",
+          "gloss": "உள்ளே அடக்கி"
         },
         {
           "form": "ஒண்ணுதலார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒள் + நுதல் + ஆர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒளியுள்ள நெற்றியைக் கொண்ட மகளிர்",
+          "gloss": "ஒளிபொருந்திய நெற்றியைக் கொண்ட மகளிர்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தேறா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேறு",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "தெளிவில்லாத / பொய்யான",
+          "gloss": "தெளிவற்ற"
         },
         {
           "form": "மொழிந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மொழி",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கூறிய",
+          "gloss": "கூறிய"
         },
         {
           "form": "மொழிகேட்டுத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மொழி + கேள்",
+          "urichol": "வினையெச்சத் தொடர்",
+          "etymology": "சொல்லைக் கேட்டு",
+          "gloss": "சொல்லைக் கேட்டு"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தேறி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேறு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தெளிந்து நம்பி",
+          "gloss": "நம்பித் தெளிந்து"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "எமரென்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எம் + என்று",
+          "urichol": "வினையெச்சம்",
+          "etymology": "நம்மவர் என்று",
+          "gloss": "நம்முடையவர் என்று"
         },
         {
           "form": "கொள்வாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "ஏற்பவர்களும்",
+          "gloss": "ஏற்றுக்கொள்பவர்களும்"
         },
         {
           "form": "கொள்பவே",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "வினைமுற்று + ஏகாரம்",
+          "etymology": "ஏற்றுக்கொள்வாராக",
+          "gloss": "ஏற்றுக்கொள்வாராகுக"
         },
         {
           "form": "யார்க்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எந்த watu-க்கும்",
+          "gloss": "யாருக்கும்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தமரல்லர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + அல்லர்",
+          "urichol": "எதிர்மறை வினைமுற்று",
+          "etymology": "உறவினர் அல்லர்",
+          "gloss": "உறவினர் அல்லர்"
         },
         {
           "form": "தம்உடம்பி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + உடம்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தம்முடைய உடம்பை",
+          "gloss": "தம்முடைய உடம்பை"
         },
         {
           "form": "னார்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உடம்பினான்",
+          "urichol": "பெயர்ச்சொல் ஈற்று விகுதி",
+          "etymology": "உடம்பை உடையவர்கள்",
+          "gloss": "மட்டும் உடையவர்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொது மகளிர் குணம்",
+      "category": "பண்பாடு",
+      "description": "சங்க மற்றும் பிற்கால இலக்கியங்களில் பொதுமகளிர் தம் உடல் நலத்தை மட்டுமே விற்றுப் பிழைப்பவர்கள் என்றும், உண்மையான அன்பு அற்றவர்கள் என்றும் கூறப்பட்டுள்ளனர்.",
+      "sourceVerse": "naladiyar_379",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.966506+00:00"
+  },
+  "yazhi_urai": "மனசுல கெட்ட எண்ணத்தை வச்சுக்கிட்டு, பொய் பேசுற விலைமாதர்களின் சொல்லை நம்பி ஏமாறுகிறவங்க ஏமாறட்டும். இவங்க நம்ம உறவுக்காரங்கன்னு நெஞ்சுல வச்சு ஏத்துக்கிறவங்க ஏத்துக்கட்டும். ஆனா, இவங்க யாருக்கும் சொந்தமான சொந்தங்கள் கிடையாது, உடம்பை மட்டும் வச்சிருக்காங்க.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.966506+00:00"
+  },
+  "transliteration": "ūṟuśei neñcantam uḷḷaṭakki oṇṇutalār\ntēṟā moḷinta moḷikēṭṭut - tēṟi\nemareṉṟu koḷvārum koḷpavē yārkkum\ntamarallar tam uṭampi ṉār.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.966506+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாக்களால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் செம்மையாகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.966506+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.966506+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:43.966506+00:00"
+  }
 }

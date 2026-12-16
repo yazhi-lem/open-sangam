@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "பல்லாவுள் உய்த்து விடினும் குழக்கன்று\nவல்லதாம் தாய்நாடிக் கோடலைத் - தொல்லைப்\nபழவினையும் அன்ன தகைத்தேதற் செய்த\nகிழவனை நாடிக் கொளற்கு.",
-  "urai": null,
+  "urai": "பல பசுக்களின் நடுவே சென்றுவிடும் இளம் கன்று, தன் தாயைப் பிரிந்துவிட்டாலும் அவளைத் தேடிக் கண்டறியும் ஆற்றல் உடையது. அதுபோல, முற்பிறப்பில் செய்த பழைய வினைகளும், அவற்றைச் செய்த உரியவனைத் தேடிச் சென்று அடையும் இயல்புடையவை ஆகும். செய린 பயன் தப்பாமல் செய்யும் என்ற ஊழ்வினையின் கோட்பாட்டை இப்பாடல் விளக்குகிறது. கன்றும் தாயும் போல வினையும் தன் வினைமுதலும் என்றும் ஒருபோதும் பிரியாமல் ஒன்றையொன்று அடையும்.",
   "english": "Deeds come home to the doer. Although you send forth the tender calf amid many cows, it has unerring skill to seek out its own mother. Deeds of old days have even so the power to search him out to whom their fruit pertains.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "பல்லாவுள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல் + ஆ + உள்",
+          "urichol": "புணர்ச்சி விகாரம்",
+          "etymology": "பல பசுக்களின் உள்ளே",
+          "gloss": "பல பசுக்களுக்கு நடுவே"
         },
         {
           "form": "உய்த்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செலுத்தி / விட்டு",
+          "gloss": "செலுத்தி"
         },
         {
           "form": "விடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "இடைச்சொல் (இறந்தகால உடன்பாட்டு எதிர்மறை)",
+          "etymology": "விட்டாலும்",
+          "gloss": "விட்டாலும்"
         },
         {
           "form": "குழக்கன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குழவு + கன்று",
+          "urichol": "பெயரெச்சம் / திணைப்பெயர்",
+          "etymology": "இளம் கன்று",
+          "gloss": "இளம் கன்று"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "வல்லதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வல்",
+          "urichol": "குறிப்புப் பெயரெச்சம்",
+          "etymology": "வல்லது + ஆம்",
+          "gloss": "வல்லது"
         },
         {
           "form": "தாய்நாடிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாய் + நாடி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தாயைத் தேடி",
+          "gloss": "தாயைத் தேடி"
         },
         {
           "form": "கோடலைத்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "தொழிற்பெயர்",
+          "etymology": "கொள்ளுதலை",
+          "gloss": "அடையும் தன்மையை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தொல்லைப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொல்லை",
+          "urichol": "உரிச்சொல்",
+          "etymology": "பழமையான",
+          "gloss": "பழைய"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "பழவினையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழமை + வினை",
+          "urichol": "பெயர்ப் பெட்டகம்",
+          "etymology": "முற்பிறப்புச் செயல்",
+          "gloss": "முற்பிறப்பு வினையும்"
         },
         {
           "form": "அன்ன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்ன",
+          "urichol": "உவம உருபு",
+          "etymology": "போல",
+          "gloss": "அத்தகைய"
         },
         {
           "form": "தகைத்தேதற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தகைமை + அதைக்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "செய்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "செய்த",
+          "gloss": "செய்த"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கிழவனை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கிழவன்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உரிமையாளன்",
+          "gloss": "உரியவனை"
         },
         {
           "form": "நாடிக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாடு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தேடி",
+          "gloss": "தேடி"
         },
         {
           "form": "கொளற்கு.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொள்",
+          "urichol": "செயப்படுபொருள் குறியீடு",
+          "etymology": "கொள்ளுதற்கு",
+          "gloss": "அடைவதற்கு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கன்று தாய் நாடுதல்",
+      "category": "பண்பாடு",
+      "description": "இயற்கையில் கன்று எவ்வாறு கூட்டத்திலும் தன் தாயைப் பசுவைக் கண்டறிகிறதோ, அதுபோலவே வினையும் தன்னைச் செய்தவனைத் தப்பாமல் அடையும் என்பது தமிழர் வாழ்வியல் மெய்யியல்.",
+      "sourceVerse": "naladiyar_101",
+      "references": []
+    },
+    {
+      "title": "பழவினை கோட்பாடு",
+      "category": "பண்பாடு",
+      "description": "முற்பிறப்புச் செயல்களின் பயன் (ஊழ்வினை அல்லது பழவினை) ஒருபோதும் அழியாது, உரியவனைத் தேடிக் கண்டடையும் என்ற சமண சமயக் கருத்து இதில் வலியுறுத்தப்படுகிறது.",
+      "sourceVerse": "naladiyar_101",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:53.905592+00:00"
+  },
+  "yazhi_urai": "நூறு பசுக்கள் கூட்டத்தில் விட்டாலும், இளங்கன்று தன் அம்மாவைத் தேடிக் கண்டுபிடிச்சிடும். அதேபோல, நாம செஞ்ச பழைய பாவ-புண்ணியங்கள், அத செஞ்சவன கரெக்டா தேடிப் போய் சேர்ந்து பலனைக் கொடுக்கும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:53.905592+00:00"
+  },
+  "transliteration": "pallāvul uyttu viṭiṉum kuḻakkaṉṟu\nvallatām tāy nāṭik kōṭalait - tollaip\npaḻaviṉaiyum aṉᯃ takaitteṟ ceyta\nkiḻavaṉai nāṭik koḻaṟku.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:53.905592+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பாகும். நான்கு அடிகளைக் கொண்ட இந்நாற்பாவில் முதல் அடி முதல் மூன்று அடிகள் 4 சீர்களைப் பெற்றும், இறுதி அடி 3 சீர்களைப் பெற்றும் வந்துள்ளது. இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும், முதல் எழுத்து ஒன்றிவரும் மோனை நயமும் கொண்டு அழகாகப் பாடப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:53.905592+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:53.905592+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:53.905592+00:00"
+  }
 }

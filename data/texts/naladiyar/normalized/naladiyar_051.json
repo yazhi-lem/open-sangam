@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "விளக்குப் புகஇருள் மாய்ந்தாங்கு ஒருவன்\nதவத்தின்முன் நில்லாதாம் பாவம் - விளக்குநெய்\nதேய்விடத்துச் சென்றிருள் பாய்ந்தாங்கு நல்வினை\nதீர்விடத்து நிற்குமாம் தீது.",
-  "urai": null,
+  "urai": "வீட்டில் விளக்கு ஏற்றியவுடன் அங்குள்ள இருள் எப்படி நீங்குமோ, அதுபோல ஒருவன் செய்யும் தவத்தின் முன் அவனது பாவங்கள் அனைத்தும் அழியும். விளக்கில் உள்ள நெய் குறையும் போது இருள் எப்படி மீண்டும் வந்து பரவுமோ, அதுபோல ஒருவனிடம் நல்வினைகள் நீங்கும் போது தீவினைகள் வந்து நிற்கும்.",
   "english": "Penitence puts sin to flight. As when a lamp enters darkness dies, so sin stands not before man's penitence. As, when in a lamp the oil wastes, darkness rushes in, so evil takes its stand where deeds of virtue cease.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "விளக்குப்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளக்கு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விளங்குதல் என்ற பகுதியிலிருந்து தோன்றியது",
+          "gloss": "ஒளி தரும் விளக்கு"
         },
         {
           "form": "புகஇருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புகு + இருள்",
+          "urichol": "வினைத்தொகை / புணர்ச்சி",
+          "etymology": "உள்ளே புகுந்த இருள்",
+          "gloss": "இருள் நுழைந்திட"
         },
         {
           "form": "மாய்ந்தாங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மாய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "மாய்ந்து + ஆங்கு",
+          "gloss": "அழிந்தது போல"
         },
         {
           "form": "ஒருவன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவன்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "ஒன்று என்பதிலிருந்து பிறந்தது",
+          "gloss": "மனித்தன் / ஆண்மகன்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தவத்தின்முன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தவம்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "தவஞ்செய்தல்",
+          "gloss": "தவத்திற்கு முன்பு"
         },
         {
           "form": "நில்லாதாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "இடைநிலை",
+          "etymology": "நில் + ஆர் + தாம்",
+          "gloss": "நிற்காது போலும்"
         },
         {
           "form": "பாவம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாவம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீவினையைக் குறிக்கும் சொல்",
+          "gloss": "தீவினை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "விளக்குநெய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளக்கு + நெய்",
+          "urichol": "இருபெயரொட்டுப் பண்புத்தொகை",
+          "etymology": "விளக்கிலிடப்படும் எண்ணெய்",
+          "gloss": "விளக்கெண்ணெய்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "தேய்விடத்துச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தேய்வு + இடம் + அத்து + ச்",
+          "gloss": "குறையும்போது"
         },
         {
           "form": "சென்றிருள்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சென்று + இருள்",
+          "urichol": "புணர்ச்சிச் சொல்",
+          "etymology": "சென்று + இருள்",
+          "gloss": "இருள் பரவி"
         },
         {
           "form": "பாய்ந்தாங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாய்ச்சு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பாய்ந்து + ஆங்கு",
+          "gloss": "விரைந்து பரவியது போல"
         },
         {
           "form": "நல்வினை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்வினை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "நல்ல + வினை",
+          "gloss": "நல்ல செயல்கள்"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "தீர்விடத்து",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீர்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "தீர் + இடம் + அத்து",
+          "gloss": "நீங்கும் இடத்தில்"
         },
         {
           "form": "நிற்குமாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நில்",
+          "urichol": "வினைமுற்று",
+          "etymology": "நிற்கும் + ஆம்",
+          "gloss": "நிலைபெறுமாம்"
         },
         {
           "form": "தீது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீமை தரும் பொருள்",
+          "gloss": "தீவினை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "விளக்கும் இருளும் உவமை",
+      "category": "பண்பாடு",
+      "description": "ஞானத்தை விளக்குக்கும், அறியாமையை இருளுக்கும் உவமைப்படுத்தும் மரபு சங்க காலம் தொட்டே தமிழில் உண்டு.",
+      "sourceVerse": "naladiyar_051",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.499548+00:00"
+  },
+  "yazhi_urai": "வீட்டுல விளக்கு போட்டா இருள் ஓடிப் போற மாதிரி, தவம் செஞ்சா பாவம் நிழல் கூட ஒட்டாது. ஆனா விளக்குல எண்ணெய் தீர்ந்தா இருள் வந்து சேர்ற மாதிரி, நல்ல காரியங்களை செஞ்சதை நிறுத்தனா தீமை நம்மள வந்து சேரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.499548+00:00"
+  },
+  "transliteration": "viḷakkup puka iruḷ māyntāṅku oruvan\ntavattinmun nillātām pāvam - viḷakkuney\ntēyviṭattuc cenṟiruḷ pāyntāṅku nalviṉai\ntīrviṭattu niṟkumām tītu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.499548+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் வெண்பா யாப்பில் நான்கு அடிகளைக் கொண்டு அமைந்துள்ளது. முதல் எழுத்து ஒன்றிவரும் மோனை நயமும், இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயமும் சீராகப் பயின்று வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.499548+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.499548+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:37:36.499548+00:00"
+  }
 }

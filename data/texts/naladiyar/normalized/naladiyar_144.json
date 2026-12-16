@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "நல்லவை செய்யின் இயல்பாகும் தீயவை\nபல்லவர் தூற்றம் பழியாகும் - எல்லாம்\nஉணரும் குடிப்பிறப்பின் ஊதிய மென்னோ,\nபுணரும் ஒருவர்க் கெனின்?",
-  "urai": null,
+  "urai": "நல்ல செயல்களைச் செய்வது உயர்ந்த குடியில் பிறந்தவர்களுக்கு இயல்பான கடமையாகும். தீய செயல்களைச் செய்தால், பலரும் அதைப் பழித்துரைப்பர்; அதுவே அவர்களுக்குப் பெரும் பழியாகும். எல்லாவற்றையும் தெளிவாக உணரும் உயர்ந்த குடிப்பிறப்பைப் பெற்ற ஒருவருக்கு, அதனால் கிடைக்கும் நன்மை அல்லது பயன் வேறு என்னவாக இருக்க முடியும்?",
   "english": "Noble birth makes duty easy. If men (of noble birth) do good things it is natural to them. As to evil things (to commit these is impossible to them); for this would be guilt which many would bruit abroad. What greater good then can accrue to men than high-birth, if it be their lot, to which the perception of all (these things) belongs!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "நல்லவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்",
+          "urichol": "பெயரெச்சம் / குறிப்புப் பெயர்",
+          "etymology": "நல் + அ + வை",
+          "gloss": "நன்மையான செயல்கள்"
         },
         {
           "form": "செய்யின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "செய் + இன்",
+          "gloss": "செய்தால்"
         },
         {
           "form": "இயல்பாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "இயல்பு + ஆகும்",
+          "gloss": "இயல்பானதாகும்"
         },
         {
           "form": "தீயவை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீது",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தீது + அ + வை",
+          "gloss": "தீமையான செயல்கள்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பல்லவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பல",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பல + அர்",
+          "gloss": "பலர்"
         },
         {
           "form": "தூற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தூற்று",
+          "urichol": "தொழில் பெயர்",
+          "etymology": "தூற்று + அம்",
+          "gloss": "பழித்துரைத்தல்"
         },
         {
           "form": "பழியாகும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பழி",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பழி + ஆகும்",
+          "gloss": "பழிச்சொல் ஆகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "எல்லாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எல்லா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "எல்லா + ஆய்",
+          "gloss": "அனைத்தும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உணரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உணர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "உணர் + உம்",
+          "gloss": "அறிந்து கொள்ளும்"
         },
         {
           "form": "குடிப்பிறப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "குடிப்பிறப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "குடி + பிறப்பு + இன்",
+          "gloss": "உயர்ந்த குடியில் பிறத்தலின்"
         },
         {
           "form": "ஊதிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊதியம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஊதியம் + அ",
+          "gloss": "பயன் அல்லது நன்மை"
         },
         {
           "form": "மென்னோ,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "வினாச் சொல்",
+          "etymology": "இம் + என் + ஓ",
+          "gloss": "எதுதானோ"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "புணரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "புணர்",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "புணர் + உம்",
+          "gloss": "சேரும் அல்லது கிடைக்கும்"
         },
         {
           "form": "ஒருவர்க்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒருவர்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "ஒருவர் + க்",
+          "gloss": "ஒருவனுக்கு"
         },
         {
           "form": "கெனின்?",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்",
+          "urichol": "வினா இடைச்சொல்",
+          "etymology": "கெனின்",
+          "gloss": "என்றால் என்ன?"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "குடிப்பிறப்பு",
+      "category": "பண்பாடு",
+      "description": "உயர்ந்த குடும்பத்தில் பிறத்தல் என்பது ஒருவருக்கு நல்ல ஒழுக்கத்தையும், தீயவற்றிலிருந்து விலகி வாழும்தன்மையையும் இயல்பாகவே வழங்கும் என்ற தமிழ்ப் பண்பாட்டுக் கருத்து.",
+      "sourceVerse": "naladiyar_144",
+      "references": []
+    },
+    {
+      "title": "பழி தூற்றுதல்",
+      "category": "சொல்",
+      "description": "தவறான செயல்களைச் செய்பவர்களைப் பலரும் ஒன்று சேர்ந்து பழித்துக் கூறுதலைக் குறிக்கும் சொல்.",
+      "sourceVerse": "naladiyar_144",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:11.493271+00:00"
+  },
+  "yazhi_urai": "நல்ல குடிப்பிறந்தவங்க நல்ல காரியங்களையே செய்வாங்க; அது அவங்களோட இயல்பு. தப்பு செஞ்சா ஊருல எல்லாரும் தூற்றுவாங்க, அது அவங்களுக்குப் பழியாகும். எல்லாவற்றையும் உணர்ந்து வாழும் நல்ல குடிப்பிறப்பால் ஒருவருக்குக் கிடைக்கும் பெருமை இதைவிட வேறு என்ன இருக்கப் போகிறது?",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:11.493271+00:00"
+  },
+  "transliteration": "nallavai ceyyin iyalpākum tīyavai\npallavar tūṟṟam paliyākum - ellām\nuṇarum kuṭipiṟappin ūtiya mennō,\npuṇaram oruvark kenin?",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:11.493271+00:00"
+  },
+  "poetics": "இது நாலடியாரைச் சேர்ந்த வெண்பா யாப்பாகும். நான்கு அடிகளைக் கொண்டு மோனை மற்றும் எதுகை நயங்களுடன் அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:11.493271+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:11.493271+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:40:11.493271+00:00"
+  }
 }

@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "மடிதிரை தந்திட்ட வான்கதிர் முத்தம்\nகடுவசை நாவாய் கரையலைக்குஞ் சேர்ப்ப\nவிடுதற் கா஢யா ரியல்பிலரேல் நெஞ்சம்\nசுடுதற்கு மூட்டிய தீ.",
-  "urai": null,
+  "urai": "கடல் அலைகள் குவித்துத் தந்த வெள்ளிய ஒளியையுடைய முத்துகளையும், விரைந்து செல்லும் படகுகளையும் உடைய கடற்சேர்ப்பனே! நாம் கைவிட முடியாத நம் நண்பர்கள் மாறுபட்ட இயல்பினರாய் இருந்தால், அது நெஞ்சில் சுடுவதற்கு மூட்டிய தீ போன்றது ஆகும். நம்மிடம் அன்பு காட்டியவர்கள் நம்மிடம் பிழை செய்தால், அதை மனம் பொறுத்துக் கொள்ள வேண்டும் இல்லையேல் அது துன்பத்தைத் தரும்.",
   "english": "To be wroth with those we love, is like fire in the breast! Lord of the shore where pearls of purest lustre are thrown up by circling waves, and where swift darting boats are borne through the surf !—when friends who we may not leave have alien hearts, it is as a scorching fire enkindled in the soul.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "மடிதிரை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மடி + திரை",
+          "urichol": "பெயரடை",
+          "etymology": "மடியும் அலை",
+          "gloss": "மடங்கும் அலை"
         },
         {
           "form": "தந்திட்ட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தா",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "தா (கொடு) என்னும் வேர்ச்சொல் இறந்தகால பெயரெச்ச விகுதி பெற்று வந்தது",
+          "gloss": "தந்த"
         },
         {
           "form": "வான்கதிர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வான் + கதிர்",
+          "urichol": "பெயரடை",
+          "etymology": "பெரிய/வெள்ளிய கதிர்",
+          "gloss": "வெள்ளிய ஒளி"
         },
         {
           "form": "முத்தம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "முத்து",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "முத்து",
+          "gloss": "முத்து"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "கடுவசை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடுமை + ஓசை / ஐயப்பாடு",
+          "urichol": "பெயரடை",
+          "etymology": "விரைவான",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "நாவாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாவாய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "கப்பல்",
+          "gloss": "படகுகள்"
         },
         {
           "form": "கரையலைக்குஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கரை + அலைக்கும்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கரையை அலைக்கும்",
+          "gloss": "கரையை மோதும்"
         },
         {
           "form": "சேர்ப்ப",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சேர்ப்பு",
+          "urichol": "விளி",
+          "etymology": "கடற்கரைத் தலைவன்",
+          "gloss": "கடற்கரைத் தலைவனே"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "விடுதற்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடு",
+          "urichol": "தொழில் பெயர்",
+          "etymology": "விடுதல்",
+          "gloss": "கைவிடுவதற்கு"
         },
         {
           "form": "கா஢யா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐயப்பாடு",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "ரியல்பிலரேல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்பு + இலர் + ஏல்",
+          "urichol": "நிபந்தனை",
+          "etymology": "இயல்பு இல்லாதவராயின்",
+          "gloss": "மாறுபட்ட இயல்புடையவரானால்"
         },
         {
           "form": "நெஞ்சம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெஞ்சம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மனம்",
+          "gloss": "மனம்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "சுடுதற்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சுடு",
+          "urichol": "தொழில் பெயர்",
+          "etymology": "சுடுதல்",
+          "gloss": "சுடுவதற்கு"
         },
         {
           "form": "மூட்டிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மூட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "மூட்டிய",
+          "gloss": "ஏற்படுத்திய"
         },
         {
           "form": "தீ.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீ",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெருப்பு",
+          "gloss": "நெருப்பு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "கடற்சேர்ப்பன்",
+      "category": "பண்பாடு",
+      "description": "நெய்தல் நிலத் தலைவனைக் குறிக்கும் விளி. கடலும் கடல் சார்ந்த இடமும் நெய்தல் திணையாகும்.",
+      "sourceVerse": "naladiyar_224",
+      "references": []
+    },
+    {
+      "title": "நட்பில் பிழை",
+      "category": "பண்பாடு",
+      "description": "நண்பர்கள் தவறு செய்யும் போது அவர்களை விலக்க முடியாமல் மனம் தவிப்பதை இப்பாடல் பேசுகிறது.",
+      "sourceVerse": "naladiyar_224",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:49.590720+00:00"
+  },
+  "yazhi_urai": "அலைகள் முத்துகளைக் கொண்டு சேர்க்கும் கடற்கரைத் தலைவனே! நாம் விலக்க முடியாத நண்பர்கள் நம்மிடம் மாறுபட்டு நடந்தால், அது நமது நெஞ்சை எரிக்கும் தீயைப் போன்றதாகும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:49.590720+00:00"
+  },
+  "transliteration": "maḍitirai tantiṭṭa vānkatir muttam\nkaḍuvacai nāvāy karaiyalaikuyñ cēṟpa\nviṟutaṟ kāṉyā riyalpilarēl neñcam\nsuṭutaṟku mūṭṭiya tī.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:49.590720+00:00"
+  },
+  "poetics": "இது நாலடியார் பாடல் என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நூல் நான்கு அடிகளைக் கொண்ட வெண்பாவால் ஆனது. பாடலில் மோனை மற்றும் எதுகை நயங்கள் வெண்பாவிற்கே உரிய விதிகளின்படி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:49.590720+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:49.590720+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:03.507859+00:00"
+  }
 }

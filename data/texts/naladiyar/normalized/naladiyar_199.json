@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "தீங்கரும் பீன்று திரள்கால் உளையலா஢\nதேங்கமழ் நாற்றம் இழந்தாஅங்கு - ஓங்கும்\nஉயர்குடி யுள்பிறப்பின் என்னாம் பெயர்பொறிக்கும்\nபேராண்மை இல்லாக் கடை.",
-  "urai": null,
+  "urai": "இனிய கரும்பு தன் பூக்களை ஈன்று, அதன் பருத்த காம்புகள் நசுங்கும்படி மனம் கவரும் நறுமணத்தை இழந்தாற்போல, பெருமை மிக்க உயர்ந்த குடிப்பிறப்பில் பிறந்தும், தன் பெயருக்குப் புகழைச் சேர்க்கும் ஆண்மை (முயற்சி) இல்லாதவனிடம் அக்குடிப்பிறப்பு என்ன பயனைத் தரும்? உயர்ந்த குடும்பத்தில் பிறத்தல் மட்டும் போதாது, விடாமுயற்சியும் ஆண்மையும் ஒருவனுக்கு இருக்க வேண்டும் என்பதை இப்பாடல் விளக்குகிறது. தாளாண்மை இல்லாதவனின் பெருமை மணம் இழந்த கரும்புப்பூ போன்றது.",
   "english": "High birth useless without lofty energies. Like the flowers on a rounded stalk, with hair like filaments that sweet cane bare, when the sweet fragrance they breathed is lost, what gain accrues from birth in a lofty noble house when energy that makes the name noteworthy, is wanting?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "தீங்கரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தீமை + கரும்பு",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "இனிமையான கரும்பு",
+          "gloss": "இனிமையான கரும்பு"
         },
         {
           "form": "பீன்று",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பீன்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "ஈன்று / வெளிப்படுத்திக் கொண்டு",
+          "gloss": "ஈன்று"
         },
         {
           "form": "திரள்கால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரள் + கால்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "திரண்ட தண்டு / பருத்த காம்பு",
+          "gloss": "பருத்த காம்பு"
         },
         {
           "form": "உளையலா஢",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உளை",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "நசுங்கும்படி / வருந்தும்படி",
+          "gloss": "ஐயப்பாடு"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "தேங்கமழ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தேன் + கمل",
+          "urichol": "வினைத்தொகை",
+          "etymology": "தேன் போல் கமழும்",
+          "gloss": "நறுமணம் வீசும்"
         },
         {
           "form": "நாற்றம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நாறு",
+          "urichol": "பெயரெச்சம்/தொழிற்பெயர்",
+          "etymology": "மணம்",
+          "gloss": "நறுமணம்"
         },
         {
           "form": "இழந்தாஅங்கு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இழந்து + அங்கு",
+          "urichol": "உவம உருபு",
+          "etymology": "இழந்தாற்போல",
+          "gloss": "இழந்தாற் போல"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "ஓங்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஓங்கு",
+          "urichol": "பேரெச்சம்",
+          "etymology": "உயர்ந்த",
+          "gloss": "உயர்ந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உயர்குடி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உயர் + குடி",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "மேலான குடும்பம்",
+          "gloss": "உயர்ந்த குடும்பம்"
         },
         {
           "form": "யுள்பிறப்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உள் + பிறப்பு",
+          "urichol": "ஏழாம் வேற்றுமை உருபுடன்",
+          "etymology": "குடியில் பிறத்தலை",
+          "gloss": "குடியில் பிறப்பால்"
         },
         {
           "form": "என்னாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என் + ஆம்",
+          "urichol": "வினாவெச்சம்",
+          "etymology": "என்ன ஆகும் / என்ன பயன்",
+          "gloss": "என்ன பயன்"
         },
         {
           "form": "பெயர்பொறிக்கும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெயர் + பொறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "புகழை நிலைநிறுத்தும்",
+          "gloss": "புகழ் நிலைநாட்டும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "பேராண்மை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேர் + ஆண்மை",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "பெரிய ஆண்மை / விடாமுயற்சி",
+          "gloss": "விடாமுயற்சி"
         },
         {
           "form": "இல்லாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "இறந்தகாலப் பெயரெச்சம்",
+          "etymology": "இல்லாத",
+          "gloss": "இல்லாத"
         },
         {
           "form": "கடை.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கடை",
+          "urichol": "இடைச்சொல் / பெயர்ச்சொல்",
+          "etymology": "இடத்தில் / காலத்தில்",
+          "gloss": "காலத்து / இடத்து"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "தாளாண்மை",
+      "category": "பண்பாடு",
+      "description": "தன்னம்பிக்கையுடன் கூடிய விடாமுயற்சியே தாளாண்மை எனப்படும். குடிப்பிறப்பை விட மனிதனின் முயற்சியே அவனுக்குச் சிறந்த புகழைத் தரும்.",
+      "sourceVerse": "naladiyar_199",
+      "references": []
+    },
+    {
+      "title": "கரும்புப் பூ",
+      "category": "பண்பாடு",
+      "description": "கரும்பின் பூக்கள் பார்க்க அழகாக இருந்தாலும் அவற்றுக்கு நறுமணம் இருப்பதில்லை அல்லது எளிதில் வாடிவிடும் தன்மை கொண்டது; இது பயனற்ற குடிப்பிறப்புக்கு உவமையாகக் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_199",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:11.295046+00:00"
+  },
+  "yazhi_urai": "நறுமணம் இழந்த கரும்புப்பூ போல, நல்ல குடும்பத்தில் பிறந்தும் விடாமுயற்சியும் ஆளுமையும் இல்லாதவனின் பிறப்பால் எந்தப் பயனும் இல்லை. அவனது உயர்ந்த குடிப்பிறப்பு பயனற்றதாகிவிடும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:11.295046+00:00"
+  },
+  "transliteration": "tīṅkarum pīṉṟu tiraḷkāl uḷaiyalā஢\ntēṅkamaḻ nāṟṟam iḻantāṅku - ōṅkum\nuyarkuṭi yuḷpiṟappiṉ eṉṉām peyarpōṟikkum\npērāṇmai illāk kaṭai.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:11.295046+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்தது என்பதால் வெண்பா யாப்பில் அமைந்துள்ளது. இந்நான்கு அடி வெண்பாவில் மோனை மற்றும் எதுகை நயங்கள் சீர்பட வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:11.295046+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:11.295046+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:42:11.295046+00:00"
+  }
 }

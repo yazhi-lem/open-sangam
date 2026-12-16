@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
+    "@fontsource/noto-sans-brahmi": "^5.3.1",
     "@fontsource/noto-sans-tamil": "^5.3.0",
     "@fontsource/noto-serif-tamil": "^5.3.0",
     "@react-three/drei": "^10.7.7",

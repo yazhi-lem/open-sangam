@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "வளம்பட வேண்டாதார் யார்யாரும் இல்லை\nஅளந்தன போகம் அவர்அவர் ஆற்றால்\nவிளங்காய் திரட்டினார் இல்லை, களங்கனியைக்\nகாரெனச் செய்தாரும் இல்.",
-  "urai": null,
+  "urai": "வாழ்வில் வளம் பெற விரும்பாதவர் எவரும் இல்லை. அவரவர் செய்த வினைக்கேற்ப இன்பங்கள் அளவோடு வழங்கப்பட்டுள்ளன. இயற்கையாகவே விளாம்பழத்தை உருண்டையாகச் செய்தவரும் இல்லை; களங்கனியின் நிறத்தைக் கருமையாக்கச் செய்தவரும் இல்லை. அதாவது, உலகியலில் எல்லாமே அவரவர் முற்பிறப்பு வினையின் பயனாகிய இயல்புக்கேற்பவே அமைகின்றன.",
   "english": "Wishes are inoperative. Who would not see Prosperity? All seek her gifts; but as men's ways are, so each man's enjoyments are meted out. Who made the Vilam's apple round? Or who gave its dusky hue to the Kalam fruit ?",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "வளம்பட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வளம்",
+          "urichol": "செயப்படு பொருள் / வினைச்செசொல்",
+          "etymology": "வளம் + பட",
+          "gloss": "வளம் பெருக"
         },
         {
           "form": "வேண்டாதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "வேண்டு + அதார்",
+          "gloss": "விரும்பாதவர்"
         },
         {
           "form": "யார்யாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "யார்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அடுக்குத் தொடர்",
+          "gloss": "எவரும்"
         },
         {
           "form": "இல்லை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "இல்லை",
+          "gloss": "இல்லை"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "அளந்தன",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அள",
+          "urichol": "பெயரெச்சம் / வினைமுற்று",
+          "etymology": "அளந்த + அ",
+          "gloss": "அளக்கப்பட்டவை"
         },
         {
           "form": "போகம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "போகம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "சமஸ்கிருதம் / தமிழ் வழக்கு",
+          "gloss": "இன்ப நுகர்ச்சி"
         },
         {
           "form": "அவர்அவர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அவர்",
+          "urichol": "சுட்டுப் பெயர்",
+          "etymology": "அடுக்குத் தொடர்",
+          "gloss": "ஒவ்வொருவரும்"
         },
         {
           "form": "ஆற்றால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆறு",
+          "urichol": "புடைபெயர் / கருவிப்பொருள்",
+          "etymology": "ஆறு + ஆல்",
+          "gloss": "அவரவர் வழியால் / தகுதியால்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "விளங்காய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விளா",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "விளா + காய்",
+          "gloss": "விளாம்பழம்"
         },
         {
           "form": "திரட்டினார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "திரட்டு",
+          "urichol": "வினைமுற்று",
+          "etymology": "திரட்டு + இன் + ஆர்",
+          "gloss": "உருண்டையாக்கினவர்"
         },
         {
           "form": "இல்லை,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "இல்லை",
+          "gloss": "இல்லை"
         },
         {
           "form": "களங்கனியைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "களம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "களம் + கனி + ஐ",
+          "gloss": "களங்காயை / கருங்காலிப் பழத்தை"
         }
       ]
     },
@@ -125,30 +125,83 @@
       "words": [
         {
           "form": "காரெனச்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கார்",
+          "urichol": "உவம உருபு",
+          "etymology": "கார் + என + ச்",
+          "gloss": "கரிய நிறம் என்று"
         },
         {
           "form": "செய்தாரும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செய்",
+          "urichol": "வினையாலணையும் பெயர்",
+          "etymology": "செய் + தார் + உம்",
+          "gloss": "உருவாக்கியவரும்"
         },
         {
           "form": "இல்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல்",
+          "urichol": "குறிப்பு வினைமுற்று",
+          "etymology": "இல்",
+          "gloss": "இல்லை"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "விளங்காய் மற்றும் களங்கனி",
+      "category": "பண்பாடு",
+      "description": "இயற்கையில் பழங்களின் வடிவமும் நிறமும் மாறுபடாமல் அவரவர் இயல்புப்படி அமைவது போல, மனிதர்களின் இன்ப துன்பங்களும் அவர்தம் வினையின் பயனாகவே அமைகின்றன என்ற இயற்கைக் கோட்பாடு விளக்கப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_103",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:55.514700+00:00"
+  },
+  "yazhi_urai": "வாழ்க்கையில செல்வம் வேண்டாங்கன்னு யாருமே சொல்றது இல்ல. ஆனா, அவங்கவங்க செஞ்ச வினைக்குத் தகுந்த மாதிரிதான் இன்பம் கிடைக்கும். விளாம்பழத்தை உருண்டையாக்குனவங்களோ இல்ல களங்கனியை கருப்பாக்குனவங்களோ யாரும் இல்ல; எல்லாமே இயற்கையான விதியின்படி நடக்குது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:55.514700+00:00"
+  },
+  "transliteration": "vaḷampaṭa vēṇṭātār yāryārum illai\ntaḷantana pōkam avaravar āṟṟāl\nviḷaṅkāy tiraṭṭinār illai, kaḷaṅkaniyaik\nkāreṉac ceytārum il.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:55.514700+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட நாலடி வெண்பா ஆகும். இது வெண்பாவுக்கே உரிய மோனை மற்றும் எதுகை நயங்களுடன் இயற்றப்பட்டுள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:55.514700+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:55.514700+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:38:55.514700+00:00"
+  }
 }

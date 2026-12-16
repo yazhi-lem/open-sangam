@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "அங்கண் விசும்பின் அமரர் தொழப்படுஞ்\nசெங்கண்மா லாயினும் ஆகமன்- தங்கைக்\nகொடுப்பதொன் றில்லாரைக் கொய்தளி ரன்னார்\nவிடுப்பர்தங் கையால் தொழுது.",
-  "urai": null,
+  "urai": "அழகிய இடத்தையுடைய வானுலகத்தில் உள்ள தேவர்களால் தொழப்படும் சிவந்த கண்களையுடைய திருமாலே ஆனாலும், தன் கையால் விலை கொடுத்துக் கொடுப்பதற்கு எதையும் இல்லாதவரை, கொய்யப்பட்ட தளிரைப் போன்ற மென்மையான இயல்பை உடைய பொதுமகளிர், தம் கைகளைக் கூப்பித் தொழுது தம்மிடமிருந்து விடுவித்து அனுப்புவர். பொருள் இல்லாதவர்களைக் காதலியர் அல்லது பொதுமகளிர் ஏற்றுக்கொள்ள மாட்டார்கள் என்பதைப் பாடல் விளக்குகிறது.",
   "english": "Courtezans forsake those who have no wealth. Though he be Mal, the fiery-eyed, whom in the heaven's fair homes immortals worship, if in hand he bring no gift the women tender as the buds men cull, will straight dismiss him, bowing low with folded hands.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "அங்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம் + கண்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "அழகிய + இடம்",
+          "gloss": "அழகிய இடம்"
         },
         {
           "form": "விசும்பின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விசும்பு",
+          "urichol": "ஐந்தாம் வேற்றுமை உருபு",
+          "etymology": "விசும்பு என்னும் சொல்லின் உருபு ஏற்ற வடிவம்",
+          "gloss": "வானத்தின்"
         },
         {
           "form": "அமரர்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அமர்",
+          "urichol": "பெயரெச்சம் / பெயர்",
+          "etymology": "நிலைத்திருப்பவர்",
+          "gloss": "தேவர்கள்"
         },
         {
           "form": "தொழப்படுஞ்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழு",
+          "urichol": "செயப்பாட்டு வினைப் பெயரெச்சம்",
+          "etymology": "தொழப்படும் + சு",
+          "gloss": "வணங்கப்படும்"
         }
       ]
     },
@@ -57,31 +57,31 @@
       "words": [
         {
           "form": "செங்கண்மா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "செம்மை + கண் + மால்",
+          "urichol": "அன்மொழித்தொகை",
+          "etymology": "சிவந்த + கண் + திருமால்",
+          "gloss": "சிவந்த கண்களையுடைய திருமால்"
         },
         {
           "form": "லாயினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆகு + இன் + உம்",
+          "urichol": "இடைச்சொல்",
+          "etymology": "ஆயினும் என்னும் வினையெச்சம்",
+          "gloss": "ஆனாலும்"
         },
         {
           "form": "ஆகமன்-",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஐயம்",
+          "urichol": "ஐயப்பாடு",
+          "etymology": "ஐயப்பாடு",
+          "gloss": "ஐயப்பாடு"
         },
         {
           "form": "தங்கைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தம் + கை",
+          "urichol": "அகப்பொருள்",
+          "etymology": "தம்முடைய + கை",
+          "gloss": "தம்முடைய கையால்"
         }
       ]
     },
@@ -91,31 +91,31 @@
       "words": [
         {
           "form": "கொடுப்பதொன்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொடுப்பது + ஒன்று",
+          "urichol": "தொகை",
+          "etymology": "கொடுக்கும் பொருள் ஒன்று",
+          "gloss": "கொடுப்பதற்கு ஒன்று"
         },
         {
           "form": "றில்லாரைக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இல் (இன்மை)",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம் / ஐ-விகுதி பெற்ற பெயரெச்சம்",
+          "etymology": "அங்கு + இல்லாரை என்னும் சொல்லின் ஈறு தொகுக்கப்பட்டு, நிலைமொழியின் ஒற்றோடு புணர்ந்து நின்றது.",
+          "gloss": "பொருள் இல்லாதவர்களை"
         },
         {
           "form": "கொய்தளி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கொய் + தளிர்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "கொய்யப்பட்ட + தளிர்",
+          "gloss": "கொய்த தளிர்"
         },
         {
           "form": "ரன்னார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அன்னார்",
+          "urichol": "உவம உருபு",
+          "etymology": "போன்றவர்",
+          "gloss": "போன்றவர்கள்"
         }
       ]
     },
@@ -125,30 +125,90 @@
       "words": [
         {
           "form": "விடுப்பர்தங்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "விடுப்பர் + தம்",
+          "urichol": "வினைமுற்று",
+          "etymology": "அனுப்புவர் + தம்முடைய",
+          "gloss": "அனுப்புவார்கள் தம்"
         },
         {
           "form": "கையால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கை",
+          "urichol": "மூன்றாம் வேற்றுமை உருபு",
+          "etymology": "கையின் மூலம்",
+          "gloss": "கையால்"
         },
         {
           "form": "தொழுது.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தொழு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "வணங்கி",
+          "gloss": "வணங்கி"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பொதுமகளிர்",
+      "category": "பண்பாடு",
+      "description": "பொருளுக்காகப் பழகும் கணிகையர் அல்லது பொதுமகளிர் இயல்பை இப்பாடல் விவரிக்கிறது.",
+      "sourceVerse": "naladiyar_373",
+      "references": []
+    },
+    {
+      "title": "செங்கண்மால்",
+      "category": "வரலாறு",
+      "description": "செங்கண்மால் என்பது சிவந்த கண்களையுடைய திருமாலக் குறிக்கும்.",
+      "sourceVerse": "naladiyar_373",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:31.602701+00:00"
+  },
+  "yazhi_urai": "வானத்துத் தேவர்கள் கும்பிடுகிற திருமாளே ஆனாலும் சரி, கைமாறாக எதையும் கொடுக்கக் காசு இல்லாதவரைப் பார்த்தால், பூவைப்போன்ற மென்மையான பொதுமகளிர் கும்பிட்டபடியே அங்கிருந்து அனுப்பிவிடுவார்கள். அதாவது, பணம் இல்லாதவர்களைப் பொதுமகளிர் மதிக்க மாட்டார்கள்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:31.602701+00:00"
+  },
+  "transliteration": "aṅkaṇ vi-sumbiṉ amarar toḻappa-duñ\nseṅkaṇmā lāyiṉum ākamaṉ- taṅkaik\nkoḍuppatoṉ ṟillāraik koy-taḷi\nraṉṉār viḍuppartaṅ kaiyāl toḻudu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:31.602701+00:00"
+  },
+  "poetics": "இந்நாலடியார் பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்தது. முதல் எழுத்து ஒன்றிவரும் மோனை மற்றும் இரண்டாம் எழுத்து ஒன்றிவரும் எதுகை நயங்கள் பாடலில் வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:31.602701+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:47:31.602701+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T214922Z-ff150d",
+    "generatedAt": "2026-12-07T21:50:49.686717+00:00"
+  }
 }

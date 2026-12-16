@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இடம்பட மெய்ஞ்ஞானம் கற்பினும் என்றும்\nஅடங்காதார் என்றும் அடங்கார் - தடங்கண்ணாய்\nஉப்போடு நெய்பால் தயிர்காயம் பெய்திடினும்\nகைப்பறா பேய்ச்சுரையின் காய்.",
-  "urai": null,
+  "urai": "பெரிய கண்களை உடையவளே, பேய்ச்சுரையின் காயோடு உப்பு, நெய், பால், தயிர் மற்றும் பெருங்காயம் ஆகியவற்றைக் சேர்த்துச் சமைத்தாலும் அதன் கசப்புத்தன்மை நீங்காது. அதைப் போல, அடக்கமில்லாதவர்கள் எவ்வளவுதான் அகலமான மெய்ஞ்ஞான நூல்களைக் கற்றாலும், எப்போதும் அடக்கமுடையவர்களாக மாற மாட்டார்கள். தீய இயல்புடையவர்கள் கல்வி கற்றாலும் தங்கள் குணத்தை மாற்றிக் கொள்ள மாட்டார்கள் என்பதை இப்பாடல் விளக்குகிறது.",
   "english": "Wisdom cannot benefit the undisciplined. O wide-eyed one! though you cook the wild gourd pouring in salt, ghee, milk, curds, and spices, it never loses its bitterness. So those who never discipline themselves, though they may learn extensive works of true wisdom, never become disciplined.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இடம்பட",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இடம்",
+          "urichol": "இடைச்சொல் / வினையெச்சம்",
+          "etymology": "இடம் + பட",
+          "gloss": "அகலமாக அல்லது விரிவாக"
         },
         {
           "form": "மெய்ஞ்ஞானம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "மெய்ஞ்ஞானம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "மெய் + ஞானம்",
+          "gloss": "உண்மையான அறிவு"
         },
         {
           "form": "கற்பினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கல்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கல் + பின் + உம்",
+          "gloss": "கற்றாலும்"
         },
         {
           "form": "என்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று + உம்",
+          "gloss": "எப்பொழுதும்"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "அடங்காதார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடங்கு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அடங்கு + ஆ + ஆர்",
+          "gloss": "அடக்கமில்லாதவர்கள்"
         },
         {
           "form": "என்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்று",
+          "urichol": "இடைச்சொல்",
+          "etymology": "என்று + உம்",
+          "gloss": "எப்பொழுதும்"
         },
         {
           "form": "அடங்கார்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அடங்கு",
+          "urichol": "வினைமுற்று",
+          "etymology": "அடங்கு + ஆர்",
+          "gloss": "அடக்கமாக மாட்டார்கள்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "தடங்கண்ணாய்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தடம் கண்",
+          "urichol": "விளிப்பெயர்",
+          "etymology": "தடம் + கண் + ஆய்",
+          "gloss": "பெரிய கண்களை உடையவளே"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "உப்போடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "உப்பு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "உப்பு + ஓடு",
+          "gloss": "உப்புடன்"
         },
         {
           "form": "நெய்பால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நெய் பால்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நெய் + பால்",
+          "gloss": "நெய் மற்றும் பால்"
         },
         {
           "form": "தயிர்காயம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தயிர் காயம்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "தயிர் + காயம் (பெருங்காயம்)",
+          "gloss": "தயிர் மற்றும் பெருங்காயம்"
         },
         {
           "form": "பெய்திடினும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெய்",
+          "urichol": "வினையெச்சம்",
+          "etymology": "பெய் + இடினும்",
+          "gloss": "இட்டுச் சமைத்தாலும்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கைப்பறா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கைப்பு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "கைப்பு + அறா (நீங்காத)",
+          "gloss": "கசப்பு நீங்காத"
         },
         {
           "form": "பேய்ச்சுரையின்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பேய்ச்சுரை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பேய் + சுரை + இன்",
+          "gloss": "பேய்ச்சுரைச் செடியின்"
         },
         {
           "form": "காய்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காய்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "காய்",
+          "gloss": "காய்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "பேய்ச்சுரை",
+      "category": "பண்பாடு",
+      "description": "பேய்ச்சுரை என்பது எவ்வளவே சுவையான பொருள்களைச் சேர்த்துக் சமைத்தாலும் தன் இயல்பான கசப்பை மாற்றிக் கொள்ளாத ஒரு நச்சுத் தாவரக் காய் ஆகும்.",
+      "sourceVerse": "naladiyar_116",
+      "references": []
+    },
+    {
+      "title": "மெய்ஞ்ஞானம்",
+      "category": "சொல்",
+      "description": "மெய்மை + ஞானம் இணைந்து உண்மையான அறிவு அல்லது மெய்யுணர்வு எனப் பொருள்படும்.",
+      "sourceVerse": "naladiyar_116",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:30.492783+00:00"
+  },
+  "yazhi_urai": "பெரிய கண்களை உடையவளே, பேய்ச்சுரைக் காயுடன் எதைச் சேர்த்துக் சமைத்தாலும் அது கசக்கத்தான் செய்யும். அதுபோல, மனம் அடங்காதவர்கள் எத்த Jனையோ நல்ல நூல்களைக் கற்றாலும் அவர்களின் குணம் மாறாது.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:30.492783+00:00"
+  },
+  "transliteration": "iṭampaṭa meyññāṉam kaṟpiṉum eṉṟum\naṭaṅkātār eṉṟum aṭaṅkār - taṭaṅkaṇṇāy\nuppōṭu neypāl tayir-kāyam peytiṭiṉum\nkaippaṟā pēyc-curaiyiṉ kāy.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:30.492783+00:00"
+  },
+  "poetics": "இப்பாடல் நாலடியாரைச் சேர்ந்த பன்னிரண்டு சீர்களைக் கொண்ட சிந்தியல் வெண்பா (அல்லது திருக்குறள் வெண்பாவிற்குரிய இலக்கணமான இன்னிசை வெண்பா வகையைச் சார்ந்தது). நான்கு அடிகளைக் கொண்டு, மோனை மற்றும் எதுகை நயங்களுடன் அமைந்துள்ளது.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:30.492783+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:30.492783+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:39:30.492783+00:00"
+  }
 }

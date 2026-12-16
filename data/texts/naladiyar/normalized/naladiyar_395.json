@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "கண்கயல் என்னும் கருத்தினால் காதலி\nபின்சென்றது அம்ம சிறுசிரல் - பின்சென்றும்\nஊக்கி யெழுந்தும் எறிகல்லா ஒண்புருவம்\nகோட்டிய வில்வாக் கறிந்து.",
-  "urai": null,
+  "urai": "என் காதலியின் கண்கள் கயல் மீன் என்று கருதி, சிறிய மீன்கொத்திப் பறவை அவளது பின்னே சென்றது. அப்படிப் பின்னே சென்றும், உயர எழுந்து பறந்தும், அவளது ஒளியமைந்த புருவங்கள் வளைந்த வில்லைப் போன்றன என்பதை அறிந்து அது மீன் மேல் பாயாமல் திரும்பிவிட்டது. காதலியின் கண்களைக் கயல் மீன் என்றும், அவளது புருவங்களை வில் என்றும் கண்டு பறவை வியந்ததாகத் தலைவன் கூறுகிறான்.",
   "english": "The lover in a figure praises the lustre of his beloved's eye, and the beauty of her arched brow; and indicates also his own timid reverence ‘The little kingfisher seeing the eyes of my beloved (as she was disporting in the tank) and taking them for carp, followed her; but though it followed, and poised itself aloft, it darted not down, recognising her gleaming brow bent above them as a bow!",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "கண்கயல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கண் + கயல்",
+          "urichol": "பெயரெச்சம் / இருபெயரொட்டுப் பண்புத்தொகை",
+          "etymology": "கண் போன்ற கயல் அல்லது கயல் போன்ற கண்",
+          "gloss": "கயல் மீன் போன்ற கண்கள்"
         },
         {
           "form": "என்னும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "என்னு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "என்கின்ற என்னும் பொருள் தரும் சொல்",
+          "gloss": "என்று சொல்லweகூடிய"
         },
         {
           "form": "கருத்தினால்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கருத்து",
+          "urichol": "கருவிப் பொருள் ஏழாம் வேற்றுமை / மூன்றாம் வேற்றுமை",
+          "etymology": "கருத்து என்னும் சொல்லிலிருந்து உருவானது",
+          "gloss": "எண்ணத்தினால் / நினைப்பினால்"
         },
         {
           "form": "காதலி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "காதல்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "அன்பு அல்லது விருப்பம் உடையவள்",
+          "gloss": "தலைவி / காதலி"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பின்சென்றது",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்செல்",
+          "urichol": "வினைமுற்று",
+          "etymology": "பின் + செல்",
+          "gloss": "பின்னே சென்றது"
         },
         {
           "form": "அம்ம",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அம்ம",
+          "urichol": "அசைக் சொல் / வியப்புஇடைச்சொல்",
+          "etymology": "பண்டைய இலக்கியத்தில் வியப்பைக் குறிக்கும் இடைச்சொல்",
+          "gloss": "வியப்புக்குரிய வியப்பிடைச்சொல்"
         },
         {
           "form": "சிறுசிரல்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை + சிரல்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "சிறிய சிரல் பறவை",
+          "gloss": "சிறிய மீன்கொத்திப் பறவை"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "பின்சென்றும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பின்செல்",
+          "urichol": "இடைச்சொல் எச்சம்",
+          "etymology": "பின் சென்று + உம்",
+          "gloss": "பின்னே சென்றும்"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "ஊக்கி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஊக்கு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "முன்னே செலுத்தி அல்லது முயற்சி செய்து",
+          "gloss": "முயன்று / ஊக்கம் கொண்டு"
         },
         {
           "form": "யெழுந்தும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எழு",
+          "urichol": "வினையெச்சம்",
+          "etymology": "எழுந்து + உம்",
+          "gloss": "மேலே எழுந்தும்"
         },
         {
           "form": "எறிகல்லா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "எறி",
+          "urichol": "ஈறுகெட்ட எதிர்மறைப் பெயரெச்சம்",
+          "etymology": "எறிய இயலாத / அடிக்க இயலாத",
+          "gloss": "மீன் மீது பாயாத / எறியாத"
         },
         {
           "form": "ஒண்புருவம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஒளி + புருவம்",
+          "urichol": "பண்புத்தொகை",
+          "etymology": "ஒளியமைந்த புருவம்",
+          "gloss": "ஒளியமைந்த புருவங்கள்"
         }
       ]
     },
@@ -132,30 +132,90 @@
       "words": [
         {
           "form": "கோட்டிய",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "கோட்டு",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "வளைந்த என்னும் பொருள்",
+          "gloss": "வளைந்த"
         },
         {
           "form": "வில்வாக்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வில்",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "வில் போன்ற வடிவம்",
+          "gloss": "வில் போன்ற அமைப்பை"
         },
         {
           "form": "கறிந்து.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அறி",
+          "urichol": "வினையெச்சம்",
+          "etymology": "கண்டு + அறிந்து (கறிந்து என வந்தது)",
+          "gloss": "அறிந்து கொண்டு"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "மீன்கொத்திப் பறவை (சிரல்)",
+      "category": "பண்பாடு",
+      "description": "சங்க இலக்கியங்களில் நீர்நிலைகளில் மீன் பிடிக்கும் மீன்கொத்திப் பறவை 'சிரல்' என்று அழைக்கப்படுகிறது. இதன் இயல்பு சங்கக் கவிதைகளில் உவமைக்காகப் பயன்படுத்தப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_395",
+      "references": []
+    },
+    {
+      "title": "கண் உவமை",
+      "category": "இலக்கணம்",
+      "description": "காதலியின் கண்கள் கயல் மீனுடன் ஒப்பிடப்படுவது தமிழ்ப் பாடல்களில் பரவலாகக் காணங்கும் மரபு உவமையாகும்.",
+      "sourceVerse": "naladiyar_395",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.521895+00:00"
+  },
+  "yazhi_urai": "காதலியின் கண்கள் மீன் போலவே இருக்கின்றன என்று நினைத்து ஒரு சிறிய மீன்கொத்திப் பறவை அவளைப் பின் தொடர்ந்து சென்றது. ஆனால், அவளது வில் போன்ற புருவங்களைப் பார்த்தவுடன், அது மீன் மீது பாயாமல் தயங்கி நின்றுவிட்டது. காதலியின் அழகிய முகத்தோற்றத்தை இயற்கை நயமாகத் தலைவன் இப்படிக் கூறுகிறான்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.521895+00:00"
+  },
+  "transliteration": "kaṇkayal eṉṉum karuttiṉāl kātali\npiṉceṉṟatu amma siṟusiral - piṉceṉṟum\nūkki yeṉṟum eṟikallā oṇpuruvam\nkoṭṭiya vilvāk kaṟintu.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.521895+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட நாலடி வெண்பா யாப்பில் அமைந்தது. முதலடி முதல் ஈற்றடி வரை வெண்பாவிற்கான இலக்கண நெறிகளைப் பெற்றுள்ளது. சொல்லப்பட்ட சொற்களுக்கு இடையே மோனை மற்றும் எதுகைத் தொடைநலன்கள் முறைப்படி வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.521895+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.521895+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:48:25.521895+00:00"
+  }
 }

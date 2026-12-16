@@ -7,7 +7,7 @@
   "poet": "பல புலவர்கள்",
   "tinai": "unknown",
   "sangamTamil": "இசைந்த சிறுமை இயல்பிலா தார்கண்,\nபசைந்த துணையும் பரிவாம் - அசைந்த\nநகையேயும் வேண்டாத நல்லறிவி னார்கண்\nபகையேயும் பாடு பெறும்.",
-  "urai": null,
+  "urai": "நல்ல இயல்புகள் இல்லாத சிறிய மனிதர்களிடம் நாம் நட்பு கொண்டால், எந்த அளவுக்கு நாம் அன்பு செலுத்துகிறோமோ அந்த அளவுக்குத் துன்பமே மிஞ்சும். ஆனால், விளையாட்டாகக் கூடத் தவறு செய்ய விரும்பாத நல்ல அறிவுடைய பெரியோர்களின் பகைகூட நமக்குச் சிறப்பினையும் பெருமையையும் தரும்.",
   "english": "Enmity of the wise better than friendship of the mean. In proportion to the degree of one's intimacy with men essentially mean and without good qualities sorrow accrues; but even the hostility of those who do not desire forbidden things even in jest will confer dignity.",
   "englishMeta": {
     "provider": "projectmadurai",
@@ -23,31 +23,31 @@
       "words": [
         {
           "form": "இசைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இசை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "இசைதல் என்பதிலிருந்து",
+          "gloss": "பொருந்திய"
         },
         {
           "form": "சிறுமை",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "சிறுமை",
+          "urichol": "பண்புப்பெயர்",
+          "etymology": "சிறுமையிலிருந்து",
+          "gloss": "குற்றமான குணம்"
         },
         {
           "form": "இயல்பிலா",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "இயல்பு",
+          "urichol": "ஈறுகெட்ட எதிர்மறை பெயரெச்சம்",
+          "etymology": "இயல்பு + இலா",
+          "gloss": "நற்பண்பு இல்லாத"
         },
         {
           "form": "தார்கண்,",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "தாள்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "தார் + கண்",
+          "gloss": "இடத்து"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "words": [
         {
           "form": "பசைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பசை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "பசைதல் (அன்புசெய்தல்)",
+          "gloss": "அன்பு செய்த"
         },
         {
           "form": "துணையும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "துணை",
+          "urichol": "இடைச்சொல்",
+          "etymology": "துணை + உம்",
+          "gloss": "அளவுக்கும்"
         },
         {
           "form": "பரிவாம்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பரிவு",
+          "urichol": "பயநிலை",
+          "etymology": "பரிவு + ஆம்",
+          "gloss": "துன்பமாகும்"
         },
         {
           "form": "-",
@@ -85,10 +85,10 @@
         },
         {
           "form": "அசைந்த",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "அசை",
+          "urichol": "பெயரெச்சம்",
+          "etymology": "அசைதல்",
+          "gloss": "தவறிய / அசந்த"
         }
       ]
     },
@@ -98,31 +98,31 @@
       "words": [
         {
           "form": "நகையேயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நகை",
+          "urichol": "உம்மைத்தொகை",
+          "etymology": "நகை + ஏ + உம்",
+          "gloss": "சிரிப்பினையும்"
         },
         {
           "form": "வேண்டாத",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "வேண்டு",
+          "urichol": "எதிர்மறை பெயரெச்சம்",
+          "etymology": "வேண்டு + ஆத",
+          "gloss": "விரும்பாத"
         },
         {
           "form": "நல்லறிவி",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "நல்லறிவு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "நல் + அறிவு",
+          "gloss": "மெய்யறிவு உடைய"
         },
         {
           "form": "னார்கண்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "ஆள்",
+          "urichol": "ஏழாம் வேற்றுமை உருபு",
+          "etymology": "ஆர் + கண்",
+          "gloss": "இடத்து"
         }
       ]
     },
@@ -132,30 +132,83 @@
       "words": [
         {
           "form": "பகையேயும்",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பகை",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பகை + ஏ + உம்",
+          "gloss": "பகையும்கூட"
         },
         {
           "form": "பாடு",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பாடு",
+          "urichol": "பெயர்ச்சொல்",
+          "etymology": "பாடு",
+          "gloss": "பெருமை"
         },
         {
           "form": "பெறும்.",
-          "root": null,
-          "urichol": null,
-          "etymology": null,
-          "gloss": null
+          "root": "பெறு",
+          "urichol": "வினைமுற்று",
+          "etymology": "பெறுதல்",
+          "gloss": "அடையும்"
         }
       ]
     }
   ],
-  "culturalNotes": [],
+  "culturalNotes": [
+    {
+      "title": "நல்லோர் பகை",
+      "category": "பண்பாடு",
+      "description": "தீயவர்களின் நட்பை விட நல்லவர்களின் பகையே சிறந்தது என்ற உயர்ந்த அறக்கருத்து இதில் கூறப்பட்டுள்ளது.",
+      "sourceVerse": "naladiyar_187",
+      "references": []
+    }
+  ],
   "audioUrl": null,
   "source": "https://www.projectmadurai.org/pm_etexts/utf8/pmuni0016.html; https://www.projectmadurai.org/pm_etexts/utf8/pmuni0711.html",
-  "verified": false
+  "verified": false,
+  "uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.885069+00:00"
+  },
+  "yazhi_urai": "கெட்ட குணம் உள்ளவங்களோட நட்பு வச்சுக்கிட்டா நமக்குத் துன்பம் தான் கிடைக்கும். ஆனா, தப்பு பண்ணாத நல்ல அறிவாளிகளோட பகை கூட நமக்கு நல்லது தான் செய்யும், பெருமை தரும்.",
+  "yazhi_uraiMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.885069+00:00"
+  },
+  "transliteration": "isainta ciṟumai iyalpilā tārkaṇ,\npacainta tuṇaiyum parivām - acainta\nnakaiyēyum vēṇṭāta nallarivi ṉārkaṇ\npakaiyēyum pāṭu peṟum.",
+  "transliterationMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.885069+00:00"
+  },
+  "poetics": "இப்பாடல் நான்கு அடிகளைக் கொண்ட வெண்பா யாப்பில் அமைந்துள்ளது. இதில் மோனை மற்றும் எதுகை நயங்கள் முறையாக வந்துள்ளன.",
+  "poeticsMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.885069+00:00"
+  },
+  "notesMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.885069+00:00"
+  },
+  "etymologyMeta": {
+    "provider": "openrouter",
+    "model": "google/gemini-3.5-flash-lite",
+    "promptVersion": "avai-study-layers-v1",
+    "runId": "avai-layers-20261207T213559Z-a3463c",
+    "generatedAt": "2026-12-07T21:41:25.885069+00:00"
+  }
 }
