@@ -27,6 +27,14 @@ _LOCK = threading.Lock()
 # copy an operator can still recover (#150).
 _LOAD_FAILED = False
 
+# Why the last load failed, and whether that failure has been logged. The module
+# is imported before ``api/app.py`` calls ``telemetry.configure_logging()``, so a
+# warning emitted from ``_load`` would fall through to ``lastResort`` as
+# unstructured stderr. The warning waits for the first call on a path where the
+# JSON handlers are installed (#150 review).
+_LOAD_ERROR: str | None = None
+_LOAD_WARNED = False
+
 
 def _empty_graph() -> dict[str, Any]:
     return {
@@ -40,33 +48,76 @@ def _empty_graph() -> dict[str, Any]:
     }
 
 
+def _validate_graph(payload: Any) -> None:
+    """Reject a payload the upserts cannot index (#150 review).
+
+    ``json`` accepts ``{"nodes": [1]}`` or ``{"edges": [{}]}``; those loaded as
+    a graph and then raised ``TypeError`` / ``KeyError`` from
+    :func:`record_interaction`, which promises never to raise. An entry without
+    ``weight`` is fine — the upserts start it at zero.
+    """
+    if not isinstance(payload, dict):
+        raise ValueError("expected a JSON object")
+    for field in ("nodes", "edges"):
+        if not isinstance(payload.get(field), list):
+            raise ValueError(f"expected '{field}' to be a list")
+    for index, node in enumerate(payload["nodes"]):
+        if not isinstance(node, dict) or not isinstance(node.get("id"), str):
+            raise ValueError(f"nodes[{index}] is not an object with a string 'id'")
+        _validate_weight(node, f"nodes[{index}]")
+    for index, edge in enumerate(payload["edges"]):
+        if not isinstance(edge, dict) or not all(
+            isinstance(edge.get(key), str) for key in ("source", "target", "rel")
+        ):
+            raise ValueError(
+                f"edges[{index}] is not an object with string "
+                "'source', 'target' and 'rel'"
+            )
+        _validate_weight(edge, f"edges[{index}]")
+
+
+def _validate_weight(entry: dict, label: str) -> None:
+    weight = entry.get("weight", 0)
+    if isinstance(weight, bool) or not isinstance(weight, (int, float)):
+        raise ValueError(f"{label} has a non-numeric weight")
+
+
+def _warn_load_failure() -> None:
+    """Report a failed load once, after the logging handlers are configured."""
+    global _LOAD_WARNED
+    if not _LOAD_FAILED or _LOAD_WARNED:
+        return
+    _LOAD_WARNED = True
+    logger.warning(
+        "interaction graph unreadable: %s (%s); starting from an empty graph "
+        "in memory and leaving the damaged file in place",
+        GRAPH_FILE,
+        _LOAD_ERROR,
+        extra={"act": "interaction_graph_load", "graph_file": str(GRAPH_FILE)},
+    )
+
+
 def _load() -> dict[str, Any]:
     """Read the persisted graph, reporting a damaged file instead of hiding it.
 
-    A file that does not parse, or parses to something that is not a graph, is a
-    warning naming the file — not a silent reset to an empty graph. The file is
-    left in place and :func:`_save` stops writing, so the next turn cannot
-    overwrite what an operator can still recover (#150).
+    A file that does not parse, or parses to something that is not a graph, is
+    recorded here — not logged — and reported by :func:`_warn_load_failure` on
+    first use, because this runs at import, before the JSON handlers exist. The
+    file is left in place and :func:`_save` stops writing, so the next turn
+    cannot overwrite what an operator can still recover (#150).
     """
-    global _LOAD_FAILED
+    global _LOAD_FAILED, _LOAD_ERROR, _LOAD_WARNED
     _LOAD_FAILED = False
+    _LOAD_ERROR = None
+    _LOAD_WARNED = False
     if not GRAPH_FILE.exists():
         return _empty_graph()
     try:
         payload = json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
-        if not isinstance(payload, dict) or not all(
-            isinstance(payload.get(field), list) for field in ("nodes", "edges")
-        ):
-            raise ValueError("expected an object with 'nodes' and 'edges' lists")
+        _validate_graph(payload)
     except (json.JSONDecodeError, OSError, ValueError) as exc:
         _LOAD_FAILED = True
-        logger.warning(
-            "interaction graph unreadable: %s (%s); starting from an empty graph "
-            "in memory and leaving the damaged file in place",
-            GRAPH_FILE,
-            exc,
-            extra={"act": "interaction_graph_load", "graph_file": str(GRAPH_FILE)},
-        )
+        _LOAD_ERROR = str(exc)
         return _empty_graph()
     return payload
 
@@ -76,8 +127,9 @@ _INTERACTION_GRAPH = _load()
 
 def _save() -> None:
     if _LOAD_FAILED:
-        # The loader already logged why. Writing now would replace a file we
-        # could not read with an empty graph (#150).
+        # Say why once, and do not replace a file we could not read with an
+        # empty graph (#150).
+        _warn_load_failure()
         return
     GRAPH_FILE.parent.mkdir(parents=True, exist_ok=True)
     tmp = GRAPH_FILE.with_suffix(".json.tmp")
@@ -92,7 +144,7 @@ def _upsert_node(node_id: str, node_type: str, label: str) -> dict:
     if node is None:
         node = {"id": node_id, "label": label, "type": node_type, "weight": 0}
         _INTERACTION_GRAPH["nodes"].append(node)
-    node["weight"] += 1
+    node["weight"] = node.get("weight", 0) + 1
     return node
 
 
@@ -108,7 +160,7 @@ def _upsert_edge(source: str, target: str, rel: str) -> dict:
     if edge is None:
         edge = {"source": source, "target": target, "rel": rel, "weight": 0}
         _INTERACTION_GRAPH["edges"].append(edge)
-    edge["weight"] += 1
+    edge["weight"] = edge.get("weight", 0) + 1
     return edge
 
 
@@ -116,6 +168,7 @@ def record_interaction(pulavar: str, citations: list[dict[str, Any]]) -> None:
     """Grow the interaction graph from one agent turn's citations. A no-op
     (and never raises) when there is nothing to attribute — an uncited
     response teaches the graph nothing."""
+    _warn_load_failure()
     if not citations:
         return
     agent_id = f"agent:{pulavar}"

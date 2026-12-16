@@ -97,6 +97,97 @@ def test_a_damaged_graph_file_is_not_saved_over(monkeypatch, caplog):
     assert len(_records(caplog, GRAPH_LOGGER)) == 1, "still one warning"
 
 
+@pytest.mark.parametrize(
+    "damaged_text",
+    [
+        '{"nodes": [1], "edges": []}',
+        '{"nodes": [{"id": 3}], "edges": []}',
+        '{"nodes": [{"id": "agent:x", "weight": "many"}], "edges": []}',
+        '{"nodes": [], "edges": [{}]}',
+        '{"nodes": [], "edges": [{"source": "a", "target": "b"}]}',
+    ],
+    ids=[
+        "node-not-object",
+        "node-id-not-string",
+        "node-weight-not-numeric",
+        "edge-not-object",
+        "edge-missing-rel",
+    ],
+)
+def test_a_graph_with_unusable_entries_is_damage_not_a_crash(
+    monkeypatch, caplog, damaged_text
+):
+    """A parseable file whose entries the upserts cannot index is still damage.
+
+    ``json.loads`` alone accepted these; ``record_interaction`` then raised
+    ``TypeError`` / ``KeyError`` from ``_upsert_node`` / ``_upsert_edge`` despite
+    its never-raises contract (#150 review).
+    """
+    damaged = interaction_graph.GRAPH_FILE
+    damaged.write_text(damaged_text, encoding="utf-8")
+
+    with caplog.at_level("WARNING", logger=GRAPH_LOGGER):
+        monkeypatch.setattr(
+            interaction_graph, "_INTERACTION_GRAPH", interaction_graph._load()
+        )
+        interaction_graph.record_interaction(
+            "avvaiyar", [{"poem": "kurunthokai", "tinai": "kurinji"}]
+        )
+
+    records = _records(caplog, GRAPH_LOGGER)
+    assert len(records) == 1
+    assert records[0].act == "interaction_graph_load"
+    assert str(damaged) in records[0].getMessage()
+    assert damaged.read_text(encoding="utf-8") == damaged_text, (
+        "the unusable file must be kept for recovery, not overwritten"
+    )
+
+
+def test_the_load_failure_is_reported_on_first_use_not_at_import(monkeypatch, caplog):
+    """``api/app.py`` imports this module before it installs the JSON handlers.
+
+    A warning raised inside ``_load`` therefore reached ``lastResort`` as plain
+    stderr without ``act`` / ``graph_file``, and nothing reported the write
+    lockout afterwards. The warning waits for the first call instead (#150
+    review).
+    """
+    damaged = interaction_graph.GRAPH_FILE
+    damaged.write_text("{not json", encoding="utf-8")
+
+    with caplog.at_level("WARNING", logger=GRAPH_LOGGER):
+        monkeypatch.setattr(
+            interaction_graph, "_INTERACTION_GRAPH", interaction_graph._load()
+        )
+        assert _records(caplog, GRAPH_LOGGER) == [], "the import-time load stays quiet"
+        interaction_graph.record_interaction("avvaiyar", [{"poem": "kurunthokai"}])
+
+    records = _records(caplog, GRAPH_LOGGER)
+    assert len(records) == 1
+    assert records[0].act == "interaction_graph_load"
+    assert records[0].graph_file == str(damaged)
+
+
+def test_a_graph_without_entry_weights_is_still_usable(monkeypatch, caplog):
+    """A hand-edited entry without ``weight`` grows from zero instead of raising."""
+    interaction_graph.GRAPH_FILE.write_text(
+        '{"nodes": [{"id": "agent:avvaiyar", "label": "avvaiyar",'
+        ' "type": "agent"}], "edges": [{"source": "agent:avvaiyar",'
+        ' "target": "poem:kurunthokai", "rel": "DISCUSSED"}]}',
+        encoding="utf-8",
+    )
+
+    with caplog.at_level("WARNING", logger=GRAPH_LOGGER):
+        monkeypatch.setattr(
+            interaction_graph, "_INTERACTION_GRAPH", interaction_graph._load()
+        )
+        interaction_graph.record_interaction("avvaiyar", [{"poem": "kurunthokai"}])
+
+    assert _records(caplog, GRAPH_LOGGER) == []
+    graph = interaction_graph.snapshot()
+    assert [node["weight"] for node in graph["nodes"]] == [1]
+    assert [edge["weight"] for edge in graph["edges"]] == [1]
+
+
 def test_a_malformed_citation_reply_is_reported_with_the_request_id(caplog):
     """#150 M2: the warning carries the request id and no user text."""
     telemetry.bind_request_context(request_id="req-malformed-1")
