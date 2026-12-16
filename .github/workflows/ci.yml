@@ -1,11 +1,17 @@
 name: CI
 
+# `docs/avai/TAMIL_REVIEW.md` and `mobile/**` are inputs to tests that run here:
+# frontend/src/data/avaiTamilReview.test.js reads the Tamil worksheet and imports
+# mobile/scripts/avaiReviewGate.mjs. A signing change touches only the worksheet,
+# so without these two paths it would run no CI at all (#230 review).
 on:
   pull_request:
     branches:
       - main
     paths:
       - 'frontend/**'
+      - 'mobile/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
       - 'data/**'
       - 'backend/python/**'
       - 'agents/**'
@@ -15,6 +21,8 @@ on:
       - main
     paths:
       - 'frontend/**'
+      - 'mobile/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
       - 'data/**'
       - 'backend/python/**'
       - 'agents/**'

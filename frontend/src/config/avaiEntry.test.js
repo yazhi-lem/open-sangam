@@ -72,15 +72,19 @@ function importGraph(entry) {
   return seen
 }
 
-/** Packages the Avai shell may import. three.js, the reader or a new library
- * must not enter the APK by accident. */
+/** Packages the Avai shell may import. The reader or a new library must not
+ * enter the APK by accident. three.js / @react-three/* are pinned in by the
+ * 300-pillar avai mandapam (#236), which is an Avai feature. */
 const ALLOWED_PACKAGES = [
+  '@react-three/drei',
+  '@react-three/fiber',
   'dompurify',
   'lucide-react',
   'marked',
   'react',
   'react-dom/client',
   'react-router-dom',
+  'three',
   'zustand',
 ]
 
@@ -113,7 +117,8 @@ test('the Avai entry never reaches the reader, the poem loaders or three.js', ()
   }
   for (const pkg of packages) {
     assert.ok(
-      ALLOWED_PACKAGES.includes(pkg) || pkg.startsWith('@fontsource/'),
+      ALLOWED_PACKAGES.some((allowed) => pkg === allowed || pkg.startsWith(`${allowed}/`)) ||
+        pkg.startsWith('@fontsource/'),
       `unexpected package in the Avai bundle: ${pkg}`,
     )
   }
