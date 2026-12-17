@@ -47,10 +47,19 @@ export const LIMITS = Object.freeze({
   webAssetsBytes: 4_500_000,
 })
 
-/** Every measured field must be a non-negative integer. */
-const SIZE_FIELDS = ['downloadBytes', 'payloadBytes', 'webAssetsBytes']
+/** Every measured field must be a positive integer; see `checkBudget`. */
+export const SIZE_FIELDS = Object.freeze(['downloadBytes', 'payloadBytes', 'webAssetsBytes'])
 
-/** A limit may not sit more than this far above the build it was set from. */
+/**
+ * A limit may not sit more than this far above the *recorded* measurement.
+ *
+ * This is not a guard against rubber-stamping by itself: the reference and the
+ * limits live in the same file, so one commit can raise a limit and re-record
+ * the build together and still pass. What it does forbid is raising a limit
+ * without writing down a build that justifies it. Whether the re-recorded
+ * build is an acceptable reason is a review question, and the commit has to
+ * say why.
+ */
 export const MAX_DRIFT = 3
 
 /**
@@ -58,7 +67,13 @@ export const MAX_DRIFT = 3
  *
  * Throws on a malformed measurement: a missing field is a broken workflow, and
  * answering "inside budget" because a number was absent is the silent fallback
- * this repository does not allow.
+ * this repository does not allow. A field that reads 0 is that same failure one
+ * step later — the APK was measured, but nothing matched what the field counts.
+ * `webAssetsBytes` is the one to watch: it counts entries under
+ * `assets/public/`, a prefix that only holds while `cap sync` writes the web
+ * build there, so a layout change turns the web-asset budget into `0 <= 4500000`
+ * and every build passes forever. A positive integer is required for exactly
+ * that reason.
  *
  * @returns {{ok: boolean, breaches: Array<{field: string, limit: number, actual: number}>}}
  */
@@ -68,8 +83,8 @@ export function checkBudget(measured, limits = LIMITS) {
   }
   for (const field of SIZE_FIELDS) {
     const value = measured[field]
-    if (!Number.isInteger(value) || value < 0) {
-      throw new TypeError(`apk budget: measured.${field} must be a non-negative integer, got ${JSON.stringify(value)}`)
+    if (!Number.isInteger(value) || value <= 0) {
+      throw new TypeError(`apk budget: measured.${field} must be a positive integer, got ${JSON.stringify(value)}`)
     }
   }
   const breaches = []

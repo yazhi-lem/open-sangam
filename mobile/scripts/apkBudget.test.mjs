@@ -18,13 +18,12 @@ import {
   LIMITS,
   MAX_DRIFT,
   REFERENCE_MEASUREMENT,
+  SIZE_FIELDS,
   checkBudget,
   formatReport,
 } from './apkBudget.mjs'
 
 const BUDGET = fileURLToPath(new URL('./apkBudget.mjs', import.meta.url))
-
-const SIZE_FIELDS = ['downloadBytes', 'payloadBytes', 'webAssetsBytes']
 
 /** The reference build, with one field pushed over its limit. */
 const over = (field) => ({ ...REFERENCE_MEASUREMENT, [field]: LIMITS[field] + 1 })
@@ -59,16 +58,33 @@ test('a measurement that is missing a field is an error, not a pass', () => {
     delete measured[field]
     assert.throws(() => checkBudget(measured), /measured\./, `${field} absent must throw`)
   }
-  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, downloadBytes: '7040416' }), /non-negative integer/)
-  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, payloadBytes: -1 }), /non-negative integer/)
+  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, downloadBytes: '7040416' }), /positive integer/)
+  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, payloadBytes: -1 }), /positive integer/)
   assert.throws(() => checkBudget(null), /must be an object/)
 })
 
-test('the budget is a budget, not a rubber stamp', () => {
+test('a measurement of 0 is an error, not a free pass', () => {
+  // 0 is what `webAssetsBytes` becomes the day `cap sync` stops writing the web
+  // build under `assets/public/`: the APK was read, but nothing matched the
+  // prefix. Passing that would disable the web-asset budget silently.
+  for (const field of SIZE_FIELDS) {
+    assert.throws(
+      () => checkBudget({ ...REFERENCE_MEASUREMENT, [field]: 0 }),
+      /positive integer/,
+      `${field} reading 0 means nothing was measured; it must fail rather than pass`,
+    )
+  }
+})
+
+test('every limit is justified by a recorded measurement', () => {
+  // This proves the limits cannot be raised without writing down the build they
+  // came from. It cannot prove the build is a good reason: one commit can raise
+  // a limit and re-record the reference together, which is why the commit that
+  // does it has to say why.
   for (const field of SIZE_FIELDS) {
     assert.ok(
       LIMITS[field] <= REFERENCE_MEASUREMENT[field] * MAX_DRIFT,
-      `${field} limit drifted more than ${MAX_DRIFT}x above the ${REFERENCE_MEASUREMENT.commit} build`,
+      `${field} limit drifted more than ${MAX_DRIFT}x above the recorded ${REFERENCE_MEASUREMENT.commit} build`,
     )
     assert.ok(LIMITS[field] > REFERENCE_MEASUREMENT[field], `${field} limit leaves no headroom`)
   }
@@ -109,4 +125,9 @@ test('the command fails the build on a breach and passes the reference', () => {
 
   const missing = spawnSync(process.execPath, [BUDGET, join(dir, 'absent.json')], { encoding: 'utf8' })
   assert.equal(missing.status, 2, 'an unreadable measurement must not be a pass')
+
+  const zero = spawnSync(process.execPath, [BUDGET, write('zero.json', { ...REFERENCE_MEASUREMENT, webAssetsBytes: 0 })], {
+    encoding: 'utf8',
+  })
+  assert.equal(zero.status, 2, 'a field that measured nothing must fail the step, not pass it')
 })

@@ -1,0 +1,20 @@
+fix(mobile): fail the budget when a measurement reads 0 (#215)
+
+`checkBudget` accepted 0 for every measured field. `webAssetsBytes` is the
+count of APK entries under `assets/public/`, a prefix that only holds while
+`cap sync` writes the web build there, so a layout change would have turned
+the web-asset budget into `0 <= 4_500_000` and passed every build afterwards:
+a silent fallback on the one measurement a frontend change can inflate.
+
+- Reject 0 as well as an absent, negative or non-integer field, and say in the
+  docstring what the zero case means.
+- Export `SIZE_FIELDS` so the tests stop keeping a second copy of the list.
+- Cover the zero case in the unit tests and in the CLI exit-code test, so the
+  workflow step is proven to fail (exit 2) rather than pass.
+- Reword the drift test to what it proves: a limit cannot be raised without
+  recording the build it came from. It cannot prove the build is a good reason,
+  because the reference and the limits are in the same file; the commit has to
+  say why.
+- README: a zero measurement fails the check instead of passing it.
+
+Refs #215, refs #240.
