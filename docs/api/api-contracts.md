@@ -131,7 +131,9 @@ it can read, export and annotate that record.
 `data/generated/avai_records.sqlite3`. Only a configured URL survives a Cloud
 Run revision: the local SQLite file is on the container's temporary disk, so a
 reader's saved answers disappear at the next deploy. `/avai/capabilities` →
-`research_records` reports `driver`, `durable` and a `detail` string, and
+`research_records` reports `driver`, `durable` and a `detail` string while records
+are enabled (only `enabled: false` and `durable: false` when they are switched
+off), and
 `deploy-avai.yml` fails its smoke test when the revision reports a different
 durability than the deploy declared. Retention and backup belong to whatever
 backs the URL; **no database is provisioned today**, so a deployed service is
