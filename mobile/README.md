@@ -6,10 +6,17 @@ and the app opens straight at `/avai` (`server.appStartPath`). Questions still
 go to the Avai API over the network.
 
 The APK carries only the Avai shell (#215): `scripts/build-web.mjs` builds
-`frontend/avai.html` (`AVAI_ONLY=1`), so the reader, the 3D world and the poem
-chunks stay out of the package (~2.5 MB of web assets instead of ~100 MB). The
-build output is `index.html` + `assets/` + the Avai brand kit, which is what
-`cap sync` copies into `android/app/src/main/assets/public`.
+`frontend/avai.html` (`AVAI_ONLY=1`), so the reader and the poem chunks stay out
+of the package (~3.3 MB of web assets instead of ~100 MB; the அவை 3D world is
+part of the app, so its chunk stays). The build output is `index.html` +
+`assets/` + the Avai brand kit, which is what `cap sync` copies into
+`android/app/src/main/assets/public`.
+
+The size is measured on every build and checked against a budget in
+`scripts/apkBudget.mjs` (9 MB download / 18 MB payload / 4.5 MB web assets,
+set from the 7.0 MB / 14.3 MB build of 2026-12-16). A build over budget fails
+`android-apk.yml` before the artifact is uploaded, so the limit is enforced
+rather than reported. Raising a limit is a deliberate commit that says why.
 
 Nothing here deploys the site. Both builds are gated on the same native sign-off:
 the site keeps `VITE_ENABLE_AVAI` off while `docs/avai/TAMIL_REVIEW.md` has no

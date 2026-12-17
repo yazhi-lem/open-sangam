@@ -1,0 +1,104 @@
+/**
+ * The APK size budget must fail a build, not describe it (#215).
+ *
+ * M1 printed the size, M2 shrank it, and neither notices the day a reader
+ * feature lands back in the /avai chunk set. These tests hold the two halves
+ * that make the limit real: every field is enforced on its own, and a missing
+ * measurement is an error rather than a pass.
+ */
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import {
+  LIMITS,
+  MAX_DRIFT,
+  REFERENCE_MEASUREMENT,
+  checkBudget,
+  formatReport,
+} from './apkBudget.mjs'
+
+const BUDGET = fileURLToPath(new URL('./apkBudget.mjs', import.meta.url))
+
+const SIZE_FIELDS = ['downloadBytes', 'payloadBytes', 'webAssetsBytes']
+
+/** The reference build, with one field pushed over its limit. */
+const over = (field) => ({ ...REFERENCE_MEASUREMENT, [field]: LIMITS[field] + 1 })
+
+test('the build the limits were set from is inside the budget', () => {
+  const result = checkBudget(REFERENCE_MEASUREMENT)
+  assert.deepEqual(result.breaches, [])
+  assert.equal(result.ok, true)
+})
+
+test('each measurement has its own limit', () => {
+  for (const field of SIZE_FIELDS) {
+    const result = checkBudget(over(field))
+    assert.equal(result.ok, false, `${field} over its limit must fail the build`)
+    assert.deepEqual(
+      result.breaches.map((b) => b.field),
+      [field],
+      `${field} over its limit must name only that measurement`,
+    )
+    assert.equal(result.breaches[0].limit, LIMITS[field])
+  }
+})
+
+test('a build exactly at a limit is still inside it', () => {
+  const atLimit = { ...REFERENCE_MEASUREMENT, ...Object.fromEntries(SIZE_FIELDS.map((f) => [f, LIMITS[f]])) }
+  assert.equal(checkBudget(atLimit).ok, true, 'the boundary is inclusive: > is a breach, == is not')
+})
+
+test('a measurement that is missing a field is an error, not a pass', () => {
+  for (const field of SIZE_FIELDS) {
+    const measured = { ...REFERENCE_MEASUREMENT }
+    delete measured[field]
+    assert.throws(() => checkBudget(measured), /measured\./, `${field} absent must throw`)
+  }
+  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, downloadBytes: '7040416' }), /non-negative integer/)
+  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, payloadBytes: -1 }), /non-negative integer/)
+  assert.throws(() => checkBudget(null), /must be an object/)
+})
+
+test('the budget is a budget, not a rubber stamp', () => {
+  for (const field of SIZE_FIELDS) {
+    assert.ok(
+      LIMITS[field] <= REFERENCE_MEASUREMENT[field] * MAX_DRIFT,
+      `${field} limit drifted more than ${MAX_DRIFT}x above the ${REFERENCE_MEASUREMENT.commit} build`,
+    )
+    assert.ok(LIMITS[field] > REFERENCE_MEASUREMENT[field], `${field} limit leaves no headroom`)
+  }
+})
+
+test('the report names the breached measurement', () => {
+  const report = formatReport(over('webAssetsBytes'))
+  assert.match(report, /\*\*over\*\* the budget/)
+  assert.match(report, /webAssetsBytes/)
+  assert.match(report, /is over by 1 byte:/)
+  assert.match(report, /LIMITS\.webAssetsBytes/)
+  assert.doesNotMatch(report, /downloadBytes \| .*over/)
+})
+
+test('the command fails the build on a breach and passes the reference', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'apk-budget-'))
+  const write = (name, measured) => {
+    const path = join(dir, name)
+    writeFileSync(path, JSON.stringify(measured))
+    return path
+  }
+
+  const reference = spawnSync(process.execPath, [BUDGET, write('reference.json', REFERENCE_MEASUREMENT)], { encoding: 'utf8' })
+  assert.equal(reference.status, 0, reference.stderr)
+  assert.match(reference.stdout, /inside the budget/)
+
+  const breach = spawnSync(process.execPath, [BUDGET, write('breach.json', over('payloadBytes'))], { encoding: 'utf8' })
+  assert.equal(breach.status, 1, 'a breach must exit non-zero so the workflow step fails')
+  assert.match(breach.stdout, /payloadBytes/)
+
+  const missing = spawnSync(process.execPath, [BUDGET, join(dir, 'absent.json')], { encoding: 'utf8' })
+  assert.equal(missing.status, 2, 'an unreadable measurement must not be a pass')
+})

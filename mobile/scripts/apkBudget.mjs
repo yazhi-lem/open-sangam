@@ -1,0 +1,147 @@
+/**
+ * The debug APK's size budget (#215).
+ *
+ * M1 made the size visible on every run, M2 stopped the APK carrying the whole
+ * site build. Neither stops it growing back: without a limit, "the artifact got
+ * smaller" and "the artifact stayed small" are both unverifiable claims, and a
+ * reader feature that lands in the /avai chunk set adds weight nobody sees.
+ *
+ * This module is the policy only. Reading the APK is the workflow's job (it has
+ * `zipfile` on the runner); this file takes the measurement as JSON and answers
+ * one question:
+ *
+ *     is this build inside the budget?
+ *
+ * `REFERENCE_MEASUREMENT` is the build the limits were set from — the
+ * `-offline` debug APK of run 49815052965 on `4b5674d7`, 2026-12-16. It is
+ * exported so the tests can hold the limits to it: a limit that drifts far above
+ * the build it was set from is not a budget, it is a rubber stamp.
+ */
+
+/** Where the numbers came from, so a reviewer can check them. */
+export const REFERENCE_MEASUREMENT = Object.freeze({
+  run: 49815052965,
+  commit: '4b5674d7',
+  date: '2026-12-16',
+  downloadBytes: 7_040_416,
+  payloadBytes: 14_279_593,
+  webAssetsBytes: 3_253_661,
+  fileCount: 582,
+})
+
+/**
+ * The budget. Every field maps to a way the APK can grow without anyone
+ * deciding to grow it:
+ *
+ * - `downloadBytes` — what a reader pays for on metered data.
+ * - `payloadBytes` — what the phone unpacks and scans at install.
+ * - `webAssetsBytes` — the /avai shell, fonts and brand kit; the part a
+ *   frontend change can inflate while Gradle and the SDK stay the same.
+ *
+ * Headroom over the reference is ~25-40%: enough for one feature and a Gradle
+ * bump without a fight, small enough that the next site-sized regression fails.
+ */
+export const LIMITS = Object.freeze({
+  downloadBytes: 9_000_000,
+  payloadBytes: 18_000_000,
+  webAssetsBytes: 4_500_000,
+})
+
+/** Every measured field must be a non-negative integer. */
+const SIZE_FIELDS = ['downloadBytes', 'payloadBytes', 'webAssetsBytes']
+
+/** A limit may not sit more than this far above the build it was set from. */
+export const MAX_DRIFT = 3
+
+/**
+ * Check a measurement against a budget.
+ *
+ * Throws on a malformed measurement: a missing field is a broken workflow, and
+ * answering "inside budget" because a number was absent is the silent fallback
+ * this repository does not allow.
+ *
+ * @returns {{ok: boolean, breaches: Array<{field: string, limit: number, actual: number}>}}
+ */
+export function checkBudget(measured, limits = LIMITS) {
+  if (measured === null || typeof measured !== 'object') {
+    throw new TypeError('apk budget: measurement must be an object')
+  }
+  for (const field of SIZE_FIELDS) {
+    const value = measured[field]
+    if (!Number.isInteger(value) || value < 0) {
+      throw new TypeError(`apk budget: measured.${field} must be a non-negative integer, got ${JSON.stringify(value)}`)
+    }
+  }
+  const breaches = []
+  for (const field of SIZE_FIELDS) {
+    const limit = limits[field]
+    if (!Number.isInteger(limit) || limit <= 0) {
+      throw new TypeError(`apk budget: limits.${field} must be a positive integer, got ${JSON.stringify(limit)}`)
+    }
+    if (measured[field] > limit) {
+      breaches.push({ field, limit, actual: measured[field] })
+    }
+  }
+  return { ok: breaches.length === 0, breaches }
+}
+
+const mb = (bytes) => `${(bytes / 1_000_000).toFixed(1)} MB`
+
+/** The job summary. Reads as a table whether or not the build is inside budget. */
+export function formatReport(measured, limits = LIMITS) {
+  const { ok, breaches } = checkBudget(measured, limits)
+  const lines = ['### Avai APK size (#215)', '']
+  lines.push(`- ${ok ? 'inside' : '**over**'} the budget`)
+  lines.push('')
+  lines.push('| measurement | bytes | budget | |')
+  lines.push('|---|---:|---:|---|')
+  for (const field of SIZE_FIELDS) {
+    lines.push(`| ${field} | ${measured[field]} (${mb(measured[field])}) | ${limits[field]} | ${ok || !breaches.some((b) => b.field === field) ? '' : 'over'} |`)
+  }
+  lines.push(`| fileCount | ${measured.fileCount} | — | |`)
+  for (const breach of breaches) {
+    lines.push('')
+    const excess = breach.actual - breach.limit
+    lines.push(`> \`${breach.field}\` is over by ${excess} byte${excess === 1 ? '' : 's'}: raise \`LIMITS.${breach.field}\` in \`mobile/scripts/apkBudget.mjs\` **in a commit that says why**.`)
+  }
+  if (Array.isArray(measured.largest) && measured.largest.length > 0) {
+    lines.push('')
+    lines.push('| largest entry | uncompressed bytes |')
+    lines.push('|---|---:|')
+    for (const entry of measured.largest) {
+      lines.push(`| \`${entry.name}\` | ${entry.bytes} |`)
+    }
+  }
+  return lines.join('\n')
+}
+
+/** CLI: `node scripts/apkBudget.mjs <measurement.json>` — exit 1 on a breach. */
+async function main(argv) {
+  const path = argv[2]
+  if (!path) {
+    console.error('usage: node scripts/apkBudget.mjs <measurement.json>')
+    return 2
+  }
+  let measured
+  try {
+    const { readFileSync } = await import('node:fs')
+    measured = JSON.parse(readFileSync(path, 'utf8'))
+  } catch (error) {
+    console.error(`apk budget: cannot read ${path}: ${error.message}`)
+    return 2
+  }
+  let report
+  try {
+    report = formatReport(measured)
+  } catch (error) {
+    console.error(error.message)
+    return 2
+  }
+  const { ok } = checkBudget(measured)
+  console.log(report)
+  return ok ? 0 : 1
+}
+
+if (process.argv[1] && process.argv[1].endsWith('apkBudget.mjs')) {
+  process.exit(await main(process.argv))
+}
