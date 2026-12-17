@@ -42,7 +42,7 @@ Every row is pass or fail. A row you skipped is a fail you have not found yet.
 | 1 | Enable "install unknown apps" for the file manager or browser, open the APK, install | Install completes; the அவை icon appears in the launcher | Refused install, "invalid package", or a signature conflict with an older build |
 | 2 | Reboot the phone, then open the app cold | Tamil splash, then the app; no crash | Crash, white screen, or a system "app has stopped" dialog |
 | 3 | Time the cold start (stopwatch is fine) | Recorded, and ≤ 5 s on this device | Over 10 s, or a frozen first screen |
-| 4 | Look at where it opens | Signed: they அவை home. Unsigned: the English switched-off notice, never "Not Found" | Not Found / blank route in either case |
+| 4 | Look at where it opens | Signed: the அவை home. Unsigned: the English switched-off notice, never "Not Found" | Not Found / blank route in either case |
 | 5 | Read the Tamil on screen: ழ, ள, ன, ண, ஸ, pulli clusters (க், ச்), one long sandhi word, and a date or number | Every letter renders; clusters stay joined; nothing looks letter-spaced | Tofu boxes, split clusters, or Latin fallback inside Tamil words |
 | 6 | Ask a question the corpus answers | Answer arrives with a visible citation; the cited verse can be opened | Answer with no source, or a citation that does not open |
 | 7 | Ask something the corpus cannot answer | An honest abstention (வில்லை / "I do not know"), not a guess | An invented answer, or a fabricated verse number |

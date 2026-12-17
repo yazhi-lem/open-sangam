@@ -10,14 +10,21 @@ marketing; this one is the record a tester and a support rota rely on.
 ## Write one
 
 ```bash
-# from the tag you are publishing
+# 1. what changed, from the tag — not from memory
 git log --oneline <previous-tag>..<tag> -- mobile frontend docs/avai | cat
 sha256sum app-release.apk          # or: Get-FileHash app-release.apk
-gh release create avai-v0.1.<run> app-release.apk --notes-file mobile/RELEASE_NOTES.md
+
+# 2. copy the template out of the repo and fill THAT copy
+cp mobile/RELEASE_NOTES.md ../avai-v0.1.<run>.md    # edit the copy
+
+# 3. publish the filled copy — never this file: it is a template, and its
+#    fenced example would ship as the release body
+gh release create avai-v0.1.<run> app-release.apk --notes-file ../avai-v0.1.<run>.md
 ```
 
-Then replace the template below with the filled version. Keep it in the release,
-not in a chat.
+Keep the filled note in the release, not in a chat. This file stays the
+contract; a release note that quotes the template is a release note nobody
+wrote.
 
 ## What every note must answer
 
