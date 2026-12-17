@@ -1,6 +1,6 @@
 # Avai APK — release notes
 
-Status: current · Owner: Tyson-444 · Verified: template, no release published yet
+Status: current · Owner: Tyson-444 · Verified: not published (template only)
 
 Every APK handed to a tester or attached to a tag gets one of these. It is
 written from the tag, not from memory, and it states what the build does **not**
@@ -75,7 +75,10 @@ Say explicitly whether this build can update a previous install.>
 - A note is published only after
   [`DEVICE_CHECKLIST.md`](DEVICE_CHECKLIST.md) has been run on a real device.
   A release note without a completed checklist is a claim, not a release.
-- Do not raise the size budget to fit a release; the budget is in
-  `scripts/apkBudget.mjs` and a change to it is its own commit with a reason.
+- Do not invent a size budget for this note. None is enforced yet: the only
+  size machinery is `.github/workflows/android-apk.yml` § *Report the debug APK
+  size*, which writes the bytes to the run summary so the trim (#215) can be
+  measured. Adding a threshold is its own commit with a reason — until then the
+  note quotes the measured size and says it is unbudgeted.
 - Never publish an APK whose Tamil copy is unsigned as if it were signed. The
   sign-off lives in `docs/avai/TAMIL_REVIEW.md`; the build already follows it.
