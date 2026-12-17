@@ -1,6 +1,6 @@
 # AVAI Prompt Tuning & Evaluation v1
 
-Status: draft, baseline not yet run · Owner: Avai · Verified: 2026-12-15 against `agents/avai/` at `8cda5d80`
+Status: draft, baseline not yet run · Owner: Avai · Verified: 2026-12-17 against the runner and paths at `cba44635`
 Scope: how the 30-prompt experiment is locked, scored and run — not the tuned prompts themselves.
 
 This is the execution package for "AVAI Prompt Tuning & Evaluation v1.1". The product direction it serves: Avai is an open Sangam **discussion forum**, not a literature Q&A system. Any topic is welcome, relevant Pulavars join as personalities, Agam and Puram are generic modes rather than classification, and citations support the conversation instead of gating it.
