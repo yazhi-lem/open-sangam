@@ -1,6 +1,8 @@
 # Avai APK — release notes
 
-Status: current · Owner: Tyson-444 · Verified: not published (template only)
+Status: frozen · Version: 1 (2026-12-17) · Owner: Tyson-444 · Scope: the template and rules for the note that ships with each APK.
+Verified: 2026-12-17 against `.github/workflows/android-apk.yml` (artifact names, upload paths, the size step).
+Not published: no release exists yet, so the template has not been filled for real once.
 
 Every APK handed to a tester or attached to a tag gets one of these. It is
 written from the tag, not from memory, and it states what the build does **not**
@@ -12,7 +14,11 @@ marketing; this one is the record a tester and a support rota rely on.
 ```bash
 # 1. what changed, from the tag — not from memory
 git log --oneline <previous-tag>..<tag> -- mobile frontend docs/avai | cat
+#    The repo has no tags yet, so the first note ranges from the first commit:
+#    git log --oneline $(git rev-list --max-parents=0 HEAD)..HEAD -- mobile frontend docs/avai | cat
 sha256sum app-release.apk          # or: Get-FileHash app-release.apk
+#    The APK, not the .aab: the release upload carries both, and only the APK is
+#    what a tester sideloads and a Play track installs from a bundle.
 
 # 2. copy the template out of the repo and fill THAT copy
 cp mobile/RELEASE_NOTES.md ../avai-v0.1.<run>.md    # edit the copy
@@ -31,7 +37,8 @@ wrote.
 | Question | Why it cannot be omitted |
 |---|---|
 | Which commit, which tag, which `versionCode` | A tester's "it crashes" is unactionable without it |
-| The `sha256` of the exact file | Proves the installed APK is the published one |
+| The `sha256` of `app-release.apk` | Proves the installed APK is the published one. Name the file: the release upload also carries `app-release.aab`, which nothing sideloads, so an unqualified hash lets a tester compare against the wrong one |
+| The size of `app-release.apk`, measured | Nothing in `.github/workflows/android-apk.yml` prints the *release* size — the only size step reports the debug APK — so the note records it by hand, and says it is unbudgeted. A threshold is its own commit (#240 gives a signed release its own) |
 | Is அவை **on** in this build (sign-off state)? | An unsigned build shows a switched-off notice; that is not a bug report |
 | Where answers come from | If the API is hosted and its provider is external, say so; the app ships no key, but the reader is entitled to know |
 | Do saved records survive a restart? | Today they may not (`/avai/capabilities` reports non-durable until #216 lands). A tester who saves a record and loses it will report a bug you already know about |
@@ -45,7 +52,7 @@ wrote.
 
 - **Date:** <YYYY-MM-DD IST>
 - **Commit:** <sha>  ·  **versionCode:** <run>  ·  **versionName:** 0.1.<run>
-- **APK:** <link>  ·  **sha256:** <hash>  ·  **size:** <MB>
+- **APK:** <link>  ·  **sha256 of the APK:** <hash>  ·  **APK size:** <MB>
 - **Build type:** debug / signed release
 - **Tamil sign-off:** signed (reviewer, date) / **unsigned — அவை is switched off in this build**
 

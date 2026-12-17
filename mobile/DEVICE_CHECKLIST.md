@@ -1,6 +1,8 @@
 # Avai APK — device checklist
 
-Status: current · Owner: Tyson-444 · Verified: not run (first run due 2026-12-19)
+Status: current · Owner: Tyson-444 · Scope: the manual pass that decides whether one APK is installable by a real reader on the low-cost phone the app targets.
+Verified: 2026-12-17 against `mobile/README.md` and `.github/workflows/android-apk.yml`.
+Not yet run: the first device run is due 2026-12-19.
 
 A build that passes CI is a build that compiled. This is the list that decides
 whether it is *installable by a real reader on a real phone*. Run it on the
@@ -13,7 +15,14 @@ Every row is pass or fail. A row you skipped is a fail you have not found yet.
 ## Before you start
 
 - The artifact and its download link (an `avai-debug-…` or `avai-release-…` file
-  from the Actions run or the GitHub release).
+  from the Actions run or the GitHub release). Its name ends in a **flavour**,
+  and the flavour decides how much of this checklist means anything:
+  - `…-online` — the build had `VITE_AVAI_API_URL`, so answers are live. This is
+    the only release candidate; run every step.
+  - `…-offline` — the variable was unset (`.github/workflows/android-apk.yml`),
+    so the app shows only its offline fallbacks (`README.md` § Get an APK).
+    Steps 6, 7, 9 and 13 would fail for the wrong reason: use steps 1–5, 8 and
+    10–15 only.
 - The `sha256` of that file — inside the artifact it is `app-debug.apk` or
   `app-release.apk`: `sha256sum <that .apk>` (Linux) or `Get-FileHash <that
   .apk>` (Windows PowerShell).
@@ -32,6 +41,7 @@ Every row is pass or fail. A row you skipped is a fail you have not found yet.
 | Device model / RAM | |
 | Android version | |
 | Artifact name | |
+| Flavour (online / offline) | |
 | `sha256` | |
 | Commit | |
 | Tamil sign-off state (signed / unsigned) | |
@@ -39,6 +49,9 @@ Every row is pass or fail. A row you skipped is a fail you have not found yet.
 | APK size, MB (from the run's job summary) | |
 
 ## The steps
+
+An `…-offline` artifact is a partial run (see *Before you start*); say so in the
+run record rather than filling in steps it could not have passed.
 
 | # | Do this | Pass looks like | Fail means |
 |---|---|---|---|
@@ -73,8 +86,12 @@ Any of these ends the run: do not "continue and note it".
 
 - Play Store review, listing, content rating or data-safety forms — a build on a
   GitHub release or a sideloaded APK has none of those.
-- Model quality. This checklist says the app works; the cited-answer rate is
-  measured in `docs/avai/avai-readiness.md` and open-sangam #200.
+- Model quality. This checklist says the app works, not that the answers are
+  good. The cited-answer rate is `case_pass_rate_pct` over the gold set in
+  [`../agents/avai/evals/eval_pulavar_citations.py`](../agents/avai/evals/eval_pulavar_citations.py),
+  and the 100-answer citation sample is a row of
+  [`../docs/avai/native-review.md`](../docs/avai/native-review.md) owned by
+  open-sangam #200.
 - Signing identity beyond step 1. A release APK that cannot update over the
   previous install is caught here; the keystore itself is documented in
   [`README.md`](README.md) § Signed release build.
