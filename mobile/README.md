@@ -16,7 +16,10 @@ The size is measured on every build and checked against a budget in
 `scripts/apkBudget.mjs` (9 MB download / 18 MB payload / 4.5 MB web assets,
 set from the 7.0 MB / 14.3 MB build of 2026-12-16). A build over budget fails
 `android-apk.yml` before the artifact is uploaded, so the limit is enforced
-rather than reported. Raising a limit is a deliberate commit that says why.
+rather than reported. Raising a limit is a deliberate commit that says why. A
+measurement that reads 0 for any field fails the check instead of passing it: the
+web-asset count drops to 0 if `cap sync` ever stops writing the build under
+`assets/public/`, and a budget that can read 0 is not measuring anything.
 
 Nothing here deploys the site. Both builds are gated on the same native sign-off:
 the site keeps `VITE_ENABLE_AVAI` off while `docs/avai/TAMIL_REVIEW.md` has no

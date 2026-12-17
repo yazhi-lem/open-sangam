@@ -75,10 +75,12 @@ export const MAX_DRIFT = 3
  * answering "inside budget" because a number was absent is the silent fallback
  * this repository does not allow.
  *
- * `webAssetsBytes: 0` is malformed rather than comfortable: it is what the
- * measurement produces when the `assets/public/` prefix matches no entry, so a
- * Capacitor layout change would quietly turn the frontend budget into a check
- * that 0 is under 4.5 MB and pass every run.
+ * A measurement of 0 is an error, not a comfortable number. An APK with no
+ * entries, no bytes or no web assets was not measured; passing it is the silent
+ * fallback this repository does not allow. `webAssetsBytes` is the one that
+ * happens in practice: it counts entries under `assets/public/`, so the day
+ * `cap sync` writes the web build somewhere else the budget becomes
+ * `0 <= 4_500_000` and every build passes forever.
  *
  * @returns {{ok: boolean, breaches: Array<{field: string, limit: number, actual: number}>}}
  */
@@ -88,14 +90,9 @@ export function checkBudget(measured, limits = LIMITS) {
   }
   for (const field of SIZE_FIELDS) {
     const value = measured[field]
-    if (!Number.isInteger(value) || value < 0) {
-      throw new TypeError(`apk budget: measured.${field} must be a non-negative integer, got ${JSON.stringify(value)}`)
+    if (!Number.isInteger(value) || value <= 0) {
+      throw new TypeError(`apk budget: measured.${field} must be a positive integer, got ${JSON.stringify(value)}${zeroHint(field, value)}`)
     }
-  }
-  if (measured.webAssetsBytes === 0) {
-    throw new TypeError(
-      `apk budget: measured.webAssetsBytes is 0, so nothing matched \`${WEB_ASSETS_PREFIX}\`: the web budget is measuring nothing. Check the measurement step in .github/workflows/android-apk.yml against what \`cap sync android\` writes.`,
-    )
   }
   const breaches = []
   for (const field of SIZE_FIELDS) {
@@ -108,6 +105,14 @@ export function checkBudget(measured, limits = LIMITS) {
     }
   }
   return { ok: breaches.length === 0, breaches }
+}
+
+/** Why a 0 is a broken workflow for this particular field, when it is known. */
+function zeroHint(field, value) {
+  if (value === 0 && field === 'webAssetsBytes') {
+    return `: nothing matched \`${WEB_ASSETS_PREFIX}\`, so the web budget is measuring nothing. Check the measurement step in .github/workflows/android-apk.yml against what \`cap sync android\` writes.`
+  }
+  return ''
 }
 
 const mb = (bytes) => `${(bytes / 1_000_000).toFixed(1)} MB`

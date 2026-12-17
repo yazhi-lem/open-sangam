@@ -60,35 +60,40 @@ test('a measurement that is missing a field is an error, not a pass', () => {
     delete measured[field]
     assert.throws(() => checkBudget(measured), /measured\./, `${field} absent must throw`)
   }
-  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, downloadBytes: '7040416' }), /non-negative integer/)
-  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, payloadBytes: -1 }), /non-negative integer/)
+  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, downloadBytes: '7040416' }), /positive integer/)
+  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, payloadBytes: -1 }), /positive integer/)
   assert.throws(() => checkBudget(null), /must be an object/)
 })
 
-test('a limit cannot drift more than MAX_DRIFT above the build it was set from', () => {
-  // This is the narrowing of what was called "not a rubber stamp": LIMITS and
-  // REFERENCE_MEASUREMENT live in one file, so a single commit can raise a
-  // limit *and* re-record the reference and still pass. What it does forbid is
-  // raising a limit without saying which build it came from.
+test('a measurement of 0 is an error, not a free pass', () => {
+  // 0 is what `webAssetsBytes` becomes the day `cap sync` stops writing the web
+  // build under `assets/public/`: the APK was read, but nothing matched the
+  // prefix. Passing that would disable the web-asset budget silently. The other
+  // two are never legitimately 0 either, so the rule is one rule.
+  for (const field of SIZE_FIELDS) {
+    assert.throws(
+      () => checkBudget({ ...REFERENCE_MEASUREMENT, [field]: 0 }),
+      /positive integer/,
+      `${field} reading 0 means nothing was measured; it must fail rather than pass`,
+    )
+  }
+  // The web-asset case gets the diagnosis, not just the verdict.
+  assert.throws(() => checkBudget({ ...REFERENCE_MEASUREMENT, webAssetsBytes: 0 }), /measuring nothing/)
+  assert.throws(() => formatReport({ ...REFERENCE_MEASUREMENT, webAssetsBytes: 0 }), /measuring nothing/)
+})
+
+test('every limit is justified by a recorded measurement', () => {
+  // This proves the limits cannot be raised without writing down the build they
+  // came from. It cannot prove the build is a good reason: one commit can raise
+  // a limit and re-record the reference together, which is why the commit that
+  // does it has to say why.
   for (const field of SIZE_FIELDS) {
     assert.ok(
       LIMITS[field] <= REFERENCE_MEASUREMENT[field] * MAX_DRIFT,
-      `${field} limit drifted more than ${MAX_DRIFT}x above the ${REFERENCE_MEASUREMENT.commit} build`,
+      `${field} limit drifted more than ${MAX_DRIFT}x above the recorded ${REFERENCE_MEASUREMENT.commit} build`,
     )
     assert.ok(LIMITS[field] > REFERENCE_MEASUREMENT[field], `${field} limit leaves no headroom`)
   }
-})
-
-test('a web-asset measurement of zero fails the build instead of passing it', () => {
-  // What the measurement produces when `assets/public/` matches nothing: a
-  // `0` that is comfortably under every limit, so the frontend budget would be
-  // silently disabled rather than violated.
-  assert.throws(
-    () => checkBudget({ ...REFERENCE_MEASUREMENT, webAssetsBytes: 0 }),
-    /webAssetsBytes is 0/,
-    'zero web assets must be an error, not an inside-budget pass',
-  )
-  assert.throws(() => formatReport({ ...REFERENCE_MEASUREMENT, webAssetsBytes: 0 }), /measuring nothing/)
 })
 
 test('the workflow measures the prefix the budget assumes', () => {
@@ -137,4 +142,9 @@ test('the command fails the build on a breach and passes the reference', () => {
 
   const missing = spawnSync(process.execPath, [BUDGET, join(dir, 'absent.json')], { encoding: 'utf8' })
   assert.equal(missing.status, 2, 'an unreadable measurement must not be a pass')
+
+  const zero = spawnSync(process.execPath, [BUDGET, write('zero.json', { ...REFERENCE_MEASUREMENT, webAssetsBytes: 0 })], {
+    encoding: 'utf8',
+  })
+  assert.equal(zero.status, 2, 'a field that measured nothing must fail the step, not pass it')
 })
