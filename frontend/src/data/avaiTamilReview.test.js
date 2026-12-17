@@ -72,6 +72,8 @@ test('an unsigned Tamil review keeps /avai out of the production deploy', () => 
 // worksheet never listed (#214): the முப்பால் verdict labels, the floating
 // launcher, the offline/fallback prose, the roster states and the page title.
 const APP_SURFACE = [
+  'src/avai-main.jsx',
+  'src/components/avai/AvaiShell.jsx',
   'src/components/avai/FloatingAvai.jsx',
   'src/components/avai/MuppalVerdict.jsx',
   'src/components/avai/muppalGates.js',

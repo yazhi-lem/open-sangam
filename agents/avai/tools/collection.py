@@ -58,7 +58,7 @@ from ..poem_names import (
 )
 from .artifact_cache import artifact_key
 from .corpus import DATA_TEXTS, _VERSE_INDEX
-from .graph import graph_state
+from .graph import graph_lists, graph_state
 
 DATA_ROOT = Path(__file__).resolve().parents[3] / "data"
 MANIFEST_FILE = DATA_ROOT / "pipeline" / "manifest.json"
@@ -901,13 +901,12 @@ def _source_checks(
         )
     )
 
-    graph_payload = graph["payload"]
+    # ``graph_lists`` is the one place the payload's field types are checked: a
+    # graph whose ``nodes`` is not a list is reported ``available: false`` above
+    # and must read as absent here, not raise on every request (#230).
+    graph_nodes, _ = graph_lists(graph["payload"])
     graph_node = next(
-        (
-            node
-            for node in (graph_payload.get("nodes") or [])
-            if node.get("id") == f"poem:{work}"
-        ),
+        (node for node in graph_nodes if node.get("id") == f"poem:{work}"),
         None,
     )
     graph_weight = graph_node.get("weight") if graph_node else None

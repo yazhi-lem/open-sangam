@@ -68,6 +68,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 # Agents: run adk from agents/, not agents/avai/
 cd agents/avai && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 cp .env.example .env && cd .. && adk run avai     # or: adk web; pytest avai/tests
+
+# Run the three .github/workflows/ci.yml jobs locally, before pushing
+scripts/ci_local.sh            # --only|--skip <gate>, --live, --skip-install, --help
 ```
 
 Full agent runbook: [`agents/avai/README.md`](./agents/avai/README.md). Pipeline rules: re-running a script never

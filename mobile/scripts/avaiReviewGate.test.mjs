@@ -52,6 +52,91 @@ test('a named reviewer with no date does not count as a sign-off', () => {
   assert.equal(config.signOff.reason, 'unsigned')
 })
 
+test('only a real YYYY-MM-DD calendar date signs the review', () => {
+  // The same rule data/knowledge/collection_facts.json records for reviewedOn:
+  // a placeholder, a locale format, a compact date, a timestamp and a
+  // well-shaped day that does not exist are all not sign-offs (#230).
+  for (const signed of [
+    'TBD',
+    '20-12-2026',
+    '11/12/2026',
+    '2026-1-1',
+    '20261220',
+    '2026-02-30',
+    '2026-13-01',
+    '2026-12-32',
+    '2026-12-20T00:00:00',
+    'soon',
+  ]) {
+    const config = resolveBuildConfig(review({ reviewer: 'Preethi', signed }))
+    assert.equal(config.avaiEnabled, false, `"${signed}" must not sign the review`)
+    assert.equal(config.viteEnv.VITE_ENABLE_AVAI, 'false')
+  }
+})
+
+test('a real calendar date signs the review, leap day included', () => {
+  for (const signed of ['2026-12-20', '2024-02-29']) {
+    const config = resolveBuildConfig({
+      docText: worksheet({ reviewer: 'Preethi', signed }),
+      apiUrl: 'https://avai.example',
+      env: {},
+    })
+    assert.equal(config.avaiEnabled, true, `"${signed}" is a real date`)
+  }
+})
+
+test('a reviewer must be a person’s name, not any non-placeholder text', () => {
+  // #218 accepted "x" or "n/a " alike. A name has letters in it and names
+  // somebody: at least two letters, Latin or Tamil, and not a word for nobody.
+  for (const reviewer of [
+    'x',
+    '12',
+    '...',
+    'anonymous',
+    'unknown',
+    'someone',
+    'admin',
+    'bot',
+    'AI',
+    'reviewer: TBD',
+    // Trailing punctuation cannot launder a placeholder into a name, and bare
+    // "unfilled" is the same admission as "(unfilled)".
+    'TBD.',
+    'pending.',
+    'todo.',
+    'unfilled',
+    'anonymous.',
+    // Combining marks with no letter are not a name.
+    '்்',
+  ]) {
+    const config = resolveBuildConfig(review({ reviewer, signed: '2026-12-20' }))
+    assert.equal(config.avaiEnabled, false, `"${reviewer}" is not a named reviewer`)
+  }
+  for (const reviewer of [
+    'Preethi',
+    'Preethi S.',
+    'parottaaah',
+    'முருகன்',
+    "O'Brien-Menon",
+  ]) {
+    const config = resolveBuildConfig({
+      docText: worksheet({ reviewer, signed: '2026-12-20' }),
+      apiUrl: 'https://avai.example',
+      env: {},
+    })
+    assert.equal(config.avaiEnabled, true, `"${reviewer}" is a named reviewer`)
+  }
+})
+
+test('a disabled build says which field stopped the sign-off', () => {
+  const badDate = resolveBuildConfig(review({ reviewer: 'Preethi', signed: '2026-02-30' }))
+  assert.deepEqual(badDate.signOff.problems, ['reviewed_on_invalid'])
+  assert.match(badDate.notes.map((n) => n.text).join('\n'), /YYYY-MM-DD/)
+
+  const notAName = resolveBuildConfig(review({ reviewer: 'TBD', signed: '2026-12-20' }))
+  assert.deepEqual(notAName.signOff.problems, ['reviewer_missing'])
+})
+
 test('a signed worksheet enables Avai', () => {
   const config = resolveBuildConfig({
     docText: worksheet({ reviewer: 'Preethi', signed: '2026-12-20' }),
@@ -107,11 +192,25 @@ test('an enabled build still refuses to bake in no API URL', () => {
   assert.match(offline.viteEnv.VITE_AVAI_API_URL, /invalid$/, 'the offline fallback is a dead address')
 })
 
-test('the committed tree is unsigned, so the APK build resolves disabled', () => {
+test('the committed worksheet resolves to the state its sign-off fields declare', () => {
+  // The reviewer signs in the doc, never in code, so this test must not assume
+  // the tree is unsigned (#230): on the day a name and a date land in
+  // docs/avai/TAMIL_REVIEW.md the build follows them with no test edit. What is
+  // pinned is that the gate reads those two fields and nothing else.
   const signOff = readSignOffFile(DOC_PATH)
-  const config = resolveBuildConfig({ docPath: DOC_PATH, env: { AVAI_TAMIL_REVIEWED: '1' } })
-  assert.equal(signOff.signed, false, 'nobody may sign this in code — a reviewer signs it in the doc')
-  assert.equal(config.avaiEnabled, false)
+  const config = resolveBuildConfig({
+    docPath: DOC_PATH,
+    env: { AVAI_TAMIL_REVIEWED: '1', VITE_AVAI_API_URL: 'https://avai.example' },
+  })
+  assert.equal(config.avaiEnabled, signOff.signed)
+  assert.equal(config.viteEnv.VITE_ENABLE_AVAI, signOff.signed ? 'true' : 'false')
+  if (!signOff.signed) {
+    assert.deepEqual(
+      signOff.problems,
+      ['reviewer_missing', 'reviewed_on_missing'],
+      'an unfilled worksheet must name both empty fields',
+    )
+  }
 })
 
 test('build-web.mjs asks the gate instead of hardcoding the flag', () => {
@@ -124,6 +223,13 @@ test('build-web.mjs asks the gate instead of hardcoding the flag', () => {
     source,
     /VITE_ENABLE_AVAI:\s*'true'/,
     'a hardcoded enabled flag is the hole #214 closes',
+  )
+  // #215: the shell build mounts only the /avai entry — the reader, the 3D
+  // world and every poem chunk stay out of the APK.
+  assert.match(
+    source,
+    /AVAI_ONLY:\s*'1'/,
+    'build-web.mjs must build the Avai-only entry',
   )
 })
 

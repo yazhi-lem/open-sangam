@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window before Compose draws: sunlit parchment, so launch does not flash white or black. -->
+    <style name="Theme.Avai" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/parchment</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <color name="parchment">#F9F3E6</color>
+    <color name="terracotta">#B5442A</color>
+    <color name="brass">#C28824</color>
+</resources>

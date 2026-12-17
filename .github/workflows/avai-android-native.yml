@@ -1,0 +1,87 @@
+name: Android native app (Avai)
+
+# Builds the native Jetpack Compose அவை app in avai-android/ — separate from
+# the Capacitor shell in mobile/ (android-apk.yml), which wraps the web app.
+# Runs the :core unit tests, then a debug APK as a run artifact. No release
+# signing here: the native copy is unsigned (docs/avai/native-review.md), so
+# only review builds are produced.
+#
+# Optional repository variables (Settings → Secrets and variables → Actions → Variables):
+#   AVAI_MODEL_URL       an OpenAI-compatible endpoint the pulavars talk to;
+#                        without it the APK reads, measures and saves, and says
+#                        plainly that pulavar conversation is not connected.
+#   AVAI_MODEL_PRIMARY   model name on that endpoint (default "avai")
+#   AVAI_MODEL_FALLBACK  optional second model used when the first fails or is slow
+# None of these is a secret: the app holds no key.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'avai-android/**'
+      - '.github/workflows/avai-android-native.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'avai-android/**'
+      - '.github/workflows/avai-android-native.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avai-android-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: avai-android
+    env:
+      AVAI_VERSION_CODE: ${{ github.run_number }}
+      AVAI_VERSION_NAME: 0.1.${{ github.run_number }}
+      AVAI_MODEL_URL: ${{ vars.AVAI_MODEL_URL }}
+      AVAI_MODEL_PRIMARY: ${{ vars.AVAI_MODEL_PRIMARY }}
+      AVAI_MODEL_FALLBACK: ${{ vars.AVAI_MODEL_FALLBACK }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # The runner image ships the Android SDK (ANDROID_HOME) with licences accepted.
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests (corpus, yaappu, prompts, model seam)
+        run: ./gradlew :core:test --no-daemon
+
+      - name: Build debug APK
+        run: |
+          if [ -z "$AVAI_MODEL_URL" ]; then
+            echo "⚠️ AVAI_MODEL_URL is not set: pulavar conversation shows its not-connected message." >> "$GITHUB_STEP_SUMMARY"
+            echo "APK_FLAVOUR=offline" >> "$GITHUB_ENV"
+          else
+            echo "APK_FLAVOUR=online" >> "$GITHUB_ENV"
+          fi
+          ./gradlew :app:assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-test-report
+          path: avai-android/core/build/reports/tests/test
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avai-native-debug-${{ env.AVAI_VERSION_NAME }}-${{ env.APK_FLAVOUR }}
+          path: avai-android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

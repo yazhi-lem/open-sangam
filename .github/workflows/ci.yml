@@ -1,11 +1,17 @@
 name: CI
 
+# `docs/avai/TAMIL_REVIEW.md` and `mobile/**` are inputs to tests that run here:
+# frontend/src/data/avaiTamilReview.test.js reads the Tamil worksheet and imports
+# mobile/scripts/avaiReviewGate.mjs. A signing change touches only the worksheet,
+# so without these two paths it would run no CI at all (#230 review).
 on:
   pull_request:
     branches:
       - main
     paths:
       - 'frontend/**'
+      - 'mobile/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
       - 'data/**'
       - 'backend/python/**'
       - 'agents/**'
@@ -15,6 +21,8 @@ on:
       - main
     paths:
       - 'frontend/**'
+      - 'mobile/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
       - 'data/**'
       - 'backend/python/**'
       - 'agents/**'
@@ -56,9 +64,12 @@ jobs:
 
   # Corpus contract: every data/texts/*/normalized/*.json must match
   # data/schema/verse_schema.json, and known source gaps must stay listed in
-  # data/schema/known_line_gaps.json. Also runs the backend pipeline tests,
-  # which were not run anywhere in CI before. Local only: no API keys, no network
-  # calls beyond pip.
+  # data/schema/known_line_gaps.json. Then the manifest guard (#173): a fresh
+  # manifest of this checkout is compared with data/pipeline/manifest.json, so
+  # a PR that shrinks a poem, drops a sign-off or edits the curated
+  # conventions.json fails here instead of merging green. Also runs the backend
+  # pipeline tests, which were not run anywhere in CI before. Local only: no
+  # API keys, no network calls beyond pip.
   corpus-and-python:
     runs-on: ubuntu-latest
 
@@ -79,6 +90,19 @@ jobs:
       - name: Validate corpus against schema
         working-directory: backend/python
         run: python -m normalizer.validate_corpus
+
+      # The corpus guard (#173). Both steps run from backend/python because that
+      # is where the package lives; every path argument still resolves from the
+      # repo root, so `data/pipeline/manifest.json` is the committed baseline.
+      # A legitimate corpus change refreshes that baseline in the same PR — see
+      # docs/data/pipeline-scripts.md, `pipeline/manifest.py`.
+      - name: Generate a manifest for this checkout
+        working-directory: backend/python
+        run: python -m pipeline.manifest --out /tmp/manifest-after.json
+
+      - name: Compare against the committed baseline
+        working-directory: backend/python
+        run: python -m pipeline.manifest --compare data/pipeline/manifest.json /tmp/manifest-after.json
 
       - name: Run backend tests
         working-directory: backend/python

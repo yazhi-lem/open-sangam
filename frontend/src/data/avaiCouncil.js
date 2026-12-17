@@ -10,7 +10,7 @@
  * Personas, prompts and backend workflows stay in `pulavars.js`; this file adds
  * only what the app shows: a short role, the emblem letter, and topics.
  */
-import { POEM_BY_ID } from './poems.js'
+import { POEM_TA_NAME } from './poemNames.js'
 
 /** The convener and the four who speak in a discussion (DiscussionPulavar in the API). */
 export const CONVENER_ID = 'nakkirar'
@@ -57,8 +57,10 @@ export const TOPIC_GROUPS = [
   {
     id: 'puram',
     title: 'புறம்',
-    hint: 'கொடையும் மறமும்',
+    hint: 'உறவும் மானமும் புகழும் வாழ்க்கை நெறியும்',
     topics: [
+      { text: 'நல்ல ஊர் எது? “எவ்வழி நல்லவர் ஆடவர்” — ஔவை சொல்லும் வாழ்க்கை நெறி', poet: 'avvaiyar' },
+      { text: 'தன்மானம்: “எத்திசைச் செல்லினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி?', poet: 'avvaiyar' },
       { text: 'கொடை: பாரியும் கபிலரும் — புலவர்க்கும் வள்ளலுக்கும் உள்ள உறவு', poet: 'kapilar' },
       { text: 'பதிற்றுப்பத்து: சேர மன்னரைக் கபிலரும் பரணரும் பாடிய முறை', poet: 'kapilar' },
       { text: 'போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும்', poet: 'paranar' },
@@ -118,7 +120,7 @@ function splitVerseId(verseId) {
 export function verseLabel(verseId) {
   if (!verseId) return ''
   const { work, num } = splitVerseId(verseId)
-  const name = POEM_BY_ID[work]?.ta
+  const name = POEM_TA_NAME[work]
   if (!name) return String(verseId)
   return num ? `${name} ${num}` : name
 }
@@ -147,7 +149,67 @@ export const COPY = {
   appShort: 'அவை',
   home: 'திறந்த சங்கம்',
   tabs: { home: 'முகப்பு', ask: 'கேள்', discuss: 'அவை', records: 'பதிவுகள்' },
-  theme: { dark: 'இருள் தோற்றம்', light: 'ஒளித் தோற்றம்' },
+  /** அகம் is the dark, inner room; புறம் the light, outer one. The pair is also the app's theme. */
+  modes: {
+    label: 'அகமா புறமா',
+    agam: {
+      name: 'அகம்',
+      traits: 'இருள் · உள் · மறை · தன்னுள்',
+      lead: 'அகம் உங்கள் உள்ளத்தைத் தாங்கும். தனிவாழ்விலும் காதலிலும் சங்க அகப்பாடல்கள் துணை நிற்கும்.',
+      switchTo: 'அகத்துக்குச் செல்',
+    },
+    puram: {
+      name: 'புறம்',
+      traits: 'ஒளி · வெளி · பொது · ஊர்',
+      lead: 'புறம் வெளியுலகின் அவை. உறவு, மானம், புகழ், வாழ்க்கைத் திறன் எல்லாம் சங்கப் பாடல்களிலிருந்து எடுத்து, அன்றாட வாழ்வுக்கு வழி காட்டும்.',
+      switchTo: 'புறத்துக்குச் செல்',
+    },
+  },
+  mandapam: {
+    title: 'அவை மண்டபம்',
+    motto: 'உணர்ந்து வாழ்',
+    courtyard: 'எல்லா உரையாடலுக்கும் சொற்போருக்கும் ஒரு தமிழ் முற்றம்; சங்கப் பாடலும் புலவரும் சான்று.',
+    sceneLabel:
+      'வட்டப் படிக்கல் மேடையின் மேல் முந்நூறு தூண்கள் நிற்கும் அவை மண்டபம். கூரையின் தாமரை முடியில் அவையின் அடையாளம் தாங்கிய ஒளிபுகும் குமிழி அமர்ந்திருக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள்.',
+    enter: 'மண்டபத்துள் நுழை',
+    back: 'முகப்புக்குத் திரும்பு',
+    dragHint: 'இழுத்துச் சுற்றிப் பாருங்கள்',
+    pillars: 'முந்நூறு கல் தூண்கள்',
+  },
+  /** சங்க நூலகம்: the pre-reads below the மண்டபம், one every three days (data/avaiPrereads.js). */
+  library: {
+    title: 'சங்க அறிவு நூலகம்',
+    lead: 'மூன்று நாளுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள்.',
+    next: (date) => `அடுத்த முன்வாசிப்பு ${date} அன்று`,
+    minutes: (n) => `${n} மணித்துளி வாசிப்பு`,
+    all: 'எல்லா முன்வாசிப்புகளும்',
+    empty: 'இன்னும் முன்வாசிப்பு இல்லை.',
+    back: 'நூலகம்',
+    verses: 'இதில் பேசப்படும் பாடல்கள்',
+    discuss: 'இதைப் பற்றி அவையைக் கூட்டு',
+    draft: 'வரைவு: தமிழ் மீள்பார்வைக்குக் காத்திருக்கிறது',
+    notFound: 'இந்த முன்வாசிப்பு கிடைக்கவில்லை, அல்லது அதன் நாள் இன்னும் வரவில்லை.',
+  },
+  /** ஔவை உலகம்: the zones around the மண்டபம் (data/avaiWorld.js). */
+  world: {
+    title: 'ஔவை உலகம்',
+    lead: 'மைய அவையைச் சுற்றி ஐந்திணை நிலங்களும் அக, புறக் கூடங்களும் தாமரை இதழ்களாக விரியும் உலகம்.',
+    zonesTitle: 'உலகின் பகுதிகள்',
+    showWorld: 'உலகை முழுதாகக் காண்',
+    showMandapam: 'மண்டபத்தருகே செல்',
+    zones: {
+      centre: { name: 'மைய அவை', theme: 'நேரடிச் சொற்போர், பொது அவைகள்' },
+      welcome: { name: 'வரவேற்புச் சோலை', theme: 'வழிகாட்டல், ஓய்வு, எல்லோர்க்கும் வழி' },
+      marutham: { name: 'மருதம்', theme: 'வயலும் நீரும், ஊர் வாழ்வு, ஊடல்' },
+      neithal: { name: 'நெய்தல்', theme: 'கடற்கரை, கலம், இரங்கல்' },
+      puram: { name: 'புறக் கூடம்', theme: 'தலைமை, கொடை, போர், புகழ்' },
+      palai: { name: 'பாலை', theme: 'வறண்ட வழி, பிரிதல், தாங்குதல்' },
+      commons: { name: 'கற்றல் முற்றம்', theme: 'நூலகம், கற்றல், படைப்பு' },
+      kurinji: { name: 'குறிஞ்சி', theme: 'மலை வழிகள், புணர்தல், மலைச் சூழல்' },
+      agam: { name: 'அகக் கூடம்', theme: 'காதல், உணர்வு, உள்ளம்' },
+      mullai: { name: 'முல்லை', theme: 'காடும் மேய்ச்சலும், இருத்தல், பொறுமை' },
+    },
+  },
   status: {
     checking: 'அவையின் நிலை பார்க்கப்படுகிறது',
     live: 'அவை கூடியுள்ளது',

@@ -9,11 +9,13 @@ fabricated, conflicting, or out of scope.
 from __future__ import annotations
 
 import json
+import logging
 import re
 import unicodedata
 from dataclasses import dataclass
 from typing import Any, List, Mapping, Optional, Tuple
 
+from . import telemetry
 from .schemas import (
     AbstentionReason,
     EvidenceStatus,
@@ -25,6 +27,8 @@ from .schemas import (
 from .poem_names import resolve_work
 from .tani_tamil import is_inflection, load_lexicon, noun_class
 from .tools.corpus import _VERSE_INDEX, get_verse
+
+logger = logging.getLogger(__name__)
 
 # Regex patterns
 _VERSE_ID_REGEX = re.compile(r"\b([a-z]+_\d{1,4})\b", re.IGNORECASE)
@@ -790,10 +794,23 @@ def parse_raw_proposal(raw_output: str) -> dict:
     if json_candidate.startswith("{"):
         try:
             parsed = json.loads(json_candidate)
-            if isinstance(parsed, dict) and ("claims" in parsed or "answer_text" in parsed):
-                return parsed
-        except Exception:
-            pass
+        except (json.JSONDecodeError, RecursionError) as exc:
+            # The reply looked like the proposal JSON and is not: a model
+            # problem the caller should see. The exception names the position,
+            # not the content, and the raw reply is never logged (#150).
+            logger.warning(
+                "malformed proposal JSON in model output; falling back to "
+                "footnote parsing: %s",
+                exc,
+                extra={
+                    **telemetry.request_log_fields(),
+                    "act": "parse_raw_proposal",
+                    "error_code": "malformed_proposal_json",
+                },
+            )
+            parsed = None
+        if isinstance(parsed, dict) and ("claims" in parsed or "answer_text" in parsed):
+            return parsed
 
     # 2. Parse Markdown footnotes e.g. [^1]: kurunthokai_100
     footnote_sources: dict[str, str] = {}

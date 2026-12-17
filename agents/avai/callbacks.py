@@ -12,12 +12,16 @@ question.
 
 from __future__ import annotations
 
+import logging
 from typing import Any, Optional
 
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 
+from . import telemetry
 from .output_contract import FinalAnswer, finalize_text
+
+logger = logging.getLogger(__name__)
 
 # One state key is enough: the callback may run for a specialist and then for
 # the convener in the same invocation. Remembering the last event we inspected
@@ -29,6 +33,16 @@ _STREAM_BUFFER_KEY = "_avai_stream_buffer"
 # after_model has already emitted the enforced answer for this invocation;
 # after_agent must not validate it a second time.
 _ENFORCED_INVOCATION_KEY = "_avai_harness_enforced_invocation"
+
+
+def _log_extra(context: Any, act: str) -> dict[str, Any]:
+    """Structured fields for one callback warning: ids and the act, never text."""
+    extra: dict[str, Any] = telemetry.request_log_fields()
+    extra["act"] = act
+    invocation_id = getattr(context, "invocation_id", None)
+    if invocation_id is not None:
+        extra["invocation_id"] = invocation_id
+    return extra
 
 
 def _content_text(content: Any) -> str:
@@ -134,8 +148,14 @@ def _mark_seen(context: Any, event: Any) -> None:
         return
     try:
         state[_HARNESS_STATE_KEY] = getattr(event, "id", None) or id(event)
-    except (AttributeError, TypeError):
-        pass
+    except (AttributeError, TypeError) as exc:
+        # Enforcement still runs this turn; the harness just cannot remember the
+        # event, so a later callback may validate the same text twice (#150).
+        logger.warning(
+            "harness state not updated: the model event was not marked as seen (%s)",
+            type(exc).__name__,
+            extra=_log_extra(context, "mark_seen"),
+        )
 
 
 def _enforced_in_this_invocation(context: Any) -> bool:
@@ -171,8 +191,13 @@ def _take_stream_text(context: Any) -> str:
     buffered = state.get(_STREAM_BUFFER_KEY, "")
     try:
         state[_STREAM_BUFFER_KEY] = ""
-    except (AttributeError, TypeError):
-        pass
+    except (AttributeError, TypeError) as exc:
+        logger.warning(
+            "harness stream buffer not cleared: %s (the buffered text stays in "
+            "session state for the next turn)",
+            type(exc).__name__,
+            extra=_log_extra(context, "take_stream_text"),
+        )
     return buffered
 
 
@@ -187,8 +212,15 @@ def _rewrite_event(event: Any, text: str) -> None:
         event.content = types.Content(
             role="model", parts=[types.Part(text=text)]
         )
-    except (AttributeError, TypeError, ValueError):
-        pass
+    except (AttributeError, TypeError, ValueError) as exc:
+        # The stored transcript keeps the pre-harness text; the answer returned
+        # to the caller is still the enforced one (#150).
+        logger.warning(
+            "stored transcript not rewritten: the model event keeps the "
+            "pre-harness text (%s)",
+            type(exc).__name__,
+            extra={**telemetry.request_log_fields(), "act": "rewrite_event"},
+        )
 
 
 def _replacement(text: str) -> types.Content:

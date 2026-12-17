@@ -37,6 +37,9 @@ def _isolated_runtime_store(tmp_path, monkeypatch):
     monkeypatch.setattr(
         interaction_graph, "_INTERACTION_GRAPH", interaction_graph._empty_graph()
     )
+    # The write lockout a damaged file turns on (#150): a test that loads one
+    # must not leave every later test's saves quietly skipped.
+    monkeypatch.setattr(interaction_graph, "_LOAD_FAILED", False)
     monkeypatch.setenv(
         "AVAI_RECORDS_DATABASE_URL", f"sqlite:///{tmp_path / 'avai_records.sqlite3'}"
     )
@@ -44,3 +47,99 @@ def _isolated_runtime_store(tmp_path, monkeypatch):
     records.reset_engine()
     yield
     records.reset_engine()
+
+
+# --------------------------------------------------------------------------- #
+# Corpus-derived facts for the exact-reference tests
+#
+# Three test modules need the same two facts about the committed corpus: which
+# works drop the hyphen in their record ids, and which integers a work actually
+# uses as its locator. Deriving them here instead of hardcoding a list in each
+# module keeps the guards honest — a tenth hyphen-stripped work, or a work whose
+# numbering scheme changes, is picked up without editing three files.
+# --------------------------------------------------------------------------- #
+
+
+def _is_locator_int(value) -> bool:
+    """True for a locator integer. ``bool`` is an ``int`` subclass, so exclude it."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+@pytest.fixture(scope="session")
+def corpus_index():
+    """The loaded normalised corpus (read-only)."""
+    from avai.tools.corpus import _VERSE_INDEX
+
+    return _VERSE_INDEX
+
+
+@pytest.fixture(scope="session")
+def hyphen_stripped_works(corpus_index):
+    """Works whose stored record ids drop the canonical hyphen (``innanarpathu_005``)."""
+    prefixes: dict[str, set[str]] = {}
+    for verse in corpus_index.values():
+        poem = verse.get("poem")
+        if poem:
+            prefixes.setdefault(poem, set()).add(
+                str(verse.get("id") or "").rsplit("_", 1)[0]
+            )
+    return tuple(sorted(poem for poem, ids in prefixes.items() if ids != {poem}))
+
+
+@pytest.fixture(scope="session")
+def line_bearing_works(corpus_index):
+    """Works that store ``lineStart``..``lineEnd`` ranges, sorted.
+
+    These are the works an explicit line reference ("முல்லைப்பாட்டு 5-ஆம் வரி",
+    "Kurinjipattu line 5") can be located in. Derived from the corpus rather than
+    listed, so the tests follow the data; each affected module asserts the set is
+    the ten idylls it expects.
+    """
+    works = set()
+    for verse in corpus_index.values():
+        start, end = verse.get("lineStart"), verse.get("lineEnd")
+        if _is_locator_int(start) and _is_locator_int(end):
+            works.add(verse.get("poem"))
+    return tuple(sorted(work for work in works if work))
+
+
+@pytest.fixture(scope="session")
+def record_covering_line(corpus_index):
+    """Return a lookup ``(work, line) -> record`` computed straight from the corpus.
+
+    Deliberately not ``tools/corpus._LINE_SPANS``: the expected record for a line
+    reference is recomputed from the records themselves, so the index under test
+    cannot vouch for itself.
+    """
+
+    def lookup(work: str, line: int) -> dict:
+        for verse in corpus_index.values():
+            if verse.get("poem") != work:
+                continue
+            start, end = verse.get("lineStart"), verse.get("lineEnd")
+            if _is_locator_int(start) and _is_locator_int(end) and start <= line <= end:
+                return verse
+        raise AssertionError(f"no record of {work} covers line {line}")
+
+    return lookup
+
+
+@pytest.fixture(scope="session")
+def work_locators(corpus_index):
+    """work id -> the sorted integers the corpus stores as that work's locator.
+
+    ``number`` for the 26 verse-numbered works, ``sectionNumber`` for the 13
+    section-numbered ones, so a test can ask for "the first/middle/last locator"
+    of any work without knowing which scheme that work uses.
+    """
+    grouped: dict[str, set[int]] = {}
+    for verse in corpus_index.values():
+        poem = verse.get("poem")
+        if not poem:
+            continue
+        locator = verse.get("number")
+        if not isinstance(locator, int) or isinstance(locator, bool):
+            locator = verse.get("sectionNumber")
+        if isinstance(locator, int) and not isinstance(locator, bool):
+            grouped.setdefault(poem, set()).add(locator)
+    return {poem: tuple(sorted(values)) for poem, values in grouped.items()}
