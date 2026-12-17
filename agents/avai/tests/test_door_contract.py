@@ -373,9 +373,29 @@ def test_duplicate_unknown_citations_are_exempt():
 
 
 def test_mixed_known_and_unknown_citations_are_not_exempt():
+    """Round 8 reversed the all-or-nothing rule.
+
+    ``attach_mupporul`` leaves the subject unresolved for one unrecorded
+    citation exactly as it does for an unrecorded-only set, so failing a mixed
+    set rejected a correct two-poem answer (one unknown, one recorded) that
+    asserted no classification. The exemption now fires for *some* unrecorded
+    citation, and only when mupporul could not be derived.
+    """
     answer = _answer_with(
         _citation("purananooru_001", "unknown"),
         _citation("kurunthokai_100", "kurinji"),
+    )
+    result = porul_gate(answer)
+    assert result.passed is True
+    assert result.evidence["status"] == "thinai_not_recorded"
+    assert result.evidence["unrecorded_tinais"] == ["unknown"]
+
+
+def test_two_recorded_tinais_are_still_not_exempt():
+    """The ambiguity the model must resolve: two recorded tiṇais, no mupporul."""
+    answer = _answer_with(
+        _citation("kurunthokai_100", "kurinji"),
+        _citation("ainkurunooru_401", "mullai"),
     )
     result = porul_gate(answer)
     assert result.passed is False
@@ -1228,3 +1248,163 @@ def test_the_bare_stem_is_no_longer_a_request_marker():
     assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறு") == "mullai"
     assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுக") is None
     assert _asserted_tinai_term("இப்பாடல் முல்லை திணை கூறுங்கள்") is None
+
+
+# --------------------------------------------------------------------------- #
+# Review round 8 — the guard class, not just the reproduced examples
+#
+# The re-review accepted every reproduction and then probed the same class in
+# the directions the earlier rounds did not: a different *verb* for authorship,
+# an *exemption in another clause*, a classification that never says "திணை",
+# and a name that shares a place prefix with a different poet. Each is a claim
+# the corpus cannot support that shipped as ``verified``.
+# --------------------------------------------------------------------------- #
+
+_PALAI_RECORD = "malaipadukadam_30"  # tinai: unknown, text mentions பாலை
+_PALAI_CONTEXT = "இப்பாடல் வெறுத்த உள்ளி நின்று விளிக்கும் எனும் "
+
+# Purananooru 1 (poet null) answers that name a composer with a verb the
+# authorship vocabulary did not list. "இயற்றியவர்" is not exotic: this repo's
+# own test data states authorship that way.
+_SYNONYM_ATTRIBUTIONS = (
+    "இயற்றினார்",
+    "எழுதியுள்ளார்",
+    "அருளியவர்",
+)
+
+
+@pytest.mark.parametrize("verb", _SYNONYM_ATTRIBUTIONS)
+def test_an_authorship_synonym_is_rejected_on_a_null_poet_record(verb):
+    text = f"{_PURA_CONTEXT}இதை மதுரைக் கணக்காயனார் {verb} [purananooru_001]."
+    _asserted_abstention(_door(text, _QUERY_URAI).public_answer)
+
+
+def test_the_authorship_synonym_control_still_abstains():
+    """The vocabulary fix is not the whole guard: the listed verb keeps working."""
+    text = f"{_PURA_CONTEXT}இதை மதுரைக் கணக்காயனார் பாடியது [purananooru_001]."
+    _asserted_abstention(_door(text, _QUERY_URAI).public_answer)
+
+
+@pytest.mark.parametrize(
+    "attribution",
+    [
+        "இதை மதுரைக் கணக்காயனார் பாடியது",
+        "இதை மதுரைக் கணக்காயனார் இயற்றினார்",
+    ],
+)
+def test_an_exemption_in_another_clause_does_not_launder_the_attribution(attribution):
+    """A question, request or admission exempts only *its own* wording.
+
+    A whole-claim exemption let "…புலவர் பற்றிக் கூறுக; இதை <name> பாடியது" pass
+    as a request: the unrelated clause exempted the attribution beside it.
+    """
+    question_launder = f"{_PURA_CONTEXT}யார் பாடியவர் எனக் கேட்டால் {attribution} [purananooru_001]."
+    request_launder = f"{_PURA_CONTEXT}சங்கப் புலவர் பற்றிக் கூறுக; {attribution} [purananooru_001]."
+    admission_launder = (
+        f"{_PURA_CONTEXT}இப்பாடலைப் பாடியவர் பெயர் தெரியவில்லை; "
+        f"{attribution} [purananooru_001]."
+    )
+
+    for text in (question_launder, request_launder, admission_launder):
+        _asserted_abstention(_door(text, _QUERY_URAI).public_answer)
+
+
+@pytest.mark.parametrize(
+    "shape",
+    [
+        "பாலையைச் சேர்ந்தது",
+        "பாலை நிலத்தைச் சார்ந்தது",
+        "பாலை நிலப் பாடலாகும்",
+        "இதன் திணை என்பது பாலை",
+        "பாலைக்குரியது",
+    ],
+)
+def test_a_classification_without_the_word_thinai_is_still_a_classification(shape):
+    """The word திணை is an implementation detail, not a linguistic condition.
+
+    ``malaipadukadam_30`` records no tiṇai, and its own text mentions பாலை, so
+    generic grounding passes on exactly the record the guard exists for.
+    """
+    _asserted_abstention(
+        _door(f"{_PALAI_CONTEXT}{shape} [{_PALAI_RECORD}].", _QUERY_MULLAI_CLAIM).public_answer
+    )
+
+
+def test_the_explicit_thinai_classification_control_still_abstains():
+    _asserted_abstention(
+        _door(
+            f"{_PALAI_CONTEXT}பாலைத் திணையைச் சேர்ந்தது [{_PALAI_RECORD}].",
+            _QUERY_MULLAI_CLAIM,
+        ).public_answer
+    )
+
+
+def test_a_shared_place_prefix_does_not_make_two_poets_agree():
+    """``kurunthokai_170`` records கருவூர்கிழார்; கருவூர் ஓதஞானியார் is another poet
+    (``kurunthokai_071``). Sharing three code points is not agreement."""
+    text = (
+        "இப்பாடல் பலவும் கூறுக அறியாதோரே அருவி என விவரிக்கப்படுகிறது; "
+        "இதைப் பாடியவர் கருவூர் ஓதஞானியார் [kurunthokai_170]."
+    )
+    _asserted_abstention(
+        _door(text, "குறுந்தொகை 170 பற்றிக் கூறுக.").public_answer
+    )
+
+
+def test_the_honorific_form_of_the_recorded_poet_still_agrees():
+    from avai.citation_validator import _recorded_poet_mismatch
+
+    assert _recorded_poet_mismatch("இதைப் பாடியவர் பரணனார்", {"id": "x", "poet": "பரணர்"}) is None
+    assert _recorded_poet_mismatch("இதைப் பாடியவர் கபிலனார்", {"id": "x", "poet": "கபிலர்."}) is None
+
+
+def test_a_mixed_citation_set_is_not_a_porul_failure():
+    """One unrecorded citation leaves mupporul unresolved, exactly as an
+    all-unrecorded set does. All-or-nothing failed a correct two-poem answer."""
+    text = (
+        "இப்பாடலில் சிவபெருமானின் தவக்கோலம், கொன்றை மாலை, வெள்ளைக் காளை "
+        "விவரிக்கப்படுகின்றன [purananooru_001]; "
+        "குறுந்தொகை 100-இல் அருவி, காந்தள், குளவி விவரிக்கப்படுகின்றன [kurunthokai_100]."
+    )
+    final = _door(text, _QUERY_URAI)
+
+    porul = next(g for g in final.harness.gates if g.gate is MuppalGate.PORUL)
+    assert porul.passed is True
+    assert porul.evidence["status"] == "thinai_not_recorded"
+    assert porul.evidence["unrecorded_tinais"] == ["unknown"]
+    assert final.blocked is False
+    assert final.public_answer.is_abstained is False
+
+
+def test_check_claim_grounding_applies_the_attribution_guard():
+    """The exported entry point must not be weaker than the door on the rule
+    this change adds, or direct callers accept the round-1 blocker."""
+    from avai.citation_validator import check_claim_grounding
+    from avai.tools import get_verse
+
+    verse = get_verse("purananooru_001")
+    ok, note = check_claim_grounding(
+        f"{_PURA_CONTEXT}இதை மதுரைக் கணக்காயனார் பாடியது", verse
+    )
+
+    assert ok is False
+    assert note and "author" in note
+
+
+def test_a_name_free_authorship_claim_on_a_null_poet_record_is_the_documented_trade():
+    """A known trade, pinned rather than implied.
+
+    "…பாடிய புலவரின் கருத்து" names nobody, but the presence rule cannot tell
+    it from an attribution without reading a name, so it abstains on every
+    record with no poet. On a record that names the author it is delivered (the
+    control at the end). Recorded here so the decision is reviewed, not found.
+    """
+    text = f"{_PURA_CONTEXT}இப்பாடலைப் பாடிய புலவரின் கருத்து இது [purananooru_001]."
+    _asserted_abstention(_door(text, _QUERY_URAI).public_answer)
+
+    control = (
+        "இப்பாடலில் அருவி, காந்தள், குளவி விவரிக்கப்படுகின்றன; "
+        "இப்பாடலைப் பாடிய புலவரின் கருத்து இது [kurunthokai_100]."
+    )
+    public = _door(control, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer
+    assert public.is_abstained is False

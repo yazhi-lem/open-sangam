@@ -197,12 +197,20 @@ def porul_gate(answer: PulavarAnswer) -> GateResult:
     An abstention is already the safe outcome; a greeting or other non-factual
     reply with no citations has nothing to substantiate and passes.
 
-    When every cited poem's tiṇai is the corpus' ``unknown`` sentinel, mupporul
+    When a cited poem's tiṇai is the corpus' ``unknown`` sentinel, mupporul
     cannot be derived and is **not applicable** rather than missing: the gate
     passes with ``status: thinai_not_recorded`` instead of failing a correct,
     cited answer. That is a data gap, not an answer defect, and it is never a
     licence to assert a tiṇai — அறம் still rejects a claim the cited text does
     not support, and this gate cannot invent the missing classification.
+
+    The condition is "**some** cited poem records no tiṇai", not "every cited
+    poem does". ``attach_mupporul`` leaves the subject unresolved for one
+    unrecorded citation exactly as it does for one unrecorded-only set, so an
+    all-or-nothing test failed a correct two-poem answer (one unknown, one
+    recorded) that asserted no classification — the same "the door replaced a
+    correct answer" defect this change exists to remove. A set of two
+    *recorded* tiṇais still fails: that ambiguity is the model's to resolve.
     """
     checks: list[tuple[str, bool]] = []
     evidence: dict[str, object] = {}
@@ -227,12 +235,14 @@ def porul_gate(answer: PulavarAnswer) -> GateResult:
 
     mupporul = answer.mupporul
     cited_tinais = _cited_tinais(answer)
-    thinai_not_recorded = bool(cited_tinais) and cited_tinais <= _UNRECORDED_TINAI
+    unrecorded_tinais = cited_tinais & _UNRECORDED_TINAI
+    thinai_not_recorded = bool(cited_tinais) and bool(unrecorded_tinais)
 
     if mupporul is None and thinai_not_recorded:
         evidence["status"] = "thinai_not_recorded"
         evidence["tinai"] = None
         evidence["tinais"] = sorted(cited_tinais)
+        evidence["unrecorded_tinais"] = sorted(unrecorded_tinais)
         evidence["checks"] = {
             "thinai_not_recorded": True,
             "citations_present": bool(answer.citations),

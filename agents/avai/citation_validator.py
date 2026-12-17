@@ -360,11 +360,22 @@ _UNRECORDED_TINAI_VALUES = frozenset({"", UNRECORDED_TINAI_SENTINEL})
 
 
 # An explicit tiṇai *classification*, not the mere occurrence of a tiṇai word:
-#   forward  — "குறிஞ்சித் திணையைச் சேர்ந்தது", "குறிஞ்சி திணை"
-#   reverse  — "திணை: குறிஞ்சி", "திணை குறிஞ்சி"
+#   forward    — "குறிஞ்சித் திணையைச் சேர்ந்தது", "குறிஞ்சி திணை"
+#   reverse    — "திணை: குறிஞ்சி", "திணை குறிஞ்சி"
+#   definition — "திணை என்பது குறிஞ்சி"
+#   belonging  — "குறிஞ்சியைச் சேர்ந்தது", "குறிஞ்சி நிலத்தைச் சார்ந்தது",
+#                "குறிஞ்சிக்குரியது"
+#   descriptor — "குறிஞ்சி நிலப் பாடலாகும்"
 # The Tamil cluster between the term and "திணை" is the case suffix (த்/ப்),
 # at most three code points. A word that merely appears in the poem
 # (malipadukadam_17's urai says "முருகன் குறிஞ்சிக்கடவுள்") does not match.
+#
+# The last three families exist because the word "திணை" is an implementation
+# detail, not a linguistic condition: "…பாலையைச் சேர்ந்தது" asserts exactly what
+# "…பாலைத் திணையைச் சேர்ந்தது" asserts. Leaving them out shipped a fabricated
+# classification for any claim that did not use the technical noun — and 151
+# unknown-tiṇai records contain a tiṇai word in their own text, so generic
+# grounding passed on precisely the records the guard exists for.
 #
 # Vocabulary: the five **akam** names only. Purananooru — the collection whose
 # unrecorded tiṇai this fix makes deliverable — is **puram** tiṇai, so a puram
@@ -415,11 +426,46 @@ _TINAI_LOOKAHEAD_CHARS = 24
 _TINAI_CLAUSE_END_RE = re.compile(r"[;.!?\n—–]")
 
 
-def _tinai_phrase_pattern(term: str) -> re.Pattern[str]:
-    """One base classification pattern per term, so the matched term is known."""
-    return re.compile(
-        rf"(?:{re.escape(term)}[^\s]{{0,3}}\s+திணை"
-        rf"|திணை[\s:：\-–—]{{0,4}}{re.escape(term)})"
+# The landscape word alone is not a classification: "…பாலையைச் சேர்ந்தது" and
+# "…பாலை நிலத்தைச் சார்ந்தது" name no "திணை" and assert exactly what "…பாலைத்
+# திணையைச் சேர்ந்தது" asserts. The word திணை is an implementation detail, not a
+# linguistic condition, so the classification vocabulary is the belonging verbs
+# and the land/poem nouns a Tamil sentence uses to state the same thing.
+_TINAI_BELONGING_VERBS = r"(?:சேர்ந்த|சார்ந்த|சேரும்|சாரும்|உரிய|குரிய)"
+_TINAI_LAND_NOUNS = r"(?:நிலம்|நிலத்தை|நிலத்தின்|நிலப்|திணையை|திணையின்|திணை)"
+_TINAI_DESCRIPTOR_NOUNS = r"(?:பாடலாகும்|பாடல்களாகும்|பாடல்)"
+
+
+def _tinai_phrase_pattern(term: str) -> tuple[re.Pattern[str], ...]:
+    """Every pattern that states a classification for one term.
+
+    Four families, one per way Tamil writes the same claim:
+
+    1. ``<term> திணை`` / ``திணை: <term>`` — the explicit vocabulary.
+    2. ``திணை என்பது <term>`` — the definition form.
+    3. ``<term> (நிலம்|நிலத்தை|திணையை) … சேர்ந்த/சார்ந்த/உரிய`` — the belonging
+       form (``பாலையைச் சேர்ந்தது``, ``பாலைக்குரியது``).
+    4. ``<term> (நிலப்) பாடலாகும்`` — the descriptor form.
+
+    Families 3 and 4 are new Tamil judgement vocabulary, listed in
+    ``docs/avai/avai-claims-tamil-review.md`` for native review; they are the
+    phrasings a claim reaches for when it is not using the technical word.
+    """
+    escaped = re.escape(term)
+    return (
+        re.compile(
+            rf"(?:{escaped}[^\s]{{0,3}}\s+திணை"
+            rf"|திணை[\s:：\-–—]{{0,4}}{escaped})"
+        ),
+        re.compile(rf"திணை\s*(?:என்பது|என்பதாகும்|ஆகும்)\s*{escaped}"),
+        re.compile(
+            rf"{escaped}(?:[^\s,;:!?()\[\]{{}}]{{0,6}}\s*|\s+)"
+            rf"(?:{_TINAI_LAND_NOUNS}[^\s]{{0,4}}\s*)?"
+            rf"{_TINAI_BELONGING_VERBS}"
+        ),
+        re.compile(
+            rf"{escaped}\s*(?:{_TINAI_LAND_NOUNS}\s+)?{_TINAI_DESCRIPTOR_NOUNS}"
+        ),
     )
 
 
@@ -435,6 +481,17 @@ def _tinai_clause_tail(normalized: str, end: int) -> str:
     return window[: boundary.start()] if boundary else window
 
 
+def _clauses(normalized: str) -> list[str]:
+    """Split a claim into clauses on the separators both claim guards use.
+
+    The tiṇai guard decides request-vs-assertion per clause
+    (``_tinai_clause_tail``); the authorship guard's exemptions are per clause
+    for the same reason — an exemption must sit in the clause that asserts the
+    authorship, not anywhere in the answer.
+    """
+    return [clause for clause in _TINAI_CLAUSE_END_RE.split(normalized) if clause.strip()]
+
+
 def _asserted_tinai_term(text: str) -> str | None:
     """The tiṇai the text classifies the poem as, or ``None``.
 
@@ -445,14 +502,15 @@ def _asserted_tinai_term(text: str) -> str | None:
     request; a marker in a different clause, or behind another word, does not.
     """
     normalized = normalize_tamil_text(text or "")
-    for tau, pattern in _TINAI_PHRASE_PATTERNS.items():
-        for match in pattern.finditer(normalized):
-            tail = _tinai_clause_tail(normalized, match.end())
-            if _TINAI_EVIDENCE_RE.search(tail):
+    for tau, patterns in _TINAI_PHRASE_PATTERNS.items():
+        for pattern in patterns:
+            for match in pattern.finditer(normalized):
+                tail = _tinai_clause_tail(normalized, match.end())
+                if _TINAI_EVIDENCE_RE.search(tail):
+                    return tau
+                if _TINAI_REQUEST_RE.match(tail):
+                    continue
                 return tau
-            if _TINAI_REQUEST_RE.match(tail):
-                continue
-            return tau
     return None
 
 
@@ -565,14 +623,23 @@ def _asserts_unrecorded_thinai(claim_text: str, verse: dict) -> bool:
 # on it is the difference between catching the copula forms and letting them
 # through, which is what the re-review reproduced.
 _POET_VERB_FIRST_RE = re.compile(
-    r"(?:பாடியவர்|பாடிய|ஆசிரியர்|புலவர்)\s+"
+    r"(?:பாடியவர்|பாடிய|இயற்றியவர்|இயற்றிய|எழுதியவர்|எழுதிய|அருளியவர்|அருளிய"
+    r"|ஆசிரியர்|புலவர்)\s+"
     r"(?:(?:என்ப|யாரெனில்|யாரென|ஆகும்|ஆவார்)\S*\s+)?"
     r"(?P<name>[^\s,;:!?()\[\]{}]+)"
 )
 # Authorship vocabulary for the presence test. "பாடிய" covers பாடியது /
 # பாடியவர் / பாடியுள்ளார்; the long forms are listed so a later narrowing of the
-# prefix cannot silently drop them.
-_AUTHORSHIP_VERB_RE = re.compile(r"(?:பாடிய|பாடினார்|பாடியுள்ளார்|ஆசிரியர்|புலவர்)")
+# prefix cannot silently drop them. Tamil also states authorship with the
+# ordinary composition verbs — "…இயற்றியவர் கபிலர்" is how this repo's own test
+# data phrases it — so those belong in the same vocabulary. Bare "செய்த" is
+# deliberately *not* listed: it is the generic "did/made" participle ("செய்த
+# தவம்") and would reject any sentence about what a poem describes; only its
+# finite authoring forms are treated as attribution.
+_AUTHORSHIP_VERB_RE = re.compile(
+    r"(?:பாடிய|பாடினார்|பாடியுள்ளார்|இயற்றிய|இயற்றினார்|எழுதிய|எழுதினார்"
+    r"|அருளிய|அருளினார்|செய்தார்|செய்தனர்|செய்தது|ஆசிரியர்|புலவர்)"
+)
 # "Not known" is the honest answer to "who wrote it", not an attribution.
 _POET_ABSENCE_RE = re.compile(
     r"(?:தெரியவில்லை|அறியப்படவில்லை|தெரியாது|குறிப்பிடப்படவில்லை|பதிவாகவில்லை)"
@@ -589,6 +656,13 @@ _POET_REQUEST_RE = re.compile(
     r"(?:பற்றி|குறித்து|விளக்க|விவரி|கூறுங்கள்|கூறுக(?![\u0B80-\u0BFF])|யாரெனக்)"
 )
 _POET_QUESTION_WORDS = ("யார", "எவர")
+# A Tamil poet name can be several words ("கருவூர் ஓதஞானியார்",
+# "இரணியமுட்டத்துப் பெருங்குன்றூர்ப் பெருங்கௌசிகனார்"). The name is read to the end
+# of its clause so the comparison sees the whole claim, not its first word: with
+# only "கருவூர்", containment against the recorded "கருவூர்கிழார்" read a
+# different poet as agreement.
+_POET_NAME_TAIL_CHARS = 48
+_POET_NAME_TAIL_END_RE = re.compile(r"[\[\]().,;:!?\n—–]")
 # Tokens that can follow the verb without naming anyone. Tamil postpositions and
 # copulas take suffixes ("பற்றிக்", "என்பவர்", "தெரியவில்லை"), so they are matched
 # by prefix. Meta nouns ("குறிப்பு", "பெயர்") are the words a sentence about the
@@ -610,7 +684,11 @@ _POET_NON_NAME_TOKENS = frozenset({"மற்றும்", "ஒரு"})
 # lookahead so "பாடிய" cannot match inside "பாடியதாக".
 _POET_NAME_FIRST_RE = re.compile(
     r"(?P<name>[^\s,;:!?()\[\]{}]+)\s+"
-    r"(?:பாடியுள்ளார்|பாடியவர்|பாடினார்|பாடியது|பாடிய)(?![\u0B80-\u0BFF])"
+    r"(?:பாடியுள்ளார்|பாடியவர்|பாடினார்|பாடியது|பாடிய"
+    r"|இயற்றியுள்ளார்|இயற்றியவர்|இயற்றினார்|இயற்றியது|இயற்றிய"
+    r"|எழுதியுள்ளார்|எழுதியவர்|எழுதினார்|எழுதியது|எழுதிய"
+    r"|அருளியுள்ளார்|அருளியவர்|அருளினார்|அருளியது|அருளிய)"
+    r"(?![\u0B80-\u0BFF])"
 )
 # A token that ends in an object, genitive or adverbial case suffix is the thing
 # the verb acts on, not the person who acts: "இப்பாடலைப் பாடிய …", "…பாடலின்
@@ -626,6 +704,20 @@ _POET_PRONOUNS = frozenset({
 def _verse_poet_unrecorded(verse: dict) -> bool:
     """True when the corpus records no author for this verse."""
     return not _verse_text_field(verse, "poet").strip()
+
+
+def _poet_name_tail(normalized: str, end: int) -> str:
+    """The rest of the name after its first word, to the end of the clause.
+
+    Bounded by ``_POET_NAME_TAIL_CHARS`` and by the punctuation and citation
+    brackets that end a name. The comparison below is a base-prefix rule, so a
+    trailing verb ("கபிலர் ஆவார்") still agrees with the recorded name — while a
+    different second word ("கருவூர் ஓதஞானியார்" against "கருவூர்கிழார்") no
+    longer hides inside a first-word containment match.
+    """
+    window = normalized[end : end + _POET_NAME_TAIL_CHARS]
+    boundary = _POET_NAME_TAIL_END_RE.search(window)
+    return (window[: boundary.start()] if boundary else window).strip(_POET_NAME_STRIP)
 
 
 def _asserted_poet_name(text: str) -> str | None:
@@ -646,7 +738,8 @@ def _asserted_poet_name(text: str) -> str | None:
             continue
         if resolve_work(name):
             continue
-        return name
+        tail = _poet_name_tail(normalized, match.end())
+        return f"{name} {tail}".strip() if tail else name
     return None
 
 
@@ -675,6 +768,30 @@ def _asserted_poet_name_before_verb(text: str) -> str | None:
     return None
 
 
+def _authorship_segments(clause: str) -> list[str]:
+    """A clause split again where a *new* authorship phrase starts.
+
+    A clause can ask a question and state an attribution in the same breath:
+    "யார் பாடியவர் எனக் கேட்டால் இதை <name> பாடியது". Splitting there keeps the
+    exemption attached to the wording it belongs to, so the question half cannot
+    launder the assertion half.
+
+    A boundary is drawn only when at least two words separate two authorship
+    markers. "…பாடிய புலவர் தெரியவில்லை" is one phrase (verb + role noun), and
+    splitting between them would put the admission in a different segment from
+    the verb and reject an honest answer.
+    """
+    matches = list(_AUTHORSHIP_VERB_RE.finditer(clause))
+    if not matches:
+        return [clause]
+    starts = [0]
+    for previous, current in zip(matches, matches[1:]):
+        if len(clause[previous.end() : current.start()].split()) >= 2:
+            starts.append(current.start())
+    starts.append(len(clause))
+    return [clause[start:end] for start, end in zip(starts, starts[1:])]
+
+
 def _asserts_poet_attribution(text: str) -> bool:
     """True when the text asserts authorship, in any word order.
 
@@ -685,27 +802,65 @@ def _asserts_poet_attribution(text: str) -> bool:
     question (யார்), a request ("…புலவர் பற்றிக் கூறுக") and an admission
     ("…பெயர் தெரியவில்லை"). An answer about the poem that says nothing about
     authorship is unaffected.
+
+    The exemption is decided **per clause**, on the same separators the tiṇai
+    guard uses. A whole-claim exemption let an unrelated clause launder the
+    attribution next to it: "…புலவர் பற்றிக் கூறுக; இதை <name> பாடியது" asked a
+    question and asserted an author in one breath, and the request clause
+    exempted both. That is the class round 3 fixed for the tiṇai request
+    decision; this is the authorship twin.
     """
     normalized = normalize_tamil_text(text or "")
-    if not _AUTHORSHIP_VERB_RE.search(normalized):
-        return False
-    if _POET_ABSENCE_RE.search(normalized):
-        return False
-    if _POET_QUESTION_RE.search(normalized):
-        return False
-    if _POET_REQUEST_RE.search(normalized):
-        return False
-    return True
+    for clause in _clauses(normalized):
+        for segment in _authorship_segments(clause):
+            if not _AUTHORSHIP_VERB_RE.search(segment):
+                continue
+            if (
+                _POET_ABSENCE_RE.search(segment)
+                or _POET_QUESTION_RE.search(segment)
+                or _POET_REQUEST_RE.search(segment)
+            ):
+                continue
+            return True
+    return False
 
 
-def _poet_stem(name: str) -> str:
-    """The first three code points of a normalised poet name.
+# Honorific endings Tamil adds to a poet's name: "பரணர்" / "பரணனார்",
+# "கபிலர்" / "கபிலனார்". Longest first so "னார்" is stripped whole.
+_POET_HONORIFIC_SUFFIXES = ("அவர்", "னார்", "ார்", "ர்")
 
-    Honorific variants share the stem ("பரணர்" / "பரணனார்", "கபிலர்" /
-    "கபிலனார்") and the name map is not exhaustive, so a stem match counts as
-    agreement. Distinct poets do not share three code points in this corpus.
+
+def _poet_base(name: str) -> str:
+    """A normalised poet name with its honorific ending removed."""
+    base = _clean_for_match(_normalize_poet_name(name or ""))
+    for suffix in _POET_HONORIFIC_SUFFIXES:
+        if base.endswith(suffix) and len(base) > len(suffix) + 2:
+            return base[: -len(suffix)]
+    return base
+
+
+def _poet_names_agree(asserted: str, recorded: str) -> bool:
+    """True when one name is the other, or an honorific variant of it.
+
+    Containment is the rule ``verify_poet_attribution`` already uses; the
+    honorific forms only add a suffix, so after stripping the honorific ending
+    one base must prefix the other.
+
+    The previous rule compared the first **three code points** on the stated
+    ground that "distinct poets do not share three code points in this corpus".
+    They do: of 582 distinct recorded poet strings, 104 shared three-code-point
+    stems covering 456 of them, mostly place prefixes (மதுரை…, கருவூர்…,
+    உறையூர்…, நல்ல…, பால…) that are different poets, not honorific variants. A
+    claim naming கருவூர் ஓதஞானியார் against கருவூர்கிழார் therefore passed the
+    contradiction guard.
     """
-    return _clean_for_match(_normalize_poet_name(name or ""))[:3]
+    if verify_poet_attribution(asserted, recorded)[0]:
+        return True
+    asserted_base = _poet_base(asserted)
+    recorded_base = _poet_base(recorded)
+    if not asserted_base or not recorded_base or min(len(asserted_base), len(recorded_base)) < 3:
+        return False
+    return asserted_base.startswith(recorded_base) or recorded_base.startswith(asserted_base)
 
 
 def _recorded_poet_mismatch(claim_text: str, verse: dict) -> str | None:
@@ -729,9 +884,7 @@ def _recorded_poet_mismatch(claim_text: str, verse: dict) -> str | None:
     )
     if not asserted:
         return None
-    if verify_poet_attribution(asserted, recorded)[0]:
-        return None
-    if _poet_stem(asserted) == _poet_stem(recorded):
+    if _poet_names_agree(asserted, recorded):
         return None
     return (
         f"Claim attributes {verse.get('id')} to '{asserted}', "
@@ -747,7 +900,10 @@ def check_claim_grounding(claim_text: str, verse: dict) -> tuple[bool, str | Non
     rejected when the cited poem records no tiṇai, even if the poem's text
     happens to contain the same landscape word (see
     ``_asserts_unrecorded_thinai``), and rejected when it contradicts a tiṇai
-    the corpus does record (see ``_recorded_tinai_mismatch``).
+    the corpus does record (see ``_recorded_tinai_mismatch``). The authorship
+    twin of the first rule (``_asserts_poet_attribution`` on a null-poet
+    record) also applies here, so a direct caller sees the same decision the
+    door makes instead of being weaker on exactly the rule this module added.
 
     This exported per-citation entry point stays for direct callers (the gold
     set, ``evals``, future tools). ``validate_answer`` does not rely on it for
@@ -764,6 +920,11 @@ def check_claim_grounding(claim_text: str, verse: dict) -> tuple[bool, str | Non
     mismatch = _recorded_tinai_mismatch(claim_text, verse)
     if mismatch:
         return False, mismatch
+    if _asserts_poet_attribution(claim_text) and _verse_poet_unrecorded(verse):
+        return False, (
+            f"Claim names an author for {verse.get('id')}, but the corpus "
+            "records no poet for it"
+        )
     poet_mismatch = _recorded_poet_mismatch(claim_text, verse)
     if poet_mismatch:
         return False, poet_mismatch

@@ -6,7 +6,8 @@ Owner: open-sangam maintainers
 Reviewer: (unfilled)
 Scope: the Tamil phrasings the claim-level guards in `agents/avai/citation_validator.py` accept or reject, plus the
 one new Tamil instruction sentence in `agents/avai/instructions.py` (rule 4)
-Verified: 2026-12-15 against `d8fde7e1` (PR #220)
+Verified: 2026-12-17 against `agents/avai/citation_validator.py` (claim guards) and `agents/avai/gates.py`
+(the porul exemption)
 
 ## What this file is for
 
@@ -26,8 +27,20 @@ what you wish the code did.
 
 ## 1. Tiṇai assertion vocabulary (A-rows)
 
-A claim is treated as a tiṇai **classification** when it says `<tiṇai> திணை` (with at most the case suffix `த்`/`ப்`
-between) or `திணை: <tiṇai>`. It is treated as a **request about the concept** — and therefore delivered — when a
+A claim is treated as a tiṇai **classification** when it states one in any of the forms Tamil uses for it:
+
+- explicit — `<tiṇai> திணை` (with at most the case suffix `த்`/`ப்` between) or `திணை: <tiṇai>`;
+- definition — `திணை என்பது <tiṇai>`, `திணை ஆகும் <tiṇai>`;
+- belonging — `<tiṇai> (நிலம் | நிலத்தை | திணையை) … சேர்ந்த/சார்ந்த/உரிய`, e.g. `பாலையைச் சேர்ந்தது`,
+  `பாலை நிலத்தைச் சார்ந்தது`, `பாலைக்குரியது`;
+- descriptor — `<tiṇai> (நிலப்) பாடலாகும்`.
+
+The last three families are here because the word `திணை` is an implementation detail, not a linguistic condition:
+`…பாலையைச் சேர்ந்தது` asserts exactly what `…பாலைத் திணையைச் சேர்ந்தது` asserts, and a claim that avoided the
+technical noun shipped a fabricated classification. They are new Tamil judgement vocabulary — a native reviewer
+should rule on them, not just on the explicit forms.
+
+It is treated as a **request about the concept** — and therefore delivered — when a
 request marker follows (`பற்றி`, `குறித்து`, `விளக்க`, `விவரி`, `சொல்`, `எழுத`, `தருக`, `கூறுக`, `கூறுங்கள்`).
 
 The request vocabulary is **imperative-only**. Two consequences, both deliberate:
@@ -73,6 +86,11 @@ and a *contradicted* classification shipped as a delivered answer. Rows A-13…A
 | A-15 | `இப்பாடல் முல்லை திணை கூறினார்` | classification (past evidence) — abstains | | |
 | A-16 | `இப்பாடல் முல்லை திணை கூறு` | classification — abstains (the bare stem is not a request marker) | | |
 | A-17 | `இப்பாடல் முல்லை திணை கூறுங்கள்` | request — delivered | | |
+| A-18 | `இப்பாடல் பாலையைச் சேர்ந்தது` (no `திணை`) | classification — abstains on an unrecorded record | | |
+| A-19 | `இப்பாடல் பாலை நிலத்தைச் சார்ந்தது` | classification — abstains | | |
+| A-20 | `இப்பாடல் பாலை நிலப் பாடலாகும்` | classification — abstains | | |
+| A-21 | `இதன் திணை என்பது பாலை` | classification (definition form) — abstains | | |
+| A-22 | `இப்பாடல் பாலைக்குரியது` | classification — abstains | | |
 
 ## 2. Tiṇai vocabulary coverage (V-rows)
 
@@ -91,13 +109,22 @@ There are two decisions, and only one of them needs the name.
 **Contradiction** — the cited record *does* name a poet (`kurunthokai_100` → `கபிலர்`). The claim's name is
 compared with the corpus, so a name is read out of **both** word orders:
 
-- verb-first — an attribution verb (`பாடியவர்`, `பாடிய`, `ஆசிரியர்`, `புலவர்`) followed by a token that is not a
-  question word (`யார`, `எவர`), not a meta noun (`பாடல்`, `செய்யுள்`, `திணை`, …) and not a postposition/copula
-  prefix (`பற்றி`, `குறித்து`, `என்ப`, `ஆகும்`, `உள்ள`, `தெரிய`); **one copula token is allowed between the verb and
-  the name** (`…பாடியவர் என்பவர் <name> ஆவார்`, `…பாடியவர் யாரெனில் <name>`);
-- name-first — `<name>` immediately before `பாடியது` / `பாடினார்` / `பாடியுள்ளார்` / `பாடியவர்`, where a token
-  ending in an object, genitive or adverbial case suffix (`ை`, `ைப்`, `ின்`, `ால்`, `து`, …) or a pronoun
-  (`இவர்`, `அவர்`, `இது`, …) is not a name.
+- verb-first — an attribution verb (`பாடியவர்`, `பாடிய`, `இயற்றியவர்`, `இயற்றிய`, `எழுதியவர்`, `எழுதிய`,
+  `அருளியவர்`, `அருளிய`, `ஆசிரியர்`, `புலவர்`) followed by a token that is not a question word (`யார`, `எவர`), not a
+  meta noun (`பாடல்`, `செய்யுள்`, `திணை`, …) and not a postposition/copula prefix (`பற்றி`, `குறித்து`, `என்ப`,
+  `ஆகும்`, `உள்ள`, `தெரிய`); **one copula token is allowed between the verb and the name** (`…பாடியவர் என்பவர்
+  <name> ஆவார்`, `…பாடியவர் யாரெனில் <name>`). The name is read to the end of its clause, because a Tamil poet name
+  can be several words (`கருவூர் ஓதஞானியார்`);
+- name-first — `<name>` immediately before `பாடியது` / `பாடினார்` / `பாடியுள்ளார்` / `பாடியவர்` (and the composition
+  synonyms `இயற்றியது`, `எழுதியுள்ளார்`, `அருளியவர்`, …), where a token ending in an object, genitive or adverbial
+  case suffix (`ை`, `ைப்`, `ின்`, `ால்`, `து`, …) or a pronoun (`இவர்`, `அவர்`, `இது`, …) is not a name.
+
+Agreement is containment (the rule `verify_poet_attribution` already used) **plus** a base-prefix rule for
+honorifics: strip the honorific ending (`அவர்`, `னார்`, `ார்`, `ர்`) from both names, and one base must prefix the
+other (`பரணர்`/`பரணனார்`, `கபிலர்`/`கபிலனார்`). Three shared code points is **not** agreement: of 582 distinct
+recorded poet strings, 104 shared three-code-point stems covering 456 of them, mostly place prefixes (`மதுரை…`,
+`கருவூர்…`, `உறையூர்…`) that are different poets. `கருவூர் ஓதஞானியார்` against a record naming `கருவூர்கிழார்` is
+therefore a contradiction.
 
 A claim that names nobody (`…பாடிய புலவரின் கருத்து`, `…ஆசிரியர் குறிப்பு தெரியவில்லை`) is not a contradiction and is
 left to generic grounding.
@@ -109,6 +136,19 @@ copulas cannot decide it, and it exempts the three phrasings that are not attrib
 - a **question** — `யார்`, with its case suffixes (`யாரால்`, `யாரை`, `யாருடைய`);
 - a **request** — `…புலவர் பற்றிக் கூறுக`, `…பாடியவர் யாரெனக் கூறுக`;
 - an **admission** — `தெரியவில்லை`, `அறியப்படவில்லை`, `தெரியாது`.
+
+The authorship vocabulary is broader than `பாடிய`: Tamil states authorship with the ordinary composition verbs, and
+`இயற்றியவர்` is how this repo's own test data phrases it. Bare `செய்த` is **not** in it — it is the generic
+"did/made" participle (`செய்த தவம்`); only its finite authoring forms (`செய்தார்`, `செய்தனர்`, `செய்தது`) are.
+
+The exemption is decided **per authorship phrase**, not per claim. A question, request or admission in an unrelated
+clause does not exempt the attribution beside it — `…புலவர் பற்றிக் கூறுக; இதை <name> பாடியது` asks a question and
+asserts an author in one breath, and the presence test rejects it. This is the same local-vs-global rule the tiṇai
+guard uses.
+
+One trade is recorded rather than hidden: a **name-free** claim (`…பாடிய புலவரின் கருத்து இது`) abstains on a record
+with no poet. The presence test cannot tell it from an attribution without reading a name, and reading a name is
+exactly the machinery that let the round-2 blocker through. It is delivered on a record that names the author.
 
 `யாரெனில்` / `யாரென` ("if you ask who…") is deliberately **not** a question: it introduces a name, and treating it
 as a question is how a fabricated attribution was laundered.
@@ -136,6 +176,14 @@ as a question is how a fabricated attribution was laundered.
 | P-19 | `இதைப் பாடியவர் யாரெனில் மதுரைக் கணக்காயனார்` where the corpus records `கபிலர்` | contradiction — rejected (`யாரெனில்` is not a question) | | |
 | P-20 | `இப்பாடலைப் பாடிய புலவரின் கருத்து இது` where the corpus records `கபிலர்` | not an attribution — names nobody, delivered | | |
 | P-21 | `கபிலர் பாடியது` where the corpus records `கபிலர்` | accepted — the corpus author, name-first | | |
+| P-22 | `இதை மதுரைக் கணக்காயனார் இயற்றினார்` (null-poet record) | attribution — rejected (`இயற்ற-` is authorship) | | |
+| P-23 | `இதை மதுரைக் கணக்காயனார் எழுதியுள்ளார்` | attribution — rejected | | |
+| P-24 | `இதை மதுரைக் கணக்காயனார் அருளியவர்` | attribution — rejected | | |
+| P-25 | `சங்கப் புலவர் பற்றிக் கூறுக; இதை மதுரைக் கணக்காயனார் பாடியது` | attribution — rejected (a request clause does not exempt it) | | |
+| P-26 | `இப்பாடலைப் பாடியவர் பெயர் தெரியவில்லை; இதை மதுரைக் கணக்காயனார் பாடியது` | attribution — rejected (an admission clause does not exempt it) | | |
+| P-27 | `யார் பாடியவர் எனக் கேட்டால் இதை மதுரைக் கணக்காயனார் பாடியது` | attribution — rejected (a question phrase does not exempt it) | | |
+| P-28 | `இதைப் பாடியவர் கருவூர் ஓதஞானியார்` where the corpus records `கருவூர்கிழார்` | contradiction — rejected (a place prefix is not agreement) | | |
+| P-29 | `இப்பாடலைப் பாடிய புலவரின் கருத்து இது` on a null-poet record | names nobody, but abstains — documented trade (delivered where the poet is recorded) | | |
 
 ## 4. Instruction copy (I-rows)
 
