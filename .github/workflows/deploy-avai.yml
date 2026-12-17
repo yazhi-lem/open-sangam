@@ -20,6 +20,14 @@ name: Deploy Avai API to Cloud Run
 #
 # After the first deploy, put the printed service URL in the
 # VITE_AVAI_API_URL secret so the Cloudflare Pages build points at it.
+#
+# Research records (#216): set secrets.AVAI_RECORDS_DATABASE_URL to a Postgres
+# URL (e.g. a Cloud SQL instance in AVAI_REGION) and saved answers survive a
+# revision. With it unset the service falls back to a SQLite file on Cloud
+# Run's ephemeral disk, and this workflow says so in the job summary instead of
+# letting a reader discover it by losing a record. Preferred: keep the URL in
+# Secret Manager and pass it with --set-secrets; it is read from a repo secret
+# here because the issue that tracks it specifies a repo secret.
 
 on:
   push:
@@ -114,6 +122,9 @@ jobs:
           RATE_LIMIT: ${{ vars.AVAI_RATE_LIMIT_PER_MINUTE || '12' }}
           BACKEND: ${{ vars.AVAI_BACKEND || 'openrouter' }}
           MODEL_OVERRIDE: ${{ vars.AVAI_MODEL }}
+          # Its absence is not a failure (#216 is still open); it is an
+          # announced limitation, checked against the service's own report.
+          RECORDS_DATABASE_URL: ${{ secrets.AVAI_RECORDS_DATABASE_URL }}
         run: |
           set -eu
           # Pick the provider secret and model default for the selected backend.
@@ -128,6 +139,17 @@ jobs:
               secret_flag="OPENROUTER_API_KEY=openrouter-api-key:latest"
               model="${MODEL_OVERRIDE:-google/gemini-2.5-flash}" ;;
           esac
+          # Research records: only an explicit URL is durable across revisions
+          # (agents/avai/store/records.py). Say which one this revision gets.
+          env_vars="AVAI_ALLOWED_ORIGINS=${ALLOWED_ORIGINS}|AVAI_RATE_LIMIT_PER_MINUTE=${RATE_LIMIT}|AVAI_STRICT_READINESS=1|AVAI_VERSION=${GITHUB_SHA}|SANGAM_AGENT_BACKEND=${BACKEND}|SANGAM_AGENT_MODEL=${model}"
+          if [ -n "${RECORDS_DATABASE_URL:-}" ]; then
+            env_vars="${env_vars}|AVAI_RECORDS_DATABASE_URL=${RECORDS_DATABASE_URL}"
+            echo "RECORDS_STATE=durable" >> "$GITHUB_ENV"
+            echo "Research records: durable — AVAI_RECORDS_DATABASE_URL is set." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "RECORDS_STATE=ephemeral" >> "$GITHUB_ENV"
+            echo "⚠️ Research records are **ephemeral** on this revision: no \`AVAI_RECORDS_DATABASE_URL\` secret, so the store is a SQLite file on Cloud Run's temporary disk and saved answers vanish at the next revision (#216). \`/avai/capabilities\` reports \`research_records.durable: false\`." >> "$GITHUB_STEP_SUMMARY"
+          fi
           # Sessions live in process memory (agents/avai/api/sessions.py), so
           # session affinity keeps a conversation on one instance where possible.
           # ^|^ switches gcloud's list delimiter so the comma-separated origin
@@ -149,7 +171,7 @@ jobs:
             --startup-probe "httpGet.path=/avai/health/live,httpGet.port=8080,initialDelaySeconds=5,timeoutSeconds=3,periodSeconds=10,failureThreshold=6" \
             --liveness-probe "httpGet.path=/avai/health/live,httpGet.port=8080,initialDelaySeconds=10,timeoutSeconds=3,periodSeconds=30,failureThreshold=3" \
             --set-secrets "$secret_flag" \
-            --set-env-vars "^|^AVAI_ALLOWED_ORIGINS=${ALLOWED_ORIGINS}|AVAI_RATE_LIMIT_PER_MINUTE=${RATE_LIMIT}|AVAI_STRICT_READINESS=1|AVAI_VERSION=${GITHUB_SHA}|SANGAM_AGENT_BACKEND=${BACKEND}|SANGAM_AGENT_MODEL=${model}"
+            --set-env-vars "^|^${env_vars}"
           url="$(gcloud run services describe "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --format 'value(status.url)')"
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Avai API deployed: $url — set it as the VITE_AVAI_API_URL secret for the Pages build." >> "$GITHUB_STEP_SUMMARY"
@@ -168,6 +190,26 @@ jobs:
           curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors \
             "$AVAI_URL/avai/health/ready" \
             | python3 -c 'import json,sys; b=json.load(sys.stdin); assert b["status"]=="ready", b; assert b["corpus"]["verses"] > 2000, b'
+
+          # The revision must report the durability this deploy declared. A URL
+          # that never reached the container (wrong variable, typo, truncated
+          # secret) would otherwise keep serving non-durable records while the
+          # workflow said they were safe — the silent fallback #216 is about.
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors \
+            "$AVAI_URL/avai/capabilities" -o "$RUNNER_TEMP/capabilities.json"
+          python3 - "$RUNNER_TEMP/capabilities.json" <<'PY'
+          import json
+          import os
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              body = json.load(handle)
+          records = body["research_records"]
+          declared = os.environ["RECORDS_STATE"]
+          assert records["enabled"] is True, records
+          assert records["durable"] is (declared == "durable"), (declared, records)
+          print(f"research records: durable={records['durable']} driver={records.get('driver')}")
+          PY
 
           # Capability discovery must expose the full five-poet mesh.
           curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors \

@@ -125,6 +125,18 @@ One record per `session_id`, written after each answered `/avai/ask` turn
 `/avai/ask` applies. The session id is the record's capability: anyone holding
 it can read, export and annotate that record.
 
+**Storage and durability.** The store is SQLAlchemy Core over
+`AVAI_RECORDS_DATABASE_URL`, falling back to the ADK session database
+(`AVAI_DATABASE_URL` / `DATABASE_URL`) and then to
+`data/generated/avai_records.sqlite3`. Only a configured URL survives a Cloud
+Run revision: the local SQLite file is on the container's temporary disk, so a
+reader's saved answers disappear at the next deploy. `/avai/capabilities` →
+`research_records` reports `driver`, `durable` and a `detail` string, and
+`deploy-avai.yml` fails its smoke test when the revision reports a different
+durability than the deploy declared. Retention and backup belong to whatever
+backs the URL; **no database is provisioned today**, so a deployed service is
+non-durable (open-sangam #216).
+
 Listing is operator-only, because `user_id` is caller-supplied and a public list
 would let anyone read another user's questions by naming their id. The list
 route needs `AVAI_RECORDS_ADMIN_TOKEN` sent as `X-Avai-Admin-Token` (its own
