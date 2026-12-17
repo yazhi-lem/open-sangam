@@ -47,8 +47,23 @@ export const LIMITS = Object.freeze({
   webAssetsBytes: 4_500_000,
 })
 
-/** Every measured field must be a non-negative integer. */
-const SIZE_FIELDS = ['downloadBytes', 'payloadBytes', 'webAssetsBytes']
+/**
+ * Every measured field must be an integer (and the web-asset count positive).
+ *
+ * Exported so the tests iterate the same list the policy does: a second copy in
+ * the test file is a copy that drifts while the suite stays green.
+ */
+export const SIZE_FIELDS = Object.freeze(['downloadBytes', 'payloadBytes', 'webAssetsBytes'])
+
+/**
+ * Where `cap sync android` puts the built web app inside the APK
+ * (`node_modules/@capacitor/android` copies the web assets to
+ * `app/src/main/assets/public`). The measurement step in
+ * `.github/workflows/android-apk.yml` filters on this string, and a test reads
+ * the workflow to hold the two to the same value: a layout change that is not
+ * mirrored here would make the web budget measure nothing.
+ */
+export const WEB_ASSETS_PREFIX = 'assets/public/'
 
 /** A limit may not sit more than this far above the build it was set from. */
 export const MAX_DRIFT = 3
@@ -59,6 +74,11 @@ export const MAX_DRIFT = 3
  * Throws on a malformed measurement: a missing field is a broken workflow, and
  * answering "inside budget" because a number was absent is the silent fallback
  * this repository does not allow.
+ *
+ * `webAssetsBytes: 0` is malformed rather than comfortable: it is what the
+ * measurement produces when the `assets/public/` prefix matches no entry, so a
+ * Capacitor layout change would quietly turn the frontend budget into a check
+ * that 0 is under 4.5 MB and pass every run.
  *
  * @returns {{ok: boolean, breaches: Array<{field: string, limit: number, actual: number}>}}
  */
@@ -71,6 +91,11 @@ export function checkBudget(measured, limits = LIMITS) {
     if (!Number.isInteger(value) || value < 0) {
       throw new TypeError(`apk budget: measured.${field} must be a non-negative integer, got ${JSON.stringify(value)}`)
     }
+  }
+  if (measured.webAssetsBytes === 0) {
+    throw new TypeError(
+      `apk budget: measured.webAssetsBytes is 0, so nothing matched \`${WEB_ASSETS_PREFIX}\`: the web budget is measuring nothing. Check the measurement step in .github/workflows/android-apk.yml against what \`cap sync android\` writes.`,
+    )
   }
   const breaches = []
   for (const field of SIZE_FIELDS) {

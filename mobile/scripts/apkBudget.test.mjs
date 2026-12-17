@@ -9,7 +9,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,13 +18,14 @@ import {
   LIMITS,
   MAX_DRIFT,
   REFERENCE_MEASUREMENT,
+  SIZE_FIELDS,
+  WEB_ASSETS_PREFIX,
   checkBudget,
   formatReport,
 } from './apkBudget.mjs'
 
 const BUDGET = fileURLToPath(new URL('./apkBudget.mjs', import.meta.url))
-
-const SIZE_FIELDS = ['downloadBytes', 'payloadBytes', 'webAssetsBytes']
+const WORKFLOW = fileURLToPath(new URL('../../.github/workflows/android-apk.yml', import.meta.url))
 
 /** The reference build, with one field pushed over its limit. */
 const over = (field) => ({ ...REFERENCE_MEASUREMENT, [field]: LIMITS[field] + 1 })
@@ -64,7 +65,11 @@ test('a measurement that is missing a field is an error, not a pass', () => {
   assert.throws(() => checkBudget(null), /must be an object/)
 })
 
-test('the budget is a budget, not a rubber stamp', () => {
+test('a limit cannot drift more than MAX_DRIFT above the build it was set from', () => {
+  // This is the narrowing of what was called "not a rubber stamp": LIMITS and
+  // REFERENCE_MEASUREMENT live in one file, so a single commit can raise a
+  // limit *and* re-record the reference and still pass. What it does forbid is
+  // raising a limit without saying which build it came from.
   for (const field of SIZE_FIELDS) {
     assert.ok(
       LIMITS[field] <= REFERENCE_MEASUREMENT[field] * MAX_DRIFT,
@@ -72,6 +77,29 @@ test('the budget is a budget, not a rubber stamp', () => {
     )
     assert.ok(LIMITS[field] > REFERENCE_MEASUREMENT[field], `${field} limit leaves no headroom`)
   }
+})
+
+test('a web-asset measurement of zero fails the build instead of passing it', () => {
+  // What the measurement produces when `assets/public/` matches nothing: a
+  // `0` that is comfortably under every limit, so the frontend budget would be
+  // silently disabled rather than violated.
+  assert.throws(
+    () => checkBudget({ ...REFERENCE_MEASUREMENT, webAssetsBytes: 0 }),
+    /webAssetsBytes is 0/,
+    'zero web assets must be an error, not an inside-budget pass',
+  )
+  assert.throws(() => formatReport({ ...REFERENCE_MEASUREMENT, webAssetsBytes: 0 }), /measuring nothing/)
+})
+
+test('the workflow measures the prefix the budget assumes', () => {
+  const yaml = readFileSync(WORKFLOW, 'utf8')
+  const filter = yaml.match(/entry\.filename\.startswith\("([^"]+)"\)/)
+  assert.ok(filter, 'the measure step must filter entries by a prefix, or webAssetsBytes is the whole payload')
+  assert.equal(
+    filter[1],
+    WEB_ASSETS_PREFIX,
+    'the workflow prefix and WEB_ASSETS_PREFIX must agree: a layout change on one side makes the web budget measure nothing',
+  )
 })
 
 test('the report names the breached measurement', () => {
