@@ -83,6 +83,14 @@ test('the report names the breached measurement', () => {
   assert.doesNotMatch(report, /downloadBytes \| .*over/)
 })
 
+test('a measurement without fileCount still prints a report, not "undefined"', () => {
+  const withoutCount = { ...REFERENCE_MEASUREMENT }
+  delete withoutCount.fileCount
+  const report = formatReport(withoutCount)
+  assert.doesNotMatch(report, /undefined/, 'the summary must not read "undefined"')
+  assert.match(report, /\| fileCount \| — \|/)
+})
+
 test('the command fails the build on a breach and passes the reference', () => {
   const dir = mkdtempSync(join(tmpdir(), 'apk-budget-'))
   const write = (name, measured) => {

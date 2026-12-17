@@ -98,7 +98,7 @@ export function formatReport(measured, limits = LIMITS) {
   for (const field of SIZE_FIELDS) {
     lines.push(`| ${field} | ${measured[field]} (${mb(measured[field])}) | ${limits[field]} | ${ok || !breaches.some((b) => b.field === field) ? '' : 'over'} |`)
   }
-  lines.push(`| fileCount | ${measured.fileCount} | — | |`)
+  lines.push(`| fileCount | ${measured.fileCount ?? '—'} | — | |`)
   for (const breach of breaches) {
     lines.push('')
     const excess = breach.actual - breach.limit
