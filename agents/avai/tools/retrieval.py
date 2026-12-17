@@ -32,11 +32,22 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from typing import Any, Optional
 
-from .corpus import _VERSE_INDEX
+from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference
+from .corpus import (
+    _VERSE_INDEX,
+    _stored_id_verses,
+    _verse_for_stored_id,
+    get_verse_by_number,
+    numbering_scheme,
+)
 
 STEM_GRAPHEMES = (2, 3)
 K1 = 1.5
 B = 0.75
+
+# A digit run in a query is a verse/section/line locator; see the fallback in
+# ``retrieve_passages``.
+_LOCATOR_RE = re.compile(r"\d+")
 
 _TOKEN_RE = re.compile(r"[\u0B80-\u0BFFa-zA-Z]+")
 # Tamil dependent vowel signs, pulli (U+0BCD) and the au length mark (U+0BD7)
@@ -183,20 +194,127 @@ def retrieve_passages(
     commentary/translation (field "urai"/"english"), and carries:
     source_id ("<verse_id>:<line>" or "<verse_id>:urai"), verse_id, poem,
     poet, line, poem_line (whole-poem line number for idylls), text, score,
-    and draft (true for unverified commentary/translation). Cite source_id or
-    verse_id for every claim; if nothing relevant is returned, say you do not
-    know.
+    exact_match, and draft (true for unverified commentary/translation). Cite
+    source_id or verse_id for every claim; if nothing relevant is returned, say
+    you do not know.
+
+    When the query names a specific poem and number — "புறநானூறு 1-ஆம் பாடல்",
+    "Purananuru 1", "மதுரைக்காஞ்சி 5" — or *is* a stored verse id
+    ("purananooru_001", "innanarpathu_005"), that record's passages
+    come first with ``exact_match: True`` (one slot is reserved for its ``urai``
+    when the verse has more passages than ``limit``); BM25 fills the remaining
+    slots (``exact_match: False``), de-duplicated by ``source_id``. The number
+    is read as a verse number, a section number or a line, whichever the named
+    work stores. An explicit line unit ("முல்லைப்பாட்டு 5-ஆம் வரி",
+    "Maduraikanchi 5th line", "Kurinjipattu line 5") forces the line reading, so
+    the section with the same number is never offered as an exact match. If the
+    named work's number does not exist, the result is empty rather than passages
+    from a different poem — except for a section/line work whose number could not
+    be placed at all, where BM25 is scoped to that work instead with every
+    result marked ``exact_match: False``.
+
+    An empty ``poem`` string means "no filter".
+
+    For exact matches ``score`` is a within-call ordering sentinel above that
+    call's best BM25 score — not a globally comparable relevance value.
+
+    The exact-match policy matches ``search_verses``'s with one deliberate
+    difference: that tool answers an unplaceable locator with nothing, this one
+    keeps the ask inside the named work. Do not "unify" that fallback without
+    deciding which recall behaviour each tool should have.
 
     Args:
         query: the user's question or key words, in Tamil or English.
         poem: optional poem id to restrict to, e.g. "maduraikanchi".
-        limit: maximum number of passages (1-20).
+        limit: maximum number of passages (1-20). ``limit <= 0`` returns
+            nothing, so ask for a positive limit.
     """
     if not query or not query.strip():
         return []
-    limit = max(1, min(int(limit), 20))
+    limit = int(limit)
+    if limit <= 0:
+        return []
+    limit = min(limit, 20)
+    poem = poem or None
     index = _default_index()
-    results = []
-    for score, i in index.search(query, limit, poem=poem):
-        results.append({**index.passages[i], "score": round(score, 4)})
+
+    exact_passages: list[dict[str, Any]] = []
+    fallback_scope: Optional[str] = None
+    resolution = resolve_reference(query)
+    if resolution.state == REFERENCE_RESOLVED:
+        reference = resolution.reference
+        work_id = reference.work_id
+        if poem and poem != work_id:
+            return []
+        verse = get_verse_by_number(work_id, reference.number, reference.scheme)
+        if "error" in verse:
+            if reference.scheme is None and numbering_scheme(work_id) == "verse":
+                # A verse number is the work's canonical index: an absent one is
+                # reported as absent, never answered with a neighbouring verse.
+                return []
+            # A section, or an explicit line, we could not place. The work is
+            # known, so keep the ask inside it instead of falling back to another
+            # poem, and leave every result marked exact_match: False — a line we
+            # could not locate is never answered with a section as if it matched.
+            fallback_scope = work_id
+        elif [v for v in _stored_id_verses(query) if v["id"] != verse["id"]]:
+            # A stored id for a different verse elsewhere in the query names a
+            # second verse, so no one-sided exact match is offered; BM25 fills
+            # the answer the way it does for any other multi-verse question.
+            exact_passages = []
+        else:
+            exact_passages = [
+                passage
+                for passage in index.passages
+                if passage["verse_id"] == verse["id"]
+            ]
+            # Reserve one slot for the commentary when the verse has more
+            # passages than the caller asked for: lines alone would drop the
+            # urai that explains them. The requested limit is still respected.
+            if len(exact_passages) > limit >= 2:
+                commentary = [
+                    passage for passage in exact_passages if passage["field"] == "urai"
+                ]
+                if commentary:
+                    exact_passages = exact_passages[: limit - 1] + commentary[:1]
+    elif resolution.state != REFERENCE_REFUSED:
+        # No "<work> <number>" reference, so the query may still *be* a stored
+        # id ("innanarpathu_005"). A refusal is left alone: the text names more
+        # than one verse, and one of them would be an arbitrary pick.
+        stored = _verse_for_stored_id(query)
+        if stored is not None:
+            if poem and poem != stored.get("poem"):
+                return []
+            exact_passages = [
+                passage for passage in index.passages if passage["verse_id"] == stored["id"]
+            ]
+            if len(exact_passages) > limit >= 2:
+                commentary = [
+                    passage for passage in exact_passages if passage["field"] == "urai"
+                ]
+                if commentary:
+                    exact_passages = exact_passages[: limit - 1] + commentary[:1]
+
+    # The unresolved number is the locator, so it is dropped from the fallback
+    # text: "மதுரைக்காஞ்சி 9999 மழை" scopes to the rain lines of Maduraikkanchi.
+    search_query = _LOCATOR_RE.sub(" ", query) if fallback_scope else query
+    scored = index.search(search_query, limit, poem=fallback_scope or poem)
+    # A deterministic score above this call's best BM25 hit keeps an exact
+    # reference first even for a caller that sorts by score.
+    exact_score = round(max((score for score, _ in scored), default=0.0) + 1.0, 4)
+
+    results: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for passage in exact_passages:
+        if len(results) >= limit:
+            break
+        results.append({**passage, "score": exact_score, "exact_match": True})
+        seen.add(passage["source_id"])
+    for score, i in scored:
+        if len(results) >= limit:
+            break
+        passage = index.passages[i]
+        if passage["source_id"] in seen:
+            continue
+        results.append({**passage, "score": round(score, 4), "exact_match": False})
     return results

@@ -4,6 +4,9 @@ name: Android APK (Avai)
 # straight at /avai. Whether அவை is switched on is decided by
 # mobile/scripts/avaiReviewGate.mjs from the native sign-off in
 # docs/avai/TAMIL_REVIEW.md — an unsigned tree builds a shell without the app.
+# That worksheet is an input to the build, so a change to it alone re-runs this
+# workflow (#230): signing the review must rebuild the APK, not wait for an
+# unrelated frontend commit.
 # Uploads a debug APK as a run artifact. Builds a signed release APK too when
 # the keystore secrets exist (see mobile/README.md). Nothing here deploys the site.
 #
@@ -22,6 +25,7 @@ on:
     paths:
       - 'mobile/**'
       - 'frontend/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
       - '.github/workflows/android-apk.yml'
   push:
     branches:
@@ -29,6 +33,7 @@ on:
     paths:
       - 'mobile/**'
       - 'frontend/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
       - '.github/workflows/android-apk.yml'
   workflow_dispatch:
     inputs:
@@ -113,6 +118,36 @@ jobs:
       - name: Build debug APK
         working-directory: mobile/android
         run: ./gradlew assembleDebug --no-daemon
+
+      # #215 M1: the APK's size must be visible on every build, or "the artifact
+      # got smaller" is a claim nobody can check. Writes the download size, the
+      # uncompressed payload and the largest entries to the job summary — the
+      # numbers the trim has to move.
+      - name: Report the debug APK size
+        working-directory: mobile/android/app/build/outputs/apk/debug
+        run: |
+          python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import pathlib
+          import zipfile
+
+          apk = pathlib.Path("app-debug.apk")
+          size = apk.stat().st_size
+          with zipfile.ZipFile(apk) as archive:
+              entries = sorted(archive.infolist(), key=lambda i: i.file_size, reverse=True)
+              total = sum(entry.file_size for entry in entries)
+              largest = entries[:15]
+
+          print("### Avai APK size (#215)\n")
+          print(f"- `app-debug.apk`: {size} bytes ({size / 1_000_000:.1f} MB)")
+          print(
+              f"- uncompressed payload: {total} bytes ({total / 1_000_000:.1f} MB) "
+              f"in {len(entries)} files\n"
+          )
+          print("| largest entry | uncompressed bytes |")
+          print("|---|---:|")
+          for entry in largest:
+              print(f"| `{entry.filename}` | {entry.file_size} |")
+          PY
 
       - uses: actions/upload-artifact@v4
         with:

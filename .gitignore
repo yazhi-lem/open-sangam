@@ -69,3 +69,6 @@ venv2/
 
 # Raw Project Madurai fetches (re-fetchable via scrape_pathinen_minor)
 data/raw/
+
+# Local CI harness (scripts/ci_local.sh) venvs + logs
+.ci/

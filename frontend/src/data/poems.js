@@ -1,6 +1,8 @@
 // Sangam poem registry — mirrors backend/python/scraper/registry.py
 // available: true means the normalized JSON exists and can be loaded
 
+import { POEM_TA_NAME } from './poemNames.js'
+
 export const COLLECTIONS = {
   '8thokai': { ta: 'எட்டுத்தொகை', en: 'Eight Anthologies', desc: 'Eight classical Tamil poetic anthologies spanning the Akam (interior) and Puram (exterior) traditions.' },
   '10paddu': { ta: 'பத்துப்பாட்டு', en: 'Ten Idylls', desc: 'Ten long poems celebrating kings, cities, and the Tamil landscape in elaborate verse.' },
@@ -13,7 +15,7 @@ export const POEMS = [
   // ── Eight Anthologies ──────────────────────────────────────────────────
   {
     id: 'natrinai',
-    ta: 'நற்றிணை', en: 'Natrinai',
+    ta: POEM_TA_NAME.natrinai, en: 'Natrinai',
     collection: '8thokai',
     count: 400, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -22,7 +24,7 @@ export const POEMS = [
   },
   {
     id: 'kurunthokai',
-    ta: 'குறுந்தொகை', en: 'Kurunthokai',
+    ta: POEM_TA_NAME.kurunthokai, en: 'Kurunthokai',
     collection: '8thokai',
     count: 400, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -31,7 +33,7 @@ export const POEMS = [
   },
   {
     id: 'ainkurunooru',
-    ta: 'ஐங்குறுநூறு', en: 'Ainkurunooru',
+    ta: POEM_TA_NAME.ainkurunooru, en: 'Ainkurunooru',
     collection: '8thokai',
     count: 500, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -40,7 +42,7 @@ export const POEMS = [
   },
   {
     id: 'kalithokai',
-    ta: 'கலித்தொகை', en: 'Kalithokai',
+    ta: POEM_TA_NAME.kalithokai, en: 'Kalithokai',
     collection: '8thokai',
     count: 149, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -49,7 +51,7 @@ export const POEMS = [
   },
   {
     id: 'akananooru',
-    ta: 'அகநானூறு', en: 'Akananooru',
+    ta: POEM_TA_NAME.akananooru, en: 'Akananooru',
     collection: '8thokai',
     count: 220, unit: 'poems',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -58,7 +60,7 @@ export const POEMS = [
   },
   {
     id: 'pathitrupathu',
-    ta: 'பதிற்றுப்பத்து', en: 'Pathitrupathu',
+    ta: POEM_TA_NAME.pathitrupathu, en: 'Pathitrupathu',
     collection: '8thokai',
     count: 80, unit: 'poems',
     tinai: ['puram'],
@@ -67,7 +69,7 @@ export const POEMS = [
   },
   {
     id: 'purananooru',
-    ta: 'புறநானூறு', en: 'Purananuru',
+    ta: POEM_TA_NAME.purananooru, en: 'Purananuru',
     collection: '8thokai',
     count: 400, unit: 'poems',
     tinai: ['puram'],
@@ -76,7 +78,7 @@ export const POEMS = [
   },
   {
     id: 'paripadal',
-    ta: 'பரிபாடல்', en: 'Paripadal',
+    ta: POEM_TA_NAME.paripadal, en: 'Paripadal',
     collection: '8thokai',
     count: 23, unit: 'poems',
     tinai: ['kurinji', 'marutam'],
@@ -87,7 +89,7 @@ export const POEMS = [
   // ── Ten Idylls ──────────────────────────────────────────────────────────
   {
     id: 'thirumurugatrupadai',
-    ta: 'திருமுருகாற்றுப்படை', en: 'Tirumurugaatrupadai',
+    ta: POEM_TA_NAME.thirumurugatrupadai, en: 'Tirumurugaatrupadai',
     collection: '10paddu',
     count: 317, unit: 'lines',
     available: true,
@@ -95,7 +97,7 @@ export const POEMS = [
   },
   {
     id: 'porunaratrupadai',
-    ta: 'பொருநராற்றுப்படை', en: 'Porunaraatrupadai',
+    ta: POEM_TA_NAME.porunaratrupadai, en: 'Porunaraatrupadai',
     collection: '10paddu',
     count: 248, unit: 'lines',
     available: true,
@@ -103,7 +105,7 @@ export const POEMS = [
   },
   {
     id: 'sirupanatrupadai',
-    ta: 'சிறுபாணாற்றுப்படை', en: 'Sirupanatrupadai',
+    ta: POEM_TA_NAME.sirupanatrupadai, en: 'Sirupanatrupadai',
     collection: '10paddu',
     count: 269, unit: 'lines',
     available: true,
@@ -111,7 +113,7 @@ export const POEMS = [
   },
   {
     id: 'perumpanatrupadai',
-    ta: 'பெரும்பாணாற்றுப்படை', en: 'Perumpanatrupadai',
+    ta: POEM_TA_NAME.perumpanatrupadai, en: 'Perumpanatrupadai',
     collection: '10paddu',
     count: 500, unit: 'lines',
     available: true,
@@ -119,7 +121,7 @@ export const POEMS = [
   },
   {
     id: 'malaipadukadam',
-    ta: 'மலைபடுகடாம்', en: 'Malaipadukadam',
+    ta: POEM_TA_NAME.malaipadukadam, en: 'Malaipadukadam',
     collection: '10paddu',
     count: 583, unit: 'lines',
     available: true,
@@ -127,7 +129,7 @@ export const POEMS = [
   },
   {
     id: 'maduraikanchi',
-    ta: 'மதுரைக்காஞ்சி', en: 'Maduraikanchi',
+    ta: POEM_TA_NAME.maduraikanchi, en: 'Maduraikanchi',
     collection: '10paddu',
     count: 782, unit: 'lines',
     available: true,
@@ -137,7 +139,7 @@ export const POEMS = [
   },
   {
     id: 'kurinjipattu',
-    ta: 'குறிஞ்சிப்பாட்டு', en: 'Kurinjipattu',
+    ta: POEM_TA_NAME.kurinjipattu, en: 'Kurinjipattu',
     collection: '10paddu',
     count: 261, unit: 'lines',
     available: true,
@@ -145,7 +147,7 @@ export const POEMS = [
   },
   {
     id: 'pattinappalai',
-    ta: 'பட்டினப்பாலை', en: 'Pattinappalai',
+    ta: POEM_TA_NAME.pattinappalai, en: 'Pattinappalai',
     collection: '10paddu',
     count: 301, unit: 'lines',
     available: true,
@@ -153,7 +155,7 @@ export const POEMS = [
   },
   {
     id: 'mullaippattu',
-    ta: 'முல்லைப்பாட்டு', en: 'Mullaippattu',
+    ta: POEM_TA_NAME.mullaippattu, en: 'Mullaippattu',
     collection: '10paddu',
     count: 103, unit: 'lines',
     available: true,
@@ -161,7 +163,7 @@ export const POEMS = [
   },
   {
     id: 'thirukkural',
-    ta: 'திருக்குறள்', en: 'Tirukkural',
+    ta: POEM_TA_NAME.thirukkural, en: 'Tirukkural',
     collection: 'pathinenkilkkanakku',
     count: 1330, unit: 'couplets',
     tinai: [],
@@ -170,7 +172,7 @@ export const POEMS = [
   },
   {
     id: 'naladiyar',
-    ta: 'நாலடியார்', en: 'Naladiyar',
+    ta: POEM_TA_NAME.naladiyar, en: 'Naladiyar',
     collection: 'pathinenkilkkanakku',
     count: 400, unit: 'quatrains',
     tinai: [],
@@ -179,7 +181,7 @@ export const POEMS = [
   },
   {
     id: 'inna-narpathu',
-    ta: 'இன்னா நாற்பது', en: 'Inna Narpathu',
+    ta: POEM_TA_NAME['inna-narpathu'], en: 'Inna Narpathu',
     collection: 'pathinenkilkkanakku',
     count: 40, unit: 'verses',
     tinai: [],
@@ -188,7 +190,7 @@ export const POEMS = [
   },
   {
     id: 'kalavazhi-narpathu',
-    ta: 'களவழி நாற்பது', en: 'Kalavazhi Narpathu',
+    ta: POEM_TA_NAME['kalavazhi-narpathu'], en: 'Kalavazhi Narpathu',
     collection: 'pathinenkilkkanakku',
     count: 40, unit: 'verses',
     tinai: [],
@@ -197,7 +199,7 @@ export const POEMS = [
   },
   {
     id: 'iniyavai-narpathu',
-    ta: 'இனியவை நாற்பது', en: 'Iniyavai Narpathu',
+    ta: POEM_TA_NAME['iniyavai-narpathu'], en: 'Iniyavai Narpathu',
     collection: 'pathinenkilkkanakku',
     count: 40, unit: 'verses',
     tinai: [],
@@ -206,7 +208,7 @@ export const POEMS = [
   },
   {
     id: 'kaar-narpathu',
-    ta: 'கார் நாற்பது', en: 'Kaar Narpathu',
+    ta: POEM_TA_NAME['kaar-narpathu'], en: 'Kaar Narpathu',
     collection: 'pathinenkilkkanakku',
     count: 40, unit: 'verses',
     tinai: [],
@@ -215,7 +217,7 @@ export const POEMS = [
   },
   {
     id: 'ainthinai-aimpathu',
-    ta: 'ஐந்திணை ஐம்பது', en: 'Ainthinai Aimpathu',
+    ta: POEM_TA_NAME['ainthinai-aimpathu'], en: 'Ainthinai Aimpathu',
     collection: 'pathinenkilkkanakku',
     count: 49, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -224,7 +226,7 @@ export const POEMS = [
   },
   {
     id: 'ainthinai-ezhupathu',
-    ta: 'ஐந்திணை எழுபது', en: 'Ainthinai Ezhupathu',
+    ta: POEM_TA_NAME['ainthinai-ezhupathu'], en: 'Ainthinai Ezhupathu',
     collection: 'pathinenkilkkanakku',
     count: 65, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -233,7 +235,7 @@ export const POEMS = [
   },
   {
     id: 'acharakkovai',
-    ta: 'ஆசாரக்கோவை', en: 'Acharakkovai',
+    ta: POEM_TA_NAME.acharakkovai, en: 'Acharakkovai',
     collection: 'pathinenkilkkanakku',
     count: 97, unit: 'verses',
     tinai: [],
@@ -242,7 +244,7 @@ export const POEMS = [
   },
   {
     id: 'pazhamozhi-nanuru',
-    ta: 'பழமொழி நானூறு', en: 'Pazhamozhi Nanuru',
+    ta: POEM_TA_NAME['pazhamozhi-nanuru'], en: 'Pazhamozhi Nanuru',
     collection: 'pathinenkilkkanakku',
     count: 395, unit: 'verses',
     tinai: [],
@@ -251,7 +253,7 @@ export const POEMS = [
   },
   {
     id: 'sirupanjamulam',
-    ta: 'சிறுபஞ்சமூலம்', en: 'Sirupanchamulam',
+    ta: POEM_TA_NAME.sirupanjamulam, en: 'Sirupanchamulam',
     collection: 'pathinenkilkkanakku',
     count: 98, unit: 'verses',
     tinai: [],
@@ -260,7 +262,7 @@ export const POEMS = [
   },
   {
     id: 'muthumozhikkanchi',
-    ta: 'முதுமொழிக்காஞ்சி', en: 'Muthumozhikkanchi',
+    ta: POEM_TA_NAME.muthumozhikkanchi, en: 'Muthumozhikkanchi',
     collection: 'pathinenkilkkanakku',
     count: 100, unit: 'verses',
     tinai: [],
@@ -269,7 +271,7 @@ export const POEMS = [
   },
   {
     id: 'nanmanikkadikai',
-    ta: 'நான்மணிக்கடிகை', en: 'Nanmanikkadikai',
+    ta: POEM_TA_NAME.nanmanikkadikai, en: 'Nanmanikkadikai',
     collection: 'pathinenkilkkanakku',
     count: 106, unit: 'verses',
     tinai: [],
@@ -278,7 +280,7 @@ export const POEMS = [
   },
   {
     id: 'kainnilai',
-    ta: 'கைந்நிலை', en: 'Kainnilai',
+    ta: POEM_TA_NAME.kainnilai, en: 'Kainnilai',
     collection: 'pathinenkilkkanakku',
     count: 60, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -287,7 +289,7 @@ export const POEMS = [
   },
   {
     id: 'thinaimalai-nurraimpathu',
-    ta: 'திணைமாலை நூற்றைம்பது', en: 'Thinaimalai Nurraimpathu',
+    ta: POEM_TA_NAME['thinaimalai-nurraimpathu'], en: 'Thinaimalai Nurraimpathu',
     collection: 'pathinenkilkkanakku',
     count: 153, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -296,7 +298,7 @@ export const POEMS = [
   },
   {
     id: 'thinaimozhi-aimpathu',
-    ta: 'திணைமொழி ஐம்பது', en: 'Thinaimozhi Aimpathu',
+    ta: POEM_TA_NAME['thinaimozhi-aimpathu'], en: 'Thinaimozhi Aimpathu',
     collection: 'pathinenkilkkanakku',
     count: 50, unit: 'verses',
     tinai: ['kurinji', 'mullai', 'marutam', 'neytal', 'palai'],
@@ -305,7 +307,7 @@ export const POEMS = [
   },
   {
     id: 'thirikadugam',
-    ta: 'திரிகடுகம்', en: 'Thirikadukam',
+    ta: POEM_TA_NAME.thirikadugam, en: 'Thirikadukam',
     collection: 'pathinenkilkkanakku',
     count: 100, unit: 'verses',
     tinai: [],
@@ -314,7 +316,7 @@ export const POEMS = [
   },
   {
     id: 'elathi',
-    ta: 'ஏலாதி', en: 'Elathi',
+    ta: POEM_TA_NAME.elathi, en: 'Elathi',
     collection: 'pathinenkilkkanakku',
     count: 80, unit: 'verses',
     tinai: [],
@@ -323,7 +325,7 @@ export const POEMS = [
   },
   {
     id: 'nedunalvadai',
-    ta: 'நெடுநல்வாடை', en: 'Nedunalvadai',
+    ta: POEM_TA_NAME.nedunalvadai, en: 'Nedunalvadai',
     collection: '10paddu',
     count: 188, unit: 'lines',
     available: true,
@@ -334,7 +336,7 @@ export const POEMS = [
   // Structural works: the reader groups records by structure.book → structure.chapter.
   {
     id: 'manimekalai',
-    ta: 'மணிமேகலை', en: 'Manimekalai',
+    ta: POEM_TA_NAME.manimekalai, en: 'Manimekalai',
     collection: 'aimperumkappiyam',
     sectionKind: 'kadai',
     count: 30, unit: 'cantos',
@@ -344,7 +346,7 @@ export const POEMS = [
   },
   {
     id: 'ramavataram',
-    ta: 'கம்பராமாயணம்', en: 'Kamba Ramayanam',
+    ta: POEM_TA_NAME.ramavataram, en: 'Kamba Ramayanam',
     collection: 'tamil-classics',
     sectionKind: 'padalam',
     count: 10553, unit: 'verses',
@@ -354,7 +356,7 @@ export const POEMS = [
   },
   {
     id: 'perunkathai',
-    ta: 'பெருங்கதை', en: 'Perunkathai',
+    ta: POEM_TA_NAME.perunkathai, en: 'Perunkathai',
     collection: 'tamil-classics',
     sectionKind: 'chapter',
     count: 99, unit: 'chapters',

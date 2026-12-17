@@ -93,10 +93,35 @@ def static_graph() -> dict:
     return graph_state()["payload"]
 
 
+def graph_lists(payload: Optional[dict] = None) -> tuple[list[dict], list[dict]]:
+    """Return the payload's ``(nodes, edges)`` as object lists, whatever it held.
+
+    A graph whose ``nodes`` or ``edges`` is not a list parses as JSON but is not
+    a graph: :func:`graph_state` reports it ``available: false``. Every reader
+    still has to index the payload, so the type is checked once here instead of
+    raising ``TypeError``/``AttributeError`` on each request (#230). Entries that
+    are not objects are skipped, not indexed: a reader looks up ``node["id"]``
+    with ``.get``, so an object missing a key reads as no match, not a crash.
+    """
+    if payload is None:
+        payload = static_graph()
+    if not isinstance(payload, dict):
+        return [], []
+    lists = []
+    for field in ("nodes", "edges"):
+        value = payload.get(field)
+        lists.append(
+            [entry for entry in value if isinstance(entry, dict)]
+            if isinstance(value, list)
+            else []
+        )
+    return lists[0], lists[1]
+
+
 def _merged_nodes_edges() -> tuple[list[dict], list[dict]]:
-    payload = static_graph()
+    nodes, edges = graph_lists()
     growth = interaction_graph.snapshot()
-    return payload.get("nodes", []) + growth["nodes"], payload.get("edges", []) + growth["edges"]
+    return nodes + growth["nodes"], edges + growth["edges"]
 
 
 def graph_stats() -> dict:
@@ -106,9 +131,10 @@ def graph_stats() -> dict:
     this function stays a pure read of the shipped dataset.
     """
     payload = static_graph()
+    nodes, edges = graph_lists(payload)
     return {
-        "nodes": len(payload.get("nodes", [])),
-        "edges": len(payload.get("edges", [])),
+        "nodes": len(nodes),
+        "edges": len(edges),
         "meta": payload.get("meta", {}),
     }
 
@@ -123,8 +149,13 @@ def query_knowledge_graph(
     nodes, edges = _merged_nodes_edges()
 
     if node_id:
-        node = next((n for n in nodes if n["id"] == node_id), None)
-        node_edges = [e for e in edges if e["source"] == node_id or e["target"] == node_id]
+        # ``.get`` like the node_type/edge_type branch below: a dict entry that is
+        # missing ``id``/``source``/``target`` is a graph with no match for this
+        # query, not a ``KeyError`` on every request (#217 edge case, #230).
+        node = next((n for n in nodes if n.get("id") == node_id), None)
+        node_edges = [
+            e for e in edges if e.get("source") == node_id or e.get("target") == node_id
+        ]
         return {"node": node, "edges": node_edges}
 
     if node_type or edge_type:

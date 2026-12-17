@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "articles": "node scripts/build-articles.mjs",
-    "predev": "node scripts/build-articles.mjs",
+    "predev": "node scripts/build-articles.mjs && node scripts/build-prereads.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-articles.mjs",
+    "prebuild": "node scripts/build-articles.mjs && node scripts/build-prereads.mjs",
+    "prereads": "node scripts/build-prereads.mjs",
+    "prereads:new": "node scripts/new-preread.mjs",
     "build": "vite build",
     "lint": "eslint . && node scripts/check-tamil-tracking.mjs",
     "test": "node --test \"src/**/*.test.js\"",
