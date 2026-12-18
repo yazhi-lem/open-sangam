@@ -1,4 +1,4 @@
-"""
+r"""
 review_gaps.py
 --------------
 Counts the அவை native-review rows that are still unsigned (#214): the app copy,
@@ -9,9 +9,12 @@ because nobody could say how much "almost" was.
 
 Reads five hand-edited sources, none of them generated:
 
-  * ``docs/avai/TAMIL_REVIEW.md`` — the worksheet. Its numbered rows are the app
-    copy, and the two top-level fields ``Reviewer:`` / ``Signed:`` are the one
-    signature for all of them.
+  * ``docs/avai/TAMIL_REVIEW.md`` — the worksheet. It is counted as two surfaces
+    because ``native-review.md`` indexes them separately: § Strings +
+    § அவை மண்டபம் strings (both generated from ``frontend/src/data/avaiCouncil.js``)
+    and § App surface strings (the launcher, the முப்பால் verdicts, the fallbacks,
+    the roster, the pre-reads). The one top-level ``Reviewer:`` / ``Signed:`` pair
+    is the signature for every row.
   * ``data/knowledge/tani_tamil_lexicon.json`` — per-entry ``reviewed``, plus one
     ``review.native_review`` for the file.
   * ``agents/avai/reasons_ta.py`` — the rendered reason templates. There is no
@@ -23,6 +26,26 @@ Reads five hand-edited sources, none of them generated:
   * ``data/knowledge/collection_facts.json`` — ``reviewStatus: reviewed`` is
     derived from evidence, so this counts the entries that carry a reviewer and
     a real date, not the ones that merely declare the word.
+
+A sign-off is a named person and a real ``YYYY-MM-DD`` date, and the worksheet
+half of that rule is not re-derived here: it mirrors
+``mobile/scripts/avaiReviewGate.mjs`` (``isNamedReviewer``, ``isRealIsoDate``),
+the gate that decides whether a build may ship this copy, so the count cannot
+publish "0 pending" while the APK/site gate still refuses the build. ``TBD``,
+``TBD.``, ``anonymous``, ``X``, ``—``, a bare ``20261220`` and ``2026-02-30`` all
+report as unsigned. Data records (``reviewed_by`` / ``reviewed_on``) are signed
+by a name *or a handle* plus a real date: ``PREETHI2107`` is the recorded
+reviewer of the canonical totals, and the gate's letter-only name shape would
+reject it.
+
+Two counting rules, because a drifting number is the bug this module exists to
+prevent:
+
+  * Only live rows count. A numbered row whose text cell is ``(removed)`` keeps
+    its number so the table stays stable, but there is no Tamil in it to sign,
+    so the worksheet reads 270 live of 272 numbered, the figure the doc states.
+  * A row is recognised by ``^\|\s*(\d+)\s*\|``, not by one space after the
+    pipe: right-aligning the number column must not silently count zero rows.
 
 It reads ``reasons_ta.py`` with ``ast`` instead of importing it: importing
 ``avai`` pulls in the agent runtime, and a counting command that takes half a
@@ -36,8 +59,10 @@ Pure local check: no network, no writes. Runnable by hand:
     python -m knowledge.review_gaps --json      # machine-readable
 
 Exit code is 0 whenever the audit ran: a count is not a failure, and this module
-does not gate a review. A missing or unreadable source exits 2 — a surface that
-quietly reports 0 pending because its file moved is the silent fallback this
+does not gate a review. It exits 2 instead of counting when a source is missing,
+unreadable or unparsable, and when a surface that has a sign-off field reports
+no rows at all: a surface that quietly reads as 0 pending because its file moved
+— or because its row detector stopped matching — is the silent fallback this
 repository does not allow.
 """
 
@@ -47,10 +72,12 @@ import argparse
 import ast
 import datetime
 import json
+import re
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Iterator, NoReturn
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 WORKSHEET = REPO_ROOT / "docs" / "avai" / "TAMIL_REVIEW.md"
@@ -59,9 +86,43 @@ CONVENTIONS = REPO_ROOT / "data" / "knowledge" / "conventions.json"
 COLLECTION_FACTS = REPO_ROOT / "data" / "knowledge" / "collection_facts.json"
 REASONS = REPO_ROOT / "agents" / "avai" / "reasons_ta.py"
 
-# A sign-off is a named person and a calendar date. "TBD" is not a date and a
-# placeholder name is not a reviewer, so both are reported as unsigned.
-PLACEHOLDERS = frozenset({"", "(unfilled)", "unfilled", "tbd", "todo", "pending", "n/a", "na"})
+# The worksheet's sign-off rule, translated from mobile/scripts/avaiReviewGate.mjs.
+# That module is the source of truth: when these patterns and the gate's rules
+# disagree, the count can publish "0 pending" while the APK/site gate still
+# refuses the build. Each pattern below is the gate's own, in the gate's words.
+PLACEHOLDER = re.compile(r"^(?:|\(unfilled\)|_unfilled_|unfilled|todo|tbd|pending|n/a|—|-+)$", re.IGNORECASE)
+NAMES_NOBODY = re.compile(
+    r"^(?:anonymous|unknown|someone|somebody|anyone|nobody|guest|admin|system|bot|ai)$", re.IGNORECASE
+)
+# Punctuation a placeholder can wear (``TBD.``). Stripped before the placeholder
+# check only: a real name can end in an initial's full stop.
+TRAILING_PUNCTUATION = re.compile(r"[.\-–—'’]+$")
+# The gate's name shape is /^\p{L}[\p{L}\p{M} .'’-]*$/u, and Python's ``re`` has
+# no ``\p{...}``: the same character set is spelled out in ``_is_person_name``.
+NAME_CHARACTERS = frozenset(" .'’-")
+# The textual shape is pinned before the calendar check, so ``20261220``,
+# ``2026-1-1`` and a timestamp fail, and so does a well-shaped day that does not
+# exist.
+ISO_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+
+# A worksheet row is a numbered first cell, however the column is padded.
+ROW_PATTERN = re.compile(r"^\|\s*(\d+)\s*\|")
+REMOVED_CELL = "(removed)"
+# The two surfaces ``native-review.md`` indexes separately, and the § headings
+# that carry each one. A heading that moves is a named note, not a smaller count.
+WORKSHEET_SECTIONS = (
+    (
+        ("Strings", "அவை மண்டபம் strings"),
+        "app copy — § Strings + § அவை மண்டபம் strings",
+    ),
+    (("App surface strings",), "app surface — § App surface strings"),
+)
+# Only a line starting at column 0 counts, exactly as the gate reads them: a
+# ``- Reviewer:`` checklist bullet must not sign anything.
+WORKSHEET_FIELDS = {
+    "Reviewer": re.compile(r"^Reviewer:[ \t]*(.*)$", re.MULTILINE),
+    "Signed": re.compile(r"^Signed:[ \t]*(.*)$", re.MULTILINE),
+}
 
 
 @dataclass
@@ -94,21 +155,36 @@ def _where(path: Path) -> str:
         return path.as_posix()
 
 
+def _fail(message: str) -> NoReturn:
+    """A run that could not audit: say why on stderr and exit 2, never 0."""
+    print(f"review_gaps: {message}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+def _read_failure(path: Path, error: OSError) -> NoReturn:
+    """Missing, a directory, unreadable: all a failed run, all exit 2."""
+    if isinstance(error, FileNotFoundError):
+        _fail(f"missing {_where(path)}")
+    _fail(f"cannot read {_where(path)}: {error.strerror or error}")
+
+
 def _read_json(path: Path) -> Any:
     try:
         with open(path, encoding="utf-8") as handle:
             return json.load(handle)
-    except FileNotFoundError:
-        raise SystemExit(f"review_gaps: missing {_where(path)}")
-    except json.JSONDecodeError as error:
-        raise SystemExit(f"review_gaps: {_where(path)} is not valid JSON: {error}")
+    except OSError as error:
+        _read_failure(path, error)
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        _fail(f"{_where(path)} is not valid JSON: {error}")
 
 
 def _read_text(path: Path) -> str:
     try:
         return path.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        raise SystemExit(f"review_gaps: missing {_where(path)}")
+    except OSError as error:
+        _read_failure(path, error)
+    except UnicodeDecodeError as error:
+        _fail(f"{_where(path)} is not UTF-8 text: {error}")
 
 
 def _walk_source_entries(node: Any) -> Iterator[dict[str, Any]]:
@@ -124,40 +200,147 @@ def _walk_source_entries(node: Any) -> Iterator[dict[str, Any]]:
             yield from _walk_source_entries(value)
 
 
-def _is_signed(fields: dict[str, Any]) -> bool:
-    """A review record is complete only with a name and a real date."""
-    name = str(fields.get("reviewed_by") or fields.get("reviewer") or "").strip()
-    if name.lower() in PLACEHOLDERS:
+def _text(value: Any) -> str:
+    """The field as text; a value that is not a string names nobody."""
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _is_real_iso_date(value: Any) -> bool:
+    """``isRealIsoDate`` from mobile/scripts/avaiReviewGate.mjs."""
+    match = ISO_DATE.fullmatch(_text(value))
+    if match is None:
         return False
-    on = str(fields.get("reviewed_on") or fields.get("reviewedOn") or "").strip()
     try:
-        datetime.date.fromisoformat(on)
+        datetime.date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
     except ValueError:
         return False
     return True
 
 
-def worksheet_surface() -> Surface:
-    text = _read_text(WORKSHEET)
-    rows = sum(1 for line in text.splitlines() if line.startswith("| ") and line[2:3].isdigit())
+def _is_person_name(value: Any) -> bool:
+    """``isNamedReviewer`` from mobile/scripts/avaiReviewGate.mjs.
+
+    At least two letters, name characters only, and neither a placeholder nor a
+    word that names nobody (``anonymous``, ``bot``, ``system``).
+    """
+    name = _text(value)
+    if not name or not name[0].isalpha():
+        return False
+    bare = TRAILING_PUNCTUATION.sub("", name).strip()
+    if PLACEHOLDER.fullmatch(bare) or NAMES_NOBODY.fullmatch(bare):
+        return False
+    if not all(
+        character.isalpha() or unicodedata.category(character).startswith("M") or character in NAME_CHARACTERS
+        for character in name[1:]
+    ):
+        return False
+    # Count letters only: combining marks with no letter (``்்``) name nobody.
+    return sum(1 for character in name if character.isalpha()) >= 2
+
+
+def _is_signed(fields: dict[str, Any]) -> bool:
+    """A data record is signed by a name or handle and a real date.
+
+    Deliberately not the gate's name rule: ``reviewed_by`` in the data files
+    holds a GitHub handle (``PREETHI2107``), which the gate's letter-only name
+    shape would reject. The worksheet, which the gate does validate, uses
+    ``_is_person_name``.
+    """
+    name = _text(fields.get("reviewed_by") or fields.get("reviewer"))
+    bare = TRAILING_PUNCTUATION.sub("", name).strip()
+    if not name or PLACEHOLDER.fullmatch(bare) or NAMES_NOBODY.fullmatch(bare):
+        return False
+    return _is_real_iso_date(fields.get("reviewed_on") or fields.get("reviewedOn"))
+
+
+def _worksheet_sign_off(text: str) -> tuple[dict[str, str], list[str]]:
+    """The first top-level ``Reviewer:`` / ``Signed:`` pair, and its problems.
+
+    The problems are the gate's own vocabulary (``reviewer_missing``,
+    ``reviewer_invalid``, ``reviewed_on_missing``, ``reviewed_on_invalid``), so
+    the count and the build log cannot disagree about which field stopped it.
+    """
     fields: dict[str, str] = {}
+    for key, pattern in WORKSHEET_FIELDS.items():
+        match = pattern.search(text)
+        if match is not None:
+            fields[key] = match.group(1).strip()
+    problems: list[str] = []
+    reviewer = fields.get("Reviewer")
+    if reviewer is None:
+        problems.append("reviewer_missing")
+    elif not _is_person_name(reviewer):
+        problems.append("reviewer_missing" if PLACEHOLDER.fullmatch(reviewer) else "reviewer_invalid")
+    signed_on = fields.get("Signed")
+    if signed_on is None:
+        problems.append("reviewed_on_missing")
+    elif not _is_real_iso_date(signed_on):
+        problems.append("reviewed_on_missing" if PLACEHOLDER.fullmatch(signed_on) else "reviewed_on_invalid")
+    return fields, problems
+
+
+def _worksheet_sections(text: str) -> dict[str, list[str]]:
+    """Split the worksheet on ``## `` headings; a ``### `` subsection stays put."""
+    sections: dict[str, list[str]] = {}
+    current: list[str] | None = None
     for line in text.splitlines():
-        for key in ("Reviewer:", "Signed:"):
-            if line.startswith(key):
-                fields[key.rstrip(":")] = line.split(":", 1)[1].strip()
-    notes: list[str] = []
+        if line.startswith("## "):
+            current = []
+            sections[line[3:].strip()] = current
+        elif current is not None:
+            current.append(line)
+    return sections
+
+
+def _section_rows(lines: list[str]) -> tuple[int, int]:
+    """Live rows and numbered ``(removed)`` rows in one worksheet section."""
+    live = removed = 0
+    for line in lines:
+        if ROW_PATTERN.match(line) is None:
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 3 and cells[2] == REMOVED_CELL:
+            removed += 1
+        else:
+            live += 1
+    return live, removed
+
+
+def worksheet_surfaces() -> list[Surface]:
+    """The two worksheet surfaces the index lists, counted by live rows."""
+    text = _read_text(WORKSHEET)
+    sections = _worksheet_sections(text)
+    fields, problems = _worksheet_sign_off(text)
+    signed = not problems
+
+    shared_notes: list[str] = []
     if "Reviewer" not in fields or "Signed" not in fields:
-        notes.append("worksheet has no top-level `Reviewer:`/`Signed:` pair")
-    reviewer = fields.get("Reviewer", "").lower()
-    signed = 1 if reviewer not in PLACEHOLDERS and _is_signed({"reviewer": fields.get("Reviewer"), "reviewedOn": fields.get("Signed")}) else 0
-    return Surface(
-        name="app copy (worksheet)",
-        path=WORKSHEET,
-        rows=rows,
-        signed=rows if signed else 0,
-        field="Reviewer / Signed",
-        notes=notes,
-    )
+        shared_notes.append(
+            "worksheet has no top-level `Reviewer:`/`Signed:` pair (a line starting at column 0, as the gate reads it)"
+        )
+    invalid = [problem for problem in problems if problem.endswith("_invalid")]
+    if invalid:
+        shared_notes.append(f"sign-off rejected by the gate's rule: {', '.join(invalid)}")
+
+    out: list[Surface] = []
+    for headings, name in WORKSHEET_SECTIONS:
+        lines = [line for heading in headings for line in sections.get(heading, [])]
+        live, removed = _section_rows(lines)
+        notes = list(shared_notes) if not out else []
+        notes += [f"§ {heading} not found" for heading in headings if heading not in sections]
+        if removed:
+            notes.append(f"{removed} numbered rows marked {REMOVED_CELL} are not counted")
+        out.append(
+            Surface(
+                name=name,
+                path=WORKSHEET,
+                rows=live,
+                signed=live if signed else 0,
+                field="Reviewer / Signed",
+                notes=notes,
+            )
+        )
+    return out
 
 
 def lexicon_surfaces() -> list[Surface]:
@@ -185,7 +368,7 @@ def reasons_surface() -> Surface:
     try:
         tree = ast.parse(_read_text(REASONS))
     except SyntaxError as error:
-        raise SystemExit(f"review_gaps: {_where(REASONS)} does not parse: {error}")
+        _fail(f"{_where(REASONS)} does not parse: {error}")
     blocks = {"ARAM_TEMPLATES", "PORUL_TEMPLATES", "INBAM_TEMPLATES", "EVIDENCE_STATUS_TA"}
     rows = 0
     seen: set[str] = set()
@@ -258,7 +441,7 @@ def totals_surface() -> Surface:
 
 def audit() -> list[Surface]:
     return [
-        worksheet_surface(),
+        *worksheet_surfaces(),
         *lexicon_surfaces(),
         reasons_surface(),
         mupporul_surface(),
@@ -316,17 +499,36 @@ def as_dict(surfaces: list[Surface]) -> dict[str, Any]:
     }
 
 
-def render(surfaces: list[Surface], markdown_table: bool) -> str:
-    if markdown_table:
-        table = markdown(surfaces)
-    else:
-        widths = [max(len(name), *(len(str(getattr(s, name))) if getattr(s, name) is not None else 1 for s in surfaces)) for name in ("name", "rows", "signed", "pending")]
-        header = f"{'surface':<{widths[0]}}  {'rows':>6}  {'signed':>6}  {'pending':>7}  field"
-        rows = [
-            f"{s.name:<{widths[0]}}  {s.rows:>6}  {s.signed:>6}  {_cell(s.pending):>7}  {s.field or 'no per-row field'}"
-            for s in surfaces
+def _plain(surfaces: list[Surface]) -> str:
+    """The terminal table: the same columns as the markdown, no padding rules."""
+    values = [
+        [
+            surface.name,
+            str(surface.rows),
+            str(surface.signed),
+            _cell(surface.pending),
+            surface.field or "no per-row field",
+            _where(surface.path),
         ]
-        table = "\n".join([header, "-" * len(header), *rows])
+        for surface in surfaces
+    ]
+    header = list(COLUMNS)
+    widths = [
+        max([len(header[index])] + [len(row[index]) for row in values]) for index in range(len(header))
+    ]
+    right_aligned = {index for index, name in enumerate(header) if name in NUMERIC}
+
+    def line(cells: list[str]) -> str:
+        return "  ".join(
+            cell.rjust(widths[index]) if index in right_aligned else cell.ljust(widths[index])
+            for index, cell in enumerate(cells)
+        )
+
+    return "\n".join([line(header), "-" * len(line(header)), *(line(row) for row in values)])
+
+
+def render(surfaces: list[Surface], markdown_table: bool) -> str:
+    table = markdown(surfaces) if markdown_table else _plain(surfaces)
     notes = [f"- {s.name}: {note}" for s in surfaces for note in s.notes]
     tail = [f"\nPending rows a reviewer has to sign: {pending_total(surfaces)}"]
     if any(surface.field is None for surface in surfaces):
@@ -337,13 +539,47 @@ def render(surfaces: list[Surface], markdown_table: bool) -> str:
     return "\n".join([table, *tail])
 
 
+def _require_rows(surfaces: list[Surface]) -> None:
+    """A surface that has a sign-off field and no rows is a failed run.
+
+    Zero rows reached through a moved file or a detector that stopped matching
+    would read as "nothing pending", which is the silent fallback this module
+    exists to prevent. A count of nothing is not a clean audit.
+    """
+    empty = [surface for surface in surfaces if surface.field is not None and surface.rows == 0]
+    if empty:
+        _fail(
+            "no rows found for "
+            + "; ".join(f"{surface.name} ({_where(surface.path)})" for surface in empty)
+            + " — a count of nothing is a failed run, not 0 pending"
+        )
+
+
+def _utf8_output() -> None:
+    """Print Tamil on a console whose default code page cannot encode it.
+
+    Windows terminals start at cp1252, where the table's own Tamil surface names
+    raise ``UnicodeEncodeError``. A counting command that crashes on its output
+    is not one anybody runs before a review.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Count the அவை native-review rows that are still unsigned (#214).")
+    parser = argparse.ArgumentParser(
+        description="Count the அவை native-review rows that are still unsigned (#214)."
+    )
     parser.add_argument("--markdown", action="store_true", help="print the table as markdown")
     parser.add_argument("--json", action="store_true", help="print machine-readable counts")
     args = parser.parse_args(argv)
 
+    _utf8_output()
     surfaces = audit()
+    _require_rows(surfaces)
     if args.json:
         print(json.dumps(as_dict(surfaces), ensure_ascii=False, indent=2))
     else:
