@@ -718,6 +718,45 @@ lets a reviewer see both together. The step assumes the full tree: no CI job is
 a sparse checkout today, and if one is ever added without `data/` this step will
 fail rather than skip, because a guard that skips itself is not a guard.
 
+### `normalizer/library_gaps.py` — published gap counts
+
+The read-only counterpart to `validate_corpus.py`: where that one asks whether
+the records are **valid**, this one asks how much of the library is actually
+**there** — text, translation, commentary and scholar sign-off, per work.
+
+```bash
+cd backend/python
+python -m normalizer.library_gaps              # summary + per-work table
+python -m normalizer.library_gaps --markdown   # paste into an issue or PR
+python -m normalizer.library_gaps --json       # totals + per-work counts
+```
+
+Three sources are compared, and each says something the others cannot:
+
+| Source | Says |
+|---|---|
+| `data/library/catalog.json` | what was promised, and each work's `availability` (`reader` / `metadata` / `planned`) |
+| `data/texts/<work>/normalized/*.json` | what exists, verse by verse |
+| `data/pipeline/manifest.json` | the generated index — checked only for agreement with what is on disk |
+
+Per verse it counts `sangamTamil` (can it be read at all), `english`, `urai` /
+`yazhi_urai`, and `verified` (`true` only after a scholar sign-off, per
+[`data-governance.md`](./data-governance.md)). Four things are reported but
+never corrected, because each belongs to a different owner:
+
+- works readable on disk but **absent from the catalog** — normal for the
+  Ettuthokai / Pattuppattu corpus, which `catalog.json` scopes itself out of;
+  named anyway so the scope stays visible
+- catalogued works with **no verses on disk**
+- a `count` in the catalog that differs from the number of verses ingested
+  (which total is canonical is #197's decision)
+- a verse count here that disagrees with `manifest.json`, i.e. a stale
+  manifest — the guard itself is `tests/test_manifest.py`
+
+No network, no writes, and it exits 0 whenever the audit ran: the point is to
+publish the number, not to gate on it. It is the one command behind the
+known-gap count in open-sangam #200.
+
 ### Still unprotected — read before trusting a full re-run
 
 The verse-text refusal in §2 covers `scrape_poem`, `scrape_pathinen`,
