@@ -2,7 +2,7 @@
 
 **Status: not yet run** · **Owner: #200** · **Batch: 100 answers** · **Target: ≥ 90% cited, 0 invented citations**
 **Scope:** the mechanical record and the reviewer's sheet for #200's `Citation gate` item. The answers themselves, and the judgement column, are out of scope here.
-**Verified:** 2026-12-18 on this branch (`docs/200-citation-gate`); sample composition counted from `avai/evals/pulavar_gold_set.py` and `avai/evals/robustness_v0.jsonl` there.
+**Verified:** 2026-12-18 against `92de632b` on this branch; sample composition counted from `avai/evals/pulavar_gold_set.py` and `avai/evals/robustness_v0.jsonl` there.
 
 This is the method behind #200's M3 exit check: *"At least 90 percent cited and
 no invented citation, counted by a native reader."* It splits the work in two,
