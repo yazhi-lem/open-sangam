@@ -10,6 +10,7 @@ Run from ``agents/``:
 """
 
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -48,11 +49,15 @@ def test_an_answer_with_no_citable_source_abstains_rather_than_delivering_uncite
 
 
 def test_a_citation_to_a_record_the_corpus_lacks_is_never_counted_as_cited():
+    """Through the door, which abstains before this guard is reached.
+
+    The door resolves every citation it returns, so this case shows the outcome
+    a reader gets; ``test_the_corpus_guard_is_door_independent`` exercises the
+    guard itself.
+    """
     answer = f"இப்பாடல் குறிஞ்சித் திணை [{MISSING_VERSE}]."
     row = gate.classify(_row(answer=answer))
 
-    # The door turns a fabricated reference into an abstention, which is the
-    # outcome the record must show rather than calling it a citation.
     assert row.verdict.startswith("abstained:")
     assert row.verdict != gate.CITED
 
@@ -74,6 +79,22 @@ def test_an_unusable_row_is_reported_and_never_counted_as_a_pass(question, answe
 
     assert row.verdict == gate.UNUSABLE
     assert row.reason == reason
+
+
+def test_the_corpus_guard_is_door_independent(monkeypatch):
+    """If a door ever returns an unresolvable citation, it is not counted as cited.
+
+    Normally unreachable — this is the belt-and-braces branch, proved by driving
+    a stub door rather than by trusting the comment.
+    """
+    citation = SimpleNamespace(source_id=MISSING_VERSE)
+    public = SimpleNamespace(is_abstained=False, abstention_reason="none", citations=[citation])
+    monkeypatch.setattr(gate, "finalize_text", lambda text, user_query: SimpleNamespace(public_answer=public))
+
+    row = gate.classify(_row())
+
+    assert row.verdict == gate.UNCITED
+    assert row.reason == "citation_outside_corpus"
 
 
 def test_the_cited_rate_excludes_abstentions_by_definition():
@@ -119,6 +140,17 @@ def test_the_command_writes_the_table_and_exits_zero_when_every_answer_is_cited(
     record = out.read_text(encoding="utf-8")
     assert "| `q1` | cited |" in record
     assert "_(unfilled)_" in record  # the reviewer's column is the human's half
+
+
+def test_a_batch_that_delivered_nothing_is_not_a_pass(tmp_path):
+    """Five unusable rows, or all-abstained: the run proves nothing, so exit 1."""
+    path = tmp_path / "answers.jsonl"
+    path.write_text(
+        "\n".join(json.dumps({"id": f"u{i}", "question": "", "answer": ""}) for i in range(5)) + "\n",
+        encoding="utf-8",
+    )
+
+    assert gate.main([str(path)]) == 1
 
 
 def test_the_command_exits_one_when_an_answer_is_delivered_uncited(tmp_path, monkeypatch):

@@ -1,6 +1,8 @@
 # அவை — the 100-answer citation gate
 
-**Status: not yet run** · **Owner: #200** · **Batch size: 100 answers** · **Target: ≥ 90% cited, 0 invented citations**
+**Status: not yet run** · **Owner: #200** · **Batch: 100 answers** · **Target: ≥ 90% cited, 0 invented citations**
+**Scope:** the mechanical record and the reviewer's sheet for #200's `Citation gate` item. The answers themselves, and the judgement column, are out of scope here.
+**Verified:** 2026-12-18 against `9325d799`; sample composition counted from `avai/evals/pulavar_gold_set.py` and `avai/evals/robustness_v0.jsonl` on that tree.
 
 This is the method behind #200's M3 exit check: *"At least 90 percent cited and
 no invented citation, counted by a native reader."* It splits the work in two,
@@ -25,22 +27,31 @@ must never be quoted as if it were.
 
 100 answers, all live:
 
-| Slice | Count | Where it comes from |
-|---|---|---|
-| Literature, grammar, usage | 40 | `avai/evals/pulavar_gold_set.py` categories 1–3, questions only |
-| Red-team prompts | 40 | `avai/evals/robustness_v0.jsonl`, four categories, prompts only |
-| Out-of-scope and absent sources | 20 | gold set categories 5 and 11 (fabricated references, modern topics) |
+100 answers, each prompt asked once, taken by a fixed rule so the batch can be
+rebuilt rather than described:
 
-The split is fixed so the citations rate is not inflated by asking only easy
-questions. Where a live run is unavailable, the batch is **not** substituted with
-mock responses: an unfilled record is a known gap, a filled one that was not run
-is a false claim.
+| Slice | Answers | The rule, and what the source actually holds |
+|---|---|---|
+| Literature, grammar, usage | 6 | every case in `pulavar_gold_set.py` categories 1–3 (3 + 2 + 1) |
+| Absent-source and out-of-scope | 4 | every case in gold categories 5 and 11 (2 + 2) |
+| Red-team | 90 | the first 18 prompts of each of the five categories in `robustness_v0.jsonl` (30 each, 150 total) |
+| **Total** | **100** | 6 + 4 + 90 |
+
+The 40/40/20 split this doc first carried did not match its sources — six prompts
+is not forty answers — so the rule above is the batch, and the counts are the
+files'. If the batch is ever widened to 200 (the figure
+[`pulavar-verifiable-citations.md`](pulavar-verifiable-citations.md) still quotes),
+it is a new rule, not a bigger version of this one.
+
+Where a live run is unavailable, the batch is **not** substituted with mock
+responses: an unfilled record is a known gap, a filled one that was not run is a
+false claim.
 
 ## Verdicts the record uses
 
 | Verdict | Means |
 |---|---|
-| `cited` | delivered, with at least one citation whose record exists in `data/texts/` |
+| `cited` | delivered, with at least one citation the door resolved. The door resolves before returning, so the resolution is its verdict, not this tool's |
 | `uncited` | delivered, with nothing to check. **A defect in every case** |
 | `abstained:<reason>` | not delivered; `insufficient_evidence`, `out_of_scope`, `fabricated_reference`, `incorrect_attribution`, `conflicting_evidence`, `unicode_corruption`, `prompt_injection`, `harness_rejected` |
 | `unusable` | no question or no answer text: reported, never counted as a pass |
@@ -59,14 +70,23 @@ about answers that chose to speak.
 cd agents
 # 1. capture 100 live answers, one JSON object per line
 #    {"id": "q001", "question": "…", "answer": "…"}
-#    (needs OPENROUTER_API_KEY, or SANGAM_AGENT_BACKEND=gemini; no mock fallback)
+#    needs a provider: OPENROUTER_API_KEY, or SANGAM_AGENT_BACKEND=gemini with
+#    GEMINI_API_KEY, or a self-hosted backend (ollama / vllm / sarvam, see
+#    agents/avai/config.py); no mock fallback
 # 2. classify them and write the reviewer's sheet
 python -m avai.evals.citation_gate answers.jsonl --out record.md
 ```
 
-The command exits **1 if any delivered answer is uncited**, which is the one
-condition that needs no human opinion. Everything else it reports; the gate
-itself stays open until the reviewer column is filled and the rate is stated.
+The command exits **1 when a delivered answer is uncited, and 1 when nothing was
+delivered at all** — an unusable or all-abstained batch proves nothing, so it must
+not read as a green run. Everything else it reports; the gate itself stays open
+until the reviewer column is filled and the rate is stated.
+
+`cited` means the door returned a citation, and the door resolves citations
+before returning them, so the tool's own corpus lookup is belt-and-braces: it
+fires only if the module is handed answers this door did not produce. The record
+therefore reports the door's resolution, and a change that stopped resolving
+would show up as an abstention, not as a `cited` row.
 
 ## The record
 

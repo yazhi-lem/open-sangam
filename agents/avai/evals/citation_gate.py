@@ -22,9 +22,16 @@ the record describes what a reader would see, not what the model wrote. Then:
   * **unusable** — no question, or no answer text: reported, never counted as a pass
 
 ``--out`` writes the markdown table a reviewer fills in; ``--json`` writes the
-counts. Exit 1 when any delivered answer is uncited, which is the one condition
-that never needs a human opinion. Everything else is reported for the review,
-not gated on it, because a rate without the reader's column is not the M3 check.
+counts. Exit 1 when the batch measured nothing (no delivered answer at all) or
+when a delivered answer is uncited — the two conditions that never need a human
+opinion. Everything else is reported for the review, not gated on it, because a
+rate without the reader's column is not the M3 check.
+
+``_in_corpus`` is belt-and-braces and normally unreachable: the door only returns
+citations that ``verify_source`` resolved, using the same lookup. It is kept so
+the module is still meaningful if it is ever handed answers this door did not
+produce, and so a future door that stops resolving cannot make an unresolvable
+citation look cited. The resolution count in the record is still the door's.
 
 Usage, from ``agents/``:
 
@@ -76,7 +83,11 @@ class Row:
 
 
 def _in_corpus(source_id: str) -> bool:
-    """True when the corpus holds this verse id. ``get_verse`` returns an error dict."""
+    """True when the corpus holds this verse id. ``get_verse`` returns an error dict.
+
+    Normally unreachable (see the module docstring): the door only returns
+    citations it resolved. Kept as a door-independent guard.
+    """
     verse = get_verse(source_id)
     return isinstance(verse, dict) and "error" not in verse
 
@@ -185,6 +196,8 @@ def _summary_block(totals: dict[str, Any]) -> list[str]:
             "- uncited, which is a defect in every case: "
             + ", ".join(totals["uncited_ids"])
         )
+    if not totals["delivered"]:
+        lines.append("- nothing was measured: no answer was delivered, so this run proves nothing")
     return lines
 
 
@@ -213,7 +226,10 @@ def main(argv: list[str] | None = None) -> int:
         text = "\n".join([*_summary_block(totals), "", *_table(rows), ""])
         args.out.write_text(text, encoding="utf-8")
 
-    # The only mechanical gate: a delivered answer the reader cannot check.
+    # Two mechanical gates: a batch that measured nothing, and a delivered
+    # answer the reader cannot check.
+    if totals["delivered"] == 0:
+        return 1
     return 1 if totals["uncited"] else 0
 
 
