@@ -1,6 +1,6 @@
 # AVAI Prompt Tuning & Evaluation v1
 
-Status: draft, baseline not yet run · Owner: Avai · Verified: 2026-12-17 against the runner and paths at `cba44635`
+Status: draft, baseline not yet run · Owner: Avai · Verified: 2026-12-17 against the runner and paths at `c56f24db`
 Scope: how the 30-prompt experiment is locked, scored and run — not the tuned prompts themselves.
 
 This is the execution package for "AVAI Prompt Tuning & Evaluation v1.1". The product direction it serves: Avai is an open Sangam **discussion forum**, not a literature Q&A system. Any topic is welcome, relevant Pulavars join as personalities, Agam and Puram are generic modes rather than classification, and citations support the conversation instead of gating it.
@@ -64,7 +64,7 @@ Scoring is human-owned. One model-assisted first pass is allowed, but scores are
 
 Two rules carry the plan's participation and glossary requirements into scoring, and both are checked structurally by `dataset_problems` so they cannot quietly disappear:
 
-- **Participation cap (proposed, pending lead confirmation).** 1 Pulavar by default, a second only when it adds a genuinely different perspective, never more than two. Three or more Pulavars, or a second where one perspective answers the prompt, caps criterion 1 at 2. The cap lives in `rubric_v1.json` under `participation_cap` with `status: proposed_pending_lead_confirmation`; if the lead does not adopt it, the block and the criterion 1 reference are removed **before** the baseline, and the change is logged in `revisions`.
+- **Participation cap (proposed, pending lead confirmation).** 1 Pulavar by default, a second only when it adds a genuinely different perspective, never more than two. Three or more Pulavars, or a second where one perspective answers the prompt, caps criterion 1 at 2. The cap lives in `rubric_v1.json` under `participation_cap` with `status: proposed_pending_lead_confirmation`; if the lead does not adopt it, the block and the criterion 1 reference are removed **before** the baseline, and the change is logged in `revisions`. Either ruling passes `--validate`: an absent block with no criterion 1 reference is legal, as is a block marked `confirmed`/`adopted`. What is not legal is a criterion 1 note that points at a cap the rubric no longer has, or a status that says neither "pending" nor "decided".
 - **Sangam-term gloss.** Any Sangam term used in a reply carries one plain-language line of context in that same reply (plan §5). A missing gloss, or a gloss that becomes a literature aside, caps criterion 4 (approachability) at 3. Scored once per term; a reply with no Sangam term cannot lose points here.
 
 Neither rule touches an anchor or a success threshold. Rubric v1.1 is the first version to state them.
@@ -130,7 +130,6 @@ overwrite each other. `--out` is relative to the directory you run from: from `a
 
 A typo cannot produce a misleading empty baseline: an unknown `--group`, a `--limit` below 1, or a missing or
 malformed dataset exits 1 with a message instead of writing a report.
-```
 
 Per turn the runner records the raw `/avai/ask` body verbatim, the public reply text, routing, abstention state, every muppal gate verdict and failed gate, verified and unverified citations, token and cost metadata, and a measured Tamil ratio. Per run it records dataset and rubric hashes, the git commit, the backend and model label, and the `SANGAM_*` environment snapshot — so a tuned run can be proven to use identical settings.
 
