@@ -25,6 +25,7 @@ import {
 } from '../../../data/avaiCouncil'
 import { recordDiscussion } from '../../../data/avaiJournal'
 import { Composer, Emblem, VerseChips } from './parts'
+import OlaiSuvadi from './OlaiSuvadi'
 
 const T = COPY.discuss
 
@@ -109,7 +110,7 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
   const [phase, setPhase] = useState('form') // form | convening | done | error
   const [errorKind, setErrorKind] = useState(null)
   const [result, setResult] = useState(null)
-  const [entryId, setEntryId] = useState(null)
+  const [entry, setEntry] = useState(null)
   // The call can take minutes; a reader may leave meanwhile. The result is
   // still saved to the journal, but no state is set on an unmounted view.
   const mounted = useRef(true)
@@ -142,14 +143,14 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
       return
     }
     setResult(data.discussion)
-    if (entry) setEntryId(entry.id)
+    setEntry(entry)
     setPhase('done')
   }
 
   const reset = () => {
     setPhase('form')
     setResult(null)
-    setEntryId(null)
+    setEntry(null)
     setTopic('')
   }
 
@@ -181,12 +182,13 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
           </p>
           <h1 className="av-h1">{result.topic}</h1>
           <DiscussionTranscript discussion={result} />
+          {entry && <OlaiSuvadi entry={entry} />}
           <p className="av-notice" style={{ marginTop: '1rem' }}>
             {T.saved}
           </p>
           <div className="av-row" style={{ marginTop: '0.6rem' }}>
-            {entryId && (
-              <Link to={`/avai/records/${encodeURIComponent(entryId)}`} className="av-btn">
+            {entry && (
+              <Link to={`/avai/records/${encodeURIComponent(entry.id)}`} className="av-btn">
                 <BookMarked size={18} aria-hidden="true" />
                 {T.openRecord}
               </Link>
