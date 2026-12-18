@@ -9,15 +9,15 @@ second worksheet to find. Code cannot sign any of them.
 
 | Surface | File the reviewer edits | Sign-off field | Owning issue | Opened by |
 |---|---|---|---|---|
-| App copy — 171 strings | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § Strings | `Reviewer:` / `Signed:` | #214 | valav-lem |
-| App surface — 46 strings (launcher, முப்பால் verdict, fallbacks, roster, page title) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings | same two fields | #214 | valav-lem |
+| App copy — 169 live rows in § Strings (171 numbered, rows 8 and 9 removed) and 55 in § அவை மண்டபம் strings | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § Strings | `Reviewer:` / `Signed:` | #214 | valav-lem |
+| App surface — 46 rows (launcher, முப்பால் verdict, fallbacks, roster, page title) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings | same two fields | #214 | valav-lem |
 | Pure-Tamil lexicon — 63 loans, 6 allowed, **0 `reviewed`** | `data/knowledge/tani_tamil_lexicon.json` → `review`, per-entry `reviewed` | `reviewer`, `signed_off` | #156 (B4) | PREETHI2107 |
 | Gate reason strings — 23 (5 அறம் · 10 பொருள் · 3 இன்பம் templates, 5 status names) | `agents/avai/reasons_ta.py` | sign-off record in the PR that flips them | #156 | PREETHI2107 |
 | Canonical collection totals — 4 works (kurunthokai 401 · natrinai 400 · ainkurunooru 500 · purananooru 400) cited from documented editions, `reviewStatus: reviewed`, reviewed by PREETHI2107 on 2026-12-15 | `data/knowledge/collection_facts.json` | `countSource`, `reviewStatus`, `reviewer` / `reviewedOn` | #197 | parottaaah |
 | முப்பொருள் values + sutra citations — 53 `source_reviewed: false` | `data/knowledge/conventions.json`, [`mupporul-review-packet.md`](mupporul-review-packet.md) | `source_reviewed` | #155 (closed; review outstanding) | PREETHI2107 |
 | mullaippattu edition — 4 records differ | `data/texts/mullaippattu/` plus a written ruling in [`../data/pipeline-scripts.md`](../data/pipeline-scripts.md) | the ruling itself | #187 | PREETHI2107 |
 | Native Android app copy (`avai-android/`) — UI strings, pulavar voices, thinai cards, room presets, yaappu fault messages, model instructions | [`../../avai-android/README.md`](../../avai-android/README.md) § Tamil review lists each file | `Reviewer:` / `Signed:` in that README | — | valav-lem |
-| Model answers — 100-answer citation sample | not a file: the review table lives on the issue | cited-answer rate per answer | #200 | valav-lem |
+| Model answers — 100-answer citation sample | [`citation-gate.md`](citation-gate.md): the method, the verdicts and the command that writes the table | per-row `reviewer` column; cited-answer rate | #200 | valav-lem |
 | Claim-level Tamil judgement rules — tiṇai assertion vs request vocabulary, akam-only coverage, poet attribution vocabulary, and the new footnote instruction sentence (`agents/avai/instructions.py` rule 4) | [`avai-claims-tamil-review.md`](avai-claims-tamil-review.md) | per-row `Decision` + signature | #220 | parottaaah |
 | Reference resolution — 70 case-marked work names, 5 locator cases, line units (`வரி`/`அடி`/`line`), ordinals, the collection-total rule, the year/edition stems (`பதிப்ப-`/`ஆண்ட-`/`edition`/`year`), 2 tool error strings (`agents/avai/tools/corpus.py`: `பாடல் எண் தவறானது`, `பாடலைக் கண்டுபிடிக்க முடியவில்லை`) | [`avai-p1-tamil-reference-review.md`](avai-p1-tamil-reference-review.md) | per-row `Decision` + signature | #221 | parottaaah |
 

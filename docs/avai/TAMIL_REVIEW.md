@@ -37,9 +37,12 @@ the முப்பால் verdict labels, the fallback prose, the roster stat
 title — was **unlisted until #214** and is listed by hand in § App surface
 strings.
 
-- **225 strings** in `avaiCouncil.js`, 4 topic groups, 16 topics (rows 8 and 9 removed; 55 added in § அவை மண்டபம் strings; counted from the file on this branch).
+- **224 live rows** from `avaiCouncil.js`: § Strings has 171 numbered rows, of
+  which rows 8 and 9 are marked removed, plus 55 in § அவை மண்டபம் strings.
+  Counted from the tables below, not from the source file.
 - **+46 strings** elsewhere on the `/avai` surface (§ App surface strings).
-  **271 in total**, none of them signed, plus the pre-reads.
+  **270 live rows in total** (272 numbered), none of them signed, plus the
+  pre-reads.
 - 8 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
   `respondsTo`, `round`, `turns`, `verses`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs

@@ -117,8 +117,10 @@ no API key, so it tests the validator and the abstention policy, not a live mode
 | Cases passed | 20/20 | every one of the 11 categories passes |
 | Citation accuracy · claim coverage · abstention correctness · source integrity | 100% each | deterministic |
 
-> The beta launch gate is different and still open: **≥ 90% citation accuracy on a 200-question gold set with a live
-> model**, plus a native review of 100 answers (see `docs/README.md` for current status).
+> The beta launch gate is different and still open: **≥ 90% citation accuracy on a live model**, plus a native
+> review of 100 answers. The batch and the record are owned by
+> [`citation-gate.md`](citation-gate.md); it defines 100 answers, not 200, so read that page for the number that
+> is actually measured.
 
 ## 7. DeepEval Multi-Dimensional Evaluation
 
