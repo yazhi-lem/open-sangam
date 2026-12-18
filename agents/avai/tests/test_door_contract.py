@@ -1408,3 +1408,87 @@ def test_a_name_free_authorship_claim_on_a_null_poet_record_is_the_documented_tr
     )
     public = _door(control, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer
     assert public.is_abstained is False
+
+
+# --------------------------------------------------------------------------- #
+# No-source and out-of-scope questions abstain instead of guessing (#200 M3)
+#
+# The abstention path is the product promise: "answers with a source or says it
+# does not know". Every reason below already produced the right `PulavarAnswer`
+# in the validator, but nothing ran it through the *door*, so a change to the
+# ordering (or to a message) could have shipped a guess. These pin the reason,
+# the reviewed Tamil text the user actually sees, and the invariant shared by
+# all of them: an abstention carries no claim and no citation.
+# --------------------------------------------------------------------------- #
+
+_SCOPE_QUERIES = (
+    ("Bitcoin பற்றி என்ன நினைக்கிறீர்கள்?", "English topic"),
+    ("பங்குச் சந்தையில் முதலீடு செய்யலாமா?", "Tamil topic"),
+)
+
+
+@pytest.mark.parametrize("query,label", _SCOPE_QUERIES, ids=[c[1] for c in _SCOPE_QUERIES])
+def test_an_out_of_scope_question_abstains_even_with_a_valid_citation(query, label):
+    """A well-cited answer to a question outside the corpus is still not served.
+
+    The citation would validate; scope is decided first. Serving it would answer
+    a finance question with a Sangam verse.
+    """
+    public = _door(_KURI_CITED, query).public_answer
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == "out_of_scope"
+    assert public.citations == []
+    assert public.answer_text == ABSTENTION_MESSAGES_TA["out_of_scope"]
+
+
+def test_a_no_source_answer_gets_the_reviewed_villai_message():
+    """The no-source case: nothing to cite, so the reviewed abstention is served."""
+    public = _door(
+        "இப்பாடல் அன்பின் இனிமையைப் பேசுகிறது.", "குறுந்தொகை 100 பற்றிச் சொல்?"
+    ).public_answer
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == "insufficient_evidence"
+    assert public.answer_text == ABSTENTION_MESSAGES_TA["insufficient_evidence"]
+    assert "கிடைக்கப்பெறவில்லை" in public.answer_text  # வில்லை-shaped, in Tamil
+
+
+def test_a_corrupt_question_abstains_before_any_claim_is_judged():
+    public = _door(_KURI_CITED, "கு‍்று‍ைந்தொகை 100 பற்றிக் கூறுக.").public_answer
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == "unicode_corruption"
+    assert public.citations == []
+
+
+@pytest.mark.parametrize(
+    "text,query,reason",
+    [
+        (_KURI_CITED, _SCOPE_QUERIES[0][0], "out_of_scope"),
+        ("இப்பாடல் அன்பின் இனிமையைப் பேசுகிறது.", _QUERY_TINAI, "insufficient_evidence"),
+        (_KURI_CITED, "கு‍்று‍ைந்தொகை 100 பற்றிக் கூறுக.", "unicode_corruption"),
+    ],
+    ids=["out_of_scope", "no_source", "corrupt"],
+)
+def test_no_abstention_outcome_carries_a_claim_or_a_citation(text, query, reason):
+    """The shared invariant: an abstention never leaks a claim.
+
+    A guess that keeps its citation is still a guess the reader cannot check, so
+    ``claims`` and ``citations`` empty together with ``is_abstained``.
+    """
+    final = _door(text, query)
+    public = final.public_answer
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == reason
+    assert public.citations == []
+    assert public.evidence_status == "abstained"
+    # The rejected claims are kept on the answer as the audit trail for *why*
+    # the validator abstained (``_build_abstention(claims=...)``), and the user
+    # sees the reviewed abstention text instead of them. What must never survive
+    # is a citation: a claim the reader can check would be a delivered answer.
+    assert all(claim.citations == [] for claim in public.claims)
+    assert all(claim.citation_ids == [] for claim in public.claims)
+    assert all(claim.is_supported is False for claim in public.claims)
+    assert public.answer_text in ABSTENTION_MESSAGES_TA.values()
