@@ -165,6 +165,49 @@ def test_validation_catches_a_broken_dataset():
     assert any("duplicate prompt id" in p for p in problems)
 
 
+def _rubric_without_cap():
+    """The rubric as the lead may rule it: block and criterion 1 pointer removed."""
+    rubric = json.loads(json.dumps(load_rubric()))
+    rubric.pop("participation_cap")
+    notes = rubric["criteria"][0]["notes"]
+    rubric["criteria"][0]["notes"] = notes.split("Participation cap")[0].strip()
+    return rubric
+
+
+def test_validation_accepts_the_documented_cap_removal():
+    """`participation_cap.if_rejected` must not fail the guard that reads it."""
+    assert dataset_problems(load_dataset(), _rubric_without_cap()) == []
+
+
+def test_validation_accepts_a_cap_the_lead_confirmed():
+    rubric = json.loads(json.dumps(load_rubric()))
+    rubric["participation_cap"]["status"] = "confirmed_for_baseline"
+    assert dataset_problems(load_dataset(), rubric) == []
+
+
+def test_validation_flags_a_cap_that_is_neither_pending_nor_decided():
+    rubric = json.loads(json.dumps(load_rubric()))
+    rubric["participation_cap"]["status"] = "maybe_later"
+    problems = dataset_problems(load_dataset(), rubric)
+    assert any("proposed_* (pending) or confirmed/adopted" in p for p in problems)
+
+
+def test_validation_flags_a_dangling_participation_cap_reference():
+    rubric = _rubric_without_cap()
+    rubric["criteria"][0]["notes"] += " See participation_cap."
+    problems = dataset_problems(load_dataset(), rubric)
+    assert any("no longer has" in p for p in problems)
+
+
+def test_validation_flags_a_rubric_that_lost_the_gloss_rule():
+    rubric = json.loads(json.dumps(load_rubric()))
+    rubric["scoring_rules"].pop("sangam_term_gloss")
+    rubric["criteria"][3]["notes"] = "Modern, warm, engaging; not a textbook."
+    problems = dataset_problems(load_dataset(), rubric)
+    assert any("Sangam-term gloss" in p for p in problems)
+    assert any("one-line gloss expectation" in p for p in problems)
+
+
 def test_min_tamil_ratio_mirrors_the_gate():
     from avai import gates
 

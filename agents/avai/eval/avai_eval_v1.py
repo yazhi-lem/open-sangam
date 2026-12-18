@@ -212,14 +212,31 @@ def dataset_problems(dataset: dict[str, Any], rubric: dict[str, Any]) -> list[st
         )
 
     # The two scoring rules the lead asked to see stated, not implied.
-    cap = rubric.get("participation_cap") or {}
-    if not str(cap.get("status", "")).startswith("proposed"):
-        problems.append("rubric participation_cap must be marked proposed/pending confirmation")
-    if 1 not in (cap.get("applies_to") or []):
-        problems.append("rubric participation_cap must apply to criterion 1")
+    #
+    # The cap is still awaiting a ruling, and the rubric's own `if_rejected` path
+    # drops it before the baseline, so "absent" is a legal state — the guard has to
+    # accept the decision the lead is being asked to make, not only the pending one.
+    # A dangling criterion 1 reference, on the other hand, is never legal.
+    cap = rubric.get("participation_cap")
     criterion_one = next((c for c in criteria if c.get("id") == 1), {})
-    if "participation_cap" not in (criterion_one.get("notes") or ""):
-        problems.append("criterion 1 notes must point at the participation_cap rule")
+    references_cap = "participation_cap" in (criterion_one.get("notes") or "")
+    if cap is None:
+        if references_cap:
+            problems.append(
+                "criterion 1 notes point at a participation_cap the rubric no longer has"
+            )
+    else:
+        status = str(cap.get("status", ""))
+        decided = status.startswith(("confirmed", "adopted"))
+        if not (status.startswith("proposed") or decided):
+            problems.append(
+                "rubric participation_cap status must be proposed_* (pending) or "
+                "confirmed/adopted (decided)"
+            )
+        if 1 not in (cap.get("applies_to") or []):
+            problems.append("rubric participation_cap must apply to criterion 1")
+        if not references_cap:
+            problems.append("criterion 1 notes must point at the participation_cap rule")
     if "sangam_term_gloss" not in (rubric.get("scoring_rules") or {}):
         problems.append("scoring_rules must state the Sangam-term gloss expectation")
     criterion_four = next((c for c in criteria if c.get("id") == 4), {})
