@@ -741,17 +741,30 @@ Three sources are compared, and each says something the others cannot:
 
 Per verse it counts `sangamTamil` (can it be read at all), `english`, `urai` /
 `yazhi_urai`, and `verified` (`true` only after a scholar sign-off, per
-[`data-governance.md`](./data-governance.md)). Four things are reported but
-never corrected, because each belongs to a different owner:
+[`data-governance.md`](./data-governance.md)). The per-work table adds a
+**coverage** column (`125/10553 = 1.2%`): `availability: reader` only means
+normalized verse JSON exists, so a stub and a complete work share that label.
 
-- works readable on disk but **absent from the catalog** — normal for the
+Six things are reported but never corrected, because each belongs to a
+different owner:
+
+- works **readable** on disk but absent from the catalog — normal for the
   Ettuthokai / Pattuppattu corpus, which `catalog.json` scopes itself out of;
   named anyway so the scope stays visible
+- directories in `data/texts/` that are **not normalised yet** — `scrape_poem`
+  writes `raw/` long before `normalize_all` writes `normalized/`, so these are
+  counted from verses, never from directories, and listed separately
 - catalogued works with **no verses on disk**
+- a declared `translations` language with **no verse in that layer**, and a
+  declared language nothing in the schema can measure
 - a `count` in the catalog that differs from the number of verses ingested
   (which total is canonical is #197's decision)
-- a verse count here that disagrees with `manifest.json`, i.e. a stale
-  manifest — the guard itself is `tests/test_manifest.py`
+- a verse count or `signedOff` count that disagrees with `manifest.json`, i.e. a
+  stale manifest — the guard itself is `tests/test_manifest.py`
+
+A malformed or schema-drifted verse file (a layer that is not a string, for
+instance) is listed under `bad_files` instead of aborting the run, so one hand-
+edited record cannot take the count down with it.
 
 No network, no writes, and it exits 0 whenever the audit ran: the point is to
 publish the number, not to gate on it. It is the one command behind the

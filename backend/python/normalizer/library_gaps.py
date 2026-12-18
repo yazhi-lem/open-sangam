@@ -13,18 +13,20 @@ Reads three sources and compares them:
     defect; the audit still names them so the scope stays visible.
   * ``data/texts/<work>/normalized/*.json`` — the verses themselves
   * ``data/pipeline/manifest.json`` — the generated index, used only to check
-    the two agree: a verse count here that differs from ``versesPerPoem`` means
-    the manifest is stale and must be regenerated (#185)
+    the two agree: a count here that differs from the manifest means the
+    manifest is stale and must be regenerated (#185)
 
 A work can be listed in the catalog and still be unreadable, so neither source
 is enough on its own: the catalog says what was promised, the verse files say
-what exists. Three gap kinds are counted per work:
+what exists. Per verse the audit counts the four text layers — ``sangamTamil``
+(can it be read at all), ``english``, ``urai`` and ``yazhi_urai`` — plus
+``verified``, the scholar sign-off defined in ``docs/data/data-governance.md``.
 
-  * **text** — a verse with no ``sangamTamil`` cannot be read
-  * **translation** — a verse with no ``english`` (see ``translations`` in the
-    catalog for the languages a work is supposed to carry)
-  * **review** — a verse whose ``verified`` is not ``true`` has not been signed
-    off by a scholar, per ``docs/data/data-governance.md``
+Beyond those per-verse counts it reports the promises the catalog makes and the
+files cannot confirm: a declared ``translations`` language with no verse in that
+layer, a ``count`` larger than what was ingested, a catalogued work with no
+verses at all. Every such line is reported, never corrected, because each
+belongs to another owner.
 
 Pure local check: no network, no writes. Runnable by hand:
 
@@ -34,15 +36,14 @@ Pure local check: no network, no writes. Runnable by hand:
     python -m normalizer.library_gaps --json              # machine-readable
 
 Exit code is 0 whenever the audit ran. A count is not a failure: the purpose is
-to publish the number, not to gate on it. Malformed verse JSON and a catalog
-entry with no directory are both reported, and are the only conditions that
-matter to a caller reading ``--json``.
+to publish the number, not to gate on it. A malformed or schema-drifted verse
+file is listed under ``bad_files`` rather than aborting the run, for the same
+reason.
 """
 
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import sys
 from dataclasses import dataclass, field
@@ -54,10 +55,28 @@ CATALOG_PATH = REPO_ROOT / "data" / "library" / "catalog.json"
 MANIFEST_PATH = REPO_ROOT / "data" / "pipeline" / "manifest.json"
 DATA_TEXTS = REPO_ROOT / "data" / "texts"
 
-# The layers the audit distinguishes. ``urai`` is the inherited commentary and
-# ``yazhi_urai`` the generated one, so a verse with neither is a plain gloss of
-# the text only; both are counted because the reader renders them separately.
+# The text layers, each rendered separately by the reader. ``urai`` is the
+# inherited commentary and ``yazhi_urai`` the generated one, so a verse with
+# neither is a gloss of the text only; both are counted.
 LAYERS = ("sangamTamil", "english", "urai", "yazhi_urai")
+
+# The only translation language the verse schema carries, so the only one a
+# declared ``translations`` entry can be measured against. Anything else is
+# reported as declared-but-unmeasured rather than guessed at.
+LANG_LAYERS = {"en": "english"}
+
+COLUMNS = (
+    "work",
+    "availability",
+    "declared",
+    "verses",
+    "coverage",
+    "Tamil",
+    "English",
+    "urai",
+    "verified",
+)
+COLUMN_RULE = "|---|---|---:|---:|---:|---:|---:|---:|---:|"
 
 
 @dataclass
@@ -75,13 +94,26 @@ class WorkGaps:
     has: dict[str, int] = field(default_factory=lambda: dict.fromkeys(LAYERS, 0))
     verified: int = 0
     needs_review: int = 0
-    unreadable: int = 0
     bad_files: list[str] = field(default_factory=list)
 
 
 def _load(path: Path) -> dict[str, Any]:
-    with io.open(path, encoding="utf-8") as handle:
+    with open(path, encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def _record_layers(record: dict[str, Any]) -> dict[str, bool]:
+    """Which layers this record fills. Raises ValueError on a non-string value."""
+    present: dict[str, bool] = {}
+    for layer in LAYERS:
+        value = record.get(layer)
+        if value is None:
+            present[layer] = False
+        elif isinstance(value, str):
+            present[layer] = bool(value.strip())
+        else:
+            raise ValueError(f"{layer} is {type(value).__name__}, not a string")
+    return present
 
 
 def _count_work(work: WorkGaps) -> None:
@@ -89,24 +121,28 @@ def _count_work(work: WorkGaps) -> None:
     if not directory.is_dir():
         return
     for path in sorted(directory.glob("*.json")):
+        # Relative to the texts root, so the line names data/texts/<work>/…
+        # without depending on where the repository itself sits.
+        where = path.relative_to(DATA_TEXTS)
         try:
-            with io.open(path, encoding="utf-8") as handle:
+            with open(path, encoding="utf-8") as handle:
                 record = json.load(handle)
+            if not isinstance(record, dict):
+                raise ValueError(f"record is {type(record).__name__}, not an object")
+            present = _record_layers(record)
+            verified = record.get("verified") is True
+            revoked = record.get("needs_review") is True
         except (OSError, ValueError) as exc:
-            # Relative to the texts root, so the line names data/texts/<work>/…
-            # without depending on where the repository itself sits.
-            work.bad_files.append(f"{path.relative_to(DATA_TEXTS)}: {exc}")
+            work.bad_files.append(f"{where}: {exc}")
             continue
         work.verses += 1
-        for layer in LAYERS:
-            if (record.get(layer) or "").strip():
+        for layer, filled in present.items():
+            if filled:
                 work.has[layer] += 1
-        if record.get("verified") is True:
+        if verified:
             work.verified += 1
-        if record.get("needs_review") is True:
+        if revoked:
             work.needs_review += 1
-        if not (record.get("sangamTamil") or "").strip():
-            work.unreadable += 1
 
 
 def audit() -> list[WorkGaps]:
@@ -133,10 +169,11 @@ def audit() -> list[WorkGaps]:
 
 
 def _manifest_mismatches(works: list[WorkGaps]) -> list[str]:
-    """Works whose on-disk verse count disagrees with the generated manifest."""
+    """Counts that disagree with the generated manifest, i.e. a stale manifest."""
     if not MANIFEST_PATH.is_file():
-        return [f"{MANIFEST_PATH.relative_to(REPO_ROOT)} is missing"]
-    per_poem = _load(MANIFEST_PATH).get("versesPerPoem", {})
+        return [f"{MANIFEST_PATH.name} is missing"]
+    manifest = _load(MANIFEST_PATH)
+    per_poem = manifest.get("versesPerPoem", {})
     mismatches = []
     for work in works:
         recorded = per_poem.get(work.id)
@@ -146,7 +183,32 @@ def _manifest_mismatches(works: list[WorkGaps]) -> list[str]:
             mismatches.append(f"{work.id}: manifest {recorded}, on disk {work.verses}")
     for poem in sorted(set(per_poem) - {w.id for w in works}):
         mismatches.append(f"{poem}: manifest {per_poem[poem]}, no directory")
+    # #200's review gate hangs on this number, so a sign-off that landed
+    # without the baseline being regenerated shows up here rather than in a
+    # stale "0 verified" line.
+    if "signedOff" in manifest:
+        computed = sum(w.verified for w in works)
+        if manifest["signedOff"] != computed:
+            mismatches.append(
+                f"signedOff: manifest {manifest['signedOff']}, on disk {computed}"
+            )
     return mismatches
+
+
+def _translation_gaps(works: list[WorkGaps]) -> tuple[list[str], list[str]]:
+    """Declared translations with no verse, and declared ones nothing can measure."""
+    missing: list[str] = []
+    unmeasured: list[str] = []
+    for work in works:
+        if not work.verses:
+            continue
+        for language in work.translations:
+            layer = LANG_LAYERS.get(language)
+            if layer is None:
+                unmeasured.append(f"{work.id}: {language} declared, not measurable")
+            elif not work.has[layer]:
+                missing.append(f"{work.id}: {language} declared, 0 of {work.verses} verses")
+    return missing, unmeasured
 
 
 def _totals(works: list[WorkGaps]) -> dict[str, Any]:
@@ -154,20 +216,35 @@ def _totals(works: list[WorkGaps]) -> dict[str, Any]:
     for work in works:
         availability[work.availability] = availability.get(work.availability, 0) + 1
     catalogued = {k: v for k, v in availability.items() if k != "absent"}
+    missing, unmeasured = _translation_gaps(works)
+    has = {layer: sum(w.has[layer] for w in works) for layer in LAYERS}
+    verses = sum(w.verses for w in works)
     return {
         "works_catalogued": sum(catalogued.values()),
         "by_availability": dict(sorted(catalogued.items())),
-        "works_outside_catalog": availability.get("absent", 0),
         "works_on_disk": sum(1 for w in works if w.verses),
-        "verses": sum(w.verses for w in works),
-        "has": {layer: sum(w.has[layer] for w in works) for layer in LAYERS},
+        "verses": verses,
+        "has": has,
+        # By construction the unreadable verses are the ones without a Tamil
+        # layer; derived here so the number cannot drift from ``has``.
+        "unreadable": verses - has["sangamTamil"],
         "verified": sum(w.verified for w in works),
         "needs_review": sum(w.needs_review for w in works),
-        "unreadable": sum(w.unreadable for w in works),
-        "outside_catalog": sorted(w.id for w in works if w.availability == "absent"),
+        # Readable and outside the catalog's scope: the Ettuthokai /
+        # Pattuppattu corpus. ``outside_catalog_unwritten`` is the mid-pipeline
+        # case — a ``raw/`` directory that ``normalize_all`` has not reached —
+        # kept separate so a scraped work is never published as readable.
+        "outside_catalog": sorted(
+            w.id for w in works if w.availability == "absent" and w.verses
+        ),
+        "outside_catalog_unwritten": sorted(
+            w.id for w in works if w.availability == "absent" and not w.verses
+        ),
         "no_directory": sorted(
             w.id for w in works if w.availability != "absent" and not w.verses
         ),
+        "translation_gaps": missing,
+        "translations_unmeasured": unmeasured,
         "manifest_mismatches": _manifest_mismatches(works),
         # The catalog's ``count`` is the declared total for the work as a whole,
         # which is not always the number of verses ingested. Which number is
@@ -185,11 +262,23 @@ def _pct(part: int, whole: int) -> str:
     return f"{part * 100 / whole:.1f}%" if whole else "—"
 
 
+def _coverage(work: WorkGaps) -> str:
+    """``verses/declared = percent``: a reader-marked work can still be a stub."""
+    if work.declared_count is None or not work.verses:
+        return "—"
+    return f"{work.verses}/{work.declared_count} = {_pct(work.verses, work.declared_count)}"
+
+
+def _listed(label: str, items: list[str]) -> str:
+    return f"{label}: " + ", ".join(items)
+
+
 def _summary(totals: dict[str, Any]) -> list[str]:
     verses = totals["verses"]
+    unverified_gloss = "sign-offs revoked; 0 while nothing is verified"
+    inventory = ", ".join(f"{k} {v}" for k, v in totals["by_availability"].items())
     lines = [
-        f"catalogued works: {totals['works_catalogued']} "
-        f"({', '.join(f'{k} {v}' for k, v in totals['by_availability'].items())})",
+        f"catalogued works: {totals['works_catalogued']} ({inventory})",
         f"works with verses on disk: {totals['works_on_disk']}",
         f"verses: {verses}",
     ]
@@ -197,27 +286,37 @@ def _summary(totals: dict[str, Any]) -> list[str]:
         count = totals["has"][layer]
         lines.append(f"  {layer:<12} {count:>6}  ({_pct(count, verses)} of verses)")
     lines.append(
-        f"  verified     {totals['verified']:>6}  ({_pct(totals['verified'], verses)})"
+        f"  {'verified':<12} {totals['verified']:>6}  ({_pct(totals['verified'], verses)})"
     )
-    lines.append(f"  needs_review {totals['needs_review']:>6}")
-    lines.append(f"  unreadable   {totals['unreadable']:>6}  (no sangamTamil)")
+    lines.append(
+        f"  {'needs_review':<12} {totals['needs_review']:>6}  ({unverified_gloss})"
+    )
+    lines.append(f"  {'unreadable':<12} {totals['unreadable']:>6}  (no sangamTamil)")
     if totals["outside_catalog"]:
-        lines.append(
-            f"readable but outside catalog.json's scope ({totals['works_outside_catalog']}): "
-            + ", ".join(totals["outside_catalog"])
-        )
+        count = len(totals["outside_catalog"])
+        label = f"readable but outside catalog.json's scope ({count})"
+        lines.append(_listed(label, totals["outside_catalog"]))
+    if totals["outside_catalog_unwritten"]:
+        count = len(totals["outside_catalog_unwritten"])
+        label = f"outside catalog.json's scope, not yet normalised ({count})"
+        lines.append(_listed(label, totals["outside_catalog_unwritten"]))
     if totals["no_directory"]:
-        lines.append(
-            "catalogued but no verses on disk: " + ", ".join(totals["no_directory"])
-        )
+        lines.append(_listed("catalogued but no verses on disk", totals["no_directory"]))
+    if totals["translation_gaps"]:
+        count = len(totals["translation_gaps"])
+        label = f"translation declared but absent ({count})"
+        lines.append(_listed(label, totals["translation_gaps"]))
+    if totals["translations_unmeasured"]:
+        count = len(totals["translations_unmeasured"])
+        label = f"translation declared, nothing measures it ({count})"
+        lines.append(_listed(label, totals["translations_unmeasured"]))
     if totals["manifest_mismatches"]:
         lines.append(f"manifest disagrees with disk: {len(totals['manifest_mismatches'])}")
         lines.extend(f"  {line}" for line in totals["manifest_mismatches"])
     if totals["declared_vs_disk"]:
-        lines.append(
-            f"catalog count differs from ingested verses: {len(totals['declared_vs_disk'])}"
-            " (canonical total is #197's decision)"
-        )
+        count = len(totals["declared_vs_disk"])
+        note = "canonical total is #197's decision"
+        lines.append(f"catalog count differs from ingested verses ({count}); {note}")
         lines.extend(f"  {line}" for line in totals["declared_vs_disk"])
     if totals["bad_files"]:
         lines.append(f"malformed verse files: {len(totals['bad_files'])}")
@@ -226,24 +325,29 @@ def _summary(totals: dict[str, Any]) -> list[str]:
 
 
 def _table(works: list[WorkGaps]) -> list[str]:
-    header = (
-        "| work | availability | declared | verses | Tamil | English | urai "
-        "| verified |"
-    )
-    rule = "|---|---|---:|---:|---:|---:|---:|---:|"
-    rows = [header, rule]
+    header = "| " + " | ".join(COLUMNS) + " |"
+    rows = [header, COLUMN_RULE]
     for work in works:
         declared = "—" if work.declared_count is None else str(work.declared_count)
-        rows.append(
-            f"| `{work.id}` | {work.availability} | {declared} | {work.verses} "
-            f"| {work.has['sangamTamil']} | {work.has['english']} "
-            f"| {work.has['urai'] + work.has['yazhi_urai']} | {work.verified} |"
+        cells = (
+            f"`{work.id}`",
+            work.availability,
+            declared,
+            str(work.verses),
+            _coverage(work),
+            str(work.has["sangamTamil"]),
+            str(work.has["english"]),
+            str(work.has["urai"] + work.has["yazhi_urai"]),
+            str(work.verified),
         )
+        rows.append("| " + " | ".join(cells) + " |")
     return rows
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[1].strip())
+    parser = argparse.ArgumentParser(
+        description="Count the missing text, translation, commentary and review per work."
+    )
     parser.add_argument(
         "--markdown",
         action="store_true",
@@ -268,12 +372,12 @@ def main(argv: list[str] | None = None) -> int:
                     "collection": w.collection,
                     "availability": w.availability,
                     "declared_count": w.declared_count,
+                    "coverage": _coverage(w),
                     "translations": w.translations,
                     "verses": w.verses,
                     "has": w.has,
                     "verified": w.verified,
                     "needs_review": w.needs_review,
-                    "unreadable": w.unreadable,
                 }
                 for w in works
             ],
@@ -283,8 +387,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.markdown:
-        # Indented summary lines are the per-layer counts; nest them so the
-        # pasted block reads as one list rather than as loose bullets.
+        # Indented summary lines are the per-layer counts and the detail under
+        # a heading; nest them so the pasted block reads as one list rather
+        # than as loose bullets.
         bullets = [
             f"  - {line.strip()}" if line.startswith("  ") else f"- {line}"
             for line in _summary(totals)

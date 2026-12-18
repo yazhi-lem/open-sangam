@@ -81,7 +81,6 @@ def test_counts_each_layer_per_work(corpus):
     assert listed.has["english"] == 1
     assert listed.has["urai"] == 1
     assert listed.verified == 1
-    assert listed.unreadable == 1
 
 
 def test_a_work_on_disk_is_reported_outside_the_catalog(corpus):
@@ -92,6 +91,28 @@ def test_a_work_on_disk_is_reported_outside_the_catalog(corpus):
     assert totals["works_on_disk"] == 2
     assert totals["verses"] == 4
     assert totals["needs_review"] == 1
+    assert totals["unreadable"] == 1
+
+
+def test_a_scraped_work_with_no_normalised_verses_is_not_called_readable(corpus):
+    """`scrape_poem` creates raw/ long before `normalize_all` writes normalized/.
+
+    Counting directories rather than verses would publish such a work as
+    readable in the #200 count, where no verse text exists yet.
+    """
+    (corpus / "scraped-only" / "raw").mkdir(parents=True)
+
+    totals = library_gaps._totals(library_gaps.audit())
+
+    assert totals["outside_catalog"] == ["unlisted"]
+    assert totals["outside_catalog_unwritten"] == ["scraped-only"]
+    assert totals["works_on_disk"] == 2
+
+    lines = library_gaps._summary(totals)
+    readable = [line for line in lines if "readable but outside" in line]
+    unwritten = [line for line in lines if "not yet normalised" in line]
+    assert readable and "scraped-only" not in readable[0]
+    assert unwritten and "scraped-only" in unwritten[0]
 
 
 def test_a_catalogued_work_with_no_verses_is_a_known_gap(corpus):
@@ -119,6 +140,26 @@ def test_a_stale_manifest_is_reported(corpus):
     assert "vanished: manifest 5, no directory" in mismatches
 
 
+def test_a_missing_manifest_is_reported_not_raised(corpus):
+    for path in corpus.parent.glob("manifest.json"):
+        path.unlink()
+
+    mismatches = library_gaps._totals(library_gaps.audit())["manifest_mismatches"]
+
+    assert mismatches == ["manifest.json is missing"]
+
+
+def test_a_sign_off_that_missed_the_manifest_is_reported(corpus):
+    _write(
+        library_gaps.MANIFEST_PATH,
+        {"versesPerPoem": {"listed": 3, "unlisted": 1}, "signedOff": 0},
+    )
+
+    mismatches = library_gaps._totals(library_gaps.audit())["manifest_mismatches"]
+
+    assert "signedOff: manifest 0, on disk 1" in mismatches
+
+
 def test_a_malformed_verse_file_is_counted_and_named(corpus):
     (corpus / "listed" / "normalized" / "broken.json").write_text("{", encoding="utf-8")
 
@@ -129,9 +170,77 @@ def test_a_malformed_verse_file_is_counted_and_named(corpus):
     assert "broken.json" in totals["bad_files"][0]
 
 
+@pytest.mark.parametrize(
+    "value",
+    [["draft"], {"text": "draft"}, 7],
+    ids=["list", "object", "number"],
+)
+def test_a_non_string_layer_lands_in_bad_files_instead_of_aborting(corpus, value):
+    """A hand-edited record must not take the whole audit down."""
+    _write(
+        corpus / "listed" / "normalized" / "drifted.json",
+        {"id": "drifted", "poem": "listed", "sangamTamil": "அ", "english": value},
+    )
+
+    totals = library_gaps._totals(library_gaps.audit())
+
+    assert totals["verses"] == 4  # the drifted file is not counted
+    assert len(totals["bad_files"]) == 1
+    assert "drifted.json" in totals["bad_files"][0]
+    assert "english" in totals["bad_files"][0]
+
+
+def test_a_declared_translation_with_no_verses_is_a_gap(corpus):
+    """`ramavataram` promises `en` on 125 verses and carries none."""
+    works = {w.id: w for w in library_gaps.audit()}
+    works["listed"].has["english"] = 0
+    works["listed"].verses = 3
+
+    totals = library_gaps._totals(list(works.values()))
+
+    assert totals["translation_gaps"] == ["listed: en declared, 0 of 3 verses"]
+
+
+def test_a_declared_language_nothing_can_measure_is_reported(corpus):
+    catalog = json.loads((corpus.parent / "catalog.json").read_text(encoding="utf-8"))
+    catalog["works"][0]["translations"] = ["en", "hi"]
+    _write(corpus.parent / "catalog.json", catalog)
+
+    totals = library_gaps._totals(library_gaps.audit())
+
+    assert totals["translations_unmeasured"] == ["listed: hi declared, not measurable"]
+
+
+def test_coverage_names_a_stub_that_is_marked_reader(corpus):
+    works = {w.id: w for w in library_gaps.audit()}
+
+    assert library_gaps._coverage(works["listed"]) == "3/4 = 75.0%"
+    assert library_gaps._coverage(works["promised"]) == "—"
+    assert library_gaps._pct(0, 0) == "—"
+
+
 def test_json_output_is_complete(corpus, capsys):
     library_gaps.main(["--json"])
 
     payload = json.loads(capsys.readouterr().out)
     assert payload["totals"]["verses"] == 4
     assert [w["id"] for w in payload["works"]] == ["unlisted", "promised", "listed"]
+    assert payload["works"][-1]["coverage"] == "3/4 = 75.0%"
+
+
+def test_markdown_output_nests_the_layer_counts(corpus, capsys):
+    library_gaps.main(["--markdown"])
+
+    out = capsys.readouterr().out
+    assert "- catalogued works: 2 (metadata 1, reader 1)" in out
+    assert "  - sangamTamil" in out
+    assert "- | work | availability |" not in out
+    assert "| `listed` | reader | 4 | 3 | 3/4 = 75.0% |" in out
+
+
+def test_plain_output_prints_the_heading_and_the_table(corpus, capsys):
+    library_gaps.main([])
+
+    out = capsys.readouterr().out
+    assert out.startswith("library gaps\n============\n")
+    assert "| work | availability | declared | verses | coverage |" in out
