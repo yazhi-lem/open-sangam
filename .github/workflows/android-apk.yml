@@ -84,8 +84,10 @@ jobs:
           npm ci --prefix mobile
 
       # The gate must be green before a build may rely on it: a control whose
-      # test never runs is an assertion, not a control (#214).
-      - name: Test the Tamil review gate
+      # test never runs is an assertion, not a control (#214). This runs every
+      # suite in mobile/scripts, so it covers the Tamil review gate (#214) and
+      # the size budget (#215) together.
+      - name: Run the mobile script tests
         working-directory: mobile
         run: npm test
 
@@ -119,35 +121,46 @@ jobs:
         working-directory: mobile/android
         run: ./gradlew assembleDebug --no-daemon
 
-      # #215 M1: the APK's size must be visible on every build, or "the artifact
-      # got smaller" is a claim nobody can check. Writes the download size, the
-      # uncompressed payload and the largest entries to the job summary — the
-      # numbers the trim has to move.
-      - name: Report the debug APK size
+      # #215: measure, then enforce. Reporting the size only documents a
+      # regression after someone notices it; the budget in
+      # mobile/scripts/apkBudget.mjs is what stops one, and it fails this job
+      # before the artifact is uploaded, so an over-budget APK cannot be
+      # downloaded as if it were fine.
+      - name: Measure the debug APK
         working-directory: mobile/android/app/build/outputs/apk/debug
         run: |
-          python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          python3 - > "$RUNNER_TEMP/apk-size.json" <<'PY'
+          import json
           import pathlib
           import zipfile
 
           apk = pathlib.Path("app-debug.apk")
-          size = apk.stat().st_size
           with zipfile.ZipFile(apk) as archive:
-              entries = sorted(archive.infolist(), key=lambda i: i.file_size, reverse=True)
-              total = sum(entry.file_size for entry in entries)
-              largest = entries[:15]
-
-          print("### Avai APK size (#215)\n")
-          print(f"- `app-debug.apk`: {size} bytes ({size / 1_000_000:.1f} MB)")
-          print(
-              f"- uncompressed payload: {total} bytes ({total / 1_000_000:.1f} MB) "
-              f"in {len(entries)} files\n"
-          )
-          print("| largest entry | uncompressed bytes |")
-          print("|---|---:|")
-          for entry in largest:
-              print(f"| `{entry.filename}` | {entry.file_size} |")
+              entries = archive.infolist()
+              public = [entry for entry in entries if entry.filename.startswith("assets/public/")]
+              measured = {
+                  "downloadBytes": apk.stat().st_size,
+                  "payloadBytes": sum(entry.file_size for entry in entries),
+                  "webAssetsBytes": sum(entry.file_size for entry in public),
+                  "fileCount": len(entries),
+                  "largest": [
+                      {"name": entry.filename, "bytes": entry.file_size}
+                      for entry in sorted(entries, key=lambda entry: entry.file_size, reverse=True)[:15]
+                  ],
+              }
+          print(json.dumps(measured))
           PY
+
+      # `tee` rather than `>>`: a breach fails this step with exit 1, and a
+      # failed step whose log is empty sends the reader looking for a cause the
+      # report already named. `pipefail` keeps that exit code — without it the
+      # pipeline would exit with tee's 0 and an over-budget APK would pass.
+      # `pipefail` is a bash option and POSIX `sh` does not define it, so this
+      # step must keep the default `bash` shell.
+      - name: Enforce the APK size budget
+        run: |
+          set -o pipefail
+          node mobile/scripts/apkBudget.mjs "$RUNNER_TEMP/apk-size.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
