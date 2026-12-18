@@ -26,6 +26,7 @@ from .schemas import (
 )
 from .poem_names import resolve_work
 from .tani_tamil import is_inflection, load_lexicon, noun_class
+from . import scope
 from .tools.corpus import _VERSE_INDEX, get_verse
 
 logger = logging.getLogger(__name__)
@@ -1424,15 +1425,17 @@ class PulavarCitationValidator:
         """Detects whether the query or response signals an abstention topic."""
         combined = f"{query} {text}".lower()
 
-        # Out of scope topics (modern tech, modern foreign history, finance, sports)
-        out_of_scope_keywords = [
-            "bitcoin", "cryptocurrency", "stock market", "javascript", "python programming",
-            "விண்வெளி ஓடம்", "வேற்றுக்கிரக", "பங்குச் சந்தை", "மின்னணு நாணயம்",
-            "spacecraft", "aeroplane", "quantum physics",
-        ]
-        for kw in out_of_scope_keywords:
-            if kw.lower() in combined:
-                return "out_of_scope"
+        # Out of scope topics (modern tech, modern foreign history, finance, sports).
+        # The list is a cheap pre-filter, not the rule: it catches a modern topic
+        # even when the question also names a work. The rule is below.
+        if scope.carries_out_of_scope_keyword(combined):
+            return "out_of_scope"
+
+        # A question that names nothing from the corpus is not about the corpus
+        # (#248). Keyword matching alone left every other topic answered with an
+        # unrelated citation, so scope is decided by shape, like #195's authors.
+        if scope.question_is_outside(query):
+            return "out_of_scope"
 
         # Explicit Tamil abstention phrases from poet personas
         tamil_abstain_phrases = [

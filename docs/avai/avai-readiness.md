@@ -54,6 +54,33 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 **Readiness**: engineering demo/beta **yes**; production/sovereign/child-safe
 **no**.
 
+## Scope: what decides whether a question is answered
+
+A question outside the corpus is refused as `out_of_scope`; it is not answered
+with a verse that happens to cite successfully. Two mechanisms, in this order
+(`agents/avai/scope.py`, #248):
+
+1. **Keyword pre-filter.** A short list of named modern topics (`bitcoin`,
+   `பங்குச் சந்தை`, `விண்வெளி ஓடம்`, …). Cheap, and it refuses a modern topic even
+   when the same question also names a work.
+2. **Shape rule.** If the question names **no** corpus entity — no work, poet,
+   tiṇai, theme label or verse id, in Tamil or in the romanised id — it is out of
+   scope. The vocabulary is read from the data (`data/texts/*/datapackage.json`
+   titles, `data/knowledge/graph.json` poets, entities and works,
+   `data/knowledge/tinai_context.json`), not written by hand; `GENERAL_TERMS` in
+   that module is the only hand-maintained list, for questions phrased in
+   literary vocabulary without naming a work ("சங்க இலக்கியத்தில் அறம்").
+
+So a new out-of-scope topic is **not** fixed by appending a word: it is already
+covered if it names nothing from the corpus, which is the common case. Add a
+keyword only for a topic that would otherwise look in scope — a question about
+AI that happens to contain a corpus word.
+
+The deliberate trade-off: a bare thematic question that names nothing
+("கற்பனையில் அன்பு எப்படி?") is refused rather than guessed at, since the themes
+in the graph (`காதல்`, `அன்பு`, …) are what keep ordinary thematic phrasing in
+scope. A refusal the reader can rephrase beats an answer they cannot check.
+
 ## What must happen to call Avai complete
 
 1. **Data review (2–3 d + review).** Map each `mudhalporul`/`uripporul` value to a Tolkappiyam sutra, attach the exact line, and get a native Tamil reviewer sign-off. Update #155.
