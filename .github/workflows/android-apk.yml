@@ -84,8 +84,10 @@ jobs:
           npm ci --prefix mobile
 
       # The gate must be green before a build may rely on it: a control whose
-      # test never runs is an assertion, not a control (#214).
-      - name: Test the Tamil review gate
+      # test never runs is an assertion, not a control (#214). This runs every
+      # suite in mobile/scripts, so it covers the Tamil review gate (#214) and
+      # the size budget (#215) together.
+      - name: Run the mobile script tests
         working-directory: mobile
         run: npm test
 
@@ -149,8 +151,16 @@ jobs:
           print(json.dumps(measured))
           PY
 
+      # `tee` rather than `>>`: a breach fails this step with exit 1, and a
+      # failed step whose log is empty sends the reader looking for a cause the
+      # report already named. `pipefail` keeps that exit code — without it the
+      # pipeline would exit with tee's 0 and an over-budget APK would pass.
+      # `pipefail` is a bash option and POSIX `sh` does not define it, so this
+      # step must keep the default `bash` shell.
       - name: Enforce the APK size budget
-        run: node mobile/scripts/apkBudget.mjs "$RUNNER_TEMP/apk-size.json" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          set -o pipefail
+          node mobile/scripts/apkBudget.mjs "$RUNNER_TEMP/apk-size.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
