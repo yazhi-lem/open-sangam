@@ -21,8 +21,8 @@ Every row is pass or fail. A row you skipped is a fail you have not found yet.
     the only release candidate; run every step.
   - `…-offline` — the variable was unset (`.github/workflows/android-apk.yml`),
     so the app shows only its offline fallbacks (`README.md` § Get an APK).
-    Steps 6, 7, 9 and 13 would fail for the wrong reason: use steps 1–5, 8 and
-    10–15 only.
+    Steps 6, 7, 9 and 13 would fail for the wrong reason: use steps 1–5, 8,
+    10–12 and 14–15 only (eleven rows).
 - The `sha256` of that file — inside the artifact it is `app-debug.apk` or
   `app-release.apk`: `sha256sum <that .apk>` (Linux) or `Get-FileHash <that
   .apk>` (Windows PowerShell).

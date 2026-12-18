@@ -14,7 +14,8 @@ marketing; this one is the record a tester and a support rota rely on.
 ```bash
 # 1. what changed, from the tag — not from memory
 git log --oneline <previous-tag>..<tag> -- mobile frontend docs/avai | cat
-#    The repo has no tags yet, so the first note ranges from the first commit:
+#    There is no release tag yet (`git tag` and `git ls-remote --tags origin`),
+#    so the first note ranges from the first commit:
 #    git log --oneline $(git rev-list --max-parents=0 HEAD)..HEAD -- mobile frontend docs/avai | cat
 sha256sum app-release.apk          # or: Get-FileHash app-release.apk
 #    The APK, not the .aab: the release upload carries both, and only the APK is
