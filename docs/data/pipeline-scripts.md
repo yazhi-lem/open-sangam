@@ -718,6 +718,64 @@ lets a reviewer see both together. The step assumes the full tree: no CI job is
 a sparse checkout today, and if one is ever added without `data/` this step will
 fail rather than skip, because a guard that skips itself is not a guard.
 
+### `normalizer/library_gaps.py` — published gap counts
+
+The read-only counterpart to `validate_corpus.py`: where that one asks whether
+the records are **valid**, this one asks how much of the library is actually
+**there** — text, translation, commentary and scholar sign-off, per work.
+
+```bash
+cd backend/python
+python -m normalizer.library_gaps              # summary + per-work table
+python -m normalizer.library_gaps --markdown   # paste into an issue or PR
+python -m normalizer.library_gaps --json       # totals + per-work counts
+```
+
+Three sources are compared, and each says something the others cannot:
+
+| Source | Says |
+|---|---|
+| `data/library/catalog.json` | what was promised, and each work's `availability` (`reader` / `metadata` / `planned`) |
+| `data/texts/<work>/normalized/*.json` | what exists, verse by verse |
+| `data/pipeline/manifest.json` | the generated index — checked only for agreement with what is on disk |
+
+Per verse it counts `sangamTamil` (can it be read at all), `english`, `urai` /
+`yazhi_urai`, and `verified` (`true` only after a scholar sign-off, per
+[`data-governance.md`](./data-governance.md)). The per-work table adds a
+**coverage** column (`125/10553 = 1.2%`): `availability: reader` only means
+normalized verse JSON exists, so a stub and a complete work share that label.
+Coverage above the declared count is printed as `31/30 (over declared)` rather
+than as 103%, because the number would read as a bug in this tool instead of a
+fact about the catalog; `--json` reports `{verses, declared, pct}` with `pct`
+`null` in that case.
+
+Seven things are reported but never corrected, because each belongs to a
+different owner. The two translation cases get a line each, and a malformed
+verse file is its own block below, which is why the summary can print more
+headings than these bullets:
+
+- works **readable** on disk but absent from the catalog — normal for the
+  Ettuthokai / Pattuppattu corpus, which `catalog.json` scopes itself out of;
+  named anyway so the scope stays visible
+- directories in `data/texts/` that are **not normalised yet** — `scrape_poem`
+  writes `raw/` long before `normalize_all` writes `normalized/`, so these are
+  counted from verses, never from directories, and listed separately
+- catalogued works with **no verses on disk**
+- a declared `translations` language with **no verse in that layer**, and a
+  declared language nothing in the schema can measure
+- a `count` in the catalog that differs from the number of verses ingested
+  (which total is canonical is #197's decision)
+- a verse count or `signedOff` count that disagrees with `manifest.json`, i.e. a
+  stale manifest — the guard itself is `tests/test_manifest.py`
+
+A malformed or schema-drifted verse file (a layer that is not a string, for
+instance) is listed under `bad_files` instead of aborting the run, so one hand-
+edited record cannot take the count down with it.
+
+No network, no writes, and it exits 0 whenever the audit ran: the point is to
+publish the number, not to gate on it. It is the one command behind the
+known-gap count in open-sangam #200.
+
 ### Still unprotected — read before trusting a full re-run
 
 The verse-text refusal in §2 covers `scrape_poem`, `scrape_pathinen`,
