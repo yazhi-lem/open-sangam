@@ -25,7 +25,12 @@ CITATION_RULE = (
     "சான்றாதார நெறிமுறை (PULAVAR CITATION CONTRACT):\n"
     "1. உங்கள் மறுமொழியில் இடம்பெறும் ஒவ்வொரு உண்மைச் செய்திக்கும் (factual claim) உரிய பாடல் அடையாள எண்ணைக் (எ.கா: [^1]: kurunthokai_100 அல்லது [kurunthokai_100]) கட்டாயமாக மேற்கோள் காட்ட வேண்டும்.\n"
     "2. பாடல் பெயர், எண், பாடிய புலவர் பெயர் மற்றும் பாடல் வரிகள் அனைத்தும் தரவுத்தளத்தில் உள்ள மூலச் செய்திகளுடன் துல்லியமாகப் பொருந்த வேண்டும்.\n"
-    "3. இல்லாத பாடல்களையோ அல்லது புனையப்பட்ட அடையாளங்களையோ ஒருபோதும் மேற்கோள் காட்டக் கூடாது."
+    "3. இல்லாத பாடல்களையோ அல்லது புனையப்பட்ட அடையாளங்களையோ ஒருபோதும் மேற்கோள் காட்டக் கூடாது.\n"
+    # Rule 4 is DRAFT Tamil (AI-written): pending native-reviewer sign-off, the
+    # same status as PURE_TAMIL_RULE rules 5-8. It exists because the sanitiser
+    # drops prose after a footnote id; without the sentence the model keeps
+    # writing it and never learns the contract.
+    "4. அடிக்குறிப்பு வரையறையில் ([^1]: kurunthokai_100) பாடல் அடையாள எண் மட்டுமே இருக்க வேண்டும்; அதன் பின்னால் விளக்க உரை எழுதக் கூடாது. விளக்கம் தேவைப்பட்டால் அதை விடையின் மையப் பகுதியில் மேற்கோளுடன் எழுத வேண்டும்."
 )
 
 ABSTENTION_RULE = (

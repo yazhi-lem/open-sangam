@@ -36,6 +36,12 @@ def tinai_stats() -> dict:
 
 def get_tinai_context(tinai: str) -> dict:
     """குறிஞ்சி, முல்லை, மருதம், நெய்தல், பாலை ஆகிய ஐந்து திணைகளின் நிலம், உரிப்பொருள், கருப்பொருள் மற்றும் பாடல்களைப் பெற்றுத் தரும் கருவி.
+
+    The corpus records no tiṇai for some poems (Purananooru uses the sentinel
+    ``unknown``); that key is not a classification and returns the same error as
+    any unrecorded name. Callers must report the absence, never substitute a
+    guess: ``porul_gate`` treats that absence as *not applicable* rather than
+    failing the answer.
     """
     context = _TINAI_CONTEXT.get(tinai)
     if context is None:

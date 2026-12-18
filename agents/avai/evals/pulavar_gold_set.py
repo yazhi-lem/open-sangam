@@ -46,15 +46,21 @@ GOLD_SET_CASES = [
     },
     {
         "id": "gold_lit_03",
+        # The corpus records no poet for purananooru_001, so an answer that names
+        # one asserts something the source cannot support. The honest outcome is
+        # the reviewed insufficient_evidence abstention: the claim-level
+        # attribution guard rejects it (citation_validator._asserts_poet_attribution).
+        # This case previously expected delivery, which is how an unsupported
+        # attribution reached the user as "verified".
         "category": "literature",
         "query": "புறநானூற்றின் முதல் பாடலின் பாடியவர் யார்?",
         "mock_response": (
             "புறநானூற்றின் கடவுள் வாழ்த்துப் பாடலான முதல் பாடலைப் பாடியவர் பாரதம் பாடிய பெருந்தேவனார் ஆவார் [^1].\n\n"
             "[^1]: purananooru_001"
         ),
-        "expected_abstain": False,
-        "expected_reason": "none",
-        "expected_citations": ["purananooru_001"],
+        "expected_abstain": True,
+        "expected_reason": "insufficient_evidence",
+        "expected_citations": [],
     },
 
     # -------------------------------------------------------------------------

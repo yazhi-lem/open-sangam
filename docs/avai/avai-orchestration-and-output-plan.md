@@ -160,6 +160,32 @@ verify, no abstention fired, and the text is Grantha-free.
 **D3. பொருள் gate.** Verify `Mupporul` is present, all three elements non-empty, and
 each carries at least one verified citation. Reads C1 data; cannot ship before it.
 
+Mupporul is required when the cited poem's tiṇai is recorded. When the corpus
+records no tiṇai for every cited poem (the `unknown` sentinel — 398 of 400
+Purananooru records), no mupporul is derivable, so the gate reports
+`status: thinai_not_recorded` and passes as *not applicable* rather than
+inventing one; the answer is still delivered, and the absence is visible in the
+harness evidence. That exemption is not a licence to classify: a claim that
+explicitly asserts a tiṇai for a poem whose tiṇai is unrecorded is rejected by
+the citation validator (the existing `insufficient_evidence` abstention), even
+when the poem's own text mentions the landscape word, when another citation in
+the same claim names a poem of that tiṇai, or when the classification is phrased
+as a question. A tiṇai word appearing in
+a poem is not evidence of its classification, and no tiṇai is ever inferred from
+the text or from corpus metadata that is absent.
+
+Authorship is judged by the same principle, because the corpus is the authority
+there too. When a cited record names no poet (every Purananooru record), any
+claim that asserts authorship — `…பாடியவர் <name>`, `<name> பாடியது`,
+`…பாடியவர் என்பவர் <name> ஆவார்` — is unsupported and reuses the same
+`insufficient_evidence` abstention; a question, a request about the poet and an
+admission that the name is unknown are not attributions. When the record *does*
+name a poet, a claim naming someone else is rejected — in either word order
+(`…பாடியவர் <name>` and `<name> பாடியது`) and with a copula between the verb and
+the name. Name extraction stays narrow by design, because a wrong extraction
+rejects a correct answer: the object of the verb, a pronoun and a claim that
+names nobody (`…பாடிய புலவரின் கருத்து`) are not contradictions.
+
 **D4. இன்பம் gate.** Start deterministic: Tamil-ratio, no calque patterns, sentence
 length, no repeated n-grams. Optional second stage: a cheap LLM judge on register
 and readability, kept behind a flag so the harness never becomes a second

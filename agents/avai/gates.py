@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 from typing import Mapping, Optional
 
-from .citation_validator import verify_tamil_purity
+from .citation_validator import UNRECORDED_TINAI_SENTINEL, verify_tamil_purity
 from .tani_tamil import load_lexicon
 from .harness import GateResult, MuppalGate
 from .reasons_ta import aram_reasons, inbam_reasons, porul_reasons
@@ -27,6 +27,12 @@ from .schemas import PulavarAnswer
 
 # The validator only reaches these statuses when the answer is safe to show.
 _ACCEPTED_EVIDENCE_STATUSES = frozenset({"verified", "partially_verified"})
+
+# The corpus' own sentinel for "no tiṇai recorded" (Purananooru: 398/400 records).
+# Imported from the validator so the two definitions cannot drift; that module's
+# set is wider by the blank value on purpose (a missing field is missing
+# metadata, never this sentinel), which is why only the literal is exempted here.
+_UNRECORDED_TINAI = frozenset({UNRECORDED_TINAI_SENTINEL})
 
 # --------------------------------------------------------------------------- #
 # இன்பம் (inbam) tunables — lenient by design; this gate flags, it does not
@@ -165,6 +171,24 @@ def aram_gate(
     )
 
 
+def _cited_tinais(answer: PulavarAnswer) -> set[str]:
+    """Tiṇai values carried by the answer's valid citations, normalised.
+
+    Read from the verified source metadata, never from the answer text: the
+    corpus is the authority on which tiṇai (if any) a poem belongs to. A
+    non-string value is never coerced: it normalises to the blank string, which
+    cannot match the ``unknown`` sentinel, so a malformed record can never earn
+    the not-applicable exemption.
+    """
+    tinais: set[str] = set()
+    for citation in answer.citations:
+        if not citation.is_valid or citation.source is None:
+            continue
+        value = getattr(citation.source, "tinai", None)
+        tinais.add(value.strip().lower() if isinstance(value, str) else "")
+    return tinais
+
+
 def porul_gate(answer: PulavarAnswer) -> GateResult:
     """பொருள் gate — does the answer carry the three-fold subject matter?
 
@@ -172,6 +196,21 @@ def porul_gate(answer: PulavarAnswer) -> GateResult:
     gate checks that all three elements are present and each carries a source.
     An abstention is already the safe outcome; a greeting or other non-factual
     reply with no citations has nothing to substantiate and passes.
+
+    When a cited poem's tiṇai is the corpus' ``unknown`` sentinel, mupporul
+    cannot be derived and is **not applicable** rather than missing: the gate
+    passes with ``status: thinai_not_recorded`` instead of failing a correct,
+    cited answer. That is a data gap, not an answer defect, and it is never a
+    licence to assert a tiṇai — அறம் still rejects a claim the cited text does
+    not support, and this gate cannot invent the missing classification.
+
+    The condition is "**some** cited poem records no tiṇai", not "every cited
+    poem does". ``attach_mupporul`` leaves the subject unresolved for one
+    unrecorded citation exactly as it does for one unrecorded-only set, so an
+    all-or-nothing test failed a correct two-poem answer (one unknown, one
+    recorded) that asserted no classification — the same "the door replaced a
+    correct answer" defect this change exists to remove. A set of two
+    *recorded* tiṇais still fails: that ambiguity is the model's to resolve.
     """
     checks: list[tuple[str, bool]] = []
     evidence: dict[str, object] = {}
@@ -195,6 +234,27 @@ def porul_gate(answer: PulavarAnswer) -> GateResult:
         )
 
     mupporul = answer.mupporul
+    cited_tinais = _cited_tinais(answer)
+    unrecorded_tinais = cited_tinais & _UNRECORDED_TINAI
+    thinai_not_recorded = bool(cited_tinais) and bool(unrecorded_tinais)
+
+    if mupporul is None and thinai_not_recorded:
+        evidence["status"] = "thinai_not_recorded"
+        evidence["tinai"] = None
+        evidence["tinais"] = sorted(cited_tinais)
+        evidence["unrecorded_tinais"] = sorted(unrecorded_tinais)
+        evidence["checks"] = {
+            "thinai_not_recorded": True,
+            "citations_present": bool(answer.citations),
+        }
+        return GateResult(
+            gate=MuppalGate.PORUL,
+            passed=True,
+            score=1.0,
+            reasons=(),
+            evidence=evidence,
+        )
+
     checks.append(("mupporul_present", mupporul is not None))
     if mupporul is None:
         evidence["status"] = "missing_mupporul"
