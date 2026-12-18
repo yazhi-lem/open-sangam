@@ -1,6 +1,6 @@
 # அவை — native review index
 
-**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184) · **Verified: 2026-12-11 against `2c8c9ade`**
+**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184) · **Verified: 2026-12-18 against `2b3f6a90`**
 **Scope:** the one entry point for every Tamil surface in அவை that is waiting for a native-speaker sign-off.
 
 Most of it is not signed yet; a row that is signed says so. One named reviewer
@@ -41,3 +41,25 @@ second worksheet to find. Code cannot sign any of them.
 3. **#214 app copy** — fill `Reviewer:`/`Signed:` in `TAMIL_REVIEW.md`, then
    flip the site flag **and** the APK gate in that same PR, so there is one
    revert point.
+
+## How to count what is left
+
+The rows above say which file to open; this command says how much is still in
+front of the reviewer, per surface:
+
+```bash
+cd backend/python
+python -m knowledge.review_gaps             # summary + per-surface table
+python -m knowledge.review_gaps --markdown  # paste into an issue or PR
+```
+
+At `2b3f6a90` (2026-12-18) it reports **394 rows to sign** — 272 app copy, 63
+loans, 6 allowed, 53 முப்பொருள் source rows — plus the 23 gate reason
+templates, which have no per-row field and are therefore a reading load rather
+than a backlog. The canonical totals are the only surface already signed: 4/4,
+PREETHI2107, 2026-12-15. The #187 ruling is not counted because it is a written
+decision, not a field.
+
+A sign-off means a named person and a real `YYYY-MM-DD` date; the command treats
+`TBD`, an impossible date and a bare `source_reviewed: true` as **unsigned**, so
+the number does not shrink until someone has actually read the row.
