@@ -207,6 +207,14 @@ def test_the_secondary_source_is_not_presented_as_primary():
                     assert source.get("source_type") == "secondary_blog", (
                         f"{tinai}.{name}: the blog source must stay secondary"
                     )
-                    assert source.get("source_reviewed") is False, (
-                        f"{tinai}.{name}: the blog source cannot be marked reviewed"
-                    )
+                    # A reviewer may check the blog's transcription against a
+                    # Tolkappiyam edition and sign it; that verifies the *quote*,
+                    # it does not promote the source, so `source_type` stays the
+                    # signal above. This used to assert `source_reviewed is
+                    # False`, which failed on the day the rows were signed — the
+                    # packet's own sign-off procedure could never pass (#214).
+                    if source.get("source_reviewed"):
+                        assert source.get("verification_note"), (
+                            f"{tinai}.{name}: a reviewed secondary source must say "
+                            "what it was checked against"
+                        )

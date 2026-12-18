@@ -23,7 +23,10 @@ def test_lexicon_loads_with_loans_and_allowed_terms():
     lexicon = load_lexicon()
     assert len(lexicon.loans) >= 50
     assert lexicon.allowed
-    assert lexicon.native_review == "pending"
+    # The file-level state is one of the two the schema defines; which one it is
+    # today is not this test's business. It used to assert "pending", so signing
+    # the list failed the suite that exists to make signing safe (#214).
+    assert lexicon.native_review in {"pending", "signed"}
 
 
 def test_every_loan_has_a_pure_native_replacement():
@@ -48,10 +51,54 @@ def test_excluded_terms_are_not_listed_as_loans(raw):
         assert item["term"] not in stems
 
 
-def test_every_entry_starts_unreviewed_until_native_sign_off(raw):
-    # Flip an entry to true only with a reviewer's sign-off (#156).
-    assert raw["review"]["native_review"] == "pending"
-    assert load_lexicon().unreviewed_count == len(raw["loans"]) + len(raw["allowed"])
+def _lexicon_file(tmp_path, *, reviewed, native_review, reviewer=None, signed_off=None):
+    """A two-entry lexicon whose header and entries may disagree on purpose."""
+    payload = {
+        "version": 1,
+        "status": "draft",
+        "review": {
+            "native_review": native_review,
+            "reviewer": reviewer,
+            "signed_off": signed_off,
+        },
+        "loans": [{"term": "தர்மம்", "replacement": "அறம்", "reviewed": reviewed}],
+        "allowed": [{"term": "வருணன்", "reason_ta": "காரணம்", "reviewed": reviewed}],
+        "excluded": [],
+    }
+    path = tmp_path / "lexicon.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def test_a_fully_signed_lexicon_loads(tmp_path):
+    path = _lexicon_file(
+        tmp_path, reviewed=True, native_review="signed", reviewer="Preethi", signed_off="2026-12-20"
+    )
+    lexicon = load_lexicon(path)
+    assert lexicon.native_review == "signed"
+    assert lexicon.unreviewed_count == 0
+
+
+@pytest.mark.parametrize(
+    "kwargs,reason",
+    [
+        ({"reviewed": True, "native_review": "pending"}, "native_review"),
+        ({"reviewed": False, "native_review": "signed"}, "no reviewed entry"),
+        ({"reviewed": True, "native_review": "signed"}, "name its reviewer"),
+        ({"reviewed": True, "native_review": "signed", "reviewer": "Preethi"}, "name its reviewer"),
+    ],
+    ids=["header-lags", "header-leads", "no-reviewer", "no-date"],
+)
+def test_a_half_signed_lexicon_is_refused(tmp_path, kwargs, reason):
+    """The sign-off is one commit: entries, header, reviewer and date together.
+
+    These cases used to be invisible — the suite asserted everything was
+    unreviewed instead, so it failed the day the reviewer signed (#214).
+    """
+    path = _lexicon_file(tmp_path, **kwargs)
+    with pytest.raises(ValueError) as caught:
+        load_lexicon(path)
+    assert reason in str(caught.value)
 
 
 @pytest.mark.parametrize(

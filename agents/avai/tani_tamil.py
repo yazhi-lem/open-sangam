@@ -156,11 +156,31 @@ def _parse(raw: dict) -> Lexicon:
         if not entry.term or not entry.replacement:
             raise ValueError(f"loan entry needs a term and a replacement: {entry!r}")
     review = raw.get("review", {}) or {}
+    native_review = review.get("native_review", "pending")
+    # The header and the entries cannot disagree. A file half-signed at the
+    # entry level with the header still saying "pending" is how a signed list
+    # keeps being reported as unsigned by everything that reads the header, and
+    # a header claiming "signed" over unreviewed entries is a claim with nothing
+    # behind it. Both are refused here rather than left to a test to notice.
+    reviewed = sum(1 for entry in (*loans, *allowed) if entry.reviewed)
+    if reviewed == 0:
+        if native_review != "pending":
+            raise ValueError(
+                f"review.native_review is {native_review!r} with no reviewed entry"
+            )
+    else:
+        if native_review != "signed":
+            raise ValueError(
+                f"{reviewed} entries are reviewed but review.native_review is {native_review!r}; "
+                "flip it in the same commit"
+            )
+        if not review.get("reviewer") or not review.get("signed_off"):
+            raise ValueError("a signed lexicon must name its reviewer and the date it was signed")
     excluded = tuple(item["term"] for item in raw.get("excluded", ()))
     return Lexicon(
         loans=loans,
         allowed=allowed,
-        native_review=review.get("native_review", "pending"),
+        native_review=native_review,
         excluded_terms=excluded,
     )
 
