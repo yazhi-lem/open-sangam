@@ -144,10 +144,78 @@ def test_bibtex_escapes_braces_in_topic():
 
 
 def test_describe_reports_durability(monkeypatch):
-    assert records.describe()["durable"] is True  # conftest sets an explicit URL
+    described = records.describe()
+    assert described["durable"] is True  # conftest sets an explicit URL
+    assert described["durable_via"] == "AVAI_RECORDS_DATABASE_URL"
+    assert described["reachable"] is True
     monkeypatch.delenv("AVAI_RECORDS_DATABASE_URL")
     monkeypatch.delenv("AVAI_DATABASE_URL", raising=False)
     monkeypatch.delenv("DATABASE_URL", raising=False)
     assert records.describe()["durable"] is False
+    assert records.describe()["durable_via"] is None
     monkeypatch.setenv("AVAI_RECORDS", "off")
     assert records.describe() == {"enabled": False, "durable": False}
+
+
+def test_describe_names_the_variable_that_made_records_durable(monkeypatch, tmp_path):
+    """All three resolution steps, each with the name of the variable that won.
+
+    Step 2 is the ADK session database, so a deploy that sets it for sessions
+    gets durable records too. A check that only asked "is it durable" would
+    blame the records secret for a revision the records secret never touched.
+    """
+    monkeypatch.delenv("AVAI_RECORDS_DATABASE_URL")
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("AVAI_DATABASE_URL", f"sqlite:///{tmp_path}/sessions.sqlite3")
+    records.reset_engine()
+    via_session_db = records.describe()
+    assert via_session_db["durable"] is True
+    assert via_session_db["durable_via"] == "AVAI_DATABASE_URL"
+
+    monkeypatch.delenv("AVAI_DATABASE_URL")
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path}/shared.sqlite3")
+    records.reset_engine()
+    assert records.describe()["durable_via"] == "DATABASE_URL"
+
+    # Step 1 wins over both, which is what the deploy relies on.
+    monkeypatch.setenv("AVAI_RECORDS_DATABASE_URL", f"sqlite:///{tmp_path}/records.sqlite3")
+    records.reset_engine()
+    assert records.describe()["durable_via"] == "AVAI_RECORDS_DATABASE_URL"
+
+
+def test_describe_separates_configured_from_reachable(monkeypatch):
+    """A URL that no database answers on is durable and not reachable.
+
+    That is the Cloud Run case with no socket or VPC route: every write is
+    dropped by ``record_turn``'s never-raise guard, so the capability has to
+    say so instead of implying the store works.
+    """
+
+    def unreachable():
+        raise RuntimeError("connection refused")
+
+    monkeypatch.setattr(records, "_engine", unreachable)
+
+    described = records.describe()
+
+    assert described["durable"] is True
+    assert described["durable_via"] == "AVAI_RECORDS_DATABASE_URL"
+    assert described["reachable"] is False
+    assert records.probe() is False
+
+
+def test_describe_never_echoes_the_password(monkeypatch):
+    def unreachable():
+        raise RuntimeError("connection refused")
+
+    monkeypatch.setenv(
+        "AVAI_RECORDS_DATABASE_URL", "postgresql://avai:s3cret@db.invalid:5432/avai"
+    )
+    monkeypatch.setattr(records, "_engine", unreachable)
+    records.reset_engine()
+
+    described = records.describe()
+
+    assert described["driver"] == "postgresql"
+    assert described["reachable"] is False
+    assert "s3cret" not in str(described)

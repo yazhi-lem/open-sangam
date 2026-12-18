@@ -43,6 +43,10 @@ def _isolated_runtime_store(tmp_path, monkeypatch):
     monkeypatch.setenv(
         "AVAI_RECORDS_DATABASE_URL", f"sqlite:///{tmp_path / 'avai_records.sqlite3'}"
     )
+    # The fallback path too: ``describe()`` probes the store, so a test that
+    # clears the URL variables would otherwise create the live SQLite file the
+    # deployed service reads (same reason as the constants above).
+    monkeypatch.setattr(records, "DEFAULT_DB_FILE", tmp_path / "avai_records_default.sqlite3")
     monkeypatch.delenv("AVAI_RECORDS", raising=False)
     records.reset_engine()
     yield

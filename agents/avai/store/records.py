@@ -17,8 +17,11 @@ Storage is SQLAlchemy Core, so the same code runs on the local SQLite file
 3. ``sqlite:///data/generated/avai_records.sqlite3``
 
 Cloud Run disk is ephemeral, so a production deploy must set one of the first
-two for records to survive a restart; ``describe()`` reports which is in use.
-``AVAI_RECORDS=off`` disables recording entirely.
+two for records to survive a restart. ``describe()`` reports which one won
+(``durable_via``) and whether the database behind it actually answers
+(``reachable``): a configured URL is necessary for deploy-durable records, not
+sufficient, because a revision with no route to the database drops every write
+without failing a turn. ``AVAI_RECORDS=off`` disables recording entirely.
 
 The summary is derived, not generated: counts, poets, works and tiṇai come from
 the validated citations, so a record never states something the harness did
@@ -50,6 +53,7 @@ from sqlalchemy import (
     func,
     insert,
     select,
+    text,
     update,
 )
 from sqlalchemy.engine import Engine
@@ -61,9 +65,16 @@ logger = logging.getLogger(__name__)
 DEFAULT_DB_FILE = (
     Path(__file__).resolve().parents[3] / "data" / "generated" / "avai_records.sqlite3"
 )
+RECORDS_URL_ENV = "AVAI_RECORDS_DATABASE_URL"
 CITE_BASE_URL_ENV = "AVAI_RECORDS_CITE_BASE_URL"
 DEFAULT_CITE_BASE_URL = "https://sangam.yazhi.dev/avai/records"
 PUBLISHER = "Open Sangam · Yazhi"
+
+# Cloud Run gives a revision no route to a Cloud SQL instance unless the deploy
+# asked for one, and a TCP connect to an unreachable host otherwise blocks for
+# the OS timeout (~2 min). ``describe()`` answers ``/avai/capabilities``, so the
+# probe below has to be bounded rather than merely attempted.
+CONNECT_TIMEOUT_SECONDS = 5
 
 MAX_NOTE_CHARS = 4000
 
@@ -139,7 +150,7 @@ def enabled() -> bool:
 
 
 def database_url() -> str:
-    explicit = os.getenv("AVAI_RECORDS_DATABASE_URL")
+    explicit = os.getenv(RECORDS_URL_ENV)
     if explicit:
         return explicit
     shared = persistence.database_url()
@@ -148,15 +159,41 @@ def database_url() -> str:
     return f"sqlite:///{DEFAULT_DB_FILE}"
 
 
+def durable_via() -> str | None:
+    """The environment variable whose URL the store is using, or ``None``.
+
+    ``None`` means the local SQLite file, i.e. not durable across a deploy.
+    The *name* matters: resolution step 2 is the ADK session database, so a
+    deploy that sets ``AVAI_DATABASE_URL`` for sessions gets deploy-durable
+    records as a side effect. A capability check that only asked "is it
+    durable" would then blame the wrong variable.
+    """
+    if os.getenv(RECORDS_URL_ENV):
+        return RECORDS_URL_ENV
+    for name in persistence.DEFAULT_DB_ENV_VARS:
+        if os.getenv(name):
+            return name
+    return None
+
+
 def _engine() -> Engine:
     """Lazily create (and re-create on URL change, for tests) the engine."""
     global _ENGINE, _ENGINE_URL
     url = database_url()
+    # libpq's connect_timeout: a Postgres host that is unroutable fails in
+    # seconds instead of holding the request for the OS TCP timeout.
+    connect_args = (
+        {"connect_timeout": CONNECT_TIMEOUT_SECONDS}
+        if url.startswith(("postgresql://", "postgres://"))
+        else {}
+    )
     with _ENGINE_LOCK:
         if _ENGINE is None or _ENGINE_URL != url:
             if url.startswith("sqlite:///"):
                 Path(url.removeprefix("sqlite:///")).parent.mkdir(parents=True, exist_ok=True)
-            engine = create_engine(url, future=True, pool_pre_ping=True)
+            engine = create_engine(
+                url, future=True, pool_pre_ping=True, connect_args=connect_args
+            )
             metadata.create_all(engine)
             if _ENGINE is not None:
                 _ENGINE.dispose()
@@ -173,6 +210,27 @@ def reset_engine() -> None:
         _ENGINE, _ENGINE_URL = None, None
 
 
+def probe() -> bool:
+    """True when the store answers ``SELECT 1`` right now. Never raises.
+
+    ``durable`` says a URL is configured; this says the database behind it is
+    reachable. They are different failures: a revision with no Cloud SQL socket
+    or VPC route has a perfectly valid ``durable`` URL that it cannot connect
+    to, and ``record_turn`` would drop every record one log line at a time.
+    """
+    if not enabled():
+        return False
+    try:
+        with _engine().connect() as conn:
+            conn.execute(text("SELECT 1"))
+        return True
+    except Exception as exc:  # noqa: BLE001 - a probe must not fail the response
+        # Class name only: driver messages can carry the DSN, and the DSN has
+        # the password in it.
+        logger.warning("Research record store unreachable (%s)", type(exc).__name__)
+        return False
+
+
 def describe() -> dict[str, Any]:
     """Health/capability description without credentials."""
     if not enabled():
@@ -180,12 +238,15 @@ def describe() -> dict[str, Any]:
     url = database_url()
     driver = url.split("://", 1)[0] if "://" in url else "unknown"
     local_default = url == f"sqlite:///{DEFAULT_DB_FILE}"
+    via = durable_via()
     return {
         "enabled": True,
         "driver": driver,
-        # The local SQLite file survives a process restart but not a new
-        # container; only an explicit URL is durable across deploys.
+        # A configured URL survives a new container; the local SQLite file
+        # survives a process restart only.
         "durable": not local_default,
+        "durable_via": via,
+        "reachable": probe(),
         "detail": (
             "local SQLite file; set AVAI_RECORDS_DATABASE_URL for deploy-durable records"
             if local_default
@@ -593,9 +654,11 @@ __all__ = [
     "cite_as",
     "database_url",
     "describe",
+    "durable_via",
     "enabled",
     "get_record",
     "list_records",
+    "probe",
     "record_id_for",
     "record_turn",
     "reset_engine",
