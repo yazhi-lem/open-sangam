@@ -76,6 +76,18 @@ covered if it names nothing from the corpus, which is the common case. Add a
 keyword only for a topic that would otherwise look in scope — a question about
 AI that happens to contain a corpus word.
 
+Three limits worth knowing before trusting the rule:
+
+- **Names are matched through case suffixes** (`குறுந்தொகை` → `குறுந்தொகையில்`),
+  so a work or poet name carries the question into scope wherever it appears.
+- **The hand list is matched with a right boundary**, so `தமிழ்` no longer makes
+  `தமிழ்நாட்டில்` or `தமிழ் சினிமா` look in scope, and `பொருள்` no longer
+  matches `பொருளாதாரம்`. Bare `தமிழ்` and `மொழி` are not in the list at all for
+  that reason.
+- **A question under eight characters is never judged**: it is a fragment
+  (`முல்லை?`), and the claim path abstains on it when there is nothing to cite.
+  The floor exists so `UPI என்ன?` is judged, not skipped.
+
 The deliberate trade-off: a bare thematic question that names nothing
 ("கற்பனையில் அன்பு எப்படி?") is refused rather than guessed at, since the themes
 in the graph (`காதல்`, `அன்பு`, …) are what keep ordinary thematic phrasing in

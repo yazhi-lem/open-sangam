@@ -50,6 +50,29 @@ def test_a_question_outside_the_corpus_abstains_at_the_door(query, label):
 
 
 # Phrasing that must stay in scope, including the shapes a case suffix produces.
+# The review of #250 found two systematic escapes: a hand term matching as a
+# prefix of a longer word, and the character floor skipping short questions.
+_PREFIX_ESCAPES = (
+    ("தமிழ்நாட்டில் தேர்தல் எப்போது?", "state-election"),
+    ("தமிழ் சினிமாவில் சிறந்த படம் எது?", "cinema"),
+    ("பொருளாதாரம் பற்றி சொல்", "economics"),
+    ("மொழிபெயர்ப்பு கருவி பற்றி சொல்", "translation-tool"),
+)
+
+_SHORT_OUTSIDE = (
+    ("UPI என்ன?", "upi"),
+    ("டிவி என்ன?", "tv"),
+    ("API என்ன?", "api"),
+)
+
+# Collections the corpus's own works belong to: the names arrive from no data
+# file, and refusing a question about them served a message that was untrue.
+_COLLECTIONS = (
+    ("எட்டுத்தொகை என்றால் என்ன?", "eight-anthologies"),
+    ("எட்டுத்தொகையில் உள்ள நூல்கள் யாவை?", "eight-anthologies-suffix"),
+    ("பத்துப்பாட்டு பற்றிச் சொல்", "ten-idylls"),
+)
+
 _INSIDE_QUESTIONS = (
     ("குறுந்தொகை 100 பற்றிச் சொல்?", "work-tamil"),
     ("புறநானூற்றின் முதல் பாடலின் பாடியவர் யார்?", "work-with-suffix"),
@@ -59,6 +82,43 @@ _INSIDE_QUESTIONS = (
     ("காதல் பற்றிச் சொல்", "theme-entity"),
     ("What tiṇai is kurunthokai_100?", "romanised-id"),
 )
+
+
+@pytest.mark.parametrize("query,label", _PREFIX_ESCAPES, ids=[q[1] for q in _PREFIX_ESCAPES])
+def test_a_general_term_does_not_make_a_longer_word_in_scope(query, label):
+    """தமிழ் matched தமிழ்நாட்டில், பொருள் matched பொருளாதாரம், மொழி matched மொழிபெயர்ப்பு.
+
+    The hand list is matched with a right boundary now, so a container word can
+    no longer carry a current-affairs question into scope.
+    """
+    public = _door(_CITED, query)
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == "out_of_scope"
+    assert public.citations == []
+
+
+@pytest.mark.parametrize("query,label", _SHORT_OUTSIDE, ids=[q[1] for q in _SHORT_OUTSIDE])
+def test_a_short_out_of_scope_question_is_judged_rather_than_skipped(query, label):
+    """The character floor once skipped every question under twelve characters.
+
+    The floor still protects a fragment, but the fragments that must stay in
+    scope stay in scope by naming something (முல்லை?, கபிலர்?), not by length.
+    """
+    public = _door(_CITED, query)
+
+    assert public.abstention_reason == "out_of_scope"
+
+
+@pytest.mark.parametrize("query,label", _COLLECTIONS, ids=[q[1] for q in _COLLECTIONS])
+def test_a_collection_name_is_in_scope_even_though_no_data_file_holds_it(query, label):
+    """எட்டுத்தொகை and பத்துப்பாட்டு name the collections the works belong to.
+
+    Refusing them served a message calling the question "outside Sangam
+    literature", which is simply false.
+    """
+    assert scope.question_is_outside(query) is False
+    assert _door(_CITED, query).abstention_reason != "out_of_scope"
 
 
 @pytest.mark.parametrize("query,label", _INSIDE_QUESTIONS, ids=[q[1] for q in _INSIDE_QUESTIONS])
@@ -96,6 +156,7 @@ def test_the_vocabulary_is_read_from_the_data_not_from_this_module():
     assert "கபிலர்" in terms  # a graph poet label
     assert "முல்லை" in terms  # a tinai name with Tamil in tinai_context.json
     assert "காதல்" in terms  # a graph entity label
+    assert "beetle" in terms and "bee" in terms  # `வண்டு · beetle / bee`
     assert len(terms) > len(scope.GENERAL_TERMS)  # the data contributed more than the hand list
 
 
@@ -107,6 +168,13 @@ def test_a_term_does_not_match_inside_an_unrelated_word():
     """
     assert scope._names("நினைக்கிறீர்கள்", "கள்") is False
     assert scope._names("நினைக்கிறீர்கள்", "நிலா") is False
+    # …and the hand list needs a right boundary, which a data name does not:
+    # "தமிழ்நாட்டில்" is a different word from "தமிழ்", while "தமிழ் பற்றி" is
+    # the term itself followed by a suffix or a space.
+    assert scope._names_general("தமிழ்நாட்டில் தேர்தல்", "தமிழ்") is False
+    assert scope._names_general("பொருளாதாரம்", "பொருள்") is False
+    assert scope._names_general("தமிழ் பற்றி", "தமிழ்") is True
+    assert scope._names_general("சங்க இலக்கியத்தில் அறம்", "சங்க இலக்கியம்") is True
     # …while a suffix on the term itself still matches.
     assert scope._names("புறநானூற்றின்", "புறநானூறு") is True
     assert scope._names("சங்க இலக்கியத்தில்", "சங்க இலக்கியம்") is True

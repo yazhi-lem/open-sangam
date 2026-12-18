@@ -45,6 +45,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
+from .tani_tamil import is_inflection, noun_class
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TEXTS_DIR = REPO_ROOT / "data" / "texts"
 CATALOG_PATH = REPO_ROOT / "data" / "library" / "catalog.json"
@@ -72,12 +74,24 @@ OUT_OF_SCOPE_KEYWORDS = (
     "quantum physics",
 )
 
+# Collections the corpus's own works belong to. Names, so they are matched like
+# works (through a case suffix); குறுந்தொகை is not the only way to ask about the
+# Eight Anthologies.
+COLLECTION_TERMS = (
+    "எட்டுத்தொகை",
+    "பத்துப்பாட்டு",
+    "பதினெண்மேல்கணக்கு",
+    "பதினெண்கீழ்க்கணக்கு",
+)
+
 # The literary vocabulary a question can be asked in without naming a work, a
-# poet or a tiṇai. Hand-maintained: the one judgement in this module.
+# poet or a tiṇai. Hand-maintained: the one judgement in this module, and the one
+# set matched with a right boundary — see _names_general. Bare "தமிழ்" and
+# "மொழி" are deliberately absent: as standalone words they made "தமிழ்
+# சினிமாவில் சிறந்த படம் எது" look in scope.
 GENERAL_TERMS = (
     "சங்கம்",
     "சங்க இலக்கியம்",
-    "தமிழ்",
     "இலக்கியம்",
     "இலக்கணம்",
     "பாடல்",
@@ -94,7 +108,7 @@ GENERAL_TERMS = (
     "யாப்பு",
     "அணி",
     "உரை",
-    "மொழி",
+    "தமிழ் மொழி",
     "poem",
     "verse",
     "poet",
@@ -114,7 +128,7 @@ CONVERSATIONAL = re.compile(
 
 # A question shorter than this is a fragment ("முல்லை?"), and refusing it would
 # be noise; the claim path still abstains on it when there is nothing to cite.
-MIN_QUESTION_CHARS = 12
+MIN_QUESTION_CHARS = 8
 
 
 def _load(path: Path) -> dict:
@@ -148,10 +162,11 @@ def _graph_labels(*kinds: str) -> Iterable[str]:
     for node in _load(GRAPH_PATH).get("nodes", []):
         if node.get("type") not in kinds:
             continue
-        for part in str(node.get("label") or "").split(" · "):
-            part = part.strip()
-            if part:
-                yield part
+        for half in str(node.get("label") or "").split(" · "):
+            for part in half.split(" / "):
+                part = part.strip()
+                if part:
+                    yield part
         if node.get("id"):
             # `poem:kurunthokai` carries the romanised work id too.
             yield str(node["id"]).split(":", 1)[-1]
@@ -174,11 +189,27 @@ def _tinai_names() -> Iterable[str]:
 
 
 @lru_cache(maxsize=1)
+def _entity_terms() -> tuple[str, ...]:
+    """Names read from the data: works, poets, tiṇai, themes, collections."""
+    seen: dict[str, None] = {}
+    labels = (
+        *_work_names(),
+        *_poet_names(),
+        *_tinai_names(),
+        *_graph_labels("entity"),
+        *COLLECTION_TERMS,
+    )
+    for term in labels:
+        if term:
+            seen.setdefault(term, None)
+    return tuple(seen)
+
+
+@lru_cache(maxsize=1)
 def in_scope_terms() -> tuple[str, ...]:
     """Every term whose presence means "this question is about the corpus"."""
     seen: dict[str, None] = {}
-    labels = (*_work_names(), *_poet_names(), *_tinai_names(), *_graph_labels("entity"))
-    for term in (*labels, *GENERAL_TERMS):
+    for term in (*_entity_terms(), *GENERAL_TERMS):
         if term:
             seen.setdefault(term, None)
     return tuple(seen)
@@ -255,6 +286,34 @@ def _names(text: str, term: str) -> bool:
     return False
 
 
+def _names_general(text: str, term: str) -> bool:
+    """True when ``term`` is a whole word of ``text``, or carries only a case suffix.
+
+    The hand list is short and semantic, so the trailing side cannot be left
+    open: "தமிழ்" would match "தமிழ்நாட்டில்" and "பொருள்" would match
+    "பொருளாதாரம்", which is how a current-affairs question comes back looking in
+    scope. The suffix check is the same one the loan gate uses.
+    """
+    klass = noun_class(term)
+    # The same stems a case suffix attaches to: சங்க இலக்கியம் appears as
+    # சங்க இலக்கியத்தில், and the suffix belongs to the full term's noun class.
+    for stem in _stems(term):
+        index = text.find(stem)
+        while index != -1:
+            start_ok = index == 0 or not _word_char(text[index - 1])
+            rest = text[index + len(stem):]
+            # Only the run of word characters that follows: the suffix test is
+            # about this word, not about the rest of the sentence.
+            end = 0
+            while end < len(rest) and _word_char(rest[end]):
+                end += 1
+            tail = rest[:end]
+            if start_ok and (not tail or is_inflection(tail, klass)):
+                return True
+            index = text.find(stem, index + 1)
+    return False
+
+
 def question_is_outside(query: str) -> bool:
     """True when a question names nothing from the corpus.
 
@@ -268,7 +327,9 @@ def question_is_outside(query: str) -> bool:
     lowered = text.lower()
     if VERSE_ID.search(lowered):
         return False
-    return not any(_names(lowered, term.lower()) for term in in_scope_terms())
+    if any(_names(lowered, term.lower()) for term in _entity_terms()):
+        return False
+    return not any(_names_general(lowered, term.lower()) for term in GENERAL_TERMS)
 
 
 def carries_out_of_scope_keyword(text: str) -> bool:
@@ -277,6 +338,7 @@ def carries_out_of_scope_keyword(text: str) -> bool:
 
 
 __all__ = [
+    "COLLECTION_TERMS",
     "GENERAL_TERMS",
     "OUT_OF_SCOPE_KEYWORDS",
     "carries_out_of_scope_keyword",
