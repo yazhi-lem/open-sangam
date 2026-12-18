@@ -9,7 +9,7 @@ second worksheet to find. Code cannot sign any of them.
 
 | Surface | File the reviewer edits | Sign-off field | Owning issue | Opened by |
 |---|---|---|---|---|
-| App copy — 169 live rows in § Strings (171 numbered, rows 8 and 9 removed) and 55 in § அவை மண்டபம் strings | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § Strings | `Reviewer:` / `Signed:` | #214 | valav-lem |
+| App copy — 270 live rows (272 numbered, rows 8 and 9 removed), app surface included | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md), walked through by [`tamil-review-packet.md`](tamil-review-packet.md) | `Reviewer:` / `Signed:` | #214 | valav-lem |
 | App surface — 46 rows (launcher, முப்பால் verdict, fallbacks, roster, page title) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings | same two fields | #214 | valav-lem |
 | Pure-Tamil lexicon — 63 loans, 6 allowed, **0 `reviewed`** | `data/knowledge/tani_tamil_lexicon.json` → `review`, per-entry `reviewed` | `reviewer`, `signed_off` | #156 (B4) | PREETHI2107 |
 | Gate reason strings — 23 (5 அறம் · 10 பொருள் · 3 இன்பம் templates, 5 status names) | `agents/avai/reasons_ta.py` | sign-off record in the PR that flips them | #156 | PREETHI2107 |

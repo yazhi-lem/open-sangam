@@ -27,6 +27,12 @@ Every other Tamil surface awaiting sign-off — the lexicon, the gate reasons,
 the canonical totals, the edition ruling — is indexed in
 [`native-review.md`](native-review.md) with its owner and its file.
 
+## Read this first
+
+[`tamil-review-packet.md`](tamil-review-packet.md) is the method: four passes in risk
+order, the rubric for a blocker, the four decisions this copy needs, and the exact
+edits and tests for the sign-off PR. This file is the worksheet it walks you through.
+
 ## Scope
 
 Two surfaces carry Tamil. The app's own copy lives in one file,
