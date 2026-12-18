@@ -157,7 +157,11 @@ def test_a_sign_off_that_missed_the_manifest_is_reported(corpus):
 
     mismatches = library_gaps._totals(library_gaps.audit())["manifest_mismatches"]
 
-    assert "signedOff: manifest 0, on disk 1" in mismatches
+    line = " ".join(mismatches)
+    assert "signedOff: manifest says 0" in line
+    assert "audit counts 1" in line
+    # Both inputs are named, so a disagreement cannot be blamed on the manifest.
+    assert "verified is True in normalized/*.json" in line
 
 
 def test_a_malformed_verse_file_is_counted_and_named(corpus):
@@ -171,16 +175,17 @@ def test_a_malformed_verse_file_is_counted_and_named(corpus):
 
 
 @pytest.mark.parametrize(
-    "value",
-    [["draft"], {"text": "draft"}, 7],
+    "payload",
+    [
+        {"id": "drifted", "poem": "listed", "sangamTamil": "அ", "english": ["draft"]},
+        {"id": "drifted", "poem": "listed", "sangamTamil": "அ", "english": {"a": 1}},
+        {"id": "drifted", "poem": "listed", "sangamTamil": "அ", "english": 7},
+    ],
     ids=["list", "object", "number"],
 )
-def test_a_non_string_layer_lands_in_bad_files_instead_of_aborting(corpus, value):
+def test_a_non_string_layer_lands_in_bad_files_instead_of_aborting(corpus, payload):
     """A hand-edited record must not take the whole audit down."""
-    _write(
-        corpus / "listed" / "normalized" / "drifted.json",
-        {"id": "drifted", "poem": "listed", "sangamTamil": "அ", "english": value},
-    )
+    _write(corpus / "listed" / "normalized" / "drifted.json", payload)
 
     totals = library_gaps._totals(library_gaps.audit())
 
@@ -190,14 +195,34 @@ def test_a_non_string_layer_lands_in_bad_files_instead_of_aborting(corpus, value
     assert "english" in totals["bad_files"][0]
 
 
+@pytest.mark.parametrize("payload", ["[]", "3", "null"], ids=["list", "number", "null"])
+def test_a_record_that_is_not_an_object_lands_in_bad_files(corpus, payload):
+    """The non-object path raises TypeError, which the handler must also catch."""
+    (corpus / "listed" / "normalized" / "drifted.json").write_text(
+        payload, encoding="utf-8"
+    )
+
+    totals = library_gaps._totals(library_gaps.audit())
+
+    assert totals["verses"] == 4
+    assert len(totals["bad_files"]) == 1
+    assert "not an object" in totals["bad_files"][0]
+
+
 def test_a_declared_translation_with_no_verses_is_a_gap(corpus):
-    """`ramavataram` promises `en` on 125 verses and carries none."""
-    works = {w.id: w for w in library_gaps.audit()}
-    works["listed"].has["english"] = 0
-    works["listed"].verses = 3
+    """`ramavataram` promises `en` on 125 verses and carries none.
 
-    totals = library_gaps._totals(list(works.values()))
+    Driven through the verse files rather than by editing ``WorkGaps``, so it
+    fails if `_count_work` stops populating the `english` layer.
+    """
+    _write(
+        corpus / "listed" / "normalized" / "listed_1.json",
+        {"id": "listed_1", "poem": "listed", "sangamTamil": "அ", "verified": True},
+    )
 
+    totals = library_gaps._totals(library_gaps.audit())
+
+    assert totals["has"]["english"] == 0
     assert totals["translation_gaps"] == ["listed: en declared, 0 of 3 verses"]
 
 
@@ -217,6 +242,37 @@ def test_coverage_names_a_stub_that_is_marked_reader(corpus):
     assert library_gaps._coverage(works["listed"]) == "3/4 = 75.0%"
     assert library_gaps._coverage(works["promised"]) == "—"
     assert library_gaps._pct(0, 0) == "—"
+    assert library_gaps._coverage_parts(works["listed"]) == {
+        "verses": 3,
+        "declared": 4,
+        "pct": 75.0,
+    }
+    assert library_gaps._coverage_parts(works["promised"]) is None
+
+
+def test_coverage_never_prints_more_than_a_hundred_percent(corpus):
+    """`manimekalai` has 31 verses against a declared 30 (#197's decision).
+
+    The tool does not correct the catalog, but a >100% coverage reads as a tool
+    bug to anyone skimming the table, so the number is qualified instead.
+    """
+    _write(
+        corpus / "listed" / "normalized" / "listed_4.json",
+        {"id": "listed_4", "poem": "listed", "sangamTamil": "ஈ"},
+    )
+    works = {w.id: w for w in library_gaps.audit()}
+
+    assert library_gaps._coverage(works["listed"]) == "4/4 = 100.0%"
+    works["listed"].declared_count = 3
+    assert library_gaps._coverage(works["listed"]) == "4/3 (over declared)"
+    assert library_gaps._coverage_parts(works["listed"])["pct"] is None
+
+
+def test_the_column_rule_matches_the_columns():
+    """A column added to COLUMNS without its alignment renders a broken table."""
+    assert library_gaps.COLUMN_RULE.count("|") == len(library_gaps.COLUMNS) + 1
+    assert "---:|" in library_gaps.COLUMN_RULE  # verified is right-aligned
+    assert library_gaps.COLUMN_RULE.startswith("|---|---|---:")  # work, availability, declared
 
 
 def test_json_output_is_complete(corpus, capsys):
@@ -225,7 +281,9 @@ def test_json_output_is_complete(corpus, capsys):
     payload = json.loads(capsys.readouterr().out)
     assert payload["totals"]["verses"] == 4
     assert [w["id"] for w in payload["works"]] == ["unlisted", "promised", "listed"]
-    assert payload["works"][-1]["coverage"] == "3/4 = 75.0%"
+    # Machine-readable mode: an object, not the table's human label.
+    assert payload["works"][-1]["coverage"] == {"verses": 3, "declared": 4, "pct": 75.0}
+    assert payload["works"][0]["coverage"] is None
 
 
 def test_markdown_output_nests_the_layer_counts(corpus, capsys):

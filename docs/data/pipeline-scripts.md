@@ -744,9 +744,15 @@ Per verse it counts `sangamTamil` (can it be read at all), `english`, `urai` /
 [`data-governance.md`](./data-governance.md)). The per-work table adds a
 **coverage** column (`125/10553 = 1.2%`): `availability: reader` only means
 normalized verse JSON exists, so a stub and a complete work share that label.
+Coverage above the declared count is printed as `31/30 (over declared)` rather
+than as 103%, because the number would read as a bug in this tool instead of a
+fact about the catalog; `--json` reports `{verses, declared, pct}` with `pct`
+`null` in that case.
 
-Six things are reported but never corrected, because each belongs to a
-different owner:
+Seven things are reported but never corrected, because each belongs to a
+different owner. The two translation cases get a line each, and a malformed
+verse file is its own block below, which is why the summary can print more
+headings than these bullets:
 
 - works **readable** on disk but absent from the catalog — normal for the
   Ettuthokai / Pattuppattu corpus, which `catalog.json` scopes itself out of;

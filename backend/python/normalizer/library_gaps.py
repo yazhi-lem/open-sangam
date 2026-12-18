@@ -76,7 +76,14 @@ COLUMNS = (
     "urai",
     "verified",
 )
-COLUMN_RULE = "|---|---|---:|---:|---:|---:|---:|---:|---:|"
+# Derived, not hand-maintained: a column added to COLUMNS without its rule used
+# to render a broken table with nothing to catch it.
+NUMERIC_COLUMNS = frozenset(
+    {"declared", "verses", "coverage", "Tamil", "English", "urai", "verified"}
+)
+COLUMN_RULE = "|" + "|".join(
+    "---:" if name in NUMERIC_COLUMNS else "---" for name in COLUMNS
+) + "|"
 
 
 @dataclass
@@ -103,7 +110,7 @@ def _load(path: Path) -> dict[str, Any]:
 
 
 def _record_layers(record: dict[str, Any]) -> dict[str, bool]:
-    """Which layers this record fills. Raises ValueError on a non-string value."""
+    """Which layers this record fills. Raises TypeError on a non-string value."""
     present: dict[str, bool] = {}
     for layer in LAYERS:
         value = record.get(layer)
@@ -112,7 +119,7 @@ def _record_layers(record: dict[str, Any]) -> dict[str, bool]:
         elif isinstance(value, str):
             present[layer] = bool(value.strip())
         else:
-            raise ValueError(f"{layer} is {type(value).__name__}, not a string")
+            raise TypeError(f"{layer} is {type(value).__name__}, not a string")
     return present
 
 
@@ -128,11 +135,14 @@ def _count_work(work: WorkGaps) -> None:
             with open(path, encoding="utf-8") as handle:
                 record = json.load(handle)
             if not isinstance(record, dict):
-                raise ValueError(f"record is {type(record).__name__}, not an object")
+                raise TypeError(f"record is {type(record).__name__}, not an object")
             present = _record_layers(record)
             verified = record.get("verified") is True
             revoked = record.get("needs_review") is True
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, TypeError) as exc:
+            # ValueError covers JSONDecodeError and OSError incl. missing files;
+            # TypeError covers a wrong-typed record or layer. All three are a
+            # bad record to report, never a reason to abort the audit.
             work.bad_files.append(f"{where}: {exc}")
             continue
         work.verses += 1
@@ -189,8 +199,14 @@ def _manifest_mismatches(works: list[WorkGaps]) -> list[str]:
     if "signedOff" in manifest:
         computed = sum(w.verified for w in works)
         if manifest["signedOff"] != computed:
+            # Both inputs are named: the manifest counts a truthy ``verified``
+            # over the combined ``<poem>.json``, the audit counts ``verified is
+            # True`` over ``normalized/*.json``, so a disagreement is not
+            # automatically the manifest's fault.
             mismatches.append(
-                f"signedOff: manifest {manifest['signedOff']}, on disk {computed}"
+                f"signedOff: manifest says {manifest['signedOff']}"
+                f" (combined <poem>.json), audit counts {computed}"
+                " (verified is True in normalized/*.json)"
             )
     return mismatches
 
@@ -262,11 +278,32 @@ def _pct(part: int, whole: int) -> str:
     return f"{part * 100 / whole:.1f}%" if whole else "—"
 
 
+def _coverage_parts(work: WorkGaps) -> dict[str, Any] | None:
+    """Ingested versus declared, for the machine-readable mode.
+
+    ``pct`` is ``None`` when the count is unknown, and also when more verses are
+    on disk than the catalog declares: that is the #197-decision case, and a
+    number above 100 reads as a bug in the tool rather than a fact about the
+    catalog.
+    """
+    if work.declared_count is None or not work.verses:
+        return None
+    over = work.verses > work.declared_count
+    return {
+        "verses": work.verses,
+        "declared": work.declared_count,
+        "pct": None if over else round(work.verses * 100 / work.declared_count, 1),
+    }
+
+
 def _coverage(work: WorkGaps) -> str:
     """``verses/declared = percent``: a reader-marked work can still be a stub."""
-    if work.declared_count is None or not work.verses:
+    parts = _coverage_parts(work)
+    if parts is None:
         return "—"
-    return f"{work.verses}/{work.declared_count} = {_pct(work.verses, work.declared_count)}"
+    if parts["pct"] is None:
+        return f"{parts['verses']}/{parts['declared']} (over declared)"
+    return f"{parts['verses']}/{parts['declared']} = {parts['pct']}%"
 
 
 def _listed(label: str, items: list[str]) -> str:
@@ -372,7 +409,7 @@ def main(argv: list[str] | None = None) -> int:
                     "collection": w.collection,
                     "availability": w.availability,
                     "declared_count": w.declared_count,
-                    "coverage": _coverage(w),
+                    "coverage": _coverage_parts(w),
                     "translations": w.translations,
                     "verses": w.verses,
                     "has": w.has,
