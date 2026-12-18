@@ -34,6 +34,12 @@ An artifact whose name ends in `-offline` was built without
 `VITE_AVAI_API_URL`: the app opens and the UI works, but it only shows its
 offline fallbacks.
 
+A build that compiled is not a build that installs. Before an APK is attached to
+a release or handed to a tester, run
+[`DEVICE_CHECKLIST.md`](DEVICE_CHECKLIST.md) on a real low-cost phone, and write
+the release note from [`RELEASE_NOTES.md`](RELEASE_NOTES.md) — the checklist and
+the note are what turn an artifact into a release.
+
 ## What the app needs from the API
 
 - The `VITE_AVAI_API_URL` secret set to the deployed Cloud Run URL.
@@ -83,3 +89,9 @@ VITE_AVAI_API_URL=https://<avai-api> npm run apk:debug
   without it. `npm test` covers it.
 - `scripts/make_icons.py`: regenerates launcher icons and splash from
   `frontend/public/brand/avai/icon-maskable-512.png`.
+- [`DEVICE_CHECKLIST.md`](DEVICE_CHECKLIST.md): the 15-step on-device run and
+  the run record it fills in. It decides whether an artifact is installable, so
+  run it before an APK is attached to a release or handed to a tester.
+- [`RELEASE_NOTES.md`](RELEASE_NOTES.md): the questions every release note must
+  answer, the fill-in template, and the rule that a note follows a completed
+  checklist.
