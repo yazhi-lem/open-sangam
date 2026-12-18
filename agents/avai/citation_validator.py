@@ -1449,6 +1449,26 @@ class PulavarCitationValidator:
 
         return "none"
 
+    @staticmethod
+    def _unsupported(claim: PulavarClaim) -> PulavarClaim:
+        """The same claim with its support removed.
+
+        An abstained answer keeps the rejected claims as the audit trail for
+        *why* the validator abstained, but a claim that keeps its own citations
+        hands the caller a reference the door just refused to stand behind — the
+        checkable claim the abstention exists to withhold. ``/avai/ask`` returns
+        these claims on the abstention path, so the support has to be gone here,
+        not stripped again by each caller.
+        """
+        return claim.model_copy(
+            update={
+                "citations": [],
+                "citation_ids": [],
+                "is_supported": False,
+                "evidence_status": "unsupported",
+            }
+        )
+
     def _build_abstention(
         self,
         reason: AbstentionReason,
@@ -1460,7 +1480,7 @@ class PulavarCitationValidator:
         return PulavarAnswer(
             answer_text=msg_ta,
             answer_text_ta=msg_ta,
-            claims=claims or [],
+            claims=[self._unsupported(claim) for claim in claims or []],
             citations=[],
             evidence_status="abstained",
             is_abstained=True,

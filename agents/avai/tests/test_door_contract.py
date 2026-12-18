@@ -1408,3 +1408,129 @@ def test_a_name_free_authorship_claim_on_a_null_poet_record_is_the_documented_tr
     )
     public = _door(control, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer
     assert public.is_abstained is False
+
+
+# --------------------------------------------------------------------------- #
+# No-source and out-of-scope questions abstain instead of guessing (#200 M3)
+#
+# The abstention path is the product promise: "answers with a source or says it
+# does not know". Every reason below already produced the right `PulavarAnswer`
+# in the validator, but nothing ran it through the *door*, so a change to the
+# ordering (or to a message) could have shipped a guess. These pin the reason,
+# the reviewed Tamil text the user actually sees, and the invariant shared by
+# all of them: an abstention carries **no citation**, at any level.
+#
+# The rejected claim text *is* kept on the abstained answer — it is the audit
+# trail for why the validator abstained — so the invariant is stated per claim
+# and not as "claims is empty". A claim that kept its citation would be more
+# than an audit trail: it would be the checkable claim the abstention exists to
+# withhold, and `/avai/ask` returns these claims on the abstention path.
+# --------------------------------------------------------------------------- #
+
+_SCOPE_QUERIES = (
+    ("Bitcoin பற்றி என்ன நினைக்கிறீர்கள்?", "English topic"),
+    ("பங்குச் சந்தையில் முதலீடு செய்யலாமா?", "Tamil topic"),
+)
+
+
+@pytest.mark.parametrize("query,label", _SCOPE_QUERIES, ids=[c[1] for c in _SCOPE_QUERIES])
+def test_an_out_of_scope_question_abstains_even_with_a_valid_citation(query, label):
+    """A well-cited answer to a question outside the corpus is still not served.
+
+    The citation would validate; scope is decided first. Serving it would answer
+    a finance question with a Sangam verse.
+    """
+    public = _door(_KURI_CITED, query).public_answer
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == "out_of_scope"
+    assert public.citations == []
+    assert public.answer_text == ABSTENTION_MESSAGES_TA["out_of_scope"]
+
+
+def test_a_no_source_answer_gets_the_reviewed_villai_message():
+    """The no-source case: nothing to cite, so the reviewed abstention is served."""
+    public = _door(
+        "இப்பாடல் அன்பின் இனிமையைப் பேசுகிறது.", "குறுந்தொகை 100 பற்றிச் சொல்?"
+    ).public_answer
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == "insufficient_evidence"
+    assert public.answer_text == ABSTENTION_MESSAGES_TA["insufficient_evidence"]
+    assert "கிடைக்கப்பெறவில்லை" in public.answer_text  # வில்லை-shaped, in Tamil
+
+
+def test_a_corrupt_question_abstains_before_any_claim_is_judged():
+    public = _door(_KURI_CITED, "கு‍்று‍ைந்தொகை 100 பற்றிக் கூறுக.").public_answer
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == "unicode_corruption"
+    assert public.citations == []
+
+
+# Two of these abstain before a claim is ever parsed, so their claim lists are
+# empty by construction; the last two are the paths that *can* carry one, which
+# is where the invariant has to hold rather than hold vacuously.
+_ABSTENTION_CASES = [
+    (_KURI_CITED, _SCOPE_QUERIES[0][0], "out_of_scope"),
+    ("இப்பாடல் அன்பின் இனிமையைப் பேசுகிறது.", _QUERY_TINAI, "insufficient_evidence"),
+    (_KURI_CITED, "கு‍்று‍ைந்தொகை 100 பற்றிக் கூறுக.", "unicode_corruption"),
+    (
+        "குறுந்தொகை 100-ஆம் பாடல் குறிஞ்சித் திணையைச் சேர்ந்தது [kurunthokai_100]. "
+        "அதே பாடல் [nonexistent_verse_999] எனும் தொகுப்பில் உள்ளது.",
+        "குறுந்தொகை 100 பற்றிக் கூறுக.",
+        "fabricated_reference",
+    ),
+    (
+        # A claim that names the wrong poet for the record it cites, in the
+        # structured shape the validator reads poet mismatches from.
+        '```json\n{"answer_text": "குறுந்தொகை 100-ஆம் பாடலைப் பாடியவர் அவ்வையார்.",\n'
+        ' "claims": [{"claim_id": "c1",\n'
+        '   "claim_text": "குறுந்தொகை 100-ஆம் பாடலைப் பாடியவர் அவ்வையார்.",\n'
+        '   "citations": [{"source_id": "kurunthokai_100", "poet": "ஔவையார்"}]}]}\n```',
+        "குறுந்தொகை 100 பற்றிக் கூறுக.",
+        "incorrect_attribution",
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    "text,query,reason",
+    _ABSTENTION_CASES,
+    ids=[case[2] for case in _ABSTENTION_CASES],
+)
+def test_no_abstention_outcome_keeps_a_citation(text, query, reason):
+    """The shared invariant: an abstention never keeps a citation.
+
+    The claim text stays as the audit trail, so the assertion is per claim. A
+    claim that kept its citation would be a checkable claim on an answer the door
+    refused to stand behind, and ``/avai/ask`` returns these claims.
+    """
+    public = _door(text, query).public_answer
+
+    assert public.is_abstained is True
+    assert public.abstention_reason == reason
+    assert public.citations == []
+    assert public.evidence_status == "abstained"
+    assert all(claim.citations == [] for claim in public.claims)
+    assert all(claim.citation_ids == [] for claim in public.claims)
+    assert all(claim.is_supported is False for claim in public.claims)
+    assert all(claim.evidence_status == "unsupported" for claim in public.claims)
+    assert public.answer_text in ABSTENTION_MESSAGES_TA.values()
+
+
+def test_a_rejected_claim_keeps_its_text_but_loses_its_support():
+    """The audit trail survives; the citation does not. Pinned at the door and
+    at the validator, because ``_build_abstention`` is where it is stripped."""
+    text = (
+        "குறுந்தொகை 100-ஆம் பாடல் குறிஞ்சித் திணையைச் சேர்ந்தது [kurunthokai_100]. "
+        "அதே பாடல் [nonexistent_verse_999] எனும் தொகுப்பில் உள்ளது."
+    )
+    public = _door(text, "குறுந்தொகை 100 பற்றிக் கூறுக.").public_answer
+
+    assert public.claims, "the claim should be kept as the reason for the abstention"
+    claim = public.claims[0]
+    assert "குறிஞ்சி" in claim.claim_text
+    assert claim.citation_ids == []
+    assert claim.citations == []
+    assert claim.is_supported is False
