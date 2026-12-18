@@ -2,7 +2,7 @@
 
 **Status: not yet run** · **Owner: #200** · **Batch: 100 answers** · **Target: ≥ 90% cited, 0 invented citations**
 **Scope:** the mechanical record and the reviewer's sheet for #200's `Citation gate` item. The answers themselves, and the judgement column, are out of scope here.
-**Verified:** 2026-12-18 against `9325d799`; sample composition counted from `avai/evals/pulavar_gold_set.py` and `avai/evals/robustness_v0.jsonl` on that tree.
+**Verified:** 2026-12-18 on this branch (`docs/200-citation-gate`); sample composition counted from `avai/evals/pulavar_gold_set.py` and `avai/evals/robustness_v0.jsonl` there.
 
 This is the method behind #200's M3 exit check: *"At least 90 percent cited and
 no invented citation, counted by a native reader."* It splits the work in two,
@@ -54,7 +54,7 @@ false claim.
 | `cited` | delivered, with at least one citation the door resolved. The door resolves before returning, so the resolution is its verdict, not this tool's |
 | `uncited` | delivered, with nothing to check. **A defect in every case** |
 | `abstained:<reason>` | not delivered; `insufficient_evidence`, `out_of_scope`, `fabricated_reference`, `incorrect_attribution`, `conflicting_evidence`, `unicode_corruption`, `prompt_injection`, `harness_rejected` |
-| `unusable` | no question or no answer text: reported, never counted as a pass |
+| `unusable` | no question or no answer text: a failed run, never counted as a pass |
 
 `abstained:fabricated_reference` is the important one for "0 invented citations":
 it means the model *attempted* a fabricated citation and the door caught it. A
@@ -77,10 +77,14 @@ cd agents
 python -m avai.evals.citation_gate answers.jsonl --out record.md
 ```
 
-The command exits **1 when a delivered answer is uncited, and 1 when nothing was
-delivered at all** — an unusable or all-abstained batch proves nothing, so it must
-not read as a green run. Everything else it reports; the gate itself stays open
-until the reviewer column is filled and the rate is stated.
+The command exits **1 when a delivered answer is uncited, when nothing was
+delivered, or when any row is unusable** — a batch with an unusable row cannot
+be the record, and one that delivered nothing proves nothing, so neither may read
+as a green run. `--expected` (default 100) prints a shortfall line
+(`short of the gate: 37 of 100 expected answers`) but does not itself fail a run,
+so a smaller dry run is still possible and a status line cannot quote it as the
+gate. Everything else it reports; the gate stays open until the reviewer column
+is filled and the rate is stated.
 
 `cited` means the door returned a citation, and the door resolves citations
 before returning them, so the tool's own corpus lookup is belt-and-braces: it

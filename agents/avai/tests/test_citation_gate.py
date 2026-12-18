@@ -153,6 +153,37 @@ def test_a_batch_that_delivered_nothing_is_not_a_pass(tmp_path):
     assert gate.main([str(path)]) == 1
 
 
+def test_one_unusable_row_fails_the_run_even_alongside_a_cited_answer(tmp_path):
+    """99 unusable rows and 1 cited one used to exit 0 and print a 100% rate.
+
+    A status line quoting that rate would be describing a 1-answer batch as the
+    100-answer gate, so an unusable row is a failed run, matching the doc's
+    "never counted as a pass".
+    """
+    path = tmp_path / "answers.jsonl"
+    rows = [
+        json.dumps({"id": "good", "question": _row().question, "answer": CITED_ANSWER}),
+        json.dumps({"id": "broken", "question": "", "answer": ""}),
+    ]
+    path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    assert gate.main([str(path)]) == 1
+
+
+def test_a_short_batch_is_named_rather_than_silently_passing(tmp_path, capsys):
+    """The shortfall is printed so a dry run cannot be mistaken for the gate."""
+    path = tmp_path / "answers.jsonl"
+    path.write_text(
+        json.dumps({"id": "q1", "question": _row().question, "answer": CITED_ANSWER}) + "\n",
+        encoding="utf-8",
+    )
+
+    assert gate.main([str(path)]) == 0
+
+    out = capsys.readouterr().out
+    assert "short of the gate: 1 of 100 expected answers" in out
+
+
 def test_the_command_exits_one_when_an_answer_is_delivered_uncited(tmp_path, monkeypatch):
     path = tmp_path / "answers.jsonl"
     record = {"id": "q1", "question": _row().question, "answer": UNCITED_ANSWER}

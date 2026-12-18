@@ -22,9 +22,11 @@ the record describes what a reader would see, not what the model wrote. Then:
   * **unusable** — no question, or no answer text: reported, never counted as a pass
 
 ``--out`` writes the markdown table a reviewer fills in; ``--json`` writes the
-counts. Exit 1 when the batch measured nothing (no delivered answer at all) or
-when a delivered answer is uncited — the two conditions that never need a human
-opinion. Everything else is reported for the review, not gated on it, because a
+counts. Exit 1 when the batch measured nothing (no delivered answer, or any
+unusable row) or when a delivered answer is uncited — the conditions that never
+need a human opinion. ``--expected`` (default 100) is printed as a shortfall so
+a status line cannot quote a 1-answer run as the 100-answer gate; it does not
+itself fail a run, so a smaller dry run stays possible. Everything else is reported for the review, not gated on it, because a
 rate without the reader's column is not the M3 check.
 
 ``_in_corpus`` is belt-and-braces and normally unreachable: the door only returns
@@ -59,6 +61,9 @@ UNUSABLE = "unusable"
 # #200's thresholds, stated once so the record and the issue agree.
 CITED_RATE_TARGET = 0.90
 MAX_FABRICATED = 0
+# #200's batch. Printed, not enforced: a dry run of ten rows is legitimate; a
+# run that claims to be the gate is not, and the shortfall line says which.
+EXPECTED_ANSWERS = 100
 
 
 @dataclass
@@ -142,7 +147,7 @@ def load(path: Path) -> list[Row]:
     return rows
 
 
-def counts(rows: list[Row]) -> dict[str, Any]:
+def counts(rows: list[Row], expected: int = EXPECTED_ANSWERS) -> dict[str, Any]:
     """The numbers the record publishes. Cited rate excludes abstentions by definition."""
     total = len(rows)
     abstained = sum(1 for r in rows if r.abstained)
@@ -152,6 +157,8 @@ def counts(rows: list[Row]) -> dict[str, Any]:
     delivered = total - abstained - unusable
     return {
         "answers": total,
+        "expected": expected,
+        "shortfall": max(expected - total, 0),
         "delivered": delivered,
         "cited": cited,
         "uncited": uncited,
@@ -197,7 +204,13 @@ def _summary_block(totals: dict[str, Any]) -> list[str]:
             + ", ".join(totals["uncited_ids"])
         )
     if not totals["delivered"]:
-        lines.append("- nothing was measured: no answer was delivered, so this run proves nothing")
+        lines.append(
+            "- nothing was measured: no answer was delivered, so this run proves nothing"
+        )
+    if totals["shortfall"]:
+        lines.append(
+            f"- short of the gate: {totals['answers']} of {totals['expected']} expected answers"
+        )
     return lines
 
 
@@ -208,10 +221,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("answers", type=Path, help="JSONL of {id, question, answer}")
     parser.add_argument("--out", type=Path, help="write the reviewer's markdown table here")
     parser.add_argument("--json", action="store_true", help="print the counts as one JSON object")
+    parser.add_argument(
+        "--expected",
+        type=int,
+        default=EXPECTED_ANSWERS,
+        help=f"answers the batch should hold, for the shortfall line (default {EXPECTED_ANSWERS})",
+    )
     args = parser.parse_args(argv)
 
     rows = [classify(row) for row in load(args.answers)]
-    totals = counts(rows)
+    totals = counts(rows, expected=args.expected)
 
     if args.json:
         payload = {"counts": totals, "answers": [row.__dict__ for row in rows]}
@@ -228,9 +247,9 @@ def main(argv: list[str] | None = None) -> int:
 
     # Two mechanical gates: a batch that measured nothing, and a delivered
     # answer the reader cannot check.
-    if totals["delivered"] == 0:
+    if totals["delivered"] == 0 or totals["unusable"] or totals["uncited"]:
         return 1
-    return 1 if totals["uncited"] else 0
+    return 0
 
 
 if __name__ == "__main__":
