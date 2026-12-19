@@ -63,6 +63,21 @@ _SHORT_OUTSIDE = (
     ("UPI என்ன?", "upi"),
     ("டிவி என்ன?", "tv"),
     ("API என்ன?", "api"),
+    ("AI?", "ai-terse"),
+    ("TV?", "tv-terse"),
+    ("டிவி?", "tv-tamil-terse"),
+)
+
+# Inflections of hand-list terms: the right boundary has to accept the ending the
+# term actually takes, or the review's own regression list reappears.
+_INFLECTED = (
+    ("பொருளைப் பற்றிச் சொல்", "porul-accusative"),
+    ("பாடலைப் பற்றிச் சொல்", "paadal-accusative"),
+    ("அறத்தைப் பற்றிச் சொல்", "aram-accusative"),
+    ("அகத்தைப் பற்றிச் சொல்", "akam-accusative"),
+    ("யாப்பிலக்கணம் என்ன?", "yaappilakkanam"),
+    ("பொருளிலக்கணம் பற்றிச் சொல்", "porulilakkanam"),
+    ("மொழி பற்றிச் சொல்", "mozhi"),
 )
 
 # Collections the corpus's own works belong to: the names arrive from no data
@@ -126,10 +141,20 @@ def test_a_question_that_names_the_corpus_stays_in_scope(query, label):
     assert scope.question_is_outside(query) is False
 
 
+@pytest.mark.parametrize("query,label", _INFLECTED, ids=[q[1] for q in _INFLECTED])
+def test_an_inflected_hand_term_stays_in_scope(query, label):
+    """The boundary accepts the case ending the term takes.
+
+    பொருள் takes ளை, பாடல் takes ை, அறம் takes த்தை - three different shapes, and
+    a boundary that only knew whole-word endings refused all three.
+    """
+    assert scope.question_is_outside(query) is False
+
+
 @pytest.mark.parametrize(
     "query",
-    ["", "   ", "வணக்கம்", "நன்றி", "முல்லை?"],
-    ids=["empty", "blank", "greeting", "thanks", "fragment"],
+    ["", "   ", "வணக்கம்", "நன்றி", "சரி", "ஆம்", "ok", "yes", "முல்லை?"],
+    ids=["empty", "blank", "greeting", "thanks", "agreement", "yes-ta", "ok", "yes-en", "fragment"],
 )
 def test_small_talk_and_fragments_are_never_out_of_scope(query):
     """A greeting carries no subject; refusing it would be noise."""
@@ -173,7 +198,10 @@ def test_a_term_does_not_match_inside_an_unrelated_word():
     # the term itself followed by a suffix or a space.
     assert scope._names_general("தமிழ்நாட்டில் தேர்தல்", "தமிழ்") is False
     assert scope._names_general("பொருளாதாரம்", "பொருள்") is False
-    assert scope._names_general("தமிழ் பற்றி", "தமிழ்") is True
+    # Asserted through the config, not only the helper: this term is in the list,
+    # so the check tracks GENERAL_TERMS rather than a term nobody uses.
+    assert scope.question_is_outside("பாடல் பற்றிச் சொல்") is False
+    assert scope.question_is_outside("பாடல்களில் அன்பு") is False
     assert scope._names_general("சங்க இலக்கியத்தில் அறம்", "சங்க இலக்கியம்") is True
     # …while a suffix on the term itself still matches.
     assert scope._names("புறநானூற்றின்", "புறநானூறு") is True

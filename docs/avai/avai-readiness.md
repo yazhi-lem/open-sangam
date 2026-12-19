@@ -82,11 +82,14 @@ Three limits worth knowing before trusting the rule:
   so a work or poet name carries the question into scope wherever it appears.
 - **The hand list is matched with a right boundary**, so `தமிழ்` no longer makes
   `தமிழ்நாட்டில்` or `தமிழ் சினிமா` look in scope, and `பொருள்` no longer
-  matches `பொருளாதாரம்`. Bare `தமிழ்` and `மொழி` are not in the list at all for
-  that reason.
-- **A question under eight characters is never judged**: it is a fragment
-  (`முல்லை?`), and the claim path abstains on it when there is nothing to cite.
-  The floor exists so `UPI என்ன?` is judged, not skipped.
+  matches `பொருளாதாரம்`. The boundary accepts the case ending the term takes
+  (`பொருளை`, `பாடலை`, `அறத்தை`) and a bare suffix after a consonant-final stem;
+  bare `தமிழ்` is not in the list at all, because as a standalone word it made any
+  current-affairs question look in scope.
+- **Length is not a signal.** Nothing is exempt for being short: `AI?` and `டிவி?`
+  are judged, and a fragment stays in scope by naming something (`முல்லை?`,
+  `கபிலர்?`) rather than by its size. Only greetings and acknowledgements are
+  skipped, and they are listed in the module.
 
 The deliberate trade-off: a bare thematic question that names nothing
 ("கற்பனையில் அன்பு எப்படி?") is refused rather than guessed at, since the themes

@@ -108,7 +108,18 @@ GENERAL_TERMS = (
     "யாப்பு",
     "அணி",
     "உரை",
+    "மொழி",
     "தமிழ் மொழி",
+    # The Tolkappiyam divisions, and case inflection as a topic. They have to be
+    # listed whole: "இலக்கணம்" never starts a word inside these compounds, so the
+    # word-start boundary rejects them by construction, and "யாப்பு"/"அணி" are
+    # prefixes there rather than words.
+    "யாப்பிலக்கணம்",
+    "அணியிலக்கணம்",
+    "எழுத்திலக்கணம்",
+    "சொல்லிலக்கணம்",
+    "பொருளிலக்கணம்",
+    "வேற்றுமை",
     "poem",
     "verse",
     "poet",
@@ -120,15 +131,16 @@ GENERAL_TERMS = (
     "grammar",
 )
 
-# Greetings and courtesies carry no subject, so they are never out of scope.
-CONVERSATIONAL = re.compile(
-    r"^(?:வணக்கம்|நலமா|வாழ்க|அன்புடையீர்|நன்றி|hello|hi|hey|thanks|thank you)\b",
-    re.IGNORECASE,
+# Greetings, courtesies and bare acknowledgements carry no subject, so they are
+# never out of scope. Tamil greetings are matched as a prefix (Tamil has no word
+# boundary for a trailing \b to find); the English ones need one, or "hi" would
+# match "history".
+CONVERSATIONAL_TA = re.compile(
+    r"^(?:வணக்கம்|நலமா|நலம்|வாழ்க|அன்புடையீர்|நன்றி|மிக்க நன்றி|சரி|ஆம்|ஓம்|இல்லை|மன்னிக்கவும்)"
 )
-
-# A question shorter than this is a fragment ("முல்லை?"), and refusing it would
-# be noise; the claim path still abstains on it when there is nothing to cite.
-MIN_QUESTION_CHARS = 8
+CONVERSATIONAL_EN = re.compile(
+    r"^(?:hello|hi|hey|thanks|thank you|ok|okay|yes|no|sorry)\b", re.IGNORECASE
+)
 
 
 def _load(path: Path) -> dict:
@@ -237,7 +249,7 @@ TRAILING_MARKS = "".join(chr(code) for code in range(0x0BBE, 0x0BCD + 1))
 MIN_STEM = 4
 
 
-def _stems(term: str) -> tuple[str, ...]:
+def _stems(term: str, min_len: int = MIN_STEM) -> tuple[str, ...]:
     """The term and the forms a Tamil case suffix can attach to.
 
     A work name loses its final vowel before a suffix — புறநானூறு appears as
@@ -247,7 +259,7 @@ def _stems(term: str) -> tuple[str, ...]:
     is still required to start a word, so the trim cannot wander into a
     compound.
     """
-    if len(term) < MIN_STEM:
+    if len(term) < min_len:
         return (term,)
     stems = [term]
     trimmed = term.rstrip(TRAILING_MARKS)
@@ -265,7 +277,7 @@ def _stems(term: str) -> tuple[str, ...]:
     # in its own right: "உரை" -> "உர" would match "உருவாக்க" (build), and
     # "மான்" -> "மா" would match "மாதிரி" (model), which is how a question about
     # building an AI model came back looking in scope.
-    return tuple(stem for stem in stems if len(stem) >= MIN_STEM)
+    return tuple(stem for stem in stems if len(stem) >= min_len)
 
 
 def _names(text: str, term: str) -> bool:
@@ -286,6 +298,22 @@ def _names(text: str, term: str) -> bool:
     return False
 
 
+# Case endings that follow a consonant-final stem directly. is_inflection holds
+# whole-word endings (சபை + யில்), so after the stem பொருள it does not know the
+# bare suffix in பொருளை - those are these.
+BARE_SUFFIXES = frozenset(
+    {
+        "ை", "ைப்", "ைக்", "ைத்", "ைச்",
+        "ில்", "ின்", "ால்", "ுக்கு", "ிற்கு", "ோடு", "ொடு", "ும்", "ே", "து",
+    }
+)
+
+
+def _is_boundary(tail: str, klass: str) -> bool:
+    """True when ``tail`` may follow the term: nothing, an inflection, or a bare case suffix."""
+    return not tail or is_inflection(tail, klass) or tail in BARE_SUFFIXES
+
+
 def _names_general(text: str, term: str) -> bool:
     """True when ``term`` is a whole word of ``text``, or carries only a case suffix.
 
@@ -297,7 +325,10 @@ def _names_general(text: str, term: str) -> bool:
     klass = noun_class(term)
     # The same stems a case suffix attaches to: சங்க இலக்கியம் appears as
     # சங்க இலக்கியத்தில், and the suffix belongs to the full term's noun class.
-    for stem in _stems(term):
+    # The stem floor is 2 here, not MIN_STEM: the boundary below is what guards
+    # this matcher, and a four-character term like அறம் needs its consonant-final
+    # stem (அறம) to reach அறத்தை.
+    for stem in _stems(term, min_len=2):
         index = text.find(stem)
         while index != -1:
             start_ok = index == 0 or not _word_char(text[index - 1])
@@ -308,7 +339,7 @@ def _names_general(text: str, term: str) -> bool:
             while end < len(rest) and _word_char(rest[end]):
                 end += 1
             tail = rest[:end]
-            if start_ok and (not tail or is_inflection(tail, klass)):
+            if start_ok and _is_boundary(tail, klass):
                 return True
             index = text.find(stem, index + 1)
     return False
@@ -320,9 +351,7 @@ def question_is_outside(query: str) -> bool:
     Deliberately conservative: unknown phrasings get refused, not guessed.
     """
     text = (query or "").strip()
-    if not text or len(text) < MIN_QUESTION_CHARS:
-        return False
-    if CONVERSATIONAL.match(text):
+    if not text or CONVERSATIONAL_TA.match(text) or CONVERSATIONAL_EN.match(text):
         return False
     lowered = text.lower()
     if VERSE_ID.search(lowered):
