@@ -2274,6 +2274,15 @@ def test_a_regenerated_manifest_is_visible_to_a_second_call(monkeypatch, tmp_pat
 
 
 def test_a_regenerated_graph_is_visible_to_a_second_call(monkeypatch, tmp_path):
+    """A regeneration whose mtime moves must not be served from the cache.
+
+    The rewrite is deliberately the same length (``400`` -> ``399``), which is
+    the case ``artifact_cache`` documents as undetectable when the timestamp does
+    not move as well - on Windows ``st_ctime`` is creation time and two writes in
+    the same tick collide, which made this test fail roughly once in three runs.
+    The timestamp is therefore forced here: the test asserts the cache re-checks
+    the file, not that the clock is fine-grained.
+    """
     written = tmp_path / "graph.json"
     written.write_text(
         json.dumps({"nodes": [{"id": "poem:kurunthokai", "weight": 400}], "edges": []}),
@@ -2289,6 +2298,8 @@ def test_a_regenerated_graph_is_visible_to_a_second_call(monkeypatch, tmp_path):
         json.dumps({"nodes": [{"id": "poem:kurunthokai", "weight": 399}], "edges": []}),
         encoding="utf-8",
     )
+    stamp = os.stat(written).st_mtime_ns + 1_000_000_000  # a second later
+    os.utime(written, ns=(stamp, stamp))
 
     second = get_collection_profile("kurunthokai")
     assert _checks(second)["graph"]["value"] == 399, "a regeneration was invisible"
