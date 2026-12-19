@@ -71,16 +71,21 @@ with a verse that happens to cite successfully. Two mechanisms, in this order
    `GENERAL_TERMS` and `LITERARY_TERMS` in that module are the only
    hand-maintained lists, for questions phrased in literary vocabulary without
    naming a work ("சங்க இலக்கியத்தில் அறம்", "அகப்பொருள்", "வெண்பா"). The second
-   is the closed Tolkappiyam set — the பா, பொருள், tiṇai and poetics words —
-   where a hand list is defensible because the vocabulary is historical and
-   finite.
+   is the Tamil literary vocabulary — the பா, பொருள் and tiṇai words,
+   Tolkappiyam's அணியியல் figures and the eight புறத்திணை names — where a hand
+   list is defensible because the vocabulary is historical. It is **not the whole
+   of Tolkappiyam**: the authoritative mapping of every value to a sutra is
+   #155's, and when that lands the terms should be read from it. A question
+   phrased in a term the list still lacks is refused with the out-of-scope
+   message, which is the wrong reason — that is the cost of an incomplete list,
+   and it is why the list is named in [`native-review.md`](native-review.md).
 
 So a new out-of-scope topic is **not** fixed by appending a word: it is already
 covered if it names nothing from the corpus, which is the common case. Add a
 keyword only for a topic that would otherwise look in scope — a question about
 AI that happens to contain a corpus word.
 
-Five limits worth knowing before trusting the rule:
+Six limits worth knowing before trusting the rule:
 
 - **Names are matched through case suffixes** (`குறுந்தொகை` → `குறுந்தொகையில்`),
   so a work or poet name carries the question into scope wherever it appears.
@@ -104,6 +109,14 @@ Five limits worth knowing before trusting the rule:
   "day" or "honey" with a Sangam citation. So `Tell me about bees` is refused
   while `What tiṇai is kurunthokai_100?` is not. Tamil questions are matched
   against the Tamil half, which is the richer vocabulary.
+- **A follow-up is judged as part of its conversation.** A continuation names
+  nothing of its own ("அதை விளக்கு", "ஏன்?", "explain more"), so the doors pass
+  `conversation_in_scope` — an explicit `context.poem`/`context.tinai` hint, or an
+  earlier in-scope turn in the same session — and the shape rule steps aside for
+  a message that reads as a follow-up: two words or fewer, or an opener-led one
+  of at most four. A topic switch is still judged (`crypto wallet எப்படி?` after
+  a question about குறுந்தொகை is refused), and the keyword pre-filter never
+  steps aside.
 
 One literary row stays refused on purpose: bare `துறை`, because it is also the
 ordinary word for "department", and listing it would let "வேலைவாய்ப்புத் துறை"

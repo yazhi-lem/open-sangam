@@ -16,8 +16,10 @@ from avai.citation_validator import ABSTENTION_MESSAGES_TA
 from avai.output_contract import finalize_text
 
 
-def _door(text: str, query: str):
-    return finalize_text(text, user_query=query).public_answer
+def _door(text: str, query: str, *, conversation_in_scope: bool = False):
+    return finalize_text(
+        text, user_query=query, conversation_in_scope=conversation_in_scope
+    ).public_answer
 
 
 # A perfectly valid, fully cited answer. If the question is outside the corpus it
@@ -255,6 +257,45 @@ def test_the_keyword_filter_still_wins_when_the_question_names_a_work():
     query = "குறுந்தொகை 100 பாடலையும் bitcoin பற்றியும் ஒப்பிடு."
 
     assert scope.carries_out_of_scope_keyword(query) is True
+    assert _door(_CITED, query).abstention_reason == "out_of_scope"
+
+
+# A conversation that is already about the corpus: a follow-up names nothing of
+# its own, so the door passes `conversation_in_scope` and the shape rule steps
+# aside for what reads as a continuation.
+_CONTINUATIONS = (
+    ("அதை விளக்கு", "தமிழ-follow-up"),
+    ("இன்னும் விளக்கு", "tamil-more"),
+    ("ஏன்?", "tamil-why"),
+    ("உதாரணம் தருக", "tamil-example"),
+    ("மேலும் சொல்", "tamil-further"),
+    ("explain more", "english-follow-up"),
+    ("why?", "english-why"),
+    ("continue", "english-continue"),
+    ("example please", "english-example"),
+)
+
+_TOPIC_SWITCHES = (
+    ("crypto wallet எப்படி?", "tamil-mixed-crypto"),
+    ("how do I buy a house on loan?", "english-loan"),
+    ("பங்குச் சந்தையில் முதலீடு", "tamil-market"),
+)
+
+
+@pytest.mark.parametrize("query,label", _CONTINUATIONS, ids=[q[1] for q in _CONTINUATIONS])
+def test_a_follow_up_in_an_in_scope_conversation_is_not_refused(query, label):
+    assert scope.looks_like_continuation(query) is True
+    assert _door(_CITED, query, conversation_in_scope=True).abstention_reason != "out_of_scope"
+
+
+@pytest.mark.parametrize("query,label", _TOPIC_SWITCHES, ids=[q[1] for q in _TOPIC_SWITCHES])
+def test_a_topic_switch_is_judged_even_mid_conversation(query, label):
+    """The exemption is for a follow-up, not for every later message."""
+    assert _door(_CITED, query, conversation_in_scope=True).abstention_reason == "out_of_scope"
+
+
+@pytest.mark.parametrize("query,label", _CONTINUATIONS, ids=[q[1] for q in _CONTINUATIONS])
+def test_a_follow_up_with_no_conversation_is_still_refused(query, label):
     assert _door(_CITED, query).abstention_reason == "out_of_scope"
 
 

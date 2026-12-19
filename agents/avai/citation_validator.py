@@ -1026,6 +1026,7 @@ class PulavarCitationValidator:
         raw_model_output: str,
         user_query: str = "",
         allow_abstention: bool = True,
+        conversation_in_scope: bool = False,
     ) -> PulavarAnswer:
         """Validates a model response deterministically.
 
@@ -1070,7 +1071,9 @@ class PulavarCitationValidator:
             )
 
         # Check for textual abstention signals in output or query
-        abstention_signal = self._detect_textual_abstention(raw_model_output, user_query)
+        abstention_signal = self._detect_textual_abstention(
+            raw_model_output, user_query, conversation_in_scope=conversation_in_scope
+        )
         if abstention_signal != "none":
             return self._build_abstention(
                 reason=abstention_signal,
@@ -1421,8 +1424,18 @@ class PulavarCitationValidator:
                 return False
         return True
 
-    def _detect_textual_abstention(self, text: str, query: str) -> AbstentionReason:
-        """Detects whether the query or response signals an abstention topic."""
+    def _detect_textual_abstention(
+        self, text: str, query: str, *, conversation_in_scope: bool = False
+    ) -> AbstentionReason:
+        """Detects whether the query or response signals an abstention topic.
+
+        ``conversation_in_scope`` says the turn continues a conversation that is
+        already about the corpus. The shape rule is then skipped, because a
+        continuation ("அதை விளக்கு", "ஏன்?", "explain more") names nothing of its
+        own and refusing it would answer a follow-up with "outside Sangam
+        literature" (#250). The keyword pre-filter still applies: a modern topic
+        is a modern topic whether or not the session started in scope.
+        """
         combined = f"{query} {text}".lower()
 
         # Out of scope topics (modern tech, modern foreign history, finance, sports).
@@ -1434,7 +1447,8 @@ class PulavarCitationValidator:
         # A question that names nothing from the corpus is not about the corpus
         # (#248). Keyword matching alone left every other topic answered with an
         # unrelated citation, so scope is decided by shape, like #195's authors.
-        if scope.question_is_outside(query):
+        continuing = conversation_in_scope and scope.looks_like_continuation(query)
+        if not continuing and scope.question_is_outside(query):
             return "out_of_scope"
 
         # Explicit Tamil abstention phrases from poet personas

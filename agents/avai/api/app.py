@@ -18,7 +18,7 @@ from google.adk.runners import Runner
 from google.genai import types
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from .. import auth, health, persistence, rate_limit, safety, telemetry
+from .. import auth, health, persistence, rate_limit, safety, scope, telemetry
 from ..citation_validator import PulavarCitationValidator
 from ..discussion import DiscussionError, run_discussion
 from ..output_contract import finalize_text
@@ -338,6 +338,14 @@ async def ask(
                 app_name=sessions.APP_NAME, user_id=user_id, session_id=session_id
             )
     sessions.touch(session_id, user_id)
+    # A follow-up names nothing of its own, so scope needs the conversation: an
+    # explicit corpus hint, or a turn earlier in this session that asked about
+    # the corpus. Without it a continuation was refused as out of scope (#250).
+    conversation_in_scope = bool(request.context.poem or request.context.tinai) or (
+        sessions.conversation_in_scope(session_id)
+    )
+    if not scope.question_is_outside(request.message):
+        sessions.mark_in_scope(session_id)
 
     outgoing_message = augment_with_context(request.message, request.context)
     content = types.Content(role="user", parts=[types.Part(text=outgoing_message)])
@@ -393,6 +401,7 @@ async def ask(
         final_text,
         user_query=request.message,
         validator=_citation_validator,
+        conversation_in_scope=conversation_in_scope,
     )
     if not final.output_safety.allowed:
         telemetry.inc(

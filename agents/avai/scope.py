@@ -30,7 +30,7 @@ vocabulary is read from the data, not written by hand:
 Two hand-maintained lists remain, and they are the only judgements here:
 `GENERAL_TERMS`, the literary vocabulary a question can be phrased in without
 naming a work or a poet ("சங்க இலக்கியத்தில் அறம்"), and `LITERARY_TERMS`, the
-closed Tolkappiyam set — the பா, பொருள், tiṇai and poetics words ("அகப்பொருள்",
+hand-listed Tamil literary vocabulary — the பா, பொருள், tiṇai and poetics words, Tolkappiyam's அணியியல் figures and the eight புறத்திணை names this list could source ("அகப்பொருள்",
 "வெண்பா", "மெய்ப்பாடு"). A closed historical set is defensible by hand in a way
 an open topic space is not.
 
@@ -144,13 +144,25 @@ GENERAL_TERMS = (
     "grammar",
 )
 
-# The closed Tolkappiyam set: the four பா, the பொருள் divisions, the three tiṇai
-# aspects, the poetics words, and the anthologies' grammar. Unlike modern topics
-# this is a finite historical vocabulary, so listing it by hand is defensible —
-# and necessary, because "Xபொருள்", "Xத்திணை", "Xப்பா" never start a word, so a
+# The literary vocabulary, hand-listed: the four பா, the பொருள் divisions, the
+# tiṇai aspects, the poetics words, Tolkappiyam's அணியியல் figures, the eight
+# புறத்திணை names, and the anthologies' grammar. Unlike modern topics this is a
+# historical vocabulary with an edge, so listing it by hand is defensible — and
+# necessary, because "Xபொருள்", "Xத்திணை", "Xப்பா" never start a word, so a
 # word-start boundary on "பொருள்"/"திணை" rejects them by construction. The #250
 # review found 15 literary questions refused with a message claiming they were
 # outside Sangam literature.
+#
+# This list is **not complete**, and the doc no longer says it is: it holds what
+# reviewers named, not the whole of Tolkappiyam. The authoritative mapping of
+# every value to a sutra is #155's, and when that lands these should be read
+# from it rather than enumerated here. A question phrased in a term the list
+# still lacks is refused with the out-of-scope message, which is the wrong
+# reason — the cost of an incomplete list, not a silent pass.
+#
+# Two of these are ordinary words as well: "காஞ்சி" is a city and "வாகை" a tree,
+# so a question about either is now in scope. That is the permissive direction,
+# and a wrong in-scope does not publish a false refusal.
 #
 # "துறை" is deliberately absent: it is also the ordinary word for "department",
 # so as a standalone term it would make "வேலைவாய்ப்புத் துறை பற்றி சொல்" look in
@@ -171,6 +183,20 @@ LITERARY_TERMS = (
     "கூற்று",
     "தொகைநூல்",
     "தொகைநூல்கள்",
+    # Tolkappiyam அணியியல்
+    "உவமை",
+    "உருவகம்",
+    "உலக வழக்கு",
+    # The eight புறத்திணை names the review enumerated. The remaining four of the
+    # twelve are not listed here because I could not source them; see #155.
+    "வெட்சி",
+    "வஞ்சி",
+    "உழிஞை",
+    "தும்பை",
+    "வாகை",
+    "காஞ்சி",
+    "பாடாண்",
+    "பொதுவியல்",
     "ஆசிரியப்பா",
     "கலிப்பா",
     "வஞ்சிப்பா",
@@ -476,6 +502,36 @@ def _without_courtesy(text: str) -> str:
     return stripped
 
 
+# A follow-up in an in-scope conversation names nothing of its own ("அதை விளக்கு",
+# "ஏன்?", "explain more"). These openers plus a short message are what the rule
+# treats as continuing rather than switching topic: a two-word message at any
+# shape, or an opener-led one of at most four words. "how do I buy a house" opens
+# with a marker but is too long, and "crypto wallet எப்படி?" opens with a noun, so
+# both are still judged.
+CONTINUATION_OPENERS = (
+    "அதை", "அதன்", "அதில்", "அந்த", "இதை", "இதன்", "இதில்", "இந்த",
+    "அவர்", "அவர்கள்", "அது", "இது", "அவை",
+    "ஏன்", "எப்படி", "எப்போது", "எத்தனை", "எவை", "மேலும்", "இன்னும்",
+    "தொடர்ந்து", "விளக்கு", "விளக்கவும்", "உதாரணம்", "சுருக்கமாக", "புரியவில்லை",
+    "it", "that", "this", "they", "why", "how", "more", "explain", "continue",
+    "example", "again", "and",
+)
+CONTINUATION_MAX_WORDS = 4
+FRAGMENT_MAX_WORDS = 2
+
+
+def looks_like_continuation(query: str) -> bool:
+    """True when a message reads as a follow-up rather than a new subject."""
+    words = (query or "").split()
+    if not words:
+        return False
+    if len(words) <= FRAGMENT_MAX_WORDS:
+        return True
+    if len(words) > CONTINUATION_MAX_WORDS:
+        return False
+    return words[0].strip(",.;:?!").lower() in CONTINUATION_OPENERS
+
+
 def question_is_outside(query: str) -> bool:
     """True when a question names nothing from the corpus.
 
@@ -499,6 +555,7 @@ def carries_out_of_scope_keyword(text: str) -> bool:
 
 __all__ = [
     "COLLECTION_TERMS",
+    "looks_like_continuation",
     "GENERAL_TERMS",
     "LITERARY_TERMS",
     "OUT_OF_SCOPE_KEYWORDS",

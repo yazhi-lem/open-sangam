@@ -18,7 +18,7 @@ from typing import Any, Optional
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 
-from . import telemetry
+from . import scope, telemetry
 from .output_contract import FinalAnswer, finalize_text
 
 logger = logging.getLogger(__name__)
@@ -123,6 +123,24 @@ def last_answer_event(context: Any) -> Optional[tuple[Any, str]]:
     agent_name = getattr(context, "agent_name", "")
     own = [item for item in candidates if getattr(item[0], "author", "") == agent_name]
     return own[-1] if own else candidates[-1]
+
+
+def _conversation_in_scope(context: Any) -> bool:
+    """True when an earlier user turn in this session asked about the corpus.
+
+    The scope rule judges one message at a time, and a follow-up ("அதை விளக்கு",
+    "ஏன்?") names nothing of its own, so the ADK door has to say which
+    conversation it is continuing (#250).
+    """
+    session = getattr(context, "session", None)
+    events = list(getattr(session, "events", None) or [])
+    if not events:
+        return False
+    for event in events[: _last_user_index(events) + 1]:
+        text = _content_text(getattr(event, "content", None)).strip()
+        if text and not scope.question_is_outside(text):
+            return True
+    return False
 
 
 def _user_query(context: Any) -> str:
@@ -273,7 +291,11 @@ def _empty_stream_response(llm_response: Any) -> LlmResponse:
 
 
 def _final_model_response(context: Any, llm_response: Any, full_text: str) -> LlmResponse:
-    result = finalize_text(full_text, user_query=_user_query(context))
+    result = finalize_text(
+        full_text,
+        user_query=_user_query(context),
+        conversation_in_scope=_conversation_in_scope(context),
+    )
     _mark_invocation_enforced(context)
     return llm_response.model_copy(
         update={"content": _replacement(result.enforcement_text)}
@@ -335,7 +357,11 @@ async def harness_after_agent_callback(
     if _seen(callback_context, event):
         return None
 
-    result = finalize_text(raw_text, user_query=_user_query(callback_context))
+    result = finalize_text(
+        raw_text,
+        user_query=_user_query(callback_context),
+        conversation_in_scope=_conversation_in_scope(callback_context),
+    )
     return _enforce(callback_context, event, raw_text, result)
 
 
