@@ -1,6 +1,6 @@
 # அவை — native review index
 
-**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184, #255) · **Verified: 2026-12-19 against `1db07bb4`**
+**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184, #255) · **Verified: 2026-12-19 against `af0758f7`**
 **Scope:** the one entry point for every Tamil surface in அவை that is waiting for a native-speaker sign-off.
 
 Most of it is not signed yet; a row that is signed says so. One named reviewer
