@@ -14,17 +14,30 @@ vocabulary is read from the data, not written by hand:
   * works — `data/texts/<work>/datapackage.json` `title`, plus `ta` in
     `data/library/catalog.json` for works with no verses yet, plus the romanised
     work id (English questions use `kurunthokai_100`, not குறுந்தொகை)
-  * poets — the `poet` labels in `data/knowledge/graph.json`
-  * themes — the `entity` labels in the same graph (`காதல் · love`), both halves,
-    which is what keeps "அன்பு" thematic rather than out of scope
-  * tiṇai — the `ta` names in `data/knowledge/tinai_context.json` (the graph's
-    tiṇai labels are romanised, so they are not enough on their own)
-  * verse ids — `kurunthokai_100`
+  * poets — the `poet` labels in `data/knowledge/graph.json`, plus the tiṇai
+    context's `topPoets` and `attested` Tamil names
+  * themes — the **Tamil half** of the `entity` labels (`காதல் · love`), which is
+    what keeps "அன்பு" thematic rather than out of scope. The English half is not
+    a scope signal: it is a bare common noun (`love`, `friend`, `honey`), and an
+    ordinary English word must not carry a current-affairs question into scope
+    (the #250 review). An English question is judged by work ids and the English
+    words of the hand list
+  * tiṇai — Tamil names from the graph's `karu`/`entity` labels and the context's
+    `attested` motifs; the graph's own tiṇai labels are romanised
+  * verse ids — `kurunthokai_100`, matched only when the prefix is a work id the
+    corpus actually has, so `test_123` is not a citation
 
-One hand-maintained list remains: `GENERAL_TERMS`, the literary vocabulary a
-legitimate question can be phrased in without naming a work or a poet
-("சங்க இலக்கியத்தில் அறம்", "யாப்பிலக்கணம்"). It is short on purpose and is the
-only part of this module that is a judgement rather than a read.
+Two hand-maintained lists remain, and they are the only judgements here:
+`GENERAL_TERMS`, the literary vocabulary a question can be phrased in without
+naming a work or a poet ("சங்க இலக்கியத்தில் அறம்"), and `LITERARY_TERMS`, the
+closed Tolkappiyam set — the பா, பொருள், tiṇai and poetics words ("அகப்பொருள்",
+"வெண்பா", "மெய்ப்பாடு"). A closed historical set is defensible by hand in a way
+an open topic space is not.
+
+A greeting is not a subject: a question that opens with one is judged on the
+rest ("நன்றி! எனக்கு ஒரு வங்கிக் கடன் வேண்டும்" asks about a bank loan, and a bank
+loan is not Sangam literature), while a bare greeting stays in scope because
+refusing it would be noise.
 
 The keyword list is kept in front of the shape rule, unchanged: it is cheap, it
 already matches the gold set's `out_of_scope` cases, and it lets a modern topic
@@ -55,7 +68,7 @@ TINAI_PATH = REPO_ROOT / "data" / "knowledge" / "tinai_context.json"
 GRAPH_PATH = REPO_ROOT / "data" / "knowledge" / "graph.json"
 
 TAMIL = re.compile(r"[\u0B80-\u0BFF]")
-VERSE_ID = re.compile(r"\b[a-z]+_\d+\b")
+VERSE_ID = re.compile(r"\b([a-z][a-z-]*)_\d+\b", re.IGNORECASE)
 
 # Modern topics that are out of scope whatever else the question names. The
 # original list from the validator, unchanged.
@@ -85,10 +98,11 @@ COLLECTION_TERMS = (
 )
 
 # The literary vocabulary a question can be asked in without naming a work, a
-# poet or a tiṇai. Hand-maintained: the one judgement in this module, and the one
-# set matched with a right boundary — see _names_general. Bare "தமிழ்" and
-# "மொழி" are deliberately absent: as standalone words they made "தமிழ்
-# சினிமாவில் சிறந்த படம் எது" look in scope.
+# poet or a tiṇai. Hand-maintained: the judgement in this module, and matched
+# with a right boundary — see _names_general. Bare "தமிழ்" and "மொழி" are
+# deliberately absent: as standalone words they made "தமிழ் சினிமாவில் சிறந்த
+# படம் எது" look in scope, and the English twin "tamil" was removed for the same
+# reason ("What are the Tamil Nadu election results?").
 GENERAL_TERMS = (
     "சங்கம்",
     "சங்க இலக்கியம்",
@@ -126,10 +140,46 @@ GENERAL_TERMS = (
     "tinai",
     "thinai",
     "sangam",
-    "tamil",
     "literature",
     "grammar",
 )
+
+# The closed Tolkappiyam set: the four பா, the பொருள் divisions, the three tiṇai
+# aspects, the poetics words, and the anthologies' grammar. Unlike modern topics
+# this is a finite historical vocabulary, so listing it by hand is defensible —
+# and necessary, because "Xபொருள்", "Xத்திணை", "Xப்பா" never start a word, so a
+# word-start boundary on "பொருள்"/"திணை" rejects them by construction. The #250
+# review found 15 literary questions refused with a message claiming they were
+# outside Sangam literature.
+#
+# "துறை" is deliberately absent: it is also the ordinary word for "department",
+# so as a standalone term it would make "வேலைவாய்ப்புத் துறை பற்றி சொல்" look in
+# scope — the same container-word defect this list exists to close. The literary
+# sense arrives through the compounds below; a Tamil reader asking about
+# "துறை" alone gets a refusal they can rephrase.
+LITERARY_TERMS = (
+    "செம்மொழித் தமிழ்",
+    "அகப்பொருள்",
+    "புறப்பொருள்",
+    "முப்பொருள்",
+    "முதற்பொருள்",
+    "கருப்பொருள்",
+    "உரிப்பொருள்",
+    "அகத்திணை",
+    "புறத்திணை",
+    "மெய்ப்பாடு",
+    "கூற்று",
+    "தொகைநூல்",
+    "தொகைநூல்கள்",
+    "ஆசிரியப்பா",
+    "கலிப்பா",
+    "வஞ்சிப்பா",
+    "வெண்பா",
+    "சந்தம்",
+)
+
+# Every hand-maintained term, matched with the right boundary.
+HAND_TERMS = (*GENERAL_TERMS, *LITERARY_TERMS)
 
 # Greetings, courtesies and bare acknowledgements carry no subject, so they are
 # never out of scope. Tamil greetings are matched as a prefix (Tamil has no word
@@ -148,6 +198,20 @@ def _load(path: Path) -> dict:
         return json.load(handle)
 
 
+def _load_optional(path: Path) -> dict:
+    """A vocabulary source, or ``{}`` when it is missing or unreadable.
+
+    A partial deploy, or a graph regeneration in progress, must not turn the
+    scope rule into an error inside the answer path: a source that will not load
+    only drops terms, so the rule gets stricter, never more permissive.
+    """
+    try:
+        return _load(path)
+    except (OSError, ValueError):
+        # reason: a missing vocabulary source only makes scope stricter
+        return {}
+
+
 def _work_names() -> Iterable[str]:
     """Tamil titles from the texts, plus the catalog's and the romanised ids."""
     for datapackage in sorted(TEXTS_DIR.glob("*/datapackage.json")):
@@ -162,19 +226,29 @@ def _work_names() -> Iterable[str]:
         if name and TAMIL.search(name):
             yield name
         yield datapackage.parent.name  # the romanised id, used in English questions
-    for work in _load(CATALOG_PATH).get("works", []):
+    for work in _load_optional(CATALOG_PATH).get("works", []):
         if work.get("ta"):
             yield work["ta"].strip()
         if work.get("id"):
             yield work["id"]
 
 
-def _graph_labels(*kinds: str) -> Iterable[str]:
-    """Labels of the given node kinds, split on the `` · `` the graph uses."""
-    for node in _load(GRAPH_PATH).get("nodes", []):
+def _graph_labels(*kinds: str, english: bool = True) -> Iterable[str]:
+    """Labels of the given node kinds, split on the `` · `` the graph uses.
+
+    ``english=False`` keeps only the Tamil half. The graph's English halves are
+    bare common nouns on the entity and motif nodes (``காதல் · love``,
+    ``வண்டு · beetle / bee``, ``அருவி · Waterfall``), so treating them as scope
+    vocabulary let any English question containing "friend", "day" or "honey" be
+    answered with a Sangam citation (the #250 review). An English question is
+    judged by work ids and the English hand list instead.
+    """
+    for node in _load_optional(GRAPH_PATH).get("nodes", []):
         if node.get("type") not in kinds:
             continue
-        for half in str(node.get("label") or "").split(" · "):
+        halves = str(node.get("label") or "").split(" · ")
+        parts = halves if english else halves[:1]
+        for half in parts:
             for part in half.split(" / "):
                 part = part.strip()
                 if part:
@@ -186,18 +260,51 @@ def _graph_labels(*kinds: str) -> Iterable[str]:
 
 def _poet_names() -> Iterable[str]:
     yield from _graph_labels("poet")
-    for alias, canonical in _load(POET_ALIASES_PATH).get("aliases", {}).items():
+    aliases = _load_optional(POET_ALIASES_PATH).get("aliases", {})
+    for alias, canonical in aliases.items():
         for name in (alias, canonical):
             if name and TAMIL.search(name):
                 yield name.strip()
 
 
 def _tinai_names() -> Iterable[str]:
-    for context in _load(TINAI_PATH).values():
-        if isinstance(context, dict) and context.get("ta"):
-            yield context["ta"].strip()
-        if isinstance(context, dict) and context.get("name_ta"):
-            yield context["name_ta"].strip()
+    """The Tamil names the tiṇai context holds: its poets and attested motifs.
+
+    The context has no ``ta``/``name_ta`` field — it carries ``topPoets`` and an
+    ``attested`` map of ``{cat: [{ta, en, count, samples}]}`` — so this reads
+    those, and tiṇai Tamil names themselves arrive from the graph's
+    ``karu``/``entity`` labels.
+    """
+    for context in _load_optional(TINAI_PATH).values():
+        if not isinstance(context, dict):
+            continue
+        for poet in context.get("topPoets") or ():
+            if isinstance(poet, dict) and poet.get("poet"):
+                yield str(poet["poet"]).strip()
+        for motifs in (context.get("attested") or {}).values():
+            for motif in motifs or ():
+                if isinstance(motif, dict) and motif.get("ta"):
+                    yield str(motif["ta"]).strip()
+
+
+def _id_key(value: str) -> str:
+    """A work id as the verse ids spell it: ``ainthinai-aimpathu`` -> flattened."""
+    return value.replace("-", "").replace("_", "")
+
+
+@lru_cache(maxsize=1)
+def _work_ids() -> frozenset[str]:
+    """Romanised work ids, flattened.
+
+    A verse id only means something if the work is one the corpus has, so
+    ``how do I parse test_123 field?`` is not a citation.
+    """
+    ids = {_id_key(path.parent.name) for path in TEXTS_DIR.glob("*/datapackage.json")}
+    for work in _load_optional(CATALOG_PATH).get("works", []):
+        identifier = str(work.get("id") or "").strip()
+        if identifier:
+            ids.add(_id_key(identifier))
+    return frozenset(ids)
 
 
 @lru_cache(maxsize=1)
@@ -208,7 +315,7 @@ def _entity_terms() -> tuple[str, ...]:
         *_work_names(),
         *_poet_names(),
         *_tinai_names(),
-        *_graph_labels("entity"),
+        *_graph_labels("entity", "karu", english=False),
         *COLLECTION_TERMS,
     )
     for term in labels:
@@ -221,7 +328,7 @@ def _entity_terms() -> tuple[str, ...]:
 def in_scope_terms() -> tuple[str, ...]:
     """Every term whose presence means "this question is about the corpus"."""
     seen: dict[str, None] = {}
-    for term in (*_entity_terms(), *GENERAL_TERMS):
+    for term in (*_entity_terms(), *HAND_TERMS):
         if term:
             seen.setdefault(term, None)
     return tuple(seen)
@@ -345,20 +452,44 @@ def _names_general(text: str, term: str) -> bool:
     return False
 
 
+COURTESY_TRIM = " \t\n,.!?;:\u2013\u2014-"
+
+
+def _without_courtesy(text: str) -> str:
+    """The question after a leading greeting or acknowledgement.
+
+    A courtesy says nothing about the subject: ``நன்றி! எனக்கு ஒரு வங்கிக்
+    கடன் வேண்டும்`` asks about a bank loan, and treating the greeting itself as
+    the scope signal served that question a Sangam citation (the #250 review).
+    A bare greeting trims to ``""`` and stays in scope, because refusing
+    "வணக்கம்" would be noise.
+    """
+    stripped = text
+    while stripped:
+        for pattern in (CONVERSATIONAL_TA, CONVERSATIONAL_EN):
+            match = pattern.match(stripped)
+            if match is not None:
+                stripped = stripped[match.end():].strip(COURTESY_TRIM)
+                break
+        else:
+            break
+    return stripped
+
+
 def question_is_outside(query: str) -> bool:
     """True when a question names nothing from the corpus.
 
     Deliberately conservative: unknown phrasings get refused, not guessed.
     """
-    text = (query or "").strip()
-    if not text or CONVERSATIONAL_TA.match(text) or CONVERSATIONAL_EN.match(text):
+    text = _without_courtesy((query or "").strip())
+    if not text:
         return False
     lowered = text.lower()
-    if VERSE_ID.search(lowered):
+    if any(_id_key(match.group(1)) in _work_ids() for match in VERSE_ID.finditer(lowered)):
         return False
     if any(_names(lowered, term.lower()) for term in _entity_terms()):
         return False
-    return not any(_names_general(lowered, term.lower()) for term in GENERAL_TERMS)
+    return not any(_names_general(lowered, term.lower()) for term in HAND_TERMS)
 
 
 def carries_out_of_scope_keyword(text: str) -> bool:
@@ -369,6 +500,7 @@ def carries_out_of_scope_keyword(text: str) -> bool:
 __all__ = [
     "COLLECTION_TERMS",
     "GENERAL_TERMS",
+    "LITERARY_TERMS",
     "OUT_OF_SCOPE_KEYWORDS",
     "carries_out_of_scope_keyword",
     "in_scope_terms",

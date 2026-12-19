@@ -64,32 +64,51 @@ with a verse that happens to cite successfully. Two mechanisms, in this order
    `பங்குச் சந்தை`, `விண்வெளி ஓடம்`, …). Cheap, and it refuses a modern topic even
    when the same question also names a work.
 2. **Shape rule.** If the question names **no** corpus entity — no work, poet,
-   tiṇai, theme label or verse id, in Tamil or in the romanised id — it is out of
-   scope. The vocabulary is read from the data (`data/texts/*/datapackage.json`
-   titles, `data/knowledge/graph.json` poets, entities and works,
-   `data/knowledge/tinai_context.json`), not written by hand; `GENERAL_TERMS` in
-   that module is the only hand-maintained list, for questions phrased in
-   literary vocabulary without naming a work ("சங்க இலக்கியத்தில் அறம்").
+   tiṇai, theme label, verse id or literary term, in Tamil or in the romanised
+   id — it is out of scope. The vocabulary is read from the data
+   (`data/texts/*/datapackage.json` titles, `data/knowledge/graph.json` poets,
+   entities and works, `data/knowledge/tinai_context.json`), not written by hand;
+   `GENERAL_TERMS` and `LITERARY_TERMS` in that module are the only
+   hand-maintained lists, for questions phrased in literary vocabulary without
+   naming a work ("சங்க இலக்கியத்தில் அறம்", "அகப்பொருள்", "வெண்பா"). The second
+   is the closed Tolkappiyam set — the பா, பொருள், tiṇai and poetics words —
+   where a hand list is defensible because the vocabulary is historical and
+   finite.
 
 So a new out-of-scope topic is **not** fixed by appending a word: it is already
 covered if it names nothing from the corpus, which is the common case. Add a
 keyword only for a topic that would otherwise look in scope — a question about
 AI that happens to contain a corpus word.
 
-Three limits worth knowing before trusting the rule:
+Five limits worth knowing before trusting the rule:
 
 - **Names are matched through case suffixes** (`குறுந்தொகை` → `குறுந்தொகையில்`),
   so a work or poet name carries the question into scope wherever it appears.
-- **The hand list is matched with a right boundary**, so `தமிழ்` no longer makes
+- **The hand lists are matched with a right boundary**, so `தமிழ்` no longer makes
   `தமிழ்நாட்டில்` or `தமிழ் சினிமா` look in scope, and `பொருள்` no longer
   matches `பொருளாதாரம்`. The boundary accepts the case ending the term takes
   (`பொருளை`, `பாடலை`, `அறத்தை`) and a bare suffix after a consonant-final stem;
   bare `தமிழ்` is not in the list at all, because as a standalone word it made any
-  current-affairs question look in scope.
+  current-affairs question look in scope, and the English `tamil` was removed for
+  the same reason.
 - **Length is not a signal.** Nothing is exempt for being short: `AI?` and `டிவி?`
   are judged, and a fragment stays in scope by naming something (`முல்லை?`,
-  `கபிலர்?`) rather than by its size. Only greetings and acknowledgements are
-  skipped, and they are listed in the module.
+  `கபிலர்?`) rather than by its size.
+- **A courtesy is not a subject.** A question that opens with a greeting or an
+  acknowledgement is judged on the rest of it — `நன்றி! எனக்கு ஒரு வங்கிக் கடன்
+  வேண்டும்` asks about a bank loan — while a bare greeting stays in scope,
+  because refusing `வணக்கம்` would be noise.
+- **An English question is judged by names and ids**, not by the graph's English
+  labels: those are bare common nouns (`காதல் · love`, `வண்டு · beetle / bee`),
+  and treating them as terms answered any English question containing "friend",
+  "day" or "honey" with a Sangam citation. So `Tell me about bees` is refused
+  while `What tiṇai is kurunthokai_100?` is not. Tamil questions are matched
+  against the Tamil half, which is the richer vocabulary.
+
+One literary row stays refused on purpose: bare `துறை`, because it is also the
+ordinary word for "department", and listing it would let "வேலைவாய்ப்புத் துறை"
+(the employment department) look in scope. The literary sense arrives through the
+compounds (`அகத்துறை`, `புறத்துறை`, `மெய்ப்பாடு`, …).
 
 The deliberate trade-off: a bare thematic question that names nothing
 ("கற்பனையில் அன்பு எப்படி?") is refused rather than guessed at, since the themes
