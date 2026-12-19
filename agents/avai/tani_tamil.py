@@ -157,21 +157,24 @@ def _parse(raw: dict) -> Lexicon:
             raise ValueError(f"loan entry needs a term and a replacement: {entry!r}")
     review = raw.get("review", {}) or {}
     native_review = review.get("native_review", "pending")
-    # The header and the entries cannot disagree. A file half-signed at the
-    # entry level with the header still saying "pending" is how a signed list
-    # keeps being reported as unsigned by everything that reads the header, and
-    # a header claiming "signed" over unreviewed entries is a claim with nothing
-    # behind it. Both are refused here rather than left to a test to notice.
-    reviewed = sum(1 for entry in (*loans, *allowed) if entry.reviewed)
-    if reviewed == 0:
+    # The header cannot claim more than the entries hold, in either direction.
+    # `signed` is a statement about the whole list, so it waits for the last
+    # entry: a file reviewed in passes stays `pending` and reports its remainder
+    # through `unreviewed_count`. The other direction is the one that matters
+    # more — a header saying `signed` over unreviewed entries is a claim with
+    # nothing behind it, and it is refused here rather than left to a test.
+    entries = (*loans, *allowed)
+    unreviewed = sum(1 for entry in entries if not entry.reviewed)
+    if unreviewed:
         if native_review != "pending":
             raise ValueError(
-                f"review.native_review is {native_review!r} with no reviewed entry"
+                f"review.native_review is {native_review!r} but {unreviewed} of "
+                f"{len(entries)} entries are still unreviewed"
             )
     else:
         if native_review != "signed":
             raise ValueError(
-                f"{reviewed} entries are reviewed but review.native_review is {native_review!r}; "
+                f"every entry is reviewed but review.native_review is {native_review!r}; "
                 "flip it in the same commit"
             )
         if not review.get("reviewer") or not review.get("signed_off"):
