@@ -339,14 +339,12 @@ def dataset_fingerprint(
     return hashlib.sha256(payload).hexdigest(), "provided_mapping"
 
 
-def run_settings(
-    dataset: dict[str, Any], *, dataset_path: Optional[Path] = None
-) -> dict[str, Any]:
+def run_settings(dataset: dict[str, Any]) -> dict[str, Any]:
     """Everything a reader needs to reproduce this run, and nothing secret."""
     from avai import config  # imported late: reads backend env at import
 
     model_config = config.get_model_config()
-    dataset_sha256, dataset_source = dataset_fingerprint(dataset, dataset_path)
+    dataset_sha256, dataset_source = dataset_fingerprint(dataset)
     return {
         "captured_at": datetime.now(timezone.utc).isoformat(),
         "dataset_id": dataset.get("dataset_id"),
