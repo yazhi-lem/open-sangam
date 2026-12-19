@@ -151,6 +151,32 @@ python -m avai.evals.qa_smoke
 This is not yet a formal `adk eval` evalset (that needs ADK's structured
 trajectory JSON format) — see `evals/qa_smoke.py`'s docstring.
 
+### Prompt tuning and evaluation v1 — `eval/avai_eval_v1.py`
+
+The locked 30-prompt experiment (dataset, rubric, baseline capture) has its own
+package, `eval/`, as the #222 review asked — no `prompt_tuning/` bucket, and the
+production eval scripts are not mixed in:
+
+| File | Role |
+|---|---|
+| `prompts/prompts_v1.json` | the locked dataset (30 prompts, 38 turns) |
+| `eval/rubric/rubric_v1.json` | the five-criterion rubric and its proposed thresholds |
+| `eval/avai_eval_v1.py` | baseline capture runner |
+| `eval/docs/EVALUATION_V1.md` | protocol: method, thresholds, blockers, limits |
+| `eval/reports/` | generated baselines — data, git-ignored |
+
+`eval/` is the v1 prompt-tuning experiment; `evals/` (plural) keeps the
+production eval scripts (`fast_eval.py`, `eval_pulavar_citations.py`, …).
+
+```bash
+cd agents
+python -m avai.eval.avai_eval_v1 --validate   # dataset + rubric only, no model
+python -m avai.eval.avai_eval_v1 --dry-run    # settings, still no model call
+```
+
+The runner refuses to write an estimated baseline when no provider credentials
+are configured.
+
 ### Choosing a model — `model_eval`
 
 `evals/model_eval.py` puts a real model behind the production path
