@@ -24,6 +24,10 @@ def _ttl_seconds() -> int:
 class _SessionRecord:
     user_id: str
     last_touched: float = field(default_factory=time.time)
+    # True once a turn in this session asked about the corpus. A follow-up names
+    # nothing of its own, so the scope rule needs the conversation to know the
+    # subject (#250).
+    in_scope: bool = False
 
 
 _sessions: dict[str, _SessionRecord] = {}
@@ -31,7 +35,25 @@ _sessions: dict[str, _SessionRecord] = {}
 
 def touch(session_id: str, user_id: str) -> None:
     """Record that `session_id` was just used (creating or refreshing it)."""
-    _sessions[session_id] = _SessionRecord(user_id=user_id, last_touched=time.time())
+    record = _sessions.get(session_id)
+    if record is None:
+        _sessions[session_id] = _SessionRecord(user_id=user_id)
+        return
+    record.last_touched = time.time()
+    record.user_id = user_id
+
+
+def mark_in_scope(session_id: str | None) -> None:
+    """Note that a turn in this session asked about the corpus."""
+    record = _sessions.get(session_id or "")
+    if record is not None:
+        record.in_scope = True
+
+
+def conversation_in_scope(session_id: str | None) -> bool:
+    """True when a turn in this session has already been about the corpus."""
+    record = _sessions.get(session_id or "")
+    return bool(record and record.in_scope)
 
 
 def exists(session_id: str) -> bool:

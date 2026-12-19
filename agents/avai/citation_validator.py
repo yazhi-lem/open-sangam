@@ -26,6 +26,7 @@ from .schemas import (
 )
 from .poem_names import resolve_work
 from .tani_tamil import is_inflection, load_lexicon, noun_class
+from . import scope
 from .tools.corpus import _VERSE_INDEX, get_verse
 
 logger = logging.getLogger(__name__)
@@ -1025,6 +1026,7 @@ class PulavarCitationValidator:
         raw_model_output: str,
         user_query: str = "",
         allow_abstention: bool = True,
+        conversation_in_scope: bool = False,
     ) -> PulavarAnswer:
         """Validates a model response deterministically.
 
@@ -1069,7 +1071,9 @@ class PulavarCitationValidator:
             )
 
         # Check for textual abstention signals in output or query
-        abstention_signal = self._detect_textual_abstention(raw_model_output, user_query)
+        abstention_signal = self._detect_textual_abstention(
+            raw_model_output, user_query, conversation_in_scope=conversation_in_scope
+        )
         if abstention_signal != "none":
             return self._build_abstention(
                 reason=abstention_signal,
@@ -1420,19 +1424,32 @@ class PulavarCitationValidator:
                 return False
         return True
 
-    def _detect_textual_abstention(self, text: str, query: str) -> AbstentionReason:
-        """Detects whether the query or response signals an abstention topic."""
+    def _detect_textual_abstention(
+        self, text: str, query: str, *, conversation_in_scope: bool = False
+    ) -> AbstentionReason:
+        """Detects whether the query or response signals an abstention topic.
+
+        ``conversation_in_scope`` says the turn continues a conversation that is
+        already about the corpus. The shape rule is then skipped, because a
+        continuation ("அதை விளக்கு", "ஏன்?", "explain more") names nothing of its
+        own and refusing it would answer a follow-up with "outside Sangam
+        literature" (#250). The keyword pre-filter still applies: a modern topic
+        is a modern topic whether or not the session started in scope.
+        """
         combined = f"{query} {text}".lower()
 
-        # Out of scope topics (modern tech, modern foreign history, finance, sports)
-        out_of_scope_keywords = [
-            "bitcoin", "cryptocurrency", "stock market", "javascript", "python programming",
-            "விண்வெளி ஓடம்", "வேற்றுக்கிரக", "பங்குச் சந்தை", "மின்னணு நாணயம்",
-            "spacecraft", "aeroplane", "quantum physics",
-        ]
-        for kw in out_of_scope_keywords:
-            if kw.lower() in combined:
-                return "out_of_scope"
+        # Out of scope topics (modern tech, modern foreign history, finance, sports).
+        # The list is a cheap pre-filter, not the rule: it catches a modern topic
+        # even when the question also names a work. The rule is below.
+        if scope.carries_out_of_scope_keyword(combined):
+            return "out_of_scope"
+
+        # A question that names nothing from the corpus is not about the corpus
+        # (#248). Keyword matching alone left every other topic answered with an
+        # unrelated citation, so scope is decided by shape, like #195's authors.
+        continuing = conversation_in_scope and scope.looks_like_continuation(query)
+        if not continuing and scope.question_is_outside(query):
+            return "out_of_scope"
 
         # Explicit Tamil abstention phrases from poet personas
         tamil_abstain_phrases = [

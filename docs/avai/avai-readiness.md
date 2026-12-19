@@ -54,6 +54,80 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 **Readiness**: engineering demo/beta **yes**; production/sovereign/child-safe
 **no**.
 
+## Scope: what decides whether a question is answered
+
+A question outside the corpus is refused as `out_of_scope`; it is not answered
+with a verse that happens to cite successfully. Two mechanisms, in this order
+(`agents/avai/scope.py`, #248):
+
+1. **Keyword pre-filter.** A short list of named modern topics (`bitcoin`,
+   `பங்குச் சந்தை`, `விண்வெளி ஓடம்`, …). Cheap, and it refuses a modern topic even
+   when the same question also names a work.
+2. **Shape rule.** If the question names **no** corpus entity — no work, poet,
+   tiṇai, theme label, verse id or literary term, in Tamil or in the romanised
+   id — it is out of scope. The vocabulary is read from the data
+   (`data/texts/*/datapackage.json` titles, `data/knowledge/graph.json` poets,
+   entities and works, `data/knowledge/tinai_context.json`), not written by hand;
+   `GENERAL_TERMS` and `LITERARY_TERMS` in that module are the only
+   hand-maintained lists, for questions phrased in literary vocabulary without
+   naming a work ("சங்க இலக்கியத்தில் அறம்", "அகப்பொருள்", "வெண்பா"). The second
+   is the Tamil literary vocabulary — the பா, பொருள் and tiṇai words,
+   Tolkappiyam's அணியியல் figures and the eight புறத்திணை names — where a hand
+   list is defensible because the vocabulary is historical. It is **not the whole
+   of Tolkappiyam**: the authoritative mapping of every value to a sutra is
+   #155's, and when that lands the terms should be read from it. A question
+   phrased in a term the list still lacks is refused with the out-of-scope
+   message, which is the wrong reason — that is the cost of an incomplete list,
+   and it is why the list is named in [`native-review.md`](native-review.md).
+
+So a new out-of-scope topic is **not** fixed by appending a word: it is already
+covered if it names nothing from the corpus, which is the common case. Add a
+keyword only for a topic that would otherwise look in scope — a question about
+AI that happens to contain a corpus word.
+
+Six limits worth knowing before trusting the rule:
+
+- **Names are matched through case suffixes** (`குறுந்தொகை` → `குறுந்தொகையில்`),
+  so a work or poet name carries the question into scope wherever it appears.
+- **The hand lists are matched with a right boundary**, so `தமிழ்` no longer makes
+  `தமிழ்நாட்டில்` or `தமிழ் சினிமா` look in scope, and `பொருள்` no longer
+  matches `பொருளாதாரம்`. The boundary accepts the case ending the term takes
+  (`பொருளை`, `பாடலை`, `அறத்தை`) and a bare suffix after a consonant-final stem;
+  bare `தமிழ்` is not in the list at all, because as a standalone word it made any
+  current-affairs question look in scope, and the English `tamil` was removed for
+  the same reason.
+- **Length is not a signal.** Nothing is exempt for being short: `AI?` and `டிவி?`
+  are judged, and a fragment stays in scope by naming something (`முல்லை?`,
+  `கபிலர்?`) rather than by its size.
+- **A courtesy is not a subject.** A question that opens with a greeting or an
+  acknowledgement is judged on the rest of it — `நன்றி! எனக்கு ஒரு வங்கிக் கடன்
+  வேண்டும்` asks about a bank loan — while a bare greeting stays in scope,
+  because refusing `வணக்கம்` would be noise.
+- **An English question is judged by names and ids**, not by the graph's English
+  labels: those are bare common nouns (`காதல் · love`, `வண்டு · beetle / bee`),
+  and treating them as terms answered any English question containing "friend",
+  "day" or "honey" with a Sangam citation. So `Tell me about bees` is refused
+  while `What tiṇai is kurunthokai_100?` is not. Tamil questions are matched
+  against the Tamil half, which is the richer vocabulary.
+- **A follow-up is judged as part of its conversation.** A continuation names
+  nothing of its own ("அதை விளக்கு", "ஏன்?", "explain more"), so the doors pass
+  `conversation_in_scope` — an explicit `context.poem`/`context.tinai` hint, or an
+  earlier in-scope turn in the same session — and the shape rule steps aside for
+  a message that reads as a follow-up: two words or fewer, or an opener-led one
+  of at most four. A topic switch is still judged (`crypto wallet எப்படி?` after
+  a question about குறுந்தொகை is refused), and the keyword pre-filter never
+  steps aside.
+
+One literary row stays refused on purpose: bare `துறை`, because it is also the
+ordinary word for "department", and listing it would let "வேலைவாய்ப்புத் துறை"
+(the employment department) look in scope. The literary sense arrives through the
+compounds (`அகத்துறை`, `புறத்துறை`, `மெய்ப்பாடு`, …).
+
+The deliberate trade-off: a bare thematic question that names nothing
+("கற்பனையில் அன்பு எப்படி?") is refused rather than guessed at, since the themes
+in the graph (`காதல்`, `அன்பு`, …) are what keep ordinary thematic phrasing in
+scope. A refusal the reader can rephrase beats an answer they cannot check.
+
 ## What must happen to call Avai complete
 
 1. **Data review (2–3 d + review).** Map each `mudhalporul`/`uripporul` value to a Tolkappiyam sutra, attach the exact line, and get a native Tamil reviewer sign-off. Update #155.
