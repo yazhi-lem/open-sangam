@@ -1,6 +1,6 @@
 # அவை — native review index
 
-**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184, #255) · **Verified: 2026-12-18 against `b4c5079f`**
+**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184, #255) · **Verified: 2026-12-19 against `1db07bb4`**
 **Scope:** the one entry point for every Tamil surface in அவை that is waiting for a native-speaker sign-off.
 
 Most of it is not signed yet; a row that is signed says so. One named reviewer
@@ -20,7 +20,7 @@ second worksheet to find. Code cannot sign any of them.
 | Model answers — 100-answer citation sample | [`citation-gate.md`](citation-gate.md): the method, the verdicts and the command that writes the table | per-row `reviewer` column; cited-answer rate | #200 | valav-lem |
 | Claim-level Tamil judgement rules — tiṇai assertion vs request vocabulary, akam-only coverage, poet attribution vocabulary, and the new footnote instruction sentence (`agents/avai/instructions.py` rule 4) | [`avai-claims-tamil-review.md`](avai-claims-tamil-review.md) | per-row `Decision` + signature | #220 | parottaaah |
 | Reference resolution — 70 case-marked work names, 5 locator cases, line units (`வரி`/`அடி`/`line`), ordinals, the collection-total rule, the year/edition stems (`பதிப்ப-`/`ஆண்ட-`/`edition`/`year`), 2 tool error strings (`agents/avai/tools/corpus.py`: `பாடல் எண் தவறானது`, `பாடலைக் கண்டுபிடிக்க முடியவில்லை`) | [`avai-p1-tamil-reference-review.md`](avai-p1-tamil-reference-review.md) | per-row `Decision` + signature | #221 | parottaaah |
-| Prompt-tuning dataset — 30 prompts / 38 turns, the Tamil, Tanglish and English prompt wording (`native_review: draft_pending`) | `agents/avai/prompts/prompts_v1.json` | `native_review` + reviewer and date in `revisions` | #255 | parottaaah |
+| Prompt-tuning dataset — 30 prompts / 38 turns, the Tamil, Tanglish and English prompt wording (`native_review: draft_pending`; v1.2 carries the wording corrections from the #255 review, the sign-off is still outstanding) | `agents/avai/prompts/prompts_v1.json` | `native_review` + reviewer and date in `revisions` | #255 | parottaaah |
 
 ## What the gates do today
 
