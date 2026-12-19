@@ -92,7 +92,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 19 | `COPY.onboarding.paths.ask.title` | ஒரு புலவரிடம் கேளுங்கள் | — |
 | 20 | `COPY.onboarding.paths.ask.body` | ஒரு வினா, ஒரு புலவர், சான்றுடன் விடை. | — |
 | 21 | `COPY.onboarding.paths.discuss.title` | அவையைக் கூட்டுங்கள் | — |
-| 22 | `COPY.onboarding.paths.discuss.body` | ஒரு தலைப்பை முன்வையுங்கள்; புலவர்கள் தம்முள் உரையாடுவர், நக்கீரர் தொகுத்துரைப்பார். | Lands with a semicolon where the other two paths use a full stop; check the register matches. |
+| 22 | `COPY.onboarding.paths.discuss.body` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம்முள் உரையாடுவர், நக்கீரர் தொகுத்துரைப்பார். | Lands with a semicolon where the other two paths use a full stop; check the register matches. |
 | 23 | `COPY.onboarding.paths.records.title` | பதிவுகளைப் பாருங்கள் | — |
 | 24 | `COPY.onboarding.paths.records.body` | ஒவ்வொரு அவையும் சான்றுகளுடன் சேமிக்கப்படும்; குறிப்பு எழுதலாம், பதிவிறக்கலாம். | — |
 | 25 | `COPY.onboarding.next` | அடுத்து | — |
@@ -174,14 +174,14 @@ sign-off, and each row below still appears in the table with its new text.
 | 101 | `COPY.discuss.again` | புதிய தலைப்பு | — |
 | 102 | `COPY.discuss.saved` | இந்த அவை பதிவுகளில் சேமிக்கப்பட்டது | — |
 | 103 | `COPY.discuss.openRecord` | பதிவைத் திற | — |
-| 104 | `COPY.records.title` | ஆய்வுப் பதிவுகள் | `ஆய்வுப் பதிவுகள்` here, `பதிவுகள்` in the tab bar and in COPY.records.back: one thing under two names. |
+| 104 | `COPY.records.title` |  பதிவுகள் | `ஆய்வுப் பதிவுகள்` here, `பதிவுகள்` in the tab bar and in COPY.records.back: one thing under two names. |
 | 105 | `COPY.records.lead` | ஒவ்வொரு வினாவும் அவையும் சான்றுகளுடன் இங்குச் சேரும். | — |
 | 106 | `COPY.records.empty` | இன்னும் பதிவு இல்லை. ஒரு வினா கேளுங்கள் அல்லது அவையைக் கூட்டுங்கள். | — |
 | 107 | `COPY.records.kindAsk` | வினா | — |
 | 108 | `COPY.records.kindDiscuss` | அவை | — |
 | 109 | `COPY.records.local` | பதிவுகள் இந்தக் கருவியிலேயே சேமிக்கப்படுகின்றன. | — |
-| 110 | `COPY.records.turns` | 1 உரைகள் | The sample for `(n)` renders "1 உரைகள்": the classifier stays plural with the numeral one. Same for COPY.records.verses. Number agreement is a native-reviewer decision. |
-| 111 | `COPY.records.verses` | 1 பாடல்கள் | See COPY.records.turns: "1 பாடல்கள்" keeps the plural after ஒன்று. |
+| 110 | `COPY.records.turns` | 1 உரை | The sample for `(n)` renders "1 உரைகள்": the classifier stays plural with the numeral one. Same for COPY.records.verses. Number agreement is a native-reviewer decision. |
+| 111 | `COPY.records.verses` | 1 பாடல் | See COPY.records.turns: "1 பாடல்கள்" keeps the plural after ஒன்று. |
 | 112 | `COPY.records.download` | பதிவிறக்கு | — |
 | 113 | `COPY.records.formats.markdown` | எழுத்து (.md) | — |
 | 114 | `COPY.records.formats.json` | தரவு (.json) | — |
@@ -398,8 +398,8 @@ in Tamil numerals (௧, ௨, … ௰).
 | # | Key | Current text | Concern |
 |---:|---|---|---|
 | 273 | `COPY.suvadi.title` | ஓலைச் சுவடி | Valav asked for an Olai Suvadi at the close of each அவை (2026-12-18). Also the heading of the image's first leaf. |
-| 274 | `COPY.suvadi.lead` | அவை நிறைந்தது. அதன் சுருக்கம் இதோ ஓலைச் சுவடியாக: ஒவ்வொரு புலவரின் இறுதி உரையும் தொகுப்புரையும் சான்றுப் பாடல்களும். | Also shown on an ask session's record, where no அவை sat; is நிறைந்தது right there? |
-| 275 | `COPY.suvadi.leaves` | 1 ஏடுகள் கொண்ட சுவடி | Screen-reader label of the leaf list, rendered with a count. ஏடு for one leaf. |
+| 274 | `COPY.suvadi.lead` | அவை நிறைவுற்றது. அதன் சுருக்கம் இதோ ஓலைச் சுவடியாக: ஒவ்வொரு புலவரின் இறுதி உரையும் தொகுப்புரையும் சான்றுப் பாடல்களும். | Also shown on an ask session's record, where no அவை sat; is நிறைந்தது right there? |
+| 275 | `COPY.suvadi.leaves` | 1 ஏடு கொண்ட சுவடி | Screen-reader label of the leaf list, rendered with a count. ஏடு for one leaf. |
 | 276 | `COPY.suvadi.question` | வினா | Heading of a question leaf in an ask session's சுவடி. |
 | 277 | `COPY.suvadi.silent` | சான்றுடன் பேச இயலாமையால் விலகி நின்றார். | The leaf of a pulavar whose every turn was set aside. |
 | 278 | `COPY.suvadi.colophon` | சங்கப் பாடல்களைச் சான்றாகக் கொண்டு, செயற்கை நுண்ணறிவுப் புலவர்கள் உரைத்தவை இவை. ஆய்வுக்கு மூலப் பாடலைப் படித்து உறுதிசெய்க. | The last leaf: says the text is machine-made and points to the source verse. Drawn into the saved image too. |
@@ -417,8 +417,8 @@ Fill both fields, replace the rows whose wording changed, and set
 Both are validated by the build gates, so a malformed value leaves அவை
 switched off.
 
-- Reviewer: (unfilled)
-- Signed: (unfilled)
+- Reviewer: (PREETHI2107)
+- Signed: (2026-12-19)
 
 ## Reviewer checklist
 
