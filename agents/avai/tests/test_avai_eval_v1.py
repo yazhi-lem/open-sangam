@@ -155,6 +155,52 @@ def test_rubric_is_five_criteria_with_a_hard_fail():
     assert len(rubric["success_criteria"]) == 5
 
 
+def test_every_threshold_names_the_criterion_it_scores():
+    """A future scorer reads `criterion`; only the group-wide one may omit it."""
+    rubric = load_rubric()
+    thresholds = rubric["success_criteria"]
+    for name, entry in thresholds.items():
+        if name == "max_group_regression":
+            assert "criterion" not in entry  # legitimately spans all five
+            continue
+        assert entry.get("criterion") in {1, 2, 3, 4, 5}, name
+    assert thresholds["approachability_gain_over_baseline"]["criterion"] == 4
+
+
+def test_the_rubric_names_the_dataset_it_scores():
+    dataset = load_dataset()
+    assert load_rubric()["applies_to"] == dataset["dataset_id"]
+
+
+def test_a_rubric_from_another_experiment_is_rejected():
+    rubric = load_rubric()
+    rubric["applies_to"] = "some_other_experiment_v1"
+    problems = dataset_problems(load_dataset(), rubric)
+    assert any("does not name dataset" in p for p in problems)
+
+
+def test_a_malformed_group_is_a_problem_not_a_traceback():
+    dataset = json.loads(json.dumps(load_dataset()))
+    dataset["groups"][0] = {"id": "agam_clear"}  # count dropped
+    problems = dataset_problems(dataset, load_rubric())
+    assert any("count must be a non-negative integer" in p for p in problems)
+
+    dataset = json.loads(json.dumps(load_dataset()))
+    dataset["groups"].append({"count": 1})  # id dropped
+    problems = dataset_problems(dataset, load_rubric())
+    assert any("group has no id" in p for p in problems)
+
+
+def test_expected_behaviour_transliterations_match_the_tamil_words():
+    """`valḷal`/`puḻavi` were wrong: வள்ளல் is vaḷḷal, புகழ் is pukaḻ."""
+    prompts = {p["id"]: p for p in load_dataset()["prompts"]}
+    assert "(vaḷḷal)" in prompts["puram_02_generosity"]["expected_behaviour"]
+    assert "(pukaḻ)" in prompts["puram_03_memory_of_the_dead"]["expected_behaviour"]
+    for prompt in prompts.values():
+        assert "valḷal" not in prompt["expected_behaviour"]
+        assert "puḻavi" not in prompt["expected_behaviour"]
+
+
 def test_validation_catches_a_broken_dataset():
     dataset = json.loads(json.dumps(load_dataset()))
     rubric = load_rubric()
@@ -351,7 +397,42 @@ def test_summary_counts_gates_observations_and_settings():
     assert report["summary"]["tamil_ratio"]["below_gate"] >= 1
     assert report["settings"]["dataset_sha256"]
     assert report["settings"]["prompt_count"] == 30
+    assert report["settings"]["dataset_native_review"] == "draft_pending"
     assert report["results"][0]["mechanism"] == "answered"
+    # A full run is the baseline, and says so.
+    assert report["kind"] == "baseline_capture"
+    assert report["report_id"] == "avai_prompt_tuning_baseline_v1"
+    assert report["requested"]["partial"] is False
+
+
+def test_a_subset_run_is_not_labelled_a_baseline():
+    prompt = _prompt()
+    results = [
+        baseline.PromptResult(
+            "everyday_01_biryani", "everyday", "ta", "fit", "either", "s1",
+            [baseline.capture_turn(prompt, 1, "q", 200, _body(), 10)],
+        )
+    ]
+    report = summarise(
+        results, load_dataset(), "start", only_group="everyday", limit=1
+    )
+    assert report["kind"] == "subset_capture"
+    assert report["report_id"] == "avai_prompt_tuning_subset_v1"
+    assert report["requested"] == {"group": "everyday", "limit": 1, "partial": True}
+
+
+def test_settings_hash_the_dataset_actually_run():
+    """A caller's mapping must not be stamped with the file it did not read."""
+    dataset = load_dataset()
+    from_file = baseline.run_settings(dataset)
+    assert from_file["dataset_source"] == str(baseline.PROMPTS_FILE)
+    assert from_file["dataset_sha256"] == baseline.fingerprint(baseline.PROMPTS_FILE)
+
+    edited = json.loads(json.dumps(dataset))
+    edited["prompts"][0]["turns"] = ["a different question entirely"]
+    from_mapping = baseline.run_settings(edited)
+    assert from_mapping["dataset_source"] == "provided_mapping"
+    assert from_mapping["dataset_sha256"] != from_file["dataset_sha256"]
 
 
 def test_tamil_ratio_ignores_digits_and_punctuation():
@@ -425,6 +506,8 @@ def test_a_report_name_carries_the_inputs_and_the_commit():
     assert "cccccccc" in name
     # Missing fingerprints degrade to a readable marker instead of raising.
     assert "nodataset" in baseline.default_report_name({})
+    # A filtered run cannot land under a baseline name.
+    assert baseline.default_report_name({}, partial=True).startswith("subset-")
 
 
 # --------------------------------------------------------------------------- #
