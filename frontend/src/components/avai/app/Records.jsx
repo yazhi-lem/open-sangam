@@ -17,6 +17,7 @@ import { COPY, COUNCIL, STAGE_LABELS, councilMember, formatDate, verseLabel } fr
 import { entryToMarkdown, entryVerseIds, getEntry, removeEntry } from '../../../data/avaiJournal'
 import { DiscussionTranscript } from './Discussion'
 import { Emblem, VerseChips } from './parts'
+import OlaiSuvadi from './OlaiSuvadi'
 import RecordCard from './RecordCard'
 
 const T = COPY.records
@@ -295,6 +296,8 @@ export function RecordDetail({ onJournalChange }) {
               <VerseChips ids={record ? (record.cited_verses || []).map((v) => v.verse_id) : entryVerseIds(local)} limit={40} />
             </div>
           )}
+
+          {local && <OlaiSuvadi entry={local} />}
 
           {record && (
             <Notes

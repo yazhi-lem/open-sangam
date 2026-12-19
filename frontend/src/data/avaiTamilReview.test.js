@@ -81,6 +81,7 @@ const APP_SURFACE = [
   'src/components/avai/app/AvaiIntro.jsx',
   'src/components/avai/app/HomeView.jsx',
   'src/components/avai/app/introTimeline.js',
+  'src/components/avai/app/OlaiSuvadi.jsx',
   'src/components/avai/app/Onboarding.jsx',
   'src/components/avai/app/parts.jsx',
   'src/components/avai/app/Records.jsx',

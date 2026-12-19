@@ -43,14 +43,15 @@ the முப்பால் verdict labels, the fallback prose, the roster stat
 title — was **unlisted until #214** and is listed by hand in § App surface
 strings.
 
-- **224 live rows** from `avaiCouncil.js`: § Strings has 171 numbered rows, of
-  which rows 8 and 9 are marked removed, plus 55 in § அவை மண்டபம் strings.
-  Counted from the tables below, not from the source file.
+- **234 live rows** from `avaiCouncil.js`: § Strings has 171 numbered rows, of
+  which rows 8 and 9 are marked removed, plus 55 in § அவை மண்டபம் strings
+  and 10 in § ஓலைச் சுவடி. Counted from the tables below, not from the source
+  file.
 - **+46 strings** elsewhere on the `/avai` surface (§ App surface strings).
-  **270 live rows in total** (272 numbered), none of them signed, plus the
+  **280 live rows in total** (282 numbered), none of them signed, plus the
   pre-reads.
-- 8 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
-  `respondsTo`, `round`, `turns`, `verses`). Each is shown as rendered with the
+- 9 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
+  `respondsTo`, `round`, `turns`, `verses`, `leaves`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs
   review, and a function row's "Current text" is that rendering, not a
   template.
@@ -97,7 +98,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 19 | `COPY.onboarding.paths.ask.title` | ஒரு புலவரிடம் கேளுங்கள் | — |
 | 20 | `COPY.onboarding.paths.ask.body` | ஒரு வினா, ஒரு புலவர், சான்றுடன் விடை. | — |
 | 21 | `COPY.onboarding.paths.discuss.title` | அவையைக் கூட்டுங்கள் | — |
-| 22 | `COPY.onboarding.paths.discuss.body` | ஒரு தலைப்பை முன்வையுங்கள்; புலவர்கள் தம்முள் உரையாடுவர், நக்கீரர் தொகுத்துரைப்பார். | Lands with a semicolon where the other two paths use a full stop; check the register matches. |
+| 22 | `COPY.onboarding.paths.discuss.body` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம்முள் உரையாடுவர், நக்கீரர் தொகுத்துரைப்பார். | Lands with a semicolon where the other two paths use a full stop; check the register matches. |
 | 23 | `COPY.onboarding.paths.records.title` | பதிவுகளைப் பாருங்கள் | — |
 | 24 | `COPY.onboarding.paths.records.body` | ஒவ்வொரு அவையும் சான்றுகளுடன் சேமிக்கப்படும்; குறிப்பு எழுதலாம், பதிவிறக்கலாம். | — |
 | 25 | `COPY.onboarding.next` | அடுத்து | — |
@@ -179,14 +180,14 @@ sign-off, and each row below still appears in the table with its new text.
 | 101 | `COPY.discuss.again` | புதிய தலைப்பு | — |
 | 102 | `COPY.discuss.saved` | இந்த அவை பதிவுகளில் சேமிக்கப்பட்டது | — |
 | 103 | `COPY.discuss.openRecord` | பதிவைத் திற | — |
-| 104 | `COPY.records.title` | ஆய்வுப் பதிவுகள் | `ஆய்வுப் பதிவுகள்` here, `பதிவுகள்` in the tab bar and in COPY.records.back: one thing under two names. |
+| 104 | `COPY.records.title` |  பதிவுகள் | `ஆய்வுப் பதிவுகள்` here, `பதிவுகள்` in the tab bar and in COPY.records.back: one thing under two names. |
 | 105 | `COPY.records.lead` | ஒவ்வொரு வினாவும் அவையும் சான்றுகளுடன் இங்குச் சேரும். | — |
 | 106 | `COPY.records.empty` | இன்னும் பதிவு இல்லை. ஒரு வினா கேளுங்கள் அல்லது அவையைக் கூட்டுங்கள். | — |
 | 107 | `COPY.records.kindAsk` | வினா | — |
 | 108 | `COPY.records.kindDiscuss` | அவை | — |
 | 109 | `COPY.records.local` | பதிவுகள் இந்தக் கருவியிலேயே சேமிக்கப்படுகின்றன. | — |
-| 110 | `COPY.records.turns` | 1 உரைகள் | The sample for `(n)` renders "1 உரைகள்": the classifier stays plural with the numeral one. Same for COPY.records.verses. Number agreement is a native-reviewer decision. |
-| 111 | `COPY.records.verses` | 1 பாடல்கள் | See COPY.records.turns: "1 பாடல்கள்" keeps the plural after ஒன்று. |
+| 110 | `COPY.records.turns` | 1 உரை | The sample for `(n)` renders "1 உரைகள்": the classifier stays plural with the numeral one. Same for COPY.records.verses. Number agreement is a native-reviewer decision. |
+| 111 | `COPY.records.verses` | 1 பாடல் | See COPY.records.turns: "1 பாடல்கள்" keeps the plural after ஒன்று. |
 | 112 | `COPY.records.download` | பதிவிறக்கு | — |
 | 113 | `COPY.records.formats.markdown` | எழுத்து (.md) | — |
 | 114 | `COPY.records.formats.json` | தரவு (.json) | — |
@@ -393,6 +394,26 @@ to `true`. Review them as files:
 | 271 | `COPY.library.draft` | வரைவு: தமிழ் மீள்பார்வைக்குக் காத்திருக்கிறது | — |
 | 272 | `COPY.library.notFound` | இந்த முன்வாசிப்பு கிடைக்கவில்லை, அல்லது அதன் நாள் இன்னும் வரவில்லை. | — |
 
+### ஓலைச் சுவடி
+
+The palm-leaf bundle shown when an அவை closes and on each record, and saved as
+an image (2026-12-18). The leaves themselves carry the session's text, shown as
+the API sent it; only the words below are the app's own. Leaf numbers are drawn
+in Tamil numerals (௧, ௨, … ௰).
+
+| # | Key | Current text | Concern |
+|---:|---|---|---|
+| 273 | `COPY.suvadi.title` | ஓலைச் சுவடி | Valav asked for an Olai Suvadi at the close of each அவை (2026-12-18). Also the heading of the image's first leaf. |
+| 274 | `COPY.suvadi.lead` | அவை நிறைவுற்றது. அதன் சுருக்கம் இதோ ஓலைச் சுவடியாக: ஒவ்வொரு புலவரின் இறுதி உரையும் தொகுப்புரையும் சான்றுப் பாடல்களும். | Also shown on an ask session's record, where no அவை sat; is நிறைந்தது right there? |
+| 275 | `COPY.suvadi.leaves` | 1 ஏடு கொண்ட சுவடி | Screen-reader label of the leaf list, rendered with a count. ஏடு for one leaf. |
+| 276 | `COPY.suvadi.question` | வினா | Heading of a question leaf in an ask session's சுவடி. |
+| 277 | `COPY.suvadi.silent` | சான்றுடன் பேச இயலாமையால் விலகி நின்றார். | The leaf of a pulavar whose every turn was set aside. |
+| 278 | `COPY.suvadi.colophon` | சங்கப் பாடல்களைச் சான்றாகக் கொண்டு, செயற்கை நுண்ணறிவுப் புலவர்கள் உரைத்தவை இவை. ஆய்வுக்கு மூலப் பாடலைப் படித்து உறுதிசெய்க. | The last leaf: says the text is machine-made and points to the source verse. Drawn into the saved image too. |
+| 279 | `COPY.suvadi.download` | சுவடியைப் படமாகப் பதிவிறக்கு | Is படம் acceptable for "image", or is ஓவியம் better? |
+| 280 | `COPY.suvadi.share` | சுவடியைப் பகிர் | Shown only where the phone can share a file. |
+| 281 | `COPY.suvadi.drawing` | சுவடி எழுதப்படுகிறது… | While the image is drawn. |
+| 282 | `COPY.suvadi.failed` | சுவடியைப் படமாக்க இயலவில்லை. மீண்டும் முயலுங்கள். | — |
+
 ## Sign-off
 
 Fill both fields, replace the rows whose wording changed, and set
@@ -402,8 +423,8 @@ Fill both fields, replace the rows whose wording changed, and set
 Both are validated by the build gates, so a malformed value leaves அவை
 switched off.
 
-- Reviewer: (unfilled)
-- Signed: (unfilled)
+- Reviewer: (PREETHI2107)
+- Signed: (2026-12-19)
 
 ## Reviewer checklist
 
