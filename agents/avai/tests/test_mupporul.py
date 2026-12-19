@@ -72,10 +72,19 @@ def test_every_source_is_attributed(tinai):
             assert source["retrieved"], source["source_id"]
             assert source["transcription_checked"] is True
             assert source["quote_scope"] in {"value", "sutra", "section"}, source["source_id"]
-            assert source["source_reviewed"] is False, (
-                "flip source_reviewed only after a reviewer, a date and an "
-                "edition are recorded (see docs/avai/mupporul-review-packet.md)"
-            )
+            # A reviewed source must show the evidence. This used to assert
+            # `is False`, i.e. the test failed the day a reviewer signed a value
+            # — a check blocking the sign-off it exists to protect (#214). The
+            # schema refuses a bare `true`, and this names what is missing.
+            if source["source_reviewed"]:
+                assert source.get("reviewed_by"), (
+                    f"{source['source_id']}: reviewed with no reviewer "
+                    "(see docs/avai/mupporul-review-packet.md)"
+                )
+                assert source.get("reviewed_on"), f"{source['source_id']}: reviewed with no date"
+                assert source.get("edition") or source.get("sutra"), (
+                    f"{source['source_id']}: reviewed with no edition or sutra"
+                )
 
 
 @pytest.mark.parametrize("tinai", TINAIS)
