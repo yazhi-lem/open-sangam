@@ -94,9 +94,30 @@ def test_a_fully_signed_lexicon_loads(tmp_path):
             "1 of 2 entries are still unreviewed",
         ),
         ({"reviewed": True, "native_review": "signed"}, "name its reviewer"),
-        ({"reviewed": True, "native_review": "signed", "reviewer": "Preethi"}, "name its reviewer"),
+        (
+            {"reviewed": True, "native_review": "signed", "reviewer": "Preethi"},
+            "name the date it was signed",
+        ),
+        (
+            {"reviewed": True, "native_review": "signed", "reviewer": "Preethi",
+             "signed_off": "whenever"},
+            "must be a YYYY-MM-DD date",
+        ),
+        (
+            {"reviewed": True, "native_review": "signed", "reviewer": "Preethi",
+             "signed_off": "2026-02-30"},
+            "must be a YYYY-MM-DD date",
+        ),
     ],
-    ids=["header-lags", "header-leads-nothing-reviewed", "header-leads-partial", "no-reviewer", "no-date"],
+    ids=[
+        "header-lags",
+        "header-leads-nothing-reviewed",
+        "header-leads-partial",
+        "no-reviewer",
+        "no-date",
+        "date-not-a-date",
+        "date-not-a-day",
+    ],
 )
 def test_a_half_signed_lexicon_is_refused(tmp_path, kwargs, reason):
     """The header cannot claim more than the entries hold, in either direction.
@@ -108,6 +129,25 @@ def test_a_half_signed_lexicon_is_refused(tmp_path, kwargs, reason):
     with pytest.raises(ValueError) as caught:
         load_lexicon(path)
     assert reason in str(caught.value)
+
+
+def test_a_string_false_does_not_count_as_a_sign_off(tmp_path):
+    """The lexicon is hand-edited JSON, so `"reviewed": "false"` is a real typo.
+
+    `bool("false")` is True, which would let a file signed nowhere carry the
+    `signed` header - the overclaim this loader exists to refuse, reached through
+    a type.
+    """
+    path = tmp_path / "lexicon.json"
+    payload = json.loads(_lexicon_file(tmp_path, reviewed=False, native_review="pending").read_text(encoding="utf-8"))
+    for entry in payload["loans"] + payload["allowed"]:
+        entry["reviewed"] = "false"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    lexicon = load_lexicon(path)
+
+    assert lexicon.native_review == "pending"
+    assert lexicon.unreviewed_count == 2
 
 
 def test_a_review_in_passes_stays_pending(tmp_path):
