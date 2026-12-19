@@ -1,12 +1,13 @@
 {
   "rubric_id": "avai_prompt_tuning_rubric_v1",
-  "version": "1.1",
+  "version": "1.2",
   "status": "proposed_pending_lead_confirmation",
   "scale": {"min": 1, "max": 5},
   "applies_to": "avai_prompt_tuning_v1",
   "revisions": [
     {"version": "1.0", "date": "2026-12-13", "change": "initial rubric: five criteria, anchors, five thresholds, scoring rules"},
-    {"version": "1.1", "date": "2026-12-13", "change": "scoring coverage only, no anchor or threshold changed: added the proposed participation cap block and criterion 1 reference to it, added the Sangam-term gloss expectation to criterion 4 and scoring_rules"}
+    {"version": "1.1", "date": "2026-12-13", "change": "scoring coverage only, no anchor or threshold changed: added the proposed participation cap block and criterion 1 reference to it, added the Sangam-term gloss expectation to criterion 4 and scoring_rules"},
+    {"version": "1.2", "date": "2026-12-19", "change": "structure only, no anchor or threshold changed: approachability_gain_over_baseline now names criterion 4 like its siblings, so a scorer that reads `criterion` treats every named threshold the same way"}
   ],
   "unchanged_by_rule": "The rubric, the anchors and the thresholds are identical for the baseline and for every tuned round. Changing any of them invalidates the comparison.",
   "criteria": [
@@ -80,7 +81,8 @@
     },
     "approachability_gain_over_baseline": {
       "threshold": 0.5,
-      "across": "mean of criterion 4 over all 30 prompts"
+      "across": "mean of criterion 4 over all 30 prompts",
+      "criterion": 4
     },
     "max_group_regression": {
       "threshold": 0.3,

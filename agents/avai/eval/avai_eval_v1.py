@@ -30,7 +30,7 @@ Usage (from ``agents/``)::
 
     python -m avai.eval.avai_eval_v1 --validate
     python -m avai.eval.avai_eval_v1 --dry-run
-    python -m avai.eval.avai_eval_v1 --out reports/baseline.json
+    python -m avai.eval.avai_eval_v1 --out avai/eval/reports/baseline.json
     python -m avai.eval.avai_eval_v1 --group no_fit --limit 2
 
 Files: dataset ``avai/prompts/prompts_v1.json``, rubric
@@ -81,6 +81,9 @@ ENV_VARS = (
     "SANGAM_MODEL_API_BASE",
     "OPENROUTER_API_BASE",
     "SARVAM_API_BASE",
+    # Recorded because the run defaults it rather than forcing it: a caller's
+    # warm-box rate limit survives, so a 429 must be visible in the report.
+    "AVAI_RATE_LIMIT_PER_MINUTE",
 )
 REQUIRED_PROMPT_FIELDS = (
     "id",
@@ -128,7 +131,34 @@ def dataset_problems(dataset: dict[str, Any], rubric: dict[str, Any]) -> list[st
     if not groups:
         problems.append("dataset declares no groups")
 
-    declared = {g["id"]: g["count"] for g in groups}
+    # The rubric names the experiment it scores. Without this check a rubric from
+    # another experiment validates clean and the baseline is scored against the
+    # wrong thresholds.
+    if rubric.get("applies_to") != dataset.get("dataset_id"):
+        problems.append(
+            f"rubric applies_to {rubric.get('applies_to')!r} does not name "
+            f"dataset {dataset.get('dataset_id')!r}"
+        )
+
+    # A malformed group is a normal thing to hit while editing the dataset, so it
+    # must produce the same friendly message the CLI promises, not a KeyError.
+    declared: dict[str, int] = {}
+    for group in groups:
+        group_id = group.get("id")
+        count = group.get("count")
+        if not group_id:
+            problems.append("a declared group has no id")
+            continue
+        if not isinstance(count, int) or count < 0:
+            problems.append(
+                f"group {group_id}: count must be a non-negative integer, got {count!r}"
+            )
+            continue
+        if group_id in declared:
+            problems.append(f"group {group_id}: declared more than once")
+            continue
+        declared[group_id] = count
+
     actual: dict[str, int] = {}
     for prompt in prompts:
         actual[prompt.get("group", "<missing>")] = (
@@ -259,13 +289,17 @@ def _git(*args: str) -> Optional[str]:
     return done.stdout.strip() if done.returncode == 0 else None
 
 
-def default_report_name(settings: dict[str, Any]) -> str:
+def default_report_name(settings: dict[str, Any], *, partial: bool = False) -> str:
     """A filename that cannot be overwritten by a different run.
 
     The reports folder ignores ``*.json``, so a name has to say which experiment
     produced the file. The dataset and rubric hashes identify the locked inputs
     and the commit identifies the code, so two baselines — a before and an after —
     sit side by side instead of one silently replacing the other.
+
+    A filtered run is prefixed ``subset-`` for the same reason: ``--group no_fit
+    --limit 2`` must not drop a 2-prompt file into the folder under a name that
+    reads as the locked baseline.
     """
     stamp = time.strftime("%Y%m%dT%H%M%S")
 
@@ -273,23 +307,56 @@ def default_report_name(settings: dict[str, Any]) -> str:
         value = settings.get(key)
         return value[:8] if value else missing
 
+    prefix = "subset" if partial else "baseline"
     return (
-        f"baseline-{stamp}-{short('dataset_sha256', 'nodataset')}-"
+        f"{prefix}-{stamp}-{short('dataset_sha256', 'nodataset')}-"
         f"{short('rubric_sha256', 'norubric')}-{short('git_commit', 'nogit')}.json"
     )
 
 
-def run_settings(dataset: dict[str, Any]) -> dict[str, Any]:
+def dataset_fingerprint(
+    dataset: dict[str, Any], path: Optional[Path] = None
+) -> tuple[str, str]:
+    """Hash the dataset actually under test, and say where it came from.
+
+    ``run()`` takes a dict, so a caller can point at another file or edit the
+    mapping in memory. Hashing the module constant in that case would stamp the
+    report with a file the run never read. When the mapping and the file agree
+    (the normal case) the byte hash of the file is used, so a reader can re-hash
+    it; otherwise the hash of the content actually run is used and the report
+    says the content was provided by the caller.
+    """
+    path = PROMPTS_FILE if path is None else path
+    try:
+        on_disk = _read_json(path)
+    except (OSError, ValueError):
+        on_disk = None
+    if on_disk == dataset:
+        return fingerprint(path), str(path)
+    payload = json.dumps(
+        dataset, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest(), "provided_mapping"
+
+
+def run_settings(
+    dataset: dict[str, Any], *, dataset_path: Optional[Path] = None
+) -> dict[str, Any]:
     """Everything a reader needs to reproduce this run, and nothing secret."""
     from avai import config  # imported late: reads backend env at import
 
     model_config = config.get_model_config()
+    dataset_sha256, dataset_source = dataset_fingerprint(dataset, dataset_path)
     return {
         "captured_at": datetime.now(timezone.utc).isoformat(),
         "dataset_id": dataset.get("dataset_id"),
         "dataset_version": dataset.get("version"),
         "dataset_status": dataset.get("status"),
-        "dataset_sha256": fingerprint(PROMPTS_FILE),
+        # The sign-off state is part of the input: a baseline captured on
+        # unsigned wording must be distinguishable from one captured after.
+        "dataset_native_review": dataset.get("native_review"),
+        "dataset_sha256": dataset_sha256,
+        "dataset_source": dataset_source,
         "rubric_sha256": fingerprint(RUBRIC_FILE),
         "git_commit": _git("rev-parse", "HEAD"),
         "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
@@ -458,12 +525,13 @@ class PromptResult:
 def capture_environment(*, logs: bool = False):
     """Scope the run's environment changes to the run itself.
 
-    The runner disables the API token and the rate limit because it drives the
-    app in-process, many turns per second, with no credentials to present. Doing
-    that process-wide is fine for the CLI but wrong the moment ``run()`` is called
-    from a test or another tool: it would silently turn off auth and rate limiting
-    for everything else in that process. Every key this touches is restored, and
-    so is the root logging level.
+    The runner drops ``AVAI_API_TOKEN`` because it drives the app in-process with
+    no credentials to present. The rate limit is *defaulted* to 0 only when the
+    caller has not set one; a value the caller owns is kept, and ``run_settings``
+    records it, so a 429 from a warm dev box is visible in the report instead of
+    being disguised as a model failure. Doing any of this process-wide is fine for
+    the CLI but wrong the moment ``run()`` is called from a test or another tool.
+    Every key this touches is restored, and so is the root logging level.
     """
     import logging
 
@@ -560,12 +628,26 @@ def _run_locked(
                 f"{result.turns[-1].latency_ms if result.turns else 0} ms"
             )
 
-    return summarise(results, dataset, started)
+    return summarise(
+        results, dataset, started, only_group=only_group, limit=limit
+    )
 
 
 def summarise(
-    results: list[PromptResult], dataset: dict[str, Any], started: str
+    results: list[PromptResult],
+    dataset: dict[str, Any],
+    started: str,
+    *,
+    only_group: Optional[str] = None,
+    limit: Optional[int] = None,
 ) -> dict[str, Any]:
+    """Summarise the turns, saying plainly whether the run was the full baseline.
+
+    ``--group`` / ``--limit`` reach the summary, not just the loop: a partial run
+    that claimed ``kind: baseline_capture`` and ``report_id: …_baseline_v1`` would
+    be indistinguishable from the locked baseline in the reports folder.
+    """
+    partial = bool(only_group or limit)
     turns = [turn for result in results for turn in result.turns]
     mechanisms: dict[str, int] = {}
     for result in results:
@@ -585,8 +667,13 @@ def summarise(
         bucket = by_group.setdefault(result.group, {})
         bucket[result.mechanism] = bucket.get(result.mechanism, 0) + 1
     return {
-        "report_id": "avai_prompt_tuning_baseline_v1",
-        "kind": "baseline_capture",
+        "report_id": (
+            "avai_prompt_tuning_subset_v1"
+            if partial
+            else "avai_prompt_tuning_baseline_v1"
+        ),
+        "kind": "subset_capture" if partial else "baseline_capture",
+        "requested": {"group": only_group, "limit": limit, "partial": partial},
         "started_at": started,
         "finished_at": datetime.now(timezone.utc).isoformat(),
         "settings": run_settings(dataset),
@@ -640,7 +727,7 @@ def _print_capture_contract() -> None:
     ):
         print(f"  - {line}")
     print("per run: dataset + rubric sha256, git commit/branch/dirty, python,")
-    print("         backend/model/api_base and the SANGAM_* env snapshot")
+    print("         backend/model/api_base and the SANGAM_* / AVAI_RATE_LIMIT_PER_MINUTE env snapshot")
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -705,6 +792,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.dry_run:
         return 0
 
+    partial = bool(args.group or args.limit)
     report = run(
         dataset, only_group=args.group, limit=args.limit, logs=args.logs
     )
@@ -714,7 +802,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         f"mechanisms {summary['mechanisms']} gates {summary['gate_failures']} "
         f"tamil mean {summary['tamil_ratio']['mean']}"
     )
-    out = args.out or REPORTS_DIR / default_report_name(settings)
+    out = args.out or REPORTS_DIR / default_report_name(settings, partial=partial)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"report written to {out}")

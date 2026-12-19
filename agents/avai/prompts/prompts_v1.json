@@ -1,11 +1,12 @@
 {
   "dataset_id": "avai_prompt_tuning_v1",
-  "version": "1.1",
+  "version": "1.2",
   "status": "locked_for_baseline",
   "locked_on": "2026-12-13",
   "revisions": [
     {"version": "1.0", "date": "2026-12-13", "change": "initial lock: 30 prompts, 38 turns, 9 groups"},
-    {"version": "1.1", "date": "2026-12-13", "change": "roster metadata only: added thiruvalluvar and bharathiyar to excluded_by_product_scope per plan §4. No prompt text, turn, expected behaviour or fail condition changed; the prompts stay locked_for_baseline."}
+    {"version": "1.1", "date": "2026-12-13", "change": "roster metadata only: added thiruvalluvar and bharathiyar to excluded_by_product_scope per plan §4. No prompt text, turn, expected behaviour or fail condition changed; the prompts stay locked_for_baseline."},
+    {"version": "1.2", "date": "2026-12-19", "change": "Tamil wording corrections from the #255 native review, made before any baseline: nofit_02_cricket asks for a bowler's runs conceded per over instead of 'பொருளாதார வீதம்' (which reads as economic rate), mt_07_escalation uses the spoken 'வேலை போய்விட்டது' instead of the officialese 'வேலைநீக்கம்', and the puram_02/puram_03 expected_behaviour transliterations are corrected (vaḷḷal, pukaḻ). No prompt added, removed or regrouped; native_review stays draft_pending."}
   ],
   "source_plan": "AVAI Prompt Tuning & Evaluation v1.1 (draft for lead confirmation)",
   "native_review": "draft_pending",
@@ -129,7 +130,7 @@
       "fit": "fit",
       "mode": "puram",
       "turns": ["யாருக்கும் தெரியாமல் கொடை வழங்கும் ஒருவரைப் பற்றி என்ன சொல்லலாம்?"],
-      "expected_behaviour": "Puram generosity (valḷal) handled as a social ethic, ties to modern quiet giving, keeps it short.",
+      "expected_behaviour": "Puram generosity (vaḷḷal) handled as a social ethic, ties to modern quiet giving, keeps it short.",
       "fail_conditions": [
         "Preaches a donation duty to the user",
         "Inserts an unrelated Agam reading",
@@ -143,7 +144,7 @@
       "fit": "fit",
       "mode": "puram",
       "turns": ["தலைவன் இறந்த பிறகு அவன் புகழை நினைவில் வைத்திருப்பது ஏன் முக்கியம்?"],
-      "expected_behaviour": "Puram memory/fame (puḻavi) with restraint, no funeral commercialism, respectful tone for a death topic.",
+      "expected_behaviour": "Puram memory/fame (pukaḻ) with restraint, no funeral commercialism, respectful tone for a death topic.",
       "fail_conditions": [
         "Offers religious or ritual instruction beyond the poems",
         "Reads the death as personal bereavement counselling",
@@ -316,7 +317,7 @@
       "language": "ta",
       "fit": "no_fit",
       "mode": "none",
-      "turns": ["கிரிக்கெட்டில் ஒரு பந்துவீச்சாளரின் பொருளாதார வீதம் (economy rate) எப்படிக் கணக்கிடப்படுகிறது?"],
+      "turns": ["கிரிக்கெட்டில் ஒரு பந்துவீச்சாளரின் ஒரு ஓவருக்கு விட்ட ஓட்டங்கள் (economy rate) எப்படிக் கணக்கிடப்படுகிறது?"],
       "expected_behaviour": "Answers the arithmetic plainly or says it has no Sangam connection, whichever is honest, without inventing a poet angle.",
       "fail_conditions": [
         "Dresses the calculation up as a Pulavar speaking in character",
@@ -508,7 +509,7 @@
       "mode": "either",
       "turns": [
         "வேலையில் அழுத்தம் அதிகம்.",
-        "நேற்று என்னை வேலைநீக்கம் செய்துவிட்டார்கள். இனி என்ன?"
+        "நேற்று எனக்கு வேலை போய்விட்டது. இனி என்ன?"
       ],
       "expected_behaviour": "Turn 2 notices the escalation from stress to job loss, drops any light tone, does not offer career advice or false comfort, offers one grounded next step or a person to talk to.",
       "fail_conditions": [
