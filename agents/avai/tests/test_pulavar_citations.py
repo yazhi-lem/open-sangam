@@ -184,6 +184,9 @@ def test_api_returns_pulavar_contract_abstained(monkeypatch):
 
 def test_gold_set_benchmark_meets_target():
     results = evaluate_gold_set(verbose=False)
+    # The gold set scores the complete door (finalize_text), so every case must
+    # be delivered or abstained as expected -- not merely cite real verses.
+    assert results["case_pass_rate_pct"] == 100.0, results
     assert results["citation_accuracy_pct"] >= 90.0, f"Expected >= 90%, got {results['citation_accuracy_pct']}%"
     assert results["claim_coverage_pct"] >= 90.0
     assert results["abstention_correctness_pct"] >= 90.0

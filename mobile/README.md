@@ -6,10 +6,20 @@ and the app opens straight at `/avai` (`server.appStartPath`). Questions still
 go to the Avai API over the network.
 
 The APK carries only the Avai shell (#215): `scripts/build-web.mjs` builds
-`frontend/avai.html` (`AVAI_ONLY=1`), so the reader, the 3D world and the poem
-chunks stay out of the package (~2.5 MB of web assets instead of ~100 MB). The
-build output is `index.html` + `assets/` + the Avai brand kit, which is what
-`cap sync` copies into `android/app/src/main/assets/public`.
+`frontend/avai.html` (`AVAI_ONLY=1`), so the reader and the poem chunks stay out
+of the package (~3.3 MB of web assets instead of ~100 MB; the அவை 3D world is
+part of the app, so its chunk stays). The build output is `index.html` +
+`assets/` + the Avai brand kit, which is what `cap sync` copies into
+`android/app/src/main/assets/public`.
+
+The size is measured on every build and checked against a budget in
+`scripts/apkBudget.mjs` (9 MB download / 18 MB payload / 4.5 MB web assets,
+set from the 7.0 MB / 14.3 MB build of 2026-12-16). A build over budget fails
+`android-apk.yml` before the artifact is uploaded, so the limit is enforced
+rather than reported. Raising a limit is a deliberate commit that says why. A
+measurement that reads 0 for any field fails the check instead of passing it: the
+web-asset count drops to 0 if `cap sync` ever stops writing the build under
+`assets/public/`, and a budget that can read 0 is not measuring anything.
 
 Nothing here deploys the site. Both builds are gated on the same native sign-off:
 the site keeps `VITE_ENABLE_AVAI` off while `docs/avai/TAMIL_REVIEW.md` has no
@@ -33,6 +43,12 @@ Every PR or push that touches `mobile/` or `frontend/` runs
 An artifact whose name ends in `-offline` was built without
 `VITE_AVAI_API_URL`: the app opens and the UI works, but it only shows its
 offline fallbacks.
+
+A build that compiled is not a build that installs. Before an APK is attached to
+a release or handed to a tester, run
+[`DEVICE_CHECKLIST.md`](DEVICE_CHECKLIST.md) on a real low-cost phone, and write
+the release note from [`RELEASE_NOTES.md`](RELEASE_NOTES.md) — the checklist and
+the note are what turn an artifact into a release.
 
 ## What the app needs from the API
 
@@ -83,3 +99,9 @@ VITE_AVAI_API_URL=https://<avai-api> npm run apk:debug
   without it. `npm test` covers it.
 - `scripts/make_icons.py`: regenerates launcher icons and splash from
   `frontend/public/brand/avai/icon-maskable-512.png`.
+- [`DEVICE_CHECKLIST.md`](DEVICE_CHECKLIST.md): the 15-step on-device run and
+  the run record it fills in. It decides whether an artifact is installable, so
+  run it before an APK is attached to a release or handed to a tester.
+- [`RELEASE_NOTES.md`](RELEASE_NOTES.md): the questions every release note must
+  answer, the fill-in template, and the rule that a note follows a completed
+  checklist.

@@ -58,6 +58,14 @@ jobs:
         working-directory: frontend
         run: npm test
 
+      # The mobile guards (#214 Tamil review gate, #215 size budget) live in
+      # mobile/scripts and are pure Node: no install, no Android SDK. Nothing in
+      # CI ran them, so the budget could be edited into always-pass and every
+      # run would stay green — the same defect the budget exists to prevent.
+      - name: Run mobile script tests
+        working-directory: mobile
+        run: npm test
+
       - name: Build frontend
         working-directory: frontend
         run: npm run build
@@ -132,6 +140,10 @@ jobs:
       - name: Run fast deterministic evaluation
         working-directory: agents
         run: python -m avai.evals.fast_eval
+
+      - name: Run door-aware gold evaluation
+        working-directory: agents
+        run: python -m avai.evals.eval_pulavar_citations
 
       - name: Compile Avai package
         run: python -m compileall -q agents/avai

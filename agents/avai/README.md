@@ -339,7 +339,9 @@ curl "localhost:8080/avai/records?user_id=researcher-1" -H "X-Avai-Admin-Token: 
 
 Storage uses `AVAI_RECORDS_DATABASE_URL`, else `AVAI_DATABASE_URL`, else a
 local SQLite file in `data/generated/`. Cloud Run disk is ephemeral, so set a
-database URL in production; `/avai/capabilities` reports `research_records.durable`.
+database URL in production and make sure the revision can reach it;
+`/avai/capabilities` reports `research_records.durable` (a URL is configured),
+`durable_via` (which variable won) and `reachable` (the store answered a query).
 The summary is derived from validated citations only; nothing is generated.
 `AVAI_RECORDS=off` turns recording off.
 

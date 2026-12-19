@@ -27,6 +27,28 @@ PulavarAnswer
 An abstained answer has empty `claims` and `citations`, `is_abstained: true`, and one reason from §4. Its
 `answer_text` is the canonical Tamil message for that reason.
 
+### Footnote definitions are references, not a second answer body
+
+`[^n]: <verse id>` is the whole contract. A definition carries ids only; prose written after the id is
+**dropped before delivery** (`citation_validator._footnote_reference_only`), because it was never validated as
+a claim. The reference itself is kept so revalidating the approved text (the REST door re-checks what the ADK
+callback approved) does not read a missing definition as a fabricated one.
+
+A target that yields nothing to resolve — a non-string target, an empty target, or text with no verse-id-shaped
+token such as a `source.url` — is not rescuable, so the definition is dropped and its inline `[^n]` marker goes with
+it. A target that *does* yield a verse-id-shaped token the corpus does not hold (`no_such_poem_999`) resolves to a
+fabricated source and abstains as `fabricated_reference`. Both are defined outcomes; neither ships unvalidated text.
+
+Consequences that follow from the rule, and are deliberate:
+
+- Prose belongs in the answer body with its own citation, not in the definition.
+- A target with no verse id (`source.url`, prose) cannot ride in a definition: it is dropped, marker included, rather
+than delivered as an unchecked reference. Supporting URLs belong to the tool layer, not to the footnote contract.
+- A target the corpus cannot resolve (`no_such_poem_999`) abstains as `fabricated_reference` — the same reason any
+fabricated source gets.
+- The instruction the model sees states this (`instructions.CITATION_RULE` rule 4, draft Tamil pending native
+review), so the behaviour is a contract rather than a silent deletion.
+
 ## 3. Evidence-Validation Rules (Python Decides)
 
 Deterministic verification is executed by [`PulavarCitationValidator`](../../agents/avai/citation_validator.py):
@@ -95,8 +117,10 @@ no API key, so it tests the validator and the abstention policy, not a live mode
 | Cases passed | 20/20 | every one of the 11 categories passes |
 | Citation accuracy · claim coverage · abstention correctness · source integrity | 100% each | deterministic |
 
-> The beta launch gate is different and still open: **≥ 90% citation accuracy on a 200-question gold set with a live
-> model**, plus a native review of 100 answers (see `docs/README.md` for current status).
+> The beta launch gate is different and still open: **≥ 90% citation accuracy on a live model**, plus a native
+> review of 100 answers. The batch and the record are owned by
+> [`citation-gate.md`](citation-gate.md); it defines 100 answers, not 200, so read that page for the number that
+> is actually measured.
 
 ## 7. DeepEval Multi-Dimensional Evaluation
 

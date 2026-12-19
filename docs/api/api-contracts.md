@@ -125,6 +125,29 @@ One record per `session_id`, written after each answered `/avai/ask` turn
 `/avai/ask` applies. The session id is the record's capability: anyone holding
 it can read, export and annotate that record.
 
+**Storage and durability.** The store is SQLAlchemy Core over
+`AVAI_RECORDS_DATABASE_URL`, falling back to the ADK session database
+(`AVAI_DATABASE_URL` / `DATABASE_URL`) and then to
+`data/generated/avai_records.sqlite3`. A configured URL is the only
+configuration that survives a Cloud Run revision: the local SQLite file is on
+the container's temporary disk, so a reader loses their saved answers when the
+revision ends — a redeploy or a scale-to-zero, and, because up to three
+instances each keep their own file, a later turn landing on another instance.
+
+A URL is necessary but not sufficient: the revision must also be able to reach
+the database. This deploy passes no `--add-cloudsql-instances` and no
+`--vpc-connector`, so a Cloud SQL instance needs one of those added, plus the
+matching socket or private address in the URL. `/avai/capabilities` →
+`research_records` reports `driver`, `durable`, `durable_via` (the variable that
+won, `null` for the local file), `reachable` (a live `SELECT 1` against the
+store) and a `detail` string while records are enabled — only `enabled: false`
+and `durable: false` when they are switched off. `deploy-avai.yml` fails its
+smoke test when the revision reports a different durability than the deploy
+declared, when the winning variable is not `AVAI_RECORDS_DATABASE_URL`, or when
+the store is unreachable. What survives is still up to the database: retention
+and backup belong to whatever backs the URL, and **no database is provisioned
+today**, so a deployed service is non-durable (open-sangam #216).
+
 Listing is operator-only, because `user_id` is caller-supplied and a public list
 would let anyone read another user's questions by naming their id. The list
 route needs `AVAI_RECORDS_ADMIN_TOKEN` sent as `X-Avai-Admin-Token` (its own
