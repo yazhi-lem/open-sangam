@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Columns2, Rows2, ChevronLeft, ChevronRight, Copy } from 'lucide-react'
-import { normalizeLayer, visibleLayers } from '../../data/readerLayers.js'
+import { glossaryEntryText, hasGloss, normalizeLayer, visibleLayers } from '../../data/readerLayers.js'
 import { buildGlossaryMap, extractGlossaryEntries } from '../../content/processedContent.js'
 import { TINAI_WORLD } from '../../data/tinaiWorld.js'
 import useAppStore from '../../store/useAppStore'
@@ -459,7 +459,9 @@ export default function Reader({ poem, sectionId }) {
                       {glossaryEntries.map((word) => (
                         <div key={word.form} className="grid grid-cols-[7rem_1fr] gap-3 py-1.5 text-sm">
                           <dt className="tamil font-semibold text-primary">{word.form}</dt>
-                          <dd className="text-muted">{word.gloss || word.etymology || word.root || '—'}</dd>
+                          <dd className={hasGloss(word) ? 'text-muted' : 'text-faint italic'}>
+                            {glossaryEntryText(word, language)}
+                          </dd>
                         </div>
                       ))}
                     </dl>
