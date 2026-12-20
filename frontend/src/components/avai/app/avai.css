@@ -1281,3 +1281,118 @@ textarea.av-field {
   margin: 0;
   white-space: pre-line;
 }
+
+/*
+ * ஓலைச் சுவடி (OlaiSuvadi.jsx): the gist of a closed அவை on palm leaves,
+ * strung between two boards. The leaf is an object, so it keeps its own
+ * colours in both rooms; the same values draw the saved image
+ * (data/olaiSuvadiImage.js). Solid fills, as the kit asks.
+ */
+.avai-app {
+  --av-olai-leaf: #eadfcb;
+  --av-olai-edge: #8b6844;
+  --av-olai-ink: #3d2c1e;
+  --av-olai-muted: #5b4e40;
+  --av-olai-board: #5c422d;
+  --av-olai-cord: #8f2a1d;
+}
+
+.av-olai {
+  margin-top: 1.4rem;
+}
+
+.av-olai-bundle {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.av-olai-board {
+  height: 1.1rem;
+  border-radius: 0.55rem;
+  background: var(--av-olai-board);
+}
+
+.av-olai-leaves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.av-olai-leaf {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr 1.4rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.5rem;
+  border: 1px solid var(--av-olai-edge);
+  border-radius: 1.4rem;
+  background: var(--av-olai-leaf);
+  color: var(--av-olai-ink);
+}
+
+.av-olai-margin {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+}
+
+.av-olai-hole {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--av-olai-cord);
+}
+
+.av-olai-num {
+  font-family: var(--av-font-head);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--av-olai-board);
+}
+
+.av-olai-text {
+  font-family: var(--av-font-head);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  min-width: 0;
+}
+
+.av-olai-text p {
+  margin: 0;
+}
+
+.av-olai-leaf[data-muted='true'] .av-olai-text {
+  color: var(--av-olai-muted);
+}
+
+.av-olai-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem !important;
+}
+
+.av-olai-leaf[data-kind='title'] .av-olai-text,
+.av-olai-leaf[data-kind='colophon'] .av-olai-text {
+  text-align: center;
+}
+
+.av-olai-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.av-olai-topic {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.av-olai-meta,
+.av-olai-leaf[data-kind='colophon'] .av-olai-text {
+  font-size: 0.65rem;
+  color: var(--av-olai-muted);
+}
