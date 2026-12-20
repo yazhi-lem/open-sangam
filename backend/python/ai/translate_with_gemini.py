@@ -225,6 +225,11 @@ def select_batch(
             verse = load_verse(path)
             if verse is None:
                 continue
+            # A scholar's sign-off is not something --force may overwrite (#186):
+            # re-translating replaces the draft and demotes `verified` to False,
+            # so the verse is left out of every batch, forced or not.
+            if verse.get("verified"):
+                continue
             if verse.get(field) and not force:
                 continue
             if not (verse.get("sangamTamil") or "").strip():

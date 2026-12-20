@@ -154,6 +154,25 @@ def test_force_reselects_already_translated_verses(corpus):
     assert len(batch) == 3
 
 
+def test_force_never_reselects_a_scholar_verified_verse(corpus):
+    """#186: --force re-translates drafts, never a signed-off verse."""
+    path = corpus / "mullaippattu" / "normalized" / "mullaippattu_02.json"
+    verse = json.loads(path.read_text(encoding="utf-8"))
+    verse["verified"] = True
+    verse["english"] = "A reviewed translation."
+    path.write_text(json.dumps(verse, ensure_ascii=False), encoding="utf-8")
+
+    ids = [v["id"] for _, v in pipeline.select_batch("english", phase=1, limit=50, force=True)]
+    assert ids == ["mullaippattu_01", "mullaippattu_03"]
+
+    # A sign-off outranks the field being empty: an unfinished reviewed verse
+    # is still a reviewer's call, not the batch's.
+    verse["english"] = None
+    path.write_text(json.dumps(verse, ensure_ascii=False), encoding="utf-8")
+    ids = [v["id"] for _, v in pipeline.select_batch("english", phase=1, limit=50, force=True)]
+    assert "mullaippattu_02" not in ids
+
+
 def test_poem_filter_ignores_phase_membership(corpus):
     batch = pipeline.select_batch("english", phase=1, limit=50, poem_filter="paripadal")
     assert {verse["poem"] for _, verse in batch} == {"paripadal"}
