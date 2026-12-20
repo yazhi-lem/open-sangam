@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from typing import Mapping, Tuple
@@ -140,7 +141,9 @@ def _parse(raw: dict) -> Lexicon:
             replacement=item["replacement"],
             forms=tuple(item.get("forms", ())),
             source=item.get("source", ""),
-            reviewed=bool(item.get("reviewed", False)),
+            # `is True`, not `bool(...)`: the lexicon is hand-edited JSON, and a
+            # `"reviewed": "false"` typo would otherwise count as a sign-off.
+            reviewed=item.get("reviewed") is True,
         )
         for item in raw.get("loans", ())
     )
@@ -148,7 +151,7 @@ def _parse(raw: dict) -> Lexicon:
         AllowedEntry(
             term=item["term"],
             reason_ta=item.get("reason_ta", ""),
-            reviewed=bool(item.get("reviewed", False)),
+            reviewed=item.get("reviewed") is True,
         )
         for item in raw.get("allowed", ())
     )
@@ -156,15 +159,52 @@ def _parse(raw: dict) -> Lexicon:
         if not entry.term or not entry.replacement:
             raise ValueError(f"loan entry needs a term and a replacement: {entry!r}")
     review = raw.get("review", {}) or {}
+    native_review = review.get("native_review", "pending")
+    # The header cannot claim more than the entries hold, in either direction.
+    # `signed` is a statement about the whole list, so it waits for the last
+    # entry: a file reviewed in passes stays `pending` and reports its remainder
+    # through `unreviewed_count`. The other direction is the one that matters
+    # more — a header saying `signed` over unreviewed entries is a claim with
+    # nothing behind it, and it is refused here rather than left to a test.
+    entries = (*loans, *allowed)
+    unreviewed = sum(1 for entry in entries if not entry.reviewed)
+    if unreviewed:
+        if native_review != "pending":
+            raise ValueError(
+                f"review.native_review is {native_review!r} but {unreviewed} of "
+                f"{len(entries)} entries are still unreviewed"
+            )
+    else:
+        if native_review != "signed":
+            raise ValueError(
+                f"every entry is reviewed but review.native_review is {native_review!r}; "
+                "flip it in the same commit"
+            )
+        if not review.get("reviewer"):
+            raise ValueError("a signed lexicon must name its reviewer")
+        signed_off = review.get("signed_off")
+        if not signed_off:
+            raise ValueError("a signed lexicon must name the date it was signed")
+        # The date is half the audit trail, so it is a date: "whenever" is not a
+        # sign-off, and neither is a well-shaped day that does not exist.
+        try:
+            date.fromisoformat(str(signed_off))
+        except ValueError as exc:
+            raise ValueError(
+                f"signed_off must be a YYYY-MM-DD date, got {signed_off!r}"
+            ) from exc
     excluded = tuple(item["term"] for item in raw.get("excluded", ()))
     return Lexicon(
         loans=loans,
         allowed=allowed,
-        native_review=review.get("native_review", "pending"),
+        native_review=native_review,
         excluded_terms=excluded,
     )
 
 
+# Cached per path, so a caller that rewrites a file and reloads the same path
+# gets the first parse. Tests that assert on a rejected file must write a fresh
+# path, or call `_parse` directly.
 @lru_cache(maxsize=1)
 def load_lexicon(path: Path = LEXICON_FILE) -> Lexicon:
     """Load and validate the lexicon. Raises if the file is missing or malformed:

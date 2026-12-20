@@ -65,13 +65,25 @@ def test_a_reviewed_source_that_names_its_reviewer_is_accepted():
     assert source.sutra == "5"
 
 
-def test_nothing_in_the_shipped_data_claims_a_review():
-    """When this test fails, a reviewer signed off — say who, in the data."""
+def test_a_reviewed_source_in_the_shipped_data_names_its_evidence():
+    """#155 flips `source_reviewed`; when it does, the shipped file must say what
+    the reviewer checked it against.
+
+    This used to be `test_nothing_in_the_shipped_data_claims_a_review`, which
+    asserted every shipped source was unreviewed. That made the suite go red on
+    the day a reviewer signed a value, blocking the sign-off it was written to
+    guard (#214). The shipped data is validated by the schema in
+    `test_the_curated_data_builds_the_contract_models` below, so a bare `true`
+    still cannot ship; this names the missing field instead of banning the flip.
+    """
     for tinai in TINAIS:
         for section, source in _sources(tinai):
-            assert source["source_reviewed"] is False, (
-                f"{tinai}.{section}: {source['source_id']} claims a review; "
-                "record reviewed_by and reviewed_on, then update this test deliberately"
+            if not source["source_reviewed"]:
+                continue
+            assert source.get("reviewed_by"), f"{tinai}.{section}: {source['source_id']} has no reviewer"
+            assert source.get("reviewed_on"), f"{tinai}.{section}: {source['source_id']} has no date"
+            assert source.get("edition") or source.get("sutra"), (
+                f"{tinai}.{section}: {source['source_id']} names no edition or sutra"
             )
 
 

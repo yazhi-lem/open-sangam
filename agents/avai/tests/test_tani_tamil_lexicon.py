@@ -23,7 +23,10 @@ def test_lexicon_loads_with_loans_and_allowed_terms():
     lexicon = load_lexicon()
     assert len(lexicon.loans) >= 50
     assert lexicon.allowed
-    assert lexicon.native_review == "pending"
+    # The file-level state is one of the two the schema defines; which one it is
+    # today is not this test's business. It used to assert "pending", so signing
+    # the list failed the suite that exists to make signing safe (#214).
+    assert lexicon.native_review in {"pending", "signed"}
 
 
 def test_every_loan_has_a_pure_native_replacement():
@@ -48,10 +51,118 @@ def test_excluded_terms_are_not_listed_as_loans(raw):
         assert item["term"] not in stems
 
 
-def test_every_entry_starts_unreviewed_until_native_sign_off(raw):
-    # Flip an entry to true only with a reviewer's sign-off (#156).
-    assert raw["review"]["native_review"] == "pending"
-    assert load_lexicon().unreviewed_count == len(raw["loans"]) + len(raw["allowed"])
+def _lexicon_file(tmp_path, *, reviewed, native_review, reviewer=None, signed_off=None):
+    """A two-entry lexicon whose header and entries may disagree on purpose.
+
+    ``reviewed`` is one flag for both entries, or a pair for a review in passes.
+    """
+    flags = (reviewed, reviewed) if isinstance(reviewed, bool) else tuple(reviewed)
+    payload = {
+        "version": 1,
+        "status": "draft",
+        "review": {
+            "native_review": native_review,
+            "reviewer": reviewer,
+            "signed_off": signed_off,
+        },
+        "loans": [{"term": "தர்மம்", "replacement": "அறம்", "reviewed": flags[0]}],
+        "allowed": [{"term": "வருணன்", "reason_ta": "காரணம்", "reviewed": flags[1]}],
+        "excluded": [],
+    }
+    path = tmp_path / "lexicon.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def test_a_fully_signed_lexicon_loads(tmp_path):
+    path = _lexicon_file(
+        tmp_path, reviewed=True, native_review="signed", reviewer="Preethi", signed_off="2026-12-20"
+    )
+    lexicon = load_lexicon(path)
+    assert lexicon.native_review == "signed"
+    assert lexicon.unreviewed_count == 0
+
+
+@pytest.mark.parametrize(
+    "kwargs,reason",
+    [
+        ({"reviewed": True, "native_review": "pending"}, "flip it in the same commit"),
+        ({"reviewed": False, "native_review": "signed"}, "still unreviewed"),
+        (
+            {"reviewed": (True, False), "native_review": "signed", "reviewer": "Preethi",
+             "signed_off": "2026-12-20"},
+            "1 of 2 entries are still unreviewed",
+        ),
+        ({"reviewed": True, "native_review": "signed"}, "name its reviewer"),
+        (
+            {"reviewed": True, "native_review": "signed", "reviewer": "Preethi"},
+            "name the date it was signed",
+        ),
+        (
+            {"reviewed": True, "native_review": "signed", "reviewer": "Preethi",
+             "signed_off": "whenever"},
+            "must be a YYYY-MM-DD date",
+        ),
+        (
+            {"reviewed": True, "native_review": "signed", "reviewer": "Preethi",
+             "signed_off": "2026-02-30"},
+            "must be a YYYY-MM-DD date",
+        ),
+    ],
+    ids=[
+        "header-lags",
+        "header-leads-nothing-reviewed",
+        "header-leads-partial",
+        "no-reviewer",
+        "no-date",
+        "date-not-a-date",
+        "date-not-a-day",
+    ],
+)
+def test_a_half_signed_lexicon_is_refused(tmp_path, kwargs, reason):
+    """The header cannot claim more than the entries hold, in either direction.
+
+    These cases used to be invisible — the suite asserted everything was
+    unreviewed instead, so it failed the day the reviewer signed (#214).
+    """
+    path = _lexicon_file(tmp_path, **kwargs)
+    with pytest.raises(ValueError) as caught:
+        load_lexicon(path)
+    assert reason in str(caught.value)
+
+
+def test_a_string_false_does_not_count_as_a_sign_off(tmp_path):
+    """The lexicon is hand-edited JSON, so `"reviewed": "false"` is a real typo.
+
+    `bool("false")` is True, which would let a file signed nowhere carry the
+    `signed` header - the overclaim this loader exists to refuse, reached through
+    a type.
+    """
+    path = tmp_path / "lexicon.json"
+    payload = json.loads(_lexicon_file(tmp_path, reviewed=False, native_review="pending").read_text(encoding="utf-8"))
+    for entry in payload["loans"] + payload["allowed"]:
+        entry["reviewed"] = "false"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    lexicon = load_lexicon(path)
+
+    assert lexicon.native_review == "pending"
+    assert lexicon.unreviewed_count == 2
+
+
+def test_a_review_in_passes_stays_pending(tmp_path):
+    """Signing 63 of 69 loans and calling the file `signed` would be the overclaim.
+
+    `signed` is a statement about the whole list, so a partially reviewed file
+    keeps `pending` and reports the remainder; refusing that state would force
+    the header to overclaim after the first entry.
+    """
+    path = _lexicon_file(tmp_path, reviewed=(True, False), native_review="pending")
+
+    lexicon = load_lexicon(path)
+
+    assert lexicon.native_review == "pending"
+    assert lexicon.unreviewed_count == 1
 
 
 @pytest.mark.parametrize(
