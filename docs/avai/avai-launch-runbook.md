@@ -31,6 +31,14 @@ production and running the public demo. It complements
 | Secret Manager `avai-records-database-url` | Postgres URL for Avai research records (#216). Reachable from the revision; otherwise records stay ephemeral |
 | Variable `AVAI_RECORDS_SECRET` | Secret Manager secret name to pass as `AVAI_RECORDS_DATABASE_URL` via `--set-secrets`. Unset = ephemeral records, announced in the deploy summary |
 
+**Migrating an existing durable deploy (#216).** The records URL used to come
+from the repository secret `AVAI_RECORDS_DATABASE_URL`. Put the same URL in
+Secret Manager as `avai-records-database-url`, set the variable
+`AVAI_RECORDS_SECRET=avai-records-database-url`, then delete the old repository
+secret. The deploy fails when the old repository secret is still set and
+`AVAI_RECORDS_SECRET` is empty, instead of quietly falling back to ephemeral
+records.
+
 The Pages workflow sets `VITE_ENABLE_AVAI=false` until the சங்க அவை app's
 Tamil copy is signed off (`docs/avai/TAMIL_REVIEW.md`); flip it to `true`
 in the PR that records the reviewer and date. The `/avai` route also needs

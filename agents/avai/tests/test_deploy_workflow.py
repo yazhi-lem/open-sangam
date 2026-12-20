@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import pytest
 import re
 import subprocess
 import textwrap
@@ -47,7 +48,9 @@ def _step_script(step_name: str) -> str:
     return re.sub(r"\$\{\{[^}]+\}\}", _IMAGE_PLACEHOLDER, textwrap.dedent("\n".join(body)))
 
 
-def _run_deploy(tmp_path: Path, *, records_secret: str) -> tuple[list[str], str, str]:
+def _run_deploy(
+    tmp_path: Path, *, records_secret: str, legacy_records_url: str = ""
+) -> tuple[list[str], str, str]:
     """Run the deploy step's shell with a stub gcloud; return calls, env, summary."""
     binary = tmp_path / "bin"
     binary.mkdir()
@@ -83,11 +86,14 @@ def _run_deploy(tmp_path: Path, *, records_secret: str) -> tuple[list[str], str,
         "BACKEND": "openrouter",
         "MODEL_OVERRIDE": "",
         "RECORDS_SECRET": records_secret,
+        "LEGACY_RECORDS_URL": legacy_records_url,
     }
     subprocess.run(
         ["bash", "-e", "-c", _step_script("Deploy to Cloud Run")],
         env=env,
         check=True,
+        capture_output=True,
+        text=True,
         cwd=tmp_path,
     )
     calls = calls_file.read_text(encoding="utf-8").splitlines()
@@ -125,6 +131,33 @@ def test_an_unset_records_secret_is_announced_not_silent(tmp_path):
     assert _flag_value(deploy, "--set-secrets") == "OPENROUTER_API_KEY=openrouter-api-key:latest"
     assert "RECORDS_STATE=ephemeral" in env
     assert "ephemeral" in summary
+
+
+def test_a_legacy_repo_secret_without_the_new_variable_fails_the_deploy(tmp_path):
+    # The pre-Secret-Manager repo secret is still set and the new variable is
+    # not: deploying would announce "ephemeral", pass the smoke check, and lose
+    # the records that secret used to make durable.
+    with pytest.raises(subprocess.CalledProcessError) as excinfo:
+        _run_deploy(
+            tmp_path,
+            records_secret="",
+            legacy_records_url="postgresql://u:p@host/db",
+        )
+    assert "AVAI_RECORDS_SECRET" in excinfo.value.stdout
+    assert not (tmp_path / "gcloud-calls.txt").exists(), "the deploy must not reach gcloud"
+
+
+def test_a_legacy_repo_secret_beside_the_new_variable_is_fine(tmp_path):
+    calls, env, _summary = _run_deploy(
+        tmp_path,
+        records_secret="avai-records-database-url",
+        legacy_records_url="postgresql://u:p@host/db",
+    )
+    deploy = next(call for call in calls if "run deploy" in call)
+    assert "AVAI_RECORDS_DATABASE_URL=avai-records-database-url:latest" in _flag_value(
+        deploy, "--set-secrets"
+    )
+    assert "RECORDS_STATE=durable" in env
 
 
 def _smoke_predicate_source() -> str:

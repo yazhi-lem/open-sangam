@@ -134,6 +134,10 @@ jobs:
           # absence is not a failure (#216 is still open); it is an announced
           # limitation, checked against the service's own report.
           RECORDS_SECRET: ${{ vars.AVAI_RECORDS_SECRET }}
+          # The pre-Secret-Manager repository secret. A deploy that still has
+          # it set, but no vars.AVAI_RECORDS_SECRET, would silently drop back
+          # to ephemeral records; that fails the deploy below instead.
+          LEGACY_RECORDS_URL: ${{ secrets.AVAI_RECORDS_DATABASE_URL }}
         run: |
           set -eu
           # Pick the provider secret and model default for the selected backend.
@@ -155,6 +159,14 @@ jobs:
           # --set-secrets so a `|` in a Postgres password cannot split the list
           # (#241). One flag, two sources — the provider key and the records URL.
           set_secrets="${secret_flag}"
+          # Migration guard: the old repository secret is still set while the
+          # new variable is not. Deploying would announce "ephemeral", pass the
+          # smoke check (declared == actual), and lose saved records — so stop
+          # here and say what to move.
+          if [ -z "${RECORDS_SECRET:-}" ] && [ -n "${LEGACY_RECORDS_URL:-}" ]; then
+            echo "::error::secrets.AVAI_RECORDS_DATABASE_URL is still set but vars.AVAI_RECORDS_SECRET is not. This revision would lose durable research records: store the URL in Secret Manager, set vars.AVAI_RECORDS_SECRET to that secret's name, then delete the repository secret (or delete it now to accept ephemeral records, #216)."
+            exit 1
+          fi
           if [ -n "${RECORDS_SECRET:-}" ]; then
             set_secrets="${set_secrets},AVAI_RECORDS_DATABASE_URL=${RECORDS_SECRET}:latest"
             echo "RECORDS_STATE=durable" >> "$GITHUB_ENV"
