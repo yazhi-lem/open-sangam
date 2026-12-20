@@ -25,6 +25,8 @@ import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from scraper.urai_merge import PRESERVED, UPDATED, merge_urai
+
 # Set up logging
 logging.basicConfig(
     level=logging.INFO,
@@ -400,10 +402,13 @@ def process_kalithokai_urai() -> Tuple[int, int, int, int, int, int]:
                 # Retrieve raw segment
                 raw_segment = commentary_segments.get(i)
                 if not raw_segment:
-                    poem_data["urai"] = None
-                    missing_commentary += 1
-                    logger.warning(f"No Wikisource segment found for {file_name}.")
-                    file_path.write_text(json.dumps(poem_data, ensure_ascii=False, indent=2), encoding="utf-8")
+                    if merge_urai(poem_data, None) == PRESERVED:
+                        # A broken source must not delete a stored urai (#186).
+                        logger.info(f"No Wikisource segment for {file_name}; kept the stored urai.")
+                    else:
+                        missing_commentary += 1
+                        logger.warning(f"No Wikisource segment found for {file_name}.")
+                        file_path.write_text(json.dumps(poem_data, ensure_ascii=False, indent=2), encoding="utf-8")
                     continue
                 
                 # Match validation using first line
@@ -413,13 +418,15 @@ def process_kalithokai_urai() -> Tuple[int, int, int, int, int, int]:
                 if verify_match(first_line, raw_segment):
                     # Clean and insert commentary
                     commentary = clean_commentary_text(raw_segment)
-                    poem_data["urai"] = commentary
+                    merge_urai(poem_data, commentary)
                     matched_commentary += 1
                     updated_files += 1
                 else:
                     logger.warning(f"Validation failed for {file_name}. Line '{first_line}' not matched in segment.")
-                    poem_data["urai"] = None
-                    missing_commentary += 1
+                    if merge_urai(poem_data, None) == PRESERVED:
+                        logger.info(f"Kept the stored urai for {file_name} (#186).")
+                    else:
+                        missing_commentary += 1
                     skipped += 1
                     
                 # Save JSON back (ensuring no ascii conversion, indenting beautifully)

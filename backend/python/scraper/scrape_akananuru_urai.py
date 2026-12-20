@@ -14,6 +14,8 @@ import urllib.request
 from pathlib import Path
 from bs4 import BeautifulSoup
 
+from scraper.urai_merge import PRESERVED, UPDATED, merge_urai
+
 # Set up logging
 logging.basicConfig(
     level=logging.INFO,
@@ -146,6 +148,7 @@ def main():
         sys.exit(1)
         
     updated_count = 0
+    preserved_count = 0
     missing_count = 0
     
     for path in sorted(NORMALIZED_DIR.glob("akananooru_*.json")):
@@ -161,18 +164,24 @@ def main():
             poem_data = json.load(f)
             
         commentary = commentaries.get(poem_num)
-        if commentary:
-            poem_data["urai"] = commentary
+        outcome = merge_urai(poem_data, commentary)
+        if outcome == UPDATED:
             updated_count += 1
+        elif outcome == PRESERVED:
+            # A broken source must not delete a commentary already on disk (#186).
+            preserved_count += 1
+            logger.info(f"Poem {poem_num}: no commentary extracted; kept the stored urai.")
         else:
-            poem_data["urai"] = None
             missing_count += 1
             logger.warning(f"No commentary available for Poem {poem_num} ({path.name})")
             
         # Write updated data back
         path.write_text(json.dumps(poem_data, ensure_ascii=False, indent=2), encoding="utf-8")
         
-    logger.info(f"Updated {updated_count} individual files. Missing/failed: {missing_count}")
+    logger.info(
+        f"Updated {updated_count} individual files. "
+        f"Preserved: {preserved_count}. Missing/failed: {missing_count}"
+    )
     
     # Step 3: Rebuild consolidated JSON file
     logger.info(f"Rebuilding consolidated file: {CONSOLIDATED_FILE}")

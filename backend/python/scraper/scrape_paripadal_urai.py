@@ -12,6 +12,8 @@ import re
 import sys
 from pathlib import Path
 
+from scraper.urai_merge import PRESERVED, UPDATED, merge_urai
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -272,14 +274,16 @@ def main():
         # Extract urai and poet
         urai, poet = extract_poem_commentary(num, pages, json_lines_norm)
         
-        if urai:
-            poem_data["urai"] = urai
+        outcome = merge_urai(poem_data, urai)
+        if poet:
             poem_data["poet"] = poet
+        if outcome == UPDATED:
             updated_count += 1
             logger.info(f"Poem {num:02d}: Extracted commentary successfully. Poet: {poet}")
+        elif outcome == PRESERVED:
+            # A broken source must not delete a commentary already on disk (#186).
+            logger.info(f"Poem {num:02d}: no commentary extracted; kept the stored urai.")
         else:
-            poem_data["urai"] = None
-            poem_data["poet"] = poet
             logger.warning(f"Poem {num:02d}: No commentary extracted.")
             
         # Save updated normalized file

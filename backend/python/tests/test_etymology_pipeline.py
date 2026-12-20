@@ -131,6 +131,19 @@ def test_batch_skips_already_annotated_verses(corpus):
     assert len(ids) == 4  # 3 + 2 - the one just marked
 
 
+def test_force_never_reselects_a_scholar_verified_verse(corpus):
+    """#186: --force re-annotates drafts, never a signed-off verse."""
+    path = corpus / "mullaippattu" / "normalized" / "mullaippattu_02.json"
+    verse = json.loads(path.read_text(encoding="utf-8"))
+    verse["verified"] = True
+    verse["etymologyMeta"] = {"provider": "openrouter", "runId": "run123"}
+    path.write_text(json.dumps(verse, ensure_ascii=False), encoding="utf-8")
+
+    ids = [v["id"] for _, v in pipeline.select_batch(limit=50, force=True)]
+    assert "mullaippattu_02" not in ids
+    assert "mullaippattu_01" in ids
+
+
 def test_force_reselects_already_annotated_verses(corpus):
     mark_annotated(corpus, "mullaippattu", "mullaippattu_02")
     batch = pipeline.select_batch(limit=50, force=True)
