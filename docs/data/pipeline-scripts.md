@@ -776,6 +776,59 @@ No network, no writes, and it exits 0 whenever the audit ran: the point is to
 publish the number, not to gate on it. It is the one command behind the
 known-gap count in open-sangam #200.
 
+### `knowledge/review_gaps.py` — native-review counts
+
+Where `library_gaps.py` counts what the library is missing, this one counts what
+the **review** is missing: the அவை rows a named Tamil reader still has to sign
+(#214). One command, five hand-edited sources, no second worksheet.
+
+```bash
+cd backend/python
+python -m knowledge.review_gaps             # summary + per-surface table
+python -m knowledge.review_gaps --markdown  # paste into an issue or PR
+python -m knowledge.review_gaps --json      # machine-readable counts
+```
+
+| Surface | Source | The field that signs it |
+|---|---|---|
+| App copy — § Strings + § அவை மண்டபம் strings | `docs/avai/TAMIL_REVIEW.md` | `Reviewer:` / `Signed:` (one signature for every row) |
+| App surface — § App surface strings | same file | the same two fields |
+| Pure-Tamil lexicon — loans and allowed | `data/knowledge/tani_tamil_lexicon.json` | per-entry `reviewed` |
+| Gate reason templates | `agents/avai/reasons_ta.py` | none — the sign-off is a record in the PR that flips them |
+| முப்பொருள் source rows | `data/knowledge/conventions.json` | `source_reviewed` plus `reviewed_by` / `reviewed_on` |
+| Canonical totals | `data/knowledge/collection_facts.json` | `reviewStatus` plus `reviewer` / `reviewedOn` |
+
+Three rules keep the count honest.
+
+A sign-off is a **named person and a real calendar date**, and the worksheet
+rule is the build gate's own rather than a second implementation of it:
+`mobile/scripts/avaiReviewGate.mjs` (`isNamedReviewer`, `isRealIsoDate`) accepts
+the same cases. `TBD`, `TBD.`, `anonymous`, `X`, `—` and `20261220` report as
+unsigned instead of inflating the number, and `source_reviewed: true` or
+`reviewStatus: reviewed` without a name and a date is counted as pending with a
+note saying so. A data record may name a handle (`PREETHI2107`): the gate's
+letter-only name shape applies to the worksheet's `Reviewer:` field only.
+
+The worksheet is counted as the **two surfaces the index lists**, and only
+**live rows** count. A numbered row marked `(removed)` keeps its number but holds
+no Tamil to sign, so 272 numbered rows are 270 live ones (224 + 46). A row is
+recognised by `^\|\s*(\d+)\s*\|`, so a right-aligned number column still
+counts instead of silently counting zero.
+
+A surface with **no per-row field** prints `—` for pending and is excluded from
+the total: it is a reading load, not a backlog a flag can drain.
+
+`reasons_ta.py` is read with `ast`, not imported: importing `avai` starts the
+agent runtime, and a counting command that takes half a minute is one nobody
+runs before a sitting. A source that is missing, unreadable or unparsable exits
+**2**, and so does a surface that has a sign-off field and reports **no rows at
+all** — a moved file, or a row detector that stopped matching, must not read as
+"nothing left".
+
+No network, no writes, exit 0 whenever the audit ran. It is the number behind
+the native-review counts in open-sangam #214, and the ruling in #187 is
+intentionally not counted: it is a written decision, not a field.
+
 ### Still unprotected — read before trusting a full re-run
 
 The verse-text refusal in §2 covers `scrape_poem`, `scrape_pathinen`,

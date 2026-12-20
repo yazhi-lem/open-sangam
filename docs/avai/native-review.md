@@ -1,6 +1,6 @@
 # அவை — native review index
 
-**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184) · **Verified: 2026-12-11 against `2c8c9ade`**
+**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184) · **Verified: 2026-12-18 against `2b3f6a90`**
 **Scope:** the one entry point for every Tamil surface in அவை that is waiting for a native-speaker sign-off.
 
 Most of it is not signed yet; a row that is signed says so. One named reviewer
@@ -41,3 +41,39 @@ second worksheet to find. Code cannot sign any of them.
 3. **#214 app copy** — fill `Reviewer:`/`Signed:` in `TAMIL_REVIEW.md`, then
    flip the site flag **and** the APK gate in that same PR, so there is one
    revert point.
+
+## How to count what is left
+
+The rows above say which file to open; this command says how much is still in
+front of the reviewer, per surface:
+
+```bash
+cd backend/python
+python -m knowledge.review_gaps             # summary + per-surface table
+python -m knowledge.review_gaps --markdown  # paste into an issue or PR
+```
+
+At `2b3f6a90` (2026-12-18) it reports **392 rows to sign**: 224 app copy
+(§ Strings + § அவை மண்டபம் strings), 46 app surface (§ App surface strings),
+63 loans, 6 allowed and 53 முப்பொருள் source rows. The two worksheet surfaces
+are the two rows of the table above, and 224 + 46 is the **270 live of 272
+numbered** the worksheet states: rows 8 and 9 are numbered `(removed)`, carry no
+Tamil and are not counted. Re-run the command for the current figure; the
+snapshot here is dated on purpose.
+
+At the same commit it prints the 23 gate reason templates with no pending
+figure and leaves them out of the total — they have no per-row field, so they
+are a reading load rather than a backlog. The canonical totals are the only
+surface already signed: 4/4, PREETHI2107, 2026-12-15. The #187 ruling is not
+counted because it is a written decision, not a field.
+
+A sign-off means a named person and a real `YYYY-MM-DD` date, and the rule is
+the build gate's, not a second one: `mobile/scripts/avaiReviewGate.mjs`
+(`isNamedReviewer`, `isRealIsoDate`) reads the same nine cases the module's
+tests pin, so the count cannot say "0 pending" while the APK or site is still
+gated. `TBD`, `TBD.`, `anonymous`, `X`, `—` and `20261220` report as
+**unsigned**, and so does a bare `source_reviewed: true` or
+`reviewStatus: reviewed`, so the number does not shrink until someone has
+actually read the row. A source that is missing, unreadable or unparsable, or a
+surface that has a sign-off field and reports no rows at all, exits 2 instead of
+counting.
