@@ -21,19 +21,21 @@ name: Deploy Avai API to Cloud Run
 # After the first deploy, put the printed service URL in the
 # VITE_AVAI_API_URL secret so the Cloudflare Pages build points at it.
 #
-# Research records (#216): set secrets.AVAI_RECORDS_DATABASE_URL to a Postgres
-# URL and saved answers survive a revision. A URL is necessary but not
-# sufficient — the revision must be able to reach the database, and this
-# command passes no --add-cloudsql-instances and no --vpc-connector, so a Cloud
-# SQL instance needs one of those plus the matching socket/private address in
-# the URL. The smoke step below therefore asserts the service answers a query,
-# not merely that a URL was configured; an unreachable URL fails the deploy
-# instead of reporting durability it does not have. With the secret unset the
-# service falls back to a SQLite file on Cloud Run's ephemeral disk, and this
-# workflow says so in the job summary instead of letting a reader discover it
-# by losing a record. Preferred: keep the URL in Secret Manager and pass it with
-# --set-secrets; it is read from a repo secret here because #216 specifies a
-# repo secret, and open-sangam #244 tracks the move to Secret Manager.
+# Research records (#216): the durable store is a Postgres URL the service reads
+# as AVAI_RECORDS_DATABASE_URL. Provision the database, keep the URL in Secret
+# Manager, and set the repository variable vars.AVAI_RECORDS_SECRET to that
+# secret's name (e.g. avai-records-database-url). The deploy passes it with
+# --set-secrets, never in the `^|^` --set-env-vars list: a `|` in a Postgres
+# password splits that list, which is how the URL silently arrived truncated
+# (#241). A URL is necessary but not sufficient — the revision must be able to
+# reach the database, and this command passes no --add-cloudsql-instances and no
+# --vpc-connector, so a Cloud SQL instance needs one of those plus the matching
+# socket/private address in the URL. The smoke step below therefore asserts the
+# service answers a query, not merely that a URL was configured; an unreachable
+# URL fails the deploy instead of reporting durability it does not have. With
+# vars.AVAI_RECORDS_SECRET unset the service falls back to a SQLite file on
+# Cloud Run's ephemeral disk, and this workflow says so in the job summary
+# instead of letting a reader discover it by losing a record.
 
 on:
   push:
@@ -128,9 +130,10 @@ jobs:
           RATE_LIMIT: ${{ vars.AVAI_RATE_LIMIT_PER_MINUTE || '12' }}
           BACKEND: ${{ vars.AVAI_BACKEND || 'openrouter' }}
           MODEL_OVERRIDE: ${{ vars.AVAI_MODEL }}
-          # Its absence is not a failure (#216 is still open); it is an
-          # announced limitation, checked against the service's own report.
-          RECORDS_DATABASE_URL: ${{ secrets.AVAI_RECORDS_DATABASE_URL }}
+          # Name of the Secret Manager secret holding the records URL. Its
+          # absence is not a failure (#216 is still open); it is an announced
+          # limitation, checked against the service's own report.
+          RECORDS_SECRET: ${{ vars.AVAI_RECORDS_SECRET }}
         run: |
           set -eu
           # Pick the provider secret and model default for the selected backend.
@@ -148,13 +151,17 @@ jobs:
           # Research records: only an explicit URL is durable across revisions
           # (agents/avai/store/records.py). Say which one this revision gets.
           env_vars="AVAI_ALLOWED_ORIGINS=${ALLOWED_ORIGINS}|AVAI_RATE_LIMIT_PER_MINUTE=${RATE_LIMIT}|AVAI_STRICT_READINESS=1|AVAI_VERSION=${GITHUB_SHA}|SANGAM_AGENT_BACKEND=${BACKEND}|SANGAM_AGENT_MODEL=${model}"
-          if [ -n "${RECORDS_DATABASE_URL:-}" ]; then
-            env_vars="${env_vars}|AVAI_RECORDS_DATABASE_URL=${RECORDS_DATABASE_URL}"
+          # The URL never enters env_vars: it comes from Secret Manager through
+          # --set-secrets so a `|` in a Postgres password cannot split the list
+          # (#241). One flag, two sources — the provider key and the records URL.
+          set_secrets="${secret_flag}"
+          if [ -n "${RECORDS_SECRET:-}" ]; then
+            set_secrets="${set_secrets},AVAI_RECORDS_DATABASE_URL=${RECORDS_SECRET}:latest"
             echo "RECORDS_STATE=durable" >> "$GITHUB_ENV"
-            echo "Research records: durable — AVAI_RECORDS_DATABASE_URL is set; the smoke step checks the database answers." >> "$GITHUB_STEP_SUMMARY"
+            echo "Research records: durable — AVAI_RECORDS_DATABASE_URL comes from Secret Manager secret \`${RECORDS_SECRET}\`; the smoke step checks the database answers." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "RECORDS_STATE=ephemeral" >> "$GITHUB_ENV"
-            echo "⚠️ Research records are **ephemeral** on this revision: no \`AVAI_RECORDS_DATABASE_URL\` secret, so the store is a SQLite file on Cloud Run's temporary disk. Saved answers are lost when the revision ends — a redeploy, a scale-to-zero, and, because up to 3 instances each keep their own file, a reader's next turn landing on a different instance (#216). \`/avai/capabilities\` reports \`research_records.durable: false\`." >> "$GITHUB_STEP_SUMMARY"
+            echo "⚠️ Research records are **ephemeral** on this revision: \`vars.AVAI_RECORDS_SECRET\` is unset, so the store is a SQLite file on Cloud Run's temporary disk. Saved answers are lost when the revision ends — a redeploy, a scale-to-zero, and, because up to 3 instances each keep their own file, a reader's next turn landing on a different instance (#216). \`/avai/capabilities\` reports \`research_records.durable: false\`." >> "$GITHUB_STEP_SUMMARY"
           fi
           # Sessions live in process memory (agents/avai/api/sessions.py), so
           # session affinity keeps a conversation on one instance where possible.
@@ -176,7 +183,7 @@ jobs:
             --session-affinity \
             --startup-probe "httpGet.path=/avai/health/live,httpGet.port=8080,initialDelaySeconds=5,timeoutSeconds=3,periodSeconds=10,failureThreshold=6" \
             --liveness-probe "httpGet.path=/avai/health/live,httpGet.port=8080,initialDelaySeconds=10,timeoutSeconds=3,periodSeconds=30,failureThreshold=3" \
-            --set-secrets "$secret_flag" \
+            --set-secrets "$set_secrets" \
             --set-env-vars "^|^${env_vars}"
           url="$(gcloud run services describe "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --format 'value(status.url)')"
           echo "url=$url" >> "$GITHUB_OUTPUT"
