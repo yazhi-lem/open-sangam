@@ -95,6 +95,53 @@ def test_ask_reuses_supplied_session_id(monkeypatch):
     assert app_module.sessions.exists("sess-fixed-1")
 
 
+_CITED_REPLY = "kurunthokai_100 குறிஞ்சி திணையைச் சேர்ந்தது."
+
+
+def _ask(monkeypatch, message, **extra):
+    for runner in app_module._RUNNERS.values():
+        monkeypatch.setattr(runner, "run_async", _fake_run_async_factory(_CITED_REPLY))
+    return client.post("/avai/ask", json={"message": message, **extra})
+
+
+def test_a_follow_up_in_an_in_scope_session_is_not_refused(monkeypatch):
+    """A continuation names nothing of its own; the conversation says the subject.
+
+    Before #250 the shape rule saw only the last message, so "அதை விளக்கு" was
+    answered with "outside Sangam literature" (#250).
+    """
+    first = _ask(monkeypatch, "குறுந்தொகை 100 பற்றிச் சொல்?", session_id="sess-follow")
+    assert first.json()["is_abstained"] is False
+
+    second = _ask(monkeypatch, "அதை விளக்கு", session_id="sess-follow")
+    body = second.json()
+
+    assert body["abstention_reason"] != "out_of_scope"
+    assert body["is_abstained"] is False
+
+
+def test_a_topic_switch_in_the_same_session_is_still_refused(monkeypatch):
+    """The exemption is for a follow-up, not for the rest of the conversation."""
+    _ask(monkeypatch, "குறுந்தொகை 100 பற்றிச் சொல்?", session_id="sess-switch")
+
+    switched = _ask(monkeypatch, "crypto wallet எப்படி?", session_id="sess-switch")
+
+    assert switched.json()["abstention_reason"] == "out_of_scope"
+
+
+def test_a_follow_up_with_no_conversation_is_refused(monkeypatch):
+    fresh = _ask(monkeypatch, "அதை விளக்கு")
+
+    assert fresh.json()["abstention_reason"] == "out_of_scope"
+
+
+def test_an_explicit_corpus_hint_makes_the_first_turn_in_scope(monkeypatch):
+    """`context.poem` is a corpus hint, so the turn is already about the corpus."""
+    hinted = _ask(monkeypatch, "அதை விளக்கு", context={"poem": "kurunthokai"})
+
+    assert hinted.json()["abstention_reason"] != "out_of_scope"
+
+
 def test_ask_requires_message():
     resp = client.post("/avai/ask", json={})
     assert resp.status_code == 400

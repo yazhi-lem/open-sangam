@@ -145,6 +145,7 @@ def finalize_text(
     *,
     user_query: str = "",
     validator: Optional[PulavarCitationValidator] = None,
+    conversation_in_scope: bool = False,
 ) -> FinalAnswer:
     """Validate ``raw_text`` once, then run the Track D harness once.
 
@@ -161,7 +162,9 @@ def finalize_text(
         sanitized = True
 
     answer = (validator or _DEFAULT_VALIDATOR).validate_answer(
-        candidate, user_query=user_query
+        candidate,
+        user_query=user_query,
+        conversation_in_scope=conversation_in_scope,
     )
     answer = attach_mupporul(answer)
     harness = run_muppal_harness(answer)
