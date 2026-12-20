@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  glossaryEntryText,
   normalizeLayer,
   visibleLayers,
   layerStatus,
@@ -83,4 +84,16 @@ test('glossary: unverified record without meta still labelled; verified is not',
   const word = { form: 'x', gloss: 'z' }
   assert.match(glossaryBadgeLabel({ verified: false }, word), /Not yet verified/)
   assert.equal(glossaryBadgeLabel({ verified: true, etymologyMeta: { model: 'm' } }, word), null)
+})
+
+test('an un-annotated glossary word gets a named empty state, not a bare dash', () => {
+  assert.equal(glossaryEntryText({ form: 'சொல்' }, 'ta'), 'சொற்பொருள் இன்னும் இல்லை')
+  assert.equal(glossaryEntryText({ form: 'சொல்' }, 'en'), 'No glossary entry yet')
+  assert.equal(glossaryEntryText({ form: 'சொல்', root: '  ' }, 'en'), 'No glossary entry yet')
+})
+
+test('a glossed word shows its entry in either language, urichol included', () => {
+  assert.equal(glossaryEntryText({ form: 'சொல்', gloss: 'word' }, 'en'), 'word')
+  assert.equal(glossaryEntryText({ form: 'சொல்', etymology: 'from X' }, 'ta'), 'from X')
+  assert.equal(glossaryEntryText({ form: 'சொல்', urichol: 'பெயர்' }, 'ta'), 'பெயர்')
 })

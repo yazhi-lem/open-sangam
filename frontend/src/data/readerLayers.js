@@ -69,6 +69,19 @@ export function hasGloss(word) {
   return Boolean(word) && GLOSS_FIELDS.some((k) => word[k] != null && String(word[k]).trim() !== '')
 }
 
+/**
+ * The one-line glossary entry the reader shows beside a word.
+ *
+ * An un-annotated word gets a named empty state in the reader's language, never
+ * a bare dash (#153): a reader can tell "not curated yet" from a broken value.
+ */
+export function glossaryEntryText(word, language = 'ta') {
+  if (!hasGloss(word)) {
+    return language === 'ta' ? 'சொற்பொருள் இன்னும் இல்லை' : 'No glossary entry yet'
+  }
+  return word.gloss || word.etymology || word.root || word.urichol
+}
+
 export function glossaryStatus(verse, word) {
   if (!hasGloss(word)) return { status: 'missing' }
   if (verse?.verified === true) return { status: 'verified' }
