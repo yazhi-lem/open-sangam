@@ -31,6 +31,8 @@ android {
         buildConfigField("String", "AVAI_MODEL_URL", "\"${setting("AVAI_MODEL_URL")}\"")
         buildConfigField("String", "AVAI_MODEL_PRIMARY", "\"${setting("AVAI_MODEL_PRIMARY").ifEmpty { "avai" }}\"")
         buildConfigField("String", "AVAI_MODEL_FALLBACK", "\"${setting("AVAI_MODEL_FALLBACK")}\"")
+        // Where flagged model output is reported (Play AI-Generated Content policy). Empty: reports wait on the phone.
+        buildConfigField("String", "AVAI_REPORT_URL", "\"${setting("AVAI_REPORT_URL")}\"")
     }
 
     buildFeatures {

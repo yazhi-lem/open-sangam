@@ -52,6 +52,8 @@ import dev.yazhi.avai.app.ui.components.CitedText
 import dev.yazhi.avai.app.ui.components.ErrorCard
 import dev.yazhi.avai.app.ui.components.LampCursor
 import dev.yazhi.avai.app.ui.components.PulavarMark
+import dev.yazhi.avai.app.ui.components.ReportAction
+import dev.yazhi.avai.core.report.ReportSurface
 import dev.yazhi.avai.core.corpus.Corpus
 import dev.yazhi.avai.core.debate.DebateEvent
 import dev.yazhi.avai.core.debate.Turn
@@ -206,6 +208,7 @@ fun RoomScreen(roomId: Long, onBack: (() -> Unit)?) {
             }
             items(messages, key = { it.id }) { m ->
                 MessageBubble(Pulavar.byId(m.speaker), m.speaker == "user", m.text, corpus, streaming = false,
+                    citations = m.citations.split(',').filter { it.isNotBlank() },
                     modifier = Modifier.animateItem())
             }
             live.speaking?.let { p ->
@@ -230,7 +233,8 @@ fun RoomScreen(roomId: Long, onBack: (() -> Unit)?) {
 
 @Composable
 private fun MessageBubble(
-    p: Pulavar?, isUser: Boolean, text: String, corpus: Corpus?, streaming: Boolean, modifier: Modifier = Modifier,
+    p: Pulavar?, isUser: Boolean, text: String, corpus: Corpus?, streaming: Boolean,
+    citations: List<String> = emptyList(), modifier: Modifier = Modifier,
 ) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         PulavarMark(if (isUser) null else p, size = 36)
@@ -258,6 +262,7 @@ private fun MessageBubble(
                 } else {
                     CitedText(text, corpus)
                     if (streaming) LampCursor()
+                    else ReportAction(ReportSurface.ROOM_TURN, content = text, pulavar = p?.id, citations = citations)
                 }
             }
         }

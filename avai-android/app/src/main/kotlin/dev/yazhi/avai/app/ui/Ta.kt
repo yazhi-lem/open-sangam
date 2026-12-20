@@ -99,6 +99,19 @@ object Ta {
     const val EMPTY_REFLECTIONS = "சிந்தனைக் குறிப்பு எதுவும் இல்லை. முற்றத்தில் இன்றைய பேழையைப் படித்து உங்கள் எண்ணத்தை எழுதுங்கள்."
     const val EMPTY_DEBATES = "இன்னும் விவாதம் எதுவும் இல்லை. அவை அறைகளில் ஒன்றில் நுழையுங்கள்."
 
+    // புகார் (Play AI-Generated Content policy)
+    const val REPORT = "புகாரளி"
+    const val REPORT_TITLE = "இவ்விடையைப் பற்றிப் புகாரளிக்க"
+    const val REPORT_WHY = "என்ன குறை?"
+    const val REASON_OFFENSIVE = "இழிவான அல்லது தகாத சொல்"
+    const val REASON_FALSE = "தவறான கூற்று"
+    const val REASON_CITATION = "சான்று பொருந்தவில்லை"
+    const val REASON_OTHER = "வேறு காரணம்"
+    const val REPORT_NOTE_HINT = "மேலும் சொல்ல விரும்பினால் (விருப்பம்)"
+    const val REPORT_WHAT_GOES = "இவ்விடையும் நீங்கள் தேர்ந்த காரணமும் உங்கள் குறிப்பும் மட்டுமே யாழிக்குச் செல்லும். உங்கள் கேள்வியோ பெயரோ அனுப்பப்படாது."
+    const val REPORT_SENT = "புகார் அனுப்பப்பட்டது. நன்றி."
+    const val REPORT_QUEUED = "புகார் கைப்பேசியில் சேமிக்கப்பட்டது; இணைப்பு கிடைத்ததும் அனுப்பப்படும்."
+
     // பிழை
     const val RETRY = "மீண்டும் முயற்சி"
     fun error(e: Throwable): String = when (e) {

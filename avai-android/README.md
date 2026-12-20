@@ -46,6 +46,24 @@ Build-time settings (Gradle property or environment variable):
 With no URL the app runs fully for reading, reflection, meter and archive, and
 every pulavar action shows a plain Tamil "not connected" message with a retry.
 
+## Reporting model output
+
+Google Play's AI-Generated Content policy requires a way to report offensive
+model output without leaving the app. Every pulavar turn, composed poem and
+critique card carries a «புகாரளி» link that opens a short form: one reason
+(offensive, false claim, citation does not fit, other) and an optional note.
+
+`core/.../report/Report.kt` holds the report, the `ReportSink` seam and the
+`ReportDesk`, which writes every report to a Room outbox (`content_reports`,
+database v2) first and deletes the row once it is delivered, so a report made
+offline is not lost. A report carries only the flagged text, its pulavar, its
+citation ids, the reason, the note, the app version and a timestamp — never the
+reader's question, a name or a device identifier (`ReportTest` pins the fields).
+
+Build-time setting `AVAI_REPORT_URL`: a Yazhi-run endpoint that accepts the
+JSON with a POST. Without it, reports wait on the phone and the reader is told
+so. The endpoint does not exist yet; it must before a Play submission.
+
 Firebase AI Logic (Gemini + App Check) is **not wired**: it would be a second
 `ChatModel` implementation and needs a Firebase project decision first.
 

@@ -3,18 +3,24 @@ package dev.yazhi.avai.app
 import android.app.Application
 import androidx.room.Room
 import dev.yazhi.avai.app.data.AvaiDatabase
+import dev.yazhi.avai.app.data.ContentReportEntity
+import dev.yazhi.avai.app.data.MIGRATION_1_2
 import dev.yazhi.avai.core.corpus.Corpus
 import dev.yazhi.avai.core.debate.DebateOrchestrator
 import dev.yazhi.avai.core.model.ChatModel
 import dev.yazhi.avai.core.model.FailoverModel
 import dev.yazhi.avai.core.model.OpenAiCompatibleModel
 import dev.yazhi.avai.core.model.UnconfiguredModel
+import dev.yazhi.avai.core.report.HttpReportSink
+import dev.yazhi.avai.core.report.ReportDesk
+import dev.yazhi.avai.core.report.ReportOutbox
 import dev.yazhi.avai.core.studio.PoetryStudio
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 
 class AvaiApplication : Application() {
     lateinit var container: AppContainer
@@ -35,9 +41,30 @@ class AppContainer(app: Application) {
         Corpus.fromJson(app.assets.open("corpus.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
     }
 
-    val db: AvaiDatabase = Room.databaseBuilder(app, AvaiDatabase::class.java, "avai.db").build()
+    val db: AvaiDatabase = Room.databaseBuilder(app, AvaiDatabase::class.java, "avai.db")
+        .addMigrations(MIGRATION_1_2)
+        .build()
 
     val model: ChatModel = buildModel()
+
+    /**
+     * Reports of model output (Play's AI-Generated Content policy). Delivered to
+     * AVAI_REPORT_URL; a build without it keeps reports on the phone until one is set.
+     */
+    val reports: ReportDesk = ReportDesk(
+        outbox = object : ReportOutbox {
+            override suspend fun add(json: String, createdAt: Long) =
+                db.reports().insert(ContentReportEntity(json = json, createdAt = createdAt))
+            override suspend fun pending() = db.reports().pending().map { it.id to it.json }
+            override suspend fun remove(id: Long) = db.reports().delete(id)
+        },
+        sink = BuildConfig.AVAI_REPORT_URL.takeIf { it.isNotBlank() }?.let { HttpReportSink(it) },
+    )
+
+    init {
+        // Deliver anything filed while offline.
+        scope.launch(Dispatchers.IO) { runCatching { reports.flush() } }
+    }
 
     suspend fun debate() = DebateOrchestrator(model, corpus.await())
     suspend fun studio() = PoetryStudio(model, corpus.await())

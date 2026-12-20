@@ -12,6 +12,8 @@ name: Android native app (Avai)
 #                        plainly that pulavar conversation is not connected.
 #   AVAI_MODEL_PRIMARY   model name on that endpoint (default "avai")
 #   AVAI_MODEL_FALLBACK  optional second model used when the first fails or is slow
+#   AVAI_REPORT_URL      where readers' reports of model output are POSTed (Play AI-Generated
+#                        Content policy); unset: reports wait on the phone
 # None of these is a secret: the app holds no key.
 
 on:
@@ -47,6 +49,7 @@ jobs:
       AVAI_MODEL_URL: ${{ vars.AVAI_MODEL_URL }}
       AVAI_MODEL_PRIMARY: ${{ vars.AVAI_MODEL_PRIMARY }}
       AVAI_MODEL_FALLBACK: ${{ vars.AVAI_MODEL_FALLBACK }}
+      AVAI_REPORT_URL: ${{ vars.AVAI_REPORT_URL }}
     steps:
       - uses: actions/checkout@v4
 

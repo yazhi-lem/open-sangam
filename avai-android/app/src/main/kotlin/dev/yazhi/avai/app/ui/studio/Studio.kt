@@ -38,6 +38,8 @@ import dev.yazhi.avai.app.AppContainer
 import dev.yazhi.avai.app.data.SavedPoemEntity
 import dev.yazhi.avai.app.ui.Ta
 import dev.yazhi.avai.app.ui.avaiViewModel
+import dev.yazhi.avai.app.ui.components.ReportAction
+import dev.yazhi.avai.core.report.ReportSurface
 import dev.yazhi.avai.app.ui.components.ErrorCard
 import dev.yazhi.avai.app.ui.components.SectionTitle
 import dev.yazhi.avai.app.ui.theme.VerseStyle
@@ -241,6 +243,7 @@ private fun PoemCard(p: Composition) {
             Text(Ta.PORUL, style = MaterialTheme.typography.titleSmall)
             Text(p.porul, style = MaterialTheme.typography.bodyMedium)
             Text(Ta.GENERATED_NOTE, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ReportAction(ReportSurface.STUDIO_POEM, content = "${p.title}\n${p.text}\n${p.porul}")
         }
     }
 }
@@ -290,6 +293,11 @@ fun CritiqueCardView(c: CritiqueCard) {
                 Text(Ta.SUGGESTION, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.secondary)
                 Text(c.suggestion, style = VerseStyle)
             }
+            ReportAction(
+                ReportSurface.STUDIO_CRITIQUE,
+                content = listOf(c.heading, c.body, c.suggestion).filter { it.isNotBlank() }.joinToString("\n"),
+                pulavar = c.pulavar,
+            )
         }
     }
 }

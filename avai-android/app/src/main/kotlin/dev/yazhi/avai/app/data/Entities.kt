@@ -10,6 +10,8 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.Update
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 /** A debate room. [seated] is a comma-separated list of pulavar ids. */
@@ -66,6 +68,29 @@ data class ArtifactReflectionEntity(
     val date: String,
     val createdAt: Long,
 )
+
+/**
+ * A report of model output the reader flagged, waiting to be delivered.
+ * [json] is a core ContentReport. The row is deleted once the report is sent.
+ */
+@Entity(tableName = "content_reports")
+data class ContentReportEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val json: String,
+    val createdAt: Long,
+)
+
+@Dao
+interface ReportDao {
+    @Insert
+    suspend fun insert(r: ContentReportEntity): Long
+
+    @Query("SELECT * FROM content_reports ORDER BY createdAt, id")
+    suspend fun pending(): List<ContentReportEntity>
+
+    @Query("DELETE FROM content_reports WHERE id = :id")
+    suspend fun delete(id: Long)
+}
 
 @Dao
 interface RoomDao {
@@ -131,12 +156,24 @@ interface ReflectionDao {
     entities = [
         CourtyardRoomEntity::class, CourtyardMessageEntity::class,
         SavedPoemEntity::class, ArtifactReflectionEntity::class,
+        ContentReportEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class AvaiDatabase : RoomDatabase() {
     abstract fun rooms(): RoomDao
     abstract fun poems(): PoemDao
     abstract fun reflections(): ReflectionDao
+    abstract fun reports(): ReportDao
+}
+
+/** v2 adds the report outbox; nothing else changes, so saved poems and debates are kept. */
+val MIGRATION_1_2 = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `content_reports` (" +
+                "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `json` TEXT NOT NULL, `createdAt` INTEGER NOT NULL)"
+        )
+    }
 }
