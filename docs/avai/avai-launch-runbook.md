@@ -28,6 +28,8 @@ production and running the public demo. It complements
 | Artifact Registry | Docker repo `avai` in `asia-south1` (or `vars.AVAI_REGION`) |
 | Variable `AVAI_ALLOWED_ORIGINS` | `https://sangam.yazhi.dev,https://yazhi.dev,https://chat.yazhi.dev` |
 | Variable `AVAI_RATE_LIMIT_PER_MINUTE` | `12` (demo-safe default) |
+| Secret Manager `avai-records-database-url` | Postgres URL for Avai research records (#216). Reachable from the revision; otherwise records stay ephemeral |
+| Variable `AVAI_RECORDS_SECRET` | Secret Manager secret name to pass as `AVAI_RECORDS_DATABASE_URL` via `--set-secrets`. Unset = ephemeral records, announced in the deploy summary |
 
 The Pages workflow sets `VITE_ENABLE_AVAI=false` until the சங்க அவை app's
 Tamil copy is signed off (`docs/avai/TAMIL_REVIEW.md`); flip it to `true`
