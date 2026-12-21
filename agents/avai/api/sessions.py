@@ -30,51 +30,71 @@ class _SessionRecord:
     in_scope: bool = False
 
 
-_sessions: dict[str, _SessionRecord] = {}
+_sessions: dict[tuple[str, str], _SessionRecord] = {}
 
 
 def touch(session_id: str, user_id: str) -> None:
-    """Record that `session_id` was just used (creating or refreshing it)."""
-    record = _sessions.get(session_id)
+    """Record that `(user_id, session_id)` was just used (creating or refreshing it)."""
+    key = (user_id, session_id)
+    record = _sessions.get(key)
     if record is None:
-        _sessions[session_id] = _SessionRecord(user_id=user_id)
+        _sessions[key] = _SessionRecord(user_id=user_id)
         return
     record.last_touched = time.time()
-    record.user_id = user_id
 
 
-def mark_in_scope(session_id: str | None) -> None:
+def mark_in_scope(session_id: str | None, user_id: str | None = None) -> None:
     """Note that a turn in this session asked about the corpus."""
-    record = _sessions.get(session_id or "")
-    if record is not None:
-        record.in_scope = True
+    if not session_id:
+        return
+    if user_id is not None:
+        record = _sessions.get((user_id, session_id))
+        if record is not None:
+            record.in_scope = True
+        return
+    for (_, sid), record in _sessions.items():
+        if sid == session_id:
+            record.in_scope = True
 
 
-def conversation_in_scope(session_id: str | None) -> bool:
+def conversation_in_scope(session_id: str | None, user_id: str | None = None) -> bool:
     """True when a turn in this session has already been about the corpus."""
-    record = _sessions.get(session_id or "")
-    return bool(record and record.in_scope)
+    if not session_id:
+        return False
+    if user_id is not None:
+        record = _sessions.get((user_id, session_id))
+        return bool(record and record.in_scope)
+    return any(
+        record.in_scope for (_, sid), record in _sessions.items() if sid == session_id
+    )
 
 
-def exists(session_id: str) -> bool:
-    return session_id in _sessions
+def exists(session_id: str, user_id: str | None = None) -> bool:
+    """Return True if the session is tracked (scoped to `user_id` when given)."""
+    if user_id is not None:
+        return (user_id, session_id) in _sessions
+    return any(sid == session_id for _, sid in _sessions)
 
 
-def prune_expired(ttl_seconds: int = None) -> int:
-    """Drop bookkeeping for sessions idle past `ttl_seconds`; returns count pruned.
+def pop_expired(ttl_seconds: int | None = None) -> list[tuple[str, str]]:
+    """Drop and return `(user_id, session_id)` pairs idle past `ttl_seconds`.
 
     Defaults to the AVAI_SESSION_TTL_SECONDS env var (see .env.example),
     re-read on each call so tests/deployments can override it without a
-    process restart. This does not evict the underlying ADK session (no
-    public eviction API on InMemorySessionService) — it only stops
-    /avai/ask from treating a stale session id as continuable, so a pruned
-    id starts a fresh conversation on next use rather than silently
-    resuming ancient context.
+    process restart. Callers should also delete each returned pair from the
+    underlying ADK session service so `InMemorySessionService` does not leak.
     """
     if ttl_seconds is None:
         ttl_seconds = _ttl_seconds()
     now = time.time()
-    expired = [sid for sid, rec in _sessions.items() if now - rec.last_touched > ttl_seconds]
-    for sid in expired:
-        del _sessions[sid]
-    return len(expired)
+    expired = [
+        key for key, rec in _sessions.items() if now - rec.last_touched > ttl_seconds
+    ]
+    for key in expired:
+        del _sessions[key]
+    return expired
+
+
+def prune_expired(ttl_seconds: int | None = None) -> int:
+    """Drop bookkeeping for sessions idle past `ttl_seconds`; returns count pruned."""
+    return len(pop_expired(ttl_seconds))
