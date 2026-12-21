@@ -104,7 +104,7 @@ def classify(row: Row) -> Row:
         row.reason = "missing_question" if not row.question.strip() else "missing_answer"
         return row
 
-    final = finalize_text(row.answer, user_query=row.question)
+    final = finalize_text(row.answer, user_query=row.question, strict=True)
     public = final.public_answer
     if public.is_abstained:
         row.verdict = f"abstained:{public.abstention_reason}"

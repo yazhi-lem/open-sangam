@@ -47,6 +47,12 @@ def _event(author: str, text: str, event_id: str):
     )
 
 
+@pytest.fixture(autouse=True)
+def _strict_scholar_mode(monkeypatch):
+    """These tests verify the blocking scholarly Track D harness contract."""
+    monkeypatch.setenv("AVAI_STRICT_MODE", "1")
+
+
 def _context(
     answer: str,
     *,

@@ -18,7 +18,10 @@ from avai.output_contract import finalize_text
 
 def _door(text: str, query: str, *, conversation_in_scope: bool = False):
     return finalize_text(
-        text, user_query=query, conversation_in_scope=conversation_in_scope
+        text,
+        user_query=query,
+        conversation_in_scope=conversation_in_scope,
+        strict=True,
     ).public_answer
 
 

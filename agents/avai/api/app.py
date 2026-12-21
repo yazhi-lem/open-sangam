@@ -18,7 +18,7 @@ from google.adk.runners import Runner
 from google.genai import types
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from .. import auth, health, persistence, rate_limit, safety, scope, telemetry
+from .. import auth, config, health, persistence, rate_limit, safety, scope, telemetry
 from ..citation_validator import PulavarCitationValidator
 from ..discussion import DiscussionError, run_discussion
 from ..output_contract import finalize_text
@@ -273,6 +273,18 @@ def _capture_artifact(
         )
 
 
+_SESSION_FOCUS_HINTS = {
+    "agam": (
+        "[உரையாடல் வெளி: அகம் — பயனரின் உள்ளம், உணர்வுகள், மன அமைதி, அன்பு, குடும்பம், "
+        "நட்பு, தனிமை அல்லது மன அழுத்தம் குறித்து இதமான தூய பேச்சுத் தமிழில் பேசுங்க.]\n"
+    ),
+    "puram": (
+        "[உரையாடல் வெளி: புறம் — பயனரின் வேலை, படிப்பு, வாழ்க்கை முடிவுகள், சமூகம், அறம் "
+        "அல்லது அன்றாடச் சவால்கள் குறித்துத் தெளிவான, நடைமுறை தூய பேச்சுத் தமிழில் பேசுங்க.]\n"
+    ),
+}
+
+
 @app.post("/avai/ask", response_model=AskResponse)
 async def ask(
     request: AskRequest, background_tasks: BackgroundTasks, http_request: Request
@@ -289,6 +301,10 @@ async def ask(
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
 
+    effective_strict = config.is_strict_mode() if request.strict is None else request.strict
+    effective_mode = "scholar" if effective_strict else "personal"
+    session_focus = request.session_focus or "auto"
+
     target_pulavar = request.pulavar or request.poet
     if target_pulavar:
         effective_workflow = request.workflow or _PULAVAR_TO_DEFAULT_WORKFLOW.get(
@@ -299,9 +315,13 @@ async def ask(
         effective_workflow = request.workflow
         target_pulavar = _WORKFLOW_TO_PULAVAR.get(request.workflow, "nakkirar")
         routing_reason = "explicit_workflow_selected"
-    else:
+    elif effective_strict:
         effective_workflow, routing_reason = classify_message(request.message)
         target_pulavar = _WORKFLOW_TO_PULAVAR.get(effective_workflow, "nakkirar")
+    else:
+        effective_workflow = "general"
+        target_pulavar = "nakkirar"
+        routing_reason = "nakkirar_entry_default"
 
     runner = _RUNNERS.get(target_pulavar, _RUNNERS["nakkirar"])
     telemetry.set_request_identity(
@@ -356,6 +376,9 @@ async def ask(
         sessions.mark_in_scope(session_id, user_id)
 
     outgoing_message = augment_with_context(request.message, request.context)
+    focus_hint = _SESSION_FOCUS_HINTS.get(session_focus)
+    if focus_hint:
+        outgoing_message = f"{focus_hint}{outgoing_message}"
     content = types.Content(role="user", parts=[types.Part(text=outgoing_message)])
 
     provider, model_name = _MODEL_LABEL.split(":", 1)
@@ -410,6 +433,7 @@ async def ask(
         user_query=request.message,
         validator=_citation_validator,
         conversation_in_scope=conversation_in_scope,
+        strict=effective_strict,
     )
     if not final.output_safety.allowed:
         telemetry.inc(
@@ -509,6 +533,8 @@ async def ask(
             workflow=effective_workflow,
             routed_pulavar=target_pulavar,
             routing_reason=routing_reason,
+            mode=effective_mode,
+            session_focus=session_focus,
             token_in=token_in_total,
             token_out=token_out_total,
             cost_usd=cost_usd,
@@ -537,6 +563,9 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
             "avai_safety_blocks_total", stage="input", category=input_safety.category
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
+
+    effective_strict = config.is_strict_mode() if request.strict is None else request.strict
+    effective_mode = "scholar" if effective_strict else "personal"
 
     provider, model_name = _MODEL_LABEL.split(":", 1)
     usage = {"calls": 0, "token_in": 0, "token_out": 0, "cost_usd": 0.0}
@@ -601,6 +630,7 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
             participants=request.participants,
             rounds=request.rounds,
             validator=_citation_validator,
+            strict=effective_strict,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -625,6 +655,7 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
             model=_MODEL_LABEL,
             elapsed_ms=int((time.monotonic() - start) * 1000),
             timestamp=datetime.now(timezone.utc).isoformat(),
+            mode=effective_mode,
             model_calls=usage["calls"],
             token_in=usage["token_in"],
             token_out=usage["token_out"],

@@ -13,6 +13,7 @@ from ..schemas import (
 )
 
 Workflow = Literal["qa", "search", "reimagine", "scenario", "imagery", "general"]
+SessionFocus = Literal["auto", "agam", "puram"]
 
 
 class AskContext(BaseModel):
@@ -29,9 +30,17 @@ class AskContext(BaseModel):
 
 class AskRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000)
+    session_focus: SessionFocus = Field(
+        default="auto",
+        description=(
+            "Conversation space focus: 'auto' (default), 'agam' (inner life: feelings, "
+            "love, family, stress, mental wellness), or 'puram' (outer life: work, goals, "
+            "friendship, society, daily decisions)."
+        ),
+    )
     workflow: Workflow | None = Field(
         default=None,
-        description="Explicit workflow: qa, search, reimagine, scenario, imagery, or general. If None/omitted, server automatically classifies message intent.",
+        description="Explicit workflow: qa, search, reimagine, scenario, imagery, or general. Omit so Nakkirar receives the message first.",
     )
     pulavar: str | None = Field(
         default=None,
@@ -47,6 +56,13 @@ class AskRequest(BaseModel):
     )
     user_id: str | None = Field(
         default=None, description="Caller-supplied id used to scope sessions; defaults to anonymous."
+    )
+    strict: bool | None = Field(
+        default=None,
+        description=(
+            "Optional override for strict scholarly citation/scope/purity gating. "
+            "Defaults to AVAI_STRICT_MODE (false = lenient personal Agam/Puram mode)."
+        ),
     )
     context: AskContext = Field(default_factory=AskContext)
 
@@ -70,6 +86,8 @@ class AskMetadata(BaseModel):
     workflow: str | None = None
     routed_pulavar: str | None = None
     routing_reason: str | None = None
+    mode: Literal["personal", "scholar"] = "personal"
+    session_focus: SessionFocus = "auto"
     token_in: int = 0
     token_out: int = 0
     cost_usd: float = 0.0
@@ -128,12 +146,20 @@ class DiscussRequest(BaseModel):
         min_length=2,
         description="Defaults to avvaiyar, kapilar, paranar, tholkappiyar.",
     )
+    strict: bool | None = Field(
+        default=None,
+        description=(
+            "Optional override for strict own-poem citation enforcement. "
+            "Defaults to AVAI_STRICT_MODE (false = lenient wellness/discussion mode)."
+        ),
+    )
 
 
 class DiscussMetadata(BaseModel):
     model: str
     elapsed_ms: int
     timestamp: str
+    mode: Literal["personal", "scholar"] = "personal"
     model_calls: int = 0
     token_in: int = 0
     token_out: int = 0
@@ -164,6 +190,7 @@ class ErrorResponse(BaseModel):
 __all__ = [
     "AnnotationRequest",
     "Workflow",
+    "SessionFocus",
     "AskContext",
     "AskRequest",
     "Citation",
