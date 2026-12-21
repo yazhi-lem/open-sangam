@@ -8,8 +8,9 @@ key, no writes to the real corpus. Run from backend/python/:
 
 import json
 
-import chromadb
 import pytest
+
+chromadb = pytest.importorskip("chromadb")
 
 from ai import vectorize as pipeline
 
