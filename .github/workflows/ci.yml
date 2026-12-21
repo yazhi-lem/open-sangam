@@ -4,10 +4,15 @@ name: CI
 # frontend/src/data/avaiTamilReview.test.js reads the Tamil worksheet and imports
 # mobile/scripts/avaiReviewGate.mjs. A signing change touches only the worksheet,
 # so without these two paths it would run no CI at all (#230 review).
+# A pull request runs whatever branch it targets: a stacked PR (#257, #259) is
+# based on a feature branch, and with `branches: [main]` here it got no check
+# run at all. `push` stays main-only.
+#
+# `.github/workflows/**` is in the paths because a workflow edit (the deploy
+# workflow in #256) matched nothing and ran no CI; the tests that pin those
+# files are here.
 on:
   pull_request:
-    branches:
-      - main
     paths:
       - 'frontend/**'
       - 'mobile/**'
@@ -15,7 +20,7 @@ on:
       - 'data/**'
       - 'backend/python/**'
       - 'agents/**'
-      - '.github/workflows/ci.yml'
+      - '.github/workflows/**'
   push:
     branches:
       - main
@@ -26,7 +31,7 @@ on:
       - 'data/**'
       - 'backend/python/**'
       - 'agents/**'
-      - '.github/workflows/ci.yml'
+      - '.github/workflows/**'
 
 permissions:
   contents: read
