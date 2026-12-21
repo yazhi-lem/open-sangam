@@ -64,6 +64,7 @@ Thumbs.db
 coverage/
 .nyc_output/
 .pytest_cache/
+.ruff_cache/
 
 venv2/
 

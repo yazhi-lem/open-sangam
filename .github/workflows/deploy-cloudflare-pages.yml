@@ -33,6 +33,14 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      - name: Run lint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Run unit tests
+        working-directory: frontend
+        run: npm test
+
       - name: Build frontend
         working-directory: frontend
         env:
@@ -54,33 +62,26 @@ jobs:
           VITE_ENABLE_AVAI: 'false'
         run: npm run build
 
-      - name: Resolve Cloudflare secrets
-        id: cloudflare
+      - name: Verify CSP hash
+        working-directory: frontend
+        run: node scripts/check-csp-hash.mjs
+
+      - name: Verify Cloudflare credentials
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_TOKEN }}
         run: |
           set -eu
-          api_token="${CLOUDFLARE_API_TOKEN:-${CLOUDFLARE_TOKEN:-}}"
-          account_id="${CLOUDFLARE_ACCOUNT_ID}"
-          project_name="open-sangam"
-
-          if [ -z "$api_token" ]; then
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "Missing Cloudflare API token. Set one of: CLOUDFLARE_API_TOKEN, CLOUDFLARE_TOKEN" >&2
             exit 1
           fi
-
-          echo "apiToken=$api_token" >> "$GITHUB_OUTPUT"
-          echo "accountId=$account_id" >> "$GITHUB_OUTPUT"
-          echo "projectName=$project_name" >> "$GITHUB_OUTPUT"
 
       # cloudflare/pages-action@v1 is deprecated and can no longer be resolved;
       # wrangler-action@v3 running `pages deploy` is Cloudflare's replacement.
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ steps.cloudflare.outputs.apiToken }}
-          accountId: ${{ steps.cloudflare.outputs.accountId }}
-          command: pages deploy frontend/dist --project-name=${{ steps.cloudflare.outputs.projectName }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy frontend/dist --project-name=open-sangam
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
