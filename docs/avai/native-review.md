@@ -22,6 +22,16 @@ second worksheet to find. Code cannot sign any of them.
 | Reference resolution — 70 case-marked work names, 5 locator cases, line units (`வரி`/`அடி`/`line`), ordinals, the collection-total rule, the year/edition stems (`பதிப்ப-`/`ஆண்ட-`/`edition`/`year`), 2 tool error strings (`agents/avai/tools/corpus.py`: `பாடல் எண் தவறானது`, `பாடலைக் கண்டுபிடிக்க முடியவில்லை`) | [`avai-p1-tamil-reference-review.md`](avai-p1-tamil-reference-review.md) | per-row `Decision` + signature | #221 | parottaaah |
 | Prompt-tuning dataset — 30 prompts / 38 turns, the Tamil, Tanglish and English prompt wording (`native_review: draft_pending`; v1.2 carries the wording corrections from the #255 review, the sign-off is still outstanding) | `agents/avai/prompts/prompts_v1.json` | `native_review` + reviewer and date in `revisions` | #255 | parottaaah |
 
+## Batch records
+
+Pass 1 of [`tamil-review-packet.md`](tamil-review-packet.md) is read in
+issue-sized batches (#261–#273). A batch record lists one decision per row and
+signs nothing; the two sign-off fields stay in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+
+| Batch | Rows | Record | Issue |
+|---|---|---|---|
+| A | 179–197 | [`tamil-review-batch-a.md`](tamil-review-batch-a.md) | #261 |
+
 ## What the gates do today
 
 - **Site:** `.github/workflows/deploy-cloudflare-pages.yml` holds
