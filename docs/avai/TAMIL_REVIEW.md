@@ -23,6 +23,10 @@ not a real `YYYY-MM-DD`, or an environment variable can switch the APK gate on.
 Reviewer: (unfilled)
 Signed: (unfilled)
 
+These two lines are the whole sign-off. Both builds read them and nothing else
+in this file; § Sign-off at the end explains the rules and does not repeat the
+fields.
+
 Every other Tamil surface awaiting sign-off — the lexicon, the gate reasons,
 the canonical totals, the edition ruling — is indexed in
 [`native-review.md`](native-review.md) with its owner and its file.
@@ -416,15 +420,20 @@ in Tamil numerals (௧, ௨, … ௰).
 
 ## Sign-off
 
+The sign-off is the two fields near the top of this file, `Reviewer:` and
+`Signed:`. Fill them there and nowhere else. This section used to repeat them
+as `- Reviewer:` / `- Signed:` bullets; on 2026-12-19 those bullets were filled
+with a name and a date while the top-level fields stayed `(unfilled)`, so the
+worksheet looked signed to a reader and stayed switched off to both builds.
+The bullets are gone, and `mobile/scripts/avaiReviewGate.test.mjs` fails if a
+second sign-off pair appears.
+
 Fill both fields, replace the rows whose wording changed, and set
 `VITE_ENABLE_AVAI: 'true'` in the deploy workflow in the same pull request.
-`Reviewer:` is the reviewer's name (a person, in Latin or Tamil script — not
-`TBD` or `anonymous`), and `Signed:` is the real calendar date `YYYY-MM-DD`.
-Both are validated by the build gates, so a malformed value leaves அவை
-switched off.
-
-- Reviewer: (PREETHI2107)
-- Signed: (2026-12-19)
+The reviewer field is the reviewer's name (a person, in Latin or Tamil script —
+not `TBD` or `anonymous`), and the date field is the real calendar date
+`YYYY-MM-DD`. Both are validated by the build gates, so a malformed value
+leaves அவை switched off.
 
 ## Reviewer checklist
 

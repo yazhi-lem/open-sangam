@@ -79,9 +79,10 @@ export function isNamedReviewer(value) {
 /**
  * Read the sign-off fields out of the worksheet text.
  *
- * Only the first top-level `Reviewer:` / `Signed:` lines count. The worksheet
- * also repeats both as `- Reviewer:` checklist bullets at the end, and a build
- * must not be persuaded by a bullet a reviewer ticked.
+ * Only the first top-level `Reviewer:` / `Signed:` lines count. A `- Reviewer:`
+ * bullet, a checklist line or a quoted example is not a sign-off: a build must
+ * not be persuaded by the nearest line that looks like one. The committed
+ * worksheet is checked for exactly one pair (`avaiReviewGate.test.mjs`).
  *
  * @returns {{signed: boolean, reviewer: string, signedOn: string, reason: string, problems: string[]}}
  *   `reason` is `signed`, `unsigned`, `document_empty` or `document_missing`.

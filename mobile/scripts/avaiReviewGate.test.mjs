@@ -251,3 +251,21 @@ test('readSignOff reads the first top-level fields, not the checklist bullets', 
   assert.equal(filled.reviewer, 'Preethi')
   assert.equal(filled.signed, true)
 })
+
+test('the committed worksheet carries exactly one sign-off pair', () => {
+  // The worksheet repeated the fields as `- Reviewer:` bullets. On 2026-12-19
+  // those bullets held a name and a date while the top-level fields stayed
+  // `(unfilled)`: the doc looked signed to a reader and both builds stayed off.
+  // One pair, at the top, is the rule; a bullet is never a signature.
+  const doc = readFileSync(DOC_PATH, 'utf8')
+  assert.deepEqual(
+    doc.match(/^(Reviewer|Signed):/gm) ?? [],
+    ['Reviewer:', 'Signed:'],
+    'the worksheet must carry one top-level Reviewer/Signed pair, in that order',
+  )
+  assert.doesNotMatch(
+    doc,
+    /^\s*[-*]\s*(Reviewer|Signed):/m,
+    'a sign-off bullet is not read by either gate; sign only the top-level fields',
+  )
+})
