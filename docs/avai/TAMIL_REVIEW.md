@@ -51,9 +51,9 @@ strings.
   which rows 8 and 9 are marked removed, plus 55 in § அவை மண்டபம் strings
   and 10 in § ஓலைச் சுவடி. Counted from the tables below, not from the source
   file.
-- **+46 strings** elsewhere on the `/avai` surface (§ App surface strings).
-  **280 live rows in total** (282 numbered), none of them signed, plus the
-  pre-reads.
+- **+45 strings** elsewhere on the `/avai` surface (§ App surface strings; row
+  192 is marked removed). **279 live rows in total** (282 numbered), none of
+  them signed, plus the pre-reads.
 - 9 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
   `respondsTo`, `round`, `turns`, `verses`, `leaves`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs
@@ -275,18 +275,18 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 178 | `ROUTE_LABELS.default_convener.ta` | தலைமைப் புலவர் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 179 | `COPY.ta.label` | சங்க அவையுடன் உரையாடு | Floating launcher; bilingual, falls back to English. |
 | 180 | `COPY.ta.close` | உரையாடலை மூடு | Floating launcher; bilingual, falls back to English. |
-| 181 | `COPY.ta.title` | அவை – சங்க இலக்கிய AI | Floating launcher; bilingual, falls back to English. |
+| 181 | `COPY.ta.title` | அவை – சங்க இலக்கியம் | Floating launcher; bilingual, falls back to English. Batch A (#261): the English `AI` token is dropped (packet decision 1). The pure-Tamil `…செயற்கை நுண்ணறிவு` was rejected because the header truncates this to one line. |
 | 182 | `COPY.ta.subtitle` | ஐந்து புலவர்கள் • ஒரே அவை | Floating launcher; bilingual, falls back to English. |
 | 183 | `COPY.ta.fullPage` | முழுப் பக்கத்தைத் திற | Floating launcher; bilingual, falls back to English. |
 | 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | Floating launcher; bilingual, falls back to English. |
-| 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
+| 185 | `COPY.ta.assemblyHint` | உங்கள் வினாவுக்கு ஏற்ற புலவரை அவையே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. Batch A (#261): `இயங்குதளம்` (machine vocabulary) became `அவையே`, and `உங்கள்` matches the register of the surrounding copy. |
 | 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | Floating launcher; bilingual, falls back to English. |
 | 187 | `COPY.ta.offline` | சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
 | 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | Floating launcher; bilingual, falls back to English. |
 | 189 | `COPY.ta.empty` | இந்த அவையில் உங்கள் வினாவைத் தொடங்குங்கள். | Floating launcher; bilingual, falls back to English. |
 | 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | Floating launcher; bilingual, falls back to English. |
 | 191 | `COPY.ta.abstained` | சான்று போதாததால் புலவர் விடை தவிர்த்தார் | Floating launcher; bilingual, falls back to English. |
-| 192 | `COPY.ta.locallyAnswered` | உள்ளூர் நூலகச் சான்று | Floating launcher; bilingual, falls back to English. |
+| 192 | `COPY.ta.locallyAnswered` | (removed) | Dead copy: the key was defined and never rendered, here or anywhere else. Removed in Batch A (#261). |
 | 192a | `COPY.ta.nakkirarBadge` | நக்கீரரின் வரவேற்பு | Floating launcher; Nakkirar welcome badge in the Mandapam chamber. |
 | 192b | `COPY.ta.nakkirarName` | நக்கீரர் · அவைத் தலைவர் | Floating launcher; Nakkirar title in the welcome brief. |
 | 192c | `COPY.ta.welcomeHome` | அவை மண்டபத்திற்கு வருக! சங்கப் புலவர் அவையில் உங்களை வரவேற்கிறேன். | Floating launcher; Nakkirar default greeting. |
