@@ -14,7 +14,11 @@ service cloud.firestore {
       // contribution attributed to someone else.
       allow create: if request.auth != null
         && request.resource.data.authorId == request.auth.uid;
-      allow update, delete: if request.auth != null
+      allow update: if request.auth != null
+        && (request.auth.token.admin == true
+            || (request.auth.uid == resource.data.authorId
+                && request.resource.data.authorId == resource.data.authorId));
+      allow delete: if request.auth != null
         && (request.auth.uid == resource.data.authorId
             || request.auth.token.admin == true);
     }
