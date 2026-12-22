@@ -11,6 +11,7 @@ from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_referenc
 DATA_TEXTS = Path(__file__).resolve().parents[3] / "data" / "texts"
 
 MAX_SEARCH_RESULTS = 10
+MAX_FIELD_CHARS = 1_200
 _TRIMMED_FIELDS = ("id", "poem", "number", "poet", "tinai", "sangamTamil", "urai", "english")
 
 
@@ -181,8 +182,34 @@ def get_verse_by_number(poem: str, number: int, scheme: Optional[str] = None) ->
     return {"error": f"பாடலைக் கண்டுபிடிக்க முடியவில்லை: {poem!r} {number}"}
 
 
-def _trim(verse: dict) -> dict:
-    return {field: verse.get(field) for field in _TRIMMED_FIELDS}
+def _excerpt(text: str, query: str) -> str:
+    """Whole lines of ``text`` around the first match, up to MAX_FIELD_CHARS."""
+    found = text.lower().find(query.lower()) if query else -1
+    start = 0
+    if found > MAX_FIELD_CHARS // 2:
+        start = text.rfind("\n", 0, found - MAX_FIELD_CHARS // 4) + 1
+        if found - start > MAX_FIELD_CHARS // 2:
+            start = found - MAX_FIELD_CHARS // 4  # one very long line
+    end = start + MAX_FIELD_CHARS
+    if end < len(text):
+        line_end = text.rfind("\n", start, end)
+        end = line_end if line_end > max(found, start) else end
+    return text[start:end]
+
+
+def _trim(verse: dict, query: str = "") -> dict:
+    """Search-result view of a verse. Long texts are cut and marked.
+
+    Some records hold a whole canto (up to 455,000 characters); ``get_verse``
+    still returns the full text.
+    """
+    trimmed = {field: verse.get(field) for field in _TRIMMED_FIELDS}
+    for field in ("sangamTamil", "urai", "english"):
+        text = trimmed[field]
+        if isinstance(text, str) and len(text) > MAX_FIELD_CHARS:
+            trimmed[field] = _excerpt(text, query)
+            trimmed["truncated"] = True
+    return trimmed
 
 
 _STORED_ID_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*_\d{1,4}")
@@ -334,7 +361,7 @@ def search_verses(
         cultural_notes = verse.get("culturalNotes") or []
         haystack += " " + " ".join(str(note) for note in cultural_notes)
         if query_lower in haystack.lower():
-            results.append({**_trim(verse), "exact_match": False})
+            results.append({**_trim(verse, query_lower), "exact_match": False})
     return results
 
 

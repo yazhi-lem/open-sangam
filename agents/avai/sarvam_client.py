@@ -21,6 +21,9 @@ from pydantic import BaseModel
 _RETRY_STATUSES = {429, 503}
 _MAX_ATTEMPTS = 3
 
+# Ceiling for one tool result, so several fit in the 128K-token window.
+MAX_TOOL_CHARS = 24_000
+
 
 class SarvamError(RuntimeError):
     """A failed Sarvam request, described without exposing the key."""
@@ -36,6 +39,17 @@ def _jsonable(value: Any) -> Any:
     raise TypeError(f"Cannot send {type(value).__name__} to Sarvam")
 
 
+def _message(message: dict) -> dict:
+    """One ADK message as sarvam-105b needs it."""
+    if message.get("role") == "developer":
+        return {**message, "role": "system"}
+    content = message.get("content")
+    if message.get("role") == "tool" and isinstance(content, str) and len(content) > MAX_TOOL_CHARS:
+        # One stored canto is ~455,000 characters; uncut it fails the whole answer.
+        return {**message, "content": content[:MAX_TOOL_CHARS] + "\n[cut: result too long]"}
+    return message
+
+
 def _build_body(params: dict[str, Any]) -> dict[str, Any]:
     body = {key: value for key, value in params.items() if value is not None}
     # Sarvam documents max_tokens only; ADK emits the newer OpenAI name.
@@ -43,10 +57,7 @@ def _build_body(params: dict[str, Any]) -> dict[str, Any]:
         body["max_tokens"] = body.pop("max_completion_tokens")
     # ADK sends agent instructions as "developer". sarvam-105b accepts that role
     # but ignores it, which silently drops every poet's persona and rules.
-    body["messages"] = [
-        {**message, "role": "system"} if message.get("role") == "developer" else message
-        for message in body.get("messages") or []
-    ]
+    body["messages"] = [_message(message) for message in body.get("messages") or []]
     schema = body.get("response_format")
     if isinstance(schema, type) and issubclass(schema, BaseModel):
         body["response_format"] = {

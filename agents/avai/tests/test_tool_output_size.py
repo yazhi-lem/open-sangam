@@ -42,3 +42,16 @@ def test_type_listing_keeps_only_edges_of_those_nodes():
 
 def test_search_ignores_an_oversized_limit():
     assert len(search_verses("தனிமை", limit=500)) <= 10
+
+
+@pytest.mark.parametrize("query", ["இரவு", "பிரிவு", "ஊர்"])
+def test_search_stays_bounded_when_a_canto_matches(query):
+    assert _size(search_verses(query)) < MAX_CHARS
+
+
+def test_client_cuts_an_oversized_tool_result():
+    from avai import sarvam_client
+
+    sent = sarvam_client._message({"role": "tool", "tool_call_id": "1", "content": "அ" * 455_000})
+    assert len(sent["content"]) < sarvam_client.MAX_TOOL_CHARS + 100
+    assert sent["tool_call_id"] == "1"
