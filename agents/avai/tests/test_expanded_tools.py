@@ -26,9 +26,56 @@ def test_analyze_prosody_valid():
     assert result["verseId"] == "kurunthokai_001"
     assert result["poem"] == "kurunthokai"
     assert result["lineCount"] > 0
-    assert "meter" in result
+    assert result["meter"] == "ஆசிரியப்பா / அகவற்பா (Akavartpa - Standard Sangam Meter)"
+    assert result["meterStatus"] == "work_default"
     assert "monai" in result["prosodicElements"]
     assert "etukai" in result["prosodicElements"]
+
+
+@pytest.mark.parametrize(
+    "verse_id,expected_meter",
+    [
+        ("kurunthokai_001", "ஆசிரியப்பா / அகவற்பா (Akavartpa - Standard Sangam Meter)"),
+        ("kalithokai_002", "கலிப்பா (Kalippa)"),
+        ("paripadal_01", "பரிபாடல் (Paripadal Meter)"),
+    ],
+)
+def test_analyze_prosody_supported_sangam_works(verse_id, expected_meter):
+    result = analyze_prosody(verse_id)
+    assert "error" not in result
+    assert result["meter"] == expected_meter
+    assert result["meterStatus"] == "work_default"
+
+
+@pytest.mark.parametrize(
+    "verse_id",
+    [
+        "thirukkural_0001",
+        "naladiyar_001",
+        "ramavataram_001",
+        "manimekalai_001",
+        "perunkathai_001",
+    ],
+)
+def test_analyze_prosody_unsupported_works_return_unrecorded(verse_id):
+    result = analyze_prosody(verse_id)
+    assert "error" not in result
+    assert result["meter"] is None
+    assert result["meterStatus"] == "unrecorded"
+
+
+@pytest.mark.parametrize("poem_name", ["kalithokai_commentary", "paripadal_notes", "unknown_work", ""])
+def test_analyze_prosody_requires_exact_work_id_match(monkeypatch, poem_name):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {"poem": poem_name, "lines": [{"text": "வணக்கம்"}]},
+    )
+    result = analyze_prosody("synthetic_001")
+    assert result["meter"] is None
+    assert result["meterStatus"] == "unrecorded"
 
 
 def test_analyze_prosody_invalid():
