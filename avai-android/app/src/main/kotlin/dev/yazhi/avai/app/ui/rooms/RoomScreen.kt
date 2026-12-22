@@ -208,7 +208,7 @@ fun RoomScreen(roomId: Long, onBack: (() -> Unit)?) {
             }
             items(messages, key = { it.id }) { m ->
                 MessageBubble(Pulavar.byId(m.speaker), m.speaker == "user", m.text, corpus, streaming = false,
-                    citations = m.citations.split(',').filter { it.isNotBlank() },
+                    citations = m.citations.split(',').map { it.trim() }.filter { it.isNotEmpty() },
                     modifier = Modifier.animateItem())
             }
             live.speaking?.let { p ->

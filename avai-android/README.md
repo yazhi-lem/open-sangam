@@ -54,15 +54,30 @@ critique card carries a «புகாரளி» link that opens a short form: 
 (offensive, false claim, citation does not fit, other) and an optional note.
 
 `core/.../report/Report.kt` holds the report, the `ReportSink` seam and the
-`ReportDesk`, which writes every report to a Room outbox (`content_reports`,
-database v2) first and deletes the row once it is delivered, so a report made
-offline is not lost. A report carries only the flagged text, its pulavar, its
-citation ids, the reason, the note, the app version and a timestamp — never the
-reader's question, a name or a device identifier (`ReportTest` pins the fields).
+`ReportDesk`. Every report is written to a Room outbox (`content_reports`,
+database v2) first and its row is deleted once delivered, so a report made
+offline is not lost. The outbox keeps at most 50 reports (oldest dropped) and
+is read 10 rows at a time. One mutex guards filing and flushing, so a report is
+never posted twice by two passes; each report also carries a random `id` the
+server can use to drop a resend. A network error, timeout, 5xx, 408, 429 or
+redirect keeps every row for the next pass; any other 4xx drops that one row,
+so it cannot block newer reports. Filing runs on the app container's scope, so
+leaving the screen mid-send does not cut it short.
+
+A report carries only: `id` (random, per report), `surface`, `reason`,
+`pulavar`, `content` (the flagged text), `citations`, `note`, `appVersion` and
+`createdAt`. Never the reader's question, a name or a device identifier;
+`ReportTest` pins the field set. Text is cut on grapheme boundaries, so a Tamil
+letter is never split.
 
 Build-time setting `AVAI_REPORT_URL`: a Yazhi-run endpoint that accepts the
-JSON with a POST. Without it, reports wait on the phone and the reader is told
-so. The endpoint does not exist yet; it must before a Play submission.
+JSON with a POST. Only an absolute `https://` URL is used; anything else is
+treated as unset. Without it, reports stay on the phone and the reader is told
+that this build cannot send them yet. The endpoint does not exist yet; it must
+before a Play submission.
+
+Room schema JSON is not committed for this module (neither v1 nor v2); export
+it from a local build (`app/schemas/`) before adding a migration test.
 
 Firebase AI Logic (Gemini + App Check) is **not wired**: it would be a second
 `ChatModel` implementation and needs a Firebase project decision first.

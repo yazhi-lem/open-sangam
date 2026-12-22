@@ -243,7 +243,10 @@ private fun PoemCard(p: Composition) {
             Text(Ta.PORUL, style = MaterialTheme.typography.titleSmall)
             Text(p.porul, style = MaterialTheme.typography.bodyMedium)
             Text(Ta.GENERATED_NOTE, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            ReportAction(ReportSurface.STUDIO_POEM, content = "${p.title}\n${p.text}\n${p.porul}")
+            ReportAction(
+                ReportSurface.STUDIO_POEM,
+                content = listOf(p.title, p.text, p.porul).filter { it.isNotBlank() }.joinToString("\n"),
+            )
         }
     }
 }

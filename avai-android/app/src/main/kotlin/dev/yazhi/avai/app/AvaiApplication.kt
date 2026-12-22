@@ -1,6 +1,7 @@
 package dev.yazhi.avai.app
 
 import android.app.Application
+import android.util.Log
 import androidx.room.Room
 import dev.yazhi.avai.app.data.AvaiDatabase
 import dev.yazhi.avai.app.data.ContentReportEntity
@@ -15,6 +16,7 @@ import dev.yazhi.avai.core.report.HttpReportSink
 import dev.yazhi.avai.core.report.ReportDesk
 import dev.yazhi.avai.core.report.ReportOutbox
 import dev.yazhi.avai.core.studio.PoetryStudio
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -34,7 +36,8 @@ class AvaiApplication : Application() {
 
 /** The app's single object graph. */
 class AppContainer(app: Application) {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    /** Lives as long as the process; work that must not stop when a screen goes away runs here. */
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** Parsed once, off the main thread; ~7 MB of verse and urai. */
     val corpus: Deferred<Corpus> = scope.async(Dispatchers.IO) {
@@ -55,15 +58,25 @@ class AppContainer(app: Application) {
         outbox = object : ReportOutbox {
             override suspend fun add(json: String, createdAt: Long) =
                 db.reports().insert(ContentReportEntity(json = json, createdAt = createdAt))
-            override suspend fun pending() = db.reports().pending().map { it.id to it.json }
+            override suspend fun pending(limit: Int) = db.reports().pending(limit).map { it.id to it.json }
             override suspend fun remove(id: Long) = db.reports().delete(id)
+            override suspend fun trimTo(keep: Int) = db.reports().trimTo(keep)
         },
-        sink = BuildConfig.AVAI_REPORT_URL.takeIf { it.isNotBlank() }?.let { HttpReportSink(it) },
+        // Null unless AVAI_REPORT_URL is an absolute https URL: reports then stay on the phone.
+        sink = HttpReportSink.forUrl(BuildConfig.AVAI_REPORT_URL),
     )
 
     init {
-        // Deliver anything filed while offline.
-        scope.launch(Dispatchers.IO) { runCatching { reports.flush() } }
+        // Deliver anything filed while offline. Also retried each time a report is filed.
+        scope.launch(Dispatchers.IO) {
+            try {
+                reports.flush()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("Avai", "report flush failed", e)
+            }
+        }
     }
 
     suspend fun debate() = DebateOrchestrator(model, corpus.await())

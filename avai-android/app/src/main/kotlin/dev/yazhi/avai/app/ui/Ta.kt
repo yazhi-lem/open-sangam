@@ -101,16 +101,20 @@ object Ta {
 
     // புகார் (Play AI-Generated Content policy)
     const val REPORT = "புகாரளி"
-    const val REPORT_TITLE = "இவ்விடையைப் பற்றிப் புகாரளிக்க"
+    const val REPORTING = "அனுப்புகிறது…"
+    const val REPORT_TITLE = "இதைப் பற்றிப் புகாரளிக்க"
     const val REPORT_WHY = "என்ன குறை?"
     const val REASON_OFFENSIVE = "இழிவான அல்லது தகாத சொல்"
     const val REASON_FALSE = "தவறான கூற்று"
     const val REASON_CITATION = "சான்று பொருந்தவில்லை"
     const val REASON_OTHER = "வேறு காரணம்"
     const val REPORT_NOTE_HINT = "மேலும் சொல்ல விரும்பினால் (விருப்பம்)"
-    const val REPORT_WHAT_GOES = "இவ்விடையும் நீங்கள் தேர்ந்த காரணமும் உங்கள் குறிப்பும் மட்டுமே யாழிக்குச் செல்லும். உங்கள் கேள்வியோ பெயரோ அனுப்பப்படாது."
+    const val REPORT_WHAT_GOES = "நீங்கள் புகாரளிக்கும் உரை, அது தோன்றிய பகுதி, அதைத் தந்த புலவர், அது சுட்டிய சான்றுகள், நீங்கள் தேர்ந்த காரணம், உங்கள் குறிப்பு, செயலியின் பதிப்பு, நேரம், ஒரு புகார் எண் ஆகியவை மட்டுமே யாழிக்குச் செல்லும். உங்கள் கேள்வியோ பெயரோ அனுப்பப்படாது."
     const val REPORT_SENT = "புகார் அனுப்பப்பட்டது. நன்றி."
     const val REPORT_QUEUED = "புகார் கைப்பேசியில் சேமிக்கப்பட்டது; இணைப்பு கிடைத்ததும் அனுப்பப்படும்."
+    const val REPORT_NOT_CONFIGURED = "புகார் கைப்பேசியில் சேமிக்கப்பட்டது. இப்பதிப்பில் புகார் அனுப்பும் இணைப்பு இன்னும் அமைக்கப்படவில்லை; அது அமைந்த பதிப்பில் அனுப்பப்படும்."
+    const val REPORT_FAILED = "புகாரைச் சேமிக்க இயலவில்லை. மீண்டும் முயலுங்கள்."
+    fun noteCount(used: Int, max: Int) = "$used / $max"
 
     // பிழை
     const val RETRY = "மீண்டும் முயற்சி"

@@ -85,8 +85,12 @@ interface ReportDao {
     @Insert
     suspend fun insert(r: ContentReportEntity): Long
 
-    @Query("SELECT * FROM content_reports ORDER BY createdAt, id")
-    suspend fun pending(): List<ContentReportEntity>
+    @Query("SELECT * FROM content_reports ORDER BY createdAt, id LIMIT :limit")
+    suspend fun pending(limit: Int): List<ContentReportEntity>
+
+    /** Keeps the newest [keep] rows. */
+    @Query("DELETE FROM content_reports WHERE id NOT IN (SELECT id FROM content_reports ORDER BY createdAt DESC, id DESC LIMIT :keep)")
+    suspend fun trimTo(keep: Int)
 
     @Query("DELETE FROM content_reports WHERE id = :id")
     suspend fun delete(id: Long)

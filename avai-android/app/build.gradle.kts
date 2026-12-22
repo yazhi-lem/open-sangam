@@ -7,9 +7,14 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-/** Build-time model endpoint: a Gradle property or an environment variable. Never a key. */
+/**
+ * Build-time endpoint settings: a Gradle property or an environment variable. Never a key.
+ * Trimmed, and stripped of quotes, backslashes and control characters, so the value cannot
+ * break out of the generated Java string literal.
+ */
 fun setting(name: String): String =
-    (providers.gradleProperty(name).orNull ?: System.getenv(name) ?: "").replace("\"", "")
+    (providers.gradleProperty(name).orNull ?: System.getenv(name) ?: "")
+        .trim().filter { it != '"' && it != '\\' && !it.isISOControl() }
 
 android {
     namespace = "dev.yazhi.avai.app"
