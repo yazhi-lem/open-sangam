@@ -18,7 +18,7 @@
  * /avai page uses, and keep one session id per council mode.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
   BookOpen,
@@ -38,6 +38,8 @@ import LanguageText from '../ui/LanguageText'
 import Markdown from '../ui/Markdown'
 // One verse-link builder for the whole app (handles zero-padded corpus ids).
 import { verseLink } from '../../data/avaiCouncil'
+import { tamilNumeral } from '../../data/olaiSuvadi'
+import { POEM_TA_NAME } from '../../data/poemNames'
 import MuppalVerdict from './MuppalVerdict'
 import { muppalSummary } from './muppalGates.js'
 import useAvaiRoster from '../../hooks/useAvaiRoster'
@@ -51,6 +53,81 @@ import {
 } from '../../services/avaiService'
 
 const LOGO_SRC = '/brand/avai/avai-mark-bronze.svg'
+const NAKKIRAR_AVATAR = '/brand/avai/avatars/nakkirar.png'
+
+/** Decorative carved-stone Sangam Mandapam backdrop behind the floating chamber. */
+function MandapamBackdrop() {
+  return (
+    <div className="avai-mandapam-bg" aria-hidden="true">
+      <svg viewBox="0 0 420 620" preserveAspectRatio="xMidYMin slice" className="avai-mandapam-arch">
+        {/* Stepped lotus cornice and inner carved mandapam arch */}
+        <path d="M0 44 H420 M0 52 H420" stroke="currentColor" strokeWidth="1" opacity="0.28" />
+        <path
+          d="M42 52 Q210 18 378 52"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          opacity="0.34"
+        />
+        <path
+          d="M58 64 Q210 34 362 64"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.9"
+          opacity="0.22"
+        />
+        {/* Left & right fluted stone mandapam pillars with corbel capitals */}
+        <g stroke="currentColor" fill="none" opacity="0.22">
+          <rect x="10" y="52" width="24" height="568" strokeWidth="1" />
+          <line x1="16" y1="68" x2="16" y2="600" strokeWidth="0.7" />
+          <line x1="28" y1="68" x2="28" y2="600" strokeWidth="0.7" />
+          <path d="M4 52 H40 L34 66 H10 Z" strokeWidth="1" />
+
+          <rect x="386" y="52" width="24" height="568" strokeWidth="1" />
+          <line x1="392" y1="68" x2="392" y2="600" strokeWidth="0.7" />
+          <line x1="404" y1="68" x2="404" y2="600" strokeWidth="0.7" />
+          <path d="M380 52 H416 L410 66 H386 Z" strokeWidth="1" />
+        </g>
+        {/* Subtle hanging brass sanctuary lamps */}
+        <g stroke="currentColor" fill="currentColor" opacity="0.26">
+          <line x1="88" y1="50" x2="88" y2="86" strokeWidth="0.8" />
+          <path d="M81 86 Q88 94 95 86 Z" />
+          <line x1="332" y1="50" x2="332" y2="86" strokeWidth="0.8" />
+          <path d="M325 86 Q332 94 339 86 Z" />
+        </g>
+      </svg>
+    </div>
+  )
+}
+
+/** 32-bit pixel-art portrait avatar for a Pulavar, or the bronze AVAI emblem for the assembly. */
+function PulavarPortrait({ agent, sizeClass = 'h-7 w-7', fallbackIcon: FallbackIcon = Landmark }) {
+  const isAssembly = !agent || agent.id === ASSEMBLY_ID
+  if (isAssembly) {
+    return (
+      <span className={`avai-mark-disc flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full`}>
+        <img src={LOGO_SRC} alt="" draggable="false" className="h-[72%] w-[72%] object-contain" />
+      </span>
+    )
+  }
+  if (agent.imageUrl) {
+    return (
+      <span className={`avai-pixel-frame flex ${sizeClass} shrink-0 overflow-hidden rounded-lg`}>
+        <img
+          src={agent.imageUrl}
+          alt=""
+          draggable="false"
+          className="avai-pixel-avatar h-full w-full object-cover"
+        />
+      </span>
+    )
+  }
+  return (
+    <span className={`avai-mark-disc flex ${sizeClass} shrink-0 items-center justify-center rounded-lg text-accent`}>
+      <FallbackIcon size={14} aria-hidden="true" />
+    </span>
+  )
+}
 
 /** History lives beside the /avai page's, never on top of it. */
 const STORE_SCOPE = 'float'
@@ -110,6 +187,15 @@ const COPY = {
     hint: 'Enter — வினவு · Shift + Enter — புதிய வரி',
     abstained: 'சான்று போதாததால் புலவர் விடை தவிர்த்தார்',
     locallyAnswered: 'உள்ளூர் நூலகச் சான்று',
+    nakkirarBadge: 'நக்கீரரின் வரவேற்பு',
+    nakkirarName: 'நக்கீரர் · அவைத் தலைவர்',
+    welcomeHome: 'அவை மண்டபத்திற்கு வருக! சங்கப் புலவர் அவையில் உங்களை வரவேற்கிறேன்.',
+    welcomeBook: 'நூலகப் பாடலை வாசிக்கும் உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன்.',
+    welcomeWorld: 'ஐந்திணை உலகிலிருந்து வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன்.',
+    welcomeArticles: 'ஆய்வுக் கட்டுரைகள் வழி வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன்.',
+    briefAssembly: 'ஐந்து புலவர்களும் ஓரணியில் கூடியுள்ளோம். தொடங்கிடக் கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொடுங்கள்.',
+    briefPoet: 'இப்போது நீங்கள் தேர்ந்த புலவர் உங்களோடு உரையாடக் காத்திருக்கிறார். கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொட்டுத் தொடங்குங்கள்.',
+    suvadisTitle: 'தொடங்கிட மூன்று ஓலைச் சுவடிகள்',
   },
   en: {
     label: 'Chat with the Sangam Avai',
@@ -131,6 +217,15 @@ const COPY = {
     hint: 'Enter — ask · Shift + Enter — new line',
     abstained: 'The Pulavar abstained — not enough evidence',
     locallyAnswered: 'Local corpus evidence',
+    nakkirarBadge: 'Nakkirar’s Welcome',
+    nakkirarName: 'Nakkirar · Assembly Convener',
+    welcomeHome: 'Welcome to the Sangam Mandapam! I greet you on behalf of the council.',
+    welcomeBook: 'Welcome to the Mandapam from the Sangam library.',
+    welcomeWorld: 'Welcome to the Mandapam from the five-tiṇai world.',
+    welcomeArticles: 'Welcome to the Mandapam from the research essays.',
+    briefAssembly: 'All five Pulavars sit ready in counsel. Pick one of the three palm-leaf suvadis below to begin.',
+    briefPoet: 'Your chosen Pulavar awaits your question. Pick one of the three palm-leaf suvadis below to begin.',
+    suvadisTitle: 'Three palm-leaf suvadis to begin',
   },
 }
 
@@ -155,6 +250,7 @@ function loadThreads(ids) {
 }
 
 export default function FloatingAvai() {
+  const { pathname } = useLocation()
   const language = useAppStore((s) => s.language)
   const isTa = language === 'ta'
   const copy = isTa ? COPY.ta : COPY.en
@@ -221,10 +317,12 @@ export default function FloatingAvai() {
   }, [open, closePanel])
 
   // Keep the newest turn in view without scrolling the page behind the panel.
+  // Empty threads stay pinned to the top so Nakkirar's welcome brief is visible.
   useEffect(() => {
     const log = logRef.current
-    if (log) log.scrollTop = log.scrollHeight
-  }, [threads, isLoading, activeId])
+    if (!log) return
+    log.scrollTop = messages.length > 0 || isLoading ? log.scrollHeight : 0
+  }, [messages.length, isLoading, activeId])
 
   const send = useCallback(
     async (rawText) => {
@@ -333,15 +431,35 @@ export default function FloatingAvai() {
 
   const suggestions = (activeAgent?.suggestedPrompts || []).slice(0, 3)
 
+  // Personalize Nakkirar's welcome line to the page the reader is exploring.
+  const pageContext = useMemo(() => {
+    const bookMatch = pathname.match(/^\/book\/([^/]+)/)
+    if (bookMatch) {
+      const workId = decodeURIComponent(bookMatch[1])
+      const workTa = POEM_TA_NAME[workId]
+      return {
+        key: 'welcomeBook',
+        badgeTa: workTa || null,
+        badgeEn: workId.replace(/[-_]/g, ' '),
+      }
+    }
+    if (pathname.startsWith('/world')) return { key: 'welcomeWorld', badgeTa: null, badgeEn: null }
+    if (pathname.startsWith('/articles')) return { key: 'welcomeArticles', badgeTa: null, badgeEn: null }
+    return { key: 'welcomeHome', badgeTa: null, badgeEn: null }
+  }, [pathname])
+
+  const briefKey = isAssembly ? 'briefAssembly' : 'briefPoet'
+
   return (
     <div className="avai-assistant fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
       {open && (
         <section
           role="dialog"
           aria-label={copy.title}
-          className="avai-panel glass-panel flex w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line-strong"
+          className="avai-panel avai-mandapam-panel glass-panel relative flex w-[min(27rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line-strong"
         >
-          <header className="flex items-center gap-2.5 border-b border-line px-3 py-2.5">
+          <MandapamBackdrop />
+          <header className="relative z-10 flex items-center gap-2.5 border-b border-line bg-surface/70 px-3 py-2.5 backdrop-blur-[2px]">
             <span className="avai-mark-disc flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full">
               <img src={LOGO_SRC} alt="" width="28" height="28" draggable="false" className="h-7 w-7 object-contain" />
             </span>
@@ -393,7 +511,7 @@ export default function FloatingAvai() {
             role="radiogroup"
             aria-label={copy.council}
             onKeyDown={onCouncilKeyDown}
-            className="grid shrink-0 grid-cols-2 gap-1.5 border-b border-line px-2.5 py-2 sm:grid-cols-3"
+            className="relative z-10 grid shrink-0 grid-cols-2 gap-1.5 border-b border-line bg-surface/55 px-2.5 py-2 backdrop-blur-[2px] sm:grid-cols-3"
           >
             {councilIds.map((id) => {
               const agent = agentById[id]
@@ -412,34 +530,36 @@ export default function FloatingAvai() {
                   onClick={() => setActiveId(id)}
                   title={`${agent?.nameEn} — ${agent?.roleEn}`}
                   aria-label={`${agent?.nameTa}, ${agent?.nameEn} — ${isTa ? agent?.roleTa : agent?.roleEn}`}
-                  className="avai-agent-card flex min-w-0 flex-col items-start gap-0.5 rounded-xl border px-2 py-1.5 text-left focus-ring"
+                  className="avai-agent-card flex min-w-0 items-center gap-2 rounded-xl border px-2 py-1.5 text-left focus-ring"
                 >
+                  <PulavarPortrait agent={agent} sizeClass="h-8 w-8" fallbackIcon={Icon} />
                   {/* Proper names stay in their own script, like the /avai page's
                       poet list; only UI copy follows the language switch. */}
-                  <span className="flex w-full items-center gap-1">
-                    <Icon size={13} className="shrink-0 text-accent" aria-hidden="true" />
-                    <span lang="ta" className="tamil truncate text-[11px] font-semibold leading-tight text-primary">
-                      {agent?.nameTa}
+                  <span className="min-w-0 flex-1">
+                    <span className="flex w-full items-center gap-1">
+                      <span lang="ta" className="tamil truncate text-[11px] font-semibold leading-tight text-primary">
+                        {agent?.nameTa}
+                      </span>
+                      {selected && (
+                        <Check size={11} className="ml-auto shrink-0 text-accent" aria-hidden="true" />
+                      )}
                     </span>
-                    {selected && (
-                      <Check size={11} className="ml-auto shrink-0 text-accent" aria-hidden="true" />
-                    )}
+                    <span className="block w-full truncate text-[9px] leading-tight text-muted">
+                      {agent?.nameEn}
+                    </span>
+                    <LanguageText
+                      ta={agent?.roleTa}
+                      en={agent?.roleEn}
+                      className="line-clamp-1 w-full text-[9px] leading-snug text-faint"
+                    />
                   </span>
-                  <span className="w-full truncate text-[9px] leading-tight text-muted">
-                    {agent?.nameEn}
-                  </span>
-                  <LanguageText
-                    ta={agent?.roleTa}
-                    en={agent?.roleEn}
-                    className="line-clamp-1 w-full text-[10px] leading-snug text-faint"
-                  />
                 </button>
               )
             })}
           </div>
 
           {rosterState && (
-            <p className="shrink-0 border-b border-line px-3 py-1.5 text-[10px] leading-snug text-faint">
+            <p className="relative z-10 shrink-0 border-b border-line bg-surface/65 px-3 py-1.5 text-[10px] leading-snug text-faint">
               <LanguageText ta={rosterState.ta} en={rosterState.en} />
             </p>
           )}
@@ -449,47 +569,88 @@ export default function FloatingAvai() {
             role="log"
             aria-live="polite"
             aria-label={copy.title}
-            className="avai-thread flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-3"
+            className="avai-thread relative z-10 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-3"
           >
             {isAssembly && (
-              <p className="rounded-lg border border-line/70 bg-surface-alt/40 px-2 py-1.5 text-[10px] leading-snug text-faint">
+              <p className="rounded-lg border border-line/70 bg-surface-alt/55 px-2.5 py-1.5 text-[10px] leading-snug text-faint backdrop-blur-[2px]">
                 <LanguageText ta={COPY.ta.assemblyHint} en={COPY.en.assemblyHint} />
               </p>
             )}
 
             {messages.length === 0 ? (
-              <div className="space-y-2.5">
-                <div className="flex items-center gap-2">
-                  <span className="avai-mark-disc flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                    <img src={LOGO_SRC} alt="" width="20" height="20" draggable="false" className="h-5 w-5 object-contain" />
-                  </span>
-                  <div className="min-w-0">
-                    <LanguageText
-                      ta={activeAgent?.titleTa}
-                      en={activeAgent?.titleEn}
-                      className="block truncate text-xs font-semibold text-primary"
-                    />
-                    <LanguageText
-                      as="p"
-                      ta={COPY.ta.empty}
-                      en={COPY.en.empty}
-                      className="text-[11px] text-faint"
-                    />
+              <div className="space-y-3">
+                {/* Nakkirar's personalized Mandapam welcome brief */}
+                <section className="avai-nakkirar-brief rounded-xl border border-line-strong/70 p-2.5">
+                  <div className="flex items-start gap-2.5">
+                    <span className="avai-pixel-frame avai-nakkirar-seal flex h-12 w-12 shrink-0 overflow-hidden rounded-xl">
+                      <img
+                        src={NAKKIRAR_AVATAR}
+                        alt=""
+                        draggable="false"
+                        className="avai-pixel-avatar h-full w-full object-cover"
+                      />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-full border border-accent/40 bg-accent/15 px-1.5 py-0.5 text-[9px] font-semibold text-accent-strong">
+                          <LanguageText ta={COPY.ta.nakkirarBadge} en={COPY.en.nakkirarBadge} />
+                        </span>
+                        {pageContext.badgeTa && (
+                          <span className="rounded-full border border-line bg-surface px-1.5 py-0.5 text-[9px] text-muted">
+                            <LanguageText ta={pageContext.badgeTa} en={pageContext.badgeEn} />
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 text-[11px] font-semibold text-primary">
+                        <LanguageText ta={COPY.ta.nakkirarName} en={COPY.en.nakkirarName} />
+                      </p>
+                      <p className="mt-0.5 text-[11px] leading-relaxed text-primary/95">
+                        <LanguageText ta={COPY.ta[pageContext.key]} en={COPY.en[pageContext.key]} />
+                      </p>
+                      <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
+                        {!isAssembly && activeAgent && (
+                          <strong className="font-semibold text-accent-strong">
+                            <LanguageText ta={activeAgent.nameTa} en={activeAgent.nameEn} />
+                            {' — '}
+                          </strong>
+                        )}
+                        <LanguageText ta={COPY.ta[briefKey]} en={COPY.en[briefKey]} />
+                      </p>
+                    </div>
                   </div>
+                </section>
+
+                {/* Three palm-leaf ஓலைச் சுவடிகள் to proceed */}
+                <div>
+                  <p className="mb-1.5 flex items-center gap-1.5 px-0.5 text-[10px] font-semibold text-accent-strong">
+                    <ScrollText size={11} aria-hidden="true" />
+                    <LanguageText ta={COPY.ta.suvadisTitle} en={COPY.en.suvadisTitle} />
+                  </p>
+                  <ul className="avai-suvadi-list space-y-2">
+                    {suggestions.map((suggestion, index) => (
+                      <li key={suggestion.en}>
+                        <button
+                          type="button"
+                          onClick={() => send(isTa ? suggestion.ta : suggestion.en)}
+                          className="avai-suvadi-leaf focus-ring"
+                        >
+                          <span className="avai-suvadi-margin" aria-hidden="true">
+                            <span className="avai-suvadi-hole" />
+                            <span className="avai-suvadi-num">
+                              {isTa ? tamilNumeral(index + 1) : index + 1}
+                            </span>
+                          </span>
+                          <span className="avai-suvadi-text">
+                            <LanguageText ta={suggestion.ta} en={suggestion.en} />
+                          </span>
+                          <span className="avai-suvadi-margin" aria-hidden="true">
+                            <span className="avai-suvadi-hole" />
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-1.5">
-                  {suggestions.map((suggestion) => (
-                    <li key={suggestion.en}>
-                      <button
-                        type="button"
-                        onClick={() => send(isTa ? suggestion.ta : suggestion.en)}
-                        className="w-full rounded-xl border border-line bg-surface px-2.5 py-2 text-left text-[11px] leading-snug text-muted hover:border-accent/60 hover:text-accent-strong focus-ring"
-                      >
-                        <LanguageText ta={suggestion.ta} en={suggestion.en} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
               </div>
             ) : (
               messages.map((message) => {
@@ -510,10 +671,14 @@ export default function FloatingAvai() {
 
                 return (
                   <article key={message.id} className="flex max-w-[94%] gap-2">
-                    <span className="avai-mark-disc mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                      <img src={LOGO_SRC} alt="" width="18" height="18" draggable="false" className="h-[18px] w-[18px] object-contain" />
+                    <span className="mt-0.5 shrink-0">
+                      <PulavarPortrait
+                        agent={answeredBy}
+                        sizeClass="h-7 w-7"
+                        fallbackIcon={EMBLEMS[message.pulavarId] || DEFAULT_EMBLEM}
+                      />
                     </span>
-                    <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-line bg-surface px-3 py-2">
+                    <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-line bg-surface/90 px-3 py-2 backdrop-blur-[2px]">
                       <div className="mb-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                         <LanguageText
                           ta={answeredBy?.nameTa}
@@ -574,9 +739,9 @@ export default function FloatingAvai() {
             )}
           </div>
 
-          <div className="border-t border-line px-3 py-2.5">
-            <p className="mb-1.5 flex items-center gap-1 text-[10px] font-semibold text-faint">
-              <ActiveIcon size={11} className="text-accent" aria-hidden="true" />
+          <div className="relative z-10 border-t border-line bg-surface/75 px-3 py-2.5 backdrop-blur-[2px]">
+            <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold text-faint">
+              <PulavarPortrait agent={activeAgent} sizeClass="h-4 w-4" fallbackIcon={ActiveIcon} />
               <LanguageText ta={activeAgent?.nameTa} en={activeAgent?.nameEn} />
               <span className="text-faint/70">·</span>
               <LanguageText ta={activeAgent?.roleTa} en={activeAgent?.roleEn} className="font-normal" />

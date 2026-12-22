@@ -18,7 +18,10 @@ from avai.output_contract import finalize_text
 
 def _door(text: str, query: str, *, conversation_in_scope: bool = False):
     return finalize_text(
-        text, user_query=query, conversation_in_scope=conversation_in_scope
+        text,
+        user_query=query,
+        conversation_in_scope=conversation_in_scope,
+        strict=True,
     ).public_answer
 
 
@@ -136,6 +139,7 @@ _LITERARY_QUESTIONS = (
 )
 
 _INSIDE_QUESTIONS = (
+    ("How many poems are in the corpus, and name one with more than 100 verses?", "plural-corpus-terms"),
     ("குறுந்தொகை 100 பற்றிச் சொல்?", "work-tamil"),
     ("புறநானூற்றின் முதல் பாடலின் பாடியவர் யார்?", "work-with-suffix"),
     ("சங்க இலக்கியத்தில் அறம் பற்றிக் கூறு", "general-term-with-suffix"),

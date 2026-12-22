@@ -371,19 +371,141 @@ body {
   --color-danger: var(--danger);
   --color-glass-bg: var(--glass-bg);
   --color-glass-border: var(--glass-border);
-  max-height: min(38rem, calc(100dvh - 7rem));
+  max-height: min(40rem, calc(100dvh - 7rem));
   overscroll-behavior: contain;
   color: var(--text);
   box-shadow:
-    0 0 0 1px rgba(196, 149, 90, 0.14),
-    0 0 26px -8px var(--avai-glow),
-    0 24px 60px -22px rgba(0, 0, 0, 0.8);
+    0 0 0 1px rgba(196, 149, 90, 0.22),
+    0 0 28px -8px var(--avai-glow),
+    0 24px 60px -22px rgba(0, 0, 0, 0.82);
   animation: avai-panel-in 180ms ease-out;
+}
+
+/* Carved-stone Sangam Mandapam backdrop inside the floating council panel. */
+.avai-mandapam-panel {
+  background:
+    radial-gradient(ellipse 88% 42% at 50% 0%, rgba(214, 162, 74, 0.2), transparent 72%),
+    radial-gradient(ellipse 70% 34% at 50% 100%, rgba(164, 114, 54, 0.14), transparent 76%),
+    linear-gradient(180deg, #1b150f 0%, #130f0b 52%, #0e0b08 100%);
+}
+
+.avai-mandapam-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: #c49a38;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.avai-mandapam-arch {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 32-bit pixel-art pulavar portrait framing */
+.avai-pixel-frame {
+  background: #14100c;
+  border: 1px solid rgba(210, 168, 106, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.48);
+}
+
+.avai-pixel-avatar {
+  image-rendering: pixelated;
+}
+
+.avai-nakkirar-brief {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(210, 168, 106, 0.16), transparent 58%),
+    linear-gradient(145deg, rgba(38, 30, 22, 0.92), rgba(22, 17, 13, 0.92));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 186, 0.14),
+    0 6px 18px rgba(0, 0, 0, 0.34);
+}
+
+.avai-nakkirar-seal {
+  border-color: rgba(231, 198, 143, 0.65);
+  box-shadow:
+    0 0 14px -2px rgba(210, 168, 106, 0.4),
+    0 4px 10px rgba(0, 0, 0, 0.52);
+}
+
+/* Three palm-leaf ஓலைச் சுவடிகள் inside Nakkirar's welcome */
+.avai-suvadi-leaf {
+  display: grid;
+  grid-template-columns: 1.45rem 1fr 1.15rem;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.55rem 0.55rem;
+  border-radius: 1.05rem;
+  border: 1px solid #9c774a;
+  border-bottom: 2px solid #6b4e2d;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(139, 104, 68, 0.05) 0px,
+      rgba(139, 104, 68, 0.05) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    linear-gradient(180deg, #f2e8d3 0%, #e6d6b6 100%);
+  color: #2b1d11;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 3px 10px rgba(0, 0, 0, 0.32);
+  transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+
+.avai-suvadi-leaf:hover {
+  transform: translateY(-1px);
+  border-color: #e7c68f;
+  filter: brightness(1.03);
+}
+
+.avai-suvadi-leaf:active {
+  transform: translateY(1px);
+}
+
+.avai-suvadi-margin {
+  display: grid;
+  justify-items: center;
+  gap: 0.22rem;
+}
+
+.avai-suvadi-hole {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: #8f2a1d;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.avai-suvadi-num {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #5c422d;
+}
+
+.avai-suvadi-text {
+  min-width: 0;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.48;
+  color: #2b1d11;
 }
 
 .avai-agent-card {
   border-color: var(--border);
-  background-color: var(--surface);
+  background-color: rgba(27, 23, 19, 0.84);
 }
 
 .avai-agent-card:hover {

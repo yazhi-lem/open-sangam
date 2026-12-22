@@ -57,7 +57,7 @@ def test_api_ask_writes_only_to_the_isolated_stores(monkeypatch):
         "run_async",
         _fake_run_async_factory(CITED_ANSWER),
     )
-    resp = client.post("/avai/ask", json={"message": CITED_QUESTION})
+    resp = client.post("/avai/ask", json={"message": CITED_QUESTION, "strict": True})
 
     assert resp.status_code == 200
     # A 200 alone proves nothing: persistence runs as a background task and is

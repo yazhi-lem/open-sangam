@@ -89,7 +89,11 @@ def test_the_corpus_guard_is_door_independent(monkeypatch):
     """
     citation = SimpleNamespace(source_id=MISSING_VERSE)
     public = SimpleNamespace(is_abstained=False, abstention_reason="none", citations=[citation])
-    monkeypatch.setattr(gate, "finalize_text", lambda text, user_query: SimpleNamespace(public_answer=public))
+    monkeypatch.setattr(
+        gate,
+        "finalize_text",
+        lambda text, user_query, **kwargs: SimpleNamespace(public_answer=public),
+    )
 
     row = gate.classify(_row())
 

@@ -36,7 +36,7 @@ def answered(monkeypatch):
         )
     resp = client.post(
         "/avai/ask",
-        json={"message": "What tiṇai is kurunthokai_100?", "user_id": "researcher-1"},
+        json={"message": "What tiṇai is kurunthokai_100?", "user_id": "researcher-1", "strict": True},
     )
     assert resp.status_code == 200
     yield resp.json()["session_id"]

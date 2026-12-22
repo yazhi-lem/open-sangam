@@ -32,7 +32,9 @@ def _fake_run_async_factory(reply_text: str):
 
 
 @pytest.fixture(autouse=True)
-def _reset_sessions():
+def _reset_sessions(monkeypatch):
+    """Run legacy REST API contract tests under explicit strict scholarly mode."""
+    monkeypatch.setenv("AVAI_STRICT_MODE", "1")
     app_module.sessions._sessions.clear()
     yield
     app_module.sessions._sessions.clear()

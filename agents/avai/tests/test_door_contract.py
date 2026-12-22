@@ -54,7 +54,7 @@ _KURI_CITED = (
 
 
 def _door(text: str, query: str):
-    return finalize_text(text, user_query=query)
+    return finalize_text(text, user_query=query, strict=True)
 
 
 def _cited_answer(tinai: str, *, with_mupporul: bool) -> PulavarAnswer:

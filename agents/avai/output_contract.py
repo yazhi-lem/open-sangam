@@ -15,7 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-from . import safety
+from . import config, safety
 from .citation_validator import (
     ABSTENTION_MESSAGES_TA,
     PulavarCitationValidator,
@@ -146,13 +146,26 @@ def finalize_text(
     user_query: str = "",
     validator: Optional[PulavarCitationValidator] = None,
     conversation_in_scope: bool = False,
+    strict: Optional[bool] = None,
 ) -> FinalAnswer:
     """Validate ``raw_text`` once, then run the Track D harness once.
 
-    Callers must not pre-validate and then call this again: that would duplicate
-    the work and risk the two results disagreeing. The REST door and the ADK
-    callback both start here.
+    When ``strict`` is omitted it follows :func:`avai.config.is_strict_mode`
+    (default ``False`` — personal Agam/Puram wellness & discussion mode).
+
+    In lenient mode:
+    - Output safety (secret redaction, script-injection neutralization) and
+      Unicode / prompt-injection checks always run.
+    - Real verse IDs that appear are verified and enriched with ``mupporul``
+      when unambiguous; fabricated IDs are dropped without nuking the reply.
+    - The முப்பால் harness still runs and reports advisory quality signals,
+      but never replaces a warm conversational reply with an abstention.
+
+    In strict mode (``strict=True`` or ``AVAI_STRICT_MODE=1``):
+    - Full scholarly citation, scope, mupporul, தனித்தமிழ் purity, and
+      readability gates enforce blocking abstention.
     """
+    effective_strict = config.is_strict_mode() if strict is None else strict
     candidate = (raw_text or "").strip()
 
     output_safety = safety.inspect_output(candidate)
@@ -165,11 +178,12 @@ def finalize_text(
         candidate,
         user_query=user_query,
         conversation_in_scope=conversation_in_scope,
+        strict=effective_strict,
     )
     answer = attach_mupporul(answer)
     harness = run_muppal_harness(answer)
 
-    blocked = not harness.overall and not answer.is_abstained
+    blocked = effective_strict and not harness.overall and not answer.is_abstained
     enforcement_text = answer.answer_text
     if blocked:
         enforcement_text = HARNESS_REJECTION_TEXT

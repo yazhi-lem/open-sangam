@@ -36,6 +36,20 @@ DEFAULT_SARVAM_API_BASE = "https://api.sarvam.ai/v1"
 SELF_HOSTED_BACKENDS = {"vllm", "openai_compatible", "self_hosted"}
 
 
+def is_strict_mode() -> bool:
+    """Return True when strict scholarly citation/scope/purity gating is enabled.
+
+    Default is False (personal Agam/Puram wellness & discussion mode):
+    - Nakkirar is the single entry point and decides how to involve other pulavars.
+    - Citations are helpful references, not forced on every sentence.
+    - Normal life, wellness, Agam, and Puram discussions are never blocked as
+      out of scope or rejected for missing mupporul / loan words.
+
+    Set ``AVAI_STRICT_MODE=1`` to restore strict scholarly verification gates.
+    """
+    return os.getenv("AVAI_STRICT_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
+
+
 def get_model_config() -> dict:
     """Describe the selected backend without constructing a model or a client.
 
