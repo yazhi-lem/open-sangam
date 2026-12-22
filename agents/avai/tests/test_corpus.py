@@ -35,6 +35,38 @@ def test_search_verses_tinai_filter():
     assert all(v["tinai"] == "kurinji" for v in results)
 
 
+@pytest.mark.parametrize(
+    "raw_tinai,canonical",
+    [
+        ("Kurinji", "kurinji"),
+        ("  குறிஞ்சி  ", "kurinji"),
+        ("kurunji", "kurinji"),
+        ("மருதம்", "marutam"),
+        ("Marutham", "marutam"),
+        ("நெய்தல்", "neytal"),
+        ("neythal", "neytal"),
+    ],
+)
+def test_search_verses_tinai_filter_normalizes_input(raw_tinai, canonical):
+    expected = search_verses("", tinai=canonical, limit=5)
+    actual = search_verses("", tinai=raw_tinai, limit=5)
+    assert len(actual) > 0
+    assert actual == expected
+    assert all(v["tinai"] == canonical for v in actual)
+
+
+@pytest.mark.parametrize("unsupported", ["puram", "kanchi", "not_a_tinai"])
+def test_search_verses_tinai_filter_keeps_unsupported_values_empty(unsupported):
+    assert search_verses("அருவி", tinai=unsupported, limit=5) == []
+
+
+def test_search_verses_tinai_filter_preserves_unknown_and_blank_behavior():
+    # Blank/whitespace means "no filter"; "unknown" still matches unrecorded records.
+    assert search_verses("அருவி", tinai="   ", limit=2) == search_verses("அருவி", limit=2)
+    unknown_hits = search_verses("புறநானூறு 1", tinai="unknown", limit=2)
+    assert unknown_hits and unknown_hits[0]["id"] == "purananooru_001"
+
+
 def test_search_verses_respects_limit():
     results = search_verses("a", limit=3)
     assert len(results) <= 3
