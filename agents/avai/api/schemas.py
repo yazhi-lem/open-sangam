@@ -74,7 +74,8 @@ class AskRequest(BaseModel):
         description=(
             "Optional override for strict scholarly citation/scope/purity gating. "
             "Defaults to AVAI_STRICT_MODE (false = lenient personal Agam/Puram mode). "
-            "AVAI_STRICT_MODE=1 is a floor: false cannot switch it off."
+            "Literature questions are always strict, and AVAI_STRICT_MODE=1 is a floor: "
+            "false switches off neither."
         ),
     )
     context: AskContext = Field(default_factory=AskContext)
@@ -158,6 +159,10 @@ class AskResponse(BaseModel):
     pulavar_answer: Optional[PulavarAnswer] = None
     # Advisory in personal mode; blocking when strict=true / AVAI_STRICT_MODE=1.
     muppal: Optional[MuppalVerdict] = None
+    care_notice: bool = Field(
+        default=False,
+        description="True when the reply is the fixed helpline message; clients must not save or decorate it.",
+    )
 
 
 DiscussionPulavar = Literal["avvaiyar", "kapilar", "paranar", "tholkappiyar"]
@@ -188,7 +193,8 @@ class DiscussRequest(BaseModel):
         description=(
             "Optional override for strict own-poem citation enforcement. "
             "Defaults to AVAI_STRICT_MODE (false = lenient wellness/discussion mode). "
-            "AVAI_STRICT_MODE=1 is a floor: false cannot switch it off."
+            "Literature questions are always strict, and AVAI_STRICT_MODE=1 is a floor: "
+            "false switches off neither."
         ),
     )
 
@@ -225,6 +231,10 @@ class DiscussMetadata(BaseModel):
 class DiscussResponse(BaseModel):
     discussion: AvaiDiscussion
     metadata: DiscussMetadata
+    care_notice: bool = Field(
+        default=False,
+        description="True when the summary is the fixed helpline message; clients must not save or decorate it.",
+    )
 
 
 class AnnotationRequest(BaseModel):

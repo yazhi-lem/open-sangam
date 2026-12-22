@@ -157,7 +157,8 @@ function ChatThread({ target, onJournalChange }) {
     const sessionId = response.isFallback ? withUser.sessionId : response.session_id || withUser.sessionId
     const nextThread = { sessionId, messages: [...withUser.messages, reply] }
     saveThread(target, nextThread)
-    if (recordAskTurn(localStorage, { sessionId, poet: answeredBy, question: clean, response })) {
+    // A helpline reply is never kept as a research record.
+    if (!response.care_notice && recordAskTurn(localStorage, { sessionId, poet: answeredBy, question: clean, response })) {
       onJournalChange()
     }
     if (!mounted.current) return

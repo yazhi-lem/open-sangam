@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
-from avai import config, health
+from avai import config, health, scope
 from avai.api import app as app_module
 from avai.citation_validator import PulavarCitationValidator
 from avai.instructions import (
@@ -66,9 +66,11 @@ def test_nakkirar_is_default_entry_for_all_messages(monkeypatch, message):
     assert body["pulavar"] == "nakkirar"
     assert body["poet"] == "nakkirar"
     assert body["routing_reason"] == "nakkirar_entry_default"
-    assert body["metadata"]["mode"] == "personal"
-    assert body["is_abstained"] is False
-    assert body["response_text"] == reply
+    # Literature questions keep the same entry, but an uncited reply is declined.
+    literature = scope.is_literature_question(message)
+    assert body["metadata"]["mode"] == ("scholar" if literature else "personal")
+    assert body["is_abstained"] is literature
+    assert (body["response_text"] == reply) is not literature
 
 
 def test_agam_and_puram_focus_hints_and_metadata(monkeypatch):
@@ -147,7 +149,7 @@ def test_personal_mode_never_labels_a_reply_verified(
 ):
     monkeypatch.setattr(app_module._RUNNERS["nakkirar"], "run_async", _fake_run(reply))
 
-    body = client.post("/avai/ask", json={"message": "கபிலர் யார்?"}).json()
+    body = client.post("/avai/ask", json={"message": "எனக்கு ஆறுதலா எதாவது சொல்லுங்க"}).json()
 
     assert body["is_abstained"] is False
     assert body["evidence_status"] == status

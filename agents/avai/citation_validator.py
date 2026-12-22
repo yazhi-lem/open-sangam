@@ -1593,6 +1593,7 @@ class PulavarCitationValidator:
             "இல்லாத பாடல்",
             "சங்க இலக்கியத்தில் காணப்படவில்லை",
             "மறுமொழி தவிர்க்கப்படுகிறது",
+            "நேரடித் தகவல் சரியா கிடைக்கல",  # instructions.ABSTENTION_RULE's wording
         ]
         for phrase in tamil_abstain_phrases:
             if phrase in text:
