@@ -940,6 +940,42 @@ def check_claim_grounding(claim_text: str, verse: dict) -> tuple[bool, str | Non
     )
 
 
+def _strip_unresolved_markers(
+    text: str, footnotes: dict[str, object]
+) -> str:
+    """Remove bracketed citation markers that point at no corpus verse.
+
+    Handles ``[kurunthokai_9999]``, mixed lists such as
+    ``[kurunthokai_40, kurunthokai_9999]`` (the real ID stays), and a footnote
+    marker ``[^1]`` whose definition names only unknown IDs. Markdown links and
+    images (``[label](url)``) are left alone.
+    """
+    dead_notes = set()
+    for key, target in footnotes.items():
+        ids = _VERSE_ID_REGEX.findall(target) if isinstance(target, str) else []
+        if ids and not any(verify_source(i)[0] for i in ids):
+            dead_notes.add(key)
+
+    def _clean(match: re.Match[str]) -> str:
+        parts = [p.strip() for p in match.group(1).split(",")]
+        kept = [
+            p for p in parts
+            if p.removeprefix("^") not in dead_notes
+            and (
+                not _VERSE_ID_REGEX.fullmatch(p.removeprefix("^"))
+                or verify_source(p.removeprefix("^"))[0]
+            )
+        ]
+        if len(kept) == len(parts):
+            return match.group(0)
+        if not kept:
+            return ""
+        lead = match.group(0)[: match.start(1) - match.start(0)]  # spaces and "["
+        return f"{lead}{', '.join(kept)}]"
+
+    return re.sub(r"[ \t]*\[([^\[\]\n]+)\](?!\()", _clean, text).strip()
+
+
 def parse_raw_proposal(raw_output: str) -> dict:
     """Parses model output which may be raw JSON, Markdown with footnotes, or plain text."""
     trimmed = raw_output.strip()
@@ -1415,10 +1451,13 @@ class PulavarCitationValidator:
         Preserves conversational flow without forcing citations on every line:
         - Any real corpus verse ID mentioned is verified and attached to
           ``citations``.
-        - Any fabricated verse ID is excluded from verified ``citations``
-          (never crashing or discarding an otherwise helpful reply).
-        - Uncited conversational, reflective, or wellness replies pass as
-          ``verified`` so users always get a warm, personal response.
+        - Any fabricated verse ID is excluded from ``citations`` and its
+          bracketed marker is removed from the text (never discarding an
+          otherwise helpful reply).
+        - Uncited replies are delivered, but labelled ``unsupported``: nothing
+          here compares a claim with a verse, so this path never returns
+          ``verified``. A real verse ID earns ``partially_verified`` — the
+          verse exists; what the reply says about it was not checked.
         """
         parsed = parse_raw_proposal(raw_model_output)
         answer_text = (parsed.get("answer_text") or raw_model_output or "").strip()
@@ -1428,10 +1467,10 @@ class PulavarCitationValidator:
                 answer_text_ta="",
                 claims=[],
                 citations=[],
-                evidence_status="verified",
+                evidence_status="unsupported",
                 is_abstained=False,
                 abstention_reason="none",
-                confidence_score=1.0,
+                confidence_score=0.0,
             )
 
         footnotes = parsed.get("raw_footnotes") or {}
@@ -1482,12 +1521,16 @@ class PulavarCitationValidator:
             valid_vids = [v for v in vids if any(c.source_id.lower() == v for c in verified_citations)]
             if valid_vids:
                 kept_defs.append(f"[^{key}]: {', '.join(dict.fromkeys(valid_vids))}")
-        final_text = answer_text
+        final_text = _strip_unresolved_markers(answer_text, footnotes)
         if kept_defs:
-            final_text = f"{answer_text}\n\n" + "\n".join(kept_defs)
+            final_text = f"{final_text}\n\n" + "\n".join(kept_defs)
 
-        evidence_status: EvidenceStatus = "partially_verified" if has_invalid_ref else "verified"
-        confidence = 0.85 if has_invalid_ref else 1.0
+        evidence_status: EvidenceStatus = (
+            "partially_verified" if verified_citations else "unsupported"
+        )
+        confidence = 0.0
+        if verified_citations:
+            confidence = 0.5 if has_invalid_ref else 0.85
         return PulavarAnswer(
             answer_text=final_text,
             answer_text_ta=final_text,

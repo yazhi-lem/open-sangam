@@ -399,6 +399,8 @@ def _capture_artifact(
         "whether to answer himself or call `avvaiyar`, `kapilar`, `tholkappiyar`, or `paranar`.\n"
         "- Citations are optional references in default personal mode (`strict: false`). Real verse "
         "IDs are verified and returned in `citations`; fake IDs are dropped without blocking the reply.\n"
+        "- A personal-mode reply is never `evidence_status: verified`: it is `unsupported` with no real "
+        "citation and `partially_verified` with one, because its claims are not compared with the verse.\n"
         "- Set `strict: true` (or `AVAI_STRICT_MODE=1`) for strict scholarly routing and blocking "
         "citation/scope/mupporul/purity enforcement."
     ),
@@ -418,7 +420,7 @@ async def ask(
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
 
-    effective_strict = config.is_strict_mode() if request.strict is None else request.strict
+    effective_strict = config.resolve_strict_mode(request.strict)
     effective_mode = "scholar" if effective_strict else "personal"
     session_focus = request.session_focus or "auto"
 
@@ -692,7 +694,7 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
 
-    effective_strict = config.is_strict_mode() if request.strict is None else request.strict
+    effective_strict = config.resolve_strict_mode(request.strict)
     effective_mode = "scholar" if effective_strict else "personal"
 
     provider, model_name = _MODEL_LABEL.split(":", 1)

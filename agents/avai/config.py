@@ -50,6 +50,16 @@ def is_strict_mode() -> bool:
     return os.getenv("AVAI_STRICT_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
 
 
+def resolve_strict_mode(requested: bool | None) -> bool:
+    """Combine a caller's ``strict`` flag with the operator's setting.
+
+    ``AVAI_STRICT_MODE=1`` is a floor: a caller may ask for strict gating on a
+    personal-mode deployment, but ``strict: false`` cannot switch off gates the
+    operator turned on.
+    """
+    return is_strict_mode() or bool(requested)
+
+
 def get_model_config() -> dict:
     """Describe the selected backend without constructing a model or a client.
 
