@@ -1,9 +1,12 @@
-# Avai Ask API — container for Cloud Run (or any container host).
+# Avai Ask API — container for Cloud Run, docker compose, or any container host.
 #
 # Build from the REPOSITORY ROOT so the corpus and knowledge graph are in the
 # build context:
 #   docker build -f agents/avai/Dockerfile -t avai-api .
 #   docker run -p 8080:8080 -e OPENROUTER_API_KEY=... avai-api
+#
+# The e2e VM stack is `docker compose up` from the repo root (services `api`
+# and `dev`); see docs/avai/docker-e2e-vm.md.
 #
 # The tools resolve data relative to the package (parents[3] of avai/tools/*),
 # so the image mirrors the repo layout: /app/agents/avai + /app/data.
@@ -27,8 +30,9 @@ COPY data/knowledge /app/data/knowledge
 COPY data/pipeline/manifest.json /app/data/pipeline/manifest.json
 COPY agents/avai /app/agents/avai
 
-# Runtime artifacts (agent_artifacts.jsonl, interaction_graph.json) are written
-# here; on Cloud Run this is ephemeral per instance, which is fine for the beta.
+# Runtime artifacts (agent_artifacts.jsonl, interaction_graph.json,
+# avai_records.sqlite3) are written here. On Cloud Run this is ephemeral per
+# instance; in docker compose a named volume keeps them across restarts.
 RUN mkdir -p /app/data/generated \
     && useradd --create-home --uid 10001 avai \
     && chown -R avai:avai /app/data/generated
@@ -37,4 +41,11 @@ USER avai
 WORKDIR /app/agents
 
 EXPOSE 8080
+
+# Liveness only: no corpus walk, no model key required, so a healthy container
+# is not restarted just because the model provider is slow or unset. Readiness
+# (/avai/health/ready) remains the endpoint for traffic gating.
+HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=5 \
+    CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/avai/health/live' % os.environ.get('PORT', '8080'), timeout=3)"]
+
 CMD ["sh", "-c", "exec uvicorn avai.api.app:app --host 0.0.0.0 --port ${PORT}"]

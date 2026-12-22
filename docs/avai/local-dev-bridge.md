@@ -27,7 +27,7 @@ Open:
 
 ## 2. Vite Proxy Map (`frontend/vite.config.js`)
 
-When `VITE_AVAI_API_URL` is unset in local dev, `frontend/src/services/avaiService.js` sends relative requests that Vite proxies to `http://127.0.0.1:8080`:
+When `VITE_AVAI_API_URL` is unset in local dev, `frontend/src/services/avaiService.js` sends relative requests that Vite proxies to `AVAI_API_PROXY_TARGET` (default `http://127.0.0.1:8080`; docker compose sets `http://api:8080`):
 
 | Frontend path | Proxied to backend | Notes |
 |---|---|---|
