@@ -47,13 +47,16 @@ import {
   PILLAR_LAYERS,
   PODIUM,
   PODIUM_TOP,
+  STELLATE_POINTS,
   STRONG_PILLAR,
   TORANA_DISTANCE,
   allLayerPillarPlacements,
   councilSeatPlacements,
+  haraKutaPlacements,
   lotusOutline,
   pancharathaOutline,
   pillarProfile,
+  stellateOutline,
 } from './mandapamPlan'
 
 const DECOR_URLS = {
@@ -155,23 +158,37 @@ const DETAIL = {
   low: { dpr: [1, 1.5], shadows: false, lathe: 9, curve: 48, planting: 0.5 },
 }
 
-/** Camera viewpoints: breathable 152 m Āgama Mandapam, Inner Hollow Brahmasthāna Sabha, Padmapītha Crown & Bubble, or Island World. */
+/** Camera viewpoints: full-view 156 m Kakatiya Stellate Mandapam + BIG Center AVAI Monolith, Inner Brahmasthāna, Crown, or World. */
 const VIEWS = {
-  compact: { distance: 168, rise: 0.25, target: [0, 15, 0] },
-  mandapam: { distance: 184, rise: 0.26, target: [0, 15, 0] },
-  closeup: { distance: 56, rise: 0.14, target: [0, 11, 0] },
-  peak: { distance: 18.5, rise: 0.22, target: [0, PODIUM_TOP + 4.2, 0] },
-  gopuram: { distance: 74, rise: 0.21, target: [0, GOPURAM_TOP + 8.0, 0] },
+  compact: { distance: 190, rise: 0.25, target: [0, 22, 0] },
+  mandapam: { distance: 204, rise: 0.25, target: [0, 23, 0] },
+  closeup: { distance: 58, rise: 0.14, target: [0, 12, 0] },
+  peak: { distance: 18.5, rise: 0.22, target: [0, PODIUM_TOP + 4.4, 0] },
+  gopuram: { distance: 86, rise: 0.18, target: [0, BUBBLE.y - 3.0, 0] },
   world: { distance: 680, rise: 1.12, target: [0, 12, 0] },
 }
 
-const FOG = { mandapam: [360, 1300], world: [950, 2900] }
+const FOG = { mandapam: [420, 1450], world: [950, 2900] }
 
-function viewCameraGoal(view) {
+/**
+ * Aspect-aware camera framing: on narrow / portrait mobile viewports, horizontal
+ * FOV shrinks, so we pull back smoothly and lift the aim slightly so the ENTIRE
+ * 156 m Stellate Mandapam AND the BIG Center AVAI Monolith fit cleanly unclipped.
+ */
+function viewCameraGoal(view, aspect = 16 / 9) {
   const v = VIEWS[view] || VIEWS.mandapam
   const target = new THREE.Vector3(...v.target)
+  const narrow = aspect < 1.35
+  let dist = v.distance
+  if (narrow && (view === 'mandapam' || view === 'compact' || view === 'gopuram')) {
+    const fitScale = Math.min(2.1, Math.max(1.0, 1.38 / Math.max(0.48, aspect)))
+    dist *= fitScale
+    if (view === 'mandapam' || view === 'compact') {
+      target.y += (fitScale - 1) * 7.5
+    }
+  }
   const dir = new THREE.Vector3(Math.cos(ENTRY_ANGLE), v.rise, Math.sin(ENTRY_ANGLE)).normalize()
-  const position = dir.multiplyScalar(v.distance).add(target)
+  const position = dir.multiplyScalar(dist).add(target)
   return { position, target }
 }
 
@@ -299,6 +316,14 @@ function flatExtrude(shape, depth, curveSegments = 48) {
 function lotusShape(radius, segments, options) {
   const shape = new THREE.Shape()
   lotusOutline(radius, segments, options).forEach(([x, z], i) => (i ? shape.lineTo(x, -z) : shape.moveTo(x, -z)))
+  shape.closePath()
+  return shape
+}
+
+/** Crisp 16-point Kakatiya Stellate (rotated-square star) polygon shape for podium & stepped roofs. */
+function stellateShape(radius, points = STELLATE_POINTS, notchRatio = 0.89) {
+  const shape = new THREE.Shape()
+  stellateOutline(radius, points, notchRatio).forEach(([x, z], i) => (i ? shape.lineTo(x, -z) : shape.moveTo(x, -z)))
   shape.closePath()
   return shape
 }
@@ -1413,17 +1438,27 @@ function World({ detail, mats, layout, kit, decor, lookRef }) {
           <coneGeometry args={[0.65, 1.65, 10]} />
         </mesh>
       </group>
-      {/* 3. Nairṛtya (Earth/Stability): Sangam Kalvettu inscription stele plinth */}
+      {/* 3. Nairṛtya (Earth/Stability): Grounded Ancient Megalithic AVAI Monolith heritage stone */}
       <group position={agama.konas.nairrtya.pos} rotation-y={-ENTRY_ANGLE}>
         <mesh geometry={agama.konaBase} material={mats.granite} castShadow={shadow} receiveShadow={shadow} />
-        {kit?.Nadukal && (
+        {kit?.AvaiMonolith ? (
           <mesh
-            geometry={kit.Nadukal}
-            material={mats.graniteTrim}
+            geometry={kit.AvaiMonolith}
+            material={mats.monolith}
             position={[0, 0.8, 0]}
-            scale={[1.55, 1.55, 1.55]}
+            scale={[5.6, 5.6, 5.6]}
             castShadow={shadow}
           />
+        ) : (
+          kit?.Nadukal && (
+            <mesh
+              geometry={kit.Nadukal}
+              material={mats.graniteTrim}
+              position={[0, 0.8, 0]}
+              scale={[1.55, 1.55, 1.55]}
+              castShadow={shadow}
+            />
+          )
         )}
       </group>
       {/* 4. Vāyavya (Wind/Air): Open four-pillared Vāyu breeze pavilion */}
@@ -1558,7 +1593,7 @@ function Mandapam({
     }
   }, [hovered, interactive])
 
-  // 1. Broad 136 m Kakatiya lotus podium + 3 HOLLOW OPEN-RING stepped flat roofs (zero interior floors!)
+  // 1. 5-course interlocking Kakatiya Stellate Adhiṣṭhāna platform + 3 HOLLOW STELLATE stepped flat roofs
   const {
     podiumTiers,
     flatRoofs,
@@ -1571,21 +1606,44 @@ function Mandapam({
     const tiers = []
     const trims = []
     let y = 0
-    PODIUM.forEach((tier) => {
-      const shape = tier.shape === 'lotus' ? lotusShape(tier.radius, curve) : circleShape(tier.radius)
-      const geo = flatExtrude(shape, tier.height, curve)
+    PODIUM.forEach((tier, idx) => {
+      const notch = tier.notchRatio || 0.895
+      const shape =
+        tier.shape === 'stellate'
+          ? stellateShape(tier.radius, STELLATE_POINTS, notch)
+          : tier.shape === 'lotus'
+            ? lotusShape(tier.radius, curve)
+            : circleShape(tier.radius)
+      const geo = flatExtrude(shape, tier.height, tier.shape === 'stellate' ? 8 : curve)
       geo.translate(0, y, 0)
       tiers.push(geo)
 
-      const lipShape =
-        tier.shape === 'lotus' ? lotusShape(tier.radius + 0.22, curve) : circleShape(tier.radius + 0.18)
-      const lip = flatExtrude(annulusShape(tier.radius + 0.22, tier.radius - 0.6, lipShape), 0.14, curve)
-      lip.translate(0, y + tier.height - 0.12, 0)
+      // Crisp overhanging stellate granite moulding courses (matching Hanamakonda masonry construction!)
+      const lipOut = tier.radius + (idx === 3 ? 0.08 : 0.34)
+      const lipIn = tier.radius - 0.85
+      const lipOuterShape =
+        tier.shape === 'stellate'
+          ? stellateShape(lipOut, STELLATE_POINTS, notch)
+          : tier.shape === 'lotus'
+            ? lotusShape(lipOut, curve)
+            : circleShape(lipOut)
+      const lipHole = new THREE.Path()
+      if (tier.shape === 'stellate') {
+        stellateOutline(lipIn, STELLATE_POINTS, notch)
+          .reverse()
+          .forEach(([x, z], i) => (i ? lipHole.lineTo(x, -z) : lipHole.moveTo(x, -z)))
+        lipHole.closePath()
+      } else {
+        lipHole.absarc(0, 0, lipIn, 0, Math.PI * 2, true)
+      }
+      lipOuterShape.holes.push(lipHole)
+      const lip = flatExtrude(lipOuterShape, 0.16, tier.shape === 'stellate' ? 8 : curve)
+      lip.translate(0, y + tier.height - 0.14, 0)
       trims.push(lip)
       y += tier.height
     })
 
-    // ALL THREE flat horizontal Kakatiya roofs are OPEN HOLLOW RINGS (zero floor slabs blocking the interior!)
+    // ALL THREE flat horizontal Kakatiya roofs are OPEN HOLLOW STELLATE RINGS with radial stone ribs!
     const roofs = []
     const beams = []
     const parapets = []
@@ -1593,53 +1651,78 @@ function Mandapam({
     const kudus = []
 
     PILLAR_LAYERS.forEach((layer) => {
-      // Overhanging flat stone Kapota eaves with subtle lotus scallop along outer edge
-      const eaveRadius = layer.canopyOuter + 1.45
-      const eaveShape = lotusShape(eaveRadius, curve * 2, { petals: layer.petals, depth: 0.032 })
-      const eave = flatExtrude(annulusShape(eaveRadius, layer.canopyInner, eaveShape), 0.36, curve)
+      const pts = layer.starPoints || STELLATE_POINTS
+      const notch = layer.notchRatio || 0.89
+
+      // Overhanging sharp Kakatiya Stellate Kapota eaves
+      const eaveRadius = layer.canopyOuter + 1.55
+      const eaveShape = stellateShape(eaveRadius, pts, notch)
+      const eave = flatExtrude(annulusShape(eaveRadius, layer.canopyInner, eaveShape), 0.38, 12)
       eave.translate(0, layer.canopyY, 0)
       roofs.push(eave)
 
-      // Crisp flat horizontal open-ring granite roof slab
+      // Crisp flat horizontal open-ring stellate granite roof slab
+      const slabShape = stellateShape(layer.canopyOuter + 0.15, pts, notch)
       const slab = flatExtrude(
-        annulusShape(layer.canopyOuter + 0.2, layer.canopyInner),
+        annulusShape(layer.canopyOuter + 0.15, layer.canopyInner, slabShape),
         layer.canopyThickness - 0.34,
-        curve,
+        12,
       )
       slab.translate(0, layer.canopyY + 0.34, 0)
       roofs.push(slab)
 
-      // Carved Prastara parapet coping ringing the outer edge of each flat roof
+      // 16 radial Kakatiya stepped granite roof ribs radiating to every star peak (matching aerial reference!)
+      const ribLen = layer.canopyOuter - layer.canopyInner - 1.2
+      const ribMidR = (layer.canopyOuter + layer.canopyInner) * 0.5 - 0.2
+      for (let i = 0; i < pts; i++) {
+        const a = (i / pts) * Math.PI * 2
+        const rib = new THREE.BoxGeometry(ribLen, 0.24, 1.35)
+        rib.rotateY(-a)
+        rib.translate(Math.cos(a) * ribMidR, layer.roofTop + 0.12, Math.sin(a) * ribMidR)
+        parapets.push(rib)
+      }
+
+      // Carved Stellate Prastara parapet coping ringing the outer star edge of each flat roof
       const parapetH = 0.72
-      const parapet = flatExtrude(
-        annulusShape(layer.canopyOuter + 0.25, layer.canopyOuter - 0.8),
-        parapetH,
-        curve,
-      )
+      const parOut = stellateShape(layer.canopyOuter + 0.2, pts, notch)
+      const parHole = new THREE.Path()
+      stellateOutline(layer.canopyOuter - 1.1, pts, notch)
+        .reverse()
+        .forEach(([x, z], i) => (i ? parHole.lineTo(x, -z) : parHole.moveTo(x, -z)))
+      parHole.closePath()
+      parOut.holes.push(parHole)
+      const parapet = flatExtrude(parOut, parapetH, 8)
       parapet.translate(0, layer.roofTop, 0)
       parapets.push(parapet)
 
-      // DECOR-D: Seamless repeating carved frieze band wrapping the outer parapet face!
+      // Inner octagonal/stepped skylight parapet rim on Tier 3 echoing carved gallery balconies!
+      if (layer.strong) {
+        const inRim = flatExtrude(annulusShape(layer.canopyInner + 1.15, layer.canopyInner), 0.62, 16)
+        inRim.translate(0, layer.roofTop, 0)
+        parapets.push(inRim)
+      }
+
+      // DECOR-D: Seamless repeating carved frieze band wrapping cleanly beneath the star eave fascia
       bands.push({
         id: layer.id,
-        radius: layer.canopyOuter + 0.3,
-        y: layer.roofTop + parapetH * 0.5,
-        height: parapetH + 0.06,
+        radius: layer.canopyOuter * notch - 0.05,
+        y: layer.canopyY - 0.34,
+        height: 0.68,
         repeats: Math.max(12, Math.round((Math.PI * 2 * layer.canopyOuter) / 14)),
       })
 
-      // DECOR-A: Cardinal Kudu arch guardian medallions crowning each tier on the 4 sacred axes!
+      // DECOR-A: Cardinal Kudu guardian medallions crowning each tier's 4 primary Bhadra star peaks
       for (const axis of ENTRY_AXES) {
-        const r = layer.canopyOuter + 0.42
+        const r = layer.canopyOuter + 0.45
         kudus.push({
           key: `${layer.id}-${axis}`,
-          pos: [Math.cos(axis) * r, layer.roofTop + 0.62, Math.sin(axis) * r],
+          pos: [Math.cos(axis) * r, layer.roofTop + 0.75, Math.sin(axis) * r],
           rotY: Math.PI / 2 - axis,
-          size: layer.strong ? [2.9, 2.4] : [2.4, 2.0],
+          size: layer.strong ? [3.1, 2.5] : [2.5, 2.1],
         })
       }
 
-      // Heavy concentric granite architrave beams (Utthiram) linking the full-height thoon capitals under each roof ring
+      // Heavy concentric granite architrave beams (Utthiram) linking the full-height thoon capitals
       for (const r of layer.ringRadii) {
         const ring = flatExtrude(annulusShape(r + 0.58, r - 0.58), 0.52, Math.min(curve, 64))
         ring.translate(0, layer.canopyY - 0.48, 0)
@@ -1741,15 +1824,20 @@ function Mandapam({
     [],
   )
 
-  // All 1,000 pillars: 900 regular open-sky pillars (3 × 300) + 100 strong monumental peak pillars
-  const { regularPillars, strongPillars } = useMemo(() => {
+  // All 300 heavy full-height pillars (240 regular + 60 monumental Yāli strong) + 48 Karṇāṭa Drāviḍa Hāra Kūṭas
+  const { regularPillars, strongPillars, kutaItems } = useMemo(() => {
     const { regular, strong } = allLayerPillarPlacements()
     const toItem = (p) => ({
       position: new THREE.Vector3(p.x, p.y, p.z),
       rotationY: -p.angle,
       scale: new THREE.Vector3(p.scaleXZ, p.scaleY, p.scaleXZ),
     })
-    return { regularPillars: regular.map(toItem), strongPillars: strong.map(toItem) }
+    const kutas = haraKutaPlacements().map((k) => ({
+      position: new THREE.Vector3(k.x, k.y, k.z),
+      rotationY: -k.angle,
+      scale: new THREE.Vector3(k.scale, k.scale, k.scale),
+    }))
+    return { regularPillars: regular.map(toItem), strongPillars: strong.map(toItem), kutaItems: kutas }
   }, [])
 
   const fallbackRegularPillar = useMemo(() => fallbackPillarGeometry(detail.lathe, PILLAR.height, PILLAR.radius), [detail.lathe])
@@ -2003,10 +2091,15 @@ function Mandapam({
       {/* 60 MONUMENTAL STRONG FULL-HEIGHT granite thoons with twin Yāli capitals (18.6 m from y=2.4 m!) */}
       <Instanced geometry={strongGeo} material={mats.graniteTrim} items={strongPillars} cast={cast} receive={cast} />
 
-      {/* Three HOLLOW open-ring flat horizontal stone roofs, heavy architraves & Prastara parapets */}
+      {/* Three HOLLOW open-ring Kakatiya Stellate flat roofs, radial ribs, heavy architraves & Prastara parapets */}
       <mesh geometry={roofBeams} material={mats.granite} castShadow={cast} receiveShadow={cast} />
       <mesh geometry={flatRoofs} material={mats.graniteDark} castShadow={cast} receiveShadow={cast} />
       <mesh geometry={roofParapets} material={mats.graniteTrim} castShadow={cast} receiveShadow={cast} />
+
+      {/* Karṇāṭa Drāviḍa Progressive Multiplication: 48 miniature Kūṭa shrines crowning every star peak of all 3 Hāras */}
+      {kit?.DravidaKuta && kutaItems.length > 0 && (
+        <Instanced geometry={kit.DravidaKuta} material={mats.graniteTrim} items={kutaItems} cast={cast} receive={cast} />
+      )}
 
       {/* DECOR-D: Seamless repeating carved granite scroll frieze wrapping all 3 roof parapets */}
       {friezeBands.map(
@@ -2196,7 +2289,7 @@ function Mandapam({
         />
       </mesh>
 
-      {/* Interactive Transparent Bubble floating high above the Lotus Gopuram */}
+      {/* Interactive BIG Transparent Floating Bubble enshrining the Giant 3D Megalithic AVAI Monolith dead center! */}
       <group
         ref={bubbleGroup}
         position-y={BUBBLE.y}
@@ -2214,7 +2307,7 @@ function Mandapam({
             ref={bubbleMat}
             color={(LOOKS[mode] || LOOKS.puram).bubble}
             transparent
-            opacity={0.22}
+            opacity={0.2}
             roughness={0.05}
             metalness={0.1}
             clearcoat={1}
@@ -2222,13 +2315,30 @@ function Mandapam({
             depthWrite={false}
           />
         </mesh>
-        {mark && (
-          <Billboard>
-            <mesh renderOrder={1}>
-              <planeGeometry args={[7.4, 8.4]} />
-              <meshBasicMaterial map={mark} transparent depthWrite={false} toneMapped={false} />
-            </mesh>
-          </Billboard>
+        {/* Warm golden aura halo behind the giant centered Megalithic AVAI Monolith so it pops day & night */}
+        <Billboard>
+          <mesh renderOrder={0} material={mats.glow}>
+            <planeGeometry args={[BUBBLE.radius * 1.9, BUBBLE.radius * 1.9]} />
+          </mesh>
+        </Billboard>
+        {kit?.AvaiMonolith ? (
+          <mesh
+            geometry={kit.AvaiMonolith}
+            material={mats.monolithHero}
+            position={[0, -BUBBLE.monolithHeight * 0.48, 0]}
+            rotation-y={Math.PI / 2}
+            scale={[BUBBLE.monolithHeight, BUBBLE.monolithHeight, BUBBLE.monolithHeight]}
+            castShadow={cast}
+          />
+        ) : (
+          mark && (
+            <Billboard>
+              <mesh renderOrder={1}>
+                <planeGeometry args={[BUBBLE.radius * 1.35, BUBBLE.radius * 1.5]} />
+                <meshBasicMaterial map={mark} transparent depthWrite={false} toneMapped={false} />
+              </mesh>
+            </Billboard>
+          )
         )}
       </group>
     </group>
@@ -2254,7 +2364,8 @@ function applyCameraGoal(pos, target, camera, controls, reducedMotion, goalPos, 
 }
 
 function CameraRig({ view, focusGoal, focusZone, layout, spaceCommand, controls, reducedMotion, fogRef, enableKeyboard }) {
-  const { camera, invalidate } = useThree()
+  const { camera, size, invalidate } = useThree()
+  const aspect = size.width / Math.max(1, size.height)
   const goalPos = useRef(null)
   const goalTarget = useRef(null)
   const keys = useRef(new Set())
@@ -2271,11 +2382,11 @@ function CameraRig({ view, focusGoal, focusZone, layout, spaceCommand, controls,
     return () => ctrl.removeEventListener('start', cancel)
   }, [controls])
 
-  // Preset view transitions
+  // Preset view transitions (re-framed automatically for portrait mobile vs widescreen desktop!)
   useEffect(() => {
-    const g = viewCameraGoal(view)
+    const g = viewCameraGoal(view, aspect)
     applyCameraGoal(g.position, g.target, camera, controls, reducedMotion, goalPos, goalTarget, invalidate)
-  }, [view, camera, controls, reducedMotion, invalidate])
+  }, [view, aspect, camera, controls, reducedMotion, invalidate])
 
   // Interactive focus flights (clicked poet seat, bubble, lamp)
   useEffect(() => {
@@ -2296,7 +2407,7 @@ function CameraRig({ view, focusGoal, focusZone, layout, spaceCommand, controls,
     const ctrl = controls.current
     const { type } = spaceCommand
     if (type === 'reset') {
-      const g = viewCameraGoal(view)
+      const g = viewCameraGoal(view, aspect)
       applyCameraGoal(g.position, g.target, camera, controls, reducedMotion, goalPos, goalTarget, invalidate)
       return
     }
@@ -2322,7 +2433,7 @@ function CameraRig({ view, focusGoal, focusZone, layout, spaceCommand, controls,
       offset.setLength(dist)
       applyCameraGoal(curTarget.clone().add(offset), curTarget, camera, controls, reducedMotion, goalPos, goalTarget, invalidate)
     }
-  }, [spaceCommand, view, camera, controls, reducedMotion, invalidate])
+  }, [spaceCommand, view, aspect, camera, controls, reducedMotion, invalidate])
 
   // Keyboard spatial navigation: WASD / Arrows (glide), Q/E (ascend/descend), +/- (zoom)
   useEffect(() => {
@@ -2505,6 +2616,24 @@ function Scene({
       bumpMap: textures.granite.bumpMap,
       bumpScale: 0.1,
       roughness: 0.82,
+    })
+    // Warm ancient Tamil megalithic laterite-sandstone for the grounded heritage AVAI Monolith
+    out.monolith = std('#b87c46', {
+      map: textures.granite.map,
+      bumpMap: textures.granite.bumpMap,
+      bumpScale: 0.22,
+      roughness: 0.84,
+      metalness: 0.08,
+    })
+    // Radiant sacred weathered-gold monolith material for the GIANT center AVAI Monolith inside the Bubble
+    out.monolithHero = std('#c98d4b', {
+      map: textures.granite.map,
+      bumpMap: textures.granite.bumpMap,
+      bumpScale: 0.2,
+      roughness: 0.56,
+      metalness: 0.28,
+      emissive: new THREE.Color('#7a4d1a'),
+      emissiveIntensity: 0.35,
     })
     out.plaster = std(SURFACES.plaster, {
       bumpMap: textures.granite.bumpMap,

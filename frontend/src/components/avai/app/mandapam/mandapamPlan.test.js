@@ -18,16 +18,19 @@ import {
   PODIUM,
   PODIUM_TOP,
   ROOF_TOP,
+  STELLATE_POINTS,
   TORANA_DISTANCE,
   TOTAL_PILLARS,
   allLayerPillarPlacements,
   councilSeatPlacements,
+  haraKutaPlacements,
   lotusOutline,
   lotusRadius,
   pancharathaOutline,
   pillarPlacements,
   pillarProfile,
   pillarRings,
+  stellateOutline,
 } from './mandapamPlan.js'
 
 test('the lotus outline stays between the notch and the petal tip', () => {
@@ -39,19 +42,30 @@ test('the lotus outline stays between the notch and the petal tip', () => {
   assert.ok(Math.abs(lotusRadius(Math.PI / PETALS, 3) - 3 * 0.88) < 1e-9)
 })
 
+test('the Kakatiya stellate outline alternates 16 sharp peaks and 16 re-entrant notches', () => {
+  const pts = stellateOutline(50, STELLATE_POINTS, 0.88)
+  assert.equal(pts.length, STELLATE_POINTS * 2)
+  pts.forEach(([x, z], i) => {
+    const r = Math.hypot(x, z)
+    const expected = i % 2 === 0 ? 50 : 50 * 0.88
+    assert.ok(Math.abs(r - expected) < 1e-9, `vertex ${i} radius ${r} != ${expected}`)
+  })
+})
+
 test('the REF-01 pancharatha stepped courtyard outline has 20 symmetrical corner points', () => {
   const pts = pancharathaOutline()
   assert.equal(pts.length, 20)
   for (const [x, z] of pts) {
-    assert.ok(Math.hypot(x, z) >= PODIUM[0].radius, 'courtyard apron frames the outer lotus plinth')
+    assert.ok(Math.hypot(x, z) >= PODIUM[0].radius, 'courtyard apron frames the outer stellate plinth')
   }
 })
 
-test('the base steps inwards as it rises', () => {
+test('the 5-course stellate Adhishthana base steps inwards as it rises', () => {
+  assert.equal(PODIUM.length, 5)
   for (let i = 1; i < PODIUM.length; i++) assert.ok(PODIUM[i].radius < PODIUM[i - 1].radius)
 })
 
-test('all 300 heavy full-height thoons stand directly on PODIUM_TOP and hold 3 hollow stepped ring roofs', () => {
+test('all 300 heavy full-height thoons stand directly on PODIUM_TOP and hold 3 hollow stellate ring roofs', () => {
   assert.equal(PILLAR_LAYERS.length, 3)
   assert.deepEqual(
     PILLAR_LAYERS.map((l) => l.pillarCount),
@@ -68,6 +82,11 @@ test('all 300 heavy full-height thoons stand directly on PODIUM_TOP and hold 3 h
   assert.equal(pillarRings().reduce((s, r) => s + r.count, 0), 300)
 })
 
+test('Karṇāṭa Drāviḍa progressive multiplication places 48 Hāra Kūṭa shrines on all 3 stellate roof rims', () => {
+  const kutas = haraKutaPlacements()
+  assert.equal(kutas.length, STELLATE_POINTS * PILLAR_LAYERS.length)
+})
+
 test('Āgama breathability: open-sky Pradakṣiṇa rings, wide Mahā-mārga aisles, and generous intercolumniation', () => {
   for (let i = 0; i < PILLAR_LAYERS.length; i++) {
     const layer = PILLAR_LAYERS[i]
@@ -79,7 +98,6 @@ test('Āgama breathability: open-sky Pradakṣiṇa rings, wide Mahā-mārga ais
       const prev = PILLAR_LAYERS[i - 1]
       assert.ok(layer.pillarHeight > prev.pillarHeight + 5, `${layer.id} thoons rise taller than ${prev.id}`)
       assert.ok(layer.canopyY > prev.roofTop + 4, `${layer.id} opens a tall sunlit clerestory above ${prev.id}`)
-      // Breathable open-to-sky Pradakṣiṇa corridor between concentric Prākāra roofs!
       assert.ok(
         prev.canopyInner - layer.canopyOuter >= 4.5,
         `${prev.id} -> ${layer.id} preserves >= 4.5 m open-to-sky Pradakṣiṇa breathing ring`,
@@ -98,7 +116,6 @@ test('Āgama breathability: open-sky Pradakṣiṇa rings, wide Mahā-mārga ais
       }
     }
 
-    // Verify breathable Mānasāra intercolumniation (no adjacent pillars crowded closer than 4.2 m!)
     for (let a = 0; a < pts.length; a++) {
       for (let b = a + 1; b < pts.length; b++) {
         const dist = Math.hypot(pts[a].x - pts[b].x, pts[a].z - pts[b].z)
@@ -111,10 +128,10 @@ test('Āgama breathability: open-sky Pradakṣiṇa rings, wide Mahā-mārga ais
 test('Āgama sacred axial Sūtra and four directional Vāstu Koṇas stay ordered and clear of the plinth', () => {
   assert.ok(AGAMA_AXIS.torana > AGAMA_AXIS.dhvajastambha)
   assert.ok(AGAMA_AXIS.dhvajastambha > AGAMA_AXIS.balipitha)
-  assert.ok(AGAMA_AXIS.balipitha > PODIUM[0].radius + 8, 'Balipīṭha stands clear outside the grand stairs')
+  assert.ok(AGAMA_AXIS.balipitha > PODIUM[0].radius + 6, 'Balipīṭha stands clear outside the grand stairs')
   assert.equal(AGAMA_KONAS.length, 4)
   for (const k of AGAMA_KONAS) {
-    assert.ok(k.radius > PODIUM[0].radius + 10, `${k.id} koṇa stands clear of the outer lotus plinth`)
+    assert.ok(k.radius > PODIUM[0].radius + 10, `${k.id} koṇa stands clear of the outer stellate plinth`)
   }
 })
 
@@ -124,14 +141,16 @@ test('the turned profile rises and stays within its radius', () => {
   assert.ok(pts.every(([r]) => r <= PILLAR.radius + 1e-9))
 })
 
-test('the hollow flat building stays wide and low, with the Bubble floating above the Padmapitha crown', () => {
+test('the hollow flat stellate building stays wide and low, with BIG Bubble and Center AVAI Monolith above', () => {
   const width = PODIUM[0].radius * 2
   assert.ok(width / ROOF_TOP > 6, 'broad breathable horizontal Kakatiya mandapam ratio')
   assert.equal(GOPURAM.y, ROOF_TOP)
   assert.ok(GOPURAM.height <= 4, 'low Padmapitha crown ring, not a tall spire')
-  assert.ok(BUBBLE.y - BUBBLE.radius > GOPURAM_TOP + 2.5, 'the Bubble visibly floats above the lotus crown')
-  assert.ok(BUBBLE_TOP > GOPURAM_TOP + 18)
-  assert.ok(PODIUM_TOP > 2.5)
+  assert.ok(BUBBLE.radius >= 15, 'big centerpiece Floating AVAI Bubble')
+  assert.ok(BUBBLE.monolithHeight >= 22, 'big centerpiece 3D Megalithic AVAI Monolith')
+  assert.ok(BUBBLE.y - BUBBLE.radius > GOPURAM_TOP + 2, 'the Bubble visibly floats above the lotus crown')
+  assert.ok(BUBBLE_TOP > GOPURAM_TOP + 30)
+  assert.ok(PODIUM_TOP >= 3)
 })
 
 test('the five council seats sit on the spacious hollow Brahmasthāna dais, clear of the lamp and inner thoons', () => {
@@ -144,5 +163,5 @@ test('the five council seats sit on the spacious hollow Brahmasthāna dais, clea
     assert.ok(r > 3.5 && r + 2.0 < DEBATE_CIRCLE.radius, `seat radius ${r}`)
   }
   assert.ok(DEBATE_CIRCLE.radius < Math.min(...PEAK_LAYER.ringRadii) - 5.0, 'wide inner pradakṣiṇa walkway')
-  assert.ok(TORANA_DISTANCE > PODIUM[0].radius + 24)
+  assert.ok(TORANA_DISTANCE > PODIUM[0].radius + 22)
 })

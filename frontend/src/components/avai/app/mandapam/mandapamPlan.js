@@ -1,35 +1,35 @@
 /**
- * mandapamPlan.js — the breathable, Āgama-canonical hollow 300-thoon flat
- * three-layered அவை மண்டபம் (inspired by Telangana Kakatiya & Tamil
- * Madurai/Chola pillared halls + Mayamata/Mānasāra Āgama canons + Plate 01–04),
+ * mandapamPlan.js — the breathable, Āgama-canonical Kakatiya Stellate
+ * (16-point star-shaped) hollow 300-thoon flat three-layered அவை மண்டபம்
+ * (inspired by Telangana Hanamakonda Thousand-Pillar Stellate Mandapam,
+ * Karṇāṭa Drāviḍa progressive Hāra multiplication, S-curved Torana colonnades,
+ * and ancient Tamil Mottur Megalithic Anthropomorphic AVAI Monolith),
  * expressed as plain numbers in metres (y is up).
  *
  * Kept free of three.js so node can test it, and the 3D scene and flat mark
  * share it:
- *   - Āgama Rule 1 (Pancharatha 2-6-6-6-2 Vāstu-Maṇḍala & Four Koṇas):
- *     stepped granite courtyard apron framing a broad 152 m four-course
- *     Adhiṣṭhāna lotus plinth (`PODIUM_TOP = 2.8 m`), with four diagonal
- *     Vāstu corner plazas (Īśānya Teppakulam water tank, Āgneya fire shrine,
- *     Nairṛtya stone inscription plinth, Vāyavya open breeze pavilion).
- *   - Āgama Rule 2 (Three Breathable Concentric Prākāras + Open-Sky Pradakṣiṇa):
- *     ONE continuous hollow Mandapam floor (`y = 2.8 m`) with ZERO intermediate
- *     floor slabs — all 300 HEAVY full-height stone thoons stand directly on
- *     `PODIUM_TOP`, distributed with exact 4-quadrant Pāda-Vinyāsa symmetry
- *     around wide unobstructed cardinal Mahā-mārga avenues (8.8–10.0 m wide):
- *       * Tier 1 (Bāhya Prākāra): 140 heavy thoons (`8.2 m`) -> flat ring roof `11.0–11.8 m`
- *         [5.0 m open-to-sky sunlit Pradakṣiṇa breathing ring: r = 48.2–53.2 m]
- *       * Tier 2 (Madhya Prākāra): 100 heavy tall thoons (`14.6 m`) -> flat ring roof `17.4–18.3 m`
- *         [5.0 m open-to-sky sunlit Pradakṣiṇa breathing ring: r = 30.5–35.5 m]
+ *   - Stellate Kakatiya Construction Plan:
+ *     16-point rotated-square star (`Aṣṭa-Bhadra`) interlocking 5-course
+ *     granite Adhiṣṭhāna platform (`156 m` across, `PODIUM_TOP = 3.0 m`) framed
+ *     by the 20-point stepped Pancharatha (`2-6-6-6-2`) courtyard & 4 Vāstu Koṇas.
+ *   - Three Breathable Stellate Hollow Concentric Prākāras + Open-Sky Pradakṣiṇa:
+ *     ONE continuous hollow Mandapam floor (`y = 3.0 m`) — all 300 HEAVY
+ *     full-height Saduram-Kattu stone thoons with S-curved Torana arch brackets
+ *     stand on `PODIUM_TOP` in exact 4-quadrant Pāda-Vinyāsa symmetry:
+ *       * Tier 1 (Bāhya Prākāra): 140 heavy thoons (`8.2 m`) -> stellate flat ring `11.2–12.0 m`
+ *         [5.0 m open-to-sky sunlit Pradakṣiṇa ring: r = 48.2–53.2 m]
+ *       * Tier 2 (Madhya Prākāra): 100 heavy thoons (`14.6 m`) -> stellate flat ring `17.6–18.5 m`
+ *         [5.0 m open-to-sky sunlit Pradakṣiṇa ring: r = 30.5–35.5 m]
  *       * Tier 3 (Mahā-Sabhā): 60 monumental strong Yāli thoons (`21.0 m`) ->
- *         crowning ring roof `23.8–24.8 m` around a 35 m wide open Brahmasthāna oculus.
- *   - Āgama Rule 3 (Sacred Axial Sūtra):
- *     Makara-Torana (`104 m`) -> Dhvajastambha (`93 m`) -> Balipīṭha (`86.5 m`)
- *     -> grand Sopāna stairs -> unobstructed Mahā-mārga -> central Brahmasthāna
- *     Debate Circle (`y = 2.8 m`, `r = 15 m`) beneath the Padmapītha (`5:1:3:2`)
- *     lotus crown and Floating AVAI Bubble.
+ *         stellate crowning ring `24.0–25.0 m` around a 35 m octagonal/open Brahmasthāna oculus,
+ *         with 48 Karṇāṭa Drāviḍa Kūṭa shrines crowning every star peak across all 3 tiers.
+ *   - Monumental Centerpiece:
+ *     Double-tier Padmapītha (`5:1:3:2`) + 32 blooming lotus petals + BIG Floating
+ *     AVAI Bubble (`31 m` diameter) enshrining the monumental 3D carved Megalithic
+ *     Anthropomorphic AVAI Monolith (`23.5 m` tall) dead center!
  */
 
-/** Petals on the lotus outline of the outermost plinth. */
+/** Petals on the lotus outline. */
 export const PETALS = 8
 
 /**
@@ -50,6 +50,24 @@ export function lotusOutline(radius, segments = 96, options) {
     points.push([Math.cos(theta) * r, Math.sin(theta) * r])
   }
   return points
+}
+
+/**
+ * Kakatiya Stellate (16-point rotated-square star / Aṣṭa-Bhadra) outline as
+ * `points * 2` sharp alternating peak/notch [x, z] vertices in metres — matching
+ * the Hanamakonda Thousand-Pillar Mandapam stepped star plinth & roof construction.
+ */
+export const STELLATE_POINTS = 16
+
+export function stellateOutline(radius, points = STELLATE_POINTS, notchRatio = 0.875) {
+  const out = []
+  const total = points * 2
+  for (let i = 0; i < total; i++) {
+    const theta = (i / total) * Math.PI * 2
+    const r = i % 2 === 0 ? radius : radius * notchRatio
+    out.push([Math.cos(theta) * r, Math.sin(theta) * r])
+  }
+  return out
 }
 
 /**
@@ -78,15 +96,17 @@ export function pancharathaOutline(outerHalf = PANCHARATHA_OUTER_HALF, projectio
 }
 
 /**
- * Broad four-course Āgama Adhiṣṭhāna stone plinth (152 m across, 2.8 m high):
- * Upapītha lotus base -> Upāna -> Kumuda -> Paṭṭikā continuous hollow floor.
+ * Five-course interlocking Kakatiya Stellate Adhiṣṭhāna stone platform (156 m across,
+ * 3.0 m high — matching the Hanamakonda masonry construction reference):
+ * Upapītha star base -> Upāna -> Kumuda -> recessed Kaṇṭha -> Paṭṭikā continuous floor.
  * Every one of the 300 full-height thoons stands directly on `PODIUM_TOP`.
  */
 export const PODIUM = [
-  { shape: 'lotus', radius: 76, height: 0.7 },
-  { shape: 'circle', radius: 73.6, height: 0.7 },
-  { shape: 'circle', radius: 72.0, height: 0.7 },
-  { shape: 'circle', radius: 70.5, height: 0.7 },
+  { shape: 'stellate', radius: 78.0, height: 0.65, notchRatio: 0.89 },
+  { shape: 'stellate', radius: 76.2, height: 0.55, notchRatio: 0.895 },
+  { shape: 'stellate', radius: 74.5, height: 0.6, notchRatio: 0.9 },
+  { shape: 'stellate', radius: 72.8, height: 0.55, notchRatio: 0.905 },
+  { shape: 'stellate', radius: 71.2, height: 0.65, notchRatio: 0.91 },
 ]
 
 export const PODIUM_TOP = Number(PODIUM.reduce((y, tier) => y + tier.height, 0).toFixed(4))
@@ -99,13 +119,13 @@ export const PILLAR = { height: 7.2, radius: 0.56 }
 export const STRONG_PILLAR = { height: 6.4, radius: 0.78 }
 
 /**
- * Three breathable hollow concentric Prākāra roof rings supported by 300 HEAVY
- * FULL-HEIGHT THOONS rising continuously from `PODIUM_TOP` (140 + 100 + 60 = 300).
+ * Three breathable hollow stellate concentric Prākāra roof rings supported by
+ * 300 HEAVY FULL-HEIGHT THOONS rising continuously from `PODIUM_TOP` (140 + 100 + 60 = 300).
  *
  * Āgama breathability invariants:
  *   - 5.0 m open-to-sky sunlit Pradakṣiṇa sky-corridors separate Tier 1/2 and Tier 2/3;
  *   - Explicit quadrant-symmetric ring counts (every count divisible by 4) yield
- *     Mānasāra intercolumniation (3.2×–7.5× shaft width, zero touching capitals);
+ *     Mānasāra intercolumniation (`>= 4.2 m` center-to-center, zero touching capitals);
  *   - Wide unobstructed cardinal Mahā-mārga avenues (`4.4–5.0 m` half-width = `8.8–10.0 m`).
  */
 export const PILLAR_LAYERS = [
@@ -119,14 +139,16 @@ export const PILLAR_LAYERS = [
     pillarHeight: 8.2,
     pillarScaleXZ: 1.12,
     canopyY: Number((PODIUM_TOP + 8.2).toFixed(4)),
-    canopyThickness: 0.8,
-    roofTop: Number((PODIUM_TOP + 9.0).toFixed(4)),
-    deckRadius: 70.5,
-    canopyOuter: 71.0,
+    canopyThickness: 0.85,
+    roofTop: Number((PODIUM_TOP + 9.05).toFixed(4)),
+    deckRadius: 71.2,
+    canopyOuter: 72.5,
     canopyInner: 53.2,
+    starPoints: 16,
+    notchRatio: 0.9,
     petals: 36,
     aisleMetres: 5.0,
-    ringRadii: [56.0, 62.5, 68.5],
+    ringRadii: [56.0, 62.5, 68.2],
     ringCounts: [44, 48, 48],
   }),
   Object.freeze({
@@ -141,12 +163,14 @@ export const PILLAR_LAYERS = [
     canopyY: Number((PODIUM_TOP + 14.6).toFixed(4)),
     canopyThickness: 0.9,
     roofTop: Number((PODIUM_TOP + 15.5).toFixed(4)),
-    deckRadius: 70.5,
+    deckRadius: 71.2,
     canopyOuter: 48.2,
     canopyInner: 35.5,
+    starPoints: 16,
+    notchRatio: 0.89,
     petals: 32,
     aisleMetres: 4.6,
-    ringRadii: [38.5, 45.8],
+    ringRadii: [38.5, 45.5],
     ringCounts: [44, 56],
   }),
   Object.freeze({
@@ -161,12 +185,14 @@ export const PILLAR_LAYERS = [
     canopyY: Number((PODIUM_TOP + 21.0).toFixed(4)),
     canopyThickness: 1.0,
     roofTop: Number((PODIUM_TOP + 22.0).toFixed(4)),
-    deckRadius: 70.5,
+    deckRadius: 71.2,
     canopyOuter: 30.5,
     canopyInner: 17.5,
+    starPoints: 16,
+    notchRatio: 0.88,
     petals: 28,
     aisleMetres: 4.4,
-    ringRadii: [21.8, 28.4],
+    ringRadii: [21.8, 28.2],
     ringCounts: [24, 36],
   }),
 ]
@@ -180,7 +206,7 @@ export const PILLAR_RING_RADII = PILLAR_LAYERS.flatMap((l) => l.ringRadii)
 
 /**
  * Central Brahmasthāna Debate Circle directly on the hollow main floor
- * (`y = PODIUM_TOP = 2.8 m`), framed by a 35 m open-to-sky skylight oculus.
+ * (`y = PODIUM_TOP = 3.0 m`), framed by a 35 m open-to-sky octagonal/stellate skylight oculus.
  */
 export const DEBATE_CIRCLE = { radius: 15.0, height: 0.56, y: PODIUM_TOP }
 
@@ -201,6 +227,31 @@ export function councilSeatPlacements(count = COUNCIL_SEAT_COUNT, radius = COUNC
 }
 
 /**
+ * Karṇāṭa Drāviḍa Hāra parapet Kūṭa shrine placements: one miniature carved Kūṭa
+ * crowning every outer star peak of all 3 stellate roofs (16 × 3 = 48 Kūṭas).
+ */
+export function haraKutaPlacements() {
+  const out = []
+  for (const layer of PILLAR_LAYERS) {
+    const pts = layer.starPoints || STELLATE_POINTS
+    const r = layer.canopyOuter - 1.25
+    const scale = layer.strong ? 1.18 : layer.id === 'tier2' ? 1.05 : 0.94
+    for (let i = 0; i < pts; i++) {
+      const angle = (i / pts) * Math.PI * 2
+      out.push({
+        layerId: layer.id,
+        x: Math.cos(angle) * r,
+        y: layer.roofTop + 0.68,
+        z: Math.sin(angle) * r,
+        angle,
+        scale,
+      })
+    }
+  }
+  return out
+}
+
+/**
  * Sacred Āgama Axial Sūtra landmarks along the primary Welcome entry axis:
  *   Makara-Torana (104 m) -> Dhvajastambha (93 m) -> Balipīṭha (86.5 m) -> Sopāna stairs.
  */
@@ -212,19 +263,17 @@ export const AGAMA_AXIS = Object.freeze({
 })
 
 /**
- * Four Āgama Vāstu Koṇa diagonal corner plazas inside the Pancharatha courtyard
- * (relative to `ENTRY_ANGLE`, radius 89 m — well clear of the 76 m plinth and inside
- * the 104.6 m Pancharatha diagonal corners):
+ * Four Āgama Vāstu Koṇa diagonal corner plazas inside the Pancharatha courtyard:
  *   - Īśānya (+π/4): stepped stone Teppakulam temple water tank
  *   - Āgneya (-π/4): Agni Dīpa-stambha fire hearth shrine
- *   - Nairṛtya (-3π/4): Sangam stone inscription plinth (கல்வெட்டு)
+ *   - Nairṛtya (-3π/4): Megalithic AVAI Monolith heritage stone plinth
  *   - Vāyavya (+3π/4): open four-pillared Vāyu breeze pavilion
  */
 export const AGAMA_KONAS = Object.freeze([
-  { id: 'ishanya', element: 'water', angleOffset: Math.PI / 4, radius: 89 },
-  { id: 'agneya', element: 'fire', angleOffset: -Math.PI / 4, radius: 89 },
-  { id: 'nairrtya', element: 'earth', angleOffset: (-3 * Math.PI) / 4, radius: 89 },
-  { id: 'vayavya', element: 'air', angleOffset: (3 * Math.PI) / 4, radius: 89 },
+  { id: 'ishanya', element: 'water', angleOffset: Math.PI / 4, radius: 90 },
+  { id: 'agneya', element: 'fire', angleOffset: -Math.PI / 4, radius: 90 },
+  { id: 'nairrtya', element: 'earth', angleOffset: (-3 * Math.PI) / 4, radius: 90 },
+  { id: 'vayavya', element: 'air', angleOffset: (3 * Math.PI) / 4, radius: 90 },
 ])
 
 /**
@@ -336,10 +385,15 @@ export const GOPURAM = {
 export const GOPURAM_TOP = Number((GOPURAM.y + GOPURAM.height).toFixed(4))
 
 /**
- * The Bubble: a transparent sphere floating cleanly in open air above the
- * wide open Padmapītha lotus crown (`floatGap = 3.2 m`).
+ * BIG Floating AVAI Bubble (`31 m` diameter) enshrining the monumental 23.5 m
+ * 3D Megalithic Anthropomorphic AVAI Monolith right at the center above the lotus crown!
  */
-export const BUBBLE = { radius: 10.6, y: Number((GOPURAM_TOP + 13.8).toFixed(4)), floatGap: 3.2 }
+export const BUBBLE = {
+  radius: 15.5,
+  y: Number((GOPURAM_TOP + 18.2).toFixed(4)),
+  floatGap: 2.7,
+  monolithHeight: 23.5,
+}
 
 export const BUBBLE_TOP = Number((BUBBLE.y + BUBBLE.radius).toFixed(4))
 
