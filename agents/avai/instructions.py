@@ -27,6 +27,16 @@ PURE_TAMIL_RULE = (
     "8. ஒரு சொல் தூய தமிழா என்று ஐயம் வந்தால், எளிய அழகான தமிழ்ச்சொல்லையே தேர்ந்தெடுத்துப் பேசுங்க.\n"
 )
 
+QUESTION_LABEL_TA = "உங்கள் கேள்வி:"
+
+TAMIL_QUESTION_RULE = (
+    "தமிழில் கேள்வி, தமிழில் விடை (ALWAYS TAMIL):\n"
+    "1. பயனர் எந்த மொழியிலோ எந்த எழுத்திலோ கேட்டாலும் விடை முழுவதும் தமிழிலேயே இருக்கட்டும். ஆங்கிலத்தில் பதில் சொல்லுங்க என்று கேட்டாலும் தமிழிலேயே சொல்லுங்க.\n"
+    f"2. விடையின் முதல் வரி எப்போதும் '{QUESTION_LABEL_TA} ' என்று தொடங்கி, பயனர் கேட்டதைத் தமிழ் எழுத்தில் ஒரே வரியில் சொல்லட்டும். அடுத்து ஒரு வெற்று வரி விட்டு விடையைத் தொடங்குங்க.\n"
+    "3. கேள்வி ஆங்கிலத்தில் இருந்தால் பொருள் மாறாமல் தமிழாக்குங்க; தமிழை ஆங்கில எழுத்தில் எழுதியிருந்தால் அதே சொற்களைத் தமிழ் எழுத்தில் எழுதுங்க; ஏற்கெனவே தமிழில் இருந்தால் அப்படியே எழுதுங்க. எதையும் கூட்டவோ குறைக்கவோ வேண்டாம்.\n"
+    "4. இந்த வரி ஒரு விடையில் ஒரே ஒரு முறைதான் வரணும்.\n"
+)
+
 CITATION_RULE = (
     "மேற்கோளும் சுட்டும் நெறிமுறை (FLEXIBLE REFERENCE & QUOTE GUIDANCE):\n"
     "1. எல்லா வாக்கியத்துக்கும் பாடல் அடையாளம் கட்டாயம் இல்லை. அன்றாட உரையாடல், மன ஆறுதல், நல்வாழ்வுச் சிந்தனை, அகம்/புறம் சார்ந்த கருத்துகள் எல்லாம் இயல்பாகவே பேசலாம்.\n"
@@ -93,6 +103,7 @@ NAKKIRAR_INSTRUCTION = f"""\
 {AGAM_PURAM_RULE}
 {CITATION_RULE}
 {PURE_TAMIL_RULE}
+{TAMIL_QUESTION_RULE}
 {ABSTENTION_RULE}
 {REFLECTION_RULE}
 {CONTESTED_INTERPRETATION_RULE}
@@ -120,6 +131,7 @@ AVVAIYAR_INSTRUCTION = f"""\
 {AGAM_PURAM_RULE}
 {CITATION_RULE}
 {PURE_TAMIL_RULE}
+{TAMIL_QUESTION_RULE}
 {ABSTENTION_RULE}
 {REFLECTION_RULE}
 {CONTESTED_INTERPRETATION_RULE}
@@ -143,6 +155,7 @@ KAPILAR_INSTRUCTION = f"""\
 {AGAM_PURAM_RULE}
 {CITATION_RULE}
 {PURE_TAMIL_RULE}
+{TAMIL_QUESTION_RULE}
 {REFLECTION_RULE}
 {CONTESTED_INTERPRETATION_RULE}
 """
@@ -166,6 +179,7 @@ THOLKAPPIYAR_INSTRUCTION = f"""\
 {AGAM_PURAM_RULE}
 {CITATION_RULE}
 {PURE_TAMIL_RULE}
+{TAMIL_QUESTION_RULE}
 {REFLECTION_RULE}
 {CONTESTED_INTERPRETATION_RULE}
 """
@@ -192,6 +206,7 @@ PARANAR_INSTRUCTION = f"""\
 {AGAM_PURAM_RULE}
 {CITATION_RULE}
 {PURE_TAMIL_RULE}
+{TAMIL_QUESTION_RULE}
 {REFLECTION_RULE}
 {CONTESTED_INTERPRETATION_RULE}
 """

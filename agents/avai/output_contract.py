@@ -22,6 +22,7 @@ from .citation_validator import (
 )
 from .gates import aram_gate, inbam_gate, porul_gate
 from .harness import HarnessResult, run_harness
+from .instructions import QUESTION_LABEL_TA
 from .schemas import (
     MudhalPorul,
     Mupporul,
@@ -98,12 +99,32 @@ def reader_text(parts: list[tuple[str, str]]) -> str:
     texts = [text for author, text in parts if author not in _STRUCTURED_AUTHORS]
     if not any(text.strip() for text in texts):
         texts = [text for _, text in parts]
+    # "One moment, let me look" before a tool call is not the answer: once a later
+    # text restates the question, everything before it was narration.
+    opens = [i for i, t in enumerate(texts) if t.lstrip("* \n").startswith(QUESTION_LABEL_TA)]
+    if opens:
+        texts = texts[opens[-1] :]
     kept = [
         text
         for i, text in enumerate(texts)
         if not text.strip() or not any(text.strip() in later for later in texts[i + 1 :])
     ]
     return "".join(kept)
+
+
+def question_in_tamil(answer_text: str) -> Optional[str]:
+    """Return the reader's question as the answer's first line states it in Tamil.
+
+    ``None`` when the line is missing or holds no Tamil: the caller then shows
+    nothing rather than a guess.
+    """
+    lines = (answer_text or "").strip().splitlines()
+    first = lines[0].replace("*", "").strip() if lines else ""
+    if not first.startswith(QUESTION_LABEL_TA):
+        return None
+    question = first[len(QUESTION_LABEL_TA) :].strip()
+    has_tamil = any("\u0b80" <= char <= "\u0bff" for char in question)
+    return question if has_tamil else None
 
 
 def _mupporul_from_tinai(tinai: str):
@@ -226,6 +247,7 @@ __all__ = [
     "HARNESS_REJECTION_TEXT",
     "attach_mupporul",
     "finalize_text",
+    "question_in_tamil",
     "reader_text",
     "run_muppal_harness",
 ]

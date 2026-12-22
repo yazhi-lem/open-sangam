@@ -21,7 +21,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .. import auth, config, health, persistence, rate_limit, safety, scope, telemetry
 from ..citation_validator import PulavarCitationValidator
 from ..discussion import DiscussionError, run_discussion
-from ..output_contract import finalize_text, reader_text
+from ..output_contract import finalize_text, question_in_tamil, reader_text
 from ..poets.avvaiyar import avvaiyar_agent
 from ..poets.kapilar import kapilar_agent
 from ..poets.nakkirar import nakkirar_agent
@@ -640,6 +640,7 @@ async def ask(
         poet=target_pulavar,
         routing_reason=routing_reason,
         response_text=response_text,
+        question_ta=question_in_tamil(response_text),
         citations=citations,
         claims=effective_claims,
         is_abstained=is_abstained,

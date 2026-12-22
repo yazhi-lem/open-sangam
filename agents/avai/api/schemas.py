@@ -148,6 +148,10 @@ class AskResponse(BaseModel):
     poet: str | None = None
     routing_reason: str | None = None
     response_text: str
+    question_ta: Optional[str] = Field(
+        default=None,
+        description="The user's question in Tamil, as the answer's first line states it.",
+    )
     citations: list[Citation]
     metadata: AskMetadata
     claims: list[PulavarClaim] = Field(default_factory=list)
