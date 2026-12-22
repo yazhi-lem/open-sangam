@@ -5,13 +5,16 @@ suvadi.py
 
     cd backend/python
     python -m knowledge.suvadi collect --next 3 --base-url http://127.0.0.1:8080
+    python -m knowledge.suvadi create --kind poem --next 1
     python -m knowledge.suvadi check
     python -m knowledge.suvadi index
     python -m knowledge.suvadi preread <id>
 
 `collect` asks a running Avai one starter question at a time and writes
 data/library/suvadi/leaves/<id>.json as a draft. Verse text always comes from
-the corpus files, never from the model. `preread` refuses a leaf no person has
+the corpus files, never from the model. `create` asks for a new poem or story on
+the same questions and keeps it apart in creations/, labelled as new writing, so
+it can never pass for a Sangam text. `preread` refuses a leaf no person has
 reviewed. See docs/library/SUVADI.md.
 """
 
@@ -31,7 +34,11 @@ HOME = REPO / "data" / "library" / "suvadi"
 STARTERS = HOME / "starters.json"
 LEAVES = HOME / "leaves"
 FRONTEND = REPO / "frontend" / "src" / "data" / "avaiStarters.generated.js"
+CREATIONS = HOME / "creations"
+CREATION_LABELS = {"poem": "புதிய கவிதை", "story": "புதிய கதை"}
+MIN_WORDS = {"poem": 15, "story": 80}
 MAX_LINES = 8
+MAX_TITLE_WORDS = 8
 # Verse ids are the only Latin text a Tamil leaf may hold.
 LATIN = re.compile(r"[A-Za-z]")
 VERSE_ID = re.compile(r"[A-Za-z][A-Za-z0-9-]*_\d{1,4}")
@@ -131,6 +138,50 @@ def leaf_problems(leaf: dict, nodes: set[str] | None = None) -> list[str]:
     return problems
 
 
+def make_creation(starter: dict, kind: str, answer: dict) -> dict:
+    """Build a draft poem or story, or raise ValueError saying why not."""
+    label = CREATION_LABELS[kind]
+    leaf = make_leaf(starter, answer)
+    if label not in leaf["answerTa"]:
+        raise ValueError(f"not labelled as {label}")
+    # The label and the inspiration live in their own fields.
+    text = leaf.pop("answerTa").split(label, 1)[1].lstrip(" :*")
+    text = re.split(r"\n\**தூண்டுதல்", text, maxsplit=1)[0].strip()
+    first, _, rest = text.partition("\n")
+    # A title is short and stands alone; otherwise the first line is the text.
+    has_title = rest.startswith("\n") and len(first.split()) <= MAX_TITLE_WORDS
+    title, body = (first.strip(" *"), rest.strip()) if has_title else ("", text)
+    creation = {
+        **leaf,
+        "id": f"{starter['id']}-{kind}",
+        "kind": kind,
+        "labelTa": label,
+        "titleTa": title,
+        "textTa": body,
+        "inspiredBy": leaf.pop("verses"),
+    }
+    creation.pop("verses")
+    problems = creation_problems(creation)
+    if problems:
+        raise ValueError("; ".join(problems))
+    return creation
+
+
+def creation_problems(creation: dict, nodes: set[str] | None = None) -> list[str]:
+    kind = creation["kind"]
+    problems = leaf_problems(
+        {**creation, "answerTa": creation["textTa"], "verses": creation["inspiredBy"]}, nodes
+    )
+    if creation["labelTa"] != CREATION_LABELS[kind]:
+        problems.append("a new work must carry its label")
+    if len(creation["textTa"].split()) < MIN_WORDS[kind]:
+        problems.append(f"too short for a {kind}")
+    for verse in creation["inspiredBy"]:
+        if any(len(line.split()) > 2 and line in creation["textTa"] for line in verse["lines"]):
+            problems.append(f"copies a line of {verse['id']}")
+    return problems
+
+
 def curated_nodes() -> set[str]:
     return {n["id"] for n in load(REPO / "data" / "knowledge" / "graph.json")["nodes"]}
 
@@ -158,32 +209,60 @@ def frontend_module() -> str:
     )
 
 
-def collect(args) -> int:
-    starters = [s for s in load(STARTERS)["starters"] if not (LEAVES / f"{s['id']}.json").exists()]
+def ask(args, starter: dict, message: str) -> dict:
+    reply = requests.post(
+        f"{args.base_url.rstrip('/')}/avai/ask",
+        json={"message": message, "pulavar": starter["poet"]},
+        timeout=args.timeout,
+    )
+    reply.raise_for_status()
+    return reply.json()
+
+
+def gather(args, folder: Path, suffix: str, message, build) -> int:
+    """Ask for each starter without a file yet; save what passes its checks."""
+    starters = [
+        s for s in load(STARTERS)["starters"] if not (folder / f"{s['id']}{suffix}.json").exists()
+    ]
     if args.id:
         starters = [s for s in starters if s["id"] == args.id]
+    starters = starters[: args.next]
     failed = 0
-    for starter in starters[: args.next]:
+    for starter in starters:
+        try:
+            item = build(starter, ask(args, starter, message(starter)))
+        except (requests.RequestException, ValueError) as exc:
+            failed += 1
+            print(f"✗ {starter['id']}{suffix}: {exc}")
+            continue
+        save(folder / f"{item['id']}.json", item)
+        print(f"✓ {item['id']}: {len(item['graphNodes'])} graph links")
+    return 1 if failed and failed == len(starters) else 0
+
+
+def collect(args) -> int:
+    def message(starter: dict) -> str:
         news = f" இன்றைய செய்தி: {starter['today']['factTa']}" if starter["today"] else ""
-        message = (
+        return (
             f"{starter['questionTa']}{news} பொருத்தமான சங்கப் பாடல்களைக் கருவியால் தேடி, "
             "ஒவ்வொன்றையும் அதன் அடையாளத்துடன் சுட்டி விளக்குங்க."
         )
-        try:
-            reply = requests.post(
-                f"{args.base_url.rstrip('/')}/avai/ask",
-                json={"message": message, "pulavar": starter["poet"]},
-                timeout=args.timeout,
-            )
-            reply.raise_for_status()
-            leaf = make_leaf(starter, reply.json())
-        except (requests.RequestException, ValueError) as exc:
-            failed += 1
-            print(f"✗ {starter['id']}: {exc}")
-            continue
-        save(LEAVES / f"{starter['id']}.json", leaf)
-        print(f"✓ {starter['id']}: {len(leaf['verses'])} verses, {len(leaf['graphNodes'])} graph links")
-    return 1 if failed and failed == len(starters[: args.next]) else 0
+
+    return gather(args, LEAVES, "", message, make_leaf)
+
+
+def create(args) -> int:
+    asked = {"poem": "ஒரு புதிய கவிதை", "story": "ஒரு புதிய கதை"}[args.kind]
+
+    def message(starter: dict) -> str:
+        return (
+            f"இந்த வினாவின் உணர்விலிருந்து {asked} எழுதுங்க: {starter['questionTa']} "
+            "முதலில் பொருத்தமான ஒரு சங்கப் பாடலைக் கருவியால் தேடி, முடிவில் தூண்டுதலாகச் சுட்டுங்க."
+        )
+
+    return gather(
+        args, CREATIONS, f"-{args.kind}", message, lambda s, a: make_creation(s, args.kind, a)
+    )
 
 
 def check(_args=None) -> int:
@@ -192,10 +271,15 @@ def check(_args=None) -> int:
         for problem in leaf_problems(load(path), nodes):
             bad += 1
             print(f"✗ {path.stem}: {problem}")
+    for path in sorted(CREATIONS.glob("*.json")):
+        for problem in creation_problems(load(path), nodes):
+            bad += 1
+            print(f"✗ {path.stem}: {problem}")
     if FRONTEND.read_text(encoding="utf-8") != frontend_module():
         bad += 1
         print("✗ frontend starters are stale: run `python -m knowledge.suvadi index`")
-    print(f"{len(list(LEAVES.glob('*.json')))} leaves, {bad} problems")
+    print(f"{len(list(LEAVES.glob('*.json')))} leaves, "
+          f"{len(list(CREATIONS.glob('*.json')))} creations, {bad} problems")
     return 1 if bad else 0
 
 
@@ -235,12 +319,15 @@ def preread(args) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    collecting = commands.add_parser("collect")
-    collecting.add_argument("--next", type=int, default=3)
-    collecting.add_argument("--id")
-    collecting.add_argument("--base-url", default="http://127.0.0.1:8080")
-    collecting.add_argument("--timeout", type=int, default=120)
-    collecting.set_defaults(run=collect)
+    for name, run in (("collect", collect), ("create", create)):
+        command = commands.add_parser(name)
+        command.add_argument("--next", type=int, default=3)
+        command.add_argument("--id")
+        command.add_argument("--base-url", default="http://127.0.0.1:8080")
+        command.add_argument("--timeout", type=int, default=120)
+        command.set_defaults(run=run)
+        if name == "create":
+            command.add_argument("--kind", choices=sorted(CREATION_LABELS), required=True)
     commands.add_parser("check").set_defaults(run=check)
     commands.add_parser("index").set_defaults(run=index)
     writing = commands.add_parser("preread")

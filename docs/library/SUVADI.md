@@ -32,8 +32,17 @@ thousand or people edit them in the app.
 5. **Article**: `python -m knowledge.suvadi preread <id>` starts a pre-read in the
    next three-day slot. It refuses an unreviewed leaf.
 
-`.github/workflows/suvadi-research.yml` runs steps 2 and 3 every three days and
-opens a draft PR. It needs the `SARVAM_API_KEY` repository secret and starts once
+## New poems and stories
+
+`python -m knowledge.suvadi create --kind poem|story --next 1` asks a poet for new
+writing on the same 30 questions and saves it in `creations/`, away from the
+research leaves. Each piece is labelled புதிய கவிதை or புதிய கதை and names the verse
+that inspired it, so it never passes for a Sangam text. A piece that is unlabelled,
+too short, or copies a line of the verse is refused. A Tamil reader still judges
+whether it is good, and whether the verse really fits.
+
+`.github/workflows/suvadi-research.yml` collects three leaves, one poem and one
+story every three days, checks them, and opens a draft PR. It needs the `SARVAM_API_KEY` repository secret and starts once
 it is on the default branch.
 
 After editing `starters.json`, run `python -m knowledge.suvadi index` and update

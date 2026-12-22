@@ -1,7 +1,7 @@
 name: Suvadi Research
 
 # Every three days, the same rhythm as the pre-reads: collect three research
-# leaves and open a draft PR. It never publishes and never merges.
+# leaves, one new poem and one new story, and open a draft PR. It never publishes and never merges.
 on:
   schedule:
     - cron: '30 1 */3 * *'
@@ -43,18 +43,21 @@ jobs:
           for _ in $(seq 60); do curl -sf http://127.0.0.1:8080/avai/health/live >/dev/null && break; sleep 1; done
           cd backend/python
           python -m knowledge.suvadi collect --next "$COUNT"
+          # A refused poem or story must not lose the leaves already collected.
+          python -m knowledge.suvadi create --kind poem --next 1 || echo "::warning::No poem this time"
+          python -m knowledge.suvadi create --kind story --next 1 || echo "::warning::No story this time"
           python -m knowledge.suvadi check
       - name: Open a draft PR
         run: |
-          if [ -z "$(git status --porcelain data/library/suvadi/leaves)" ]; then
+          if [ -z "$(git status --porcelain data/library/suvadi)" ]; then
             echo "Nothing new to review"; exit 0
           fi
           branch="suvadi/$(date -u +%Y-%m-%d)-$GITHUB_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add data/library/suvadi/leaves
-          git commit -m "docs(suvadi): collect research leaves for review"
+          git add data/library/suvadi
+          git commit -m "docs(suvadi): collect research, a poem and a story for review"
           git push origin "$branch"
-          gh pr create --draft --head "$branch" --title "சுவடி: research leaves for review" \
+          gh pr create --draft --head "$branch" --title "சுவடி: research and new writing for review" \
             --body "Drafts from Avai. Check every claim against the verse before setting status to reviewed. See docs/library/SUVADI.md."
