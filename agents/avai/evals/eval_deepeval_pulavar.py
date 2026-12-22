@@ -13,10 +13,12 @@ Reuses the 20-case red-team gold set from avai.evals.pulavar_gold_set.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -29,7 +31,6 @@ import dotenv
 # Load environment configuration
 dotenv.load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
-import litellm
 from deepeval.metrics import (
     AnswerRelevancyMetric,
     BaseMetric,
@@ -40,20 +41,24 @@ from deepeval.models import DeepEvalBaseLLM
 from deepeval.test_case import LLMTestCase
 
 from ..citation_validator import PulavarCitationValidator
+from ..config import DEFAULT_SARVAM_API_BASE, DEFAULT_SARVAM_MODEL
+from ..sarvam_client import SarvamClient
 from ..tools.corpus import _VERSE_INDEX, get_verse
 from .pulavar_gold_set import GOLD_SET_CASES
 
 
-class OpenRouterJudgeModel(DeepEvalBaseLLM):
-    """Custom DeepEval LLM judge leveraging OpenRouter backend (gemini-2.5-flash)."""
+class SarvamJudgeModel(DeepEvalBaseLLM):
+    """Custom DeepEval LLM judge that calls Sarvam AI directly.
+
+    When Avai also runs on Sarvam, the judge grades its own model family, so
+    set AVAI_JUDGE_MODEL to another Sarvam-hosted model for an independent view.
+    """
 
     def __init__(self, model_name: Optional[str] = None):
-        self.model_name = model_name or os.getenv(
-            "SANGAM_AGENT_MODEL", "google/gemini-2.5-flash"
-        )
-        self.api_key = os.getenv("OPENROUTER_API_KEY")
-        self.api_base = os.getenv(
-            "OPENROUTER_API_BASE", "https://openrouter.ai/api/v1"
+        self.model_name = model_name or os.getenv("AVAI_JUDGE_MODEL", DEFAULT_SARVAM_MODEL)
+        self.api_key = os.getenv("SARVAM_API_KEY")
+        self.client = SarvamClient(
+            self.api_key, os.getenv("SARVAM_API_BASE", DEFAULT_SARVAM_API_BASE)
         )
         super().__init__(model=self.model_name)
 
@@ -61,29 +66,21 @@ class OpenRouterJudgeModel(DeepEvalBaseLLM):
         return self.model_name
 
     def generate(self, prompt: str, schema=None, **kwargs) -> str:
-        messages = [{"role": "user", "content": prompt}]
-        resp = litellm.completion(
-            model=f"openrouter/{self.model_name}",
-            messages=messages,
-            api_key=self.api_key,
-            api_base=self.api_base,
-            response_format=schema if schema else None,
-        )
-        return resp.choices[0].message.content
+        # A separate thread, because DeepEval may already be running a loop.
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(asyncio.run, self.a_generate(prompt, schema)).result()
 
     async def a_generate(self, prompt: str, schema=None, **kwargs) -> str:
-        messages = [{"role": "user", "content": prompt}]
-        resp = await litellm.acompletion(
-            model=f"openrouter/{self.model_name}",
-            messages=messages,
-            api_key=self.api_key,
-            api_base=self.api_base,
-            response_format=schema if schema else None,
+        resp = await self.client.acompletion(
+            model=self.model_name,
+            messages=[{"role": "user", "content": prompt}],
+            tools=None,
+            response_format=schema,
         )
         return resp.choices[0].message.content
 
     def get_model_name(self) -> str:
-        return f"OpenRouter/{self.model_name}"
+        return f"Sarvam/{self.model_name}"
 
 
 # ---------------------------------------------------------------------------
@@ -293,7 +290,7 @@ def build_retrieval_context(case: dict) -> List[str]:
 def run_deepeval_suite(verbose: bool = True) -> Dict[str, Any]:
     """Runs DeepEval evaluation across all 20 test cases."""
     validator = PulavarCitationValidator()
-    judge_model = OpenRouterJudgeModel()
+    judge_model = SarvamJudgeModel()
 
     has_live_judge = bool(judge_model.api_key)
     if verbose:
