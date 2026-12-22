@@ -187,16 +187,26 @@ LITERARY_TERMS = (
     "உவமை",
     "உருவகம்",
     "உலக வழக்கு",
-    # The eight புறத்திணை names the review enumerated. The remaining four of the
-    # twelve are not listed here because I could not source them; see #155.
+    # Topic-scope recognition only (no definitions or verse classification):
+    # - தொல்காப்பியம் (புறத்திணையியல்) enumerates 7 Puram tiṇais (வெட்சி, வஞ்சி,
+    #   உழிஞை, தும்பை, வாகை, காஞ்சி, பாடாண்); it subsumes கரந்தை/நொச்சி under
+    #   வெட்சி/உழிஞை and treats கைக்கிளை/பெருந்திணை under அகத்திணையியல்.
+    # - புறப்பொருள் வெண்பாமாலை lists 12 புறத்திணைs by adding கரந்தை, நொச்சி,
+    #   பொதுவியல், கைக்கிளை, and பெருந்திணை.
+    # Printed-edition and native Tamil scholarly confirmation are still pending
+    # for the added four terms; see #155.
     "வெட்சி",
+    "கரந்தை",
     "வஞ்சி",
+    "காஞ்சி",
+    "நொச்சி",
     "உழிஞை",
     "தும்பை",
     "வாகை",
-    "காஞ்சி",
     "பாடாண்",
     "பொதுவியல்",
+    "கைக்கிளை",
+    "பெருந்திணை",
     "ஆசிரியப்பா",
     "கலிப்பா",
     "வஞ்சிப்பா",
