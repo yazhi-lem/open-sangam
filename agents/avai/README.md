@@ -375,7 +375,7 @@ docker run -p 8080:8080 -e SARVAM_API_KEY=... avai-api
 
 `.github/workflows/deploy-avai.yml` runs the tests, builds the image, and
 deploys it to Cloud Run on every push to `main` that touches `agents/avai/` or
-the corpus. The setup it needs (GCP secrets, the `openrouter-api-key` Secret
+the corpus. The setup it needs (GCP secrets, the `sarvam-api-key` Secret
 Manager entry, the Artifact Registry repo) is listed at the top of the
 workflow. It skips cleanly until `GCP_SA_KEY` and `GCP_PROJECT_ID` are set.
 After the first deploy, copy the service URL into the `VITE_AVAI_API_URL`

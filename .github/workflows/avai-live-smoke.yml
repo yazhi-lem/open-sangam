@@ -8,14 +8,14 @@ on:
       model:
         description: "Provider model id"
         required: true
-        default: "google/gemini-2.5-flash"
+        default: "sarvam-105b"
       backend:
-        description: "openrouter or gemini"
+        description: "sarvam or gemini"
         required: true
-        default: "openrouter"
+        default: "sarvam"
         type: choice
         options:
-          - openrouter
+          - sarvam
           - gemini
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
       - name: Check provider credential
         id: creds
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BACKEND: ${{ inputs.backend }}
         run: |
@@ -51,8 +51,8 @@ jobs:
               echo "ready=true" >> "$GITHUB_OUTPUT"
             fi
           else
-            if [ -z "$OPENROUTER_API_KEY" ]; then
-              echo "OPENROUTER_API_KEY not set — skipping live smoke." >> "$GITHUB_STEP_SUMMARY"
+            if [ -z "$SARVAM_API_KEY" ]; then
+              echo "SARVAM_API_KEY not set — skipping live smoke." >> "$GITHUB_STEP_SUMMARY"
               echo "ready=false" >> "$GITHUB_OUTPUT"
             else
               echo "ready=true" >> "$GITHUB_OUTPUT"
@@ -65,6 +65,6 @@ jobs:
         env:
           SANGAM_AGENT_BACKEND: ${{ inputs.backend }}
           SANGAM_AGENT_MODEL: ${{ inputs.model }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m avai.evals.qa_smoke
