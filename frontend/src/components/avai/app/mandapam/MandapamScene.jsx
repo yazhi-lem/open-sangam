@@ -167,11 +167,19 @@ const VIEWS = {
 
 const FOG = { mandapam: [360, 1300], world: [950, 2900] }
 
-function viewCameraGoal(view) {
+/**
+ * On a portrait screen (aspect below 1) the hall views step back so the whole
+ * hall fits the narrow width, and look higher so the floating mark sits near
+ * the middle of the screen.
+ */
+function viewCameraGoal(view, aspect = 1) {
   const v = VIEWS[view] || VIEWS.mandapam
   const target = new THREE.Vector3(...v.target)
+  const portrait = aspect < 1 && (view === 'mandapam' || view === 'compact' || !VIEWS[view])
+  const distance = portrait ? v.distance * Math.min(2.2, Math.pow(1 / aspect, 0.75)) : v.distance
+  if (portrait) target.y += (BUBBLE.y - target.y) * 0.55
   const dir = new THREE.Vector3(Math.cos(ENTRY_ANGLE), v.rise, Math.sin(ENTRY_ANGLE)).normalize()
-  const position = dir.multiplyScalar(v.distance).add(target)
+  const position = dir.multiplyScalar(distance).add(target)
   return { position, target }
 }
 
@@ -2254,7 +2262,12 @@ function applyCameraGoal(pos, target, camera, controls, reducedMotion, goalPos, 
 }
 
 function CameraRig({ view, focusGoal, focusZone, layout, spaceCommand, controls, reducedMotion, fogRef, enableKeyboard }) {
-  const { camera, invalidate } = useThree()
+  const { camera, invalidate, size } = useThree()
+  const aspect = size.width / size.height
+  const aspectRef = useRef(aspect)
+  useEffect(() => {
+    aspectRef.current = aspect
+  }, [aspect])
   const goalPos = useRef(null)
   const goalTarget = useRef(null)
   const keys = useRef(new Set())
@@ -2273,9 +2286,9 @@ function CameraRig({ view, focusGoal, focusZone, layout, spaceCommand, controls,
 
   // Preset view transitions
   useEffect(() => {
-    const g = viewCameraGoal(view)
+    const g = viewCameraGoal(view, aspect)
     applyCameraGoal(g.position, g.target, camera, controls, reducedMotion, goalPos, goalTarget, invalidate)
-  }, [view, camera, controls, reducedMotion, invalidate])
+  }, [view, aspect, camera, controls, reducedMotion, invalidate])
 
   // Interactive focus flights (clicked poet seat, bubble, lamp)
   useEffect(() => {
@@ -2296,7 +2309,7 @@ function CameraRig({ view, focusGoal, focusZone, layout, spaceCommand, controls,
     const ctrl = controls.current
     const { type } = spaceCommand
     if (type === 'reset') {
-      const g = viewCameraGoal(view)
+      const g = viewCameraGoal(view, aspectRef.current)
       applyCameraGoal(g.position, g.target, camera, controls, reducedMotion, goalPos, goalTarget, invalidate)
       return
     }

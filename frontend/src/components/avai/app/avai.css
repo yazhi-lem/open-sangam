@@ -2308,12 +2308,12 @@ textarea.av-field {
   transform: translateX(3px);
 }
 
-/* Stacked layout (phones, tablets): the scene keeps a fixed height and its
-   dock and focus card sit at the scene's foot, not at the foot of the whole
-   scrolling view, where they used to cover the panel text. */
+/* Stacked layout (phones, tablets): the scene fills the whole view, with the
+   panel below it to scroll to, and its dock and focus card sit at the scene's
+   foot, not at the foot of the scrolling view, where they covered the text. */
 @media (max-width: 899.98px) {
   .av-mandapam {
-    --av-scene-h: 26rem;
+    --av-scene-h: 100%;
   }
 
   .av-mandapam-scene {
@@ -2323,7 +2323,8 @@ textarea.av-field {
   .av-space-dock {
     top: calc(var(--av-scene-h) - 3.6rem);
     bottom: auto;
-    left: 0.8rem;
+    left: auto;
+    right: 0.8rem;
     flex-wrap: nowrap;
   }
 
