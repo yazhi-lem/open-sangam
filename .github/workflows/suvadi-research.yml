@@ -1,0 +1,60 @@
+name: Suvadi Research
+
+# Every three days, the same rhythm as the pre-reads: collect three research
+# leaves and open a draft PR. It never publishes and never merges.
+on:
+  schedule:
+    - cron: '30 1 */3 * *'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many leaves to collect"
+        default: "3"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: suvadi-research
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      COUNT: ${{ inputs.count || '3' }}
+      GH_TOKEN: ${{ github.token }}
+      AVAI_BACKEND: sarvam
+      AVAI_MODEL: sarvam-105b
+      AVAI_RECORDS: 'off'
+    steps:
+      - name: Require the Sarvam key
+        run: test -n "$SARVAM_API_KEY" || { echo "::error::Add the SARVAM_API_KEY repository secret"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r agents/avai/requirements.txt requests
+      - name: Collect
+        run: |
+          (cd agents && exec uvicorn avai.api.app:app --host 127.0.0.1 --port 8080) &
+          for _ in $(seq 60); do curl -sf http://127.0.0.1:8080/avai/health/live >/dev/null && break; sleep 1; done
+          cd backend/python
+          python -m knowledge.suvadi collect --next "$COUNT"
+          python -m knowledge.suvadi check
+      - name: Open a draft PR
+        run: |
+          if [ -z "$(git status --porcelain data/library/suvadi/leaves)" ]; then
+            echo "Nothing new to review"; exit 0
+          fi
+          branch="suvadi/$(date -u +%Y-%m-%d)-$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/library/suvadi/leaves
+          git commit -m "docs(suvadi): collect research leaves for review"
+          git push origin "$branch"
+          gh pr create --draft --head "$branch" --title "சுவடி: research leaves for review" \
+            --body "Drafts from Avai. Check every claim against the verse before setting status to reviewed. See docs/library/SUVADI.md."
