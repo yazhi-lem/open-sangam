@@ -16,7 +16,9 @@ from ..config import get_model
 from ..instructions import THOLKAPPIYAR_INSTRUCTION
 from ..schemas import Scenario
 from ..tools import (
+    analyze_tinai_evidence,
     analyze_prosody,
+    compare_verses,
     get_colophon_metadata,
     get_tinai_context,
     get_verse,
@@ -40,6 +42,8 @@ _tholkappiyar_researcher = LlmAgent(
         get_tinai_context,
         analyze_prosody,
         get_colophon_metadata,
+        analyze_tinai_evidence,
+        compare_verses,
     ],
 )
 
@@ -48,6 +52,8 @@ _VERSE_TOOLS = {
     "search_verses",
     "get_colophon_metadata",
     "analyze_prosody",
+    "analyze_tinai_evidence",
+    "compare_verses",
 }
 
 

@@ -14,11 +14,11 @@ from avai.swarm import active_topology, poets
 AGENT_IDS = {"nakkirar", "avvaiyar", "kapilar", "tholkappiyar", "paranar"}
 
 EXPECTED_TOOLS = {
-    "nakkirar": {"get_verse", "retrieve_passages", "search_verses", "query_knowledge_graph", "get_tinai_context", "get_colophon_metadata", "find_parallel_verses"},
-    "avvaiyar": {"get_verse", "retrieve_passages", "search_verses", "list_poems", "query_knowledge_graph", "get_tinai_context", "analyze_word_etymology", "get_colophon_metadata"},
-    "kapilar": {"get_verse", "search_verses", "get_tinai_context", "find_parallel_verses"},
-    "tholkappiyar": {"get_verse", "search_verses", "get_tinai_context", "analyze_prosody", "get_colophon_metadata"},
-    "paranar": {"get_verse", "search_verses", "list_poems", "query_knowledge_graph", "get_tinai_context", "generate_image"},
+    "nakkirar": {"get_verse", "retrieve_passages", "search_verses", "query_knowledge_graph", "get_tinai_context", "get_colophon_metadata", "find_parallel_verses", "check_quotation", "compare_verses", "find_by_feeling", "build_research_dossier"},
+    "avvaiyar": {"get_verse", "retrieve_passages", "search_verses", "list_poems", "query_knowledge_graph", "get_tinai_context", "analyze_word_etymology", "get_colophon_metadata", "find_by_feeling", "trace_word", "get_poet_profile", "build_research_dossier", "check_quotation"},
+    "kapilar": {"get_verse", "search_verses", "get_tinai_context", "find_parallel_verses", "find_by_feeling", "find_similes", "check_new_writing"},
+    "tholkappiyar": {"get_verse", "search_verses", "get_tinai_context", "analyze_prosody", "get_colophon_metadata", "analyze_tinai_evidence", "compare_verses"},
+    "paranar": {"get_verse", "search_verses", "list_poems", "query_knowledge_graph", "get_tinai_context", "generate_image", "find_similes", "get_poet_profile"},
 }
 
 

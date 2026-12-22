@@ -10,7 +10,7 @@ def test_tholkappiyar_agent_instantiation():
     
     # 2. _tholkappiyar_researcher.tools contains expected tools
     researcher_tool_names = {t.__name__ for t in _tholkappiyar_researcher.tools}
-    assert researcher_tool_names == {"get_verse", "search_verses", "get_tinai_context", "analyze_prosody", "get_colophon_metadata"}
+    assert researcher_tool_names == {"get_verse", "search_verses", "get_tinai_context", "analyze_prosody", "get_colophon_metadata", "analyze_tinai_evidence", "compare_verses"}
     
     # 3. _tholkappiyar_formatter.output_schema == Scenario
     assert _tholkappiyar_formatter.output_schema == Scenario
@@ -23,7 +23,7 @@ def test_tholkappiyar_isolation_after_wire_mesh():
     wire_mesh()
     
     researcher_tool_names = {getattr(t, 'name', getattr(t, '__name__', '')) for t in _tholkappiyar_researcher.tools}
-    assert researcher_tool_names == {"get_verse", "search_verses", "get_tinai_context", "analyze_prosody", "get_colophon_metadata"}
+    assert researcher_tool_names == {"get_verse", "search_verses", "get_tinai_context", "analyze_prosody", "get_colophon_metadata", "analyze_tinai_evidence", "compare_verses"}
     
     # Verify the dummy tools actually got the peer-transfer tools (to ensure wire_mesh did something to it)
     dummy_tools = {getattr(t, 'name', getattr(t, '__name__', '')) for t in tholkappiyar_agent.tools}

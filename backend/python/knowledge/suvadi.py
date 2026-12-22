@@ -244,7 +244,7 @@ def collect(args) -> int:
     def message(starter: dict) -> str:
         news = f" இன்றைய செய்தி: {starter['today']['factTa']}" if starter["today"] else ""
         return (
-            f"{starter['questionTa']}{news} பொருத்தமான சங்கப் பாடல்களைக் கருவியால் தேடி, "
+            f"{starter['questionTa']}{news} பல நூல்களின் சங்கப் பாடல்களை ஆய்வுக் கருவியால் தேடி, "
             "ஒவ்வொன்றையும் அதன் அடையாளத்துடன் சுட்டி விளக்குங்க."
         )
 

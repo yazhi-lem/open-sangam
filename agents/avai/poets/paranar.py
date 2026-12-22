@@ -12,7 +12,15 @@ from pydantic import PrivateAttr
 
 from ..config import get_model
 from ..instructions import PARANAR_INSTRUCTION
-from ..tools import get_tinai_context, get_verse, list_poems, query_knowledge_graph, search_verses
+from ..tools import (
+    find_similes,
+    get_poet_profile,
+    get_tinai_context,
+    get_verse,
+    list_poems,
+    query_knowledge_graph,
+    search_verses,
+)
 from ..tools.image import generate_image
 
 logger = logging.getLogger(__name__)
@@ -22,7 +30,15 @@ _paranar_researcher = LlmAgent(
     description="பாடல்களையும் திணைச் சூழல்களையும் திரட்டி விரிவான காட்சி விவரிப்பை உருவாக்கும் முகவர்.",
     instruction=PARANAR_INSTRUCTION,
     model=get_model(),
-    tools=[get_verse, search_verses, list_poems, query_knowledge_graph, get_tinai_context],
+    tools=[
+        get_verse,
+        search_verses,
+        list_poems,
+        query_knowledge_graph,
+        get_tinai_context,
+        find_similes,
+        get_poet_profile,
+    ],
 )
 
 
