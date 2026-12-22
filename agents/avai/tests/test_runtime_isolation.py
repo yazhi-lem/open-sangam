@@ -77,5 +77,8 @@ def test_api_ask_writes_only_to_the_isolated_stores(monkeypatch):
 
     assert interaction_graph.GRAPH_FILE.exists()
     graph = json.loads(interaction_graph.GRAPH_FILE.read_text(encoding="utf-8"))
-    assert [node["id"] for node in graph["nodes"]] == ["agent:avvaiyar"]
+    assert [node["id"] for node in graph["nodes"]] == [
+        "agent:avvaiyar",
+        "verse:kurunthokai_100",
+    ]
     assert any(edge["target"] == "poem:kurunthokai" for edge in graph["edges"])
