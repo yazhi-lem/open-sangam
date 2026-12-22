@@ -53,11 +53,8 @@ class _DeterministicPainter(BaseAgent):
                     "*செயற்கை நுண்ணறிவு கற்பனையாக உருவாக்கிய காட்சி — வரலாற்றுப் பதிவு அல்ல.*"
                 )
             else:
-                result_text = (
-                    "இப்போதைக்கு ஓவியம் வரையும் வசதி இணைக்கப்படல, ஆனா உங்களுக்காக அந்தக் காட்சியை எழுத்தில் கொண்டுவந்திருக்கேன்:\n\n"
-                    f"> {researcher_text}\n\n"
-                    "*குறிப்பு: படம் உருவாக்க SANGAM_IMAGE_BACKEND அமைப்பை இயக்கலாம்.*"
-                )
+                # No picture: the researcher's scene is already the answer.
+                result_text = researcher_text
             content = types.Content(
                 parts=[types.Part.from_text(text=result_text)],
                 role="model",
