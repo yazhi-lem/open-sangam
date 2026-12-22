@@ -41,6 +41,12 @@ def _build_body(params: dict[str, Any]) -> dict[str, Any]:
     # Sarvam documents max_tokens only; ADK emits the newer OpenAI name.
     if "max_completion_tokens" in body:
         body["max_tokens"] = body.pop("max_completion_tokens")
+    # ADK sends agent instructions as "developer". sarvam-105b accepts that role
+    # but ignores it, which silently drops every poet's persona and rules.
+    body["messages"] = [
+        {**message, "role": "system"} if message.get("role") == "developer" else message
+        for message in body.get("messages") or []
+    ]
     schema = body.get("response_format")
     if isinstance(schema, type) and issubclass(schema, BaseModel):
         body["response_format"] = {

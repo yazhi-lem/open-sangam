@@ -30,7 +30,9 @@ def _request() -> LlmRequest:
     )
     return LlmRequest(
         contents=[types.Content(role="user", parts=[types.Part(text="வணக்கம்")])],
-        config=types.GenerateContentConfig(tools=[tool], max_output_tokens=900),
+        config=types.GenerateContentConfig(
+            tools=[tool], max_output_tokens=900, system_instruction="நீங்கள் கபிலர்."
+        ),
     )
 
 
@@ -85,6 +87,8 @@ def test_chat_goes_only_to_sarvam_with_its_own_key(monkeypatch):
     body = json.loads(request.content)
     assert body["model"] == "sarvam-105b"
     assert body["max_tokens"] == 900
+    # sarvam-105b ignores the "developer" role ADK uses for instructions.
+    assert body["messages"][0] == {"role": "system", "content": "நீங்கள் கபிலர்."}
     assert body["tools"][0]["function"]["name"] == "get_verse"
 
 
