@@ -10,6 +10,7 @@ from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_referenc
 
 DATA_TEXTS = Path(__file__).resolve().parents[3] / "data" / "texts"
 
+MAX_SEARCH_RESULTS = 10
 _TRIMMED_FIELDS = ("id", "poem", "number", "poet", "tinai", "sangamTamil", "urai", "english")
 
 
@@ -265,7 +266,9 @@ def search_verses(
     ranges; otherwise the result is empty. There is no scoped substring fallback
     here (unlike ``retrieve_passages``): an unplaceable locator returns nothing.
 
-    ``limit <= 0`` returns nothing: ask for a positive limit.
+    ``limit <= 0`` returns nothing: ask for a positive limit. A larger limit is
+    cut to ``MAX_SEARCH_RESULTS``: 50 results are ~630,000 characters, more than
+    a 128K-token context window holds.
 
     The exact-match policy is the same one ``retrieve_passages`` applies, with a
     deliberately different fallback: this tool answers an unplaceable locator
@@ -273,7 +276,7 @@ def search_verses(
     are documented at their call site rather than shared, because collapsing
     them would silently change one tool's recall.
     """
-    limit = int(limit)
+    limit = min(int(limit), MAX_SEARCH_RESULTS)
     if limit <= 0:
         return []
     poem = poem or None

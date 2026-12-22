@@ -21,6 +21,11 @@ GRAPH_FILE = Path(__file__).resolve().parents[3] / "data" / "knowledge" / "graph
 
 logger = logging.getLogger(__name__)
 
+# The whole graph is ~140,000 characters. Returned to a model, one unbounded
+# listing overflows a 128K-token context window, so every listing is capped and
+# says how much it left out.
+MAX_LISTED = 40
+
 # One cache for the whole package. ``payload`` is replaced only when the file
 # on disk changes; a missing or damaged file leaves ``readable`` false so the
 # provenance block can report why the graph cannot be used.
@@ -139,6 +144,22 @@ def graph_stats() -> dict:
     }
 
 
+def _capped(result: dict, **lists: list[dict]) -> dict:
+    """Add each list to ``result``, cut to ``MAX_LISTED``, heaviest edges first.
+
+    ``totals`` appears only when something was cut, so a model can tell a short
+    answer from a shortened one.
+    """
+    totals = {name: len(items) for name, items in lists.items()}
+    for name, items in lists.items():
+        if len(items) > MAX_LISTED:
+            items = sorted(items, key=lambda i: -(i.get("weight") or 0))[:MAX_LISTED]
+        result[name] = items
+    if any(total > MAX_LISTED for total in totals.values()):
+        result["totals"] = totals
+    return result
+
+
 def query_knowledge_graph(
     node_id: Optional[str] = None,
     node_type: Optional[str] = None,
@@ -156,15 +177,19 @@ def query_knowledge_graph(
         node_edges = [
             e for e in edges if e.get("source") == node_id or e.get("target") == node_id
         ]
-        return {"node": node, "edges": node_edges}
+        return _capped({"node": node}, edges=node_edges)
 
     if node_type or edge_type:
-        filtered_nodes = nodes
-        filtered_edges = edges
+        listed_nodes = [n for n in nodes if not node_type or n.get("type") == node_type]
+        listed_edges = [e for e in edges if not edge_type or e.get("rel") == edge_type]
         if node_type:
-            filtered_nodes = [n for n in filtered_nodes if n.get("type") == node_type]
-        if edge_type:
-            filtered_edges = [e for e in filtered_edges if e.get("rel") == edge_type]
-        return {"nodes": filtered_nodes, "edges": filtered_edges}
+            ids = {n.get("id") for n in listed_nodes}
+            listed_edges = [
+                e for e in listed_edges if e.get("source") in ids or e.get("target") in ids
+            ]
+        else:
+            ids = {e.get(end) for e in listed_edges[:MAX_LISTED] for end in ("source", "target")}
+            listed_nodes = [n for n in listed_nodes if n.get("id") in ids]
+        return _capped({}, nodes=listed_nodes, edges=listed_edges)
 
     return static_graph().get("meta", {})
