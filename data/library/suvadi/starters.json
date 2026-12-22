@@ -1,0 +1,390 @@
+{
+ "schemaVersion": 1,
+ "updatedAt": "2026-12-23",
+ "description": "Thirty research starters on Sangam life and emotions. `today` is a current event with its source; null means the question names no news. Tamil is a draft until native review.",
+ "themes": {
+  "life": {
+   "ta": "வாழ்வியல்",
+   "hintTa": "உணவும் உடையும் தொழிலும் இசையும்"
+  },
+  "emotion": {
+   "ta": "உணர்வுகள்",
+   "hintTa": "காதலும் தனிமையும் துயரும் மகிழ்வும்"
+  }
+ },
+ "starters": [
+  {
+   "id": "rain-wait",
+   "theme": "life",
+   "questionTa": "மழை பொய்த்தபோது சங்க மக்கள் எப்படி வாழ்ந்தார்கள்? இன்றைய நீர்த் தட்டுப்பாட்டுக்கு அது என்ன சொல்கிறது?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:motif-maḻai"
+   ],
+   "today": {
+    "date": "2026-12-22",
+    "factTa": "வடகிழக்குப் பருவமழை இயல்பைவிடக் குறைவு; நீர்த்தேக்கங்களில் மூன்றில் ஒரு பங்கு நீரே உள்ளது.",
+    "sourceUrl": "https://www.newsbytesapp.com/news/india/tamil-nadu-reservoirs-1-third-full-after-monsoons-fell-short/tldr"
+   }
+  },
+  {
+   "id": "farmer-life",
+   "theme": "life",
+   "questionTa": "உழவரின் ஒரு நாள் எப்படி இருந்தது? காவிரி உழவரின் இன்றைய கவலையோடு ஒப்பிடலாமா?",
+   "poet": "paranar",
+   "graphNodes": [
+    "entity:occupation-uḻavar",
+    "entity:motif-vayal",
+    "entity:place-kāviri"
+   ],
+   "today": {
+    "date": "2026-12-02",
+    "factTa": "காவிரிப் படுகையில் மழைக் குறைவால் நெற்பயிர் குறித்த கவலை எழுந்துள்ளது.",
+    "sourceUrl": "https://tn8.in/northeast-monsoon-2026-tamil-nadu-rainfall-deficit-16-percent-delta-districts-december-outlook-imd"
+   }
+  },
+  {
+   "id": "harvest-feast",
+   "theme": "life",
+   "questionTa": "அறுவடையைச் சங்க மக்கள் எப்படிக் கொண்டாடினார்கள்? பொங்கலில் அதன் சாயல் உள்ளதா?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:food-arici",
+    "entity:occupation-uḻavar"
+   ],
+   "today": {
+    "date": "2027-01-15",
+    "factTa": "பொங்கல் திருநாள் வருகிறது.",
+    "sourceUrl": "https://indianfestivaldates.com/pongal-2027"
+   }
+  },
+  {
+   "id": "elephant-field",
+   "theme": "life",
+   "questionTa": "தினைப்புனத்தை யானையிடமிருந்து எப்படிக் காத்தார்கள்? இன்றைய மலையூர்களுக்கு அதில் பாடம் உண்டா?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:fauna-yāṉai",
+    "entity:occupation-kuṟavar"
+   ],
+   "today": {
+    "date": "2026-12-20",
+    "factTa": "கூடலூரில் ஊர்களைக் காக்க யானைத் தடுப்பு வேலிகளும் அகழிகளும் அமைக்கப்படுகின்றன.",
+    "sourceUrl": "https://www.socialnews.xyz/2026/12/20/tn-steps-up-measures-to-curb-human-elephant-conflict-in-gudalur/"
+   }
+  },
+  {
+   "id": "elephant-path",
+   "theme": "life",
+   "questionTa": "யானையின் காட்டு வழியைச் சங்கப் புலவர் எப்படிப் பார்த்தார்கள்?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:fauna-yāṉai",
+    "entity:motif-kāṭu"
+   ],
+   "today": {
+    "date": "2026-12-07",
+    "factTa": "ஓசூர், தருமபுரிப் பகுதிகளில் மேலும் இரண்டு யானை வழித்தடங்களை அறிவிக்க அரசு முனைகிறது.",
+    "sourceUrl": "https://www.natureworldnews.com/articles/74276/20261207/tamil-nadu-moves-notify-two-more-elephant-corridors-hosur-dharmapuri-forest-divisions.htm"
+   }
+  },
+  {
+   "id": "sea-folk",
+   "theme": "life",
+   "questionTa": "கடலோர மக்களின் வாழ்வும் அச்சமும் நெய்தல் பாடல்களில் எப்படி வருகின்றன?",
+   "poet": "nakkirar",
+   "graphNodes": [
+    "entity:motif-kaṭal",
+    "entity:fauna-mīṉ"
+   ],
+   "today": {
+    "date": "2026-12-20",
+    "factTa": "தமிழக மீனவர் எழுவரை இலங்கைக் கடற்படை சிறைபிடித்தது.",
+    "sourceUrl": "https://www.socialnews.xyz/2026/12/20/sri-lankan-navy-arrests-seven-tn-fishermen-seizes-fishing-boat/"
+   }
+  },
+  {
+   "id": "daily-food",
+   "theme": "life",
+   "questionTa": "சங்க மக்கள் அன்றாடம் என்ன உண்டார்கள்? நம் தட்டில் இன்றும் எது மிச்சம்?",
+   "poet": "avvaiyar",
+   "graphNodes": [
+    "entity:food-cōṟu",
+    "entity:food-tayir",
+    "entity:food-aval"
+   ],
+   "today": null
+  },
+  {
+   "id": "ornaments",
+   "theme": "life",
+   "questionTa": "வளையும் தொடியும் குழையும் அணிந்தவரைப் பற்றி என்ன சொல்கின்றன?",
+   "poet": "paranar",
+   "graphNodes": [
+    "artifact:ornament-vaḷai",
+    "artifact:ornament-toṭi",
+    "artifact:ornament-kuḻai"
+   ],
+   "today": null
+  },
+  {
+   "id": "clothes",
+   "theme": "life",
+   "questionTa": "சங்க மக்கள் என்ன உடுத்தினார்கள்? துகிலும் கலிங்கமும் யாருடையவை?",
+   "poet": "paranar",
+   "graphNodes": [
+    "artifact:textile-tukil",
+    "artifact:textile-kaliṅkam"
+   ],
+   "today": null
+  },
+  {
+   "id": "music-life",
+   "theme": "life",
+   "questionTa": "யாழும் பறையும் வாழ்வின் எந்தத் தருணங்களில் ஒலித்தன?",
+   "poet": "paranar",
+   "graphNodes": [
+    "artifact:music-yāḻ",
+    "artifact:music-paṟai"
+   ],
+   "today": null
+  },
+  {
+   "id": "travelling-artists",
+   "theme": "life",
+   "questionTa": "பாணரும் விறலியரும் ஊர் ஊராகச் சென்று எப்படிப் பிழைத்தார்கள்? இன்றைய விநியோகத் தொழிலாளரோடு ஒப்பிடலாமா?",
+   "poet": "nakkirar",
+   "graphNodes": [
+    "entity:occupation-pāṇar",
+    "entity:occupation-viṟaliyar"
+   ],
+   "today": {
+    "date": "2026-09-01",
+    "factTa": "பதிவு செய்த விநியோகத் தொழிலாளர்களின் விபத்துக் காப்பீடு பத்து இலக்கம் உரூபாயாக உயர்த்தப்படும் என்று அறிவிக்கப்பட்டது.",
+    "sourceUrl": "https://www.bwpeople.in/article/tamil-nadu-expands-welfare-support-for-construction-and-gig-workers-622291"
+   }
+  },
+  {
+   "id": "herders",
+   "theme": "life",
+   "questionTa": "ஆயர் வாழ்வில் பசுவும் குழலும் மாலைப் பொழுதும் எப்படி இணைந்தன?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:occupation-āyar",
+    "entity:fauna-pacu",
+    "artifact:music-kuḻal"
+   ],
+   "today": null
+  },
+  {
+   "id": "home-vessels",
+   "theme": "life",
+   "questionTa": "கலமும் குடமும் தாழியும்: வீட்டுப் பொருள்கள் சொல்லும் வாழ்க்கை என்ன? அகழாய்வு பற்றிப் பேசும்போது பாடலை எப்படிப் பயன்படுத்தலாம்?",
+   "poet": "tholkappiyar",
+   "graphNodes": [
+    "artifact:vessel-kalam",
+    "artifact:vessel-kuṭam",
+    "artifact:vessel-tāḻi"
+   ],
+   "today": {
+    "date": "2026-12-19",
+    "factTa": "கீழடி அகழாய்வு அறிக்கை குறித்த விவாதத்தின் நடுவே தொல்லியல் குழு களத்தைப் பார்வையிட உள்ளது.",
+    "sourceUrl": "https://www.etvbharat.com/en/state/asi-high-level-asi-team-to-visit-keeladi-for-on-site-inspection-amid-row-over-excavation-report-enn26121900190"
+   }
+  },
+  {
+   "id": "sea-trade",
+   "theme": "life",
+   "questionTa": "யவனரும் நாவாயும் வந்த துறைமுக ஊரில் வாழ்க்கை எப்படி இருந்தது?",
+   "poet": "paranar",
+   "graphNodes": [
+    "entity:occupation-yavanar",
+    "artifact:transport-nāvāy",
+    "entity:place-muciṟi"
+   ],
+   "today": null
+  },
+  {
+   "id": "remembering-dead",
+   "theme": "life",
+   "questionTa": "நடுகல் நட்டு இறந்தோரை ஏன் நினைத்தார்கள்? நாம் இன்று எப்படி நினைக்கிறோம்?",
+   "poet": "avvaiyar",
+   "graphNodes": [
+    "artifact:ritual-naṭukal"
+   ],
+   "today": null
+  },
+  {
+   "id": "loneliness",
+   "theme": "emotion",
+   "questionTa": "புதிய ஊரில் தனிமை வாட்டும்போது சங்கப் பாடல் எப்படித் துணை நிற்கும்?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:emotion-tuyar",
+    "entity:motif-mālai"
+   ],
+   "today": null
+  },
+  {
+   "id": "long-distance",
+   "theme": "emotion",
+   "questionTa": "வேலைக்காகப் பிரிந்திருக்கும் இணையர் பாலைப் பாடல்களில் தம்மைக் காண முடியுமா?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:emotion-pirivu",
+    "entity:motif-pālai"
+   ],
+   "today": null
+  },
+  {
+   "id": "first-love",
+   "theme": "emotion",
+   "questionTa": "முதல் காதலின் படபடப்பைக் குறிஞ்சிப் பாடல்கள் எப்படிச் சொல்கின்றன?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:emotion-kātal",
+    "entity:flora-kuṟiñci"
+   ],
+   "today": null
+  },
+  {
+   "id": "sulking",
+   "theme": "emotion",
+   "questionTa": "ஊடல் எப்போது அன்பு, எப்போது காயம்? மருதப் பாடல்கள் என்ன சொல்கின்றன?",
+   "poet": "paranar",
+   "graphNodes": [
+    "entity:emotion-ūṭal"
+   ],
+   "today": null
+  },
+  {
+   "id": "waiting",
+   "theme": "emotion",
+   "questionTa": "மறுமொழி வராமல் காத்திருக்கும் மனத்துக்கு முல்லைத் தலைவி என்ன சொல்வாள்?",
+   "poet": "tholkappiyar",
+   "graphNodes": [
+    "entity:flora-mullai",
+    "entity:motif-kār"
+   ],
+   "today": null
+  },
+  {
+   "id": "grief",
+   "theme": "emotion",
+   "questionTa": "நெருங்கியவரை இழந்த துயரைச் சங்கப் புலவர்கள் எப்படிப் பாடினார்கள்?",
+   "poet": "avvaiyar",
+   "graphNodes": [
+    "entity:emotion-tuyar"
+   ],
+   "today": null
+  },
+  {
+   "id": "friendship",
+   "theme": "emotion",
+   "questionTa": "தோழி எப்படிக் கேட்டாள், எப்படித் துணை நின்றாள்? நல்ல நட்பு எது?",
+   "poet": "tholkappiyar",
+   "graphNodes": [
+    "entity:kinship-tōḻi",
+    "entity:emotion-aṉpu"
+   ],
+   "today": null
+  },
+  {
+   "id": "betrayal",
+   "theme": "emotion",
+   "questionTa": "நம்பியவர் ஏமாற்றினால் மனத்தை எப்படித் தேற்றுவது? இணைய மோசடியில் சிக்கியவருக்கு என்ன சொல்லலாம்?",
+   "poet": "avvaiyar",
+   "graphNodes": [
+    "entity:emotion-aṟam",
+    "entity:emotion-tuyar"
+   ],
+   "today": {
+    "date": "2026-11-27",
+    "factTa": "காவலர் போல் நடித்து மிரட்டிப் பணம் பறிக்கும் இணைய மோசடியில் மக்கள் பெருந்தொகை இழந்துள்ளனர்.",
+    "sourceUrl": "https://theopenpress.in/article/digital-arrest-scams-decline-victims-lose-rs-850-crore-2026"
+   }
+  },
+  {
+   "id": "job-worry",
+   "theme": "emotion",
+   "questionTa": "வேலை கிடைக்காத கவலையில் தன்மானத்தை எப்படிக் காப்பது?",
+   "poet": "avvaiyar",
+   "graphNodes": [
+    "entity:occupation-pulavar",
+    "entity:emotion-aṟam"
+   ],
+   "today": {
+    "date": "2026-12-22",
+    "factTa": "புதிய பட்டதாரிகளுக்கான கணினித்துறை வேலைவாய்ப்பு குறைந்துள்ளதாகக் கல்லூரிகள் கூறுகின்றன.",
+    "sourceUrl": "https://newsable.asianetnews.com/business/ai-hiring-shift-leaves-india-it-graduates-facing-fewer-openings-lower-pay-and-longer-job-bonds-articleshow-t6h71u7"
+   }
+  },
+  {
+   "id": "ageing",
+   "theme": "emotion",
+   "questionTa": "முதுமையின் ஏக்கத்தையும் மதிப்பையும் பாடல்கள் எப்படிக் காட்டுகின்றன?",
+   "poet": "avvaiyar",
+   "graphNodes": [
+    "entity:kinship-cuṟṟam"
+   ],
+   "today": {
+    "date": "2026-12-01",
+    "factTa": "எழுபது அகவை கடந்தோருக்கான மருத்துவக் காப்பீட்டுத் திட்டம் தொடங்கியது.",
+    "sourceUrl": "https://www.policybazaar.com/health-insurance/news/tamil-nadu-cm-to-launch-elderly-health-insurance-scheme/"
+   }
+  },
+  {
+   "id": "mother-love",
+   "theme": "emotion",
+   "questionTa": "மகளைப் பிரிந்த தாயின் மனம் பாடல்களில் எப்படித் துடிக்கிறது?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:kinship-tāy",
+    "entity:kinship-makaḷ"
+   ],
+   "today": null
+  },
+  {
+   "id": "child-joy",
+   "theme": "emotion",
+   "questionTa": "குழந்தை தரும் மகிழ்ச்சியைச் சங்கப் பாடல் எப்படிப் பாடுகிறது?",
+   "poet": "nakkirar",
+   "graphNodes": [
+    "entity:kinship-makaṉ",
+    "entity:emotion-makiḻcci"
+   ],
+   "today": null
+  },
+  {
+   "id": "sleepless-night",
+   "theme": "emotion",
+   "questionTa": "உறக்கம் வராத இரவைப் புலவர்கள் எப்படிப் பாடினார்கள்? அதில் ஆறுதல் உண்டா?",
+   "poet": "kapilar",
+   "graphNodes": [
+    "entity:motif-iravu"
+   ],
+   "today": null
+  },
+  {
+   "id": "anger",
+   "theme": "emotion",
+   "questionTa": "சினத்தை அடக்குவது வீரமா? பாடல்கள் என்ன சொல்கின்றன?",
+   "poet": "paranar",
+   "graphNodes": [
+    "entity:emotion-aṟam"
+   ],
+   "today": null
+  },
+  {
+   "id": "belonging",
+   "theme": "emotion",
+   "questionTa": "யாதும் ஊரே என்ற உணர்வு இன்றைய பிரிவினைகளுக்கு நடுவே என்ன செய்யும்?",
+   "poet": "nakkirar",
+   "graphNodes": [
+    "entity:kinship-cuṟṟam",
+    "entity:emotion-aṉpu"
+   ],
+   "today": null
+  }
+ ]
+}

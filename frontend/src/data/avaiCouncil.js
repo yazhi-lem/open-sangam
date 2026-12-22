@@ -10,6 +10,8 @@
  * Personas, prompts and backend workflows stay in `pulavars.js`; this file adds
  * only what the app shows: a short role, the emblem letter, and topics.
  */
+import { STARTER_GROUPS } from './avaiStarters.generated.js'
+
 import { POEM_TA_NAME } from './poemNames.js'
 
 /** The convener and the four who speak in a discussion (DiscussionPulavar in the API). */
@@ -86,6 +88,7 @@ export const TOPIC_GROUPS = [
       { text: 'உள்ளுறையும் இறைச்சியும்: மறைத்துச் சொல்லும் நுட்பம்', poet: 'tholkappiyar' },
     ],
   },
+  ...STARTER_GROUPS,
 ]
 
 /** Stage headings for a discussion transcript (DiscussionStage in the API). */
