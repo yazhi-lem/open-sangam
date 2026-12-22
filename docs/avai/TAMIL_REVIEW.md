@@ -283,6 +283,15 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | Floating launcher; bilingual, falls back to English. |
 | 191 | `COPY.ta.abstained` | சான்று போதாததால் புலவர் விடை தவிர்த்தார் | Floating launcher; bilingual, falls back to English. |
 | 192 | `COPY.ta.locallyAnswered` | உள்ளூர் நூலகச் சான்று | Floating launcher; bilingual, falls back to English. |
+| 192a | `COPY.ta.nakkirarBadge` | நக்கீரரின் வரவேற்பு | Floating launcher; Nakkirar welcome badge in the Mandapam chamber. |
+| 192b | `COPY.ta.nakkirarName` | நக்கீரர் · அவைத் தலைவர் | Floating launcher; Nakkirar title in the welcome brief. |
+| 192c | `COPY.ta.welcomeHome` | அவை மண்டபத்திற்கு வருக! சங்கப் புலவர் அவையில் உங்களை வரவேற்கிறேன். | Floating launcher; Nakkirar default greeting. |
+| 192d | `COPY.ta.welcomeBook` | நூலகப் பாடலை வாசிக்கும் உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன். | Floating launcher; Nakkirar greeting when reading in the library. |
+| 192e | `COPY.ta.welcomeWorld` | ஐந்திணை உலகிலிருந்து வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன். | Floating launcher; Nakkirar greeting when arriving from Sangam World. |
+| 192f | `COPY.ta.welcomeArticles` | ஆய்வுக் கட்டுரைகள் வழி வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன். | Floating launcher; Nakkirar greeting when arriving from research essays. |
+| 192g | `COPY.ta.briefAssembly` | ஐந்து புலவர்களும் ஓரணியில் கூடியுள்ளோம். தொடங்கிடக் கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொடுங்கள். | Floating launcher; Nakkirar assembly brief introducing the three suvadis. |
+| 192h | `COPY.ta.briefPoet` | இப்போது நீங்கள் தேர்ந்த புலவர் உங்களோடு உரையாடக் காத்திருக்கிறார். கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொட்டுத் தொடங்குங்கள். | Floating launcher; Nakkirar single-poet brief introducing the three suvadis. |
+| 192i | `COPY.ta.suvadisTitle` | தொடங்கிட மூன்று ஓலைச் சுவடிகள் | Floating launcher; heading above the three palm-leaf suvadi prompts. |
 | 193 | `MUPPAL_GATES[0].ta` | அறம் | முப்பால் verdict; shown on every answer, including a failed gate. |
 | 194 | `MUPPAL_GATES[0].questionTa` | உண்மையும் நேர்மையும் | முப்பால் verdict; shown on every answer, including a failed gate. |
 | 195 | `MUPPAL_GATES[1].questionTa` | பொருண்மை நிறைவு | முப்பால் verdict; shown on every answer, including a failed gate. |
@@ -328,10 +337,10 @@ Added with the அகம் / புறம் rooms and the 3D மண்டப�
 | 227 | `COPY.mandapam.title` | அவை மண்டபம் | மண்டபம் is attested in முல்லைப்பாட்டு; மன்றம் is the alternative if the reviewer prefers it. |
 | 228 | `COPY.mandapam.motto` | உணர்ந்து வாழ் | The sketch's 'Experience & Live'. |
 | 229 | `COPY.mandapam.courtyard` | எல்லா உரையாடலுக்கும் சொற்போருக்கும் ஒரு தமிழ் முற்றம்; சங்கப் பாடலும் புலவரும் சான்று. | The sketch's 'Tamil courtyard for all your discussions and debates'. |
-| 230 | `COPY.mandapam.sceneLabel` | வட்டப் படிக்கல் மேடையின் மேல் முந்நூறு தூண்கள் நிற்கும் அவை மண்டபம். கூரையின் தாமரை முடியில் அவையின் அடையாளம் தாங்கிய ஒளிபுகும் குமிழி அமர்ந்திருக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene. |
+| 230 | `COPY.mandapam.sceneLabel` | மூன்று தட்டைப் படிநிலைகளில் முந்நூறு கல் தூண்கள் நிற்கும் அவை மண்டபம். உச்சித் தாமரை முடியின் மேல் ஒளிபுகும் குமிழி மிதக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene (300-pillar flat three-layered Kakatiya-style mandapam + floating Bubble). |
 | 231 | `COPY.mandapam.enter` | மண்டபத்துள் நுழை | — |
 | 232 | `COPY.mandapam.back` | முகப்புக்குத் திரும்பு | Screen-reader label of the back button. |
-| 233 | `COPY.mandapam.dragHint` | இழுத்துச் சுற்றிப் பாருங்கள் | — |
+| 233 | `COPY.mandapam.dragHint` | இழுத்துச் சுற்றிப் பாருங்கள் · விசைகளால் நகரலாம் | — |
 | 234 | `TOPIC_GROUPS[1].topics[0].text` | நல்ல ஊர் எது? “எவ்வழி நல்லவர் ஆடவர்” — ஔவை சொல்லும் வாழ்க்கை நெறி | புறநானூறு 187; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 | 235 | `TOPIC_GROUPS[1].topics[1].text` | தன்மானம்: “எத்திசைச் செல்லினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி? | புறநானூறு 206; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 
@@ -341,7 +350,25 @@ Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 
 | # | Key | Current text | Concern |
 |---:|---|---|---|
-| 236 | `COPY.mandapam.pillars` | முந்நூறு கல் தூண்கள் | Valav asked for about 300 pillars (2026-12-16). |
+| 236 | `COPY.mandapam.pillars` | முந்நூறு கல் தூண்கள் | Three flat stepped layers totaling 300 stone pillars (140 + 100 + 60 strong). |
+| 236a | `COPY.mandapam.views.mandapam` | மண்டபம் | Space camera preset: full 3-tier Mandapam view. |
+| 236b | `COPY.mandapam.views.peak` | அவை உச்சி | Space camera preset: 100-pillar Peak Avai sanctuary. |
+| 236c | `COPY.mandapam.views.gopuram` | தாமரைக் கோபுரம் | Space camera preset: Lotus Gopuram and floating Bubble. |
+| 236d | `COPY.mandapam.views.world` | உலகம் | Space camera preset: 30-hectare world overview. |
+| 236e | `COPY.mandapam.controls.up` | மேலே செல் | Space navigation: ascend elevation. |
+| 236f | `COPY.mandapam.controls.down` | கீழே செல் | Space navigation: descend elevation. |
+| 236g | `COPY.mandapam.controls.zoomIn` | அருகே காண் | Space navigation: zoom in. |
+| 236h | `COPY.mandapam.controls.zoomOut` | தொலைவில் காண் | Space navigation: zoom out. |
+| 236i | `COPY.mandapam.controls.orbit` | சுழற்சி | Space navigation: toggle auto-orbit. |
+| 236j | `COPY.mandapam.controls.lamps` | விளக்கு | Interactive toggle: ignite or dim ceremonial oil lamps. |
+| 236k | `COPY.mandapam.controls.reset` | தொடக்கக் காட்சி | Space navigation: reset camera. |
+| 236l | `COPY.mandapam.controls.close` | மூடு | Dismiss interactive focus card. |
+| 236m | `COPY.mandapam.interactive.bubbleTitle` | அவைக் குமிழி | Interactive focus card title for the floating Bubble. |
+| 236n | `COPY.mandapam.interactive.bubbleNote` | தாமரைக் கோபுரத்தின் மேல் மிதக்கும் ஒளிபுகும் குமிழி. அவை கூடும் இடத்தின் அடையாளம். | Interactive note for the floating Bubble. |
+| 236o | `COPY.mandapam.interactive.lampTitle` | குத்துவிளக்கு | Interactive focus card title for the bronze Kutthu Vilakku. |
+| 236p | `COPY.mandapam.interactive.lampOn` | அவை விளக்குகள் எரிகின்றன | Lamp state notice when lit. |
+| 236q | `COPY.mandapam.interactive.lampOff` | அவை விளக்குகள் அணைந்துள்ளன | Lamp state notice when extinguished. |
+| 236r | `COPY.mandapam.interactive.askPoet` | இப்புலவரிடம் கேள் | Direct CTA from a clicked Pulavar seat to ask that poet. |
 | 237 | `COPY.world.title` | ஔவை உலகம் | The brief's 'World of Avvai'. |
 | 238 | `COPY.world.lead` | மைய அவையைச் சுற்றி ஐந்திணை நிலங்களும் அக, புறக் கூடங்களும் தாமரை இதழ்களாக விரியும் உலகம். | — |
 | 239 | `COPY.world.zonesTitle` | உலகின் பகுதிகள் | — |

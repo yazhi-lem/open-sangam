@@ -1,6 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import DOMPurify from 'dompurify'
 import NotFound from './NotFound'
+
+const SAFE_SLUG_RE = /^[a-z0-9-]+$/i
 
 export default function ArticleReader() {
   const { slug } = useParams()
@@ -19,7 +22,19 @@ export default function ArticleReader() {
   useEffect(() => {
     let ignore = false
 
-    fetch(`/articles/${slug}.json`)
+    if (!slug || !SAFE_SLUG_RE.test(slug)) {
+      queueMicrotask(() => {
+        if (!ignore) {
+          setError(true)
+          setLoading(false)
+        }
+      })
+      return () => {
+        ignore = true
+      }
+    }
+
+    fetch(`/articles/${encodeURIComponent(slug)}.json`)
       .then((res) => {
         if (!res.ok) {
           throw new Error('Not found')
@@ -44,6 +59,12 @@ export default function ArticleReader() {
       ignore = true
     }
   }, [slug])
+
+  const rawHtml = article?.html || ''
+  const sanitizedHtml = useMemo(
+    () => (rawHtml ? DOMPurify.sanitize(rawHtml) : ''),
+    [rawHtml]
+  )
 
   if (loading) {
     return (
@@ -96,7 +117,7 @@ export default function ArticleReader() {
       {/* Article Content */}
       <div
         className="prose-sangam max-w-none"
-        dangerouslySetInnerHTML={{ __html: article.html }}
+        dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
       />
     </article>
   )

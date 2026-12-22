@@ -24,6 +24,7 @@ import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -130,11 +131,19 @@ class StudioViewModel(private val c: AppContainer) : ViewModel() {
 }
 
 @Composable
-fun StudioScreen() {
+fun StudioScreen(openThinai: String? = null, onThinaiOpened: () -> Unit = {}) {
     val vm = avaiViewModel { StudioViewModel(it) }
     val state by vm.state.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(0) }
     var thinaiKey by rememberSaveable { mutableStateOf("kurinji") }
+    // Arriving from a திணை ground in the மண்டபம்: open the composer on that thinai.
+    LaunchedEffect(openThinai) {
+        if (openThinai != null && thinai(openThinai) != null) {
+            thinaiKey = openThinai
+            tab = 0
+        }
+        if (openThinai != null) onThinaiOpened()
+    }
     var form by rememberSaveable { mutableStateOf(PaForm.AASIRIYAPPA) }
     var feeling by rememberSaveable { mutableStateOf("") }
     var ownPoem by rememberSaveable { mutableStateOf("") }

@@ -68,6 +68,7 @@ class RecordingSpeaker:
 
 
 def _run(topic=TOPIC, speak=faithful_speaker, **kwargs):
+    kwargs.setdefault("strict", True)
     return asyncio.run(run_discussion(topic, speak, **kwargs))
 
 
@@ -346,7 +347,8 @@ def _patch_runners(monkeypatch, answer=faithful_speaker):
 def test_discuss_endpoint_returns_a_cited_transcript(monkeypatch):
     _patch_runners(monkeypatch)
     resp = client.post(
-        "/avai/discuss", json={"topic": TOPIC, "participants": PASSING, "rounds": 2}
+        "/avai/discuss",
+        json={"topic": TOPIC, "participants": PASSING, "rounds": 2, "strict": True},
     )
     assert resp.status_code == 200, resp.text
     body = resp.json()

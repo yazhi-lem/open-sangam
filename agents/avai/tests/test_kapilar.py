@@ -16,6 +16,6 @@ def test_kapilar_agent_instantiation():
     assert "query_knowledge_graph" not in tool_names
 
 def test_kapilar_prompt_sanity():
-    assert "Kurinji" in KAPILAR_INSTRUCTION
-    assert "retrieval" in KAPILAR_INSTRUCTION
-    assert "avvaiyar" not in KAPILAR_INSTRUCTION.lower() or "leave that to avvaiyar" in KAPILAR_INSTRUCTION.lower()
+    assert "குறிஞ்சி" in KAPILAR_INSTRUCTION
+    assert "தேடுதல்" in KAPILAR_INSTRUCTION or "தேடல்" in KAPILAR_INSTRUCTION
+    assert "பேச்சுத் தமிழ்" in KAPILAR_INSTRUCTION

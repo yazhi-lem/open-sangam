@@ -1,28 +1,35 @@
 /**
  * Onboarding — the three-step welcome to the அவை, shown on the first visit
- * and again from "வழிகாட்டியை மீண்டும் காண்". The last step hands the reader
- * one of three ways in, so the guide ends inside the app, not on a blank page.
+ * and again from "வழிகாட்டியை மீண்டும் காண்". The final step ends on a single
+ * carved-granite Avai CTA button that brings the reader straight into the 3D
+ * அவை மண்டபம் (/avai/mandapam).
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { BookMarked, MessageCircle, Users } from 'lucide-react'
+import { ArrowRight, BookMarked, MessageCircle, Users } from 'lucide-react'
 import { COPY, COUNCIL, COUNCIL_IDS } from '../../../data/avaiCouncil'
+import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import { AvaiMark, Emblem } from './parts'
 
 const T = COPY.onboarding
+const AVAI_WORLD_PATH = '/avai/mandapam'
+const AVAI_LOGO_BRONZE = '/brand/avai/avai-mark-bronze.svg'
+
 const PATHS = [
-  { id: 'ask', Icon: MessageCircle, to: '/avai/ask' },
-  { id: 'discuss', Icon: Users, to: '/avai/discuss' },
-  { id: 'records', Icon: BookMarked, to: '/avai/records' },
+  { id: 'ask', Icon: MessageCircle },
+  { id: 'discuss', Icon: Users },
+  { id: 'records', Icon: BookMarked },
 ]
 
 export default function Onboarding({ onDone }) {
+  const { mode } = useAvaiMode()
   const [step, setStep] = useState(0)
   const headingRef = useRef(null)
   const dialogRef = useRef(null)
-  const close = useCallback(() => onDone('/avai'), [onDone])
-  useDialogFocus(dialogRef, close)
+  const enterWorld = useCallback(() => onDone(AVAI_WORLD_PATH), [onDone])
+  useDialogFocus(dialogRef, enterWorld)
   const total = T.steps.length
+  const isLast = step === total - 1
   const current = T.steps[step]
 
   useEffect(() => {
@@ -63,18 +70,39 @@ export default function Onboarding({ onDone }) {
           </ul>
         )}
 
-        {step === 2 &&
-          PATHS.map(({ id, Icon, to }) => (
-            <button key={id} type="button" className="av-choice" onClick={() => onDone(to)}>
-              <span className="av-choice-icon">
-                <Icon size={18} aria-hidden="true" />
+        {step === 2 && (
+          <>
+            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem' }}>
+              {PATHS.map(({ id, Icon }) => (
+                <li key={id} className="av-choice" style={{ cursor: 'default' }}>
+                  <span className="av-choice-icon">
+                    <Icon size={18} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="av-choice-title">{T.paths[id].title}</span>
+                    <span className="av-choice-body">{T.paths[id].body}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <button
+              type="button"
+              className="av-granite-cta"
+              data-mode={mode}
+              onClick={enterWorld}
+            >
+              <span className="av-granite-cta-seal" aria-hidden="true">
+                <img src={AVAI_LOGO_BRONZE} alt="" width="24" height="27" draggable="false" />
               </span>
-              <span>
-                <span className="av-choice-title">{T.paths[id].title}</span>
-                <span className="av-choice-body">{T.paths[id].body}</span>
+              <span className="av-granite-cta-text">
+                <span className="av-granite-cta-title">{COPY.appShort}</span>
+                <span className="av-granite-cta-sub">{COPY.mandapam.enter}</span>
               </span>
+              <ArrowRight size={20} className="av-granite-cta-arrow" aria-hidden="true" />
             </button>
-          ))}
+          </>
+        )}
 
         <div className="av-dots" aria-hidden="true">
           {T.steps.map((s, i) => (
@@ -82,17 +110,17 @@ export default function Onboarding({ onDone }) {
           ))}
         </div>
 
-        <div className="av-row" style={{ justifyContent: 'space-between' }}>
+        <div className="av-row" style={{ justifyContent: isLast ? 'center' : 'space-between' }}>
           {step > 0 ? (
             <button type="button" className="av-btn" data-variant="ghost" onClick={() => setStep(step - 1)}>
               {T.back}
             </button>
           ) : (
-            <button type="button" className="av-btn" data-variant="ghost" onClick={() => onDone('/avai')}>
+            <button type="button" className="av-btn" data-variant="ghost" onClick={enterWorld}>
               {T.skip}
             </button>
           )}
-          {step < total - 1 && (
+          {!isLast && (
             <button type="button" className="av-btn" onClick={() => setStep(step + 1)}>
               {T.next}
             </button>

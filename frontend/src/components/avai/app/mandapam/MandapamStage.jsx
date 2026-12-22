@@ -33,20 +33,49 @@ class SceneBoundary extends Component {
   }
 }
 
-export default function MandapamStage({ mode, framing = 'compact', view = 'mandapam', className = '' }) {
+export default function MandapamStage({
+  mode,
+  framing = 'compact',
+  view = 'mandapam',
+  still = false,
+  decorative = false,
+  autoRotate = true,
+  lampOverride = null,
+  selected = null,
+  focusZone = null,
+  spaceCommand = null,
+  onSelectElement,
+  onToggleLamps,
+  className = '',
+}) {
   const { supportsWebGL, prefersReducedMotion, tier } = useDeviceCapability()
   return (
     <div
       className={`av-scene ${className}`}
       data-mode={mode}
       data-framing={framing}
-      role="img"
-      aria-label={COPY.mandapam.sceneLabel}
+      role={decorative ? undefined : 'img'}
+      aria-hidden={decorative ? 'true' : undefined}
+      aria-label={decorative ? undefined : COPY.mandapam.sceneLabel}
     >
       {supportsWebGL ? (
         <SceneBoundary>
           <Suspense fallback={<Still />}>
-            <MandapamScene mode={mode} tier={tier} reducedMotion={prefersReducedMotion} framing={framing} view={view} />
+            <MandapamScene
+              mode={mode}
+              tier={tier}
+              reducedMotion={prefersReducedMotion}
+              still={still}
+              framing={framing}
+              view={view}
+              autoRotate={autoRotate}
+              lampOverride={lampOverride}
+              selected={selected}
+              focusZone={focusZone}
+              spaceCommand={spaceCommand}
+              onSelectElement={onSelectElement}
+              onToggleLamps={onToggleLamps}
+            />
           </Suspense>
         </SceneBoundary>
       ) : (

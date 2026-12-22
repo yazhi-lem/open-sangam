@@ -7,14 +7,16 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-/**
- * Build-time endpoint settings: a Gradle property or an environment variable. Never a key.
- * Trimmed, and stripped of quotes, backslashes and control characters, so the value cannot
- * break out of the generated Java string literal.
- */
+/** Build-time settings: a Gradle property or an environment variable. Never a key. */
 fun setting(name: String): String =
-    (providers.gradleProperty(name).orNull ?: System.getenv(name) ?: "")
-        .trim().filter { it != '"' && it != '\\' && !it.isISOControl() }
+    (providers.gradleProperty(name).orNull ?: System.getenv(name) ?: "").trim()
+
+/**
+ * A setting as the body of a generated Java string literal: quotes, backslashes and
+ * control characters are dropped, so the value cannot break out of the literal.
+ */
+fun literal(name: String): String =
+    setting(name).filter { it != '"' && it != '\\' && !it.isISOControl() }
 
 android {
     namespace = "dev.yazhi.avai.app"
@@ -33,11 +35,24 @@ android {
         versionCode = (System.getenv("AVAI_VERSION_CODE") ?: "1").toInt()
         versionName = System.getenv("AVAI_VERSION_NAME") ?: "0.1.0"
 
-        buildConfigField("String", "AVAI_MODEL_URL", "\"${setting("AVAI_MODEL_URL")}\"")
-        buildConfigField("String", "AVAI_MODEL_PRIMARY", "\"${setting("AVAI_MODEL_PRIMARY").ifEmpty { "avai" }}\"")
-        buildConfigField("String", "AVAI_MODEL_FALLBACK", "\"${setting("AVAI_MODEL_FALLBACK")}\"")
+        buildConfigField("String", "AVAI_MODEL_URL", "\"${literal("AVAI_MODEL_URL")}\"")
+        buildConfigField("String", "AVAI_MODEL_PRIMARY", "\"${literal("AVAI_MODEL_PRIMARY").ifEmpty { "avai" }}\"")
+        buildConfigField("String", "AVAI_MODEL_FALLBACK", "\"${literal("AVAI_MODEL_FALLBACK")}\"")
         // Where flagged model output is reported (Play AI-Generated Content policy). Empty: reports wait on the phone.
-        buildConfigField("String", "AVAI_REPORT_URL", "\"${setting("AVAI_REPORT_URL")}\"")
+        buildConfigField("String", "AVAI_REPORT_URL", "\"${literal("AVAI_REPORT_URL")}\"")
+
+        // On-device model (llama.cpp). Phones are arm64; x86_64 is for the emulator.
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        externalNativeBuild {
+            cmake {
+                // -PllamaCppDir=/path/to/llama.cpp-1.2.0 builds from a local tree, with no download.
+                setting("llamaCppDir").takeIf { it.isNotBlank() }?.let { arguments += "-DLLAMA_CPP_DIR=$it" }
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake { path = file("src/main/cpp/CMakeLists.txt") }
     }
 
     buildFeatures {

@@ -1,5 +1,6 @@
 package dev.yazhi.avai.app.ui
 
+import dev.yazhi.avai.core.model.LocalReason
 import dev.yazhi.avai.core.model.ModelError
 
 /**
@@ -10,6 +11,7 @@ import dev.yazhi.avai.core.model.ModelError
  */
 object Ta {
     const val APP = "அவை"
+    const val TAB_MANDAPAM = "மண்டபம்"
     const val TAB_COURTYARD = "முற்றம்"
     const val TAB_ROOMS = "அவை அறைகள்"
     const val TAB_STUDIO = "பாடல் புனைவு"
@@ -99,6 +101,37 @@ object Ta {
     const val EMPTY_REFLECTIONS = "சிந்தனைக் குறிப்பு எதுவும் இல்லை. முற்றத்தில் இன்றைய பேழையைப் படித்து உங்கள் எண்ணத்தை எழுதுங்கள்."
     const val EMPTY_DEBATES = "இன்னும் விவாதம் எதுவும் இல்லை. அவை அறைகளில் ஒன்றில் நுழையுங்கள்."
 
+    // மண்டபம்
+    const val MANDAPAM = "அவை மண்டபம்"
+    const val MANDAPAM_HINT = "நடுவில் உள்ள விளக்கைத் தொட்டால் அவை மேடைக்குச் செல்லலாம்; சுற்றியுள்ள திணை நிலங்களைத் தொட்டால் அந்நிலத்தில் பாடல் புனையலாம்."
+    const val PEAK = "அவை மேடை"
+    const val PEAK_HINT = "ஒரு புலவரின் இருக்கையைத் தொட்டு அவருடன் அவையைத் தொடங்குங்கள். நடு விளக்கு இன்றைய பாடலுக்கு அழைத்துச் செல்லும்."
+    const val WHOLE_HALL = "முழு மண்டபம்"
+    const val GROUNDS = "திணை நிலங்கள்"
+    const val SEATS = "புலவர் இருக்கைகள்"
+    const val LAMP = "குத்துவிளக்கு · இன்றைய பாடல்"
+    const val CONVENE = "இவருடன் அவை கூட்டு"
+    const val TOPIC_HINT = "எதைப் பற்றிப் பேசலாம்?"
+    fun pillars(n: Int) = "$n தூண்கள் · மூன்று அடுக்குகள்"
+
+    // சாதன அறிவு (கைப்பேசியிலேயே இயங்கும் மாதிரி)
+    const val MODELS = "சாதன அறிவு"
+    const val MODELS_INTRO = "புலவர்கள் இக்கைப்பேசியிலேயே இயங்கும் மொழி மாதிரி வழியே பேசுகின்றனர். நீங்கள் எழுதுவதும் அவர்கள் உரைப்பதும் கைப்பேசியை விட்டு வெளியேறுவதில்லை; இணைய இணைப்பு தேவையில்லை."
+    const val NO_MODELS = "இன்னும் மாதிரிக் கோப்பு எதுவும் இல்லை. GGUF வடிவக் கோப்பைச் சேமிப்பகத்திலிருந்து சேர்க்கலாம், அல்லது கணினியிலிருந்து கீழ்க்காணும் கோப்புறைக்கு நகலெடுக்கலாம்."
+    const val IMPORT = "மாதிரிக் கோப்பைச் சேர்"
+    const val IMPORTING = "நகலெடுக்கிறது…"
+    const val LOAD = "இயக்கு"
+    const val UNLOAD = "நிறுத்து"
+    const val ACTIVE = "இயங்குகிறது"
+    const val LOADING = "நினைவகத்தில் ஏற்றுகிறது…"
+    const val OFF = "மாதிரி இயங்கவில்லை"
+    const val TOO_BIG = "இக்கைப்பேசியின் நினைவகத்துக்கு இம்மாதிரி பெரிது; இயக்கினால் செயலி நின்றுபோகலாம்."
+    const val FOLDER = "கோப்புறை"
+    const val NOT_GGUF = "இது GGUF மாதிரிக் கோப்பு அன்று."
+    fun ram(gb: String) = "கைப்பேசி நினைவகம்: $gb GB"
+    fun size(gb: String) = "$gb GB"
+    fun onDevice(name: String) = "சாதனத்தில்: $name"
+
     // புகார் (Play AI-Generated Content policy)
     const val REPORT = "புகாரளி"
     const val REPORTING = "அனுப்புகிறது…"
@@ -119,7 +152,12 @@ object Ta {
     // பிழை
     const val RETRY = "மீண்டும் முயற்சி"
     fun error(e: Throwable): String = when (e) {
-        is ModelError.NotConfigured -> "இப்பதிப்பில் புலவர் மாதிரிக்கான இணைப்பு அமைக்கப்படவில்லை. பாடல்களைப் படிக்கலாம், யாப்பை அளவிடலாம்; புலவர் உரையாடலுக்கு இணைப்பு தேவை."
+        is ModelError.NotConfigured -> "புலவர் மாதிரி இன்னும் இயங்கவில்லை. மண்டபத்தின் «சாதன அறிவு» பகுதியில் ஒரு மாதிரியை இயக்குங்கள். அதுவரை பாடல்களைப் படிக்கலாம், யாப்பை அளவிடலாம்."
+        is ModelError.LocalFailed -> when (e.reason) {
+            LocalReason.LOAD_FAILED -> "மாதிரியை நினைவகத்தில் ஏற்ற முடியவில்லை. கோப்பு சிதைந்திருக்கலாம், அல்லது நினைவகம் போதாமல் இருக்கலாம்."
+            LocalReason.PROMPT_TOO_LONG -> "இவ்வவையின் உரையாடல் மாதிரியின் நினைவு எல்லையைத் தாண்டிவிட்டது. புதிய அரங்கைத் தொடங்குங்கள்."
+            LocalReason.DECODE_FAILED -> "மாதிரி இடையில் நின்றுவிட்டது. மீண்டும் முயலுங்கள்."
+        }
         is ModelError.Network -> "இணையத் தொடர்பு கிடைக்கவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்."
         is ModelError.Timeout -> "புலவர் மாதிரி விடையளிக்கத் தாமதமாகிறது. சற்றுக் கழித்து மீண்டும் முயலுங்கள்."
         is ModelError.Http -> "சேவையகம் பிழை தந்தது (நிலைக் குறி ${e.status})."

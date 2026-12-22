@@ -18,7 +18,7 @@ from google.adk.runners import Runner
 from google.genai import types
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from .. import auth, health, persistence, rate_limit, safety, scope, telemetry
+from .. import auth, config, health, persistence, rate_limit, safety, scope, telemetry
 from ..citation_validator import PulavarCitationValidator
 from ..discussion import DiscussionError, run_discussion
 from ..output_contract import finalize_text
@@ -37,24 +37,56 @@ from ..swarm import root_agent
 from ..tools.corpus import get_verse
 from ..utils.context import augment_with_context
 from ..utils.http import allowed_origins
+from . import openapi as openapi_docs
 from . import sessions
 from .schemas import (
     AnnotationRequest,
+    AnnotationResponse,
     AskMetadata,
     AskRequest,
     AskResponse,
     Citation,
+    DatasetStatsResponse,
     DiscussMetadata,
     DiscussRequest,
     DiscussResponse,
+    ErrorResponse,
+    HealthLiveResponse,
+    HealthReadyResponse,
+    HealthStatusResponse,
     PulavarAnswer,
     PulavarClaim,
+    RecordListResponse,
+    RecordSummaryResponse,
 )
 
 logger = logging.getLogger(__name__)
 
 telemetry.configure_logging()
-app = FastAPI(title="Avai Ask API", version="0.1.0")
+app = FastAPI(
+    title="Avai Wellness & Sangam Discussion API",
+    version="0.2.0",
+    description=(
+        "Personal **Agam** (inner life, feelings, wellness) and **Puram** (work, goals, "
+        "society, daily decisions) discussion API in warm **colloquial pure Tamil "
+        "(பேச்சுத் தனித்தமிழ்)**.\n\n"
+        "- **Default entry:** Nakkirar receives every message on `POST /avai/ask` and "
+        "decides whether to reply directly or invite Avvaiyar, Kapilar, Tholkappiyar, "
+        "or Paranar.\n"
+        "- **Lenient references:** Citations are optional helpful quotes/references; "
+        "real verse IDs are verified and attached, fake IDs are dropped without blocking "
+        "the conversation.\n"
+        "- **Strict scholarly mode:** Pass `\"strict\": true` per request or set "
+        "`AVAI_STRICT_MODE=1` to enforce full citation, scope, mupporul, and purity gates.\n"
+        "- **Postman / Bruno / Insomnia:** Import `/openapi.json`, `/avai/openapi.json`, "
+        "or `/avai/postman-collection.json` directly."
+    ),
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
+    openapi_tags=openapi_docs.OPENAPI_TAGS,
+)
+openapi_docs.configure_openapi(app)
 app.add_middleware(telemetry.TelemetryMiddleware)
 _citation_validator = PulavarCitationValidator()
 
@@ -171,19 +203,57 @@ def _extract_citations(text: str) -> list[Citation]:
     return citations
 
 
-@app.get("/avai/health")
+_SESSION_FOCUS_HINTS = {
+    "agam": (
+        "[உரையாடல் வெளி: அகம் — பயனரின் உள்ளம், உணர்வுகள், மன அமைதி, அன்பு, குடும்பம், "
+        "நட்பு, தனிமை அல்லது மன அழுத்தம் குறித்து இதமான தூய பேச்சுத் தமிழில் பேசுங்க.]\n"
+    ),
+    "puram": (
+        "[உரையாடல் வெளி: புறம் — பயனரின் வேலை, படிப்பு, வாழ்க்கை முடிவுகள், சமூகம், அறம் "
+        "அல்லது அன்றாடச் சவால்கள் குறித்துத் தெளிவான, நடைமுறை தூய பேச்சுத் தமிழில் பேசுங்க.]\n"
+    ),
+}
+
+_ERROR_RESPONSES = {
+    400: {"model": ErrorResponse, "description": "Invalid request payload or blocked unsafe input"},
+    401: {"model": ErrorResponse, "description": "Missing or invalid Bearer API token"},
+    429: {"model": ErrorResponse, "description": "Rate limit exceeded (includes Retry-After header)"},
+    502: {"model": ErrorResponse, "description": "Upstream model execution failed"},
+}
+
+
+@app.get(
+    "/avai/health",
+    response_model=HealthStatusResponse,
+    tags=["Health & Discovery"],
+    summary="Legacy liveness check",
+    description="Returns `{\"status\": \"ok\"}` when the process is alive.",
+)
 async def health_check() -> dict:
     # Kept byte-for-byte compatible with the original contract; richer probes
     # live at the explicit /live, /ready, and /capabilities routes below.
     return {"status": "ok"}
 
 
-@app.get("/avai/health/live")
+@app.get(
+    "/avai/health/live",
+    response_model=HealthLiveResponse,
+    tags=["Health & Discovery"],
+    summary="Process liveness probe",
+    description="Cheap process-level probe (service name, version, uptime). No dependency I/O.",
+)
 async def health_live() -> dict:
     return health.liveness()
 
 
-@app.get("/avai/health/ready")
+@app.get(
+    "/avai/health/ready",
+    response_model=HealthReadyResponse,
+    responses={503: {"model": HealthReadyResponse, "description": "Critical dependency not ready"}},
+    tags=["Health & Discovery"],
+    summary="Readiness probe",
+    description="Checks corpus, knowledge graph, tiṇai context, and model configuration.",
+)
 async def health_ready() -> JSONResponse:
     payload, status_code = health.readiness()
     return JSONResponse(
@@ -193,7 +263,12 @@ async def health_ready() -> JSONResponse:
     )
 
 
-@app.get("/avai/capabilities")
+@app.get(
+    "/avai/capabilities",
+    tags=["Health & Discovery"],
+    summary="Discover poets, mode, tools, corpus, and docs links",
+    description="Returns live capability metadata including active mode (`personal` vs `scholar`), pulavars, handoffs, corpus counts, and OpenAPI/Postman URLs. Never exposes secrets.",
+)
 async def avai_capabilities() -> JSONResponse:
     return JSONResponse(
         content=health.capabilities(limiter=_rate_limiter),
@@ -201,7 +276,39 @@ async def avai_capabilities() -> JSONResponse:
     )
 
 
-@app.get("/avai/metrics")
+@app.get(
+    "/avai/openapi.json",
+    tags=["Health & Discovery"],
+    summary="OpenAPI 3.1 schema (JSON)",
+    description="Same schema as `/openapi.json`, exposed under `/avai/` for reverse proxies and direct import into Postman, Bruno, Hoppscotch, or Insomnia.",
+)
+async def avai_openapi_schema() -> JSONResponse:
+    return JSONResponse(content=app.openapi())
+
+
+@app.get(
+    "/avai/postman-collection.json",
+    tags=["Health & Discovery"],
+    summary="Download Postman Collection v2.1",
+    description="Auto-generated Postman Collection v2.1 covering every Avai endpoint with `{{base_url}}`, `{{api_token}}`, `{{admin_token}}`, and `{{session_id}}` variables.",
+)
+async def avai_postman_collection() -> JSONResponse:
+    collection = openapi_docs.build_postman_collection(app.openapi())
+    return JSONResponse(
+        content=collection,
+        headers={
+            "Content-Disposition": 'attachment; filename="avai-api.postman_collection.json"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@app.get(
+    "/avai/metrics",
+    tags=["Observability"],
+    summary="In-process telemetry snapshot",
+    description="Counters and histograms only — no prompts, responses, or secrets.",
+)
 async def avai_metrics() -> JSONResponse:
     """Aggregate in-process telemetry for dashboards and smoke checks.
 
@@ -213,7 +320,13 @@ async def avai_metrics() -> JSONResponse:
     )
 
 
-@app.get("/avai/dataset/stats")
+@app.get(
+    "/avai/dataset/stats",
+    response_model=DatasetStatsResponse,
+    tags=["Observability"],
+    summary="Artifact dataset & interaction graph stats",
+    description="Observability for the continuous enrichment loop (`store/artifacts.py`, `store/interaction_graph.py`).",
+)
 async def dataset_stats() -> dict:
     """Observability for the continuous enrichment loop: how big the agent
     artifact dataset has grown, and how big the usage-driven interaction
@@ -273,7 +386,23 @@ def _capture_artifact(
         )
 
 
-@app.post("/avai/ask", response_model=AskResponse)
+@app.post(
+    "/avai/ask",
+    response_model=AskResponse,
+    responses=_ERROR_RESPONSES,
+    tags=["Conversation (Ask)"],
+    summary="Talk with Avai (Nakkirar entry by default)",
+    description=(
+        "Starts or continues a personal **Agam** / **Puram** wellness or Sangam discussion session "
+        "in warm colloquial pure Tamil.\n\n"
+        "- Omit `pulavar` and `workflow` so **Nakkirar** receives the message first and decides "
+        "whether to answer himself or call `avvaiyar`, `kapilar`, `tholkappiyar`, or `paranar`.\n"
+        "- Citations are optional references in default personal mode (`strict: false`). Real verse "
+        "IDs are verified and returned in `citations`; fake IDs are dropped without blocking the reply.\n"
+        "- Set `strict: true` (or `AVAI_STRICT_MODE=1`) for strict scholarly routing and blocking "
+        "citation/scope/mupporul/purity enforcement."
+    ),
+)
 async def ask(
     request: AskRequest, background_tasks: BackgroundTasks, http_request: Request
 ) -> AskResponse:
@@ -289,6 +418,10 @@ async def ask(
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
 
+    effective_strict = config.is_strict_mode() if request.strict is None else request.strict
+    effective_mode = "scholar" if effective_strict else "personal"
+    session_focus = request.session_focus or "auto"
+
     target_pulavar = request.pulavar or request.poet
     if target_pulavar:
         effective_workflow = request.workflow or _PULAVAR_TO_DEFAULT_WORKFLOW.get(
@@ -299,9 +432,15 @@ async def ask(
         effective_workflow = request.workflow
         target_pulavar = _WORKFLOW_TO_PULAVAR.get(request.workflow, "nakkirar")
         routing_reason = "explicit_workflow_selected"
-    else:
+    elif effective_strict:
         effective_workflow, routing_reason = classify_message(request.message)
         target_pulavar = _WORKFLOW_TO_PULAVAR.get(effective_workflow, "nakkirar")
+    else:
+        # Personal Agam/Puram mode: Nakkirar is the single entry point and
+        # decides whether to reply directly or invite specialist pulavars.
+        effective_workflow = "general"
+        target_pulavar = "nakkirar"
+        routing_reason = "nakkirar_entry_default"
 
     runner = _RUNNERS.get(target_pulavar, _RUNNERS["nakkirar"])
     telemetry.set_request_identity(
@@ -314,13 +453,21 @@ async def ask(
         reason=routing_reason,
     )
 
-    sessions.prune_expired()
+    for expired_user_id, expired_session_id in sessions.pop_expired():
+        try:
+            await _session_service.delete_session(
+                app_name=sessions.APP_NAME,
+                user_id=expired_user_id,
+                session_id=expired_session_id,
+            )
+        except Exception:
+            logger.debug("expired session eviction failed", exc_info=True)
 
     session_id = request.session_id or str(uuid.uuid4())
     user_id = request.user_id or "anonymous"
     telemetry.set_request_identity(session_id=session_id, user_id=user_id)
 
-    if not sessions.exists(session_id):
+    if not sessions.exists(session_id, user_id):
         # The in-process registry resets on deploy, but a SQL-backed ADK
         # session service may still hold the conversation. Check there before
         # creating, otherwise a restart would try to insert a duplicate id.
@@ -342,12 +489,15 @@ async def ask(
     # explicit corpus hint, or a turn earlier in this session that asked about
     # the corpus. Without it a continuation was refused as out of scope (#250).
     conversation_in_scope = bool(request.context.poem or request.context.tinai) or (
-        sessions.conversation_in_scope(session_id)
+        sessions.conversation_in_scope(session_id, user_id)
     )
     if not scope.question_is_outside(request.message):
-        sessions.mark_in_scope(session_id)
+        sessions.mark_in_scope(session_id, user_id)
 
     outgoing_message = augment_with_context(request.message, request.context)
+    focus_hint = _SESSION_FOCUS_HINTS.get(session_focus)
+    if focus_hint:
+        outgoing_message = f"{focus_hint}{outgoing_message}"
     content = types.Content(role="user", parts=[types.Part(text=outgoing_message)])
 
     provider, model_name = _MODEL_LABEL.split(":", 1)
@@ -402,6 +552,7 @@ async def ask(
         user_query=request.message,
         validator=_citation_validator,
         conversation_in_scope=conversation_in_scope,
+        strict=effective_strict,
     )
     if not final.output_safety.allowed:
         telemetry.inc(
@@ -501,6 +652,8 @@ async def ask(
             workflow=effective_workflow,
             routed_pulavar=target_pulavar,
             routing_reason=routing_reason,
+            mode=effective_mode,
+            session_focus=session_focus,
             token_in=token_in_total,
             token_out=token_out_total,
             cost_usd=cost_usd,
@@ -512,14 +665,23 @@ async def ask(
 _DISCUSSION_USER_ID = "avai-discussion"
 
 
-@app.post("/avai/discuss", response_model=DiscussResponse)
+@app.post(
+    "/avai/discuss",
+    response_model=DiscussResponse,
+    responses=_ERROR_RESPONSES,
+    tags=["Council Discussion"],
+    summary="Convene a multi-pulavar discussion",
+    description=(
+        "Nakkirar convenes the council (`avvaiyar`, `kapilar`, `paranar`, `tholkappiyar` by default) "
+        "to discuss any Agam, Puram, wellness, life, or Sangam literature topic in warm colloquial "
+        "pure Tamil.\n\n"
+        "- In default personal mode (`strict: false`), pulavars participate even when retrieval finds "
+        "no matching corpus lines, and citations are optional helpful references.\n"
+        "- Set `strict: true` (or `AVAI_STRICT_MODE=1`) for strict scholarly own-poem citation rules."
+    ),
+)
 async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResponse:
-    """அவை discussion mode: several pulavars argue a topic from their own poems.
-
-    The orchestration lives in ``avai.discussion``; this route only checks the
-    caller, supplies the ADK runners as the speaker, and records telemetry. Every
-    turn passes the same validator and முப்பால் harness as ``/avai/ask``.
-    """
+    """அவை discussion mode: several pulavars discuss a topic together."""
     auth.require_api_token(http_request)
     await _check_rate_limit(http_request)
 
@@ -529,6 +691,9 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
             "avai_safety_blocks_total", stage="input", category=input_safety.category
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
+
+    effective_strict = config.is_strict_mode() if request.strict is None else request.strict
+    effective_mode = "scholar" if effective_strict else "personal"
 
     provider, model_name = _MODEL_LABEL.split(":", 1)
     usage = {"calls": 0, "token_in": 0, "token_out": 0, "cost_usd": 0.0}
@@ -593,6 +758,7 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
             participants=request.participants,
             rounds=request.rounds,
             validator=_citation_validator,
+            strict=effective_strict,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -617,6 +783,7 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
             model=_MODEL_LABEL,
             elapsed_ms=int((time.monotonic() - start) * 1000),
             timestamp=datetime.now(timezone.utc).isoformat(),
+            mode=effective_mode,
             model_calls=usage["calls"],
             token_in=usage["token_in"],
             token_out=usage["token_out"],
@@ -669,7 +836,19 @@ def _load_record(session_id: str) -> dict:
         raise HTTPException(status_code=404, detail="No research record for this session.") from exc
 
 
-@app.get("/avai/records")
+@app.get(
+    "/avai/records",
+    response_model=RecordListResponse,
+    responses={
+        400: {"model": ErrorResponse, "description": "Missing user_id or user_id=anonymous"},
+        401: {"model": ErrorResponse, "description": "Missing or invalid Bearer API token"},
+        403: {"model": ErrorResponse, "description": "Missing or invalid X-Avai-Admin-Token"},
+        404: {"model": ErrorResponse, "description": "Records disabled or admin token unconfigured"},
+    },
+    tags=["Research Records"],
+    summary="List session records for a user (operator only)",
+    description="Requires `AVAI_RECORDS_ADMIN_TOKEN` in the `X-Avai-Admin-Token` header. Returns 404 when unconfigured.",
+)
 async def list_research_records(
     http_request: Request, user_id: str, limit: int = 50
 ) -> dict:
@@ -684,13 +863,33 @@ async def list_research_records(
     return {"records": records.list_records(user_id, limit=limit)}
 
 
-@app.get("/avai/records/{session_id}")
+@app.get(
+    "/avai/records/{session_id}",
+    response_model=RecordSummaryResponse,
+    responses={
+        401: {"model": ErrorResponse, "description": "Missing or invalid Bearer API token"},
+        404: {"model": ErrorResponse, "description": "No record for this session_id or records disabled"},
+    },
+    tags=["Research Records"],
+    summary="Get a session record",
+    description="Returns the full conversation record, verified citations, and notes for a `session_id`.",
+)
 async def get_research_record(session_id: str, http_request: Request) -> JSONResponse:
     _require_records(http_request)
     return JSONResponse(content=_load_record(session_id), headers={"Cache-Control": "no-store"})
 
 
-@app.get("/avai/records/{session_id}/export")
+@app.get(
+    "/avai/records/{session_id}/export",
+    responses={
+        400: {"model": ErrorResponse, "description": "Invalid export format (use json, markdown, or bibtex)"},
+        401: {"model": ErrorResponse, "description": "Missing or invalid Bearer API token"},
+        404: {"model": ErrorResponse, "description": "No record for this session_id or records disabled"},
+    },
+    tags=["Research Records"],
+    summary="Export a session record (JSON, Markdown, or BibTeX)",
+    description="Downloads the session record as JSON, Obsidian-ready Markdown, or BibTeX.",
+)
 async def export_research_record(
     session_id: str, http_request: Request, format: str = "markdown"
 ):
@@ -711,7 +910,19 @@ async def export_research_record(
     return PlainTextResponse(content=body, media_type=_EXPORT_MEDIA[format], headers=headers)
 
 
-@app.post("/avai/records/{session_id}/annotations", status_code=201)
+@app.post(
+    "/avai/records/{session_id}/annotations",
+    response_model=AnnotationResponse,
+    status_code=201,
+    responses={
+        400: {"model": ErrorResponse, "description": "Invalid annotation (turn or verse_id not in record)"},
+        401: {"model": ErrorResponse, "description": "Missing or invalid Bearer API token"},
+        404: {"model": ErrorResponse, "description": "No record for this session_id or records disabled"},
+    },
+    tags=["Research Records"],
+    summary="Add a note to a session record",
+    description="Attaches a personal reflection or researcher annotation to a session, turn, or cited verse.",
+)
 async def annotate_research_record(
     session_id: str, request: AnnotationRequest, http_request: Request
 ) -> dict:

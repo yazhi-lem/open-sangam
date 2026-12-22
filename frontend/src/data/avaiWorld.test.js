@@ -1,6 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { WORLD_HECTARES, WORLD_ZONES, scatterInSector, sectorArea, seeded, worldLayout, zoneHectares } from './avaiWorld.js'
+import {
+  WORLD_HECTARES,
+  WORLD_ZONES,
+  biomeWeights,
+  islandCoastRadius,
+  islandElevation,
+  scatterInSector,
+  sectorArea,
+  seeded,
+  worldLayout,
+  zoneHectares,
+} from './avaiWorld.js'
 import { COPY } from './avaiCouncil.js'
 
 test('the brief’s shares fill exactly thirty hectares', () => {
@@ -41,4 +52,16 @@ test('every zone has a Tamil name and theme', () => {
     assert.ok(COPY.world.zones[z.id]?.name, z.id)
     assert.ok(COPY.world.zones[z.id]?.theme, z.id)
   }
+})
+
+test('island terrain stays level at the central Mandapam, smudges biome weights, and slopes into the sea', () => {
+  const layout = worldLayout()
+  assert.ok(Math.abs(islandElevation(0, 0, layout)) < 0.2, 'central hub stays level')
+  assert.ok(Math.abs(islandElevation(60, 0, layout)) < 0.2, 'podium footprint stays level')
+  const coast = islandCoastRadius(0, layout)
+  assert.ok(coast > layout.hub.radius + 100)
+  assert.ok(islandElevation(coast + 50, 0, layout) < -3, 'slopes below sea level outside coast')
+  const w = biomeWeights(180, 40, layout)
+  const sum = Object.values(w).reduce((a, b) => a + b, 0)
+  assert.ok(Math.abs(sum - 1) < 1e-6, 'smudged biome weights normalize to 1')
 })

@@ -104,3 +104,25 @@ def test_query_knowledge_graph_sees_interaction_growth():
     result = graph_tool.query_knowledge_graph(node_id="agent:paranar")
     assert result["node"]["id"] == "agent:paranar"
     assert any(e["target"] == "poem:purananooru" for e in result["edges"])
+
+
+def test_record_artifact_trims_oldest_lines_when_cap_exceeded(monkeypatch):
+    monkeypatch.setenv("AVAI_ARTIFACTS_MAX_BYTES", "1200")
+    for idx in range(6):
+        artifacts.record_artifact(
+            session_id=f"s{idx}",
+            user_id="u1",
+            workflow="qa",
+            pulavar="avvaiyar",
+            message=f"question-{idx}",
+            response_text=f"answer-{idx}-" + ("த" * 40),
+            citations=[],
+            model="test:model",
+            elapsed_ms=5,
+        )
+
+    assert artifacts.DATASET_FILE.stat().st_size <= 1200
+    remaining = list(artifacts.iter_artifacts())
+    assert len(remaining) >= 1
+    assert remaining[-1]["session_id"] == "s5"
+    assert artifacts.count_artifacts() == len(remaining)

@@ -37,6 +37,7 @@ import re
 from dataclasses import dataclass
 from typing import Awaitable, Callable, Iterable, Optional, Sequence
 
+from . import config
 from .citation_validator import ABSTENTION_MESSAGES_TA, PulavarCitationValidator
 from .output_contract import HARNESS_REJECTION_TEXT, finalize_text
 from .schemas import (
@@ -173,8 +174,33 @@ def _cite_rule(pulavar: str, allowed_extra: Iterable[str]) -> str:
     return rule
 
 
-def opening_prompt(topic: str, pulavar: str, evidence: Sequence[DiscussionEvidence]) -> str:
+def _casual_evidence_block(evidence: Sequence[DiscussionEvidence]) -> str:
+    if not evidence:
+        return ""
+    return (
+        "\n\nவேண்டுமானால் துணையாகச் சுட்டக்கூடிய சில சங்க வரிகள் (கட்டாயம் இல்லை):\n"
+        + _evidence_block(evidence)
+    )
+
+
+def opening_prompt(
+    topic: str,
+    pulavar: str,
+    evidence: Sequence[DiscussionEvidence],
+    *,
+    strict: bool = True,
+) -> str:
     name = PULAVAR_NAMES_TA[pulavar]
+    if not strict:
+        return (
+            f"நக்கீரர் ஒரு நட்பான அவை உரையாடலைத் தொடங்கியிருக்கார். தலைப்பு: «{topic}»\n\n"
+            f"{name} அவர்களே, உங்கள் தனித்துவமான பார்வையில் பயனரோடு இதமாப் பேசுங்க. "
+            "தூய பேச்சுத் தமிழில் (இயல்பான அன்றாடத் தமிழ், வடசொற்கள் மற்றும் ஆங்கிலம் தவிர்த்து) "
+            "2 முதல் 4 சுருக்கமான, அன்பான வாக்கியங்களில் உங்க கருத்தைச் சொல்லுங்க. "
+            "பொருத்தமா இருந்தா மட்டும் சங்கப் பாடலையோ வரியையோ மேற்கோள் காட்டுங்க; "
+            "எல்லா வாக்கியத்துக்கும் மேற்கோள் கட்டாயம் இல்லை."
+            f"{_casual_evidence_block(evidence)}"
+        )
     source = (
         "இலக்கண நோக்கில், அவைக்குக் கிடைத்த இச்சங்கப் பாடல் வரிகளைக் கொண்டு"
         if own_verse_ids(pulavar) is None
@@ -195,9 +221,22 @@ def challenge_prompt(
     evidence: Sequence[DiscussionEvidence],
     target: DiscussionTurn,
     discussion_citations: Iterable[str],
+    *,
+    strict: bool = True,
 ) -> str:
     name = PULAVAR_NAMES_TA[pulavar]
     target_name = PULAVAR_NAMES_TA[target.pulavar]
+    if not strict:
+        return (
+            f"தலைப்பு: «{topic}»\n\n"
+            f"{target_name} இப்போ இப்படிச் சொன்னார்:\n«{target.answer.answer_text}»\n\n"
+            f"{name} அவர்களே, {target_name} கருத்தோட உடன்படும் இடத்தையும், "
+            "உங்களோட மாறுபட்ட அல்லது மேலதிகப் பார்வையையும் நட்பான தூய பேச்சுத் தமிழில் "
+            "2 முதல் 4 வாக்கியங்களில் பகிர்ந்துக்கோங்க. "
+            "பொருத்தமா இருந்தா மட்டும் சங்கப் பாடல் அடையாளத்தைச் சுட்டுங்க; "
+            "கட்டாயம் இல்லை."
+            f"{_casual_evidence_block(evidence)}"
+        )
     return (
         f"அவையின் பொருள்: «{topic}»\n\n"
         f"{target_name} இவ்வாறு கூறினார்:\n«{target.answer.answer_text}»\n\n"
@@ -209,7 +248,12 @@ def challenge_prompt(
     )
 
 
-def summary_prompt(topic: str, accepted: Sequence[DiscussionTurn]) -> str:
+def summary_prompt(
+    topic: str,
+    accepted: Sequence[DiscussionTurn],
+    *,
+    strict: bool = True,
+) -> str:
     lines = []
     for turn in accepted:
         who = PULAVAR_NAMES_TA[turn.pulavar]
@@ -217,6 +261,22 @@ def summary_prompt(topic: str, accepted: Sequence[DiscussionTurn]) -> str:
             who += f" ({PULAVAR_NAMES_TA[turn.responds_to]} அவர்களுக்கு மறுமொழி)"
         lines.append(f"- {who}: {turn.answer.answer_text}")
     cited = sorted({verse_id for turn in accepted for verse_id in turn.cited_verse_ids})
+    if not strict:
+        cite_hint = (
+            "\n\nவேண்டுமானால் அவையில் வந்த இந்தப் பாடல்களையும் சுட்டலாம்: "
+            + ", ".join(cited) + "."
+            if cited
+            else ""
+        )
+        return (
+            f"நக்கீரர் அவர்களே, பயனரோட அவை உரையாடலின் தலைப்பு: «{topic}»\n\n"
+            "அவையில் புலவர்கள் பகிர்ந்த கருத்துகள்:\n" + "\n".join(lines) + "\n\n"
+            "இவற்றையெல்லாம் இதமாகத் தொகுத்துப் பயனருக்கு உதவும் சுருக்கமான முடிவைத் "
+            "தூய பேச்சுத் தமிழில் சொல்லுங்க: ஒத்த கருத்துகள், மாற்றுப் பார்வைகள், "
+            "பயனர் அன்றாட வாழ்க்கையில் எடுத்துக்கக் கூடிய ஒரு சின்ன சிந்தனை அல்லது கேள்வி. "
+            "பிற புலவர்களை மீண்டும் அழைக்க வேண்டாம்."
+            f"{cite_hint}"
+        )
     return (
         f"நக்கீரர் அவர்களே, அவையின் பொருள்: «{topic}»\n\n"
         "அவையில் ஏற்கப்பட்ட கருத்துகள்:\n" + "\n".join(lines) + "\n\n"
@@ -305,6 +365,7 @@ async def _run_turn(
     topic: str,
     speak: Speaker,
     validator: Optional[PulavarCitationValidator],
+    strict: bool = True,
 ) -> tuple[DiscussionTurn, bool]:
     """Run one turn. Returns the turn and whether the model call itself failed."""
     try:
@@ -313,20 +374,21 @@ async def _run_turn(
         logger.exception("avai discussion: speaker failed for pulavar=%s", spec.pulavar)
         return _rejected(spec, "speaker_error"), True
 
-    final = finalize_text(raw, user_query=topic, validator=validator)
+    final = finalize_text(raw, user_query=topic, validator=validator, strict=strict)
     muppal = final.harness.to_dict()
-    if final.blocked:
+    if strict and final.blocked:
         return _rejected(spec, "harness_rejected", muppal), False
     if final.answer.is_abstained:
         return _rejected(spec, "abstained", muppal), False
 
     cited = _valid_verse_ids(final.answer)
-    own_cited = [verse_id for verse_id in cited if verse_id in spec.own]
-    outside = [
-        verse_id for verse_id in cited if verse_id not in spec.own and verse_id not in spec.may_also_cite
-    ]
-    if not own_cited or outside:
-        return _rejected(spec, "not_own_poems", muppal), False
+    if strict:
+        own_cited = [verse_id for verse_id in cited if verse_id in spec.own]
+        outside = [
+            verse_id for verse_id in cited if verse_id not in spec.own and verse_id not in spec.may_also_cite
+        ]
+        if not own_cited or outside:
+            return _rejected(spec, "not_own_poems", muppal), False
 
     return (
         DiscussionTurn(
@@ -393,15 +455,19 @@ async def run_discussion(
     participants: Optional[Sequence[str]] = None,
     rounds: int = DEFAULT_ROUNDS,
     validator: Optional[PulavarCitationValidator] = None,
+    strict: Optional[bool] = None,
 ) -> AvaiDiscussion:
-    """Run an அவை discussion on ``topic`` and return the full cited transcript.
+    """Run an அவை discussion on ``topic`` and return the full transcript.
 
-    Turns within a round are independent and run concurrently. Raises
-    :class:`DiscussionError` only when every model call failed — a discussion
-    whose turns were all rejected by the harness is a valid (abstained) result,
-    but one where no model ever answered is a backend failure the caller must
-    surface, not hide.
+    When ``strict`` is omitted it follows :func:`avai.config.is_strict_mode`
+    (default ``False`` — lenient personal Agam/Puram wellness discussions where
+    pulavars can speak freely even without matching corpus hits, and any real
+    verse IDs they cite are verified as helpful references).
+
+    When ``strict=True``, enforces own-poem retrieval, mandatory citations, and
+    blocking முப்பால் gates on every turn.
     """
+    effective_strict = config.is_strict_mode() if strict is None else strict
     topic = topic.strip()
     if not topic:
         raise ValueError("topic is required")
@@ -417,7 +483,16 @@ async def run_discussion(
     async def run_round(specs: list[_TurnSpec]) -> list[DiscussionTurn]:
         nonlocal calls, failures
         results = await asyncio.gather(
-            *(_run_turn(spec, topic=topic, speak=speak, validator=validator) for spec in specs)
+            *(
+                _run_turn(
+                    spec,
+                    topic=topic,
+                    speak=speak,
+                    validator=validator,
+                    strict=effective_strict,
+                )
+                for spec in specs
+            )
         )
         calls += len(results)
         failures += sum(1 for _, failed in results if failed)
@@ -433,12 +508,12 @@ async def run_discussion(
             round=1,
             stage="opening",
             pulavar=pulavar,
-            prompt=opening_prompt(topic, pulavar, evidence[pulavar]),
+            prompt=opening_prompt(topic, pulavar, evidence[pulavar], strict=effective_strict),
             evidence=evidence[pulavar],
             own=_own_for(pulavar, evidence[pulavar]),
             may_also_cite=frozenset(),
         )
-        if not evidence[pulavar]:
+        if effective_strict and not evidence[pulavar]:
             turns.append(_rejected(spec, "no_own_evidence"))
         else:
             opening.append(spec)
@@ -451,7 +526,7 @@ async def run_discussion(
         cited_so_far = discussion_citations()
         specs: list[_TurnSpec] = []
         for pulavar in order:
-            if not evidence[pulavar]:
+            if effective_strict and not evidence[pulavar]:
                 continue
             target = _challenge_target(pulavar, order, round_number, previous)
             if target is None:
@@ -461,7 +536,14 @@ async def run_discussion(
                     round=round_number,
                     stage="challenge",
                     pulavar=pulavar,
-                    prompt=challenge_prompt(topic, pulavar, evidence[pulavar], target, cited_so_far),
+                    prompt=challenge_prompt(
+                        topic,
+                        pulavar,
+                        evidence[pulavar],
+                        target,
+                        cited_so_far,
+                        strict=effective_strict,
+                    ),
                     evidence=evidence[pulavar],
                     own=_own_for(pulavar, evidence[pulavar]),
                     may_also_cite=cited_so_far,
@@ -482,13 +564,19 @@ async def run_discussion(
         round=summary_round,
         stage="summary",
         pulavar=CONVENER,
-        prompt=summary_prompt(topic, accepted) if accepted else "",
+        prompt=summary_prompt(topic, accepted, strict=effective_strict) if accepted else "",
         evidence=[],
         own=cited,  # the convener's "own" evidence is what the avai cited
         may_also_cite=cited,
     )
     if accepted:
-        summary, failed = await _run_turn(summary_spec, topic=topic, speak=speak, validator=validator)
+        summary, failed = await _run_turn(
+            summary_spec,
+            topic=topic,
+            speak=speak,
+            validator=validator,
+            strict=effective_strict,
+        )
         calls += 1
         failures += int(failed)
     else:

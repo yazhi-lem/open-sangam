@@ -2,14 +2,16 @@ name: Android native app (Avai)
 
 # Builds the native Jetpack Compose அவை app in avai-android/ — separate from
 # the Capacitor shell in mobile/ (android-apk.yml), which wraps the web app.
-# Runs the :core unit tests, then a debug APK as a run artifact. No release
+# Runs the :core unit tests, then a debug APK as a run artifact. The APK
+# carries llama.cpp (pinned v1.2.0, fetched by CMake and checked by SHA-256)
+# for the on-device model; no model file is bundled. No release
 # signing here: the native copy is unsigned (docs/avai/native-review.md), so
 # only review builds are produced.
 #
 # Optional repository variables (Settings → Secrets and variables → Actions → Variables):
-#   AVAI_MODEL_URL       an OpenAI-compatible endpoint the pulavars talk to;
-#                        without it the APK reads, measures and saves, and says
-#                        plainly that pulavar conversation is not connected.
+#   AVAI_MODEL_URL       optional OpenAI-compatible endpoint, used only while no
+#                        on-device model is loaded. Leave unset for the fully
+#                        on-device build (the default).
 #   AVAI_MODEL_PRIMARY   model name on that endpoint (default "avai")
 #   AVAI_MODEL_FALLBACK  optional second model used when the first fails or is slow
 #   AVAI_REPORT_URL      where readers' reports of model output are POSTed (Play AI-Generated
@@ -39,7 +41,7 @@ concurrency:
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: avai-android
@@ -67,7 +69,7 @@ jobs:
       - name: Build debug APK
         run: |
           if [ -z "$AVAI_MODEL_URL" ]; then
-            echo "⚠️ AVAI_MODEL_URL is not set: pulavar conversation shows its not-connected message." >> "$GITHUB_STEP_SUMMARY"
+            echo "On-device only: pulavars speak once a GGUF model is loaded in the app (சாதன அறிவு)." >> "$GITHUB_STEP_SUMMARY"
             echo "APK_FLAVOUR=offline" >> "$GITHUB_ENV"
           else
             echo "APK_FLAVOUR=online" >> "$GITHUB_ENV"
