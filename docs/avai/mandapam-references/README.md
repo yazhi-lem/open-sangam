@@ -21,10 +21,10 @@
 
 ---
 
-## ATOM-02 — Kakatiya 16-Point Stellate Plan & Stepped Masonry Construction
+## ATOM-02 — Straight-Edged Arithmetic Saptaratha Plan (`2-4-8-4-2 = 20`) & Ornamental Jali Mesh
 
-- **What was extracted**: 16-point rotated-square star (*Aṣṭa-Bhadra* / Hanamakonda Telangana Thousand-Pillar Mandapam) outline, 5-course interlocking stellate *Adhiṣṭhāna* masonry platform (`156 m` across, `PODIUM_TOP = 3.0 m`), and 3 broad flat stellate open-ring roofs with 16 radial granite roof ribs.
-- **Files**: `mandapamPlan.js` (`stellateOutline`, `PODIUM`, `PILLAR_LAYERS`), `MandapamScene.jsx` (`stellateShape`, radial roof ribs).
+- **What was extracted**: Strictly straight 90° orthogonal stepped *Saptaratha* (`2 : 4 : 8 : 4 : 2 = 20`) perimeter across all 5 interlocking *Adhiṣṭhāna* masonry courses (`157 m` across, `PODIUM_TOP = 3.0 m`), 3 straight flat open-ring roofs with orthogonal coffered granite ribs, straight rectilinear colonnade rows (`140 + 100 + 60 = 300`), and perforated carved stone ornamental *Jali* diamond-rosette lattice mesh screens wrapping every straight outer parapet, inner gallery rail, and clerestory frieze.
+- **Files**: `mandapamPlan.js` (`arithmeticOutline`, `squareOutline`, `PODIUM`, `PILLAR_LAYERS`), `mandapamMaterials.js` (`buildOrnamentalJaliMesh`), `MandapamScene.jsx` (`arithmeticShape`, `buildPerimeterMeshRibbon`).
 
 | REF-06: Kakatiya Front Elevation | REF-07: Kakatiya Stellate Aerial | REF-08: Stellate Construction Reference |
 | :---: | :---: | :---: |
@@ -54,10 +54,10 @@
 
 ---
 
-## ATOM-05 — Ancient Tamil Megalithic Anthropomorphic AVAI Monolith (Big Centerpiece)
+## ATOM-05 — Ancient Tamil Megalithic Anthropomorphic AVAI Monolith (Refined Small Emblem Inside Bigger Floating Bubble)
 
 - **What was extracted**: Solid 3D hand-hewn granite silhouette of the Mottur / Udaiyarnatham megalithic anthropomorphic monolith — rounded stone head, sweeping winged outstretched arms with concave arched undersides, slender waist, wide flared base, and beveled granite thickness.
-- **Placement**: Mounted **big and dead center** (`23.5 m` tall) inside the `31 m`-diameter luminous Floating AVAI Bubble above the *Padmapītha* lotus crown, and echoed at grounded scale (`5.6 m`) on the *Nairṛtya* heritage plinth.
+- **Placement**: Mounted as a **refined small centered centerpiece** (`10.5 m` tall) floating serenely inside a **larger `39 m`-diameter (`radius = 19.5 m`) luminous Floating AVAI Bubble** (`floatGap = 3.2 m` above the *Padmapītha* lotus crown), and echoed at grounded scale (`5.6 m`) on the *Nairṛtya* heritage plinth.
 - **Files**: `scripts/blender/build_sangam_mandapam.py` (`build_avai_monolith`), `mandapamPlan.js` (`BUBBLE`), `MandapamScene.jsx`.
 
 | REF-09: Mottur Megalithic Monolith A | REF-10: Front Winged Silhouette B | REF-11: Weathered Stone Relief & Thickness |

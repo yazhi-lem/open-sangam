@@ -306,6 +306,95 @@ function buildGlowTexture(size = 128) {
   return asTexture(canvas, { repeat: 1, srgb: true, wrap: THREE.ClampToEdgeWrapping })
 }
 
+/**
+ * Tileable South Indian carved granite ornamental Jali lattice mesh (perforated
+ * arithmetic diamond + 8-petal rosette stone screen) for straight Mandapam
+ * parapets and clerestory balustrades. Transparent cutouts let daylight and
+ * nocturnal Kutthu Vilakku lamplight shine directly through the stonework.
+ */
+function buildOrnamentalJaliMesh(size = 256) {
+  const [canvas, ctx] = makeCanvas(size)
+  ctx.clearRect(0, 0, size, size)
+
+  const stone = '#d8c5a4'
+  const shade = '#8c7250'
+  const highlight = '#efe2c8'
+
+  // Solid top & bottom carved rail borders
+  ctx.fillStyle = stone
+  ctx.fillRect(0, 0, size, size * 0.11)
+  ctx.fillRect(0, size * 0.89, size, size * 0.11)
+  ctx.fillStyle = highlight
+  ctx.fillRect(0, size * 0.02, size, size * 0.03)
+  ctx.fillRect(0, size * 0.91, size, size * 0.03)
+  ctx.fillStyle = shade
+  ctx.fillRect(0, size * 0.1, size, size * 0.025)
+  ctx.fillRect(0, size * 0.875, size, size * 0.025)
+
+  // Arithmetic repeating diagonal diamond trellis + vertical carved mullions (2×2 cells per tile)
+  const cells = 2
+  const cw = size / cells
+  const topY = size * 0.11
+  const botY = size * 0.89
+  const midY = (topY + botY) * 0.5
+  const h = botY - topY
+
+  ctx.lineCap = 'square'
+  ctx.lineJoin = 'miter'
+
+  for (let i = 0; i < cells; i++) {
+    const x0 = i * cw
+    const xm = x0 + cw * 0.5
+    const x1 = x0 + cw
+
+    // Outer shadow stroke for carved relief depth
+    ctx.strokeStyle = shade
+    ctx.lineWidth = size * 0.052
+    ctx.beginPath()
+    // Vertical carved mullion posts
+    ctx.moveTo(x0, topY)
+    ctx.lineTo(x0, botY)
+    // Primary arithmetic diamond
+    ctx.moveTo(xm, topY)
+    ctx.lineTo(x1, midY)
+    ctx.lineTo(xm, botY)
+    ctx.lineTo(x0, midY)
+    ctx.closePath()
+    // Inner cross lattice
+    ctx.moveTo(x0, topY)
+    ctx.lineTo(x1, botY)
+    ctx.moveTo(x1, topY)
+    ctx.lineTo(x0, botY)
+    ctx.stroke()
+
+    // Main sunlit stone bevel stroke
+    ctx.strokeStyle = stone
+    ctx.lineWidth = size * 0.036
+    ctx.stroke()
+
+    // Crisp highlight ridge
+    ctx.strokeStyle = highlight
+    ctx.lineWidth = size * 0.012
+    ctx.stroke()
+
+    // Central carved lotus rosette boss at the arithmetic center of each mesh bay
+    ctx.fillStyle = shade
+    ctx.beginPath()
+    ctx.arc(xm, midY, h * 0.15, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = stone
+    ctx.beginPath()
+    ctx.arc(xm, midY, h * 0.125, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = highlight
+    ctx.beginPath()
+    ctx.arc(xm, midY, h * 0.055, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  return asTexture(canvas, { repeat: 1, srgb: true })
+}
+
 /** Create the full procedural texture bundle and return a disposer. */
 export function createMandapamTextures() {
   const granite = buildGraniteMaps(256)
@@ -313,8 +402,9 @@ export function createMandapamTextures() {
   const debateMedallion = buildDebateMedallionMap(512)
   const waterBump = buildWaterBumpMap(256)
   const glow = buildGlowTexture(128)
+  const jaliMesh = buildOrnamentalJaliMesh(256)
 
-  const all = [granite.map, granite.bumpMap, paving.map, paving.bumpMap, debateMedallion, waterBump, glow]
+  const all = [granite.map, granite.bumpMap, paving.map, paving.bumpMap, debateMedallion, waterBump, glow, jaliMesh]
 
   return {
     granite,
@@ -322,6 +412,7 @@ export function createMandapamTextures() {
     debateMedallion,
     waterBump,
     glow,
+    jaliMesh,
     dispose() {
       for (const tex of all) tex.dispose()
     },
