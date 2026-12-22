@@ -2307,3 +2307,31 @@ textarea.av-field {
 .av-granite-cta:hover .av-granite-cta-arrow {
   transform: translateX(3px);
 }
+
+/* Stacked layout (phones, tablets): the scene keeps a fixed height and its
+   dock and focus card sit at the scene's foot, not at the foot of the whole
+   scrolling view, where they used to cover the panel text. */
+@media (max-width: 899.98px) {
+  .av-mandapam {
+    --av-scene-h: 26rem;
+  }
+
+  .av-mandapam-scene {
+    flex: 0 0 var(--av-scene-h);
+  }
+
+  .av-space-dock {
+    top: calc(var(--av-scene-h) - 3.6rem);
+    bottom: auto;
+    left: 0.8rem;
+    flex-wrap: nowrap;
+  }
+
+  .av-focus-card {
+    top: calc(var(--av-scene-h) - 4.2rem);
+    bottom: auto;
+    left: 0.8rem;
+    max-width: calc(100% - 1.6rem);
+    transform: translateY(-100%);
+  }
+}
