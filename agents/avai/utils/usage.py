@@ -19,6 +19,9 @@ _DEFAULT_PRICING_PER_MTOK = {
     "deepseek/deepseek-v4.1-flash": (0.14, 0.42),
     "deepseek/deepseek-v3.2": (0.28, 0.42),
     "deepseek/deepseek-chat": (0.26, 1.03),
+    # Sarvam bills in INR: ₹10 in / ₹25 out per 1M tokens, excluding GST.
+    # Introductory pricing through 2026-12-31; recheck after that.
+    "sarvam-105b": (10 / DEFAULT_USD_INR_RATE, 25 / DEFAULT_USD_INR_RATE),
 }
 
 
