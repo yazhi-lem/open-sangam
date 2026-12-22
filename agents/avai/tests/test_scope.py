@@ -370,3 +370,18 @@ def test_a_term_does_not_match_inside_an_unrelated_word():
     # …while a suffix on the term itself still matches.
     assert scope._names("புறநானூற்றின்", "புறநானூறு") is True
     assert scope._names("சங்க இலக்கியத்தில்", "சங்க இலக்கியம்") is True
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "இலக்கியத்திற்கும்",
+        "அகத்தாலும்",
+        "புறத்தோடும்",
+        "இலக்கணத்தினாலும்",
+    ],
+    ids=["itthirkum", "aththalum", "aththodum", "aththinalum"],
+)
+def test_am_inclusive_endings_keep_hand_terms_in_scope(query):
+    """Inclusive -ம் endings added to tani_tamil._AM_ENDINGS also apply to scope."""
+    assert scope.question_is_outside(query) is False
