@@ -60,7 +60,7 @@ def evaluate_gold_set(verbose: bool = False) -> Dict[str, Any]:
 
         # The door decides what the user sees, so the gold set scores the door:
         # validator → attach mupporul → முப்பால் gates → public answer.
-        final = finalize_text(mock_resp, user_query=query)
+        final = finalize_text(mock_resp, user_query=query, strict=True)
         answer = final.answer
         public = final.public_answer
         shown_abstained = public.is_abstained

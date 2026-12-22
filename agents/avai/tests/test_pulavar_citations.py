@@ -151,7 +151,7 @@ def test_api_returns_pulavar_contract_verified(monkeypatch):
         _fake_run_async_factory("குறுந்தொகை 100-ஆம் பாடல் குறிஞ்சித் திணையைச் சார்ந்தது [^1].\n\n[^1]: kurunthokai_100"),
     )
 
-    resp = client.post("/avai/ask", json={"message": "குறுந்தொகை 100 என்ன திணை?"})
+    resp = client.post("/avai/ask", json={"message": "குறுந்தொகை 100 என்ன திணை?", "strict": True})
     assert resp.status_code == 200
     data = resp.json()
 
@@ -171,7 +171,7 @@ def test_api_returns_pulavar_contract_abstained(monkeypatch):
         _fake_run_async_factory("இப்பாடல் குறுந்தொகை 9999-இல் உள்ளது [^1].\n\n[^1]: kurunthokai_9999"),
     )
 
-    resp = client.post("/avai/ask", json={"message": "குறுந்தொகை 9999 பாடல் பொருள் என்ன?"})
+    resp = client.post("/avai/ask", json={"message": "குறுந்தொகை 9999 பாடல் பொருள் என்ன?", "strict": True})
     assert resp.status_code == 200
     data = resp.json()
 

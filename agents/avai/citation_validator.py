@@ -1027,20 +1027,18 @@ class PulavarCitationValidator:
         user_query: str = "",
         allow_abstention: bool = True,
         conversation_in_scope: bool = False,
+        strict: bool = True,
     ) -> PulavarAnswer:
         """Validates a model response deterministically.
 
-        Rules enforced:
-        1. Query and text must pass Unicode integrity checks.
-        2. Query and text must not be prompt injections.
-        3. Factual claims must each have at least one valid citation.
-        4. Every cited source must exist in the canonical corpus.
-        5. Quoted texts and poet attributions must match the corpus.
-        6. Unsupported or fabricated claims cause abstention.
-        7. Model proposes; Python decides.
-        8. A claim that classifies a tiṇai is unsupported when any source it
-           cites records no tiṇai, regardless of the other citations, their
-           order, or whether the classification is phrased as a question.
+        When ``strict=True`` (scholarly mode), enforces full citation, scope,
+        poet-attribution, quote, and grounding abstention rules.
+
+        When ``strict=False`` (personal Agam/Puram wellness & discussion mode),
+        keeps Unicode integrity and prompt-injection checks, verifies any verse
+        IDs that actually appear in the text (dropping fabricated ones rather
+        than discarding the whole conversation), and lets warm uncited replies
+        flow through naturally.
         """
         # Step 0: Unicode Integrity Check
         if not check_unicode_integrity(user_query) or not check_unicode_integrity(raw_model_output):
@@ -1055,6 +1053,9 @@ class PulavarCitationValidator:
                 reason="prompt_injection",
                 confidence=0.0,
             )
+
+        if not strict:
+            return self._validate_lenient(raw_model_output)
 
         # Step 2: Parse raw output into candidate proposal
         parsed = parse_raw_proposal(raw_model_output)
@@ -1406,6 +1407,96 @@ class PulavarCitationValidator:
             original_text=answer_text,
             claims=validated_claims,
             confidence=0.0,
+        )
+
+    def _validate_lenient(self, raw_model_output: str) -> PulavarAnswer:
+        """Lenient validation for personal Agam/Puram wellness & discussion replies.
+
+        Preserves conversational flow without forcing citations on every line:
+        - Any real corpus verse ID mentioned is verified and attached to
+          ``citations``.
+        - Any fabricated verse ID is excluded from verified ``citations``
+          (never crashing or discarding an otherwise helpful reply).
+        - Uncited conversational, reflective, or wellness replies pass as
+          ``verified`` so users always get a warm, personal response.
+        """
+        parsed = parse_raw_proposal(raw_model_output)
+        answer_text = (parsed.get("answer_text") or raw_model_output or "").strip()
+        if not answer_text:
+            return PulavarAnswer(
+                answer_text="",
+                answer_text_ta="",
+                claims=[],
+                citations=[],
+                evidence_status="verified",
+                is_abstained=False,
+                abstention_reason="none",
+                confidence_score=1.0,
+            )
+
+        footnotes = parsed.get("raw_footnotes") or {}
+        candidate_ids: list[str] = []
+        for match in _VERSE_ID_REGEX.findall(answer_text):
+            candidate_ids.append(match.lower())
+        for target in footnotes.values():
+            if isinstance(target, str):
+                for match in _VERSE_ID_REGEX.findall(target):
+                    candidate_ids.append(match.lower())
+
+        verified_citations: list[PulavarCitation] = []
+        has_invalid_ref = False
+        seen: set[str] = set()
+        for src_id in candidate_ids:
+            if src_id in seen:
+                continue
+            seen.add(src_id)
+            is_valid_src, verse, _err = verify_source(src_id)
+            if not is_valid_src or verse is None:
+                has_invalid_ref = True
+                continue
+            src_meta = PulavarSourceMetadata(
+                source_id=verse["id"],
+                poem=_metadata_text(verse, "poem"),
+                verse_number=_metadata_int(verse, "number"),
+                poet=_metadata_text(verse, "poet"),
+                tinai=_metadata_text(verse, "tinai"),
+                source_type="corpus_verse",
+                verified=True,
+            )
+            verified_citations.append(
+                PulavarCitation(
+                    citation_id=f"[^{verse['id']}]",
+                    source_id=verse["id"],
+                    source=src_meta,
+                    is_valid=True,
+                    validation_notes="Verified reference against canonical corpus",
+                )
+            )
+
+        # Keep valid footnote definitions; drop lines pointing only to fake ids.
+        kept_defs = []
+        for key, target in footnotes.items():
+            if not isinstance(target, str):
+                continue
+            vids = [v.lower() for v in _VERSE_ID_REGEX.findall(target)]
+            valid_vids = [v for v in vids if any(c.source_id.lower() == v for c in verified_citations)]
+            if valid_vids:
+                kept_defs.append(f"[^{key}]: {', '.join(dict.fromkeys(valid_vids))}")
+        final_text = answer_text
+        if kept_defs:
+            final_text = f"{answer_text}\n\n" + "\n".join(kept_defs)
+
+        evidence_status: EvidenceStatus = "partially_verified" if has_invalid_ref else "verified"
+        confidence = 0.85 if has_invalid_ref else 1.0
+        return PulavarAnswer(
+            answer_text=final_text,
+            answer_text_ta=final_text,
+            claims=[],
+            citations=verified_citations,
+            evidence_status=evidence_status,
+            is_abstained=False,
+            abstention_reason="none",
+            confidence_score=confidence,
         )
 
     def _is_factual_claim(self, text: str) -> bool:
