@@ -3,8 +3,9 @@
 Kept separate from the curated data/knowledge/graph.json ("nothing is
 hand-asserted" — see docs/data/data-collection-plan.md §7, and
 backend/python/knowledge/build_graph.py's "base world graph" design goal).
-Each turn's citations strengthen agent -> poem / agent -> tiṇai edges, so the
-graph keeps growing from real usage without touching the corpus-derived base
+Each turn's citations strengthen agent -> poem / agent -> tiṇai edges, and add
+the cited verse with the emotions, food, ornaments and other life terms its own
+lines contain, so the graph keeps growing from real usage without touching the corpus-derived base
 graph. Persisted to data/generated/interaction_graph.json and merged into
 tools.graph.query_knowledge_graph at query time, so the growth is visible to
 agents and callers immediately, not just on disk.
@@ -12,12 +13,16 @@ agents and callers immediately, not just on disk.
 
 import json
 import logging
+import os
+import re
 import threading
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
 
+GRAPH_FILE_ROOT = Path(__file__).resolve().parents[3] / "data"
 GRAPH_FILE = Path(__file__).resolve().parents[3] / "data" / "generated" / "interaction_graph.json"
 
 _LOCK = threading.Lock()
@@ -39,8 +44,8 @@ _LOAD_WARNED = False
 def _empty_graph() -> dict[str, Any]:
     return {
         "meta": {
-            "nodeTypes": ["agent"],
-            "relTypes": ["DISCUSSED"],
+            "nodeTypes": ["agent", "verse"],
+            "relTypes": ["DISCUSSED", "MENTIONS"],
             "generatedFrom": "live /avai/ask traffic",
         },
         "nodes": [],
@@ -164,12 +169,68 @@ def _upsert_edge(source: str, target: str, rel: str) -> dict:
     return edge
 
 
+def enabled() -> bool:
+    """``AVAI_GRAPH=off`` keeps test and evaluation traffic out of the graph."""
+    return os.getenv("AVAI_GRAPH", "on").strip().lower() not in {"off", "0", "false"}
+
+
+@lru_cache(maxsize=1)
+def _life_terms() -> dict[str, tuple[str, ...]]:
+    """Map each attested word form to the curated graph's node ids for it.
+
+    Uses the corpus indexes the curated graph is built from, so the overlay can
+    only point at nodes that graph already has.
+    """
+    library = GRAPH_FILE_ROOT / "library"
+    forms: dict[str, set[str]] = {}
+    for name, field, prefix in (
+        ("corpus-entities.json", "entities", "entity"),
+        ("corpus-artifacts.json", "artifacts", "artifact"),
+    ):
+        try:
+            rows = json.loads((library / name).read_text(encoding="utf-8"))[field]
+        except (OSError, ValueError, KeyError) as exc:
+            logger.warning("life-term index unavailable: %s (%s)", name, exc)
+            continue
+        for row in rows:
+            for form in row.get("forms", []):
+                forms.setdefault(form["form"], set()).add(f"{prefix}:{row['id']}")
+    return {form: tuple(sorted(ids)) for form, ids in forms.items()}
+
+
+def life_nodes(text: str) -> list[str]:
+    """Curated emotion/object node ids whose word forms occur in ``text``."""
+    terms = _life_terms()
+    found: dict[str, None] = {}
+    for word in re.findall(r"[\u0b80-\u0bff]+", text or ""):
+        for node_id in terms.get(word, ()):
+            found[node_id] = None
+    return list(found)
+
+
+def _link_verse(agent_id: str, verse_id: str) -> None:
+    """Add a cited verse and what its own lines mention. Unknown ids add nothing."""
+    from ..tools.corpus import get_verse
+
+    verse = get_verse(verse_id)
+    if not isinstance(verse, dict) or verse.get("id") != verse_id:
+        return
+    node_id = f"verse:{verse_id}"
+    is_new = all(n["id"] != node_id for n in _INTERACTION_GRAPH["nodes"])
+    _upsert_node(node_id, "verse", verse_id)
+    _upsert_edge(agent_id, node_id, "DISCUSSED")
+    if is_new:
+        # A fact about the verse, not about usage, so it is added only once.
+        for target in life_nodes(verse.get("sangamTamil") or ""):
+            _upsert_edge(node_id, target, "MENTIONS")
+
+
 def record_interaction(pulavar: str, citations: list[dict[str, Any]]) -> None:
     """Grow the interaction graph from one agent turn's citations. A no-op
     (and never raises) when there is nothing to attribute — an uncited
     response teaches the graph nothing."""
     _warn_load_failure()
-    if not citations:
+    if not citations or not enabled():
         return
     agent_id = f"agent:{pulavar}"
     try:
@@ -182,6 +243,8 @@ def record_interaction(pulavar: str, citations: list[dict[str, Any]]) -> None:
                     _upsert_edge(agent_id, f"poem:{poem}", "DISCUSSED")
                 if tinai:
                     _upsert_edge(agent_id, f"tinai:{tinai}", "DISCUSSED")
+                if citation.get("verse_id"):
+                    _link_verse(agent_id, citation["verse_id"])
             _save()
     except OSError as exc:
         logger.warning(
