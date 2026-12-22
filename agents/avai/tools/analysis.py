@@ -47,17 +47,57 @@ def analyze_word_etymology(word: str) -> dict:
     }
 
 
-def analyze_prosody(verse_id: str) -> dict:
-    """Analyze the classical Tamil prosody (யாப்பிலக்கணம்) of a verse.
+# Explicit exact-match allowlists for the 18 canonical Sangam works.
+# Work-level defaults only (not verse scansion); unsupported or non-Sangam
+# works return meter=None with meterStatus="unrecorded" rather than guessing.
+_KALIPPA_WORKS = frozenset({"kalithokai"})
+_PARIPADAL_WORKS = frozenset({"paripadal"})
+_AKAVAL_SANGAM_WORKS = frozenset(
+    {
+        "natrinai",
+        "kurunthokai",
+        "ainkurunooru",
+        "pathitrupathu",
+        "akananooru",
+        "purananooru",
+        "thirumurugatrupadai",
+        "porunaratrupadai",
+        "sirupanatrupadai",
+        "perumpanatrupadai",
+        "mullaippattu",
+        "maduraikanchi",
+        "nedunalvadai",
+        "kurinjipattu",
+        "pattinappalai",
+        "malaipadukadam",
+    }
+)
 
-    Extracts meter classification (ஆசிரியப்பா/அகவற்பா, கலிப்பா, etc.), line count,
-    initial alliteration (மோனை), and second-letter rhyme (எதுகை).
+
+def _work_default_meter(poem_name: str) -> tuple[Optional[str], str]:
+    """Return ``(meter_label, meter_status)`` for an exact Sangam work id."""
+    if poem_name in _KALIPPA_WORKS:
+        return "கலிப்பா (Kalippa)", "work_default"
+    if poem_name in _PARIPADAL_WORKS:
+        return "பரிபாடல் (Paripadal Meter)", "work_default"
+    if poem_name in _AKAVAL_SANGAM_WORKS:
+        return "ஆசிரியப்பா / அகவற்பா (Akavartpa - Standard Sangam Meter)", "work_default"
+    return None, "unrecorded"
+
+
+def analyze_prosody(verse_id: str) -> dict:
+    """Analyze basic prosody (யாப்பிலக்கணம்) metadata for a verse.
+
+    Returns a work-level default meter classification for the 18 canonical
+    Sangam works (``meterStatus="work_default"``), or ``meter=None`` with
+    ``meterStatus="unrecorded"`` for non-Sangam or unknown works, alongside
+    line count, initial alliteration (மோனை), and second-letter rhyme (எதுகை).
 
     Args:
         verse_id: Verse identifier (e.g. 'kurunthokai_001').
 
     Returns:
-        dict with meter, rhyming analysis (எதுகை/மோனை), and line structure.
+        dict with meter, meterStatus, rhyming analysis (எதுகை/மோனை), and line structure.
     """
     verse = get_verse(verse_id)
     if "error" in verse:
@@ -65,15 +105,9 @@ def analyze_prosody(verse_id: str) -> dict:
 
     lines = verse.get("lines", [])
     line_texts = [l.get("text", "").strip() for l in lines if l.get("text", "").strip()]
-    poem_name = (verse.get("poem") or "").lower()
+    poem_name = (verse.get("poem") or "").strip().lower()
 
-    # Determine default meter type based on Sangam work classification
-    if "kalithokai" in poem_name:
-        meter = "கலிப்பா (Kalippa)"
-    elif "paripadal" in poem_name:
-        meter = "பரிபாடல் (Paripadal Meter)"
-    else:
-        meter = "ஆசிரியப்பா / அகவற்பா (Akavartpa - Standard Sangam Meter)"
+    meter, meter_status = _work_default_meter(poem_name)
 
     # Analyze Monai (1st letter similarity) and Etukai (2nd letter similarity)
     monai_pairs = []
@@ -99,6 +133,7 @@ def analyze_prosody(verse_id: str) -> dict:
         "poem": verse.get("poem"),
         "lineCount": len(line_texts),
         "meter": meter,
+        "meterStatus": meter_status,
         "prosodicElements": {
             "monai": monai_pairs if monai_pairs else ["No direct adjacent monai detected"],
             "etukai": etukai_pairs if etukai_pairs else ["No direct adjacent etukai detected"]
