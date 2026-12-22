@@ -101,9 +101,10 @@ down as suggestions; do not hold the sign-off.
 
    `npm test -- <file>` does not narrow here: the script is
    `node --test "src/**/*.test.js"`, so the argument runs the suite again.
-5. When every row is `ok` or applied, fill `Reviewer:` and `Signed:` — a person's
-   name and a real `YYYY-MM-DD`. A placeholder, one letter, `TBD` or
-   `2026-02-30` is rejected by `mobile/scripts/avaiReviewGate.mjs`.
+5. When every row is `ok` or applied, fill `Reviewer:` and `Signed:` at the top
+   of the worksheet — a person's name and a real `YYYY-MM-DD`. § Sign-off
+   explains the rules and does not repeat the fields. A placeholder, one letter,
+   `TBD` or `2026-02-30` is rejected by `mobile/scripts/avaiReviewGate.mjs`.
 6. **One PR** records the sign-off and flips both gates
    (`VITE_ENABLE_AVAI: 'true'` in `deploy-cloudflare-pages.yml`, same worksheet
    for the APK), so a revert is one commit.
