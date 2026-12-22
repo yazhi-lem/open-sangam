@@ -9,6 +9,8 @@ import test, { afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   askAvaiAgent,
+  avaiDocsUrls,
+  discussAvai,
   fetchCapabilities,
   offlineFallbackCapabilities,
   resetCapabilitiesCache,
@@ -257,4 +259,34 @@ test('an offline answer uses the entry point the backend advertises', async () =
   const result = await askAvaiAgent({ message: 'explain kurunthokai 40' })
 
   assert.equal(result.pulavar, 'nakkirar')
+})
+
+test('askAvaiAgent forwards sessionFocus and strict override when provided', async () => {
+  const calls = stubFetch()
+  await fetchCapabilities()
+
+  await askAvaiAgent({ message: 'மனசு அமைதியா இருக்கணும்', sessionFocus: 'agam', strict: false })
+
+  const body = askBody(calls)
+  assert.equal(body.session_focus, 'agam')
+  assert.equal(body.strict, false)
+})
+
+test('discussAvai forwards strict override when provided', async () => {
+  const calls = stubFetch()
+
+  await discussAvai({ topic: 'வேலை அழுத்தம்', rounds: 2, strict: true })
+
+  const call = calls.find((c) => c.url.endsWith('/avai/discuss'))
+  assert.equal(call.method, 'POST')
+  assert.equal(call.body.topic, 'வேலை அழுத்தம்')
+  assert.equal(call.body.strict, true)
+})
+
+test('avaiDocsUrls exposes Swagger, ReDoc, OpenAPI, and Postman URLs', () => {
+  const urls = avaiDocsUrls()
+  assert.ok(urls.swaggerUi.endsWith('/docs'))
+  assert.ok(urls.redoc.endsWith('/redoc'))
+  assert.ok(urls.openApi.endsWith('/avai/openapi.json'))
+  assert.ok(urls.postmanCollection.endsWith('/avai/postman-collection.json'))
 })

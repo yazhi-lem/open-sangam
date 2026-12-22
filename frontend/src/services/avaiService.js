@@ -199,11 +199,13 @@ async function executeFetch(url, payload, timeoutMs = 25000) {
  *
  * @param {Object} params
  * @param {string} [params.pulavar] - a poet id from GET /avai/capabilities
- *   (`capabilities.poets[].id`); omit it to let the backend classify
+ *   (`capabilities.poets[].id`); omit it to let Nakkirar act as entry point
  * @param {string} [params.poet] - Alias for pulavar
  * @param {string} params.message - User prompt text
  * @param {string} [params.workflow] - Explicit override; normally omitted so
- *   the workflow is read from GET /avai/capabilities (agents/avai/routing.py)
+ *   the backend decides
+ * @param {string} [params.sessionFocus] - Optional 'auto', 'agam', or 'puram'
+ * @param {boolean} [params.strict] - Optional override for strict scholarly mode
  * @param {string} [params.sessionId] - Session ID for multi-turn conversation
  * @param {Object} [params.context] - { tinai: string, poem: string, limit: number }
  * @returns {Promise<Object>} AskResponse object
@@ -213,6 +215,8 @@ export async function askAvaiAgent({
   poet = null,
   message,
   workflow = null,
+  sessionFocus = null,
+  strict = null,
   sessionId,
   context = {},
 }) {
@@ -246,10 +250,11 @@ export async function askAvaiAgent({
       limit: context.limit || 10,
     },
   }
-  // An absent `workflow` field is how the backend is told to run its own
-  // classifier (classify_message). Sending `workflow: null` would be a field
-  // the backend has to guess about, so only add it when one resolved.
+  // An absent `workflow` field lets the backend choose (Nakkirar entry by
+  // default in personal mode). Only attach optional controls when provided.
   if (targetWorkflow) payload.workflow = targetWorkflow
+  if (sessionFocus) payload.session_focus = sessionFocus
+  if (typeof strict === 'boolean') payload.strict = strict
 
   // Attempt 1: primary endpoint (${AVAI_API_BASE}/avai/ask)
   const primaryUrl = `${AVAI_API_BASE}/avai/ask`
@@ -495,17 +500,27 @@ async function requestJson(path, { method = 'GET', body, timeoutMs = 15000 } = {
 }
 
 /**
- * Convene the அவை on a topic: நக்கீரர் opens, the pulavars argue from their
- * own poems for 1–3 rounds, and he sums up. Several model calls, so the
- * timeout is long.
+ * Convene the அவை on a topic: நக்கீரர் opens, the pulavars share perspectives
+ * for 1–3 rounds, and he sums up. Several model calls, so the timeout is long.
  *
- * @param {{ topic: string, rounds?: number, participants?: string[] }} params
+ * @param {{ topic: string, rounds?: number, participants?: string[], strict?: boolean }} params
  * @returns {Promise<{ data: { discussion: object, metadata: object } | null, status: number, error: string | null }>}
  */
-export function discussAvai({ topic, rounds = 2, participants = null }) {
+export function discussAvai({ topic, rounds = 2, participants = null, strict = null }) {
   const body = { topic, rounds }
   if (participants && participants.length >= 2) body.participants = participants
+  if (typeof strict === 'boolean') body.strict = strict
   return requestJson('/avai/discuss', { method: 'POST', body, timeoutMs: 120000 })
+}
+
+/** Swagger UI, ReDoc, OpenAPI 3.1 JSON, and Postman Collection v2.1 URLs. */
+export function avaiDocsUrls() {
+  return {
+    swaggerUi: `${AVAI_API_BASE}/docs`,
+    redoc: `${AVAI_API_BASE}/redoc`,
+    openApi: `${AVAI_API_BASE}/avai/openapi.json`,
+    postmanCollection: `${AVAI_API_BASE}/avai/postman-collection.json`,
+  }
 }
 
 /** The research record for one /avai/ask session (404 until it has an answered turn). */

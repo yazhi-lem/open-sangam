@@ -22,10 +22,14 @@ const avaiOnly = process.env.AVAI_ONLY === '1'
 // backend's record `url` points at the page), so a browser navigation
 // (Accept: text/html) stays with the SPA and only fetches are proxied.
 const avaiApiProxy = {
-  '^/avai/(ask|discuss|records|health|dataset|capabilities)(/|$|\\?)': {
+  '^/avai/(ask|discuss|records|health|dataset|capabilities|metrics|openapi\\.json|postman-collection\\.json)(/|$|\\?)': {
     target: 'http://127.0.0.1:8080',
     changeOrigin: true,
     bypass: (req) => ((req.headers.accept || '').includes('text/html') ? req.url : undefined),
+  },
+  '^/(docs|redoc|openapi\\.json)(/|$|\\?)': {
+    target: 'http://127.0.0.1:8080',
+    changeOrigin: true,
   },
 }
 
