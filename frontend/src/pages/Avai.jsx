@@ -1,11 +1,14 @@
 /**
- * Avai.jsx — சங்க அவை, the mobile-first app at /avai.
+ * Avai.jsx — சங்க அவை, the chat-first app at /avai.
  *
  * A full-screen shell of its own (no site navbar or 3D background): header,
- * one view, a bottom tab bar. Views:
- *   /avai                    முகப்பு — greeting, poets, topics, latest records
- *   /avai/ask[/:poetId]      கேள் — one poet, POST /avai/ask
+ * one view, a bottom tab bar, and a carved-stone Yazhi switch in the
+ * bottom-left corner that toggles between Chat and the 3D அவை மண்டபம்.
+ * Views:
+ *   /avai                    கேள் — chat-first stream (அவை auto-route + poets)
+ *   /avai/ask[/:poetId]      கேள் — direct chat with one poet, POST /avai/ask
  *   /avai/discuss            அவை — convene the council, POST /avai/discuss
+ *   /avai/home               முகப்பு — mandapam preview, library, topics, records
  *   /avai/records[/:id]      பதிவுகள் — journal + GET /avai/records/{id}
  *   /avai/mandapam           மண்டப நிலை — the அவை மண்டபம் in 3D, full screen
  *   /avai/read[/:slug]       சங்க நூலகம் — pre-reads, one every three days
@@ -18,7 +21,7 @@
  * manifest and icon, so "add to home screen" installs the அவை as its own app.
  * Brand: AVAI brand kit (public/brand/avai/, components/avai/app/avai.css).
  */
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { BookMarked, House, Library, MessageCircle, Users } from 'lucide-react'
 import '@fontsource/baloo-thambi-2/400.css'
@@ -27,6 +30,7 @@ import '../components/avai/app/avai.css'
 import { fetchAvaiHealth } from '../services/avaiService'
 import { COPY, COUNCIL } from '../data/avaiCouncil'
 import { listEntries } from '../data/avaiJournal'
+import { hasComposerRoute, isChatRoute, isMandapamSurface, nextSwitchTarget } from '../data/avaiSwitch'
 import { AvaiMark } from '../components/avai/app/parts'
 import Onboarding from '../components/avai/app/Onboarding'
 import AvaiIntro from '../components/avai/app/AvaiIntro'
@@ -36,6 +40,7 @@ import { LibraryList, PrereadView } from '../components/avai/app/Library'
 import ModeSwitch from '../components/avai/app/ModeSwitch'
 import AskView from '../components/avai/app/AskView'
 import DiscussView from '../components/avai/app/Discussion'
+import StoneSwitch from '../components/avai/app/StoneSwitch'
 import { RecordDetail, RecordsList } from '../components/avai/app/Records'
 
 const ONBOARDED_KEY = 'open_sangam_avai_onboarded_v1'
@@ -119,23 +124,33 @@ function Header() {
 }
 
 const TABS = [
-  { to: '/avai', end: true, label: COPY.tabs.home, Icon: House },
-  { to: '/avai/ask', label: COPY.tabs.ask, Icon: MessageCircle },
+  { to: '/avai', label: COPY.tabs.ask, Icon: MessageCircle, match: isChatRoute },
   { to: '/avai/discuss', label: COPY.tabs.discuss, Icon: Users },
+  { to: '/avai/home', label: COPY.tabs.home, Icon: House, match: isMandapamSurface },
   { to: '/avai/records', label: COPY.tabs.records, Icon: BookMarked },
 ]
 
 function TabBar() {
+  const { pathname } = useLocation()
   return (
     <nav className="av-tabbar" aria-label={COPY.appName} lang="ta">
-      {TABS.map(({ to, end, label, Icon }) => (
-        <NavLink key={to} to={to} end={end} className="av-tab">
-          <span className="av-tab-pill">
-            <Icon aria-hidden="true" />
-          </span>
-          {label}
-        </NavLink>
-      ))}
+      {TABS.map(({ to, label, Icon, match }) =>
+        match ? (
+          <Link key={to} to={to} className="av-tab" aria-current={match(pathname) ? 'page' : undefined}>
+            <span className="av-tab-pill">
+              <Icon aria-hidden="true" />
+            </span>
+            {label}
+          </Link>
+        ) : (
+          <NavLink key={to} to={to} className="av-tab">
+            <span className="av-tab-pill">
+              <Icon aria-hidden="true" />
+            </span>
+            {label}
+          </NavLink>
+        ),
+      )}
     </nav>
   )
 }
@@ -154,7 +169,19 @@ export default function Avai() {
   const [guideOpen, setGuideOpen] = useState(() => !readFlag(ONBOARDED_KEY))
   const [introSeen, setIntroSeen] = useState(() => readFlag(INTRO_SEEN_KEY))
   const [introReplay, setIntroReplay] = useState(false)
+  const lastChatPathRef = useRef('/avai')
   const refresh = useCallback(() => setEntries(listEntries(localStorage)), [])
+
+  const inMandapam = isMandapamSurface(pathname)
+  const hasComposer = hasComposerRoute(pathname)
+
+  useEffect(() => {
+    if (!inMandapam) lastChatPathRef.current = pathname
+  }, [inMandapam, pathname])
+
+  const toggleStoneSwitch = useCallback(() => {
+    navigate(nextSwitchTarget(pathname, lastChatPathRef.current))
+  }, [navigate, pathname])
 
   const finishGuide = useCallback(
     (to) => {
@@ -184,16 +211,17 @@ export default function Avai() {
       <Header />
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
         <Routes>
+          <Route index element={<AskView onJournalChange={refresh} />} />
+          <Route path="ask" element={<AskView onJournalChange={refresh} />} />
+          <Route path="ask/:poetId" element={<AskView onJournalChange={refresh} />} />
           <Route
-            index
+            path="home"
             element={
               <div className="av-scroll">
                 <HomeView entries={entries} onReplayGuide={() => setGuideOpen(true)} onPlayIntro={playIntro} />
               </div>
             }
           />
-          <Route path="ask" element={<AskView onJournalChange={refresh} />} />
-          <Route path="ask/:poetId" element={<AskView onJournalChange={refresh} />} />
           <Route path="discuss" element={<DiscussView onJournalChange={refresh} onPlayIntro={playIntro} />} />
           <Route
             path="records"
@@ -231,6 +259,9 @@ export default function Avai() {
           <Route path=":legacyId" element={<LegacyPoet />} />
         </Routes>
       </div>
+      {!guideOpen && !introOpen && (
+        <StoneSwitch inMandapam={inMandapam} hasComposer={hasComposer} onToggle={toggleStoneSwitch} />
+      )}
       <TabBar />
       {guideOpen && <Onboarding onDone={finishGuide} />}
       {introOpen && !guideOpen && <AvaiIntro onClose={closeIntro} onStart={startFromIntro} />}

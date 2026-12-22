@@ -28,19 +28,34 @@ export function AvaiMark({ className = '', label = '', width = 26 }) {
   )
 }
 
-/** A poet as a lettered bubble. No portraits and no emoji faces. */
+/** 32-bit pixel-art portrait avatars for the five Sangam pulavars. */
+const PULAVAR_AVATARS = {
+  nakkirar: '/brand/avai/avatars/nakkirar.png',
+  avvaiyar: '/brand/avai/avatars/avvaiyar.png',
+  kapilar: '/brand/avai/avatars/kapilar.png',
+  paranar: '/brand/avai/avatars/paranar.png',
+  tholkappiyar: '/brand/avai/avatars/tholkappiyar.png',
+}
+
+/** A poet's 32-bit pixel-art avatar bubble, with a lettered fallback for unknown ids. */
 export function Emblem({ id, size, muted = false }) {
   const member = councilMember(id)
+  const avatar = PULAVAR_AVATARS[id]
   return (
     <span
       className="av-emblem"
       data-hue={member.hue}
       data-size={size}
       data-muted={muted ? 'true' : undefined}
+      data-avatar={avatar ? 'true' : undefined}
       aria-hidden="true"
       lang="ta"
     >
-      {member.letter}
+      {avatar ? (
+        <img src={avatar} alt="" draggable="false" className="av-emblem-img" />
+      ) : (
+        member.letter
+      )}
     </span>
   )
 }

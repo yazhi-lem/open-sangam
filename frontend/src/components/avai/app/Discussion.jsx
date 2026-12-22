@@ -26,8 +26,25 @@ import {
 import { recordDiscussion } from '../../../data/avaiJournal'
 import { Composer, Emblem, VerseChips } from './parts'
 import OlaiSuvadi from './OlaiSuvadi'
+import MandapamStage from './mandapam/MandapamStage'
 
 const T = COPY.discuss
+
+/** A quiet close-up of the அவை மண்டபம் in its Agam lighting, blurred behind the council. */
+function DiscussBackdrop() {
+  return (
+    <div className="av-discuss-bg" aria-hidden="true">
+      <MandapamStage
+        mode="agam"
+        framing="closeup"
+        view="closeup"
+        still
+        decorative
+        className="av-discuss-scene"
+      />
+    </div>
+  )
+}
 
 function turnText(turn) {
   return turn?.answer?.answer_text_ta || turn?.answer?.answer_text || turn?.answer?.abstention_message_ta || ''
@@ -158,16 +175,19 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
 
   if (phase === 'convening') {
     return (
-      <div className="av-scroll">
-        <div className="av-column" lang="ta" style={{ textAlign: 'center' }} role="status">
-          <div className="av-convening" aria-hidden="true">
-            {[CONVENER_ID, ...members].map((id) => (
-              <Emblem key={id} id={id} size="lg" />
-            ))}
+      <div className="av-discuss">
+        <DiscussBackdrop />
+        <div className="av-scroll">
+          <div className="av-column" lang="ta" style={{ textAlign: 'center' }} role="status">
+            <div className="av-convening" aria-hidden="true">
+              {[CONVENER_ID, ...members].map((id) => (
+                <Emblem key={id} id={id} size="lg" />
+              ))}
+            </div>
+            <h1 className="av-h1">{T.convening}</h1>
+            <p className="av-lead">{topic}</p>
+            <p className="av-small">{T.patience}</p>
           </div>
-          <h1 className="av-h1">{T.convening}</h1>
-          <p className="av-lead">{topic}</p>
-          <p className="av-small">{T.patience}</p>
         </div>
       </div>
     )
@@ -175,28 +195,31 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
 
   if (phase === 'done' && result) {
     return (
-      <div className="av-scroll">
-        <div className="av-column" lang="ta">
-          <p className="av-small" style={{ margin: 0 }}>
-            {result.rounds} {T.rounds} · {(result.participants || []).length + 1} {T.members}
-          </p>
-          <h1 className="av-h1">{result.topic}</h1>
-          <DiscussionTranscript discussion={result} />
-          {entry && <OlaiSuvadi entry={entry} />}
-          <p className="av-notice" style={{ marginTop: '1rem' }}>
-            {T.saved}
-          </p>
-          <div className="av-row" style={{ marginTop: '0.6rem' }}>
-            {entry && (
-              <Link to={`/avai/records/${encodeURIComponent(entry.id)}`} className="av-btn">
-                <BookMarked size={18} aria-hidden="true" />
-                {T.openRecord}
-              </Link>
-            )}
-            <button type="button" className="av-btn" data-variant="ghost" onClick={reset}>
-              <RotateCcw size={18} aria-hidden="true" />
-              {T.again}
-            </button>
+      <div className="av-discuss">
+        <DiscussBackdrop />
+        <div className="av-scroll">
+          <div className="av-column" lang="ta">
+            <p className="av-small" style={{ margin: 0 }}>
+              {result.rounds} {T.rounds} · {(result.participants || []).length + 1} {T.members}
+            </p>
+            <h1 className="av-h1">{result.topic}</h1>
+            <DiscussionTranscript discussion={result} />
+            {entry && <OlaiSuvadi entry={entry} />}
+            <p className="av-notice" style={{ marginTop: '1rem' }}>
+              {T.saved}
+            </p>
+            <div className="av-row" style={{ marginTop: '0.6rem' }}>
+              {entry && (
+                <Link to={`/avai/records/${encodeURIComponent(entry.id)}`} className="av-btn">
+                  <BookMarked size={18} aria-hidden="true" />
+                  {T.openRecord}
+                </Link>
+              )}
+              <button type="button" className="av-btn" data-variant="ghost" onClick={reset}>
+                <RotateCcw size={18} aria-hidden="true" />
+                {T.again}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -204,7 +227,8 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
   }
 
   return (
-    <>
+    <div className="av-discuss">
+      <DiscussBackdrop />
       <div className="av-scroll">
         <div className="av-column" lang="ta">
           <h1 className="av-h1">{T.title}</h1>
@@ -275,6 +299,6 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
         disabled={!canStart}
         autoFocus={Boolean(topic)}
       />
-    </>
+    </div>
   )
 }

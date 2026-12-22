@@ -1,27 +1,37 @@
 /**
- * AskView — one question, one poet, an answer with its verses.
+ * AskView — the chat-first surface of சங்க அவை (`/avai`, `/avai/ask`,
+ * `/avai/ask/:poetId`).
  *
- * Posts to POST /avai/ask with `pulavar=<id>` through `askAvaiAgent`, so the
- * request runs on that poet's runner. The thread and its session id are kept
- * per poet on this device, and each answered turn is added to the journal so
- * it shows under பதிவுகள் (the server keeps the durable record).
+ * Opens straight into a live chat thread with an inline poet / council picker
+ * and an always-ready bottom composer:
+ *   - `avai` (default): sends `pulavar: null` so the backend routes the
+ *     question to whichever Sangam poet best answers it, and displays the
+ *     responding poet on each turn.
+ *   - `<poetId>`: posts to POST /avai/ask with `pulavar=<id>` so that poet's
+ *     runner answers directly.
+ *
+ * Each target keeps its own thread and session id on this device, and every
+ * answered turn is added to the journal so it shows under பதிவுகள்.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { BookMarked, RotateCcw } from 'lucide-react'
+import { BookMarked, Landmark, RotateCcw, Users } from 'lucide-react'
 import Markdown from '../../ui/Markdown'
 import { askAvaiAgent } from '../../../services/avaiService'
 import { COPY, COUNCIL, COUNCIL_IDS, TOPIC_GROUPS, councilMember } from '../../../data/avaiCouncil'
+import { topicGroupForMode } from '../../../data/avaiMode'
 import { recordAskTurn } from '../../../data/avaiJournal'
+import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import { muppalSummary } from '../muppalGates'
-import { Composer, Emblem, MuppalVerdict, Typing, VerseChips } from './parts'
+import { AvaiMark, Composer, Emblem, MuppalVerdict, Typing, VerseChips } from './parts'
 
 const T = COPY.ask
+const ASSEMBLY_TARGET = 'avai'
 const THREAD_KEY = 'open_sangam_avai_app_thread:'
 
-function loadThread(poet) {
+function loadThread(target) {
   try {
-    const parsed = JSON.parse(localStorage.getItem(THREAD_KEY + poet) || 'null')
+    const parsed = JSON.parse(localStorage.getItem(THREAD_KEY + target) || 'null')
     if (parsed && Array.isArray(parsed.messages)) return parsed
   } catch {
     // fall through to an empty thread
@@ -29,9 +39,9 @@ function loadThread(poet) {
   return { sessionId: null, messages: [] }
 }
 
-function saveThread(poet, thread) {
+function saveThread(target, thread) {
   try {
-    localStorage.setItem(THREAD_KEY + poet, JSON.stringify({ ...thread, messages: thread.messages.slice(-40) }))
+    localStorage.setItem(THREAD_KEY + target, JSON.stringify({ ...thread, messages: thread.messages.slice(-40) }))
   } catch {
     // storage full or blocked: the thread still works for this visit
   }
@@ -40,19 +50,29 @@ function saveThread(poet, thread) {
 let seq = 0
 const nextId = () => `m${Date.now().toString(36)}${(seq += 1)}`
 
-function PoetChooser() {
+function ChatPicker({ target }) {
   return (
-    <div className="av-scroll">
-      <div className="av-column" lang="ta">
-        <h1 className="av-h1">{T.title}</h1>
-        <p className="av-lead">{T.choose}</p>
+    <div className="av-chat-bar" lang="ta">
+      <div className="av-chat-pills" role="navigation" aria-label={COPY.homeView.council}>
+        <Link
+          to="/avai"
+          className="av-chat-pill"
+          aria-current={target === ASSEMBLY_TARGET ? 'page' : undefined}
+        >
+          <span className="av-chat-pill-mark" aria-hidden="true">
+            <AvaiMark width={16} />
+          </span>
+          <span>{COPY.appShort}</span>
+        </Link>
         {COUNCIL_IDS.map((id) => (
-          <Link key={id} to={`/avai/ask/${id}`} className="av-choice">
-            <Emblem id={id} />
-            <span>
-              <span className="av-choice-title">{COUNCIL[id].name}</span>
-              <span className="av-choice-body">{COUNCIL[id].role}</span>
-            </span>
+          <Link
+            key={id}
+            to={`/avai/ask/${id}`}
+            className="av-chat-pill"
+            aria-current={target === id ? 'page' : undefined}
+          >
+            <Emblem id={id} size="sm" />
+            <span>{COUNCIL[id].name}</span>
           </Link>
         ))}
       </div>
@@ -60,15 +80,33 @@ function PoetChooser() {
   )
 }
 
-function Thread({ poet, onJournalChange }) {
+function ChatThread({ target, onJournalChange }) {
   const navigate = useNavigate()
+  const { mode } = useAvaiMode()
   const [params, setParams] = useSearchParams()
-  const [thread, setThread] = useState(() => loadThread(poet))
+  const [thread, setThread] = useState(() => loadThread(target))
   const [draft, setDraft] = useState(() => params.get('q') || '')
   const [busy, setBusy] = useState(false)
+  const [pickedGroup, setPickedGroup] = useState(null)
   const endRef = useRef(null)
-  const member = councilMember(poet)
-  const starters = TOPIC_GROUPS.flatMap((g) => g.topics).filter((t) => t.poet === poet).slice(0, 3)
+  const mounted = useRef(true)
+
+  const isAssembly = target === ASSEMBLY_TARGET
+  const member = councilMember(target)
+  const groupId = pickedGroup && pickedGroup.mode === mode ? pickedGroup.id : topicGroupForMode(mode, TOPIC_GROUPS)
+  const activeGroup = TOPIC_GROUPS.find((g) => g.id === groupId) || TOPIC_GROUPS[0]
+  const starters = isAssembly
+    ? activeGroup.topics.slice(0, 4)
+    : TOPIC_GROUPS.flatMap((g) => g.topics)
+        .filter((t) => t.poet === target)
+        .slice(0, 3)
+
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   // Drop ?q= once it is in the box, so a reload does not refill it.
   useEffect(() => {
@@ -76,29 +114,38 @@ function Thread({ poet, onJournalChange }) {
   }, [params, setParams])
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: 'end' })
+    if (thread.messages.length > 0 || busy) {
+      endRef.current?.scrollIntoView({ block: 'end' })
+    }
   }, [thread.messages.length, busy])
 
   const update = useCallback(
     (next) => {
       setThread(next)
-      saveThread(poet, next)
+      saveThread(target, next)
     },
-    [poet],
+    [target],
   )
 
   const send = async (text) => {
-    const userMsg = { id: nextId(), from: 'user', text }
+    const clean = text.trim()
+    if (!clean || busy) return
+    const userMsg = { id: nextId(), from: 'user', text: clean }
     const withUser = { ...thread, messages: [...thread.messages, userMsg] }
     update(withUser)
     setDraft('')
     setBusy(true)
-    const response = await askAvaiAgent({ pulavar: poet, message: text, sessionId: thread.sessionId })
-    setBusy(false)
+    const response = await askAvaiAgent({
+      pulavar: isAssembly ? null : target,
+      message: clean,
+      sessionFocus: mode === 'agam' || mode === 'puram' ? mode : 'auto',
+      sessionId: thread.sessionId,
+    })
+    const answeredBy = response.pulavar || (isAssembly ? ASSEMBLY_TARGET : target)
     const reply = {
       id: nextId(),
       from: 'poet',
-      pulavar: response.pulavar || poet,
+      pulavar: answeredBy,
       text: response.isFallback ? T.offline : response.response_text,
       citations: (response.citations || []).map((c) => c.verse_id).filter(Boolean),
       abstained: Boolean(response.is_abstained),
@@ -108,89 +155,115 @@ function Thread({ poet, onJournalChange }) {
       verdict: muppalSummary(response),
     }
     const sessionId = response.isFallback ? withUser.sessionId : response.session_id || withUser.sessionId
-    update({ sessionId, messages: [...withUser.messages, reply] })
-    if (recordAskTurn(localStorage, { sessionId, poet, question: text, response })) onJournalChange()
+    const nextThread = { sessionId, messages: [...withUser.messages, reply] }
+    saveThread(target, nextThread)
+    if (recordAskTurn(localStorage, { sessionId, poet: answeredBy, question: clean, response })) {
+      onJournalChange()
+    }
+    if (!mounted.current) return
+    setBusy(false)
+    setThread(nextThread)
   }
 
   const hasRecord = thread.sessionId && thread.messages.some((m) => m.from === 'poet' && !m.fallback)
 
   return (
-    <>
-      <div className="av-scroll">
-        <div className="av-column" lang="ta">
-          <div className="av-poets" role="list" style={{ marginBottom: '0.6rem' }}>
-            {COUNCIL_IDS.map((id) => (
-              <Link
-                key={id}
-                to={`/avai/ask/${id}`}
-                className="av-poet"
-                role="listitem"
-                aria-current={id === poet ? 'true' : undefined}
-              >
-                <Emblem id={id} />
-                <span className="av-poet-name">{COUNCIL[id].name}</span>
-              </Link>
-            ))}
-          </div>
+    <div className="av-chat">
+      <ChatPicker target={target} />
 
-          {thread.messages.length === 0 && (
-            <div className="av-card" style={{ textAlign: 'center' }}>
-              <Emblem id={poet} size="lg" />
-              <h1 className="av-h2" style={{ marginTop: '0.6rem' }}>
-                {member.name}
+      <div className="av-scroll">
+        <div className="av-column av-chat-column" lang="ta">
+          {thread.messages.length === 0 ? (
+            <section className="av-chat-welcome" aria-labelledby="av-chat-heading">
+              <div className="av-chat-avatar" aria-hidden="true">
+                {isAssembly ? <AvaiMark width={42} /> : <Emblem id={target} size="lg" />}
+              </div>
+              <h1 id="av-chat-heading" className="av-h1 av-chat-heading">
+                {isAssembly ? COPY.homeView.greeting : member.name}
               </h1>
-              <p className="av-small" style={{ margin: 0 }}>
-                {member.role}
+              <p className="av-lead av-chat-sub">
+                {isAssembly ? COPY.homeView.lead : `${member.role} · ${T.empty(member.name)}`}
               </p>
-              <p className="av-lead" style={{ marginTop: '0.6rem' }}>
-                {T.empty(member.name)}
-              </p>
-              {starters.length > 0 && (
-                <>
-                  <p className="av-small">{T.tryThese}</p>
-                  {starters.map((s) => (
-                    <button key={s.text} type="button" className="av-topic" onClick={() => setDraft(s.text)}>
-                      {s.text}
+
+              {isAssembly && (
+                <div className="av-group-tabs av-chat-groups" role="group" aria-label={COPY.homeView.topics}>
+                  {TOPIC_GROUPS.map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      className="av-chip"
+                      aria-pressed={g.id === groupId}
+                      onClick={() => setPickedGroup({ mode, id: g.id })}
+                    >
+                      {g.title}
                     </button>
                   ))}
-                </>
+                </div>
+              )}
+
+              {starters.length > 0 && (
+                <div className="av-chat-prompts" role="group" aria-label={T.tryThese}>
+                  {starters.map((s) => (
+                    <button
+                      key={s.text}
+                      type="button"
+                      className="av-prompt-chip"
+                      disabled={busy}
+                      onClick={() => send(s.text)}
+                    >
+                      <Emblem id={s.poet} size="sm" />
+                      <span className="av-prompt-text">{s.text}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="av-chat-links">
+                <Link to="/avai/discuss" className="av-chip">
+                  <Users size={15} aria-hidden="true" />
+                  {COPY.homeView.convene}
+                </Link>
+                <Link to="/avai/mandapam" className="av-chip" data-kind="enter">
+                  <Landmark size={15} aria-hidden="true" />
+                  {COPY.mandapam.enter}
+                </Link>
+              </div>
+            </section>
+          ) : (
+            <div className="av-thread" aria-live="polite">
+              {thread.messages.map((m) =>
+                m.from === 'user' ? (
+                  <div key={m.id} className="av-msg" data-from="user">
+                    <div className="av-bubble">{m.text}</div>
+                  </div>
+                ) : (
+                  <div key={m.id} className="av-msg" data-from="poet">
+                    <Emblem id={m.pulavar} muted={m.fallback} />
+                    <div className="av-bubble" data-muted={m.fallback || m.abstained ? 'true' : undefined}>
+                      <div className="av-bubble-head">
+                        <span className="av-bubble-name">{councilMember(m.pulavar).name}</span>
+                        {m.abstained && <span className="av-small">{T.abstained}</span>}
+                      </div>
+                      <Markdown text={m.text} />
+                      <MuppalVerdict verdict={m.verdict} />
+                      <VerseChips ids={m.citations} />
+                    </div>
+                  </div>
+                ),
+              )}
+              {busy && (
+                <div className="av-msg" data-from="poet">
+                  <Emblem id={target} />
+                  <div className="av-bubble">
+                    <span className="av-small">{T.thinking(member.name)}</span> <Typing />
+                  </div>
+                </div>
               )}
             </div>
           )}
 
-          <div className="av-thread" aria-live="polite">
-            {thread.messages.map((m) =>
-              m.from === 'user' ? (
-                <div key={m.id} className="av-msg" data-from="user">
-                  <div className="av-bubble">{m.text}</div>
-                </div>
-              ) : (
-                <div key={m.id} className="av-msg" data-from="poet">
-                  <Emblem id={m.pulavar} muted={m.fallback} />
-                  <div className="av-bubble" data-muted={m.fallback || m.abstained ? 'true' : undefined}>
-                    <div className="av-bubble-head">
-                      <span className="av-bubble-name">{councilMember(m.pulavar).name}</span>
-                      {m.abstained && <span className="av-small">{T.abstained}</span>}
-                    </div>
-                    <Markdown text={m.text} />
-                    <MuppalVerdict verdict={m.verdict} />
-                    <VerseChips ids={m.citations} />
-                  </div>
-                </div>
-              ),
-            )}
-            {busy && (
-              <div className="av-msg" data-from="poet">
-                <Emblem id={poet} />
-                <div className="av-bubble">
-                  <span className="av-small">{T.thinking(member.name)}</span> <Typing />
-                </div>
-              </div>
-            )}
-          </div>
-
           {thread.messages.length > 0 && !busy && (
-            <div className="av-row" style={{ marginTop: '1rem' }}>
+            <div className="av-row av-chat-actions">
               {hasRecord && (
                 <Link to={`/avai/records/${encodeURIComponent(thread.sessionId)}`} className="av-chip">
                   <BookMarked size={16} aria-hidden="true" />
@@ -202,7 +275,7 @@ function Thread({ poet, onJournalChange }) {
                 className="av-chip"
                 onClick={() => {
                   update({ sessionId: null, messages: [] })
-                  navigate(`/avai/ask/${poet}`, { replace: true })
+                  navigate(isAssembly ? '/avai' : `/avai/ask/${target}`, { replace: true })
                 }}
               >
                 <RotateCcw size={16} aria-hidden="true" />
@@ -213,6 +286,7 @@ function Thread({ poet, onJournalChange }) {
           <div ref={endRef} />
         </div>
       </div>
+
       <Composer
         value={draft}
         onChange={setDraft}
@@ -222,13 +296,13 @@ function Thread({ poet, onJournalChange }) {
         disabled={busy}
         autoFocus={Boolean(draft)}
       />
-    </>
+    </div>
   )
 }
 
 export default function AskView({ onJournalChange }) {
   const { poetId } = useParams()
-  if (!poetId || !COUNCIL[poetId]) return <PoetChooser />
-  // key: a fresh thread state for each poet
-  return <Thread key={poetId} poet={poetId} onJournalChange={onJournalChange} />
+  const target = poetId && COUNCIL[poetId] ? poetId : ASSEMBLY_TARGET
+  // key: a fresh thread state for each target (avai or a single poet)
+  return <ChatThread key={target} target={target} onJournalChange={onJournalChange} />
 }
