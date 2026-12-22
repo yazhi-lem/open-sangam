@@ -11,6 +11,13 @@ from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_referenc
 DATA_TEXTS = Path(__file__).resolve().parents[3] / "data" / "texts"
 
 MAX_SEARCH_RESULTS = 10
+_TINAI_IDS = {
+    "குறிஞ்சி": "kurinji",
+    "முல்லை": "mullai",
+    "மருதம்": "marutam",
+    "நெய்தல்": "neytal",
+    "பாலை": "palai",
+}
 MAX_FIELD_CHARS = 1_200
 _TRIMMED_FIELDS = ("id", "poem", "number", "poet", "tinai", "sangamTamil", "urai", "english")
 
@@ -307,7 +314,7 @@ def search_verses(
     if limit <= 0:
         return []
     poem = poem or None
-    tinai = tinai or None
+    tinai = _TINAI_IDS.get((tinai or "").strip(), tinai) or None
     query_lower = query.lower()
     results = []
     exact_verse = None
