@@ -740,6 +740,37 @@ def resolve_reference(text: Optional[str]) -> ReferenceResolution:
     return ReferenceResolution()
 
 
+def tamil_work_name(work_id: Optional[str]) -> Optional[str]:
+    """The work's first curated Tamil name, or ``None``; never a guess."""
+    return next((name for name, work in TAMIL_WORK_ALIASES if work == work_id), None)
+
+
+# What must follow the number for prose to be naming one poem. "அகநானூற்றில் 101
+# தடவை" (101 times) also puts a number after a work, and must not become a link.
+_NAMED_POEM_RE = re.compile(r"\s*(?:[-–]\s*)?(?:ஆம்|ஆவது|வது)(?![\u0B80-\u0BFF])|\s*[-–]\s*(?:ஐ|இல்|இன்)|\s*பாட")
+
+
+def named_references(text: Optional[str]) -> list[WorkReference]:
+    """Every poem a piece of prose names in words, in order, without repeats.
+
+    ``resolve_reference`` reads a question and refuses two poems; an answer may
+    name several. Each number is read with only the words since the last one, so
+    a bare number never borrows an earlier work's name.
+    """
+    normalized = unicodedata.normalize("NFC", str(text or "")).translate(_TAMIL_DIGITS)
+    numbers = list(_REFERENCE_NUMBER_RE.finditer(normalized))
+    found: list[WorkReference] = []
+    for i, match in enumerate(numbers):
+        if not _NAMED_POEM_RE.match(normalized, match.end()):
+            continue
+        start = numbers[i - 1].end() if i else 0
+        end = numbers[i + 1].start() if i + 1 < len(numbers) else len(normalized)
+        resolution = resolve_reference(normalized[start:end])
+        if resolution.state == REFERENCE_RESOLVED and resolution.reference not in found:
+            found.append(resolution.reference)
+    return found
+
+
 # The declared public surface: what production code and the drift tests import.
 # ``ROMANISED_WORK_ALIASES`` and ``WORK_ALIASES`` stay module-level data feeding
 # the resolver, but are not declared: ``resolve_work`` is the promise that a
@@ -757,5 +788,7 @@ __all__ = [
     "normalize_name",
     "resolve_work",
     "resolve_reference",
+    "named_references",
+    "tamil_work_name",
     "is_ambiguous",
 ]

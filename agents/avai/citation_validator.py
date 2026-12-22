@@ -24,15 +24,16 @@ from .schemas import (
     PulavarClaim,
     PulavarSourceMetadata,
 )
-from .poem_names import resolve_work
+from .poem_names import named_references, resolve_work
 from .tani_tamil import is_inflection, load_lexicon, noun_class
 from . import scope
-from .tools.corpus import _VERSE_INDEX, get_verse
+from .tools.corpus import _VERSE_INDEX, get_verse, get_verse_by_number
 
 logger = logging.getLogger(__name__)
 
 # Regex patterns
 _VERSE_ID_REGEX = re.compile(r"\b([a-z]+_\d{1,4})\b", re.IGNORECASE)
+_SPLIT_ID_REGEX = re.compile(r"\[([a-z]+(?:[ -]+[a-z]+)+_\d{1,4})\]", re.IGNORECASE)
 _INLINE_CITATION_REGEX = re.compile(r"\[\^?(\d+|[a-z0-9_-]+)\]", re.IGNORECASE)
 _FOOTNOTE_DEF_REGEX = re.compile(
     r"^\[\^?(\d+|[a-z0-9_-]+)\]:\s*(.+)$", re.MULTILINE
@@ -1409,6 +1410,16 @@ class PulavarCitationValidator:
             confidence=0.0,
         )
 
+    @staticmethod
+    def _join_split_ids(text: str) -> str:
+        """Mend "[ain kurunooru_291]" when the joined id is a stored verse."""
+
+        def mend(match: re.Match[str]) -> str:
+            joined = re.sub(r"[ -]", "", match[1]).lower()
+            return f"[{joined}]" if joined in _VERSE_INDEX else match[0]
+
+        return _SPLIT_ID_REGEX.sub(mend, text)
+
     def _validate_lenient(self, raw_model_output: str) -> PulavarAnswer:
         """Lenient validation for personal Agam/Puram wellness & discussion replies.
 
@@ -1422,6 +1433,7 @@ class PulavarCitationValidator:
         """
         parsed = parse_raw_proposal(raw_model_output)
         answer_text = (parsed.get("answer_text") or raw_model_output or "").strip()
+        answer_text = self._join_split_ids(answer_text)
         if not answer_text:
             return PulavarAnswer(
                 answer_text="",
@@ -1443,6 +1455,12 @@ class PulavarCitationValidator:
                 for match in _VERSE_ID_REGEX.findall(target):
                     candidate_ids.append(match.lower())
 
+        # Prose usually names a poem ("குறுந்தொகை 40-ஆம் பாடல்") instead of its id.
+        for ref in named_references(answer_text):
+            named = get_verse_by_number(ref.work_id, ref.number, ref.scheme)
+            if "error" not in named:
+                candidate_ids.append(named["id"])
+
         verified_citations: list[PulavarCitation] = []
         has_invalid_ref = False
         seen: set[str] = set()
@@ -1454,6 +1472,8 @@ class PulavarCitationValidator:
             if not is_valid_src or verse is None:
                 has_invalid_ref = True
                 continue
+            if any(c.source_id == verse["id"] for c in verified_citations):
+                continue  # "kurunthokai_40" and "kurunthokai_040" are one verse
             src_meta = PulavarSourceMetadata(
                 source_id=verse["id"],
                 poem=_metadata_text(verse, "poem"),

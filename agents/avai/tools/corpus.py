@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from typing import Optional
 
-from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference
+from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference, tamil_work_name
 
 DATA_TEXTS = Path(__file__).resolve().parents[3] / "data" / "texts"
 
@@ -211,6 +211,8 @@ def _trim(verse: dict, query: str = "") -> dict:
     still returns the full text.
     """
     trimmed = {field: verse.get(field) for field in _TRIMMED_FIELDS}
+    # Given only "ainkurunooru", the model called it அகநானூறு.
+    trimmed["poem_ta"] = tamil_work_name(verse.get("poem"))
     for field in ("sangamTamil", "urai", "english"):
         text = trimmed[field]
         if isinstance(text, str) and len(text) > MAX_FIELD_CHARS:
