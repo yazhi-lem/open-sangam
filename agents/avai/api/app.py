@@ -153,8 +153,8 @@ _RUNNERS = {
 _VERSE_ID_PATTERN = re.compile(r"\b[a-z]+_\d{2,4}\b")
 
 _MODEL_LABEL = "{}:{}".format(
-    os.getenv("SANGAM_AGENT_BACKEND", "openrouter"),
-    os.getenv("SANGAM_AGENT_MODEL", "google/gemini-2.5-flash"),
+    os.getenv("SANGAM_AGENT_BACKEND", "sarvam"),
+    os.getenv("SANGAM_AGENT_MODEL", "sarvam-105b"),
 )
 
 

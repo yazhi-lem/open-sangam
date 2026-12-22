@@ -38,8 +38,8 @@ def test_readiness_checks_corpus_graph_and_tinai():
 
 def test_strict_readiness_fails_without_model_key(monkeypatch):
     monkeypatch.setenv("AVAI_STRICT_READINESS", "1")
-    monkeypatch.setenv("SANGAM_AGENT_BACKEND", "openrouter")
-    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setenv("SANGAM_AGENT_BACKEND", "sarvam")
+    monkeypatch.delenv("SARVAM_API_KEY", raising=False)
 
     resp = client.get("/avai/health/ready")
 
@@ -70,5 +70,5 @@ def test_capabilities_describe_all_five_poets_and_workflows():
 
     # Capability discovery is public: never echo an API key or its value.
     serialized = resp.text
-    assert "OPENROUTER_API_KEY" not in serialized
+    assert "SARVAM_API_KEY" not in serialized
     assert "api_key" not in serialized

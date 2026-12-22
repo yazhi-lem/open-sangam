@@ -1,7 +1,7 @@
 # Sangam Avai (சங்க அவை) agent scaffold
 
 M1 scaffold: a single root agent (நக்கீரர் / Nakkirar) wired to the corpus,
-knowledge-graph, and tiṇai-context tools, running against **OpenRouter** by
+knowledge-graph, and tiṇai-context tools, running against **Sarvam AI** by
 default via LiteLLM. The default topology is hub-and-spoke: நக்கீரர் is the
 convener and holds a handoff tool for each specialist; the full five-poet peer
 mesh is available as an opt-in (`wire_mesh()`). A2A exposure lands in a later
@@ -13,7 +13,7 @@ here rather than duplicating it.
 ## Prerequisites
 
 - **Python 3.10+** (`google-adk` requires it; 3.11 is what CI uses)
-- An **OpenRouter API key** — https://openrouter.ai/keys
+- A **Sarvam API key** — https://dashboard.sarvam.ai/
 - No Google Cloud project, no `gcloud` login, and no `GEMINI_API_KEY` are
   needed for the default backend
 
@@ -25,7 +25,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# edit .env and set OPENROUTER_API_KEY
+# edit .env and set SARVAM_API_KEY
 ```
 
 `requirements.txt` pulls in `google-adk`, which puts the **`adk`** CLI on your
@@ -64,12 +64,12 @@ SANGAM_MODEL_API_BASE=http://127.0.0.1:11434 \
 adk web --extra_plugins avai.grounding.TamilGroundingPlugin
 ```
 
-For the validated hosted demo path:
+For the hosted path, on Sarvam AI:
 
 ```bash
 cd agents
-SANGAM_AGENT_BACKEND=openrouter \
-SANGAM_AGENT_MODEL=deepseek/deepseek-v4.1-flash-1017 \
+SANGAM_AGENT_BACKEND=sarvam \
+SANGAM_AGENT_MODEL=sarvam-105b \
 adk web --extra_plugins avai.grounding.TamilGroundingPlugin
 ```
 
@@ -79,36 +79,25 @@ Read by `config.py`; set them in `agents/avai/.env`.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `SANGAM_AGENT_BACKEND` | `openrouter` | `openrouter`, `gemini`, or `sarvam` |
-| `OPENROUTER_API_KEY` | — | required for the openrouter backend |
-| `SANGAM_AGENT_MODEL` | `google/gemini-2.5-flash` | any model id from openrouter.ai/models |
-| `OPENROUTER_API_BASE` | `https://openrouter.ai/api/v1` | override for a proxy/gateway |
+| `SANGAM_AGENT_BACKEND` | `sarvam` | `sarvam`, `gemini`, `vllm`, or `ollama` |
+| `SANGAM_AGENT_MODEL` | `sarvam-105b` | model id for the selected backend |
 | `GEMINI_API_KEY` | — | required when `SANGAM_AGENT_BACKEND=gemini` |
 | `SARVAM_API_KEY` | — | required when `SANGAM_AGENT_BACKEND=sarvam` (Sarvam subscription key) |
-| `SARVAM_API_BASE` | `https://api.sarvam.ai/v1` | Sarvam OpenAI-compatible chat base URL |
+| `SARVAM_API_BASE` | `https://api.sarvam.ai/v2` | Sarvam chat base URL |
 | `AVAI_ALLOWED_ORIGINS` | `*` | REST API only: comma-separated CORS origins, e.g. `https://sangam.yazhi.dev` |
 | `AVAI_RATE_LIMIT_PER_MINUTE` | `0` (off) | REST API only: `/avai/ask` calls per client per minute; over it returns `429` |
 | `AVAI_DEBUG_ERRORS` | unset | REST API only: `1` puts the provider's error text in `502` responses (dev only) |
 
-The embedding step (`backend/python/ai/vectorize.py`) uses the same
-`OPENROUTER_API_KEY`, though it reads its own `.env`.
+The embedding step (`backend/python/ai/vectorize.py`) is separate: it still
+uses an `OPENROUTER_API_KEY` from its own `.env`.
 
 ## Switching model backend
 
-- **OpenRouter (default):** set `OPENROUTER_API_KEY`; `SANGAM_AGENT_MODEL`
-  picks any OpenRouter-hosted model id (default `google/gemini-2.5-flash`,
-  confirmed via a live run to tool-call correctly through OpenRouter).
-  `google/gemma-3-27b-it` was tried first per the original plan but does
-  **not** reliably tool-call over OpenRouter — it emits the call as literal
-  `` ```tool_code `` text instead of invoking the tool — so it's documented
-  here as a known-broken option rather than removed outright, in case a
-  future OpenRouter/Gemma update fixes it.
 - **Gemini direct:** set `SANGAM_AGENT_BACKEND=gemini` and `GEMINI_API_KEY`.
-- **Sarvam AI (Tamil-first):** set `SANGAM_AGENT_BACKEND=sarvam` and
-  `SARVAM_API_KEY`; `SANGAM_AGENT_MODEL` defaults to `sarvam-105b`. Sarvam's
-  chat API is OpenAI-compatible, so it runs through LiteLLM with an
-  `api-subscription-key` header. Verify the key and model with a single call
-  before running the whole agent:
+- **Sarvam AI (default):** set `SARVAM_API_KEY`; `SANGAM_AGENT_MODEL` defaults
+  to `sarvam-105b`. `sarvam_client.py` calls Sarvam directly, with no OpenAI or
+  OpenRouter client. Verify the key and model with a single call before running
+  the whole agent:
 
   ```bash
   cd agents
@@ -357,7 +346,7 @@ The summary is derived from validated citations only; nothing is generated.
 
 Cloud Run uses `/avai/health/live` as its startup and liveness probe. The
 deploy workflow sets `AVAI_STRICT_READINESS=1`, so a missing or invalid
-`OPENROUTER_API_KEY` fails `/avai/health/ready` instead of silently serving
+`SARVAM_API_KEY` fails `/avai/health/ready` instead of silently serving
 broken traffic. Away from production the same endpoint reports `degraded`
 (HTTP 200) without a key, keeping the no-LLM test suite runnable.
 
@@ -381,7 +370,7 @@ The `/avai` frontend calls `/avai/capabilities` on load and shows a live
 
 ```bash
 docker build -f agents/avai/Dockerfile -t avai-api .
-docker run -p 8080:8080 -e OPENROUTER_API_KEY=... avai-api
+docker run -p 8080:8080 -e SARVAM_API_KEY=... avai-api
 ```
 
 `.github/workflows/deploy-avai.yml` runs the tests, builds the image, and
@@ -400,14 +389,14 @@ package name from the **current** directory, so it must run from `agents/`,
 not `agents/avai/` and not the repo root. Re-activate the venv
 (`source agents/avai/.venv/bin/activate`) if the binary is missing.
 
-**`OPENROUTER_API_KEY` appears unset even though `.env` exists**
+**`SARVAM_API_KEY` appears unset even though `.env` exists**
 The key file must be `agents/avai/.env` specifically. `config.py` anchors
 `load_dotenv()` to its own directory precisely so that running from `agents/`
 still finds it — a `.env` placed in `agents/` or at the repo root is *not*
 picked up.
 
 **The agent prints ` ```tool_code ` instead of calling a tool**
-The model you selected does not support real function calling over OpenRouter.
+The model you selected does not support real function calling.
 Known case: `google/gemma-3-27b-it`. Set
 `SANGAM_AGENT_MODEL=google/gemini-2.5-flash`.
 

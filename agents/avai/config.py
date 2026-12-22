@@ -1,10 +1,8 @@
 """Model configuration for the Sangam Avai agent swarm.
 
-Default backend is OpenRouter (via LiteLLM), so the swarm runs against any
-OpenRouter-hosted model with an OPENROUTER_API_KEY and no Google-specific
-credentials. A direct Gemini backend remains available as an alternative for
-users already holding a GEMINI_API_KEY, and a Sarvam AI backend is available
-for Tamil-first chat via SARVAM_API_KEY.
+The default backend is Sarvam AI, called directly over HTTPS with a
+SARVAM_API_KEY (see sarvam_client.py). Gemini and self-hosted models are
+available as alternatives.
 """
 
 import os
@@ -20,19 +18,12 @@ from google.adk.models.lite_llm import LiteLlm
 # the key loads regardless of invocation cwd.
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-# google/gemma-3-27b-it does NOT do real tool calling through OpenRouter as of
-# this writing — it emits the tool call as literal "```tool_code" text instead
-# of an actual function call (verified against a live agent run). Default to
-# a model confirmed to tool-call correctly over the same OpenRouter route;
-# override with SANGAM_AGENT_MODEL if that changes.
-DEFAULT_OPENROUTER_MODEL = "google/gemini-2.5-flash"
-DEFAULT_OPENROUTER_API_BASE = "https://openrouter.ai/api/v1"
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
 DEFAULT_SELF_HOSTED_MODEL = "qwen2.5-7b-instruct"
 DEFAULT_SELF_HOSTED_API_BASE = "http://127.0.0.1:8000/v1"
 DEFAULT_OLLAMA_API_BASE = "http://127.0.0.1:11434"
 DEFAULT_SARVAM_MODEL = "sarvam-105b"
-DEFAULT_SARVAM_API_BASE = "https://api.sarvam.ai/v1"
+DEFAULT_SARVAM_API_BASE = "https://api.sarvam.ai/v2"
 SELF_HOSTED_BACKENDS = {"vllm", "openai_compatible", "self_hosted"}
 
 
@@ -56,7 +47,7 @@ def get_model_config() -> dict:
     Used by /avai/health/ready and /avai/capabilities. Never returns the API
     key itself — only whether one is configured.
     """
-    backend = os.getenv("SANGAM_AGENT_BACKEND", "openrouter")
+    backend = os.getenv("SANGAM_AGENT_BACKEND", "sarvam")
     if backend == "gemini":
         model_name = os.getenv("SANGAM_AGENT_MODEL", DEFAULT_GEMINI_MODEL)
         api_base = None
@@ -65,18 +56,19 @@ def get_model_config() -> dict:
         model_name = os.getenv("SANGAM_AGENT_MODEL", "qwen2.5:3b")
         api_base = os.getenv("SANGAM_MODEL_API_BASE", DEFAULT_OLLAMA_API_BASE)
         configured = bool(api_base)
-    elif backend == "sarvam":
-        model_name = os.getenv("SANGAM_AGENT_MODEL", DEFAULT_SARVAM_MODEL)
-        api_base = os.getenv("SARVAM_API_BASE", DEFAULT_SARVAM_API_BASE)
-        configured = bool(os.getenv("SARVAM_API_KEY"))
     elif backend in SELF_HOSTED_BACKENDS:
         model_name = os.getenv("SANGAM_AGENT_MODEL", DEFAULT_SELF_HOSTED_MODEL)
         api_base = os.getenv("SANGAM_MODEL_API_BASE", DEFAULT_SELF_HOSTED_API_BASE)
         configured = bool(api_base)
+    elif backend == "sarvam":
+        model_name = os.getenv("SANGAM_AGENT_MODEL", DEFAULT_SARVAM_MODEL)
+        api_base = os.getenv("SARVAM_API_BASE", DEFAULT_SARVAM_API_BASE)
+        configured = bool(os.getenv("SARVAM_API_KEY"))
     else:
-        model_name = os.getenv("SANGAM_AGENT_MODEL", DEFAULT_OPENROUTER_MODEL)
-        api_base = os.getenv("OPENROUTER_API_BASE", DEFAULT_OPENROUTER_API_BASE)
-        configured = bool(os.getenv("OPENROUTER_API_KEY"))
+        # get_model() rejects this backend; report it as not configured.
+        model_name = os.getenv("SANGAM_AGENT_MODEL", "")
+        api_base = None
+        configured = False
     return {
         "backend": backend,
         "model": model_name,
@@ -89,15 +81,14 @@ def get_model_config() -> dict:
 def get_model(**kwargs):
     """Return the ADK-compatible model object selected by env vars.
 
-    SANGAM_AGENT_BACKEND=openrouter (default) → LiteLlm against OpenRouter.
     SANGAM_AGENT_BACKEND=gemini              → direct Gemini API model.
-    SANGAM_AGENT_BACKEND=sarvam              → Sarvam AI chat (OpenAI-compatible).
+    SANGAM_AGENT_BACKEND=sarvam (default)    → Sarvam AI, called directly.
     SANGAM_AGENT_BACKEND=vllm                → self-hosted OpenAI-compatible
                                               endpoint (vLLM/TGI/llama.cpp).
     SANGAM_AGENT_BACKEND=ollama              → local Ollama via LiteLLM's
                                               native ollama provider.
     """
-    backend = os.getenv("SANGAM_AGENT_BACKEND", "openrouter")
+    backend = os.getenv("SANGAM_AGENT_BACKEND", "sarvam")
 
     if backend == "gemini":
         from google.adk.models import Gemini
@@ -116,18 +107,13 @@ def get_model(**kwargs):
         )
 
     if backend == "sarvam":
-        # Sarvam's chat endpoint is OpenAI-compatible at /v1/chat/completions,
-        # so LiteLLM's openai/ provider works. Sarvam authenticates with the
-        # `api-subscription-key` header rather than a Bearer token; send both
-        # so either gateway convention is accepted.
-        api_key = os.getenv("SARVAM_API_KEY")
+        from .sarvam_client import SarvamClient
+
         model_name = os.getenv("SANGAM_AGENT_MODEL", DEFAULT_SARVAM_MODEL)
         api_base = os.getenv("SARVAM_API_BASE", DEFAULT_SARVAM_API_BASE)
         return LiteLlm(
-            model=f"openai/{model_name}",
-            api_base=api_base,
-            api_key=api_key,
-            extra_headers={"api-subscription-key": api_key or ""},
+            model=model_name,
+            llm_client=SarvamClient(os.getenv("SARVAM_API_KEY"), api_base),
             **kwargs,
         )
 
@@ -144,25 +130,8 @@ def get_model(**kwargs):
             **kwargs
         )
 
-    if backend == "openrouter":
-        # Read via getenv (not environ[...]) so importing this module — and
-        # anything that imports the avai package, including tool-only tests —
-        # doesn't hard-fail at import time when no key is configured yet.
-        # LiteLlm only needs a real key once a call is actually made.
-        api_key = os.getenv("OPENROUTER_API_KEY")
-        model_name = os.getenv("SANGAM_AGENT_MODEL", DEFAULT_OPENROUTER_MODEL)
-        api_base = os.getenv("OPENROUTER_API_BASE", DEFAULT_OPENROUTER_API_BASE)
-        # LiteLLM's openrouter/ prefix routes through its OpenRouter provider
-        # integration, which forwards api_base/api_key as OpenRouter expects.
-        return LiteLlm(
-            model=f"openrouter/{model_name}",
-            api_base=api_base,
-            api_key=api_key,
-            **kwargs
-        )
-
     raise ValueError(
         f"Unknown SANGAM_AGENT_BACKEND={backend!r}; expected one of "
-        "'openrouter', 'gemini', 'sarvam', 'vllm', 'openai_compatible', "
+        "'sarvam', 'gemini', 'vllm', 'openai_compatible', "
         "'self_hosted', or 'ollama'"
     )

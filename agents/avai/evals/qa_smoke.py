@@ -3,7 +3,7 @@
 Not a formal `adk eval` evalset (that needs ADK's structured trajectory
 format, a follow-up refinement) — this is a lighter, direct Runner-based
 check: does Avvaiyar actually call a tool and cite the right verse id for a
-handful of known questions? Requires a real OPENROUTER_API_KEY (or
+handful of known questions? Requires a real SARVAM_API_KEY (or
 GEMINI_API_KEY with SANGAM_AGENT_BACKEND=gemini); costs real API calls.
 
 Usage (from agents/, so `avai` resolves as a package):
