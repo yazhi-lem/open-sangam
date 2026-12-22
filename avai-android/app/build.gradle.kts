@@ -31,6 +31,19 @@ android {
         buildConfigField("String", "AVAI_MODEL_URL", "\"${setting("AVAI_MODEL_URL")}\"")
         buildConfigField("String", "AVAI_MODEL_PRIMARY", "\"${setting("AVAI_MODEL_PRIMARY").ifEmpty { "avai" }}\"")
         buildConfigField("String", "AVAI_MODEL_FALLBACK", "\"${setting("AVAI_MODEL_FALLBACK")}\"")
+
+        // On-device model (llama.cpp). Phones are arm64; x86_64 is for the emulator.
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        externalNativeBuild {
+            cmake {
+                // -PllamaCppDir=/path/to/llama.cpp-1.2.0 builds from a local tree, with no download.
+                setting("llamaCppDir").takeIf { it.isNotBlank() }?.let { arguments += "-DLLAMA_CPP_DIR=$it" }
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake { path = file("src/main/cpp/CMakeLists.txt") }
     }
 
     buildFeatures {

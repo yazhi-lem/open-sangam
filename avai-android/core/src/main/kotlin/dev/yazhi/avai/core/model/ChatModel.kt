@@ -48,7 +48,13 @@ sealed class ModelError(message: String, cause: Throwable? = null) : Exception(m
 
     /** The reply was not what the caller asked for (e.g. not JSON). */
     class BadReply(detail: String) : ModelError("bad reply: $detail")
+
+    /** The on-device model could not load or run (out of memory, prompt longer than its context). */
+    class LocalFailed(val reason: LocalReason, detail: String = "") : ModelError("on-device: $reason $detail")
 }
+
+/** Why the on-device engine stopped, so the app can say it plainly in Tamil. */
+enum class LocalReason { LOAD_FAILED, PROMPT_TOO_LONG, DECODE_FAILED }
 
 /** Used when a build has no endpoint: every call fails visibly, never silently. */
 object UnconfiguredModel : ChatModel {
