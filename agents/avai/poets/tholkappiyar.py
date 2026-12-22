@@ -1,9 +1,14 @@
 """தொல்காப்பியர் (Tholkappiyar) — Agam/Puram structure, scenario & prosody specialist."""
 
+import asyncio
+import logging
+from collections.abc import AsyncGenerator
 from typing import Optional
 
 from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.agents.callback_context import CallbackContext
+from google.adk.agents.invocation_context import InvocationContext
+from google.adk.events.event import Event
 from google.genai import types
 from pydantic import PrivateAttr
 
@@ -18,15 +23,32 @@ from ..tools import (
     search_verses,
 )
 
+logger = logging.getLogger(__name__)
+
+# The step normally takes 1-3 seconds. sarvam-105b sometimes never finishes the
+# JSON (3 of 6 runs, 23 Dec 2026), and the finished answer was lost with it.
+FORMAT_SECONDS = 10.0
+
 _tholkappiyar_researcher = LlmAgent(
     name="_tholkappiyar_researcher",
     model=get_model(),
     description="பாடல்களையும் அகம்/புறம் சூழல்களையும் திரட்டித் தெளிவாகப் பகுக்கும் முகவர்.",
     instruction=THOLKAPPIYAR_INSTRUCTION,
-    tools=[get_verse, search_verses, get_tinai_context, analyze_prosody, get_colophon_metadata],
+    tools=[
+        get_verse,
+        search_verses,
+        get_tinai_context,
+        analyze_prosody,
+        get_colophon_metadata,
+    ],
 )
 
-_VERSE_TOOLS = {"get_verse", "search_verses", "get_colophon_metadata", "analyze_prosody"}
+_VERSE_TOOLS = {
+    "get_verse",
+    "search_verses",
+    "get_colophon_metadata",
+    "analyze_prosody",
+}
 
 
 def _skip_without_verse(callback_context: CallbackContext) -> Optional[types.Content]:
@@ -47,7 +69,33 @@ def _skip_without_verse(callback_context: CallbackContext) -> Optional[types.Con
     return types.Content(role="model", parts=[types.Part(text=prose)])
 
 
-_tholkappiyar_formatter = LlmAgent(
+class _BoundedFormatter(LlmAgent):
+    """Give up on the Scenario JSON after a deadline; the prose answer stands."""
+
+    async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:
+        async def collect() -> list[Event]:
+            return [event async for event in super(_BoundedFormatter, self)._run_async_impl(ctx)]
+
+        try:
+            events = await asyncio.wait_for(collect(), FORMAT_SECONDS)
+        except asyncio.TimeoutError:
+            logger.warning("scenario JSON not ready in %ss; keeping the prose", FORMAT_SECONDS)
+            events = [Event(author=self.name, invocation_id=ctx.invocation_id, content=_prose(ctx))]
+        for event in events:
+            yield event
+
+
+def _prose(ctx: InvocationContext) -> types.Content:
+    """The researcher's last answer, for a poet who called Tholkappiyar as a tool."""
+    for event in reversed(ctx.session.events):
+        if event.author == _tholkappiyar_researcher.name and event.content:
+            text = "".join(part.text or "" for part in event.content.parts or [])
+            if text.strip():
+                return types.Content(role="model", parts=[types.Part(text=text)])
+    return types.Content(role="model", parts=[types.Part(text="")])
+
+
+_tholkappiyar_formatter = _BoundedFormatter(
     name="_tholkappiyar_formatter",
     model=get_model(),
     description="கட்டமைக்கப்பட்ட வடிவத்தில் அகம்/புற சூழலை ஒழுங்குபடுத்தும் முகவர்.",
