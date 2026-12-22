@@ -1,7 +1,10 @@
 import json
+import unicodedata
+
+import pytest
 
 from avai.tools import tinai as tinai_tool
-from avai.tools.tinai import get_tinai_context
+from avai.tools.tinai import get_tinai_context, normalize_tinai
 
 TINAIS = {"kurinji", "mullai", "marutam", "neytal", "palai"}
 MUPPORUL_KEYS = ("mudhalporul", "karupporul", "uripporul")
@@ -52,3 +55,33 @@ def test_regenerated_tinai_context_still_yields_mupporul(monkeypatch):
     assert context["mudhalporul"]["nilam"]  # curated half
     assert context["uripporul"]["ta"]
     assert context["karupporul"]["deity"] == ["முருகன்"]
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("kurinji", "kurinji"),
+        ("Kurinji", "kurinji"),
+        ("  MULLAI  ", "mullai"),
+        ("kurunji", "kurinji"),
+        ("marutham", "marutam"),
+        ("neythal", "neytal"),
+        ("குறிஞ்சி", "kurinji"),
+        (unicodedata.normalize("NFD", "குறிஞ்சி"), "kurinji"),
+        ("முல்லை", "mullai"),
+        ("மருதம்", "marutam"),
+        ("நெய்தல்", "neytal"),
+        ("பாலை", "palai"),
+    ],
+)
+def test_normalize_tinai_supported_inputs(raw, expected):
+    assert normalize_tinai(raw) == expected
+    assert get_tinai_context(raw) == get_tinai_context(expected)
+
+
+@pytest.mark.parametrize("raw", ["unknown", "Unknown", "puram", "kanchi", "not_a_tinai"])
+def test_normalize_tinai_preserves_unsupported_values(raw):
+    assert normalize_tinai(raw) == raw.strip().lower()
+    result = get_tinai_context(raw)
+    assert "error" in result
+    assert repr(raw) in result["error"]
