@@ -21,7 +21,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .. import auth, config, health, persistence, rate_limit, safety, scope, telemetry
 from ..citation_validator import PulavarCitationValidator
 from ..discussion import DiscussionError, run_discussion
-from ..output_contract import finalize_text
+from ..output_contract import finalize_text, reader_text
 from ..poets.avvaiyar import avvaiyar_agent
 from ..poets.kapilar import kapilar_agent
 from ..poets.nakkirar import nakkirar_agent
@@ -503,6 +503,7 @@ async def ask(
     provider, model_name = _MODEL_LABEL.split(":", 1)
     start = time.monotonic()
     final_text = ""
+    spoken: list[tuple[str, str]] = []
     token_in_total = 0
     token_out_total = 0
     try:
@@ -515,7 +516,8 @@ async def ask(
             if event.content and event.content.parts:
                 for part in event.content.parts:
                     if part.text:
-                        final_text += part.text
+                        spoken.append((getattr(event, "author", ""), part.text))
+        final_text = reader_text(spoken)
     except Exception as exc:
         # Provider errors can carry request ids, quota details or key hints;
         # log them server-side and give the public a generic message.
@@ -708,6 +710,7 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
         )
         content = types.Content(role="user", parts=[types.Part(text=prompt)])
         text = ""
+        spoken: list[tuple[str, str]] = []
         token_in = token_out = 0
         start = time.monotonic()
         status = "ok"
@@ -721,7 +724,8 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
                 if event.content and event.content.parts:
                     for part in event.content.parts:
                         if part.text:
-                            text += part.text
+                            spoken.append((getattr(event, "author", ""), part.text))
+            text = reader_text(spoken)
         except Exception as exc:
             status = "error"
             telemetry.inc(

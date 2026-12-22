@@ -84,6 +84,28 @@ class FinalAnswer:
         )
 
 
+# Tholkappiyar's second step turns prose into Scenario JSON for other code. A
+# reader has already received the prose, so the JSON is never part of an answer.
+_STRUCTURED_AUTHORS = frozenset({"_tholkappiyar_formatter"})
+
+
+def reader_text(parts: list[tuple[str, str]]) -> str:
+    """Join one turn's ``(author, text)`` events into the text a reader sees.
+
+    Leaves out structured helper output, and an earlier text that a later one
+    repeats in full (Paranar's painter quotes the researcher's whole scene).
+    """
+    texts = [text for author, text in parts if author not in _STRUCTURED_AUTHORS]
+    if not any(text.strip() for text in texts):
+        texts = [text for _, text in parts]
+    kept = [
+        text
+        for i, text in enumerate(texts)
+        if not text.strip() or not any(text.strip() in later for later in texts[i + 1 :])
+    ]
+    return "".join(kept)
+
+
 def _mupporul_from_tinai(tinai: str):
     """Build the Track C data object for one tiṇai, or None when incomplete."""
     context = get_tinai_context(tinai)
@@ -204,5 +226,6 @@ __all__ = [
     "HARNESS_REJECTION_TEXT",
     "attach_mupporul",
     "finalize_text",
+    "reader_text",
     "run_muppal_harness",
 ]
