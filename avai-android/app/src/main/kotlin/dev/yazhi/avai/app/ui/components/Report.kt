@@ -15,9 +15,9 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -27,15 +27,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import dev.yazhi.avai.app.AvaiApplication
 import dev.yazhi.avai.app.BuildConfig
+import dev.yazhi.avai.app.Filing
+import dev.yazhi.avai.app.ReportFilings
 import dev.yazhi.avai.app.ui.Ta
 import dev.yazhi.avai.core.report.ContentReport
 import dev.yazhi.avai.core.report.Filed
 import dev.yazhi.avai.core.report.ReportReason
 import dev.yazhi.avai.core.report.ReportSurface
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import dev.yazhi.avai.core.report.takeGraphemes
 
 private fun ReportReason.ta() = when (this) {
     ReportReason.OFFENSIVE -> Ta.REASON_OFFENSIVE
@@ -49,10 +48,9 @@ private fun ReportReason.ta() = when (this) {
  * an optional note) and files the report without leaving the app, as Google
  * Play's AI-Generated Content policy requires.
  *
- * Filing runs on the app container's scope, not this composable's, so scrolling
- * the item away, leaving the screen or rotating mid-send cannot cut a report in
- * half. The link is disabled while a report is in flight, so one tap files one
- * report.
+ * Filing and its state live in the app container ([ReportFilings]), not in this
+ * composable, so rotating, leaving the screen or scrolling the item away and
+ * back always shows where the report really is. One tap files one report.
  */
 @Composable
 fun ReportAction(
@@ -62,21 +60,28 @@ fun ReportAction(
     citations: List<String> = emptyList(),
     modifier: Modifier = Modifier,
 ) {
-    val container = (LocalContext.current.applicationContext as AvaiApplication).container
-    val uiScope = rememberCoroutineScope()
+    val filings = (LocalContext.current.applicationContext as AvaiApplication).container.filings
+    val key = ReportFilings.keyOf(surface.code, content)
+    val states by filings.states.collectAsState()
     var open by rememberSaveable { mutableStateOf(false) }
-    var sending by rememberSaveable(content) { mutableStateOf(false) }
-    var outcome by rememberSaveable(content) { mutableStateOf<String?>(null) }
 
     Column(modifier) {
-        val shown = outcome
-        if (shown == null) {
-            TextButton(onClick = { open = true }, enabled = !sending) {
-                Text(if (sending) Ta.REPORTING else Ta.REPORT, style = MaterialTheme.typography.labelMedium)
+        when (val f = states[key]) {
+            null, Filing.Sending -> TextButton(onClick = { open = true }, enabled = f == null) {
+                Text(if (f == null) Ta.REPORT else Ta.REPORTING, style = MaterialTheme.typography.labelMedium)
             }
-        } else {
-            Text(shown, style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            else -> Text(
+                when (f) {
+                    is Filing.Done -> when (f.filed) {
+                        Filed.SENT -> Ta.REPORT_SENT
+                        Filed.QUEUED -> Ta.REPORT_QUEUED
+                        Filed.NOT_CONFIGURED -> Ta.REPORT_NOT_CONFIGURED
+                    }
+                    else -> Ta.REPORT_FAILED
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 
@@ -84,33 +89,11 @@ fun ReportAction(
         onDismiss = { open = false },
         onSend = { reason, note ->
             open = false
-            sending = true
-            val report = ContentReport.of(
+            filings.file(key, ContentReport.of(
                 surface = surface, reason = reason, content = content,
                 appVersion = BuildConfig.VERSION_NAME, pulavar = pulavar,
                 citations = citations, note = note,
-            )
-            val job = container.scope.async { container.reports.file(report) }
-            uiScope.launch {
-                outcome = try {
-                    when (job.await()) {
-                        Filed.SENT -> Ta.REPORT_SENT
-                        Filed.QUEUED -> Ta.REPORT_QUEUED
-                        Filed.NOT_CONFIGURED -> Ta.REPORT_NOT_CONFIGURED
-                    }
-                } catch (e: CancellationException) {
-                    throw e // the screen went away; the report keeps going on the app scope
-                } catch (e: Exception) {
-                    Ta.REPORT_FAILED
-                } finally {
-                    sending = false
-                }
-                if (outcome == Ta.REPORT_FAILED) {
-                    // Let the reader try again rather than hide the link.
-                    delay(4_000)
-                    outcome = null
-                }
-            }
+            ))
         },
     )
 }
@@ -120,6 +103,7 @@ private fun ReportDialog(onDismiss: () -> Unit, onSend: (ReportReason, String) -
     // Saved across rotation with the dialog itself.
     var reasonCode by rememberSaveable { mutableStateOf<String?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
+    var clipped by rememberSaveable { mutableStateOf(false) }
     val reason = reasonCode?.let { ReportReason.byCode(it) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -145,11 +129,22 @@ private fun ReportDialog(onDismiss: () -> Unit, onSend: (ReportReason, String) -
                 }
                 OutlinedTextField(
                     value = note,
-                    // Refuse input past the limit rather than cut it, so an IME
-                    // composition or a Tamil letter is never split.
-                    onValueChange = { if (it.length <= ContentReport.MAX_NOTE) note = it },
+                    // Typing past the limit is refused, so an IME composition is never
+                    // cut. A paste that overflows keeps whole letters up to the limit,
+                    // and the counter turns to an error so the reader sees it.
+                    onValueChange = {
+                        when {
+                            it.length <= ContentReport.MAX_NOTE -> { note = it; clipped = false }
+                            it.length - note.length > 1 -> {
+                                note = takeGraphemes(it, ContentReport.MAX_NOTE); clipped = true
+                            }
+                        }
+                    },
                     placeholder = { Text(Ta.REPORT_NOTE_HINT) }, minLines = 2, maxLines = 4,
-                    supportingText = { Text(Ta.noteCount(note.length, ContentReport.MAX_NOTE)) },
+                    isError = clipped,
+                    supportingText = {
+                        Text(if (clipped) Ta.NOTE_CLIPPED else Ta.noteCount(note.length, ContentReport.MAX_NOTE))
+                    },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(Ta.REPORT_WHAT_GOES, style = MaterialTheme.typography.labelSmall,

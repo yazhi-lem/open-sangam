@@ -108,6 +108,9 @@ class AppContainer(app: Application) {
         sink = HttpReportSink.forUrl(BuildConfig.AVAI_REPORT_URL),
     )
 
+    /** Report-link state that outlives any one screen. */
+    val filings = ReportFilings(reports, scope)
+
     init {
         // Deliver anything filed while offline. Also retried each time a report is filed.
         scope.launch(Dispatchers.IO) {

@@ -105,10 +105,13 @@ database v2) first and its row is deleted once delivered, so a report made
 offline is not lost. The outbox keeps at most 50 reports (oldest dropped) and
 is read 10 rows at a time. One mutex guards filing and flushing, so a report is
 never posted twice by two passes; each report also carries a random `id` the
-server can use to drop a resend. A network error, timeout, 5xx, 408, 429 or
-redirect keeps every row for the next pass; any other 4xx drops that one row,
-so it cannot block newer reports. Filing runs on the app container's scope, so
-leaving the screen mid-send does not cut it short.
+server can use to drop a resend. Only a rejection of one report's own payload
+(400, 413, 415, 422) drops that row, so it cannot block newer reports; every
+other failure (network, timeout, redirect, 5xx, and 401, 403, 404, 405, 408,
+429, which fail every row alike) keeps all rows for the next pass. At most
+64 KB of a response is read. Filing and each link's state live in the app
+container (`ReportFilings`), so leaving the screen, rotating or scrolling an
+item away mid-send neither cuts the report short nor leaves the link stuck.
 
 A report carries only: `id` (random, per report), `surface`, `reason`,
 `pulavar`, `content` (the flagged text), `citations`, `note`, `appVersion` and
@@ -117,8 +120,8 @@ A report carries only: `id` (random, per report), `surface`, `reason`,
 letter is never split.
 
 Build-time setting `AVAI_REPORT_URL`: a Yazhi-run endpoint that accepts the
-JSON with a POST. Only an absolute `https://` URL is used; anything else is
-treated as unset. Without it, reports stay on the phone and the reader is told
+JSON with a POST. A non-empty value that is not an absolute `https://` URL
+fails the build. Without it, reports stay on the phone and the reader is told
 that this build cannot send them yet. The endpoint does not exist yet; it must
 before a Play submission.
 

@@ -22,6 +22,7 @@ import java.net.InetSocketAddress
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -134,11 +135,31 @@ class ReportTest {
 
     @Test
     fun `server errors and rate limits keep every row`() = runTest {
-        for (status in listOf(500, 503, 429, 408, 302)) {
+        for (status in listOf(500, 503, 429, 408, 302, 401, 403, 404, 405)) {
             val outbox = MemoryOutbox()
             val desk = ReportDesk(outbox, ReportSink { throw ModelError.Http(status, "") })
             assertEquals(Filed.QUEUED, desk.file(sample()))
             assertEquals(1, outbox.rows.size, "status $status")
+        }
+    }
+
+    @Test
+    fun `only payload rejections drop a row`() {
+        for (s in listOf(400, 413, 415, 422)) assertTrue(ReportDesk.isPermanent(s), "$s")
+        for (s in listOf(401, 403, 404, 405, 408, 409, 429, 500, 302)) assertFalse(ReportDesk.isPermanent(s), "$s")
+    }
+
+    @Test
+    fun `an auth or route error keeps the whole outbox`() = runTest {
+        val outbox = MemoryOutbox()
+        var status = 0
+        val desk = ReportDesk(outbox, ReportSink { if (status != 0) throw ModelError.Http(status, "") })
+        status = 503
+        repeat(3) { desk.file(sample(note = "n$it")) }
+        for (s in listOf(401, 403, 404, 405)) {
+            status = s
+            assertEquals(0, desk.flush())
+            assertEquals(3, outbox.rows.size, "status $s")
         }
     }
 
@@ -195,6 +216,12 @@ class ReportTest {
                 ex.sendResponseHeaders(status, -1)
                 ex.close()
             }
+            createContext("/big") { ex ->
+                ex.requestBody.readBytes()
+                ex.sendResponseHeaders(200, 0)
+                ex.responseBody.use { out -> val chunk = ByteArray(64 * 1024); repeat(64) { out.write(chunk) } }
+                ex.close()
+            }
             createContext("/elsewhere") { ex -> seen += Triple("REDIRECTED", null, ""); ex.sendResponseHeaders(200, -1); ex.close() }
             start()
         }
@@ -209,6 +236,14 @@ class ReportTest {
             assertEquals("POST", method)
             assertEquals("application/json; charset=utf-8", type)
             assertEquals(sample().content, ContentReport.fromJson(body).content)
+        } finally { s.stop(0) }
+    }
+
+    @Test
+    fun `http sink reads only a bounded part of a large response`() = runTest {
+        val s = server(200, mutableListOf())
+        try {
+            HttpReportSink.forTestUrl("http://127.0.0.1:${s.address.port}/big", readTimeoutMs = 5_000).send(sample())
         } finally { s.stop(0) }
     }
 

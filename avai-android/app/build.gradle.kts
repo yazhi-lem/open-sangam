@@ -39,6 +39,11 @@ android {
         buildConfigField("String", "AVAI_MODEL_PRIMARY", "\"${literal("AVAI_MODEL_PRIMARY").ifEmpty { "avai" }}\"")
         buildConfigField("String", "AVAI_MODEL_FALLBACK", "\"${literal("AVAI_MODEL_FALLBACK")}\"")
         // Where flagged model output is reported (Play AI-Generated Content policy). Empty: reports wait on the phone.
+        literal("AVAI_REPORT_URL").takeIf { it.isNotEmpty() }?.let { u ->
+            require(Regex("^https://[^/?#\\s]+(/\\S*)?$").matches(u)) {
+                "AVAI_REPORT_URL must be an absolute https:// URL; leave it empty to keep reports on the phone"
+            }
+        }
         buildConfigField("String", "AVAI_REPORT_URL", "\"${literal("AVAI_REPORT_URL")}\"")
 
         // On-device model (llama.cpp). Phones are arm64; x86_64 is for the emulator.

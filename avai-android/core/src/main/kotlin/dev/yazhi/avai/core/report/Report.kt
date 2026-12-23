@@ -127,6 +127,19 @@ class HttpReportSink private constructor(
 ) : ReportSink {
 
     companion object {
+        /** The most response bytes read and thrown away after a send. */
+        const val DRAIN_LIMIT = 64 * 1024
+
+        private fun drain(s: java.io.InputStream) {
+            val buf = ByteArray(8 * 1024)
+            var left = DRAIN_LIMIT
+            while (left > 0) {
+                val n = s.read(buf, 0, minOf(buf.size, left))
+                if (n < 0) return
+                left -= n
+            }
+        }
+
         /** A sink for [url], or null when [url] is blank or not an absolute https URL. */
         fun forUrl(url: String, connectTimeoutMs: Int = 10_000, readTimeoutMs: Int = 15_000): HttpReportSink? =
             parse(url, "https")?.let { HttpReportSink(it, connectTimeoutMs, readTimeoutMs) }
@@ -166,8 +179,9 @@ class HttpReportSink private constructor(
         try {
             conn.outputStream.use { it.write(report.toJson().toByteArray(Charsets.UTF_8)) }
             val status = conn.responseCode
-            // Drain the body so the connection can be reused by the next report.
-            runCatching { (if (status < 400) conn.inputStream else conn.errorStream)?.use { s -> s.readBytes() } }
+            // Drain at most DRAIN_LIMIT bytes so the connection can be reused, without
+            // buffering a large or misconfigured response.
+            runCatching { (if (status < 400) conn.inputStream else conn.errorStream)?.use { drain(it) } }
             if (status !in 200..299) throw ModelError.Http(status, "")
         } catch (e: ModelError) {
             throw e
@@ -230,9 +244,10 @@ class ReportDesk(private val outbox: ReportOutbox, private val sink: ReportSink?
     suspend fun flush(): Int = lock.withLock { flushLocked().size }
 
     /**
-     * A transient failure (network, timeout, 5xx, 408, 429, a redirect) stops
-     * the pass and keeps every row for the next one. A permanent rejection
-     * (any other 4xx) drops that row, so one bad report cannot block the rest.
+     * Only a rejection of this report's own payload (400, 413, 415, 422) drops
+     * that row, so one bad report cannot block the rest. Every other failure
+     * (network, timeout, a redirect, 5xx, and also 401, 403, 404, 405, 408, 429,
+     * which would fail every row alike) stops the pass and keeps every row.
      */
     private suspend fun flushLocked(): Set<Long> {
         val sink = sink ?: return emptySet()
@@ -274,6 +289,9 @@ class ReportDesk(private val outbox: ReportOutbox, private val sink: ReportSink?
         /** Rows read from the outbox at a time. */
         const val BATCH = 10
 
-        fun isPermanent(status: Int) = status in 400..499 && status != 408 && status != 429
+        /** Statuses that reject this one report's payload, not the endpoint as a whole. */
+        val PAYLOAD_REJECTIONS = setOf(400, 413, 415, 422)
+
+        fun isPermanent(status: Int) = status in PAYLOAD_REJECTIONS
     }
 }
