@@ -1,5 +1,8 @@
-"""Tests for Avai's default personal Agam/Puram wellness mode, Nakkirar entry,
+"""Tests for Avai's personal Agam/Puram wellness mode, Nakkirar entry,
 colloquial pure Tamil guidance, and Swagger/OpenAPI/Postman documentation.
+
+Personal mode is opt-in (#288 review, item 1): these tests turn it on with
+``AVAI_STRICT_MODE=0`` instead of relying on an unset environment.
 """
 
 from types import SimpleNamespace
@@ -11,6 +14,7 @@ from avai import config, health
 from avai.api import app as app_module
 from avai.instructions import (
     AVVAIYAR_INSTRUCTION,
+    SESSION_FOCUS_STATE_KEY,
     KAPILAR_INSTRUCTION,
     NAKKIRAR_INSTRUCTION,
     PARANAR_INSTRUCTION,
@@ -21,10 +25,16 @@ from avai.instructions import (
 client = TestClient(app_module.app)
 
 
-def _fake_run(reply_text: str, captured: list[str] | None = None):
-    async def _run(*, user_id, session_id, new_message):
+def _fake_run(
+    reply_text: str,
+    captured: list[str] | None = None,
+    states: list[dict] | None = None,
+):
+    async def _run(*, user_id, session_id, new_message, state_delta=None):
         if captured is not None:
             captured.append(new_message.parts[0].text)
+        if states is not None:
+            states.append(dict(state_delta or {}))
         yield SimpleNamespace(content=SimpleNamespace(parts=[SimpleNamespace(text=reply_text)]))
 
     return _run
@@ -32,14 +42,24 @@ def _fake_run(reply_text: str, captured: list[str] | None = None):
 
 @pytest.fixture(autouse=True)
 def _clean_state(monkeypatch):
-    monkeypatch.delenv("AVAI_STRICT_MODE", raising=False)
+    # Personal mode is an explicit opt-in, not the default (#288 review, item 1).
+    monkeypatch.setenv("AVAI_STRICT_MODE", "0")
     app_module.sessions._sessions.clear()
     yield
     app_module.sessions._sessions.clear()
 
 
-def test_default_mode_is_personal_not_strict():
+def test_default_mode_is_strict_and_personal_is_opt_in(monkeypatch):
+    monkeypatch.delenv("AVAI_STRICT_MODE", raising=False)
+    assert config.is_strict_mode() is True
+
+    monkeypatch.setenv("AVAI_STRICT_MODE", "0")
     assert config.is_strict_mode() is False
+
+
+def test_typo_in_strict_env_keeps_gates_on(monkeypatch):
+    monkeypatch.setenv("AVAI_STRICT_MODE", "ture")
+    assert config.is_strict_mode() is True
 
 
 @pytest.mark.parametrize(
@@ -70,11 +90,14 @@ def test_nakkirar_is_default_entry_for_all_messages(monkeypatch, message):
     assert body["response_text"] == reply
 
 
-def test_agam_and_puram_focus_hints_and_metadata(monkeypatch):
+def test_focus_hint_travels_as_instruction_context_not_user_content(monkeypatch):
     captured: list[str] = []
+    states: list[dict] = []
     reply = "மன அழுத்தம் அதிகமா இருக்குனா கொஞ்சம் மூச்சு விட்டு நிதானமாப் பேசலாம்."
     monkeypatch.setattr(
-        app_module._RUNNERS["nakkirar"], "run_async", _fake_run(reply, captured)
+        app_module._RUNNERS["nakkirar"],
+        "run_async",
+        _fake_run(reply, captured, states),
     )
 
     resp_agam = client.post(
@@ -83,7 +106,10 @@ def test_agam_and_puram_focus_hints_and_metadata(monkeypatch):
     )
     assert resp_agam.status_code == 200
     assert resp_agam.json()["metadata"]["session_focus"] == "agam"
-    assert "அகம்" in captured[-1]
+    # The guidance is the application's voice: it goes in session state, which
+    # the agent instruction provider reads, never onto the reader's turn.
+    assert "அகம்" in states[-1][SESSION_FOCUS_STATE_KEY]
+    assert "அகம்" not in captured[-1]
 
     resp_puram = client.post(
         "/avai/ask",
@@ -91,7 +117,35 @@ def test_agam_and_puram_focus_hints_and_metadata(monkeypatch):
     )
     assert resp_puram.status_code == 200
     assert resp_puram.json()["metadata"]["session_focus"] == "puram"
-    assert "புறம்" in captured[-1]
+    assert "புறம்" in states[-1][SESSION_FOCUS_STATE_KEY]
+    assert "புறம்" not in captured[-1]
+
+
+def test_auto_focus_clears_the_previous_hint(monkeypatch):
+    states: list[dict] = []
+    monkeypatch.setattr(
+        app_module._RUNNERS["nakkirar"],
+        "run_async",
+        _fake_run("சரிங்க, சேர்ந்து யோசிக்கலாம்.", states=states),
+    )
+
+    client.post("/avai/ask", json={"message": "மனசு குழப்பமா இருக்கு", "session_focus": "agam"})
+    client.post("/avai/ask", json={"message": "வணக்கம்"})
+
+    assert states[0][SESSION_FOCUS_STATE_KEY]
+    assert states[1][SESSION_FOCUS_STATE_KEY] == ""
+
+
+def test_strict_env_cannot_be_weakened_by_request(monkeypatch):
+    monkeypatch.setenv("AVAI_STRICT_MODE", "1")
+    reply = "This is a warm reply with ஜனம் and helpful guidance for your day."
+    monkeypatch.setattr(app_module._RUNNERS["nakkirar"], "run_async", _fake_run(reply))
+
+    resp = client.post("/avai/ask", json={"message": "feeling stressed today", "strict": False})
+
+    assert resp.status_code == 200
+    # AVAI_STRICT_MODE=1 is a floor: the caller asked for lenient and did not get it.
+    assert resp.json()["metadata"]["mode"] == "scholar"
 
 
 def test_lenient_mode_keeps_real_citations_and_drops_fake_ones(monkeypatch):
@@ -108,8 +162,12 @@ def test_lenient_mode_keeps_real_citations_and_drops_fake_ones(monkeypatch):
     assert resp.status_code == 200
     body = resp.json()
     assert body["is_abstained"] is False
-    assert body["response_text"] == reply
     assert [c["verse_id"] for c in body["citations"]] == ["kurunthokai_100"]
+    # The fabricated ID is stripped from the text, not left standing in prose.
+    assert "not_a_poem_999" not in body["response_text"]
+    assert "[kurunthokai_100]" in body["response_text"]
+    assert body["evidence_status"] == "partially_verified"
+    assert body["pulavar_answer"]["confidence_score"] == pytest.approx(0.3)
 
 
 def test_lenient_mode_does_not_block_on_loan_words_or_english_text(monkeypatch):
@@ -188,6 +246,33 @@ def test_lenient_discuss_runs_even_with_zero_corpus_hits(monkeypatch):
     assert d["summary"]["accepted"] is True
     assert len(d["turns"]) == 8
     assert all(turn["accepted"] for turn in d["turns"])
+
+
+def test_artifact_records_mode_focus_and_evidence_status(monkeypatch):
+    import json
+
+    from avai.store import artifacts
+
+    monkeypatch.setattr(
+        app_module._RUNNERS["nakkirar"],
+        "run_async",
+        _fake_run("உங்க உணர்வு புரியுதுங்க, சேர்ந்து யோசிக்கலாம்."),
+    )
+
+    resp = client.post(
+        "/avai/ask",
+        json={"message": "மனசு குழப்பமா இருக்கு", "session_focus": "agam"},
+    )
+    assert resp.status_code == 200
+
+    record = json.loads(
+        artifacts.DATASET_FILE.read_text(encoding="utf-8").splitlines()[-1]
+    )
+    # A stored personal reply must stay distinguishable from a scholarly one
+    # after the request is gone (#288 review, item 2).
+    assert record["mode"] == "personal"
+    assert record["session_focus"] == "agam"
+    assert record["evidence_status"] == "conversational"
 
 
 def test_instructions_use_colloquial_pure_tamil_and_agam_puram():

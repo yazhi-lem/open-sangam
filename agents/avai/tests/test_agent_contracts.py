@@ -11,6 +11,8 @@ from avai import health
 from avai.api.app import _PULAVAR_AGENTS, _PULAVAR_TO_DEFAULT_WORKFLOW, _WORKFLOW_TO_PULAVAR
 from avai.swarm import active_topology, poets
 
+from .conftest import resolved_instruction
+
 AGENT_IDS = {"nakkirar", "avvaiyar", "kapilar", "tholkappiyar", "paranar"}
 
 EXPECTED_TOOLS = {
@@ -46,7 +48,8 @@ def test_agent_has_metadata_and_expected_tools(agent_id):
     assert agent.name == agent_id
     assert agent.description and agent.description.strip()
     if hasattr(agent, "instruction"):
-        assert agent.instruction and agent.instruction.strip()
+        instruction = resolved_instruction(agent)
+        assert instruction and instruction.strip()
     if hasattr(agent, "model"):
         assert agent.model is not None
 

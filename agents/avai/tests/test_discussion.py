@@ -336,7 +336,7 @@ def _patch_runners(monkeypatch, answer=faithful_speaker):
     for name in ("nakkirar", *DEFAULT_PARTICIPANTS):
 
         def make(pulavar):
-            async def run_async(*, user_id, session_id, new_message):
+            async def run_async(*, user_id, session_id, new_message, state_delta=None):
                 yield _FakeEvent(await answer(pulavar, new_message.parts[0].text))
 
             return run_async

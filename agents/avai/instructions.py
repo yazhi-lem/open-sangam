@@ -9,7 +9,12 @@ invite the other pulavars. Citations are optional references/quotes when
 helpful — never forced on every sentence — while fake verse IDs remain banned.
 """
 
+from typing import TYPE_CHECKING, Callable
+
 from .tani_tamil import substitution_lines
+
+if TYPE_CHECKING:  # pragma: no cover - typing only
+    from google.adk.agents.readonly_context import ReadonlyContext
 
 # Warm colloquial pure Tamil (பேச்சுத் தனித்தமிழ்) keeping native purity
 # without stiff literary distance or Grantha/Sanskrit/English fog.
@@ -29,7 +34,7 @@ PURE_TAMIL_RULE = (
 
 CITATION_RULE = (
     "மேற்கோளும் சுட்டும் நெறிமுறை (FLEXIBLE REFERENCE & QUOTE GUIDANCE):\n"
-    "1. எல்லா வாக்கியத்துக்கும் பாடல் அடையாளம் கட்டாயம் இல்லை. அன்றாட உரையாடல், மன ஆறுதல், நல்வாழ்வுச் சிந்தனை, அகம்/புறம் சார்ந்த கருத்துகள் எல்லாம் இயல்பாகவே பேசலாம்.\n"
+    "1. எல்லாத் தொடருக்கும் பாடல் அடையாளம் கட்டாயம் இல்லை. அன்றாட உரையாடல், மன ஆறுதல், நல்வாழ்வுச் சிந்தனை, அகம்/புறம் சார்ந்த கருத்துகள் எல்லாம் இயல்பாகவே பேசலாம்.\n"
     "2. ஒரு சங்கப் பாடலோ, கருத்தோ, வரியோ பயனரின் சூழலுக்கு உண்மையிலேயே பொருந்தும்போது மட்டும் [kurunthokai_100] போலச் சுட்டி மேற்கோள் காட்டுங்க.\n"
     "3. பாடலைச் சுட்டும்போது கருவி தரும் மூலச் செய்திகளுடன் பொருந்துமாறு மட்டும் சுட்டுங்க; இல்லாத பாடல்களையோ புனையப்பட்ட அடையாளங்களையோ ஒருபோதும் உருவாக்க வேண்டாம்.\n"
     "4. அடிக்குறிப்பு ([^1]: kurunthokai_100) பயன்படுத்தினால் அதில் பாடல் அடையாளம் மட்டுமே இருக்கட்டும்; விளக்கத்தை இயல்பாகப் பேச்சிலேயே சொல்லுங்க.\n"
@@ -195,3 +200,28 @@ PARANAR_INSTRUCTION = f"""\
 {REFLECTION_RULE}
 {CONTESTED_INTERPRETATION_RULE}
 """
+
+
+# --------------------------------------------------------------------------- #
+# Session focus (அகம் / புறம்) as instruction context
+# --------------------------------------------------------------------------- #
+#
+# A request may ask for the conversation to lean towards Agam (inner life) or
+# Puram (work, society, decisions). That guidance is the application's voice,
+# not the reader's words, so it is read from session state by an ADK instruction
+# provider instead of being prepended to the user turn (#288 review, item 5).
+
+SESSION_FOCUS_STATE_KEY = "avai_session_focus"
+
+
+def focus_aware(instruction: str) -> "Callable[[ReadonlyContext], str]":
+    """Return an ADK instruction provider: ``instruction`` + this session's focus."""
+
+    def _provider(context: "ReadonlyContext") -> str:
+        state = getattr(context, "state", None) or {}
+        focus = state.get(SESSION_FOCUS_STATE_KEY) or ""
+        if not focus:
+            return instruction
+        return f"{focus}\n{instruction}"
+
+    return _provider

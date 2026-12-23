@@ -33,7 +33,7 @@ def _clean_metrics():
 
 
 def _fake_run_async_factory(reply_text: str, token_in=0, token_out=0):
-    async def _fake_run_async(*, user_id, session_id, new_message):
+    async def _fake_run_async(*, user_id, session_id, new_message, state_delta=None):
         yield _FakeEvent(reply_text, token_in=token_in, token_out=token_out)
 
     return _fake_run_async

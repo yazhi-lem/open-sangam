@@ -2,10 +2,11 @@ import pytest
 from ..poets.kapilar import kapilar_agent
 from ..prompts import KAPILAR_INSTRUCTION
 from ..tools import search_verses, get_verse, get_tinai_context
+from .conftest import resolved_instruction
 
 def test_kapilar_agent_instantiation():
     assert kapilar_agent.name == "kapilar"
-    assert kapilar_agent.instruction == KAPILAR_INSTRUCTION
+    assert resolved_instruction(kapilar_agent) == KAPILAR_INSTRUCTION
     
     # Ensure correct tools are loaded
     tool_names = [getattr(t, "name", getattr(t, "__name__", str(t))) for t in kapilar_agent.tools]

@@ -37,9 +37,39 @@ _INLINE_CITATION_REGEX = re.compile(r"\[\^?(\d+|[a-z0-9_-]+)\]", re.IGNORECASE)
 _FOOTNOTE_DEF_REGEX = re.compile(
     r"^\[\^?(\d+|[a-z0-9_-]+)\]:\s*(.+)$", re.MULTILINE
 )
+# A verse id written inside brackets, e.g. ``[not_a_poem_999]``.
+_BRACKETED_SOURCE_ID_REGEX = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)*_\d{1,4}")
 
 
 _PUNCTUATION_STRIP_REGEX = re.compile(r"[\s\.,;:!?\"'“”‘’—–\(\)\[\]{}]+")
+
+
+def _strip_unverified_references(
+    text: str, dropped_ids: "list[str]", kept_footnote_keys: set[str]
+) -> str:
+    """Remove fabricated verse IDs and footnote markers left without a definition.
+
+    Personal mode keeps the reply but never keeps a reference it could not
+    verify: a bare ``kurunthokai_999`` that does not exist is dropped from the
+    prose, and a ``[^2]`` whose definition pointed only at a fake ID is dropped
+    with it so no dangling marker survives (#288 review, item 2).
+    """
+    cleaned = text
+    for vid in dict.fromkeys(dropped_ids):
+        pattern = re.escape(vid)
+        # A bracketed reference such as ``[not_a_poem_999]`` matches only as a
+        # whole group: the regex that found ``poem_999`` inside it has a word
+        # boundary the bracket text itself does not.
+        cleaned = re.sub(rf"\[[^\[\]]*{pattern}[^\[\]]*\]", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(pattern, "", cleaned, flags=re.IGNORECASE)
+
+    def _marker(match: "re.Match[str]") -> str:
+        return match.group(0) if match.group(1) in kept_footnote_keys else ""
+
+    cleaned = re.sub(r"\[\^([^\]]+)\]", _marker, cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"[ \t]+([.,;:!?])", r"\1", cleaned)
+    return cleaned.strip()
 
 _POET_NAME_STRIP = " \t.,;:!?\"'“”‘’—–()[]{}"
 
@@ -1412,39 +1442,62 @@ class PulavarCitationValidator:
     def _validate_lenient(self, raw_model_output: str) -> PulavarAnswer:
         """Lenient validation for personal Agam/Puram wellness & discussion replies.
 
-        Preserves conversational flow without forcing citations on every line:
-        - Any real corpus verse ID mentioned is verified and attached to
-          ``citations``.
-        - Any fabricated verse ID is excluded from verified ``citations``
-          (never crashing or discarding an otherwise helpful reply).
-        - Uncited conversational, reflective, or wellness replies pass as
-          ``verified`` so users always get a warm, personal response.
+        Keeps the conversation, never a false claim. What this path checks:
+
+        - Any real corpus verse ID in the reply is verified and attached to
+          ``citations``. Poet and quote hints the model sent alongside an ID are
+          checked too; a hint the corpus contradicts drops that citation.
+        - A fabricated verse ID is removed from the reply text together with
+          any footnote definition or ``[^n]`` marker that pointed only at it.
+        - Evidence honesty (#288 review, item 2): a reply that cited nothing is
+          ``conversational`` with confidence 0, never ``verified``. An ID-only
+          check is ``partially_verified`` with a note saying so, because
+          existence is all that was verified. A fabricated or contradicted
+          reference lowers the confidence to 0.3 instead of letting a reply
+          that invented a verse keep a 0.85.
+        - An empty model reply is an abstention, not a verified answer.
         """
         parsed = parse_raw_proposal(raw_model_output)
         answer_text = (parsed.get("answer_text") or raw_model_output or "").strip()
         if not answer_text:
-            return PulavarAnswer(
-                answer_text="",
-                answer_text_ta="",
-                claims=[],
-                citations=[],
-                evidence_status="verified",
-                is_abstained=False,
-                abstention_reason="none",
-                confidence_score=1.0,
+            return self._build_abstention(
+                reason="insufficient_evidence",
+                confidence=0.0,
             )
+
+        # Quote / poet hints the model attached to a source, per source id.
+        reference_hints: dict[str, list[Tuple[Optional[str], Optional[str]]]] = {}
+        for raw_claim in parsed.get("claims") or []:
+            for raw_citation in raw_claim.get("citations") or []:
+                if not isinstance(raw_citation, dict):
+                    continue
+                source_id = raw_citation.get("source_id") or raw_citation.get("verse_id")
+                if not isinstance(source_id, str) or not source_id.strip():
+                    continue
+                reference_hints.setdefault(source_id.strip().lower(), []).append(
+                    (raw_citation.get("poet"), raw_citation.get("quote"))
+                )
 
         footnotes = parsed.get("raw_footnotes") or {}
         candidate_ids: list[str] = []
         for match in _VERSE_ID_REGEX.findall(answer_text):
             candidate_ids.append(match.lower())
+        # A bracketed reference such as ``[not_a_poem_999]`` hides its id from
+        # the word-boundary regex above, so it would survive as an unverified
+        # citation-shaped token. Any bracketed ``word_999`` is a claimed source:
+        # it gets verified or dropped like any other.
+        for inline in _INLINE_CITATION_REGEX.finditer(answer_text):
+            token = inline.group(1).lower()
+            if _BRACKETED_SOURCE_ID_REGEX.fullmatch(token):
+                candidate_ids.append(token)
         for target in footnotes.values():
             if isinstance(target, str):
                 for match in _VERSE_ID_REGEX.findall(target):
                     candidate_ids.append(match.lower())
 
         verified_citations: list[PulavarCitation] = []
-        has_invalid_ref = False
+        dropped_ids: list[str] = []
+        hints_checked = False
         seen: set[str] = set()
         for src_id in candidate_ids:
             if src_id in seen:
@@ -1452,8 +1505,33 @@ class PulavarCitationValidator:
             seen.add(src_id)
             is_valid_src, verse, _err = verify_source(src_id)
             if not is_valid_src or verse is None:
-                has_invalid_ref = True
+                dropped_ids.append(src_id)
                 continue
+            # Existence is not the same as support: say exactly what was checked.
+            notes = [
+                "Reference exists in the canonical corpus; quote and poet were not "
+                "checked (personal mode)"
+            ]
+            rejected = False
+            source_hints_checked = False
+            for cited_poet, quote in reference_hints.get(src_id, []):
+                hints_checked = True
+                source_hints_checked = True
+                poet_ok, poet_note = verify_poet_attribution(
+                    cited_poet, _metadata_text(verse, "poet")
+                )
+                quote_ok, _lines, quote_note = verify_quote_in_verse(quote, verse)
+                if not poet_ok:
+                    rejected = True
+                    notes.append(poet_note or "Poet attribution does not match the verse")
+                if not quote_ok:
+                    rejected = True
+                    notes.append(quote_note or "Quoted line does not appear in the verse")
+            if rejected:
+                dropped_ids.append(src_id)
+                continue
+            if source_hints_checked:
+                notes = ["Quote and poet checked against the corpus verse"]
             src_meta = PulavarSourceMetadata(
                 source_id=verse["id"],
                 poem=_metadata_text(verse, "poem"),
@@ -1469,12 +1547,13 @@ class PulavarCitationValidator:
                     source_id=verse["id"],
                     source=src_meta,
                     is_valid=True,
-                    validation_notes="Verified reference against canonical corpus",
+                    validation_notes="; ".join(notes),
                 )
             )
 
         # Keep valid footnote definitions; drop lines pointing only to fake ids.
         kept_defs = []
+        kept_keys: set[str] = set()
         for key, target in footnotes.items():
             if not isinstance(target, str):
                 continue
@@ -1482,12 +1561,23 @@ class PulavarCitationValidator:
             valid_vids = [v for v in vids if any(c.source_id.lower() == v for c in verified_citations)]
             if valid_vids:
                 kept_defs.append(f"[^{key}]: {', '.join(dict.fromkeys(valid_vids))}")
-        final_text = answer_text
+                kept_keys.add(key)
+        final_text = _strip_unverified_references(answer_text, dropped_ids, kept_keys)
         if kept_defs:
-            final_text = f"{answer_text}\n\n" + "\n".join(kept_defs)
+            final_text = f"{final_text}\n\n" + "\n".join(kept_defs)
 
-        evidence_status: EvidenceStatus = "partially_verified" if has_invalid_ref else "verified"
-        confidence = 0.85 if has_invalid_ref else 1.0
+        if dropped_ids:
+            evidence_status: EvidenceStatus = "partially_verified"
+            confidence = 0.3
+        elif not verified_citations:
+            evidence_status = "conversational"
+            confidence = 0.0
+        elif hints_checked:
+            evidence_status = "verified"
+            confidence = 1.0
+        else:
+            evidence_status = "partially_verified"
+            confidence = 0.6
         return PulavarAnswer(
             answer_text=final_text,
             answer_text_ta=final_text,

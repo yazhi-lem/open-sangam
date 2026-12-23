@@ -39,15 +39,26 @@ SELF_HOSTED_BACKENDS = {"vllm", "openai_compatible", "self_hosted"}
 def is_strict_mode() -> bool:
     """Return True when strict scholarly citation/scope/purity gating is enabled.
 
-    Default is False (personal Agam/Puram wellness & discussion mode):
-    - Nakkirar is the single entry point and decides how to involve other pulavars.
-    - Citations are helpful references, not forced on every sentence.
-    - Normal life, wellness, Agam, and Puram discussions are never blocked as
-      out of scope or rejected for missing mupporul / loan words.
+    Default is True (scholar), and personal Agam/Puram wellness mode is an
+    explicit opt-in: ``strict: false`` on a request, or ``AVAI_STRICT_MODE=0``
+    for a whole deployment.
 
-    Set ``AVAI_STRICT_MODE=1`` to restore strict scholarly verification gates.
+    Personal mode stays opt-in until the three things #288's review asked for
+    exist, because it currently invites distress/wellness topics with no
+    non-professional disclaimer, no distress/crisis routing, and no signed-off
+    Tamil copy:
+    - a visible "not a doctor or counsellor" disclaimer in personal-mode answers,
+    - a distress path that names a human or a helpline instead of counselling,
+    - native-speaker sign-off on the personal-mode copy.
+    Only then can ``AVAI_STRICT_MODE`` default back to personal mode.
+
+    Any value other than an explicit off-switch (``0``/``false``/``no``/``off``)
+    keeps strict gating on, so a typo can never weaken the gates silently.
     """
-    return os.getenv("AVAI_STRICT_MODE", "0").strip().lower() in {"1", "true", "yes", "on"}
+    return (
+        os.getenv("AVAI_STRICT_MODE", "1").strip().lower()
+        not in {"0", "false", "no", "off"}
+    )
 
 
 def get_model_config() -> dict:
