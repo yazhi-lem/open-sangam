@@ -4,8 +4,8 @@
  *
  * The scene is a lazy chunk, so three.js loads only when a stage is on screen.
  * Reduced motion keeps the 3D but stills it: no turning, no bobbing, frames
- * drawn on demand. The stage carries one label for screen readers; the canvas
- * inside is decorative.
+ * drawn on demand. The stage carries one label for screen readers. The small
+ * stage is a picture; the full one is a group, because its zone labels are buttons.
  */
 import { Component, lazy, Suspense } from 'react'
 import { COPY } from '../../../../data/avaiCouncil'
@@ -42,7 +42,6 @@ export default function MandapamStage({
   autoRotate = true,
   lampOverride = null,
   selected = null,
-  focusZone = null,
   spaceCommand = null,
   onSelectElement,
   onToggleLamps,
@@ -54,7 +53,7 @@ export default function MandapamStage({
       className={`av-scene ${className}`}
       data-mode={mode}
       data-framing={framing}
-      role={decorative ? undefined : 'img'}
+      role={decorative ? undefined : framing === 'full' ? 'group' : 'img'}
       aria-hidden={decorative ? 'true' : undefined}
       aria-label={decorative ? undefined : COPY.mandapam.sceneLabel}
     >
@@ -71,7 +70,6 @@ export default function MandapamStage({
               autoRotate={autoRotate}
               lampOverride={lampOverride}
               selected={selected}
-              focusZone={focusZone}
               spaceCommand={spaceCommand}
               onSelectElement={onSelectElement}
               onToggleLamps={onToggleLamps}

@@ -21,8 +21,10 @@ Coordinate contract:
 
 from __future__ import annotations
 
+import json
 import math
 import os
+import struct
 import sys
 from pathlib import Path
 
@@ -30,12 +32,11 @@ import bmesh
 import bpy
 from mathutils import Euler, Matrix, Vector
 
-# ---- Architectural constants synced with mandapamPlan.js -------------------
-PILLAR_HEIGHT = 7.2
-PILLAR_RADIUS = 0.42
-STRONG_PILLAR_HEIGHT = 6.4
-GOPURAM_HEIGHT = 14.0
-PODIUM_TOP = 2.4
+# ---- Numbers shared with mandapamPlan.js: (asset, true height, half-width) --
+BAY_PILLARS = (
+    ("SangamPillar", 10.0, 0.85),
+    ("StrongPeakPillar", 18.0, 1.0),
+)
 
 
 # ---- Scene & Mesh Utilities (Blender 5.x native) ---------------------------
@@ -90,13 +91,19 @@ def finalize_bmesh(
     smooth_angle_deg: float = 38.0,
     ground_z: bool = True,
     box_uv_scale: float = 0.5,
+    uv_of: dict | None = None,
 ) -> bpy.types.Object:
-    """Convert bmesh to a clean, UV-mapped, edge-split shaded Blender object."""
+    """Convert bmesh to a clean, UV-mapped, edge-split shaded Blender object.
+    `uv_of` maps verts to authored UVs; without it, UVs are box-projected."""
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     # Box-project UVs deterministically so procedural PBR textures tile cleanly.
     uv_layer = bm.loops.layers.uv.verify()
     for face in bm.faces:
+        if uv_of is not None:
+            for loop in face.loops:
+                loop[uv_layer].uv = uv_of[loop.vert]
+            continue
         n = face.normal
         ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
         for loop in face.loops:
@@ -294,301 +301,363 @@ def add_kalasha_finial(bm: bmesh.types.BMesh, cx: float, cy: float, z0: float, h
     bpy.data.meshes.remove(tmp_mesh)
 
 
-def add_torana_s_bracket(
-    bm: bmesh.types.BMesh,
-    y_sign: float,
-    y_start: float,
-    y_end: float,
-    z_base: float,
-    z_top: float,
-    thickness_x: float = 0.24,
-) -> None:
-    """Sculpt an undulating S-curved Ilika-Valana / Makara-Torana stone arch bracket along +/-Y
-    (ring tangent in Three.js) matching reference colonnade arches with scalloped drop buds."""
-    steps = 12
-    band_h = 0.24
-    top_f, top_b, bot_f, bot_b = [], [], [], []
-    hx = thickness_x * 0.5
-    for i in range(steps + 1):
-        t = i / steps
-        y = y_sign * (y_start + (y_end - y_start) * t)
-        # Double-undulating serpentine S-arch rising cleanly toward the neighboring column arch
-        wave = 0.26 * math.sin(t * math.pi * 2.15 - 0.35) + 0.12 * math.sin(t * math.pi * 4.0)
-        z_mid = z_base + (z_top - z_base) * (t ** 0.72) + wave
-        # Scalloped lotus drop lobe along the underside of each curve valley
-        drop = 0.14 * max(0.0, math.sin(t * math.pi * 3.0))
-        zt = min(z_top + 0.08, z_mid + band_h * 0.52)
-        zb = z_mid - band_h * 0.52 - drop
-        top_f.append(bm.verts.new((-hx, y, zt)))
-        top_b.append(bm.verts.new((hx, y, zt)))
-        bot_f.append(bm.verts.new((-hx, y, zb)))
-        bot_b.append(bm.verts.new((hx, y, zb)))
-
-    for i in range(steps):
-        bm.faces.new((bot_f[i], bot_f[i + 1], top_f[i + 1], top_f[i]))
-        bm.faces.new((bot_b[i + 1], bot_b[i], top_b[i], top_b[i + 1]))
-        bm.faces.new((top_f[i], top_f[i + 1], top_b[i + 1], top_b[i]))
-        bm.faces.new((bot_b[i], bot_b[i + 1], bot_f[i + 1], bot_f[i]))
-    bm.faces.new((bot_f[0], top_f[0], top_b[0], bot_b[0]))
-    bm.faces.new((bot_b[-1], top_b[-1], top_f[-1], bot_f[-1]))
+# ---- 1. Bay modules --------------------------------------------------------
+#
+# The hall is one 10 m bay repeated, so its stone is authored as bay modules: a
+# pillar per tier at its true height, the bud that hangs in the doorway, the arch
+# between two pillars, the open lattice ceiling of one grid square, one parapet
+# panel, and one eave arch.
 
 
-# ---- 1. SangamPillar (Carved Saduram-Kattu thoon + S-curved Torana arches) -
+def bridge(bm, a, b, closed: bool = False) -> None:
+    """Quads between two equal rows of verts."""
+    n = len(a)
+    for i in range(n if closed else n - 1):
+        j = (i + 1) % n
+        bm.faces.new((a[i], a[j], b[j], b[i]))
 
 
-def build_sangam_pillar(col: bpy.types.Collection, mat: bpy.types.Material) -> bpy.types.Object:
-    """Heavy carved Sangam/Kakatiya stone thoon (height 7.20 m):
-    stacked Saduram (square carved blocks) + Kattu (octagonal waists) + Kalasa/Kumbha/Mandi
-    capital + cruciform Potika corbels + twin tangential S-curved Torana arch brackets."""
-    bm = bmesh.new()
-    H = PILLAR_HEIGHT
-
-    # 1a. Heavy double-stepped Upapitha + Adhishthana base (0.00 -> 0.58 m)
-    add_prism_loft(
-        bm,
-        [
-            (1.12, 1.12, 0.00),
-            (1.12, 1.12, 0.22),
-            (1.00, 1.00, 0.30),
-            (0.96, 0.96, 0.46),
-            (0.88, 0.88, 0.58),
-        ],
-        sides=4,
-    )
-
-    # 1b. Lower Saduram carved square block (0.58 -> 1.72 m)
-    add_prism_loft(
-        bm,
-        [
-            (0.88, 0.88, 0.58),
-            (0.88, 0.88, 0.74),
-            (0.80, 0.80, 0.80),
-            (0.80, 0.80, 1.48),
-            (0.88, 0.88, 1.54),
-            (0.88, 0.88, 1.66),
-            (0.72, 0.72, 1.74),
-        ],
-        sides=4,
-    )
-
-    # 1c. Lower Kattu (octagonal waist) -> Mid Saduram square carved block -> Upper Kattu (1.72 -> 4.35 m)
-    add_prism_loft(
-        bm,
-        [
-            (0.58, 0.58, 1.72),
-            (0.54, 0.54, 2.52),
-        ],
-        sides=8,
-        angle_offset=math.pi / 8,
-    )
-    add_prism_loft(
-        bm,
-        [
-            (0.76, 0.76, 2.50),
-            (0.82, 0.82, 2.62),
-            (0.82, 0.82, 3.22),
-            (0.76, 0.76, 3.34),
-        ],
-        sides=4,
-    )
-    add_prism_loft(
-        bm,
-        [
-            (0.56, 0.56, 3.32),
-            (0.52, 0.52, 4.35),
-        ],
-        sides=8,
-        angle_offset=math.pi / 8,
-    )
-
-    # 1d. Upper Saduram collar -> Kalasa -> Kumbha -> scalloped Idazh -> Mandi abacus (4.32 -> 6.34 m)
-    add_prism_loft(
-        bm,
-        [
-            (0.70, 0.70, 4.32),
-            (0.74, 0.74, 4.42),
-            (0.74, 0.74, 4.78),
-            (0.64, 0.64, 4.90),
-        ],
-        sides=4,
-    )
-    profile = [
-        (0.46, 4.86),
-        (0.56, 5.10),
-        (0.60, 5.34),
-        (0.46, 5.58),
-        (0.58, 5.80),
-        (0.62, 5.96),
-        (0.64, 6.12),
-        (0.60, 6.24),
-        (0.46, 6.34),
+def add_bar(bm, p, q, width: float, z0: float, z1: float) -> None:
+    """Flat stone bar from p to q in plan. Open-ended: the ends are always buried."""
+    d = Vector((q[0] - p[0], q[1] - p[1]))
+    d.normalize()
+    nx, ny = -d.y * width / 2, d.x * width / 2
+    ends = [
+        [bm.verts.new((e[0] + sx * nx, e[1] + sx * ny, z)) for sx, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))]
+        for e in (p, q)
     ]
+    bridge(bm, ends[0], ends[1], closed=True)
+
+
+def add_panel_block(bm, half: float, z0: float, z1: float, motif: str) -> None:
+    """A square shaft block, chamfered top and bottom. Each face is a double-stepped
+    sunk panel holding a carved motif: an eight-petal `lotus` or a cut `gem`."""
+    c = half * 0.14
+    rings = []
+    for h, z in ((half - c, z0), (half, z0 + c), (half, z1 - c), (half - c, z1)):
+        rings.append([bm.verts.new((x * h, y * h, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    bridge(bm, rings[0], rings[1], closed=True)
+    bridge(bm, rings[2], rings[3], closed=True)
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[3])
+    zl, zh, zm = z0 + c, z1 - c, (z0 + z1) / 2
+    m, sink = half * 0.15, half * 0.07
+    for q in range(4):
+        rot = Matrix.Rotation(q * math.pi / 2, 4, "Z")
+
+        def v(x, depth, z, rot=rot):
+            return bm.verts.new(rot @ Vector((x, -half + depth, z)))
+
+        def loop(inset, depth):
+            return [v(-half + inset, depth, zl + inset), v(half - inset, depth, zl + inset),
+                    v(half - inset, depth, zh - inset), v(-half + inset, depth, zh - inset)]
+
+        steps = [loop(0, 0), loop(m, 0), loop(m, sink), loop(m * 1.7, sink), loop(m * 1.7, sink * 2.2)]
+        for a, b in zip(steps, steps[1:]):
+            bridge(bm, a, b, closed=True)
+        bm.faces.new(steps[-1])
+        floor = sink * 2.2
+        wide, tall = half - m * 1.7, (zh - zl) / 2 - m * 1.7
+        r = min(wide, tall) * 0.94
+        if motif == "lotus":
+            for i in range(8):
+                a = i * math.pi / 4
+                ca, sa = math.cos(a), math.sin(a)
+
+                def p(along, side, depth, ca=ca, sa=sa):
+                    return v(ca * along - sa * side, depth, zm + sa * along + ca * side)
+
+                root, tip = p(r * 0.2, 0, floor), p(r, 0, floor)
+                left, right = p(r * 0.62, -r * 0.23, floor), p(r * 0.62, r * 0.23, floor)
+                ridge = p(r * 0.6, 0, floor - half * 0.12)
+                for x, y in ((root, left), (left, tip), (tip, right), (right, root)):
+                    bm.faces.new((x, y, ridge))
+            hub = [v(r * 0.26 * math.cos(i * math.pi / 4), floor - half * 0.05, zm + r * 0.26 * math.sin(i * math.pi / 4))
+                   for i in range(8)]
+            peak = v(0, floor - half * 0.17, zm)
+            for i in range(8):
+                bm.faces.new((hub[i], hub[(i + 1) % 8], peak))
+            # Corner leaves, when the panel is tall enough to leave room
+            if tall > wide * 1.12:
+                for sz in (-1, 1):
+                    y0, y1 = zm + sz * r * 1.02, zm + sz * tall * 0.98
+                    e = [v(-wide * 0.8, floor, y1), v(0, floor, y0), v(wide * 0.8, floor, y1)]
+                    k = v(0, floor - half * 0.09, (y0 + y1 * 2) / 3)
+                    for i in range(3):
+                        bm.faces.new((e[i], e[(i + 1) % 3], k))
+        else:
+            lx, lz = wide * 0.92, tall * 0.92
+            prev = [v(-lx, floor, zm), v(0, floor, zm - lz), v(lx, floor, zm), v(0, floor, zm + lz)]
+            for k, d in ((0.8, floor - half * 0.08), (0.56, floor - half * 0.08), (0.5, floor - half * 0.03)):
+                nxt = [v(-lx * k, d, zm), v(0, d, zm - lz * k), v(lx * k, d, zm), v(0, d, zm + lz * k)]
+                bridge(bm, prev, nxt, closed=True)
+                prev = nxt
+            tip = v(0, floor - half * 0.17, zm)
+            for i in range(4):
+                bm.faces.new((prev[i], prev[(i + 1) % 4], tip))
+
+
+def add_petal_band(bm, radius: float, z0: float, z1: float, count: int, flare: float) -> None:
+    """A ring of overlapping carved petals round the shaft. `flare` > 0 opens them
+    upwards, < 0 turns them down over the base."""
+    up = flare > 0
+    foot, tip = (z0, z1) if up else (z1, z0)
+    spread = abs(flare)
+    for i in range(count):
+        a = (i + 0.5) / count * math.tau
+        w = math.pi / count
+
+        def p(ang, rad, z, a=a):
+            return bm.verts.new((math.cos(a + ang) * rad, math.sin(a + ang) * rad, z))
+
+        mid = foot + (tip - foot) * 0.6
+        fl, fr = p(-w, radius, foot), p(w, radius, foot)
+        ml, mr = p(-w, radius + spread * 0.62, mid), p(w, radius + spread * 0.62, mid)
+        fc, mc = p(0, radius + spread * 0.16, foot), p(0, radius + spread * 0.98, mid)
+        end = p(0, radius + spread * 1.06, tip)
+        for f in ((fl, fc, mc, ml), (fc, fr, mr, mc), (ml, mc, end), (mc, mr, end)):
+            bm.faces.new(f if up else tuple(reversed(f)))
+
+
+def add_capital(bm, half: float, z1: float, height: float) -> None:
+    """Pot, ribbed cushion, petals, square plate, and four curled bracket arms
+    with a bud under each, carrying the beams on both grid axes."""
+    r2 = math.sqrt(2)
     add_lathe(
         bm,
-        profile,
-        segments=16,
-        scallop_lobes=8,
-        scallop_amp=0.06,
-        scallop_z_range=(5.68, 6.06),
+        [
+            (half * 0.86, z1), (half * 0.86, z1 + 0.1), (half * 1.04, z1 + 0.16), (half * 1.04, z1 + 0.24),
+            (half * 0.8, z1 + 0.32), (half * 1.06, z1 + 0.5), (half * 1.2, z1 + 0.7), (half * 1.1, z1 + 0.9),
+            (half * 0.78, z1 + 1.02), (half * 0.78, z1 + 1.12),
+        ],
+        segments=32, scallop_lobes=16, scallop_amp=0.045, scallop_z_range=(z1 + 0.45, z1 + 0.95),
+        cap_bottom=False, cap_top=False,
     )
-
-    # 1e. Heavy Virakantha capital neck (6.32 -> 6.64 m)
+    add_petal_band(bm, half * 0.8, z1 + 1.06, z1 + 1.5, 16, half * 0.52)
     add_prism_loft(
         bm,
-        [
-            (0.68, 0.68, 6.32),
-            (0.82, 0.82, 6.46),
-            (0.82, 0.82, 6.64),
-        ],
+        [(half * 1.16 * r2, half * 1.16 * r2, z1 + 1.36), (half * 1.46 * r2, half * 1.46 * r2, z1 + 1.52),
+         (half * 1.46 * r2, half * 1.46 * r2, z1 + 1.66), (half * 1.36 * r2, half * 1.36 * r2, z1 + 1.72)],
         sides=4,
     )
-
-    # 1f. Deep cruciform curved Potika corbel brackets (6.62 -> 7.12 m)
-    add_box(bm, (0.74, 0.74, 0.50), (0.0, 0.0, 6.87))
-    arm_w = 0.54
-    for angle in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2):
-        pts_2d = [
-            (0.37, 6.62),
-            (0.72, 6.68),
-            (0.96, 6.80),
-            (1.16, 6.96),
-            (1.18, 7.12),
-            (0.37, 7.12),
-        ]
-        rot = Matrix.Rotation(angle, 4, "Z")
-        front, back = [], []
-        for x, z in pts_2d:
-            front.append(bm.verts.new(rot @ Vector((x, -arm_w / 2, z))))
-            back.append(bm.verts.new(rot @ Vector((x, arm_w / 2, z))))
+    core = half * 0.92
+    top = height
+    foot = z1 + 1.7
+    add_box(bm, (core * 2, core * 2, top - foot), (0, 0, (top + foot) / 2))
+    reach = half + 1.35
+    drop = top - foot
+    # Underside sweeps out, then rolls into a volute at the tip
+    curve = [(core, foot + 0.04), (core + 0.3, foot + 0.1), (core + 0.62, foot + drop * 0.32)]
+    hub_x, hub_z, vr = reach - 0.26, top - 0.42, 0.26
+    curve += [(hub_x + vr * math.cos(t), hub_z + vr * math.sin(t)) for t in
+              (math.radians(d) for d in (215, 255, 300, 345, 30, 75))]
+    curve += [(reach - 0.04, top - 0.14), (reach - 0.04, top), (core, top)]
+    wide = core * 0.62
+    for q in range(4):
+        rot = Matrix.Rotation(q * math.pi / 2, 4, "Z")
+        front = [bm.verts.new(rot @ Vector((x, -wide, z))) for x, z in curve]
+        back = [bm.verts.new(rot @ Vector((x, wide, z))) for x, z in curve]
         bm.faces.new(front)
         bm.faces.new(list(reversed(back)))
-        n = len(pts_2d)
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((front[i], back[i], back[j], front[j]))
+        bridge(bm, front, back, closed=True)
+        # The eye of the volute, proud on both cheeks
+        for side in (-1, 1):
+            eye = [bm.verts.new(rot @ Vector((hub_x + 0.13 * math.cos(i * math.pi / 3), side * wide, hub_z + 0.13 * math.sin(i * math.pi / 3)))) for i in range(6)]
+            peak = bm.verts.new(rot @ Vector((hub_x, side * (wide + 0.1), hub_z)))
+            for i in range(6):
+                bm.faces.new((eye[i], eye[(i + 1) % 6], peak))
+        bud = [(0.05, 0.02), (0.13, -0.06), (0.16, -0.16), (0.09, -0.28), (0.0, -0.38)]
+        rows = [[bm.verts.new(rot @ Vector((hub_x + r * math.cos(k * math.pi / 3), r * math.sin(k * math.pi / 3), hub_z - vr + dz)))
+                 for k in range(6)] for r, dz in bud[:-1]]
+        for a, b in zip(rows, rows[1:]):
+            bridge(bm, a, b, closed=True)
+        end = bm.verts.new(rot @ Vector((hub_x, 0, hub_z - vr + bud[-1][1])))
+        for k in range(6):
+            bm.faces.new((rows[-1][k], rows[-1][(k + 1) % 6], end))
 
-    # 1g. Twin tangential S-curved Ilika-Valana Torana arch brackets (+/-Y -> ring tangent!)
-    for y_sign in (-1.0, 1.0):
-        add_torana_s_bracket(bm, y_sign, 0.44, 1.98, 5.28, 6.72, thickness_x=0.22)
 
-    # Flush top bearing slab at exact PILLAR_HEIGHT = 7.20 m
-    add_box(bm, (1.28, 1.28, 0.08), (0.0, 0.0, H - 0.04))
-    return finalize_bmesh(bm, "SangamPillar", col, mat, smooth_angle_deg=36.0, box_uv_scale=0.45)
-
-
-# ---- 1b. StrongPeakPillar (Monumental heavy sanctuary thoon + Yali brackets)
-
-
-def build_strong_peak_pillar(col: bpy.types.Collection, mat: bpy.types.Material) -> bpy.types.Object:
-    """Monumental heavy granite sanctuary thoon (height 6.40 m, scaled to 18.6 m full height
-    for the 60 inner Avai pillars) with heavy Stambha-Pada, triple-banded octagonal shaft,
-    sculpted twin rearing Yali-scroll capital buttresses (REF-02), and deep Potika brackets."""
+def build_bay_pillar(col, mat, name: str, height: float, half: float) -> bpy.types.Object:
+    """One carved pillar (REF-01, REF-12): stepped footing, turned-down lotus, then
+    square carved blocks with fluted and eight-sided drums between, and a bracketed
+    lotus capital. A taller pillar gets more drums, never stretched ones."""
     bm = bmesh.new()
-    H = STRONG_PILLAR_HEIGHT
+    r2 = math.sqrt(2)
+    base = [(1.62, 0.0), (1.62, 0.28), (1.5, 0.34), (1.5, 0.5), (1.3, 0.58), (1.3, 0.66)]
+    add_prism_loft(bm, [(k * half * r2, k * half * r2, z) for k, z in base], sides=4)
+    add_petal_band(bm, half * 1.06, 0.64, 1.02, 16, -half * 0.42)
+    add_lathe(bm, [(half * 1.08, 1.0), (half * 1.14, 1.07), (half * 1.08, 1.14), (half * 0.9, 1.2)],
+              segments=16, cap_bottom=False)
 
-    # Massive double-stepped Upapitha + Adhishthana base (0.00 -> 1.24 m)
-    add_prism_loft(
-        bm,
-        [
-            (1.30, 1.30, 0.00),
-            (1.30, 1.30, 0.26),
-            (1.16, 1.16, 0.40),
-            (1.08, 1.08, 1.02),
-            (1.14, 1.14, 1.14),
-            (0.94, 0.94, 1.28),
-        ],
-        sides=4,
-    )
-    # Stout monumental Astasra octagonal shaft with bold carved mid-shaft bands (1.24 -> 3.92 m)
-    add_prism_loft(
-        bm,
-        [
-            (0.72, 0.72, 1.24),
-            (0.68, 0.68, 2.25),
-            (0.78, 0.78, 2.42),
-            (0.78, 0.78, 2.66),
-            (0.66, 0.66, 2.84),
-            (0.64, 0.64, 3.88),
-        ],
-        sides=8,
-        angle_offset=math.pi / 8,
-    )
-    # Heavy Kalasa + bulbous Kumbha + scalloped Idazh + broad Mandi disc (3.84 -> 5.04 m)
-    profile = [
-        (0.58, 3.84),
-        (0.68, 4.08),
-        (0.72, 4.30),
-        (0.56, 4.50),
-        (0.74, 4.70),
-        (0.80, 4.86),
-        (0.76, 4.98),
-        (0.60, 5.08),
-    ]
-    add_lathe(
-        bm,
-        profile,
-        segments=16,
-        scallop_lobes=8,
-        scallop_amp=0.065,
-        scallop_z_range=(4.58, 4.94),
-    )
+    z0, z1 = 1.16, height - 2.75
+    cells = max(2, round((z1 - z0) / 2.9))
+    cell = (z1 - z0) / cells
+    for i in range(cells):
+        z = z0 + i * cell
+        split = z + cell * 0.58
+        add_panel_block(bm, half, z, split, "lotus" if i % 2 == 0 else "gem")
+        end = z + cell
+        mid = (split + end) / 2
+        # Collar, drum, beaded ring, drum, collar
+        for lo, hi in ((split, split + 0.14), (end - 0.14, end)):
+            add_prism_loft(bm, [(half * 1.0, half * 1.0, lo), (half * 1.03, half * 1.03, (lo + hi) / 2), (half * 1.0, half * 1.0, hi)],
+                           sides=8, angle_offset=math.pi / 8)
+        if i % 2 == 0:
+            add_lathe(bm, [(half * 0.9, split + 0.12), (half * 0.9, end - 0.12)], segments=32,
+                      scallop_lobes=16, scallop_amp=0.05, cap_bottom=False, cap_top=False)
+        else:
+            add_prism_loft(bm, [(half * 0.94, half * 0.94, split + 0.12), (half * 0.94, half * 0.94, end - 0.12)],
+                           sides=8, angle_offset=math.pi / 8, cap_bottom=False, cap_top=False)
+        add_lathe(bm, [(half * 0.88, mid - 0.13), (half * 1.05, mid - 0.06), (half * 1.05, mid + 0.06), (half * 0.88, mid + 0.13)],
+                  segments=32, scallop_lobes=16, scallop_amp=0.04, scallop_z_range=(mid - 0.07, mid + 0.07),
+                  cap_bottom=False, cap_top=False)
+    add_capital(bm, half, z1, height)
+    return finalize_bmesh(bm, name, col, mat, smooth_angle_deg=34.0, box_uv_scale=0.4)
 
-    # Tall carved capital pier flanked by 4 sculpted rearing Yali-scroll bracket buttresses (5.06 -> 5.82 m, REF-02!)
-    add_box(bm, (0.86, 0.86, 0.78), (0.0, 0.0, 5.45))
-    yali_w = 0.34
-    for angle in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2):
-        # Stylized rearing Yali / Vyala S-scroll bracket silhouette projecting from capital sides
-        y_pts = [
-            (0.43, 5.08),
-            (0.78, 5.12),
-            (0.94, 5.26),
-            (0.86, 5.44),
-            (1.02, 5.62),
-            (0.90, 5.80),
-            (0.43, 5.82),
+
+def build_hanging_lotus(col, mat) -> bpy.types.Object:
+    """Hangs from the beam where the doorway leaves a pillar out: the pillar's own
+    capital, ending in a lotus bud. 4.4 m tall, its top at 4.4."""
+    bm = bmesh.new()
+    half = 0.92
+    add_capital(bm, half, 1.65, 4.4)
+    add_petal_band(bm, half * 0.72, 0.95, 1.66, 16, half * 0.26)
+    add_lathe(bm, [(0.0, 0.0), (0.07, 0.1), (0.1, 0.22), (0.28, 0.4), (0.46, 0.64), (0.58, 0.9), (0.62, 1.1), (0.6, 1.66)],
+              segments=32, scallop_lobes=8, scallop_amp=0.07, scallop_z_range=(0.3, 1.0), cap_top=False)
+    return finalize_bmesh(bm, "HangingLotus", col, mat, smooth_angle_deg=34.0, box_uv_scale=0.4)
+
+
+def build_torana_arch(col, mat) -> bpy.types.Object:
+    """The cusped arch between two pillars (REF-04, REF-05): four scallops up each
+    side to a pointed crest, a raised rib, a boss on every cusp and a hanging bud.
+    Spans one 10 m bay along X; crest at 4.0 m."""
+    bm = bmesh.new()
+    cusps = [(-4.3, 0.0), (-3.72, 1.24), (-2.72, 2.14), (-1.42, 2.72), (0.0, 3.16)]
+    inner, outer = [], []
+    sub = 6
+    for (x0, z0), (x1, z1) in zip(cusps, cusps[1:]):
+        dx, dz = x1 - x0, z1 - z0
+        chord = math.hypot(dx, dz)
+        nx, nz = -dz / chord, dx / chord
+        for i in range(sub):
+            t = i / sub
+            bow = math.sin(math.pi * t)
+            px, pz = x0 + dx * t, z0 + dz * t
+            inner.append((px + nx * bow * 0.27 * chord, pz + nz * bow * 0.27 * chord))
+            grow = 0.52 + 0.18 * bow
+            outer.append((px + nx * (bow * 0.27 * chord + grow), pz + nz * (bow * 0.27 * chord + grow)))
+    inner.append(cusps[-1])
+    outer.append((0.0, 4.0))
+    outer = [(min(x, 0.0), min(z, 4.0)) for x, z in outer]
+    inner += [(-x, z) for x, z in reversed(inner[:-1])]
+    outer += [(-x, z) for x, z in reversed(outer[:-1])]
+    rows = []
+    for depth, blend in ((-0.24, 0.0), (-0.24, 0.24), (-0.36, 0.34), (-0.36, 0.66), (-0.24, 0.76), (-0.24, 1.0),
+                         (0.24, 1.0), (0.24, 0.76), (0.36, 0.66), (0.36, 0.34), (0.24, 0.24), (0.24, 0.0)):
+        rows.append([
+            bm.verts.new((ix + (ox - ix) * blend, depth, iz + (oz - iz) * blend))
+            for (ix, iz), (ox, oz) in zip(inner, outer)
+        ])
+    for a, b in zip(rows, rows[1:] + rows[:1]):
+        bridge(bm, a, b)
+    points = [(x, z) for x, z in cusps[1:-1]] + [(-x, z) for x, z in cusps[1:-1]]
+    for x, z in points:
+        for side in (-1, 1):
+            ring = [bm.verts.new((x + 0.24 * math.cos(i * math.pi / 4), side * 0.25, z + 0.12 + 0.24 * math.sin(i * math.pi / 4)))
+                    for i in range(8)]
+            peak = bm.verts.new((x, side * 0.46, z + 0.12))
+            for i in range(8):
+                bm.faces.new((ring[i], ring[(i + 1) % 8], peak))
+    add_lathe(bm, [(0.0, 2.4), (0.12, 2.56), (0.26, 2.76), (0.28, 2.92), (0.15, 3.1), (0.15, 3.3)], segments=16,
+              scallop_lobes=8, scallop_amp=0.08, cap_top=False)
+    return finalize_bmesh(bm, "ToranaArch", col, mat, smooth_angle_deg=40.0, box_uv_scale=0.4)
+
+
+def build_jali_coffer(col, mat) -> bpy.types.Object:
+    """Open stone ceiling for one 10 m grid square: an eight-pointed star of two
+    crossed squares, tied to the beams, round a sixteen-spoke lotus wheel."""
+    bm = bmesh.new()
+    edge, s = 4.5, 2.62
+    tip = s * math.sqrt(2)
+    square = [(-s, -s), (s, -s), (s, s), (-s, s)]
+    diamond = [(0, -tip), (tip, 0), (0, tip), (-tip, 0)]
+    for i in range(4):
+        add_bar(bm, square[i], square[(i + 1) % 4], 0.36, 0.0, 0.42)
+        add_bar(bm, diamond[i], diamond[(i + 1) % 4], 0.36, 0.02, 0.44)
+        add_bar(bm, square[i], (square[i][0] / s * edge, square[i][1] / s * edge), 0.3, 0.03, 0.38)
+        add_bar(bm, diamond[i], (diamond[i][0] / tip * edge, diamond[i][1] / tip * edge), 0.3, 0.03, 0.38)
+    frame = [(-edge, -edge), (edge, -edge), (edge, edge), (-edge, edge)]
+    for i in range(4):
+        add_bar(bm, frame[i], frame[(i + 1) % 4], 0.5, 0.0, 0.5)
+
+    def circle(r, n, turn=0.0):
+        return [(r * math.cos((i + turn) / n * math.tau), r * math.sin((i + turn) / n * math.tau)) for i in range(n)]
+
+    hub, rim = circle(0.62, 8), circle(1.72, 16)
+    for i in range(8):
+        add_bar(bm, hub[i], hub[(i + 1) % 8], 0.24, 0.05, 0.4)
+        # Each petal of the wheel: two bars meeting at a point on the rim
+        point = rim[(2 * i + 1) % 16]
+        add_bar(bm, hub[i], point, 0.16, 0.06, 0.34)
+        add_bar(bm, hub[(i + 1) % 8], point, 0.16, 0.06, 0.34)
+        a = (i + 0.5) / 8 * math.tau
+        reach = s / math.cos(math.pi / 8)
+        add_bar(bm, point, (reach * math.cos(a), reach * math.sin(a)), 0.2, 0.05, 0.36)
+    for i in range(16):
+        add_bar(bm, rim[i], rim[(i + 1) % 16], 0.22, 0.05, 0.4)
+    return finalize_bmesh(bm, "JaliCoffer", col, mat, smooth_angle_deg=20.0, box_uv_scale=0.4)
+
+
+def build_jali_rail(col, mat) -> bpy.types.Object:
+    """One parapet panel, unit wide (X) and unit tall: rail, sill, end post, and a
+    lozenge crossed by its diagonals with a boss at the centre."""
+    bm = bmesh.new()
+
+    def bar(p, q, width, depth):
+        d = Vector((q[0] - p[0], q[1] - p[1]))
+        d.normalize()
+        nx, nz = -d.y * width / 2, d.x * width / 2
+        ends = [
+            [bm.verts.new((e[0] + k * nx, y, e[1] + k * nz))
+             for k, y in ((-1, -depth / 2), (1, -depth / 2), (1, depth / 2), (-1, depth / 2))]
+            for e in (p, q)
         ]
-        rot = Matrix.Rotation(angle, 4, "Z")
-        front, back = [], []
-        for x, z in y_pts:
-            front.append(bm.verts.new(rot @ Vector((x, -yali_w / 2, z))))
-            back.append(bm.verts.new(rot @ Vector((x, yali_w / 2, z))))
-        bm.faces.new(front)
-        bm.faces.new(list(reversed(back)))
-        n = len(y_pts)
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((front[i], back[i], back[j], front[j]))
+        bridge(bm, ends[0], ends[1], closed=True)
 
-    # Deep massive cruciform Potika corbel brackets carrying the overhead stone roof (5.80 -> 6.30 m)
-    add_box(bm, (0.94, 0.94, 0.50), (0.0, 0.0, 6.05))
-    arm_w = 0.68
-    for angle in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2):
-        pts_2d = [
-            (0.47, 5.80),
-            (0.86, 5.86),
-            (1.16, 5.98),
-            (1.38, 6.14),
-            (1.40, 6.30),
-            (0.47, 6.30),
-        ]
-        rot = Matrix.Rotation(angle, 4, "Z")
-        front, back = [], []
-        for x, z in pts_2d:
-            front.append(bm.verts.new(rot @ Vector((x, -arm_w / 2, z))))
-            back.append(bm.verts.new(rot @ Vector((x, arm_w / 2, z))))
-        bm.faces.new(front)
-        bm.faces.new(list(reversed(back)))
-        n = len(pts_2d)
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((front[i], back[i], back[j], front[j]))
+    bar((-0.5, 0.08), (0.5, 0.08), 0.16, 0.42)
+    bar((-0.5, 0.9), (0.5, 0.9), 0.2, 0.46)
+    bar((-0.5, 0.1), (-0.5, 0.9), 0.11, 0.34)
+    mid = 0.48
+    gem = [(-0.45, mid), (0.0, 0.14), (0.45, mid), (0.0, 0.82)]
+    for i in range(4):
+        bar(gem[i], gem[(i + 1) % 4], 0.075, 0.26)
+    bar((-0.47, 0.14), (0.47, 0.82), 0.055, 0.18)
+    bar((-0.47, 0.82), (0.47, 0.14), 0.055, 0.18)
+    for side in (-1, 1):
+        ring = [bm.verts.new((0.12 * math.cos(i * math.pi / 4), side * 0.13, mid + 0.17 * math.sin(i * math.pi / 4)))
+                for i in range(8)]
+        peak = bm.verts.new((0, side * 0.24, mid))
+        for i in range(8):
+            bm.faces.new((ring[i], ring[(i + 1) % 8], peak))
+    return finalize_bmesh(bm, "JaliRail", col, mat, smooth_angle_deg=20.0, box_uv_scale=0.5)
 
-    # Twin tangential S-curved Ilika-Valana Torana arch brackets springing from the Yali capital (+/-Y -> ring tangent!)
-    for y_sign in (-1.0, 1.0):
-        add_torana_s_bracket(bm, y_sign, 0.52, 2.02, 4.78, 5.92, thickness_x=0.28)
 
-    add_box(bm, (1.54, 1.54, 0.10), (0.0, 0.0, H - 0.05))
-    return finalize_bmesh(bm, "StrongPeakPillar", col, mat, smooth_angle_deg=36.0, box_uv_scale=0.4)
+def build_kudu_arch(col, mat) -> bpy.types.Object:
+    """The horseshoe arch that repeats along the eave: unit wide, opening towards -Y."""
+    bm = bmesh.new()
+    n = 12
+    rows = [[], [], [], []]
+    for i in range(n + 1):
+        a = math.radians(-62 + (304 * i) / n)
+        point = 1.0 + 0.42 * max(0.0, math.sin(a)) ** 14
+        x, z = math.cos(a), math.sin(a)
+        for row, radius, y in zip(rows, (0.27, 0.3, 0.46, 0.46), (0.0, -0.2, -0.2, 0.25)):
+            k = radius * (point if radius > 0.4 else 1.0)
+            rows_z = 0.44 + z * k
+            row.append(bm.verts.new((x * k, y, rows_z)))
+    for a, b in zip(rows, rows[1:]):
+        bridge(bm, a, b)
+    bm.faces.new(rows[0])
+    return finalize_bmesh(bm, "KuduArch", col, mat, smooth_angle_deg=40.0, box_uv_scale=0.5)
 
 
 # ---- 1d. AvaiMonolith (3D Megalithic Tamil Anthropomorphic Monolith) -------
@@ -601,55 +670,23 @@ def build_avai_monolith(col: bpy.types.Collection, mat: bpy.types.Material) -> b
     concave undersides, slender waist, wide flared monolithic base, hand-hewn granite thickness."""
     bm = bmesh.new()
 
-    # Exact organic silhouette contour in (x, z) matching the Mottur / Udaiyarnatham monoliths
-    # Ordered counter-clockwise around the perimeter in the X-Z plane (front faces +/-Y).
-    outline = [
-        # Grounded flared monolithic base (left to right)
-        (-0.34, 0.00),
-        (0.34, 0.00),
-        # Right sweeping hip & tapered waist
-        (0.27, 0.12),
-        (0.20, 0.24),
-        (0.15, 0.36),
-        (0.145, 0.46),
-        # Right concave arched under-arm sweeping out to bold squared wingtip
-        (0.24, 0.50),
-        (0.36, 0.49),
-        (0.45, 0.46),
-        (0.48, 0.52),
-        (0.47, 0.65),
-        (0.44, 0.77),
-        # Right upper shoulder slope into neck
-        (0.34, 0.76),
-        (0.22, 0.74),
-        (0.12, 0.76),
-        (0.095, 0.81),
-        # Rounded megalithic head
-        (0.125, 0.88),
-        (0.115, 0.95),
-        (0.055, 0.995),
-        (0.00, 1.00),
-        (-0.055, 0.995),
-        (-0.115, 0.95),
-        (-0.125, 0.88),
-        # Left neck & upper sweeping shoulder (subtle natural megalithic lift)
-        (-0.095, 0.81),
-        (-0.12, 0.76),
-        (-0.23, 0.75),
-        (-0.36, 0.79),
-        (-0.46, 0.82),
-        # Left bold winged arm outer edge & concave arched underside
-        (-0.49, 0.70),
-        (-0.48, 0.54),
-        (-0.44, 0.47),
-        (-0.34, 0.50),
-        (-0.23, 0.50),
-        (-0.145, 0.46),
-        # Left tapered waist back down to flared base
-        (-0.15, 0.36),
-        (-0.21, 0.24),
-        (-0.28, 0.12),
+    # Half-silhouette measured off the REF-10 photograph (height = 1.0): deep square
+    # wings that lift slightly at the tips, a slender waist, and a wide flared foot.
+    right = [
+        (0.0, 0.0), (0.29, 0.0), (0.262, 0.09), (0.205, 0.22), (0.152, 0.34), (0.138, 0.43),
+        (0.19, 0.475), (0.29, 0.478), (0.365, 0.495), (0.39, 0.6), (0.385, 0.73), (0.368, 0.825),
+        (0.27, 0.8), (0.16, 0.772), (0.09, 0.79), (0.1, 0.85), (0.122, 0.905), (0.1, 0.965), (0.045, 0.995),
+        (0.0, 1.0),
     ]
+    half = []
+    for i in range(len(right) - 1):
+        p0, p1, p2, p3 = right[max(i - 1, 0)], right[i], right[i + 1], right[min(i + 2, len(right) - 1)]
+        half.append(p1)
+        if i > 1:  # soften everything above the foot; stone this old has no corners
+            half.append(tuple((9 * (p1[k] + p2[k]) - p0[k] - p3[k]) / 16 for k in (0, 1)))
+    half = [pt for pt in half if pt[0] > 0.0]
+    outline = half + [(0.0, 1.0)] + [(-x * 1.02, z - 0.012 * x) for x, z in reversed(half)]
+    outline = [(x, max(0.0, z)) for x, z in outline]
 
     # Build a solid 3D hand-hewn granite monolith with beveled front/back faces & tapered thickness
     n = len(outline)
@@ -785,69 +822,48 @@ def build_padmapitha_ring(col: bpy.types.Collection, mat: bpy.types.Material) ->
 
 
 def build_lotus_crown_petal(col: bpy.types.Collection, mat: bpy.types.Material) -> bpy.types.Object:
-    """Unit lotus petal: width 1.0 (X), length 1.0 (Y in Three.js -> Z in Blender),
-    cupped thickness along Y so rotating/tilting matches MandapamScene's CROWN."""
+    """One lotus petal, unit wide (X) and unit tall (Z): narrow at the foot, full
+    past the middle, drawn to a fine point that curls inwards. Nine ribs run foot
+    to tip and the margin ripples. UVs run straight up the petal (u across,
+    v foot to tip), so the scene's painted veins converge on the point."""
     bm = bmesh.new()
-    # Parametric grid: u in [-1, 1] across width, v in [0, 1] from base to pointed tip.
-    rows = 10
-    cols = 6  # across width
-    front_grid = []
-    back_grid = []
-
-    for r in range(rows + 1):
-        v = r / rows
-        # Classic pointed lotus silhouette width envelope
-        half_w = 0.50 * math.sin(math.pi * (v ** 0.72)) * (1.0 - 0.12 * v)
-        if v == 0.0:
-            half_w = 0.16
-        elif v == 1.0:
-            half_w = 0.004
-
-        # Graceful S-curve: cups inward around the Bubble, tip gently flares outward (-Y -> +Z in glTF)
-        curve_y = -0.14 * math.sin(math.pi * v) + 0.08 * (v ** 2.6)
-        thickness = 0.085 * (1.0 - 0.72 * v)
-
-        f_row = []
-        b_row = []
-        for c in range(cols + 1):
-            u = -1.0 + 2.0 * (c / cols)  # -1..+1
-            x = u * half_w
-            # Cupping across width + subtle central spine rib on outer back
-            cup = 0.095 * (1.0 - u * u) * math.sin(math.pi * v)
-            rib = 0.032 * math.exp(-((u * 3.8) ** 2)) * math.sin(math.pi * v)
-            edge_taper = thickness * (0.28 + 0.72 * math.sqrt(max(0.0, 1.0 - u * u)))
-
-            y_front = curve_y + cup + edge_taper * 0.5
-            y_back = curve_y + cup - edge_taper * 0.5 - rib
-            f_row.append(bm.verts.new((x, y_front, v)))
-            b_row.append(bm.verts.new((x, y_back, v)))
-        front_grid.append(f_row)
-        back_grid.append(b_row)
-
+    rows, cols = 15, 12
+    along = [(r / rows) ** 0.92 for r in range(rows + 1)]
+    grids, params = [], {}
+    for skin in (0.0, 1.0):  # hollow side, then back
+        grid = []
+        for v in along:
+            # Width: foot 0.54, widest at 0.56, then an ogee into the point
+            if v < 0.56:
+                half = 0.27 + 0.23 * math.sin(v / 0.56 * math.pi / 2)
+            else:
+                t = (v - 0.56) / 0.44
+                half = 0.5 * (1.0 - t ** 2.1) ** 0.92 * (1.0 - 0.18 * math.sin(math.pi * t))
+            row = []
+            for c in range(cols + 1):
+                u = 2.0 * c / cols - 1.0
+                spread = half / 0.5
+                cup = 0.23 * u * u * spread
+                bend = 0.2 * v * v - 0.13 * math.sin(math.pi * v)
+                curl = -0.1 * max(0.0, (v - 0.8) / 0.2) ** 2
+                rib = 0.008 * (1 if c % 2 == 0 else -1) * spread * (1.0 - v * 0.5)
+                keel = -0.022 * max(0.0, 1.0 - abs(u) * 3.2) * math.sin(math.pi * min(1.0, v * 1.05))
+                ripple = 0.018 * abs(u) ** 3 * math.sin(v * 15.0 + (1.3 if u > 0 else 0.0)) * spread
+                thick = 0.034 * (1.0 - 0.7 * v) * (1.0 - 0.75 * u * u) + 0.004
+                y = -(cup - bend - curl) + rib + keel + ripple - skin * thick
+                vert = bm.verts.new((u * max(half, 0.004), y, v))
+                params[vert] = (c / cols, v)
+                row.append(vert)
+            grid.append(row)
+        grids.append(grid)
+    front, back = grids
     for r in range(rows):
         for c in range(cols):
-            # Inner/front face
-            bm.faces.new(
-                (front_grid[r][c], front_grid[r][c + 1], front_grid[r + 1][c + 1], front_grid[r + 1][c])
-            )
-            # Outer/back face
-            bm.faces.new(
-                (back_grid[r][c + 1], back_grid[r][c], back_grid[r + 1][c], back_grid[r + 1][c + 1])
-            )
-
-    # Stitch outer rim (left, right, base, tip)
-    for r in range(rows):
-        bm.faces.new((front_grid[r][0], front_grid[r + 1][0], back_grid[r + 1][0], back_grid[r][0]))
-        bm.faces.new(
-            (back_grid[r][cols], back_grid[r + 1][cols], front_grid[r + 1][cols], front_grid[r][cols])
-        )
-    for c in range(cols):
-        bm.faces.new((back_grid[0][c], back_grid[0][c + 1], front_grid[0][c + 1], front_grid[0][c]))
-        bm.faces.new(
-            (front_grid[rows][c], front_grid[rows][c + 1], back_grid[rows][c + 1], back_grid[rows][c])
-        )
-
-    return finalize_bmesh(bm, "LotusCrownPetal", col, mat, smooth_angle_deg=55.0, ground_z=True, box_uv_scale=1.2)
+            bm.faces.new((front[r][c], front[r][c + 1], front[r + 1][c + 1], front[r + 1][c]))
+            bm.faces.new((back[r][c + 1], back[r][c], back[r + 1][c], back[r + 1][c + 1]))
+        bm.faces.new((front[r][0], front[r + 1][0], back[r + 1][0], back[r][0]))
+        bm.faces.new((back[r][cols], back[r + 1][cols], front[r + 1][cols], front[r][cols]))
+    return finalize_bmesh(bm, "LotusCrownPetal", col, mat, smooth_angle_deg=60.0, ground_z=True, uv_of=params)
 
 
 # ---- 3. KutthuVilakku (Central Sangam Standing Bronze Oil Lamp, 3.35 m) ----
@@ -1104,7 +1120,7 @@ def build_balustrade_rail(col: bpy.types.Collection, mat: bpy.types.Material) ->
     with a scrolled stone end-volute at the foot of the stairs."""
     bm = bmesh.new()
     run = 10.5
-    top_z = PODIUM_TOP
+    top_z = 2.4  # authored rise; the scene scales it to the plinth
     rail_h = 0.82
     w = 0.56
 
@@ -1488,8 +1504,12 @@ def build_kit() -> dict[str, bpy.types.Object]:
     mat_foliage = make_material("SangamFoliage", (0.36, 0.48, 0.24), roughness=0.88)
 
     assets = {
-        "SangamPillar": build_sangam_pillar(col, mat_granite),
-        "StrongPeakPillar": build_strong_peak_pillar(col, mat_granite),
+        **{name: build_bay_pillar(col, mat_granite, name, h, w) for name, h, w in BAY_PILLARS},
+        "HangingLotus": build_hanging_lotus(col, mat_granite),
+        "ToranaArch": build_torana_arch(col, mat_granite),
+        "JaliCoffer": build_jali_coffer(col, mat_granite),
+        "JaliRail": build_jali_rail(col, mat_granite),
+        "KuduArch": build_kudu_arch(col, mat_plaster),
         "AvaiMonolith": build_avai_monolith(col, mat_granite),
         "DravidaKuta": build_dravida_kuta(col, mat_granite),
         "PadmapithaRing": build_padmapitha_ring(col, mat_plaster),
@@ -1517,6 +1537,43 @@ def build_kit() -> dict[str, bpy.types.Object]:
     return assets
 
 
+def pack_normals(path: Path) -> None:
+    """Rewrite the GLB with normals as signed bytes (KHR_mesh_quantization, which
+    three.js reads natively). A quarter lighter, with no visible change."""
+    raw = path.read_bytes()
+    json_len = struct.unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20 : 20 + json_len])
+    blob = raw[20 + json_len + 8 :]
+    normals = {
+        doc["accessors"][prim["attributes"]["NORMAL"]]["bufferView"]: prim["attributes"]["NORMAL"]
+        for mesh in doc["meshes"]
+        for prim in mesh["primitives"]
+    }
+    out = bytearray()
+    for i, view in enumerate(doc["bufferViews"]):
+        start = view.get("byteOffset", 0)
+        data = blob[start : start + view["byteLength"]]
+        if i in normals:
+            values = struct.unpack(f"<{len(data) // 4}f", data)
+            packed = [max(-127, min(127, round(v * 127))) for v in values]
+            data = b"".join(struct.pack("<3bx", *packed[k : k + 3]) for k in range(0, len(packed), 3))
+            view["byteStride"] = 4
+            doc["accessors"][normals[i]].update(componentType=5120, normalized=True)
+        view["byteOffset"] = len(out)
+        view["byteLength"] = len(data)
+        out += data + b"\0" * (-len(data) % 4)
+    doc["buffers"][0]["byteLength"] = len(out)
+    for key in ("extensionsUsed", "extensionsRequired"):
+        doc[key] = sorted({*doc.get(key, []), "KHR_mesh_quantization"})
+    text = json.dumps(doc, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    path.write_bytes(
+        struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(out))
+        + struct.pack("<I4s", len(text), b"JSON") + text
+        + struct.pack("<I4s", len(out), b"BIN\0") + bytes(out)
+    )
+
+
 def export_glb(filepath: str, assets: dict[str, bpy.types.Object]) -> dict:
     out_path = Path(filepath).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1537,6 +1594,8 @@ def export_glb(filepath: str, assets: dict[str, bpy.types.Object]) -> dict:
         export_materials="PLACEHOLDER",
         export_draco_mesh_compression_enable=False,
     )
+
+    pack_normals(out_path)
 
     stats = {}
     total_tris = 0
@@ -1571,8 +1630,13 @@ def render_showcase(out_dir: str, assets: dict[str, bpy.types.Object]) -> list[s
 
     # Hero lineup row 1 (Mandapam craft) & row 2 (World landmarks & flora)
     layout = {
-        "SangamPillar": (-6.0, 0.0, 0.0, 1.0),
-        "StrongPeakPillar": (-9.5, 0.0, 0.0, 1.0),
+        "SangamPillar": (-6.0, 0.0, 0.0, 0.7),
+        "HangingLotus": (-7.8, 2.0, 0.0, 0.6),
+        "StrongPeakPillar": (-9.9, 4.0, 0.0, 0.4),
+        "ToranaArch": (8.6, -4.0, 0.0, 0.5),
+        "JaliRail": (0.9, -4.5, 0.0, 1.2),
+        "KuduArch": (2.6, -4.5, 0.0, 1.0),
+        "JaliCoffer": (-3.6, -4.4, 0.0, 0.4),
         "PadmapithaRing": (0.0, 18.0, 0.0, 4.5),
         "KutthuVilakku": (-2.5, 0.0, 0.0, 1.0),
         "PulavarSeat": (0.8, 0.0, 0.0, 1.0),
@@ -1634,12 +1698,33 @@ def render_showcase(out_dir: str, assets: dict[str, bpy.types.Object]) -> list[s
         cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 
     renders = []
-    # Shot 1: Hero architectural detail lineup (Pillar, Kutthu Vilakku, Pulavar Seat, Deepa Sthambam, Lotus Petal)
-    aim((0.5, -13.5, 4.6), (0.5, 0.0, 2.8), lens=48.0)
+    # Shot 1: the bay modules together, one real 10 m bay with its arch, and the pieces beside it
+    parked = {name: obj.location.copy() for name, obj in assets.items()}
+    for obj in assets.values():
+        obj.location = (0.0, 500.0, 0.0)
+    scales = {name: obj.scale.copy() for name, obj in assets.items()}
+    twin = assets["SangamPillar"].copy()
+    scene.collection.objects.link(twin)
+    stage = {
+        "SangamPillar": ((-10.5, 0, 0), 1.0), "ToranaArch": ((-5.5, 0, 6.0), 1.0),
+        "HangingLotus": ((4.6, 0, 4.6), 1.0), "StrongPeakPillar": ((9.6, 4, 0), 1.0),
+        "JaliRail": ((-7.4, -3.5, 0), 2.2), "KuduArch": ((-4.4, -3.5, 0), 1.8), "JaliCoffer": ((-1.6, 2, 2.9), 0.58),
+        "LotusCrownPetal": ((4.6, -5.5, 0), 5.0), "AvaiMonolith": ((14.6, -1.0, 0), 6.4),
+    }
+    for name, (loc, sc) in stage.items():
+        assets[name].location = loc
+        assets[name].scale = (sc, sc, sc)
+    assets["JaliCoffer"].rotation_euler = (math.radians(78), 0, 0)
+    twin.location, twin.scale = (-0.5, 0, 0), (1, 1, 1)
+    aim((1.6, -34.0, 9.0), (1.6, 0.0, 7.6), lens=36.0)
     p1 = str(out / "kit_hero_craft.png")
     scene.render.filepath = p1
     bpy.ops.render.render(write_still=True)
     renders.append(p1)
+    bpy.data.objects.remove(twin, do_unlink=True)
+    assets["JaliCoffer"].rotation_euler = (0, 0, 0)
+    for name, obj in assets.items():
+        obj.location, obj.scale = parked[name], scales[name]
 
     # Shot 2: Full kit overview (Torana, Lighthouse, Nadukal, Boats, Palms, Banyan, Kurinji Peak)
     aim((2.5, -34.0, 16.5), (1.5, 4.0, 3.2), lens=30.0)
