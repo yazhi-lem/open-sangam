@@ -1,5 +1,7 @@
 """Tests for agent test prompts suite in prompts.py."""
 
+from .conftest import resolved_instruction
+
 from avai.prompts import (
     ALL_TEST_PROMPTS,
     TEST_PROMPTS_BY_AGENT,
@@ -15,8 +17,6 @@ from avai.prompts import (
     THOLKAPPIYAR_INSTRUCTION,
     PARANAR_INSTRUCTION,
 )
-
-from .conftest import resolved_instruction
 
 
 def test_test_prompts_completeness():
@@ -71,7 +71,8 @@ def _wired_instructions(agent):
     persona text lives on a sub-agent; walking the tree finds it either way.
     """
     found = []
-    if instruction := resolved_instruction(agent):
+    instruction = resolved_instruction(agent)
+    if instruction:
         found.append(instruction)
     for sub in getattr(agent, "sub_agents", None) or []:
         found.extend(_wired_instructions(sub))
