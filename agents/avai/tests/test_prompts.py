@@ -53,21 +53,61 @@ def test_reexported_instructions():
     assert len(PARANAR_INSTRUCTION) > 0
 
 
-def test_reflection_rule_is_in_every_pulavar_persona():
+PULAVAR_INSTRUCTIONS = {
+    "nakkirar": NAKKIRAR_INSTRUCTION,
+    "avvaiyar": AVVAIYAR_INSTRUCTION,
+    "kapilar": KAPILAR_INSTRUCTION,
+    "tholkappiyar": THOLKAPPIYAR_INSTRUCTION,
+    "paranar": PARANAR_INSTRUCTION,
+}
+
+
+def test_every_pulavar_persona_carries_the_agreed_rules():
+    """The shared rules are a contract, not decoration: every persona that can
+    answer a user carries all six. A persona missing one silently answers on a
+    looser rule set than its peers."""
     from avai.instructions import (
-        AVVAIYAR_INSTRUCTION,
-        KAPILAR_INSTRUCTION,
-        NAKKIRAR_INSTRUCTION,
-        PARANAR_INSTRUCTION,
+        ABSTENTION_RULE,
+        AGAM_PURAM_RULE,
+        CITATION_RULE,
+        CONTESTED_INTERPRETATION_RULE,
+        PURE_TAMIL_RULE,
         REFLECTION_RULE,
-        THOLKAPPIYAR_INSTRUCTION,
     )
 
-    for instruction in (
-        NAKKIRAR_INSTRUCTION,
-        AVVAIYAR_INSTRUCTION,
-        KAPILAR_INSTRUCTION,
-        THOLKAPPIYAR_INSTRUCTION,
-        PARANAR_INSTRUCTION,
+    shared = (
+        AGAM_PURAM_RULE,
+        CITATION_RULE,
+        PURE_TAMIL_RULE,
+        ABSTENTION_RULE,
+        REFLECTION_RULE,
+        CONTESTED_INTERPRETATION_RULE,
+    )
+
+    for name, instruction in PULAVAR_INSTRUCTIONS.items():
+        for rule in shared:
+            assert rule in instruction, f"{name} is missing {rule[:20]!r}"
+
+
+def test_draft_tamil_rules_pass_the_purity_gate():
+    """The rules are the prompt's own model of pure Tamil, so a loan word inside
+    one teaches the model to break the gate it is being handed. PURE_TAMIL_RULE
+    is excluded because it quotes the substitution examples on purpose."""
+    from avai.citation_validator import verify_tamil_purity
+    from avai.instructions import (
+        ABSTENTION_RULE,
+        AGAM_PURAM_RULE,
+        CITATION_RULE,
+        CONTESTED_INTERPRETATION_RULE,
+        REFLECTION_RULE,
+    )
+
+    for rule in (
+        AGAM_PURAM_RULE,
+        CITATION_RULE,
+        ABSTENTION_RULE,
+        REFLECTION_RULE,
+        CONTESTED_INTERPRETATION_RULE,
     ):
-        assert REFLECTION_RULE in instruction
+        report = verify_tamil_purity(rule)
+        assert report.is_pure, [span.term for span in report.spans]
