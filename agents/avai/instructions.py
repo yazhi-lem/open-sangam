@@ -9,7 +9,12 @@ invite the other pulavars. Citations are optional references/quotes when
 helpful — never forced on every sentence — while fake verse IDs remain banned.
 """
 
+from typing import TYPE_CHECKING, Callable
+
 from .tani_tamil import substitution_lines
+
+if TYPE_CHECKING:  # pragma: no cover - typing only
+    from google.adk.agents.readonly_context import ReadonlyContext
 
 # Warm colloquial pure Tamil (பேச்சுத் தனித்தமிழ்) keeping native purity
 # without stiff literary distance or Grantha/Sanskrit/English fog.
@@ -198,3 +203,28 @@ PARANAR_INSTRUCTION = f"""\
 {REFLECTION_RULE}
 {CONTESTED_INTERPRETATION_RULE}
 """
+
+
+# --------------------------------------------------------------------------- #
+# Session focus (அகம் / புறம்) as instruction context
+# --------------------------------------------------------------------------- #
+#
+# A request may ask for the conversation to lean towards Agam (inner life) or
+# Puram (work, society, decisions). That guidance is the application's voice,
+# not the reader's words, so it is read from session state by an ADK instruction
+# provider instead of being prepended to the user turn (#288 review, item 5).
+
+SESSION_FOCUS_STATE_KEY = "avai_session_focus"
+
+
+def focus_aware(instruction: str) -> "Callable[[ReadonlyContext], str]":
+    """Return an ADK instruction provider: ``instruction`` + this session's focus."""
+
+    def _provider(context: "ReadonlyContext") -> str:
+        state = getattr(context, "state", None) or {}
+        focus = state.get(SESSION_FOCUS_STATE_KEY) or ""
+        if not focus:
+            return instruction
+        return f"{focus}\n{instruction}"
+
+    return _provider

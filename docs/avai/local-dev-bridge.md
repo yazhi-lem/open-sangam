@@ -54,17 +54,22 @@ rules — keep it bound to `127.0.0.1` (never `--host`) or `/avai/metrics` and
 
 | Field / Env | Default | Behavior |
 |---|---|---|
-| `AVAI_STRICT_MODE` | `0` (`personal`) | Nakkirar is entry; citations optional; advisory `muppal`; open Agam/Puram wellness talks |
-| `AVAI_STRICT_MODE=1` | `scholar` | Regex routing, mandatory citations, blocking scope/mupporul/purity gates |
+| `AVAI_STRICT_MODE` (unset) | `scholar` | Regex routing, mandatory citations, blocking scope/mupporul/purity gates |
+| `AVAI_STRICT_MODE=0` | `personal` (opt-in) | Nakkirar is entry; citations optional; advisory `muppal`; open Agam/Puram wellness talks |
 | `session_focus` (`AskRequest`) | `"auto"` | `"agam"` (inner life, feelings, wellness) or `"puram"` (work, goals, society, decisions) |
-| `strict` (`AskRequest` / `DiscussRequest`) | `null` (follows env) | Per-request override (`true` for scholar mode, `false` for personal mode) |
+| `strict` (`AskRequest` / `DiscussRequest`) | `null` (follows env) | Per-request override: `false` opts an explicit personal turn, `true` tightens. `AVAI_STRICT_MODE=1` is a floor, so `false` cannot weaken a strict deployment. |
+
+Personal mode is opt-in until #288's review conditions land: a visible non-professional
+disclaimer in personal-mode answers, a distress/crisis path that names a human or a helpline,
+and native-speaker sign-off on the personal-mode Tamil copy. Until then the learned default is
+scholar, which is what a reader with no `AVAI_STRICT_MODE` gets.
 
 The frontend `AskView.jsx` forwards the active Agam/Puram switch (`useAvaiMode()`) as `sessionFocus` to `askAvaiAgent()`, which sends `session_focus` in `POST /avai/ask`.
 
 ## 4. Quick Smoke Checks
 
 ```bash
-# Backend capability check (should report mode: "personal")
+# Backend capability check (reports mode: "scholar" unless AVAI_STRICT_MODE=0)
 curl -s http://127.0.0.1:8080/avai/capabilities | python3 -m json.tool | head -n 25
 
 # Frontend SPA + Vite proxy check

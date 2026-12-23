@@ -13,11 +13,13 @@ except ImportError:
     from agents.avai.swarm import wire_mesh
 from google.adk.agents import SequentialAgent
 
+from .conftest import resolved_instruction
+
 def test_paranar_agent_configuration():
     assert paranar_agent.name == "paranar"
     assert isinstance(paranar_agent, SequentialAgent)
     
-    assert _paranar_researcher.instruction == PARANAR_INSTRUCTION
+    assert resolved_instruction(_paranar_researcher) == PARANAR_INSTRUCTION
     
     researcher_tool_names = [getattr(t, '__name__', getattr(t, 'name', str(t))) for t in _paranar_researcher.tools]
     assert "get_verse" in researcher_tool_names
