@@ -6,7 +6,7 @@ Scope: Running the local FastAPI Avai backend (`agents/avai`) together with the 
 
 ## 1. Run Both Services Locally
 
-From the `open-sangam/` repo root, run the backend and frontend in separate terminals (or use `./start_open_sangam.sh`):
+From the `open-sangam/` repo root, run the backend and frontend in separate terminals (or use `./start_open_sangam.sh`, which now replaces each subshell with the real server process so Ctrl+C stops both):
 
 ```bash
 # Terminal 1 — FastAPI backend (port 8080)
@@ -33,7 +33,7 @@ When `VITE_AVAI_API_URL` is unset in local dev, `frontend/src/services/avaiServi
 |---|---|---|
 | `/avai/ask` | `POST :8080/avai/ask` | Default entry: Nakkirar (`pulavar: null`) |
 | `/avai/discuss` | `POST :8080/avai/discuss` | Multi-pulavar roundtable |
-| `/avai/records*` | `GET/POST :8080/avai/records*` | Browser `Accept: text/html` stays on SPA |
+| `/avai/records*` | `GET/POST :8080/avai/records*` | The only bypassed path: browser `Accept: text/html` stays on the SPA |
 | `/avai/health*` | `GET :8080/avai/health*` | `/health`, `/health/live`, `/health/ready` |
 | `/avai/capabilities` | `GET :8080/avai/capabilities` | Live mode, poets, handoffs, docs URLs |
 | `/avai/dataset/stats` | `GET :8080/avai/dataset/stats` | Artifact & interaction graph stats |
@@ -44,21 +44,32 @@ When `VITE_AVAI_API_URL` is unset in local dev, `frontend/src/services/avaiServi
 
 The SPA route `/avai/` and `/avai/ask/:poetId` are **never** proxied to uvicorn.
 
+Every rule except `/avai/records*` is data-only, so opening a JSON or Swagger
+URL in a browser tab returns JSON/Swagger rather than the SPA shell, even
+though the browser sends `Accept: text/html`. `vite preview` reuses the same
+rules — keep it bound to `127.0.0.1` (never `--host`) or `/avai/metrics` and
+`/docs` become reachable from the LAN.
+
 ## 3. Personal Mode (`agam` / `puram`) vs. Strict Scholar Mode
 
 | Field / Env | Default | Behavior |
 |---|---|---|
-| `AVAI_STRICT_MODE` | `0` (`personal`) | Nakkirar is entry; citations optional; advisory `muppal`; open Agam/Puram wellness talks |
-| `AVAI_STRICT_MODE=1` | `scholar` | Regex routing, mandatory citations, blocking scope/mupporul/purity gates |
+| `AVAI_STRICT_MODE` (unset) | `scholar` | Regex routing, mandatory citations, blocking scope/mupporul/purity gates |
+| `AVAI_STRICT_MODE=0` | `personal` (opt-in) | Nakkirar is entry. Literature questions still need verified citations; in other talk citations are optional and `muppal` is advisory |
 | `session_focus` (`AskRequest`) | `"auto"` | `"agam"` (inner life, feelings, wellness) or `"puram"` (work, goals, society, decisions) |
-| `strict` (`AskRequest` / `DiscussRequest`) | `null` (follows env) | Per-request override (`true` for scholar mode, `false` for personal mode) |
+| `strict` (`AskRequest` / `DiscussRequest`) | `null` (follows env) | `true` tightens a personal deployment. `false` never switches off a gate: not a strict deployment (the default), and not a literature question. |
+
+Personal mode is opt-in until #288's review conditions land: a visible non-professional
+disclaimer in personal-mode answers, sign-off on the helpline reply in `care.py` (built, unreviewed),
+and native-speaker sign-off on the personal-mode Tamil copy. Until then the learned default is
+scholar, which is what a reader with no `AVAI_STRICT_MODE` gets.
 
 The frontend `AskView.jsx` forwards the active Agam/Puram switch (`useAvaiMode()`) as `sessionFocus` to `askAvaiAgent()`, which sends `session_focus` in `POST /avai/ask`.
 
 ## 4. Quick Smoke Checks
 
 ```bash
-# Backend capability check (should report mode: "personal")
+# Backend capability check (reports mode: "scholar" unless AVAI_STRICT_MODE=0)
 curl -s http://127.0.0.1:8080/avai/capabilities | python3 -m json.tool | head -n 25
 
 # Frontend SPA + Vite proxy check
@@ -73,7 +84,7 @@ curl -s -o /dev/null -w "Proxy /avai/postman-collection.json: %{http_code}\n" ht
 1. Open **Import** in Postman (or Bruno/Hoppscotch).
 2. Paste `http://127.0.0.1:8080/avai/postman-collection.json` (or `/avai/openapi.json`).
 3. Set `base_url` to `http://127.0.0.1:8080` (or `http://127.0.0.1:5173` through the Vite proxy).
-4. Leave `api_token` blank when `AVAI_API_TOKEN` is unset locally; set `admin_token` only to call operator-only `GET /avai/records`.
+4. Leave `api_token` blank when `AVAI_API_TOKEN` is unset locally. `admin_token` is only for the operator-only `GET /avai/records` list: it is sent as the `X-Avai-Admin-Token` header (not a bearer token), it must equal `AVAI_RECORDS_ADMIN_TOKEN`, and that call also requires a real `user_id` — `user_id=anonymous` is rejected with 400, and unconfigured admin tokens return 404.
 
 ## 6. Frontend Unit & Build Checks
 

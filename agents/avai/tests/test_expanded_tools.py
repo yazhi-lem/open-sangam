@@ -26,9 +26,56 @@ def test_analyze_prosody_valid():
     assert result["verseId"] == "kurunthokai_001"
     assert result["poem"] == "kurunthokai"
     assert result["lineCount"] > 0
-    assert "meter" in result
+    assert result["meter"] == "ஆசிரியப்பா / அகவற்பா (Akavartpa - Standard Sangam Meter)"
+    assert result["meterStatus"] == "work_default"
     assert "monai" in result["prosodicElements"]
     assert "etukai" in result["prosodicElements"]
+
+
+@pytest.mark.parametrize(
+    "verse_id,expected_meter",
+    [
+        ("kurunthokai_001", "ஆசிரியப்பா / அகவற்பா (Akavartpa - Standard Sangam Meter)"),
+        ("kalithokai_002", "கலிப்பா (Kalippa)"),
+        ("paripadal_01", "பரிபாடல் (Paripadal Meter)"),
+    ],
+)
+def test_analyze_prosody_supported_sangam_works(verse_id, expected_meter):
+    result = analyze_prosody(verse_id)
+    assert "error" not in result
+    assert result["meter"] == expected_meter
+    assert result["meterStatus"] == "work_default"
+
+
+@pytest.mark.parametrize(
+    "verse_id",
+    [
+        "thirukkural_0001",
+        "naladiyar_001",
+        "ramavataram_001",
+        "manimekalai_001",
+        "perunkathai_001",
+    ],
+)
+def test_analyze_prosody_unsupported_works_return_unrecorded(verse_id):
+    result = analyze_prosody(verse_id)
+    assert "error" not in result
+    assert result["meter"] is None
+    assert result["meterStatus"] == "unrecorded"
+
+
+@pytest.mark.parametrize("poem_name", ["kalithokai_commentary", "paripadal_notes", "unknown_work", ""])
+def test_analyze_prosody_requires_exact_work_id_match(monkeypatch, poem_name):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {"poem": poem_name, "lines": [{"text": "வணக்கம்"}]},
+    )
+    result = analyze_prosody("synthetic_001")
+    assert result["meter"] is None
+    assert result["meterStatus"] == "unrecorded"
 
 
 def test_analyze_prosody_invalid():
@@ -42,8 +89,107 @@ def test_get_colophon_metadata_valid():
     assert result["verseId"] == "kurunthokai_001"
     assert result["poem"] == "kurunthokai"
     assert result["poet"] == "திப்புத் தோளார்."
+    assert result["poetStatus"] == "recorded"
     assert result["tinai"] == "kurinji"
     assert "culturalNotes" in result
+
+
+def test_get_colophon_metadata_missing_poet_returns_none(monkeypatch):
+    from avai.tools import colophon
+
+    monkeypatch.setattr(
+        colophon,
+        "get_verse",
+        lambda verse_id: {
+            "id": verse_id,
+            "poem": "kurunthokai",
+            "number": 191,
+            "poet": None,
+            "tinai": "mullai",
+            "culturalNotes": [],
+            "source": "http://example.test/kurunthokai-191.html",
+            "verified": False,
+            "audioUrl": None,
+        },
+    )
+
+    result = colophon.get_colophon_metadata("kurunthokai_191")
+    assert "error" not in result
+    assert result["poet"] is None
+    assert result["poetStatus"] == "unrecorded"
+
+
+def test_get_colophon_metadata_missing_poet_preserves_existing_keys(monkeypatch):
+    from avai.tools import colophon
+
+    monkeypatch.setattr(
+        colophon,
+        "get_verse",
+        lambda verse_id: {
+            "id": verse_id,
+            "poem": "kurunthokai",
+            "number": 191,
+            "poet": None,
+            "tinai": "mullai",
+            "culturalNotes": ["note"],
+            "source": "http://example.test/kurunthokai-191.html",
+            "verified": False,
+            "audioUrl": "http://example.test/audio.mp3",
+        },
+    )
+
+    result = colophon.get_colophon_metadata("kurunthokai_191")
+    assert result["verseId"] == "kurunthokai_191"
+    assert result["poem"] == "kurunthokai"
+    assert result["verseNumber"] == 191
+    assert result["tinai"] == "mullai"
+    assert result["culturalNotes"] == ["note"]
+    assert result["source"] == "http://example.test/kurunthokai-191.html"
+    assert result["verified"] is False
+    assert result["hasAudio"] is True
+
+
+def test_get_colophon_metadata_missing_poet_does_not_fabricate_unknown(monkeypatch):
+    from avai.tools import colophon
+
+    monkeypatch.setattr(
+        colophon,
+        "get_verse",
+        lambda verse_id: {"id": verse_id, "poem": "kurunthokai", "poet": None},
+    )
+
+    result = colophon.get_colophon_metadata("kurunthokai_191")
+    assert result["poet"] is None
+    assert result["poet"] != "Unknown Sangam Poet"
+    assert result["poetStatus"] == "unrecorded"
+
+
+def test_get_colophon_metadata_whitespace_poet_treated_as_unrecorded(monkeypatch):
+    from avai.tools import colophon
+
+    monkeypatch.setattr(
+        colophon,
+        "get_verse",
+        lambda verse_id: {"id": verse_id, "poem": "kurunthokai", "poet": "   "},
+    )
+
+    result = colophon.get_colophon_metadata("kurunthokai_191")
+    assert result["poet"] is None
+    assert result["poetStatus"] == "unrecorded"
+
+
+def test_get_colophon_metadata_recorded_poet_status_preserved(monkeypatch):
+    from avai.tools import colophon
+
+    monkeypatch.setattr(
+        colophon,
+        "get_verse",
+        lambda verse_id: {"id": verse_id, "poem": "kurunthokai", "poet": "திப்புத் தோளார்."},
+    )
+
+    result = colophon.get_colophon_metadata("kurunthokai_001")
+    assert result["poet"] == "திப்புத் தோளார்."
+    assert result["poetStatus"] == "recorded"
 
 
 def test_get_colophon_metadata_invalid():

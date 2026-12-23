@@ -4,19 +4,28 @@ from .corpus import get_verse
 
 
 def get_colophon_metadata(verse_id: str) -> dict:
-    """Extract colophon details (கொளு), author (பாடியோர்), patron (பாடப்பட்டோர்), and cultural notes for a verse.
+    """Return available verse metadata for a Sangam verse.
+
+    Surfaces metadata already present on the verse record (poet, poem, tinai,
+    cultural notes, source). It does not parse colophon text and does not
+    provide patron (பாடப்பட்டோர்) or colophon-field extraction.
 
     Args:
         verse_id: Verse identifier (e.g. 'kurunthokai_001').
 
     Returns:
-        dict containing poet, poem, tinai, colophon annotations, and source references.
+        dict containing verse metadata and source references. ``poet`` is
+        ``None`` and ``poetStatus`` is ``"unrecorded"`` when poet metadata is
+        missing.
     """
     verse = get_verse(verse_id)
     if "error" in verse:
         return verse
 
-    poet = verse.get("poet") or "Unknown Sangam Poet"
+    raw_poet = verse.get("poet")
+    if isinstance(raw_poet, str):
+        raw_poet = raw_poet.strip() or None
+    poet = raw_poet if raw_poet else None
     poem = verse.get("poem") or ""
     tinai = verse.get("tinai") or "unknown"
     cultural_notes = verse.get("culturalNotes") or []
@@ -28,9 +37,10 @@ def get_colophon_metadata(verse_id: str) -> dict:
         "poem": poem,
         "verseNumber": number,
         "poet": poet,
+        "poetStatus": "recorded" if poet is not None else "unrecorded",
         "tinai": tinai,
         "culturalNotes": cultural_notes,
         "source": source,
         "verified": verse.get("verified", False),
-        "hasAudio": verse.get("audioUrl") is not None
+        "hasAudio": verse.get("audioUrl") is not None,
     }

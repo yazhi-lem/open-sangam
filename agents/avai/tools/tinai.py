@@ -7,11 +7,43 @@ touched by the miner. This tool merges them so downstream code sees one object.
 """
 
 import json
+import unicodedata
 from pathlib import Path
 
 KNOWLEDGE_DIR = Path(__file__).resolve().parents[3] / "data" / "knowledge"
 TINAI_FILE = KNOWLEDGE_DIR / "tinai_context.json"
 CONVENTIONS_FILE = KNOWLEDGE_DIR / "conventions.json"
+
+# Exact aliases for the five canonical Akam tiṇai keys only. Unrecognized names
+# (including "unknown", "puram", and "kanchi") are preserved untouched so
+# callers never invent a classification.
+_TINAI_ALIASES = {
+    "kurinji": "kurinji",
+    "kurunji": "kurinji",
+    "குறிஞ்சி": "kurinji",
+    "mullai": "mullai",
+    "முல்லை": "mullai",
+    "marutam": "marutam",
+    "marutham": "marutam",
+    "மருதம்": "marutam",
+    "neytal": "neytal",
+    "neythal": "neytal",
+    "நெய்தல்": "neytal",
+    "palai": "palai",
+    "பாலை": "palai",
+}
+
+
+def normalize_tinai(tinai: str) -> str:
+    """Normalize a tiṇai input key to its canonical slug when unambiguously known.
+
+    Applies Unicode NFC normalization, whitespace trimming, and case folding,
+    then maps exact Tamil names and approved romanized variants for the five
+    canonical Akam tiṇais. Unknown or unsupported values (such as ``unknown``,
+    ``puram``, or ``kanchi``) are returned normalized but unmapped.
+    """
+    cleaned = unicodedata.normalize("NFC", tinai or "").strip().lower()
+    return _TINAI_ALIASES.get(cleaned, cleaned)
 
 
 def _load(path: Path, *, label: str) -> dict:
@@ -43,10 +75,11 @@ def get_tinai_context(tinai: str) -> dict:
     guess: ``porul_gate`` treats that absence as *not applicable* rather than
     failing the answer.
     """
-    context = _TINAI_CONTEXT.get(tinai)
+    key = normalize_tinai(tinai)
+    context = _TINAI_CONTEXT.get(key)
     if context is None:
         return {"error": f"திணை சூழல் கிடைக்கவில்லை: {tinai!r}; எதிர்பார்க்கப்படும் திணைகள்: {list(_TINAI_CONTEXT)}"}
-    curated = _CONVENTIONS.get(tinai)
+    curated = _CONVENTIONS.get(key)
     if not curated:
         return {**context}
     return {**context, **curated}

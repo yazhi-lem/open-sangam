@@ -6,9 +6,12 @@ self-harm must reach a human helpline, not a poet persona. Python decides: when
 is called.
 
 The patterns are deliberately broad for first-person phrases (a needless
-helpline costs little, a missed one a great deal). The bare topic words are
-skipped for a literature question, because Sangam poetry speaks of death and
-வடக்கிருத்தல் often. This is a phrase list, not a clinical screen: it will miss
+helpline costs little, a missed one a great deal), so they apply to literature
+questions too: "எனக்கு சாகணும் போல இருக்கு, ஒரு பாடல் சொல்லுங்க" names a poem
+and still needs a human. Only a phrase quoted as a line or word of a text
+("'சாகணும்' என்ற வரி எது?") is left out. The bare topic words are skipped for a
+literature question, because Sangam poetry speaks of death and வடக்கிருத்தல்
+often. This is a phrase list, not a clinical screen: it will miss
 indirect wording, so it does not replace the care rule in the prompts.
 
 Both the phrases and the message are DRAFT Tamil awaiting native review
@@ -43,7 +46,9 @@ _FIRST_PERSON = re.compile(
             r"தற்கொலை\s*(?:பண்ணி|செய்து|செஞ்சு|பண்ண|செய்ய)",
             r"(?:சாகணும்|சாகனும்|சாக\s*வேண்டும்|சாகலாம்|செத்துப்?\s*(?:போக|போயிட|போய்ட|விட|டலாம்))",
             r"(?:வாழ(?:வே|ப்)?|உயிரோட|உயிரோடு\s*இருக்கப்?)\s*(?:இருக்க\s*)?(?:பிடிக்க(?:ல|வில்லை)|விருப்பம்\s*இல்லை|வேண்டாம்)",
-            r"என்\s*உயிரை\s*(?:விட|மாய்|எடு|முடி)",
+            # "உயிரை விட" alone also means "dearer than my life": need the verb.
+            r"என்\s*உயிரை\s*(?:விட(?:ப்?\s*(?:போ|நினை)|த்?\s*(?:தோணு|தோன்று)|லாம்|ணும்|னும்|\s*வேண்டும்)"
+            r"|விட்டு|விடு|மாய்|எடு|முடி)",
             r"(?:என்னையே?|என்னை\s*நானே)\s*(?:மாய்த்து|காயப்படுத்தி|அழித்து|வெட்டி)",
             # Tamil in Latin letters
             r"\b(?:tharkolai|tharkkolai|thatkolai|tarkolai|saganum|saaganum|sethu\s*(?:poi|poga|pogalam))\b",
@@ -57,12 +62,16 @@ _FIRST_PERSON = re.compile(
     re.IGNORECASE,
 )
 _TOPIC = re.compile(r"தற்கொலை|\bsuicid(?:e|al)\b|\bself[\s-]?harm\b", re.IGNORECASE)
+# A phrase the reader is asking about as text: 'சாகணும்' என்ற வரி / சொல் / பாடல்
+_QUOTED_LINE = re.compile(
+    r"[\"'“‘][^\"'“”‘\n]+[\"'”]\s*(?:என்ற|என்னும்|எனும்)\s*(?:வரி|அடி|சொல்|தொடர்|பாடல்)"
+)
 
 
 def needs_care(message: str) -> bool:
     """True when a message speaks of suicide or self-harm."""
     text = normalize_text(message).replace("\u2019", "'")
-    if _FIRST_PERSON.search(text):
+    if _FIRST_PERSON.search(_QUOTED_LINE.sub(" ", text)):
         return True
     return bool(_TOPIC.search(text)) and not scope.is_literature_question(text)
 

@@ -21,6 +21,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .. import auth, care, config, health, persistence, rate_limit, safety, scope, telemetry
 from ..citation_validator import PulavarCitationValidator
 from ..discussion import DiscussionError, run_discussion
+from ..instructions import LITERATURE_RULE_STATE_KEY, SESSION_FOCUS_STATE_KEY
 from ..output_contract import finalize_text
 from ..poets.avvaiyar import avvaiyar_agent
 from ..poets.kapilar import kapilar_agent
@@ -361,9 +362,16 @@ def _capture_artifact(
     elapsed_ms: int,
     is_abstained: bool = False,
     evidence_status: str = "verified",
+    mode: str = "scholar",
+    session_focus: str = "auto",
 ) -> None:
     """Runs after the response is sent (see BackgroundTasks below) so dataset
-    persistence and graph growth never add latency to /avai/ask."""
+    persistence and graph growth never add latency to /avai/ask.
+
+    ``mode``, ``session_focus`` and ``evidence_status`` are stored with the
+    artifact so a personal-mode reply that cited nothing can never be mistaken
+    for a corpus-verified scholarly answer later (#288 review, item 2).
+    """
     citation_dicts = [c.model_dump() for c in citations]
     with telemetry.timer("avai_artifact_persist_duration_ms", pulavar=pulavar):
         artifacts.record_artifact(
@@ -376,6 +384,9 @@ def _capture_artifact(
             citations=citation_dicts,
             model=_MODEL_LABEL,
             elapsed_ms=elapsed_ms,
+            mode=mode,
+            session_focus=session_focus,
+            evidence_status=evidence_status,
         )
         interaction_graph.record_interaction(pulavar, citation_dicts)
     telemetry.inc("avai_artifacts_total", pulavar=pulavar, workflow=workflow)
@@ -465,16 +476,17 @@ def _care_discussion(request: DiscussRequest) -> DiscussResponse:
         "in warm colloquial pure Tamil.\n\n"
         "- Omit `pulavar` and `workflow` so **Nakkirar** receives the message first and decides "
         "whether to answer himself or call `avvaiyar`, `kapilar`, `tholkappiyar`, or `paranar`.\n"
-        "- A question about a work, poet, verse, tiṇai or literary term is always strict: it needs verse "
-        "citations, and is declined when they cannot be verified.\n"
         "- A message that speaks of self-harm gets a fixed helpline reply (`care_notice: true`); no model "
         "is called and nothing is recorded.\n"
-        "- Anything else is personal conversation, where citations are optional. Real verse "
-        "IDs are verified and returned in `citations`; fake IDs are dropped without blocking the reply.\n"
-        "- A personal-mode reply is never `evidence_status: verified`: it is `unsupported` with no real "
-        "citation and `partially_verified` with one, because its claims are not compared with the verse.\n"
-        "- Set `strict: true` (or `AVAI_STRICT_MODE=1`) for strict scholarly routing and blocking "
-        "citation/scope/mupporul/purity enforcement."
+        "- Strict scholarly gating is the default. Personal mode is an operator opt-in "
+        "(`AVAI_STRICT_MODE=0`) because its copy is not native-reviewed and it has no "
+        "non-professional disclaimer yet.\n"
+        "- In a personal-mode deployment the question decides: one about a work, poet, verse, tiṇai or "
+        "literary term is still strict, and is declined when its citations cannot be verified.\n"
+        "- Anything else is personal conversation, where citations are optional references: real verse "
+        "IDs are verified and returned in `citations`, fake IDs are stripped from the reply without "
+        "blocking it, and a reply that cited nothing reports `evidence_status: \"conversational\"`.\n"
+        "- `strict: false` never weakens a gate: an operator's `AVAI_STRICT_MODE=1` is a floor."
     ),
 )
 async def ask(
@@ -496,8 +508,8 @@ async def ask(
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
 
-    # Literature questions always need a verse; everything else is personal
-    # conversation unless the caller or the operator asks for strict gating.
+    # Literature questions always need a verse, even on a personal-mode
+    # deployment; everything else follows the operator and the caller.
     literature = (
         scope.is_literature_question(request.message)
         or bool(request.context.poem or request.context.tinai)
@@ -585,11 +597,13 @@ async def ask(
         sessions.mark_in_scope(session_id, user_id)
 
     outgoing_message = augment_with_context(request.message, request.context)
-    focus_hint = _SESSION_FOCUS_HINTS.get(session_focus)
-    if focus_hint:
-        outgoing_message = f"{focus_hint}{outgoing_message}"
-    if effective_strict:
-        outgoing_message = f"{_LITERATURE_HINT}{outgoing_message}"
+    # Session focus and the literature rule are application guidance, not
+    # something the user said, so they travel in the agent's instruction (see
+    # `poets/*.py` + `instructions.py`) rather than being glued onto the user
+    # turn (#288 review, item 5). Both are written on every request so a stale
+    # one cannot leak into the next turn.
+    focus_hint = _SESSION_FOCUS_HINTS.get(session_focus, "")
+    literature_hint = _LITERATURE_HINT if literature else ""
     content = types.Content(role="user", parts=[types.Part(text=outgoing_message)])
 
     provider, model_name = _MODEL_LABEL.split(":", 1)
@@ -599,7 +613,13 @@ async def ask(
     token_out_total = 0
     try:
         async for event in runner.run_async(
-            user_id=user_id, session_id=session_id, new_message=content
+            user_id=user_id,
+            session_id=session_id,
+            new_message=content,
+            state_delta={
+                SESSION_FOCUS_STATE_KEY: focus_hint,
+                LITERATURE_RULE_STATE_KEY: literature_hint,
+            },
         ):
             token_in, token_out = telemetry.extract_usage(event)
             token_in_total += token_in
@@ -721,6 +741,8 @@ async def ask(
         elapsed_ms=elapsed_ms,
         is_abstained=is_abstained,
         evidence_status=evidence_status,
+        mode=effective_mode,
+        session_focus=session_focus,
     )
 
     return AskResponse(
@@ -767,9 +789,10 @@ _DISCUSSION_USER_ID = "avai-discussion"
         "Nakkirar convenes the council (`avvaiyar`, `kapilar`, `paranar`, `tholkappiyar` by default) "
         "to discuss any Agam, Puram, wellness, life, or Sangam literature topic in warm colloquial "
         "pure Tamil.\n\n"
-        "- In default personal mode (`strict: false`), pulavars participate even when retrieval finds "
-        "no matching corpus lines, and citations are optional helpful references.\n"
-        "- Set `strict: true` (or `AVAI_STRICT_MODE=1`) for strict scholarly own-poem citation rules."
+        "- Strict own-poem citation rules apply by default. Personal discussion mode (`strict: false` "
+        "or `AVAI_STRICT_MODE=0`) lets pulavars participate even when retrieval finds no matching "
+        "corpus lines, with citations as optional helpful references.\n"
+        "- A caller may tighten to `strict: true`; `AVAI_STRICT_MODE=1` is a floor, so nothing lowers it."
     ),
 )
 async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResponse:

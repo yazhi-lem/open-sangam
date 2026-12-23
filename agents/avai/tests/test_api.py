@@ -25,7 +25,7 @@ class _FakeEvent:
 
 
 def _fake_run_async_factory(reply_text: str):
-    async def _fake_run_async(*, user_id, session_id, new_message):
+    async def _fake_run_async(*, user_id, session_id, new_message, state_delta=None):
         yield _FakeEvent(reply_text)
 
     return _fake_run_async
@@ -304,7 +304,7 @@ def test_explicit_pulavar_routing_reason(monkeypatch):
 
 
 def test_ask_agent_failure_returns_502(monkeypatch):
-    async def _raise(*, user_id, session_id, new_message):
+    async def _raise(*, user_id, session_id, new_message, state_delta=None):
         raise RuntimeError("boom")
         yield  # pragma: no cover — makes this an async generator
 
@@ -320,7 +320,7 @@ def test_ask_agent_failure_returns_502(monkeypatch):
 
 
 def test_ask_agent_failure_detail_visible_in_debug_mode(monkeypatch):
-    async def _raise(*, user_id, session_id, new_message):
+    async def _raise(*, user_id, session_id, new_message, state_delta=None):
         raise RuntimeError("boom")
         yield  # pragma: no cover — makes this an async generator
 

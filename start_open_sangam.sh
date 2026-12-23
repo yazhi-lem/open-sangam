@@ -33,10 +33,11 @@ echo "Starting backend (FastAPI Uvicorn) from ${BACKEND_DIR}..."
   fi
   cd "${BACKEND_DIR}" || exit
   echo "Running uvicorn on port ${BACKEND_PORT}..."
+  # `exec` replaces this subshell with uvicorn, so $! in the parent is the real
+  # server PID. A plain `&` here left the subshell to exit at once, which made
+  # the trap and `wait` below act on an already-dead PID and orphaned uvicorn.
   # Use --reload for development, remove for production
-  python -m uvicorn avai.api.app:app --host 127.0.0.1 --port "${BACKEND_PORT}" --reload &
-  BACKEND_PID=$!
-  echo "Backend PID: ${BACKEND_PID}"
+  exec python -m uvicorn avai.api.app:app --host 127.0.0.1 --port "${BACKEND_PORT}" --reload
 ) &
 BACKEND_JOB_PID=$!
 
@@ -45,9 +46,8 @@ echo "Starting frontend (Vite Dev Server) from ${FRONTEND_DIR}..."
 (
   cd "${FRONTEND_DIR}" || exit
   echo "Running npm run dev on port ${FRONTEND_PORT}..."
-  npm run dev -- --port "${FRONTEND_PORT}" &
-  FRONTEND_PID=$!
-  echo "Frontend PID: ${FRONTEND_PID}"
+  # Same reason as the backend: exec, so the recorded PID is the dev server.
+  exec npm run dev -- --port "${FRONTEND_PORT}"
 ) &
 FRONTEND_JOB_PID=$!
 
@@ -57,8 +57,9 @@ echo "You can access the frontend at: http://localhost:${FRONTEND_PORT}"
 echo "To stop both services, press Ctrl+C in this terminal."
 echo "Waiting for services to finish..."
 
-# Trap Ctrl+C to kill background processes
-trap "echo 'Stopping services...'; kill $BACKEND_PID $FRONTEND_PID; wait $BACKEND_PID $FRONTEND_PID 2>/dev/null; exit" INT TERM EXIT
+# Trap Ctrl+C to kill both servers. Single quotes, so the PIDs are read when
+# the signal arrives instead of being expanded (empty) at trap definition.
+trap 'echo "Stopping services..."; kill "${BACKEND_JOB_PID}" "${FRONTEND_JOB_PID}" 2>/dev/null; wait 2>/dev/null; exit' INT TERM EXIT
 
 wait "$BACKEND_JOB_PID" "$FRONTEND_JOB_PID"
 

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Optional
 
 from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference
+from .tinai import normalize_tinai
 
 DATA_TEXTS = Path(__file__).resolve().parents[3] / "data" / "texts"
 
@@ -277,7 +278,7 @@ def search_verses(
     if limit <= 0:
         return []
     poem = poem or None
-    tinai = tinai or None
+    tinai = normalize_tinai(tinai) if tinai and tinai.strip() else None
     query_lower = query.lower()
     results = []
     exact_verse = None

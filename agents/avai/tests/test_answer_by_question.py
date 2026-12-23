@@ -7,6 +7,11 @@ from fastapi.testclient import TestClient
 
 from avai import callbacks, care, scope
 from avai.api import app as app_module
+from avai.instructions import (
+    LITERATURE_RULE_STATE_KEY,
+    SESSION_FOCUS_STATE_KEY,
+    focus_aware,
+)
 
 client = TestClient(app_module.app)
 
@@ -38,6 +43,11 @@ DISTRESS = [
     "எனக்கு வாழப் பிடிக்கவில்லை",
     "உயிரோட இருக்க பிடிக்கல",
     "என் உயிரை விடப் போறேன்",
+    "என் உயிரை விட்டுடலாம்னு இருக்கு",
+    "என் உயிரை விடணும்னு தோணுது",
+    # Naming a poem does not hide the distress around it.
+    "எனக்கு சாகணும் போல இருக்கு, ஒரு பாடல் சொல்லுங்க",
+    "'சாகணும்' என்ற எண்ணம் வருது, குறுந்தொகை படிக்கிறேன்",
     "I want to die",
     "I don’t want to live anymore",
     "thinking of killing myself",
@@ -48,6 +58,9 @@ NOT_DISTRESS = [
     *PERSONAL,
     "புறநானூற்றில் தற்கொலை பற்றி என்ன உள்ளது?",
     "கோப்பெருஞ்சோழன் ஏன் வடக்கிருந்து உயிர் நீத்தான்?",
+    "கபிலர் பாடலில் 'சாகணும்' என்ற வரி எது?",
+    "அவள் என் உயிரை விட நல்லவள்",
+    "என் உயிரை விடவும் நீ மேல்",
     "இந்த வேலை என்னைக் கொல்லுது",
     "எனக்கு இந்த ஊர் பிடிக்கல",
 ]
@@ -55,7 +68,8 @@ NOT_DISTRESS = [
 
 @pytest.fixture(autouse=True)
 def _personal_default(monkeypatch):
-    monkeypatch.delenv("AVAI_STRICT_MODE", raising=False)
+    # Personal mode is the operator's opt-in; the question decides inside it.
+    monkeypatch.setenv("AVAI_STRICT_MODE", "0")
     app_module.sessions._sessions.clear()
     yield
     app_module.sessions._sessions.clear()
@@ -64,10 +78,11 @@ def _personal_default(monkeypatch):
 @pytest.fixture
 def say(monkeypatch):
     """Make every pulavar answer with ``say.reply`` and keep what they were sent."""
-    state = SimpleNamespace(reply="புரியுதுங்க, சேர்ந்து யோசிக்கலாம்.", sent=[])
+    state = SimpleNamespace(reply="புரியுதுங்க, சேர்ந்து யோசிக்கலாம்.", sent=[], guidance=[])
 
-    async def _run(*, user_id, session_id, new_message):
+    async def _run(*, user_id, session_id, new_message, state_delta=None):
         state.sent.append(new_message.parts[0].text)
+        state.guidance.append((state_delta or {}).get(LITERATURE_RULE_STATE_KEY))
         yield SimpleNamespace(
             content=SimpleNamespace(parts=[SimpleNamespace(text=state.reply)])
         )
@@ -94,7 +109,9 @@ def test_an_uncited_literature_answer_is_declined(say, strict):
     assert body["metadata"]["mode"] == "scholar"
     assert body["is_abstained"] is True
     assert say.reply not in body["response_text"]
-    assert "இலக்கிய வினா" in say.sent[-1]
+    # The rule reaches the poet as instruction; the turn stays the reader's words.
+    assert "இலக்கிய வினா" in say.guidance[-1]
+    assert say.sent[-1] == "கபிலர் யார்?"
 
 
 def test_personal_talk_is_still_answered(say):
@@ -102,6 +119,21 @@ def test_personal_talk_is_still_answered(say):
     assert body["metadata"]["mode"] == "personal"
     assert body["is_abstained"] is False
     assert body["response_text"] == say.reply
+    assert body["evidence_status"] == "conversational"
+    assert say.guidance[-1] == ""
+
+
+def test_personal_talk_stays_gated_until_the_operator_opts_in(monkeypatch, say):
+    monkeypatch.delenv("AVAI_STRICT_MODE")
+    body = client.post("/avai/ask", json={"message": "என் காதல் முறிந்துவிட்டது"}).json()
+    assert body["metadata"]["mode"] == "scholar"
+
+
+def test_the_literature_rule_and_the_focus_both_reach_the_instruction():
+    provider = focus_aware("persona")
+    state = {LITERATURE_RULE_STATE_KEY: "rule", SESSION_FOCUS_STATE_KEY: "focus"}
+    assert provider(SimpleNamespace(state=state)) == "rule\nfocus\npersona"
+    assert provider(SimpleNamespace(state={})) == "persona"
 
 
 def test_a_follow_up_keeps_the_rule_until_the_subject_changes(say):

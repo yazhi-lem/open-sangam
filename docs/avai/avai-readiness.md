@@ -56,14 +56,17 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 
 ## Answer mode: decided by the question
 
-`scope.is_literature_question()` picks the rule for each turn, on REST and ADK:
+Strict gating is the default for every question. A deployment opts in to personal
+mode with `AVAI_STRICT_MODE=0`, and should not until the personal-mode copy and
+the helpline reply are signed off and a "not a counsellor" notice exists. In that
+mode `scope.is_literature_question()` picks the rule for each turn, on REST and ADK:
 
 - **Literature** (names a work, poet, verse id, tiṇai or literary term, or follows
   up on such a turn): the strict gates below apply. An answer that cannot be
   verified is declined. `strict: false` does not switch this off.
 - **Personal** (anything else): citations are optional and the முப்பால் harness
-  only advises. The reply is never labelled `verified`.
-- **Distress** (`care.needs_care()`): a fixed reply with helplines 14416 and 112.
+  only advises. An uncited reply is labelled `conversational`.
+- **Distress** (`care.needs_care()`, active in both modes): a fixed reply with helplines 14416 and 112.
   No model is called and nothing is recorded. REST only; it matches phrases, so
   indirect wording is missed, and the native Android app does not have it yet.
 

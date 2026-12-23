@@ -73,9 +73,9 @@ class AskRequest(BaseModel):
         default=None,
         description=(
             "Optional override for strict scholarly citation/scope/purity gating. "
-            "Defaults to AVAI_STRICT_MODE (false = lenient personal Agam/Puram mode). "
-            "Literature questions are always strict, and AVAI_STRICT_MODE=1 is a floor: "
-            "false switches off neither."
+            "Defaults to AVAI_STRICT_MODE, which is strict (True) unless the operator set "
+            "AVAI_STRICT_MODE=0 (personal Agam/Puram mode). True can tighten a deployment. "
+            "Literature questions are always strict; false never switches off a gate."
         ),
     )
     context: AskContext = Field(default_factory=AskContext)
@@ -192,9 +192,9 @@ class DiscussRequest(BaseModel):
         default=None,
         description=(
             "Optional override for strict own-poem citation enforcement. "
-            "Defaults to AVAI_STRICT_MODE (false = lenient wellness/discussion mode). "
-            "Literature questions are always strict, and AVAI_STRICT_MODE=1 is a floor: "
-            "false switches off neither."
+            "Defaults to AVAI_STRICT_MODE, which is strict (True) unless the operator set "
+            "AVAI_STRICT_MODE=0 (lenient wellness/discussion mode). True can tighten a deployment. "
+            "Literature questions are always strict; false never switches off a gate."
         ),
     )
 

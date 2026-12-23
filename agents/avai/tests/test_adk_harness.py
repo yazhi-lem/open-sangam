@@ -326,7 +326,7 @@ def test_rest_rejected_answer_is_not_returned_as_success(monkeypatch):
     """The REST door enforces the same verdict the ADK callback enforces."""
     from avai.api import app as rest_app
 
-    async def _fake_run_async(*, user_id, session_id, new_message):
+    async def _fake_run_async(*, user_id, session_id, new_message, state_delta=None):
         yield SimpleNamespace(
             content=types.Content(
                 role="model", parts=[types.Part(text=ENGLISH_ANSWER)]

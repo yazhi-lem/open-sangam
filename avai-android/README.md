@@ -1,6 +1,6 @@
 # அவை — native Android app
 
-Status: first slice · Owner: valav-lem · Copy: **unsigned** (see § Tamil review)
+Status: first slice · Owner: valav-lem · Copy: **signed** (see § Tamil review)
 
 A pure-Tamil Jetpack Compose app for the அவை: the மண்டபம் (an interactive plan
 of the 300-pillar hall), a courtyard with the day's Sangam verse, debate rooms where pulavar personas answer each other, a thinai-guided
@@ -92,15 +92,51 @@ on-device model is loaded. With neither, the app runs fully for reading,
 reflection, meter and archive, and every pulavar action says in Tamil that no
 model is running, with a retry.
 
+## Reporting model output
+
+Google Play's AI-Generated Content policy requires a way to report offensive
+model output without leaving the app. Every pulavar turn, composed poem and
+critique card carries a «புகாரளி» link that opens a short form: one reason
+(offensive, false claim, citation does not fit, other) and an optional note.
+
+`core/.../report/Report.kt` holds the report, the `ReportSink` seam and the
+`ReportDesk`. Every report is written to a Room outbox (`content_reports`,
+database v2) first and its row is deleted once delivered, so a report made
+offline is not lost. The outbox keeps at most 50 reports (oldest dropped) and
+is read 10 rows at a time. One mutex guards filing and flushing, so a report is
+never posted twice by two passes; each report also carries a random `id` the
+server can use to drop a resend. Only a rejection of one report's own payload
+(400, 413, 415, 422) drops that row, so it cannot block newer reports; every
+other failure (network, timeout, redirect, 5xx, and 401, 403, 404, 405, 408,
+429, which fail every row alike) keeps all rows for the next pass. At most
+64 KB of a response is read. Filing and each link's state live in the app
+container (`ReportFilings`), so leaving the screen, rotating or scrolling an
+item away mid-send neither cuts the report short nor leaves the link stuck.
+
+A report carries only: `id` (random, per report), `surface`, `reason`,
+`pulavar`, `content` (the flagged text), `citations`, `note`, `appVersion` and
+`createdAt`. Never the reader's question, a name or a device identifier;
+`ReportTest` pins the field set. Text is cut on grapheme boundaries, so a Tamil
+letter is never split.
+
+Build-time setting `AVAI_REPORT_URL`: a Yazhi-run endpoint that accepts the
+JSON with a POST. A non-empty value that is not an absolute `https://` URL
+fails the build. Without it, reports stay on the phone and the reader is told
+that this build cannot send them yet. The endpoint does not exist yet; it must
+before a Play submission.
+
+Room schema JSON is not committed for this module (neither v1 nor v2); export
+it from a local build (`app/schemas/`) before adding a migration test.
+
 Firebase AI Logic (Gemini + App Check) is **not wired**: it would be a second
 `ChatModel` implementation and needs a Firebase project decision first.
 
 ## Tamil review
 
-Reviewer: (unfilled)
-Signed: (unfilled)
+Reviewer: Preethi
+Signed: 2026-12-23
 
-All app copy is developer-written and unsigned. It lives in:
+All app copy is developer-written and has been reviewed by a native speaker. It lives in:
 
 - `app/src/main/kotlin/dev/yazhi/avai/app/ui/Ta.kt` — every UI string (incl. மண்டபம் and சாதன அறிவு)
 - `core/.../pulavar/Pulavar.kt` — names, fields, voices

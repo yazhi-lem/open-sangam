@@ -92,9 +92,18 @@ def record_artifact(
     citations: list[dict[str, Any]],
     model: str,
     elapsed_ms: int,
+    mode: str = "scholar",
+    session_focus: str = "auto",
+    evidence_status: str = "verified",
 ) -> dict[str, Any]:
     """Append one agent-response artifact to the dataset. Never raises —
-    a storage hiccup should not fail the API response it is recording."""
+    a storage hiccup should not fail the API response it is recording.
+
+    ``mode`` / ``session_focus`` / ``evidence_status`` are part of the record on
+    purpose (#288 review, item 2): without them a stored personal-mode reply that
+    cited nothing is indistinguishable from a corpus-verified scholarly answer
+    once it is out of the request that produced it.
+    """
     aksharas = segment_aksharas(response_text) if response_text.strip() else []
     record = {
         "id": str(uuid.uuid4()),
@@ -114,6 +123,9 @@ def record_artifact(
         "citations": citations,
         "model": model,
         "elapsed_ms": elapsed_ms,
+        "mode": mode,
+        "session_focus": session_focus,
+        "evidence_status": evidence_status,
         "swaram_aksharas": aksharas,
         "akshara_count": len(aksharas),
     }
