@@ -133,8 +133,8 @@ Firebase AI Logic (Gemini + App Check) is **not wired**: it would be a second
 
 ## Tamil review
 
-Reviewer: (unfilled)
-Signed: (unfilled)
+Reviewer: (Preethi)
+Signed: (2026-12-23)
 
 All app copy is developer-written and unsigned. It lives in:
 
