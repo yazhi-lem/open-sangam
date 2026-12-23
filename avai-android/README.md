@@ -1,6 +1,6 @@
 # அவை — native Android app
 
-Status: first slice · Owner: valav-lem · Copy: **unsigned** (see § Tamil review)
+Status: first slice · Owner: valav-lem · Copy: **signed** (see § Tamil review)
 
 A pure-Tamil Jetpack Compose app for the அவை: the மண்டபம் (an interactive plan
 of the 300-pillar hall), a courtyard with the day's Sangam verse, debate rooms where pulavar personas answer each other, a thinai-guided
@@ -133,10 +133,10 @@ Firebase AI Logic (Gemini + App Check) is **not wired**: it would be a second
 
 ## Tamil review
 
-Reviewer: (Preethi)
-Signed: (2026-12-23)
+Reviewer: Preethi
+Signed: 2026-12-23
 
-All app copy is developer-written and unsigned. It lives in:
+All app copy is developer-written and has been reviewed by a native speaker. It lives in:
 
 - `app/src/main/kotlin/dev/yazhi/avai/app/ui/Ta.kt` — every UI string (incl. மண்டபம் and சாதன அறிவு)
 - `core/.../pulavar/Pulavar.kt` — names, fields, voices
