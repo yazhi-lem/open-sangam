@@ -5,9 +5,23 @@
 
 import { AVAI_FALLBACK_STRINGS, format } from '../i18n/avaiFallbackStrings.js'
 
+/**
+ * Strip a trailing slash so `${base}${path}` never builds `//avai/ask`.
+ * `VITE_AVAI_API_URL="http://127.0.0.1:8080/"` is easy to write by hand.
+ *
+ * @param {string} [raw] - configured base URL
+ * @returns {string} the base URL without trailing slashes ('' when unset)
+ */
+export function normalizeApiBase(raw) {
+  return (raw || '').replace(/\/+$/, '')
+}
+
 // Optional-chained so this module can be imported outside Vite (the node:test
 // suite imports it directly) instead of throwing on `import.meta.env`.
-const AVAI_API_BASE = import.meta.env?.VITE_AVAI_API_URL || ''
+const AVAI_API_BASE = normalizeApiBase(import.meta.env?.VITE_AVAI_API_URL)
+
+/** The Agam/Puram values `AskRequest.session_focus` accepts (api/schemas.py). */
+const SESSION_FOCUS_VALUES = new Set(['auto', 'agam', 'puram'])
 
 /** Marker for anything the frontend shows while the API cannot be reached. */
 export const OFFLINE_FALLBACK = 'offline-fallback'
@@ -204,8 +218,10 @@ async function executeFetch(url, payload, timeoutMs = 25000) {
  * @param {string} params.message - User prompt text
  * @param {string} [params.workflow] - Explicit override; normally omitted so
  *   the backend decides
- * @param {string} [params.sessionFocus] - Optional 'auto', 'agam', or 'puram'
- * @param {boolean} [params.strict] - Optional override for strict scholarly mode
+ * @param {string} [params.sessionFocus] - Optional 'auto', 'agam', or 'puram';
+ *   any other value is rejected here rather than silently dropped
+ * @param {boolean|null} [params.strict] - Optional override for strict scholarly
+ *   mode; `null`/omitted leaves the server's `AVAI_STRICT_MODE` in charge
  * @param {string} [params.sessionId] - Session ID for multi-turn conversation
  * @param {Object} [params.context] - { tinai: string, poem: string, limit: number }
  * @returns {Promise<Object>} AskResponse object
@@ -253,7 +269,14 @@ export async function askAvaiAgent({
   // An absent `workflow` field lets the backend choose (Nakkirar entry by
   // default in personal mode). Only attach optional controls when provided.
   if (targetWorkflow) payload.workflow = targetWorkflow
-  if (sessionFocus) payload.session_focus = sessionFocus
+  if (sessionFocus != null) {
+    if (!SESSION_FOCUS_VALUES.has(sessionFocus)) {
+      throw new TypeError(
+        `sessionFocus must be one of ${[...SESSION_FOCUS_VALUES].join(', ')}; got ${JSON.stringify(sessionFocus)}`,
+      )
+    }
+    payload.session_focus = sessionFocus
+  }
   if (typeof strict === 'boolean') payload.strict = strict
 
   // Attempt 1: primary endpoint (${AVAI_API_BASE}/avai/ask)
@@ -503,7 +526,7 @@ async function requestJson(path, { method = 'GET', body, timeoutMs = 15000 } = {
  * Convene the அவை on a topic: நக்கீரர் opens, the pulavars share perspectives
  * for 1–3 rounds, and he sums up. Several model calls, so the timeout is long.
  *
- * @param {{ topic: string, rounds?: number, participants?: string[], strict?: boolean }} params
+ * @param {{ topic: string, rounds?: number, participants?: string[], strict?: boolean|null }} params
  * @returns {Promise<{ data: { discussion: object, metadata: object } | null, status: number, error: string | null }>}
  */
 export function discussAvai({ topic, rounds = 2, participants = null, strict = null }) {
@@ -513,7 +536,11 @@ export function discussAvai({ topic, rounds = 2, participants = null, strict = n
   return requestJson('/avai/discuss', { method: 'POST', body, timeoutMs: 120000 })
 }
 
-/** Swagger UI, ReDoc, OpenAPI 3.1 JSON, and Postman Collection v2.1 URLs. */
+/**
+ * Swagger UI, ReDoc, OpenAPI 3.1 JSON, and Postman Collection v2.1 URLs.
+ *
+ * @returns {{ swaggerUi: string, redoc: string, openApi: string, postmanCollection: string }}
+ */
 export function avaiDocsUrls() {
   return {
     swaggerUi: `${AVAI_API_BASE}/docs`,
