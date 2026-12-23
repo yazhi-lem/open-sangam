@@ -3,7 +3,10 @@
 - **Reviewer**: `@PREETHI2107` (Preethi)
 - **Status**: `draft` — ready for atomic architectural & visual sign-off
 - **Branch**: `feat/avai-stellate-mandapam-refs`
-- **Scope**: Reference photography, architectural grammar plates, 3D Blender kit (`sangam-mandapam-kit.glb`), Kakatiya stellate 3-tier hollow Mandapam geometry (`mandapamPlan.js`, `MandapamScene.jsx`), and mobile full-view framing (`MandapamView.jsx`, `avai.css`).
+- **Scope**: reference photographs, the Blender kit (`sangam-mandapam-kit.glb`), hall geometry (`mandapamPlan.js`, `mandapamStone.js`, `MandapamScene.jsx`), and mobile framing (`MandapamView.jsx`, `avai.css`).
+- **Period**: the stone vocabulary comes from the references, which are medieval (Kakatiya, 12th–13th century) and later. No Sangam-era hall survives to copy; only the standing stone (REF-09 to 11) is older than the Sangam age. Treat this as an imagined அவை, not a reconstruction.
+
+- **Provenance (open)**: no source, author or licence is recorded for any of the 15 reference images. REF-01 and REF-02 look like generated plates, and REF-04, REF-06 and REF-07 are screenshots of an image viewer. Until that is settled, treat them as visual inspiration: they do not support a claim that any proportion here is canonical.
 
 > **How to review atomically**: Each section below (`ATOM-01` to `ATOM-08`) maps one group of reference images directly to its 3D implementation and verification render. Reply per `ATOM-ID` using `APPROVE`, `SUGGESTION`, or `BLOCK` so individual elements can be tuned without holding up approved pieces.
 
@@ -11,7 +14,7 @@
 
 ## ATOM-01 — Sacred Proportions, Pancharatha Layout & Carved Kirtimukha Decor
 
-- **What was extracted**: Stepped *Pancharatha* (`2-6-6-6-2 = 20`) courtyard perimeter, *Stambha Lakṣaṇa* pillar canon, `3 : 6 : 6 : 1/2 : 6` *Kalasha* finial, `5 : 1 : 3 : 2` double-tier *Padmapītha* lotus pedestal, and 5 WebP decor chunks (`decor-frieze.webp`, `decor-medallion.webp`, `decor-scroll-l.webp`, `decor-scroll-r.webp`, `decor-lotus-drop.webp`).
+- **What was extracted**: A stepped courtyard perimeter whose middle third stands out on every side (20 corner points; an earlier note gave its modules as `2-6-6-6-2 = 20`, which neither adds up nor matches the outline), *Stambha Lakṣaṇa* pillar canon, `3 : 6 : 6 : 1/2 : 6` *Kalasha* finial, `5 : 1 : 3 : 2` double-tier *Padmapītha* lotus pedestal, and 5 WebP decor chunks (`decor-frieze.webp`, `decor-medallion.webp`, `decor-scroll-l.webp`, `decor-scroll-r.webp`, `decor-lotus-drop.webp`).
 - **Explicitly excluded**: The reclining Purusha/Buddha figure inside the mandala diagram is **not** modeled.
 - **Files**: `mandapamPlan.js` (`pancharathaOutline`), `build_sangam_mandapam.py` (`add_kalasha_finial`, `build_padmapitha_ring`), `frontend/public/brand/avai/textures/decor-*.webp`.
 
@@ -21,10 +24,14 @@
 
 ---
 
-## ATOM-02 — Straight-Edged Arithmetic Saptaratha Plan (`2-4-8-4-2 = 20`) & Ornamental Jali Mesh
+## ATOM-02 — 30 Pillars on One 10 m Grid, Straight `2 : 4 : 8 : 4 : 2` Edges & Stone Bricks
 
-- **What was extracted**: Strictly straight 90° orthogonal stepped *Saptaratha* (`2 : 4 : 8 : 4 : 2 = 20`) perimeter across all 5 interlocking *Adhiṣṭhāna* masonry courses (`157 m` across, `PODIUM_TOP = 3.0 m`), 3 straight flat open-ring roofs with orthogonal coffered granite ribs, straight rectilinear colonnade rows (`140 + 100 + 60 = 300`), and perforated carved stone ornamental *Jali* diamond-rosette lattice mesh screens wrapping every straight outer parapet, inner gallery rail, and clerestory frieze.
-- **Files**: `mandapamPlan.js` (`arithmeticOutline`, `squareOutline`, `PODIUM`, `PILLAR_LAYERS`), `mandapamMaterials.js` (`buildOrnamentalJaliMesh`), `MandapamScene.jsx` (`arithmeticShape`, `buildPerimeterMeshRibbon`).
+- **Grid**: a 6 × 6 grid of points, 10 m apart, centred on the lamp. Of its 36 points the middle 4 stay open for the debate court, and 2 more on the entry side stay open as the doorway: `36 − 4 − 2 = 30`. A lotus bud hangs from the beam where each of those two would stand.
+- **Edges**: both roofs and the plinth use one straight stepped outline. Each side is 20 units and divides exactly `2 : 4 : 8 : 4 : 2`, which a test measures.
+- **Stone bricks**: separate blocks with worn edges, laid in running bond and toothed at the corners. They make the plinth wall (four courses), the stepped courses under the lotus, and a low courtyard wall open at the four axes. Stairs, beams and roofs carry a matching stone-brick surface.
+- **Plinth (REF-08)**: footing, lotus curve, brick wall, roll, recessed neck with the carved frieze, floor edge; 3.6 m high with true mitred corners.
+- **Lattice**: 16 open eight-point-star ceilings between the low and the tall pillars, and a modelled lattice parapet, 40 panels to a side on each roof.
+- **Files**: `mandapamPlan.js`, `mandapamStone.js`, `build_sangam_mandapam.py` (`build_jali_coffer`, `build_jali_rail`, `build_kudu_arch`).
 
 | REF-06: Kakatiya Front Elevation | REF-07: Kakatiya Stellate Aerial | REF-08: Stellate Construction Reference |
 | :---: | :---: | :---: |
@@ -32,10 +39,11 @@
 
 ---
 
-## ATOM-03 — Carved Saduram-Kattu Pillars & Twin S-Curved Torana Bracket Arches
+## ATOM-03 — Carved Block-and-Neck Pillars & Cusped Arches
 
-- **What was extracted**: Stacked square carved *Saduram* blocks alternating with octagonal *Kattu* waists, heavy capital corbels, and twin undulating S-curved *Ilika-Valana* / *Torana* bracket arches springing tangentially between adjacent columns across all 300 full-height *thoons*.
-- **Files**: `scripts/blender/build_sangam_mandapam.py` (`add_torana_s_bracket`, `build_sangam_pillar`, `build_strong_peak_pillar`).
+- **Pillars (REF-01, REF-12)**: stepped footing, turned-down lotus, then square blocks carved with an eight-petal lotus or a cut gem, fluted and eight-sided drums with beaded rings, and a pot-and-petal capital with four curled brackets. 20 outer pillars stand 10 m high and 10 inner ones 18 m; the taller model has more drums, not stretched ones.
+- **Arches (REF-04, REF-05)**: a scalloped arch in every bay, with a raised rib, a boss on each cusp and a hanging bud. The tall pillars carry arches at both roof levels: 20 + 12 + 12 = 44.
+- **Files**: `build_sangam_mandapam.py` (`build_bay_pillar`, `build_hanging_lotus`, `build_torana_arch`), `mandapamPlan.js` (`gridPoints`, `pillarPlacements`, `archPlacements`).
 
 | REF-04: Open Airy Torana Colonnade | REF-05: Twin S-Curved Torana Brackets | REF-12: Carved Saduram-Kattu Pillars |
 | :---: | :---: | :---: |
@@ -43,10 +51,11 @@
 
 ---
 
-## ATOM-04 — Hollow Concentric Open-Sky Tiers & Karṇāṭa Drāviḍa Progressive Multiplication
+## ATOM-04 — Open Tiers & Roofline
 
-- **What was extracted**: One continuous hollow *Adhiṣṭhāna* floor (`y = 3.0 m`) with zero intermediate blocking slabs, two `5.0 m` open-to-sky *Pradakṣiṇa* breathing corridors between concentric *Prākāras*, a `35 m` open *Brahmasthāna* skylight shaft looking down to the central floor, and `48` sculpted miniature *DravidaKuta* shrines (`16 × 3` tiers) crowning every star peak per *Karṇāṭa Drāviḍa* progressive *Hāra* multiplication.
-- **Files**: `scripts/blender/build_sangam_mandapam.py` (`build_dravida_kuta`), `mandapamPlan.js` (`haraKutaPlacements`), `MandapamScene.jsx`.
+- **Open sky**: one continuous floor under two roofs. The tall inner pillars rise through the low roof to carry the high one, with a sky shaft over the debate circle.
+- **Roofline**: curved drooping eaves with a repeating horseshoe arch, 24 miniature shrines on the roof corners (REF-15), and three stepped courses of stone brick closing in under the lotus.
+- **Files**: `mandapamStone.js`, `mandapamPlan.js` (`CROWN_COURSES`, `haraKutaPlacements`).
 
 | REF-13: Stepped Colonnade Terraces | REF-14: Concentric Hollow Shaft & Corner Finials | REF-15: Karṇāṭa Drāviḍa Progressive Multiplication |
 | :---: | :---: | :---: |
@@ -56,8 +65,9 @@
 
 ## ATOM-05 — Ancient Tamil Megalithic Anthropomorphic AVAI Monolith (Refined Small Emblem Inside Bigger Floating Bubble)
 
-- **What was extracted**: Solid 3D hand-hewn granite silhouette of the Mottur / Udaiyarnatham megalithic anthropomorphic monolith — rounded stone head, sweeping winged outstretched arms with concave arched undersides, slender waist, wide flared base, and beveled granite thickness.
-- **Placement**: Mounted as a **refined small centered centerpiece** (`10.5 m` tall) floating serenely inside a **larger `39 m`-diameter (`radius = 19.5 m`) luminous Floating AVAI Bubble** (`floatGap = 3.2 m` above the *Padmapītha* lotus crown), and echoed at grounded scale (`5.6 m`) on the *Nairṛtya* heritage plinth.
+- **Silhouette**: measured off the REF-10 photograph — deep square wings lifting slightly at the tips, slender waist, wide flared foot.
+- **Lotus**: 144 petals in six rows of 24 round 144 stamens. Each row stands more upright than the one outside it and covers its gaps. Every petal has nine ribs, a rippled margin, a curled point and forked veins.
+- **Placement**: 8 m tall inside the 31 m Bubble, which is about half as wide as the hall. It sways instead of spinning, so it never turns edge-on. A 5.6 m copy stands on the south-west plinth.
 - **Files**: `scripts/blender/build_sangam_mandapam.py` (`build_avai_monolith`), `mandapamPlan.js` (`BUBBLE`), `MandapamScene.jsx`.
 
 | REF-09: Mottur Megalithic Monolith A | REF-10: Front Winged Silhouette B | REF-11: Weathered Stone Relief & Thickness |
@@ -68,18 +78,22 @@
 
 ## ATOM-06 — Āgama Breathability, Axial Sūtra & Four Vāstu Koṇas
 
-- **Invariants enforced by `mandapamPlan.test.js`**:
-  - `300` full-height heavy *thoons* (`140 + 100 + 60`) with `≥ 4.2 m` *Mānasāra* intercolumniation and 4-quadrant *Pāda-Vinyāsa* symmetry.
-  - Wide `8.8–10.0 m` unobstructed cardinal *Mahā-mārga* avenues.
-  - Axial *Sūtra*: *Makara-Torana* (`104 m`) → bronze *Dhvajastambha* (`93 m`) → lotus *Balipīṭha* (`86.5 m`) → grand `12.2 m` *Sopāna* stairs → *Brahmasthāna* Debate Circle (`r = 15 m`).
-  - Four diagonal *Vāstu Koṇas* (`r = 90 m`): *Īśānya* stepped granite *Teppakulam* + *Neerazhi* pavilion, *Āgneya* oil-lamp fire shrine, *Nairṛtya* grounded `AvaiMonolith` stone plinth, *Vāyavya* open 4-pillar breeze pavilion.
+- **Checked by `mandapamPlan.test.js`**:
+  - all 30 pillars on the 10 m grid, no two on one point, each under its own roof, with the doorway on the entry axis;
+  - every arch lands on two grid points; every side measures `2 : 4 : 8 : 4 : 2`;
+  - plinth bricks fill each course with no gap or overlap, and joints never line up between courses;
+  - no petal touches the Bubble.
+- **Site**:
+  - Axial *Sūtra*: *Makara-Torana* (`72 m`) → bronze *Dhvajastambha* (`61 m`) → lotus *Balipīṭha* (`43.5 m`) → `12 m` *Sopāna* stairs → *Brahmasthāna* Debate Circle (`r = 12.2 m`).
+  - Four diagonal *Vāstu Koṇas* (`r = 62 m`): *Īśānya* stepped granite *Teppakulam* + *Neerazhi* pavilion, *Āgneya* oil-lamp fire shrine, *Nairṛtya* grounded `AvaiMonolith` stone plinth, *Vāyavya* open 4-pillar breeze pavilion.
 
 ---
 
 ## ATOM-07 — Mobile Portrait Full View & Compact Single-Row HUD
 
 - **Problem shown in REF-03**: On narrow mobile viewports, fixed vertical FOV cropped the left/right edges of the Mandapam and pushed the Floating Bubble behind the 2-row viewpoint chip bar.
-- **Fix**: Aspect-aware camera distance/target compensation in `viewCameraGoal(view, aspect)`, tall `.av-mandapam-viewport` (`min(70svh, 38rem)`), single-row horizontal scrollable `.av-space-views`, and centered mobile `.av-space-dock`.
+- **Fix**: Aspect-aware camera distance/target compensation in `viewCameraGoal(view, aspect)`, single-row horizontal scrollable `.av-space-views`, and a mobile `.av-space-dock` that stays clear of the stone switch.
+- **Full screen**: the side panel is gone. It repeated the அகம் / புறம் switch in the header and the கேள் and அவை tabs, so the hall now has the whole screen. Zones open from their labels in the உலகம் view.
 - **Files**: `MandapamView.jsx`, `MandapamScene.jsx`, `avai.css`.
 
 | Before (REF-03) | After — Mobile Puram (Day) | After — Mobile Agam (Night) |
@@ -90,7 +104,7 @@
 
 ## ATOM-08 — Live 3D Verification Renders (Blender Kit + Desktop WebGL)
 
-| Blender Cycles Kit Audit (`AvaiMonolith`, `DravidaKuta`, S-Bracket Pillars) | Interior Brahmasthāna & S-Curved Torana Colonnade |
+| Blender Kit: Bay Modules, Petal & Standing Stone | Interior: Debate Circle & Arches |
 | :---: | :---: |
 | ![Blender Kit](renders/render-01-blender-kit-closeup.png) | ![Interior](renders/render-04-desktop-interior.png) |
 
