@@ -71,6 +71,10 @@ cp .env.example .env && cd .. && adk run avai     # or: adk web; pytest avai/tes
 
 # Run the three .github/workflows/ci.yml jobs locally, before pushing
 scripts/ci_local.sh            # --only|--skip <gate>, --live, --skip-install, --help
+
+# Run the API + Vite dev console together as containers (e2e VM)
+cp .env.example .env           # fill a provider key if tests ask live questions
+docker compose up -d --build   # api on :8080, dev console on :5173; see docs/avai/docker-e2e-vm.md
 ```
 
 Full agent runbook: [`agents/avai/README.md`](./agents/avai/README.md). Pipeline rules: re-running a script never
@@ -100,7 +104,7 @@ Every AI-generated field stays `verified: false` until a scholar reviews it
 | Area | Doc |
 |---|---|
 | Architecture & contracts | [`docs/architecture.md`](./docs/architecture.md) · [`docs/LANGUAGE_POLICY.md`](./docs/LANGUAGE_POLICY.md) · [`docs/api/api-contracts.md`](./docs/api/api-contracts.md) · [`docs/api/avai-ask-prd.md`](./docs/api/avai-ask-prd.md) |
-| Avai | [`docs/avai/pulavar-verifiable-citations.md`](./docs/avai/pulavar-verifiable-citations.md) · [`docs/avai/avai-launch-runbook.md`](./docs/avai/avai-launch-runbook.md) · [`agents/avai/evals/TAXONOMY.md`](./agents/avai/evals/TAXONOMY.md) |
+| Avai | [`docs/avai/pulavar-verifiable-citations.md`](./docs/avai/pulavar-verifiable-citations.md) · [`docs/avai/avai-launch-runbook.md`](./docs/avai/avai-launch-runbook.md) · [`docs/avai/docker-e2e-vm.md`](./docs/avai/docker-e2e-vm.md) · [`agents/avai/evals/TAXONOMY.md`](./agents/avai/evals/TAXONOMY.md) |
 | Data | [`docs/data/pipeline-scripts.md`](./docs/data/pipeline-scripts.md) · [`docs/data/data-collection-plan.md`](./docs/data/data-collection-plan.md) · [`docs/data/data-governance.md`](./docs/data/data-governance.md) · [`docs/data/editorial-style-guide.md`](./docs/data/editorial-style-guide.md) |
 | Library | [`docs/library/ARTIFACT_LIBRARY.md`](./docs/library/ARTIFACT_LIBRARY.md) |
 | Research | [`docs/research/`](./docs/research) |
