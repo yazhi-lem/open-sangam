@@ -242,6 +242,13 @@ def capabilities(*, limiter=None) -> dict:
         "mode": "scholar" if config.is_strict_mode() else "personal",
         "strict_mode": config.is_strict_mode(),
         "session_focuses": ["auto", "agam", "puram"],
+        "docs": {
+            "swagger_ui": "/docs",
+            "redoc": "/redoc",
+            "openapi_json": "/openapi.json",
+            "avai_openapi_json": "/avai/openapi.json",
+            "postman_collection": "/avai/postman-collection.json",
+        },
         "model": {
             "backend": model["backend"],
             "name": model["model"],
@@ -294,6 +301,8 @@ def capabilities(*, limiter=None) -> dict:
             "prompt_injection_guard": True,
             "output_secret_redaction": True,
             "self_hosted_model_supported": True,
+            "swagger_openapi": True,
+            "postman_collection": True,
         },
         "rate_limiter": rate_limit.describe(limiter),
     }
