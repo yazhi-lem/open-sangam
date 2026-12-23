@@ -14,9 +14,10 @@ KNOWLEDGE_DIR = Path(__file__).resolve().parents[3] / "data" / "knowledge"
 TINAI_FILE = KNOWLEDGE_DIR / "tinai_context.json"
 CONVENTIONS_FILE = KNOWLEDGE_DIR / "conventions.json"
 
-# Exact aliases for the five canonical Akam tiṇai keys only. Unrecognized names
-# (including "unknown", "puram", and "kanchi") are preserved untouched so
-# callers never invent a classification.
+# Exact aliases for the five canonical Akam tiṇai keys only. Puram category
+# names are recognized separately by get_tinai_context; unrecognized names
+# (including "unknown") are preserved untouched so callers never invent a
+# classification.
 _TINAI_ALIASES = {
     "kurinji": "kurinji",
     "kurunji": "kurinji",
@@ -39,8 +40,9 @@ def normalize_tinai(tinai: str) -> str:
 
     Applies Unicode NFC normalization, whitespace trimming, and case folding,
     then maps exact Tamil names and approved romanized variants for the five
-    canonical Akam tiṇais. Unknown or unsupported values (such as ``unknown``,
-    ``puram``, or ``kanchi``) are returned normalized but unmapped.
+    canonical Akam tiṇais. Unknown or unsupported values (such as ``unknown``)
+    are returned normalized but unmapped; supported Puram category names are
+    recognized directly by get_tinai_context, not mapped to an Akam slug.
     """
     cleaned = unicodedata.normalize("NFC", tinai or "").strip().lower()
     return _TINAI_ALIASES.get(cleaned, cleaned)
@@ -66,6 +68,69 @@ def tinai_stats() -> dict:
     }
 
 
+# Puram category names are recognized as categories, but this repo does not yet
+# carry structured Puram mupporul/definitions. We return an explicit "recorded as
+# a Puram category, not a structured Akam mupporul payload" response.
+# Distinction preserved: Tolkappiyam Purathinaiyiyal enumerates 7 Puram tinais;
+# Purapporul Venbamalai enumerates 12 by listing கரந்தை/நொச்சி/பொதுவியல்/
+# கைக்கிளை/பெருந்திணை separately (while Tolkappiyam treats the latter two under
+# akam and subsumes கரந்தை/நொச்சி). No definitions are invented here.
+_TOLKAPPIYAM_PURAM_7 = ("வெட்சி", "வஞ்சி", "உழிஞை", "தும்பை", "வாகை", "காஞ்சி", "பாடாண்")
+_PVV_PURAM_12 = (
+    "வெட்சி", "கரந்தை", "வஞ்சி", "காஞ்சி", "உழிஞை", "நொச்சி", "தும்பை",
+    "வாகை", "பாடாண்", "பொதுவியல்", "கைக்கிளை", "பெருந்திணை",
+)
+
+_PURAM_CATEGORY_ALIASES = {
+    "வெட்சி": ("வெட்சி", "vetchi", "vetci"),
+    "வஞ்சி": ("வஞ்சி", "vanchi", "vanji"),
+    "உழிஞை": ("உழிஞை", "uzhinai", "uzhiñai"),
+    "தும்பை": ("தும்பை", "thumbai", "tumbai"),
+    "வாகை": ("வாகை", "vaagai", "vagai"),
+    "காஞ்சி": ("காஞ்சி", "kanchi", "kaanchi", "kanji"),
+    "பாடாண்": ("பாடாண்", "padaan", "padan", "paataan"),
+    "கரந்தை": ("கரந்தை", "karanthai"),
+    "நொச்சி": ("நொச்சி", "nochchi", "nocchi"),
+    "பொதுவியல்": ("பொதுவியல்", "podhuviyal", "pothuviyal"),
+    "கைக்கிளை": ("கைக்கிளை", "kaikkilai"),
+    "பெருந்திணை": ("பெருந்திணை", "perunthinai", "perundhinai"),
+    "புறம்": ("புறம்", "puram"),
+    "புறத்திணை": ("புறத்திணை", "purathinai", "purattinai"),
+}
+
+_PURAM_CATEGORIES = {}
+for _name, _aliases in _PURAM_CATEGORY_ALIASES.items():
+    _record = {"name": _name}
+    for _alias in _aliases:
+        _PURAM_CATEGORIES[unicodedata.normalize("NFC", _alias).casefold()] = _record
+
+
+def _puram_category_response(name: str) -> dict:
+    in_tolkappiyam = name in _TOLKAPPIYAM_PURAM_7
+    in_pvv = name in _PVV_PURAM_12
+    return {
+        "tinai": name,
+        "category": "puram",
+        "recognized": True,
+        "structuredMupporulRecorded": False,
+        "structuredMupporul": None,
+        "message": (
+            "Recognized Puram category name, but structured Puram mupporul/definitions "
+            "are not recorded in this corpus dataset."
+        ),
+        "taxonomy": {
+            "tolkappiyam_purathinaiyiyal_7": list(_TOLKAPPIYAM_PURAM_7),
+            "purapporul_venbamalai_12": list(_PVV_PURAM_12),
+            "listedInTolkappiyamPuram7": in_tolkappiyam,
+            "listedInPurapporulVenbamalai12": in_pvv,
+        },
+        "sourceNote": (
+            "Category-name recognition only. Definitions/turai mappings require "
+            "authoritative printed-source citation and native scholarly review."
+        ),
+    }
+
+
 def get_tinai_context(tinai: str) -> dict:
     """குறிஞ்சி, முல்லை, மருதம், நெய்தல், பாலை ஆகிய ஐந்து திணைகளின் நிலம், உரிப்பொருள், கருப்பொருள் மற்றும் பாடல்களைப் பெற்றுத் தரும் கருவி.
 
@@ -74,12 +139,21 @@ def get_tinai_context(tinai: str) -> dict:
     any unrecorded name. Callers must report the absence, never substitute a
     guess: ``porul_gate`` treats that absence as *not applicable* rather than
     failing the answer.
+
+    Supported Puram category names are recognized explicitly but do not return
+    an Akam mupporul payload.
     """
     key = normalize_tinai(tinai)
     context = _TINAI_CONTEXT.get(key)
-    if context is None:
-        return {"error": f"திணை சூழல் கிடைக்கவில்லை: {tinai!r}; எதிர்பார்க்கப்படும் திணைகள்: {list(_TINAI_CONTEXT)}"}
-    curated = _CONVENTIONS.get(key)
-    if not curated:
-        return {**context}
-    return {**context, **curated}
+    if context is not None:
+        curated = _CONVENTIONS.get(key)
+        if not curated:
+            return {**context}
+        return {**context, **curated}
+
+    cleaned = unicodedata.normalize("NFC", tinai or "").strip()
+    puram = _PURAM_CATEGORIES.get(cleaned.casefold())
+    if puram is not None:
+        return _puram_category_response(puram["name"])
+
+    return {"error": f"திணை சூழல் கிடைக்கவில்லை: {tinai!r}; எதிர்பார்க்கப்படும் திணைகள்: {list(_TINAI_CONTEXT)}"}
