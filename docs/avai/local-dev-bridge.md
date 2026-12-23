@@ -6,7 +6,7 @@ Scope: Running the local FastAPI Avai backend (`agents/avai`) together with the 
 
 ## 1. Run Both Services Locally
 
-From the `open-sangam/` repo root, run the backend and frontend in separate terminals (or use `./start_open_sangam.sh`):
+From the `open-sangam/` repo root, run the backend and frontend in separate terminals (or use `./start_open_sangam.sh`, which now replaces each subshell with the real server process so Ctrl+C stops both):
 
 ```bash
 # Terminal 1 — FastAPI backend (port 8080)
@@ -33,7 +33,7 @@ When `VITE_AVAI_API_URL` is unset in local dev, `frontend/src/services/avaiServi
 |---|---|---|
 | `/avai/ask` | `POST :8080/avai/ask` | Default entry: Nakkirar (`pulavar: null`) |
 | `/avai/discuss` | `POST :8080/avai/discuss` | Multi-pulavar roundtable |
-| `/avai/records*` | `GET/POST :8080/avai/records*` | Browser `Accept: text/html` stays on SPA |
+| `/avai/records*` | `GET/POST :8080/avai/records*` | The only bypassed path: browser `Accept: text/html` stays on the SPA |
 | `/avai/health*` | `GET :8080/avai/health*` | `/health`, `/health/live`, `/health/ready` |
 | `/avai/capabilities` | `GET :8080/avai/capabilities` | Live mode, poets, handoffs, docs URLs |
 | `/avai/dataset/stats` | `GET :8080/avai/dataset/stats` | Artifact & interaction graph stats |
@@ -43,6 +43,12 @@ When `VITE_AVAI_API_URL` is unset in local dev, `frontend/src/services/avaiServi
 | `/docs`, `/redoc`, `/openapi.json` | `:8080/...` | Direct Swagger / ReDoc / OpenAPI access |
 
 The SPA route `/avai/` and `/avai/ask/:poetId` are **never** proxied to uvicorn.
+
+Every rule except `/avai/records*` is data-only, so opening a JSON or Swagger
+URL in a browser tab returns JSON/Swagger rather than the SPA shell, even
+though the browser sends `Accept: text/html`. `vite preview` reuses the same
+rules — keep it bound to `127.0.0.1` (never `--host`) or `/avai/metrics` and
+`/docs` become reachable from the LAN.
 
 ## 3. Personal Mode (`agam` / `puram`) vs. Strict Scholar Mode
 
@@ -73,7 +79,7 @@ curl -s -o /dev/null -w "Proxy /avai/postman-collection.json: %{http_code}\n" ht
 1. Open **Import** in Postman (or Bruno/Hoppscotch).
 2. Paste `http://127.0.0.1:8080/avai/postman-collection.json` (or `/avai/openapi.json`).
 3. Set `base_url` to `http://127.0.0.1:8080` (or `http://127.0.0.1:5173` through the Vite proxy).
-4. Leave `api_token` blank when `AVAI_API_TOKEN` is unset locally; set `admin_token` only to call operator-only `GET /avai/records`.
+4. Leave `api_token` blank when `AVAI_API_TOKEN` is unset locally. `admin_token` is only for the operator-only `GET /avai/records` list: it is sent as the `X-Avai-Admin-Token` header (not a bearer token), it must equal `AVAI_RECORDS_ADMIN_TOKEN`, and that call also requires a real `user_id` — `user_id=anonymous` is rejected with 400, and unconfigured admin tokens return 404.
 
 ## 6. Frontend Unit & Build Checks
 

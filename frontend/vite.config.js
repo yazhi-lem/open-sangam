@@ -21,17 +21,31 @@ const avaiOnly = process.env.AVAI_ONLY === '1'
 // /avai/records/{id} is both an API path and the app's record page (the
 // backend's record `url` points at the page), so a browser navigation
 // (Accept: text/html) stays with the SPA and only fetches are proxied.
-const avaiApiProxy = {
-  '^/avai/(ask|discuss|records|health|dataset|capabilities|metrics|openapi\\.json|postman-collection\\.json)(/|$|\\?)': {
+//
+// Every other entry below is data only: opening /avai/openapi.json, /docs or
+// /avai/metrics in a browser tab sends Accept: text/html too, and must still
+// return JSON/Swagger instead of the SPA shell — so those rules must not
+// share the `records` bypass.
+const avaiRecordsProxy = {
+  '^/avai/records(/|$|\\?)': {
     target: 'http://127.0.0.1:8080',
     changeOrigin: true,
     bypass: (req) => ((req.headers.accept || '').includes('text/html') ? req.url : undefined),
+  },
+}
+
+const avaiDataProxy = {
+  '^/avai/(ask|discuss|health|dataset|capabilities|metrics|openapi\\.json|postman-collection\\.json)(/|$|\\?)': {
+    target: 'http://127.0.0.1:8080',
+    changeOrigin: true,
   },
   '^/(docs|redoc|openapi\\.json)(/|$|\\?)': {
     target: 'http://127.0.0.1:8080',
     changeOrigin: true,
   },
 }
+
+const avaiApiProxy = { ...avaiRecordsProxy, ...avaiDataProxy }
 
 export default defineConfig({
   plugins: avaiOnly
@@ -44,6 +58,9 @@ export default defineConfig({
     fs: { allow: [resolve(fileURLToPath(import.meta.url), '..'), dataDir] },
     proxy: avaiApiProxy,
   },
+  // Same rules for `vite preview`, which also forwards /avai/metrics, /docs and
+  // /redoc. Both stay loopback-only: never pass --host with either command, or
+  // the internal telemetry and API docs become reachable from the LAN.
   preview: {
     proxy: avaiApiProxy,
   },

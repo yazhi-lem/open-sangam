@@ -12,6 +12,7 @@ import {
   avaiDocsUrls,
   discussAvai,
   fetchCapabilities,
+  normalizeApiBase,
   offlineFallbackCapabilities,
   resetCapabilitiesCache,
   resolveWorkflow,
@@ -281,6 +282,48 @@ test('discussAvai forwards strict override when provided', async () => {
   assert.equal(call.method, 'POST')
   assert.equal(call.body.topic, 'வேலை அழுத்தம்')
   assert.equal(call.body.strict, true)
+})
+
+test('askAvaiAgent omits session_focus and strict when the caller sends none', async () => {
+  const calls = stubFetch()
+  await fetchCapabilities()
+
+  await askAvaiAgent({ message: 'explain kurunthokai 40' })
+
+  const body = askBody(calls)
+  assert.ok(!('session_focus' in body), 'session_focus must be absent, not null')
+  assert.ok(!('strict' in body), 'strict must be absent, not null')
+})
+
+test('askAvaiAgent rejects a sessionFocus outside auto/agam/puram', async () => {
+  const calls = stubFetch()
+  await fetchCapabilities()
+
+  await assert.rejects(
+    askAvaiAgent({ message: 'explain kurunthokai 40', sessionFocus: 'puramm' }),
+    TypeError,
+  )
+  assert.equal(
+    calls.filter((call) => call.url.endsWith('/avai/ask')).length,
+    0,
+    'a rejected focus must not reach the API',
+  )
+})
+
+test('discussAvai omits strict when the caller sends none', async () => {
+  const calls = stubFetch()
+
+  await discussAvai({ topic: 'வேலை அழுத்தம்', rounds: 2 })
+
+  const call = calls.find((c) => c.url.endsWith('/avai/discuss'))
+  assert.ok(!('strict' in call.body), 'strict must be absent, not null')
+})
+
+test('normalizeApiBase strips the trailing slash that would double the path', () => {
+  assert.equal(normalizeApiBase('http://127.0.0.1:8080/'), 'http://127.0.0.1:8080')
+  assert.equal(normalizeApiBase('http://127.0.0.1:8080///'), 'http://127.0.0.1:8080')
+  assert.equal(normalizeApiBase('http://127.0.0.1:8080'), 'http://127.0.0.1:8080')
+  assert.equal(normalizeApiBase(undefined), '')
 })
 
 test('avaiDocsUrls exposes Swagger, ReDoc, OpenAPI, and Postman URLs', () => {
