@@ -5,10 +5,10 @@ name: E2E images
 # `vite build` as the Cloudflare Pages deploy, served by Caddy) and
 # open-sangam-api (agents/avai/Dockerfile, the Avai service now on Cloud Run).
 # Pull requests build and boot-check both; a push to main also publishes
-#   registry.e2enetworks.net/<project>/open-sangam-{web,api}:sha-<7>
-# to E2E's Container Registry (Delhi). Publishing needs the variable
-# E2E_REGISTRY_PROJECT and the secrets E2E_REGISTRY_USER / E2E_REGISTRY_TOKEN
-# (a push token); until then it skips with a notice.
+#   <REGISTRY_HOST>/<REGISTRY_NAMESPACE>/open-sangam-{web,api}:sha-<7>
+# to the forge's registry on the E2E VM (yazhi-api docs/operations/FORGE.md).
+# Publishing needs the variables REGISTRY_HOST / REGISTRY_NAMESPACE and the
+# secrets REGISTRY_USER / REGISTRY_TOKEN; until then it skips with a notice.
 
 on:
   pull_request:
@@ -40,7 +40,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  REGISTRY: registry.e2enetworks.net/${{ vars.E2E_REGISTRY_PROJECT || 'unset' }}
+  REGISTRY: ${{ vars.REGISTRY_HOST || 'unset' }}/${{ vars.REGISTRY_NAMESPACE || 'yazhi-lem' }}
 
 jobs:
   images:
@@ -59,8 +59,6 @@ jobs:
           file: agents/avai/Dockerfile
           load: true
           tags: open-sangam-api:ci
-          cache-from: type=gha,scope=api
-          cache-to: type=gha,scope=api,mode=max
 
       # The Firebase web config is public (it ships in the bundle), so it is a
       # build arg. Pull requests from forks get none of these and build an
@@ -73,8 +71,6 @@ jobs:
           target: web
           load: true
           tags: open-sangam-web:ci
-          cache-from: type=gha,scope=web
-          cache-to: type=gha,scope=web,mode=max
           build-args: |
             VITE_FIREBASE_API_KEY=${{ secrets.VITE_FIREBASE_API_KEY }}
             VITE_FIREBASE_AUTH_DOMAIN=${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
@@ -104,16 +100,16 @@ jobs:
       - name: Publish
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
-          PROJECT: ${{ vars.E2E_REGISTRY_PROJECT }}
-          REG_USER: ${{ secrets.E2E_REGISTRY_USER }}
-          REG_TOKEN: ${{ secrets.E2E_REGISTRY_TOKEN }}
+          REG_HOST: ${{ vars.REGISTRY_HOST }}
+          REG_USER: ${{ secrets.REGISTRY_USER }}
+          REG_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -z "$PROJECT" ] || [ -z "$REG_USER" ] || [ -z "$REG_TOKEN" ]; then
-            echo "::notice::Not publishing: set E2E_REGISTRY_PROJECT (variable) and E2E_REGISTRY_USER / E2E_REGISTRY_TOKEN (secrets)."
+          if [ -z "$REG_HOST" ] || [ -z "$REG_USER" ] || [ -z "$REG_TOKEN" ]; then
+            echo "::notice::Not publishing: set REGISTRY_HOST (variable) and REGISTRY_USER / REGISTRY_TOKEN (secrets)."
             exit 0
           fi
-          printf '%s' "$REG_TOKEN" | docker login registry.e2enetworks.net -u "$REG_USER" --password-stdin
+          printf '%s' "$REG_TOKEN" | docker login "$REG_HOST" -u "$REG_USER" --password-stdin
           for name in web api; do
             tag="${REGISTRY}/open-sangam-${name}:sha-${GITHUB_SHA::7}"
             docker tag "open-sangam-${name}:ci" "$tag"

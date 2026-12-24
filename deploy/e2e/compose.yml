@@ -16,7 +16,7 @@ name: open-sangam
 
 services:
   web:
-    image: ${OPEN_SANGAM_WEB_IMAGE:?set OPEN_SANGAM_WEB_IMAGE to an immutable sha- tag from the E2E registry}
+    image: ${OPEN_SANGAM_WEB_IMAGE:?set OPEN_SANGAM_WEB_IMAGE to an immutable sha- tag from the forge registry}
     container_name: open-sangam-web
     restart: unless-stopped
     networks:

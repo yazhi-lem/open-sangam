@@ -3,23 +3,22 @@ name: Deploy to E2E
 # Releases the image "E2E images" just published to the India VM on E2E
 # Networks (see yazhi-api docs/operations/E2E_PIPELINE.md):
 #
-#   main push -> "CI" (tests) + "E2E images" (sha-<7> in E2E's registry)
-#             -> this workflow: check the tests passed on that commit, ship
+#   main push -> "CI" (tests) + "E2E images" (sha-<7> in the forge registry), side by side
+#             -> this workflow (Forgejo Actions on the forge) waits until both
+#                are green on that commit, then ships
 #                deploy/e2e to the VM, run its release.sh there.
 #
 # OFF BY DEFAULT. Nothing runs until an admin sets:
 #   secrets   E2E_HOST (user@address), E2E_SSH_KEY (deploy-only key),
 #             E2E_KNOWN_HOSTS (`ssh-keyscan -t ed25519 <address>`, checked by hand),
-#             E2E_REGISTRY_PULL_USER / E2E_REGISTRY_PULL_TOKEN (pull-only token)
-#   variable  E2E_REGISTRY_PROJECT (the E2E registry project image.yml uses)
+#             REGISTRY_PULL_USER / REGISTRY_PULL_TOKEN (pull-only token)
+#   variables REGISTRY_HOST / REGISTRY_NAMESPACE (the forge registry image.yml uses)
 #   variable  DEPLOY_ENABLED=true
 # and the VM has /opt/open-sangam/.env.production (from deploy/e2e/env.example).
 # Roll back: run this workflow by hand with an earlier commit's sha.
 
 on:
-  workflow_run:
-    workflows: ["E2E images"]
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -29,7 +28,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: deploy-e2e
@@ -40,40 +38,53 @@ jobs:
     name: Release on the E2E VM
     if: >-
       vars.DEPLOY_ENABLED == 'true' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.workflow_run.conclusion == 'success' &&
-        github.event.workflow_run.event == 'push'))
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      SHA: ${{ inputs.sha || github.event.workflow_run.head_sha }}
+      SHA: ${{ inputs.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.SHA }}
 
-      - name: Require green tests on this commit
+      # Forgejo Actions has no workflow_run trigger, so this workflow starts on
+      # the push and waits here: every commit status the named workflows post
+      # for this commit must end green. Forgejo names a status
+      # "<workflow> / <job> (<event>)".
+      - name: Wait for green checks on this commit
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          API: ${{ github.api_url }}
           REPO: ${{ github.repository }}
-          TEST_WORKFLOW: "CI"
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAIT_FOR: "CI, E2E images"
         run: |
-          set -euo pipefail
           python3 - <<'PY'
-          import json, os, sys, urllib.request
-          url = (f"https://api.github.com/repos/{os.environ['REPO']}/actions/runs"
-                 f"?head_sha={os.environ['SHA']}&event=push&per_page=100")
-          req = urllib.request.Request(url, headers={
-              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-              "Accept": "application/vnd.github+json"})
-          runs = [r for r in json.load(urllib.request.urlopen(req))["workflow_runs"]
-                  if r["name"] == os.environ["TEST_WORKFLOW"]]
-          if not runs:
-              sys.exit(f"no {os.environ['TEST_WORKFLOW']} run for {os.environ['SHA']}: not deploying an untested commit")
-          latest = max(runs, key=lambda r: r["run_attempt"])
-          if latest["conclusion"] != "success":
-              sys.exit(f"tests on {os.environ['SHA']} are {latest['status']}/{latest['conclusion']}: not deploying")
-          print(f"tests passed: {latest['html_url']}")
+          import json, os, sys, time, urllib.request
+          api, repo, sha = os.environ["API"], os.environ["REPO"], os.environ["SHA"]
+          wanted = [w.strip() for w in os.environ["WAIT_FOR"].split(",") if w.strip()]
+          done_ok = {"success", "skipped"}
+          done_bad = {"failure", "error", "cancelled"}
+          deadline = time.time() + 60 * 60
+          while True:
+              req = urllib.request.Request(
+                  f"{api}/repos/{repo}/commits/{sha}/statuses?limit=100",
+                  headers={"Authorization": f"token {os.environ['TOKEN']}", "Accept": "application/json"})
+              statuses = json.load(urllib.request.urlopen(req))
+              latest = {}
+              for s in statuses:  # newest first
+                  latest.setdefault(s["context"], s.get("status") or s.get("state"))
+              mine = {c: st for c, st in latest.items() if any(c.startswith(w + " /") for w in wanted)}
+              seen = {w for w in wanted if any(c.startswith(w + " /") for c in mine)}
+              bad = {c: st for c, st in mine.items() if st in done_bad}
+              if bad:
+                  sys.exit(f"not deploying {sha}: {bad}")
+              if seen == set(wanted) and all(st in done_ok for st in mine.values()):
+                  print(f"green on {sha}: {sorted(mine)}")
+                  break
+              if time.time() > deadline:
+                  sys.exit(f"timed out waiting for {wanted} on {sha}: {mine}")
+              time.sleep(30)
           PY
 
       - name: SSH config (in RUNNER_TEMP only)
@@ -97,16 +108,17 @@ jobs:
         env:
           E2E_HOST: ${{ secrets.E2E_HOST }}
           # Pull-only: the VM can fetch images but never replace one.
-          REGISTRY_USER: ${{ secrets.E2E_REGISTRY_PULL_USER }}
-          REGISTRY_TOKEN: ${{ secrets.E2E_REGISTRY_PULL_TOKEN }}
-          PROJECT: ${{ vars.E2E_REGISTRY_PROJECT }}
+          REGISTRY_USER: ${{ secrets.REGISTRY_PULL_USER }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_PULL_TOKEN }}
+          REG_HOST: ${{ vars.REGISTRY_HOST }}
+          REG_NS: ${{ vars.REGISTRY_NAMESPACE || 'yazhi-lem' }}
         run: |
           set -euo pipefail
           ssh_() { ssh -F "$RUNNER_TEMP/ssh/config" "$E2E_HOST" "$@"; }
           sudo_='if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo -n "$@"; fi'
-          [ -n "$PROJECT" ] || { echo "::error::variable E2E_REGISTRY_PROJECT is not set"; exit 1; }
-          [ -n "$REGISTRY_TOKEN" ] || { echo "::error::secret E2E_REGISTRY_PULL_TOKEN is not set"; exit 1; }
-          image="registry.e2enetworks.net/${PROJECT}/open-sangam-web:sha-${SHA::7}"
+          [ -n "$REG_HOST" ] || { echo "::error::variable REGISTRY_HOST is not set"; exit 1; }
+          [ -n "$REGISTRY_TOKEN" ] || { echo "::error::secret REGISTRY_PULL_TOKEN is not set"; exit 1; }
+          image="${REG_HOST}/${REG_NS}/open-sangam-web:sha-${SHA::7}"
           echo "IMAGE=$image" >> "$GITHUB_ENV"
           tar -C deploy/e2e -cf - . | ssh_ "as_root() { $sudo_; }; as_root mkdir -p /opt/open-sangam/deploy && as_root tar -C /opt/open-sangam/deploy -xf -"
           printf '%s' "$REGISTRY_TOKEN" | ssh_ "as_root() { $sudo_; }; as_root env REGISTRY_USER='$REGISTRY_USER' APP_DIR=/opt/open-sangam bash /opt/open-sangam/deploy/release.sh '$image'"
