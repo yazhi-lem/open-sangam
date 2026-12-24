@@ -1,7 +1,30 @@
 """Word etymology and prosody analysis tools for Sangam Avai."""
 
+import re
+import unicodedata
 from typing import Optional
+
 from .corpus import _VERSE_INDEX, get_verse
+from .retrieval import graphemes
+
+# Tamil base letters (vowels, consonants, aytham) and ASCII letters; used to
+# distinguish real poet colophon lines from hyphen dividers and to keep only
+# letter grapheme clusters during prosody matching (excluding punctuation,
+# whitespace, and ZWNJ/ZWJ).
+_LETTER_RE = re.compile(r"[\u0B83\u0B85-\u0BB9a-zA-Z]")
+
+
+def _strip_trailing_colophon(line_texts: list[str]) -> list[str]:
+    """Exclude a trailing poet colophon line ('- கபிலர்.'), preserving dividers."""
+    if line_texts and line_texts[-1].startswith("-") and _LETTER_RE.search(line_texts[-1]):
+        return line_texts[:-1]
+    return line_texts
+
+
+def _line_graphemes(line: str) -> list[str]:
+    """Return NFC-normalized letter grapheme clusters for prosody matching."""
+    normalized = unicodedata.normalize("NFC", line)
+    return [cluster for cluster in graphemes(normalized) if _LETTER_RE.match(cluster)]
 
 
 def analyze_word_etymology(word: str) -> dict:
@@ -104,26 +127,30 @@ def analyze_prosody(verse_id: str) -> dict:
         return verse
 
     lines = verse.get("lines", [])
-    line_texts = [l.get("text", "").strip() for l in lines if l.get("text", "").strip()]
+    line_texts = _strip_trailing_colophon(
+        [l.get("text", "").strip() for l in lines if l.get("text", "").strip()]
+    )
     poem_name = (verse.get("poem") or "").strip().lower()
 
     meter, meter_status = _work_default_meter(poem_name)
 
-    # Analyze Monai (1st letter similarity) and Etukai (2nd letter similarity)
+    # Analyze Monai (1st grapheme cluster) and Etukai (2nd grapheme cluster).
     monai_pairs = []
     etukai_pairs = []
-    
+
     for i in range(len(line_texts) - 1):
         line1 = line_texts[i]
         line2 = line_texts[i + 1]
-        
-        if line1 and line2:
-            char1_1 = line1[0] if len(line1) > 0 else ""
-            char2_1 = line2[0] if len(line2) > 0 else ""
-            char1_2 = line1[1] if len(line1) > 1 else ""
-            char2_2 = line2[1] if len(line2) > 1 else ""
 
-            if char1_1 == char2_1 and char1_1:
+        clusters1 = _line_graphemes(line1)
+        clusters2 = _line_graphemes(line2)
+        if clusters1 and clusters2:
+            char1_1 = clusters1[0]
+            char2_1 = clusters2[0]
+            char1_2 = clusters1[1] if len(clusters1) > 1 else ""
+            char2_2 = clusters2[1] if len(clusters2) > 1 else ""
+
+            if char1_1 == char2_1:
                 monai_pairs.append(f"Lines {i+1}-{i+2}: '{char1_1}' ({line1[:10]}... / {line2[:10]}...)")
             if char1_2 == char2_2 and char1_2:
                 etukai_pairs.append(f"Lines {i+1}-{i+2}: '{char1_2}' ({line1[:10]}... / {line2[:10]}...)")
