@@ -1982,7 +1982,9 @@ textarea.av-field {
   top: 50%;
   right: max(0.75rem, env(safe-area-inset-right, 0px));
   z-index: 4;
-  width: 3.5rem; /* 56px — a comfortable touch target on phones */
+  /* 3.5rem is the design's 56px step at a 16px root; the site's root is 20px
+     (18px on phones), so this is 70px / 63px — flown above the 44px target. */
+  width: 3.5rem;
   height: 3.5rem;
   display: grid;
   place-items: center;
@@ -2082,16 +2084,31 @@ textarea.av-field {
 
 /* ---- The assistant shell: an overlay, so the scene stays mounted behind it ---- */
 
+/* The scrim must cover the controls that live outside the scene viewport. As an
+   absolutely positioned box inside .av-mandapam-viewport it left the header and
+   the tab bar live, and .av-stone-switch (fixed, z-index 45) painted over the
+   sheet while the aria-modal dialog was open. Same layer as .av-overlay. */
 .av-stone-assist {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 6;
+  z-index: 50;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   padding: 0.6rem;
   padding-bottom: max(0.6rem, env(safe-area-inset-bottom, 0px));
   animation: av-stone-fade 0.18s ease both;
+}
+
+/* The slab and the shell are carved stone: Ink-like surfaces in Agam *and* in
+   Puram. Inheriting the room put Puram's #0a0a0a on the sheet's #11100d (1.05:1)
+   for the title, and the Deep Bronze mark on the granite (#5c422d on #6f6552,
+   1.06:1). The Ink pairing is pinned here instead of following the theme. */
+.av-stone-logo,
+.av-stone-assist {
+  --av-text: #f8f5ef;
+  --av-accent: #c49a38;
+  --av-focus: #d3b36a;
 }
 
 .av-stone-assist-scrim {
@@ -2150,11 +2167,17 @@ textarea.av-field {
 .av-stone-assist-close {
   display: grid;
   place-items: center;
-  width: 2.1rem; /* 33.6px visual, sits in the 44px row target */
-  height: 2.1rem;
-  border: 1px solid var(--av-line);
+  /* 2.2rem is 44px at the 20px desktop root but only 39.6px at the 18px phone
+     root, so the box is floored too: index.css forces min-height: 44px on phone
+     buttons, and without a matching min-width that turned this circle into an
+     oval. */
+  width: 2.2rem;
+  height: 2.2rem;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgb(248 245 239 / 0.24);
   border-radius: 999px;
-  background: var(--av-raised);
+  background: rgb(248 245 239 / 0.08);
   color: var(--av-text);
   cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
@@ -2163,7 +2186,7 @@ textarea.av-field {
 .av-stone-assist-close:hover,
 .av-stone-assist-close:focus-visible {
   border-color: var(--av-accent);
-  background: var(--av-ground);
+  background: rgb(248 245 239 / 0.16);
 }
 
 /* Empty by design — the conversation lands in a later PR. */

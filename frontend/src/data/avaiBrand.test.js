@@ -15,8 +15,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { AVAI_MARK, AVAI_MARK_BRONZE, MARK_ASPECT, avaiMarkFor } from './avaiBrand.js'
 
+/** Source without comments: a comment may name a path that the code must not. */
 const code = (path) =>
-  readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\{?\/\*[\s\S]*?\*\/\}?/g, '')
+  readFileSync(new URL(path, import.meta.url), 'utf8')
+    .replace(/\{?\/\*[\s\S]*?\*\/\}?/g, '')
+    .replace(/^\s*\/\/.*$/gm, '')
 
 test('the brand pairing is Bronze on Ink, Deep Bronze on Cream', () => {
   assert.equal(avaiMarkFor(true), AVAI_MARK_BRONZE, 'dark surface takes the bronze mark')
@@ -51,7 +54,11 @@ test('no app file hardcodes a logo path — they all read from avaiBrand', () =>
 test('the mark component derives one source and one aspect ratio', () => {
   const parts = code('../components/avai/app/parts.jsx')
   assert.match(parts, /import \{ avaiMarkFor, MARK_ASPECT \} from '\.\.\/\.\.\/\.\.\/data\/avaiBrand'/)
-  assert.match(parts, /const src = avaiMarkFor\(isDark\)/, 'the theme picks the variant, not a literal')
+  assert.match(
+    parts,
+    /const src = avaiMarkFor\(isDark \|\| onInk\)/,
+    'the theme picks the variant, not a literal; `onInk` overrides for surfaces that are dark in both rooms',
+  )
   assert.match(parts, /height=\{Math\.round\(width \/ MARK_ASPECT\)\}/, 'height comes from the aspect ratio')
   assert.ok(!/avai-mark/.test(parts), 'no path left in the component')
 })

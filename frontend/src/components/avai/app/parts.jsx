@@ -13,10 +13,14 @@ import { MUPPAL_LABELS_TA, normalizeGates } from '../muppalGates'
 /**
  * The AVAI emblem. Brand kit pairing: Bronze only on Ink, Deep Bronze on Cream.
  * Decorative unless `label` is given.
+ *
+ * `onInk` is for surfaces that are Ink whatever the room is — the carved stone
+ * slab and the assistant shell over the mandapam are dark in Puram too, and the
+ * Deep Bronze variant would disappear on them (#5c422d on #6f6552 is 1.06:1).
  */
-export function AvaiMark({ className = '', label = '', width = 26 }) {
+export function AvaiMark({ className = '', label = '', width = 26, onInk = false }) {
   const { isDark } = useTheme()
-  const src = avaiMarkFor(isDark)
+  const src = avaiMarkFor(isDark || onInk)
   return (
     <img
       src={src}

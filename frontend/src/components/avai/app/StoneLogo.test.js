@@ -73,8 +73,21 @@ test('a tap opens a dialog that can always be closed', () => {
   assert.match(src, /aria-expanded=\{open\}/, 'exposes its open state')
   assert.match(src, /role="dialog"/, 'the shell is a dialog')
   assert.match(src, /aria-modal="true"/, 'and is modal while open')
-  assert.match(src, /useDialogFocus\(dialogRef, close\)/, 'Escape closes and focus is restored')
   assert.ok((code.match(/M\.controls\.close/g) ?? []).length >= 2, 'scrim and close button are both labelled')
+})
+
+test('focus is captured when the shell opens and given back to the slab when it closes', () => {
+  // `useDialogFocus` remembers the opener at mount and restores it from its own
+  // cleanup. Called unconditionally in StoneLogo — which outlives the dialog — it
+  // captured document.body and ran no cleanup on close, so a regex that only
+  // found the call passed while focus was never restored.
+  assert.match(code, /\{open && <StoneAssistDialog/, 'the overlay only exists while open')
+  assert.match(code, /function StoneAssistDialog\(/, 'the dialog is its own component')
+
+  const dialog = code.slice(code.indexOf('function StoneAssistDialog('))
+  assert.match(dialog, /useDialogFocus\(dialogRef, onClose\)/, 'the hook lives inside the dialog')
+  assert.match(dialog, /role="dialog"/, 'the node the hook traps is the dialog')
+  assert.equal((code.match(/useDialogFocus\(/g) ?? []).length, 1, 'and is not also mounted with the slab')
 })
 
 test('a tap never registers as a hold, and a hold never opens the shell', () => {
@@ -96,8 +109,9 @@ test('the slab is a real touch target that respects safe areas', () => {
   const rule = css.match(/\.av-stone-logo\s*{([^}]*)}/)
   assert.ok(rule, '.av-stone-logo rule exists')
   const body = rule[1]
-  assert.match(body, /width:\s*3\.5rem/, '56px wide')
-  assert.match(body, /height:\s*3\.5rem/, '56px tall — above the 44px target')
+  // 3.5rem is 70px on the 20px desktop root and 63px on the 18px phone root.
+  assert.match(body, /width:\s*3\.5rem/, '70px / 63px wide — above the 44px target')
+  assert.match(body, /height:\s*3\.5rem/, '70px / 63px tall — above the 44px target')
   assert.match(body, /env\(safe-area-inset-right/, 'keeps clear of the notch/rounded edge')
   assert.match(body, /z-index:\s*\d/, 'layered over the scene')
 
@@ -106,4 +120,29 @@ test('the slab is a real touch target that respects safe areas', () => {
   assert.match(sheet[1], /env\(safe-area-inset-bottom/, 'the sheet clears the home indicator')
   assert.match(css, /backdrop-filter:\s*blur/, 'glass, so the mandapam stays visible behind it')
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/, 'motion is opt-out')
+})
+
+test('the modal sheet is above the switch, the header and the tab bar', () => {
+  const overlay = css.match(/\.av-stone-assist\s*{([^}]*)}/)[1]
+  assert.match(overlay, /position:\s*fixed/, 'the scrim covers the whole app, not just the scene')
+  const z = Number(overlay.match(/z-index:\s*(\d+)/)?.[1])
+  const stoneSwitch = Number(css.match(/\.av-stone-switch\s*{[^}]*z-index:\s*(\d+)/s)?.[1])
+  assert.ok(Number.isFinite(z), 'the overlay declares a layer')
+  assert.ok(Number.isFinite(stoneSwitch), 'the switch declares a layer')
+  assert.ok(z > stoneSwitch, `.av-stone-assist (${z}) must outrank .av-stone-switch (${stoneSwitch})`)
+})
+
+test('the stone surfaces pin Ink ink, so Puram copy stays readable', () => {
+  // Puram's --av-text is #0a0a0a, which is invisible on these dark surfaces; the
+  // slab and the shell therefore pin the Ink pairing instead of inheriting it.
+  const pinned = css.match(/\.av-stone-logo,\s*\.av-stone-assist\s*{([^}]*)}/)
+  assert.ok(pinned, 'the shared stone-surface token block exists')
+  assert.match(pinned[1], /--av-text:\s*#f8f5ef/)
+  assert.match(pinned[1], /--av-accent:\s*#c49a38/)
+})
+
+test('the circular close button cannot be stretched into an oval on phones', () => {
+  const close = css.match(/\.av-stone-assist-close\s*{([^}]*)}/)[1]
+  assert.match(close, /min-width:\s*(44px|2\.45rem)/, 'index.css only floors min-height')
+  assert.match(close, /min-height:\s*(44px|2\.45rem)/)
 })

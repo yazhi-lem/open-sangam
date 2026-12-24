@@ -14,7 +14,6 @@
  */
 import { AVAI_MARK_BRONZE } from './avaiBrand.js'
 
-
 /** Presentation extras, keyed by poet id. Not a roster: see the module doc. */
 export const PULAVAR_DISPLAY = {
   nakkirar: {

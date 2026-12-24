@@ -66,8 +66,13 @@ export default function MandapamView() {
   // Keyboard shortcuts for orbit toggle (Space), zoom (+/-), and reset (R)
   useEffect(() => {
     const onKey = (e) => {
-      const tag = e.target?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return
+      const target = e.target
+      const tag = target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return
+      // Never swallow a key aimed at a control or at an open dialog: Space on the
+      // focused stone slab must activate it, not toggle the orbit, and the orbit
+      // shortcuts must pause while the assistant shell is up.
+      if (target?.closest?.('button, a, [role="button"], [role="dialog"]')) return
       if (e.key === ' ') {
         e.preventDefault()
         setAutoRotate((v) => !v)

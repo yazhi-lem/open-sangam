@@ -30,93 +30,141 @@ import { createGestureTracker, HOLD_THRESHOLD_MS } from './stoneGesture'
 
 const M = COPY.mandapam
 const LABEL = COPY.tabs.ask
+const NOOP = () => {}
 
 /** Long enough that a tap never registers as a hold; short enough to feel live. */
 export { HOLD_THRESHOLD_MS }
 
+/**
+ * The assistant shell. It is a component of its own because its focus handling
+ * has to begin when the shell opens: `useDialogFocus` remembers the opener at
+ * mount and restores it from its cleanup. Mounted unconditionally inside
+ * `StoneLogo` — which outlives the dialog — it captured `document.body` as the
+ * opener, kept a `keydown` listener live while the shell was closed, and never
+ * gave focus back to the slab. Every other caller mounts the hook inside the
+ * conditionally rendered dialog, and so does this one now.
+ */
+function StoneAssistDialog({ onClose }) {
+  const dialogRef = useRef(null)
+  useDialogFocus(dialogRef, onClose)
+
+  // The shell takes focus when it appears, and the hook returns it to the slab
+  // when the shell unmounts.
+  useEffect(() => {
+    dialogRef.current?.querySelector('button')?.focus()
+  }, [])
+
+  return (
+    <div className="av-stone-assist" data-open="true">
+      <button type="button" className="av-stone-assist-scrim" aria-label={M.controls.close} onClick={onClose} />
+      <div
+        ref={dialogRef}
+        id="av-stone-assist"
+        className="av-stone-assist-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label={LABEL}
+      >
+        <div className="av-stone-assist-head">
+          <span className="av-stone-assist-mark" aria-hidden="true">
+            {/* The sheet is an Ink-like surface in both rooms, so the mark is the Bronze variant. */}
+            <AvaiMark width={22} onInk />
+          </span>
+          <span className="av-stone-assist-title" lang="ta">
+            {LABEL}
+          </span>
+          <button
+            type="button"
+            className="av-stone-assist-close"
+            onClick={onClose}
+            aria-label={M.controls.close}
+            title={M.controls.close}
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+        {/* Empty by design: the assistant conversation lands in a later PR. */}
+        <div className="av-stone-assist-empty" aria-live="polite">
+          <span className="av-stone-assist-dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function StoneLogo({
-  onHoldStart = () => {},
-  onHoldEnd = () => {},
+  onHoldStart = NOOP,
+  onHoldEnd = NOOP,
   holdThresholdMs = HOLD_THRESHOLD_MS,
 }) {
   const [open, setOpen] = useState(false)
   const [holding, setHolding] = useState(false)
-  const dialogRef = useRef(null)
   const holdTimer = useRef(null)
   // Tap-versus-hold lives in a tested pure module (stoneGesture.js): a hold must
   // never open the sheet, and that rule is easy to break inline.
   const [gesture] = useState(() => createGestureTracker({ thresholdMs: holdThresholdMs }))
 
   const close = useCallback(() => setOpen(false), [])
-  useDialogFocus(dialogRef, close)
 
-  // The shell owns focus when it opens; `useDialogFocus` puts it back on the
-  // slab (the opener) when the shell unmounts, so close restores the button.
-  useEffect(() => {
-    if (!open) return
-    dialogRef.current?.querySelector('button')?.focus()
-  }, [open])
+  const clearHoldTimer = useCallback(() => {
+    if (!holdTimer.current) return
+    clearTimeout(holdTimer.current)
+    holdTimer.current = null
+  }, [])
 
-  useEffect(
-    () => () => {
-      if (holdTimer.current) clearTimeout(holdTimer.current)
-    },
-    [],
-  )
+  useEffect(() => () => clearHoldTimer(), [clearHoldTimer])
 
   const endHold = useCallback(() => {
-    if (holdTimer.current) clearInterval(holdTimer.current)
-    holdTimer.current = null
+    clearHoldTimer()
     setHolding(false)
     onHoldEnd()
-  }, [onHoldEnd])
+  }, [clearHoldTimer, onHoldEnd])
 
-  useEffect(
-    () => () => {
-      if (holdTimer.current) clearInterval(holdTimer.current)
-    },
-    [],
-  )
-
-  // The press is polled against the threshold, which is what raises the ring and
-  // hands the gesture to whatever voice implementation PR 4 attaches.
+  // One timer per press, armed at the threshold: the hold is a single decision,
+  // not a 60ms sample of one. What it raises is the ring and the callback that
+  // PR 4 will connect to recording.
   const onPointerDown = useCallback(
     (event) => {
       if (gesture.down(performance.now(), event.button) !== 'pressed') return
-      if (holdTimer.current) clearInterval(holdTimer.current)
-      holdTimer.current = setInterval(() => {
-        if (!gesture.reachedHold(performance.now())) return
-        clearInterval(holdTimer.current)
+      clearHoldTimer()
+      holdTimer.current = setTimeout(() => {
         holdTimer.current = null
+        if (!gesture.reachedHold(performance.now())) return
         setHolding(true)
         onHoldStart()
-      }, 60)
+      }, holdThresholdMs)
     },
-    [gesture, onHoldStart],
+    [gesture, onHoldStart, holdThresholdMs, clearHoldTimer],
   )
 
   const onPointerUp = useCallback(() => {
     const outcome = gesture.up(performance.now())
-    if (holdTimer.current) clearInterval(holdTimer.current)
-    holdTimer.current = null
+    clearHoldTimer()
     // A hold ends here; the click the browser dispatches next is consumed by
     // gesture.clickOpens(), so one gesture never opens the sheet and records.
     if (outcome === 'hold') endHold()
     else setHolding(false)
-  }, [gesture, endHold])
+  }, [gesture, endHold, clearHoldTimer])
 
   const onPointerCancel = useCallback(() => {
     const outcome = gesture.cancel()
-    if (holdTimer.current) clearInterval(holdTimer.current)
-    holdTimer.current = null
+    clearHoldTimer()
     if (outcome === 'hold') endHold()
     else setHolding(false)
-  }, [gesture, endHold])
+  }, [gesture, endHold, clearHoldTimer])
 
   const onClick = useCallback(() => {
     if (!gesture.clickOpens()) return
     setOpen(true)
   }, [gesture])
+
+  // The dialog element only exists while open, and a reference to a node that is
+  // not in the document is a broken one: publish it only alongside the node.
+  const controls = open ? 'av-stone-assist' : undefined
 
   return (
     <>
@@ -129,7 +177,7 @@ export default function StoneLogo({
         title={LABEL}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-controls="av-stone-assist"
+        aria-controls={controls}
         onClick={onClick}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -139,50 +187,13 @@ export default function StoneLogo({
       >
         <span className="av-stone-logo-glow" aria-hidden="true" />
         <span className="av-stone-logo-slab">
-          <AvaiMark width={30} />
+          {/* Granite over the scene is an Ink surface in both rooms: Bronze mark. */}
+          <AvaiMark width={30} onInk />
         </span>
         <span className="av-stone-logo-ring" aria-hidden="true" />
       </button>
 
-      {open && (
-        <div className="av-stone-assist" data-open="true">
-          <button type="button" className="av-stone-assist-scrim" aria-label={M.controls.close} onClick={close} />
-          <div
-            ref={dialogRef}
-            id="av-stone-assist"
-            className="av-stone-assist-sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label={LABEL}
-          >
-            <div className="av-stone-assist-head">
-              <span className="av-stone-assist-mark" aria-hidden="true">
-                <AvaiMark width={22} />
-              </span>
-              <span className="av-stone-assist-title" lang="ta">
-                {LABEL}
-              </span>
-              <button
-                type="button"
-                className="av-stone-assist-close"
-                onClick={close}
-                aria-label={M.controls.close}
-                title={M.controls.close}
-              >
-                <X size={16} aria-hidden="true" />
-              </button>
-            </div>
-            {/* Empty by design: the assistant conversation lands in a later PR. */}
-            <div className="av-stone-assist-empty" aria-live="polite">
-              <span className="av-stone-assist-dots" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
+      {open && <StoneAssistDialog onClose={close} />}
     </>
   )
 }
