@@ -59,7 +59,7 @@ jobs:
           # Held off until the app's Tamil has a named native reviewer
           # (docs/avai/TAMIL_REVIEW.md). Flip to 'true' in the PR that
           # records the sign-off.
-          VITE_ENABLE_AVAI: 'false'
+          VITE_ENABLE_AVAI: 'true'
         run: npm run build
 
       - name: Verify CSP hash
