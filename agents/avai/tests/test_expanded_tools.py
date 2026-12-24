@@ -259,6 +259,104 @@ def test_analyze_prosody_normalizes_nfd_tamil_to_nfc(monkeypatch):
     assert any(entry.startswith("Lines 1-2: 'டு'") for entry in result["prosodicElements"]["etukai"])
 
 
+@pytest.mark.parametrize(
+    "raw_line,expected_clusters",
+    [
+        ("ம\u200c\u0bbeல", ["மா", "ல"]),        # ZWNJ before vowel sign 'ா'
+        ("ம\u200d\u0bcdல", ["ம்", "ல"]),        # ZWJ before pulli '்'
+        ("ம'\u0bcdல", ["ம்", "ல"]),             # punctuation before pulli '்'
+        ("த\u0bc6\u200c\u0bbeட", ["தொ", "ட"]),  # ZWNJ inside split vowel 'ெ' + 'ா'
+        ("த\u0bc6\u200d\u0bbeட", ["தொ", "ட"]),  # ZWJ inside split vowel 'ெ' + 'ா'
+        ("'\u0bbeவண்டு", ["வ", "ண்", "டு"]),    # leading orphan mark still discarded
+        ("க \u0bbeல", ["க", "ல"]),              # space blocks cross-word attachment
+    ],
+)
+def test_line_graphemes_preserves_tamil_marks_past_joiners_and_punctuation(
+    raw_line, expected_clusters
+):
+    from avai.tools import analysis
+
+    assert analysis._line_graphemes(raw_line) == expected_clusters
+
+
+def test_analyze_prosody_matches_across_zwnj_zwj_and_punctuation_marks(monkeypatch):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {
+            "poem": "kurunthokai",
+            "lines": [
+                {"text": "த\u0bc6\u200c\u0bbeம\u200c\u0bbeல"},  # தொ + மா
+                {"text": "\u0ba4\u0bca\u0bae\u0bbeல"},          # தொ + மா (NFC)
+                {"text": "தொம'\u0bcdல"},                        # தொ + ம்
+                {"text": "தொம\u200d\u0bcdல"},                   # தொ + ம்
+            ],
+        },
+    )
+    result = analyze_prosody("synthetic_marks")
+    assert result["meterStatus"] == "work_default"
+    monai = result["prosodicElements"]["monai"]
+    etukai = result["prosodicElements"]["etukai"]
+    assert any(entry.startswith("Lines 1-2: 'தொ'") for entry in monai)
+    assert any(entry.startswith("Lines 1-2: 'மா'") for entry in etukai)
+    assert any(entry.startswith("Lines 3-4: 'ம்'") for entry in etukai)
+
+
+@pytest.mark.parametrize(
+    "nfd_line,nfc_line,expected_monai,expected_etukai",
+    [
+        (
+            "\u0ba4\u0bc7\u0bbe\u0b9f\u0bc1",  # தோடு (U+0BC7 + U+0BBE -> U+0BCB)
+            "\u0ba4\u0bcb\u0b9f\u0bc1",        # தோடு
+            "தோ",
+            "டு",
+        ),
+        (
+            "\u0b95\u0bc6\u0bd7\u0bb0\u0bb5\u0bae\u0bcd",  # கௌரவம் (U+0BC6 + U+0BD7 -> U+0BCC)
+            "\u0b95\u0bcc\u0bb0\u0bb5\u0bae\u0bcd",        # கௌரவம்
+            "கௌ",
+            "ர",
+        ),
+        (
+            "\u0b92\u0bd7\u0bb5\u0bc8",  # ஔவை (U+0B92 + U+0BD7 -> U+0B94)
+            "\u0b94\u0bb5\u0bc8",        # ஔவை
+            "ஔ",
+            "வை",
+        ),
+        (
+            "\u0ba4\u0bc6\u200c\u0bbe\u0b9f\u0bc1",  # த + ெ + ZWNJ + ா + டு
+            "\u0ba4\u0bca\u0b9f\u0bc1",              # தொடு
+            "தொ",
+            "டு",
+        ),
+    ],
+)
+def test_analyze_prosody_normalizes_remaining_tamil_nfc_compositions(
+    monkeypatch, nfd_line, nfc_line, expected_monai, expected_etukai
+):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {
+            "poem": "maduraikanchi",
+            "lines": [{"text": nfd_line}, {"text": nfc_line}],
+        },
+    )
+    result = analyze_prosody("synthetic_nfc_variants")
+    assert any(
+        entry.startswith(f"Lines 1-2: '{expected_monai}'")
+        for entry in result["prosodicElements"]["monai"]
+    )
+    assert any(
+        entry.startswith(f"Lines 1-2: '{expected_etukai}'")
+        for entry in result["prosodicElements"]["etukai"]
+    )
+
+
 def test_get_colophon_metadata_valid():
     result = get_colophon_metadata("kurunthokai_001")
     assert "error" not in result

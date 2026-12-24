@@ -12,6 +12,14 @@ from .retrieval import graphemes
 # letter grapheme clusters during prosody matching (excluding punctuation,
 # whitespace, and ZWNJ/ZWJ).
 _LETTER_RE = re.compile(r"[\u0B83\u0B85-\u0BB9a-zA-Z]")
+# Keep letters, Tamil combining marks (vowel signs, pulli, au length mark),
+# and whitespace before NFC/grapheme extraction so ZWNJ/ZWJ or punctuation
+# neither block Tamil NFC composition nor absorb combining marks that
+# graphemes() would later attach and discard. Whitespace is preserved so marks
+# cannot attach across word boundaries.
+_NON_LETTER_OR_TAMIL_MARK_RE = re.compile(
+    r"[^\u0B83\u0B85-\u0BB9\u0BBE-\u0BCD\u0BD7a-zA-Z\s]"
+)
 
 
 def _strip_trailing_colophon(line_texts: list[str]) -> list[str]:
@@ -23,7 +31,8 @@ def _strip_trailing_colophon(line_texts: list[str]) -> list[str]:
 
 def _line_graphemes(line: str) -> list[str]:
     """Return NFC-normalized letter grapheme clusters for prosody matching."""
-    normalized = unicodedata.normalize("NFC", line)
+    cleaned = _NON_LETTER_OR_TAMIL_MARK_RE.sub("", line)
+    normalized = unicodedata.normalize("NFC", cleaned)
     return [cluster for cluster in graphemes(normalized) if _LETTER_RE.match(cluster)]
 
 
