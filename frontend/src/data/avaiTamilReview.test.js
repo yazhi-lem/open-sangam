@@ -8,9 +8,9 @@
  *   - every Tamil literal in the rest of the /avai app surface (the verdict
  *     labels, the floating launcher, the fallback prose, the roster states) is
  *     listed there too — that surface was unlisted until #214;
- *   - while that review is unsigned, the Cloudflare Pages deploy keeps
- *     VITE_ENABLE_AVAI at 'false', so /avai is not published, and the Android
- *     build refuses to switch it on (`mobile/scripts/avaiReviewGate.mjs`).
+ *   - the Cloudflare Pages deploy sets VITE_ENABLE_AVAI from the same sign-off
+ *     and this file's flag test compares the two, so the site and the APK cannot
+ *     disagree (`mobile/scripts/avaiReviewGate.mjs` reads the same fields).
  * Filling in the reviewer and signing re-enables both; see the doc.
  */
 import test from 'node:test'
@@ -57,16 +57,23 @@ test('every visible Tamil string is listed for the native reviewer', () => {
   assert.deepEqual(missing.map((m) => m.path), [], 'these strings are not in docs/avai/TAMIL_REVIEW.md')
 })
 
-test('an unsigned Tamil review keeps /avai out of the production deploy', () => {
-  const signOff = readSignOff(DOC)
-  const flag = DEPLOY.match(/VITE_ENABLE_AVAI:\s*'(\w+)'/)?.[1]
-  assert.ok(flag, 'deploy-cloudflare-pages.yml no longer sets VITE_ENABLE_AVAI')
-  if (!signOff.signed) {
-    assert.equal(flag, 'false', 'the Tamil review is unsigned, so the deploy must not publish /avai')
-  } else {
-    assert.ok(signOff.signedOn, 'a reviewer is named but the sign-off date is empty')
-  }
-})
+test('the deploy flag follows the Tamil sign-off', () => {
+     const signOff = readSignOff(DOC)
+     const flag = DEPLOY.match(/VITE_ENABLE_AVAI:\s*'(\w+)'/)?.[1]
+     assert.ok(flag, 'deploy-cloudflare-pages.yml no longer sets VITE_ENABLE_AVAI')
+     // Both directions, because the two builds must agree on one worksheet: an
+     // unsigned review keeps /avai unpublished, and a signed one publishes it.
+     // Asserting only the unsigned half is vacuous on exactly the day it matters —
+     // the APK gate turns on from these two fields, so the site staying 'false'
+     // would ship an அவை the site hides.
+     assert.equal(
+       flag,
+       signOff.signed ? 'true' : 'false',
+       signOff.signed
+         ? 'the Tamil review is signed, so the deploy must publish /avai'
+         : 'the Tamil review is unsigned, so the deploy must not publish /avai',
+     )
+   })
 
 // The /avai surface outside avaiCouncil.js. These files drew Tamil copy that the
 // worksheet never listed (#214): the முப்பால் verdict labels, the floating
