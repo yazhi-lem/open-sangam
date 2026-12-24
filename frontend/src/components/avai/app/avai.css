@@ -2109,6 +2109,10 @@ textarea.av-field {
   --av-text: #f8f5ef;
   --av-accent: #c49a38;
   --av-focus: #d3b36a;
+  /* .avai-app button { color: inherit } outranks a `color` declared on the
+     button itself, so the close glyph takes its ink from here — the ancestor it
+     inherits from. Without this it stayed Puram's #0a0a0a on a dark sheet. */
+  color: var(--av-text);
 }
 
 .av-stone-assist-scrim {

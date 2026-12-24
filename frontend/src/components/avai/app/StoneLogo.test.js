@@ -135,10 +135,13 @@ test('the modal sheet is above the switch, the header and the tab bar', () => {
 test('the stone surfaces pin Ink ink, so Puram copy stays readable', () => {
   // Puram's --av-text is #0a0a0a, which is invisible on these dark surfaces; the
   // slab and the shell therefore pin the Ink pairing instead of inheriting it.
-  const pinned = css.match(/\.av-stone-logo,\s*\.av-stone-assist\s*{([^}]*)}/)
+  const pinned = css.match(/\.av-stone-logo,\s*\.av-stone-assist\s*{([\s\S]*?)\n}/)
   assert.ok(pinned, 'the shared stone-surface token block exists')
   assert.match(pinned[1], /--av-text:\s*#f8f5ef/)
   assert.match(pinned[1], /--av-accent:\s*#c49a38/)
+  // A `color` on the close button loses to `.avai-app button { color: inherit }`,
+  // so the ink must sit on the surface the button inherits from.
+  assert.match(pinned[1], /color:\s*var\(--av-text\)/)
 })
 
 test('the circular close button cannot be stretched into an oval on phones', () => {
