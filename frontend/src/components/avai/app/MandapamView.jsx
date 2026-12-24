@@ -4,6 +4,13 @@
  * ஔவை உலகம் fill the screen with spatial navigation controls and interactive
  * 3D elements (Pulavar council seats, Kutthu Vilakku oil lamps, floating Bubble,
  * and clickable five-tiṇai zones).
+ *
+ * Full-bleed layout: the scene owns the whole surface. There is no permanent
+ * side panel — mode is the அகம் | புறம் switch in the app header, navigation is
+ * the bottom tabs, and world zones are reachable in 3D (tap a ground, or the
+ * Peak / World view chips). Selecting an object opens a transient focus card
+ * that closes back to the scene; the camera position is preserved because the
+ * stage stays mounted.
  */
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -16,26 +23,20 @@ import {
   Landmark,
   Map,
   MessageCircle,
-  Moon,
   Pause,
   Play,
   RotateCcw,
-  Sparkles,
-  Sun,
   Users,
   X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
 import { COPY, COUNCIL } from '../../../data/avaiCouncil'
-import { AVAI_MODES } from '../../../data/avaiMode'
-import { WORLD_ZONES } from '../../../data/avaiWorld'
 import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import MandapamStage from './mandapam/MandapamStage'
 
 const M = COPY.mandapam
 const W = COPY.world
-const ROOM_ICONS = { agam: Moon, puram: Sun }
 
 const VIEW_TABS = [
   { id: 'mandapam', Icon: Landmark },
@@ -45,7 +46,7 @@ const VIEW_TABS = [
 ]
 
 export default function MandapamView() {
-  const { mode, setMode } = useAvaiMode()
+  const { mode } = useAvaiMode()
   const [view, setView] = useState('mandapam')
   const [autoRotate, setAutoRotate] = useState(true)
   const [lampOverride, setLampOverride] = useState(null)
@@ -53,18 +54,7 @@ export default function MandapamView() {
   const [focusZone, setFocusZone] = useState(null)
   const [spaceCommand, setSpaceCommand] = useState(null)
 
-  const room = COPY.modes[mode]
-  const nextMode = mode === 'agam' ? 'puram' : 'agam'
-  const ActiveRoomIcon = ROOM_ICONS[mode]
   const lampsLit = lampOverride === null ? mode === 'agam' : lampOverride
-
-  const handleSetMode = useCallback(
-    (next) => {
-      setMode(next)
-      setLampOverride(null)
-    },
-    [setMode],
-  )
 
   const triggerSpace = useCallback((type) => {
     setSpaceCommand((prev) => ({ type, seq: (prev?.seq || 0) + 1 }))
@@ -76,12 +66,6 @@ export default function MandapamView() {
       return !cur
     })
   }, [mode])
-
-  const handleZoneFly = useCallback((zoneId) => {
-    setView(zoneId === 'centre' ? 'mandapam' : 'world')
-    setFocusZone((prev) => ({ id: zoneId, seq: (prev?.seq || 0) + 1 }))
-    setSelected({ kind: 'zone', id: zoneId })
-  }, [])
 
   const handleSelectView = useCallback((id) => {
     setView(id)
@@ -241,86 +225,6 @@ export default function MandapamView() {
         </aside>
       )}
       </div>
-
-      <section className="av-mandapam-panel" aria-labelledby="av-room-name">
-        <p className="av-small av-mandapam-courtyard">{M.courtyard}</p>
-        <div className="av-room-cards" role="group" aria-label={COPY.modes.label}>
-          {AVAI_MODES.map((id) => {
-            const RoomIcon = ROOM_ICONS[id]
-            return (
-              <button
-                key={id}
-                type="button"
-                className="av-room-card"
-                data-mode={id}
-                aria-pressed={mode === id}
-                onClick={() => handleSetMode(id)}
-              >
-                <span className="av-room-card-orb" aria-hidden="true">
-                  <RoomIcon size={26} strokeWidth={1.7} />
-                  <Sparkles className="av-room-card-spark" data-spark="a" size={12} />
-                  <Sparkles className="av-room-card-spark" data-spark="b" size={9} />
-                </span>
-                <span className="av-room-card-body">
-                  <span className="av-room-card-name" id={mode === id ? 'av-room-name' : undefined}>
-                    {COPY.modes[id].name}
-                  </span>
-                  <span className="av-room-card-traits">{COPY.modes[id].traits}</span>
-                </span>
-              </button>
-            )
-          })}
-        </div>
-        <button
-          type="button"
-          className="av-room-card av-room-card-single"
-          data-mode={mode}
-          onClick={() => handleSetMode(nextMode)}
-          aria-label={COPY.modes[mode].switchTo}
-        >
-          <span className="av-room-card-orb" aria-hidden="true">
-            <ActiveRoomIcon size={26} strokeWidth={1.7} />
-            <Sparkles className="av-room-card-spark" data-spark="a" size={12} />
-            <Sparkles className="av-room-card-spark" data-spark="b" size={9} />
-          </span>
-          <span className="av-room-card-body">
-            <span className="av-room-card-name">{COPY.modes[mode].name}</span>
-            <span className="av-room-card-traits">{COPY.modes[mode].traits}</span>
-          </span>
-          <span className="av-room-card-next">{COPY.modes[mode].switchTo}</span>
-        </button>
-        <p className="av-mandapam-lead">{room.lead}</p>
-        <div className="av-row">
-          <Link to="/avai/discuss" className="av-btn">
-            <Users size={18} aria-hidden="true" />
-            {COPY.homeView.convene}
-          </Link>
-          <Link to="/avai/ask" className="av-btn" data-variant="ghost">
-            <MessageCircle size={18} aria-hidden="true" />
-            {COPY.homeView.askOne}
-          </Link>
-        </div>
-        <p className="av-small av-mandapam-hint">{M.dragHint}</p>
-
-        <h2 className="av-h2">{W.title}</h2>
-        <p className="av-small">{W.lead}</p>
-        <h3 className="av-h3">{W.zonesTitle}</h3>
-        <ul className="av-zones">
-          {WORLD_ZONES.map((z) => (
-            <li key={z.id} className="av-zone" data-kind={z.kind}>
-              <button
-                type="button"
-                className="av-zone-btn"
-                data-active={selected?.kind === 'zone' && selected.id === z.id ? 'true' : 'false'}
-                onClick={() => handleZoneFly(z.id)}
-              >
-                <span className="av-zone-name">{W.zones[z.id].name}</span>
-                <span className="av-zone-theme">{W.zones[z.id].theme}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   )
 }
