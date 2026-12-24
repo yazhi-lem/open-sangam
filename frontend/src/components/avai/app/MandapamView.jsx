@@ -111,20 +111,21 @@ export default function MandapamView() {
 
   return (
     <div className="av-mandapam" data-mode={mode} lang="ta">
-      <MandapamStage
-        mode={mode}
-        framing="full"
-        view={view}
-        autoRotate={autoRotate}
-        lampOverride={lampOverride}
-        selected={selected}
-        focusZone={focusZone}
-        spaceCommand={spaceCommand}
-        onSelectElement={setSelected}
-        onToggleLamps={handleToggleLamps}
-        className="av-mandapam-scene"
-      />
-      <header className="av-mandapam-top">
+      <div className="av-mandapam-viewport">
+        <MandapamStage
+          mode={mode}
+          framing="full"
+          view={view}
+          autoRotate={autoRotate}
+          lampOverride={lampOverride}
+          selected={selected}
+          focusZone={focusZone}
+          spaceCommand={spaceCommand}
+          onSelectElement={setSelected}
+          onToggleLamps={handleToggleLamps}
+          className="av-mandapam-scene"
+        />
+        <header className="av-mandapam-top">
         <Link to="/avai" className="av-icon-btn" aria-label={M.back} title={M.back}>
           <ArrowLeft size={18} aria-hidden="true" />
         </Link>
@@ -239,6 +240,7 @@ export default function MandapamView() {
           )}
         </aside>
       )}
+      </div>
 
       <section className="av-mandapam-panel" aria-labelledby="av-room-name">
         <p className="av-small av-mandapam-courtyard">{M.courtyard}</p>

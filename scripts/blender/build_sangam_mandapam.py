@@ -294,73 +294,132 @@ def add_kalasha_finial(bm: bmesh.types.BMesh, cx: float, cy: float, z0: float, h
     bpy.data.meshes.remove(tmp_mesh)
 
 
-# ---- 1. SangamPillar (Heavy Stambha Laksana turned stone pillar, REF-02) ---
+def add_torana_s_bracket(
+    bm: bmesh.types.BMesh,
+    y_sign: float,
+    y_start: float,
+    y_end: float,
+    z_base: float,
+    z_top: float,
+    thickness_x: float = 0.24,
+) -> None:
+    """Sculpt an undulating S-curved Ilika-Valana / Makara-Torana stone arch bracket along +/-Y
+    (ring tangent in Three.js) matching reference colonnade arches with scalloped drop buds."""
+    steps = 12
+    band_h = 0.24
+    top_f, top_b, bot_f, bot_b = [], [], [], []
+    hx = thickness_x * 0.5
+    for i in range(steps + 1):
+        t = i / steps
+        y = y_sign * (y_start + (y_end - y_start) * t)
+        # Double-undulating serpentine S-arch rising cleanly toward the neighboring column arch
+        wave = 0.26 * math.sin(t * math.pi * 2.15 - 0.35) + 0.12 * math.sin(t * math.pi * 4.0)
+        z_mid = z_base + (z_top - z_base) * (t ** 0.72) + wave
+        # Scalloped lotus drop lobe along the underside of each curve valley
+        drop = 0.14 * max(0.0, math.sin(t * math.pi * 3.0))
+        zt = min(z_top + 0.08, z_mid + band_h * 0.52)
+        zb = z_mid - band_h * 0.52 - drop
+        top_f.append(bm.verts.new((-hx, y, zt)))
+        top_b.append(bm.verts.new((hx, y, zt)))
+        bot_f.append(bm.verts.new((-hx, y, zb)))
+        bot_b.append(bm.verts.new((hx, y, zb)))
+
+    for i in range(steps):
+        bm.faces.new((bot_f[i], bot_f[i + 1], top_f[i + 1], top_f[i]))
+        bm.faces.new((bot_b[i + 1], bot_b[i], top_b[i], top_b[i + 1]))
+        bm.faces.new((top_f[i], top_f[i + 1], top_b[i + 1], top_b[i]))
+        bm.faces.new((bot_b[i], bot_b[i + 1], bot_f[i + 1], bot_f[i]))
+    bm.faces.new((bot_f[0], top_f[0], top_b[0], bot_b[0]))
+    bm.faces.new((bot_b[-1], top_b[-1], top_f[-1], bot_f[-1]))
+
+
+# ---- 1. SangamPillar (Carved Saduram-Kattu thoon + S-curved Torana arches) -
 
 
 def build_sangam_pillar(col: bpy.types.Collection, mat: bpy.types.Material) -> bpy.types.Object:
-    """Heavy Sangam/Kakatiya stone thoon (height 7.20 m) following Plate 01 Stambha Laksana:
-    upapitha -> adhishthana -> stambha-pada -> caturasra -> astasra -> kalasa -> kumbha -> mandi -> potika."""
+    """Heavy carved Sangam/Kakatiya stone thoon (height 7.20 m):
+    stacked Saduram (square carved blocks) + Kattu (octagonal waists) + Kalasa/Kumbha/Mandi
+    capital + cruciform Potika corbels + twin tangential S-curved Torana arch brackets."""
     bm = bmesh.new()
     H = PILLAR_HEIGHT
 
-    # 1a. Heavy double-stepped Upapitha + Adhishthana base (0.00 -> 0.56 m)
+    # 1a. Heavy double-stepped Upapitha + Adhishthana base (0.00 -> 0.58 m)
     add_prism_loft(
         bm,
         [
             (1.12, 1.12, 0.00),
-            (1.12, 1.12, 0.20),
-            (1.00, 1.00, 0.28),
-            (0.96, 0.96, 0.44),
-            (0.88, 0.88, 0.56),
+            (1.12, 1.12, 0.22),
+            (1.00, 1.00, 0.30),
+            (0.96, 0.96, 0.46),
+            (0.88, 0.88, 0.58),
         ],
         sides=4,
     )
 
-    # 1b. Broad square Stambha-Pada lower block with recessed relief frame (0.56 -> 1.60 m)
+    # 1b. Lower Saduram carved square block (0.58 -> 1.72 m)
     add_prism_loft(
         bm,
         [
-            (0.86, 0.86, 0.56),
-            (0.86, 0.86, 0.72),
-            (0.79, 0.79, 0.78),
-            (0.79, 0.79, 1.38),
-            (0.86, 0.86, 1.44),
-            (0.86, 0.86, 1.56),
-            (0.72, 0.72, 1.66),
+            (0.88, 0.88, 0.58),
+            (0.88, 0.88, 0.74),
+            (0.80, 0.80, 0.80),
+            (0.80, 0.80, 1.48),
+            (0.88, 0.88, 1.54),
+            (0.88, 0.88, 1.66),
+            (0.72, 0.72, 1.74),
         ],
         sides=4,
     )
 
-    # 1c. Heavy Caturasra-to-Astasra (octagonal) lower & mid shaft with carved ring collar (1.64 -> 4.10 m)
+    # 1c. Lower Kattu (octagonal waist) -> Mid Saduram square carved block -> Upper Kattu (1.72 -> 4.35 m)
     add_prism_loft(
         bm,
         [
-            (0.58, 0.58, 1.64),
-            (0.54, 0.54, 2.75),
-            (0.62, 0.62, 2.92),
-            (0.62, 0.62, 3.16),
-            (0.53, 0.53, 3.34),
-            (0.50, 0.50, 4.12),
+            (0.58, 0.58, 1.72),
+            (0.54, 0.54, 2.52),
+        ],
+        sides=8,
+        angle_offset=math.pi / 8,
+    )
+    add_prism_loft(
+        bm,
+        [
+            (0.76, 0.76, 2.50),
+            (0.82, 0.82, 2.62),
+            (0.82, 0.82, 3.22),
+            (0.76, 0.76, 3.34),
+        ],
+        sides=4,
+    )
+    add_prism_loft(
+        bm,
+        [
+            (0.56, 0.56, 3.32),
+            (0.52, 0.52, 4.35),
         ],
         sides=8,
         angle_offset=math.pi / 8,
     )
 
-    # 1d. Bold lathe-turned Kalasa -> Kumbha -> 16-petal Idazh -> wide Mandi abacus (4.08 -> 6.32 m)
+    # 1d. Upper Saduram collar -> Kalasa -> Kumbha -> scalloped Idazh -> Mandi abacus (4.32 -> 6.34 m)
+    add_prism_loft(
+        bm,
+        [
+            (0.70, 0.70, 4.32),
+            (0.74, 0.74, 4.42),
+            (0.74, 0.74, 4.78),
+            (0.64, 0.64, 4.90),
+        ],
+        sides=4,
+    )
     profile = [
-        (0.46, 4.08),
-        (0.54, 4.30),
-        (0.44, 4.52),
-        (0.48, 4.84),
-        # Bulbous Kumbha lotus cushion
-        (0.56, 5.14),
-        (0.58, 5.36),
-        (0.44, 5.58),
-        # Scalloped lotus petal collar (Idazh)
-        (0.56, 5.80),
-        (0.60, 5.96),
-        # Broad Mandi abacus disc
-        (0.62, 6.12),
+        (0.46, 4.86),
+        (0.56, 5.10),
+        (0.60, 5.34),
+        (0.46, 5.58),
+        (0.58, 5.80),
+        (0.62, 5.96),
+        (0.64, 6.12),
         (0.60, 6.24),
         (0.46, 6.34),
     ]
@@ -378,23 +437,23 @@ def build_sangam_pillar(col: bpy.types.Collection, mat: bpy.types.Material) -> b
         bm,
         [
             (0.68, 0.68, 6.32),
-            (0.80, 0.80, 6.46),
-            (0.80, 0.80, 6.64),
+            (0.82, 0.82, 6.46),
+            (0.82, 0.82, 6.64),
         ],
         sides=4,
     )
 
-    # 1f. Deep cruciform curved Potika (Taranga-Pothigai) corbel brackets (6.62 -> 7.12 m)
-    add_box(bm, (0.72, 0.72, 0.50), (0.0, 0.0, 6.87))
+    # 1f. Deep cruciform curved Potika corbel brackets (6.62 -> 7.12 m)
+    add_box(bm, (0.74, 0.74, 0.50), (0.0, 0.0, 6.87))
     arm_w = 0.54
     for angle in (0.0, math.pi / 2, math.pi, 3 * math.pi / 2):
         pts_2d = [
-            (0.36, 6.62),
-            (0.70, 6.68),
-            (0.94, 6.80),
-            (1.14, 6.96),
-            (1.16, 7.12),
-            (0.36, 7.12),
+            (0.37, 6.62),
+            (0.72, 6.68),
+            (0.96, 6.80),
+            (1.16, 6.96),
+            (1.18, 7.12),
+            (0.37, 7.12),
         ]
         rot = Matrix.Rotation(angle, 4, "Z")
         front, back = [], []
@@ -408,8 +467,12 @@ def build_sangam_pillar(col: bpy.types.Collection, mat: bpy.types.Material) -> b
             j = (i + 1) % n
             bm.faces.new((front[i], back[i], back[j], front[j]))
 
+    # 1g. Twin tangential S-curved Ilika-Valana Torana arch brackets (+/-Y -> ring tangent!)
+    for y_sign in (-1.0, 1.0):
+        add_torana_s_bracket(bm, y_sign, 0.44, 1.98, 5.28, 6.72, thickness_x=0.22)
+
     # Flush top bearing slab at exact PILLAR_HEIGHT = 7.20 m
-    add_box(bm, (1.24, 1.24, 0.08), (0.0, 0.0, H - 0.04))
+    add_box(bm, (1.28, 1.28, 0.08), (0.0, 0.0, H - 0.04))
     return finalize_bmesh(bm, "SangamPillar", col, mat, smooth_angle_deg=36.0, box_uv_scale=0.45)
 
 
@@ -520,8 +583,151 @@ def build_strong_peak_pillar(col: bpy.types.Collection, mat: bpy.types.Material)
             j = (i + 1) % n
             bm.faces.new((front[i], back[i], back[j], front[j]))
 
-    add_box(bm, (1.52, 1.52, 0.10), (0.0, 0.0, H - 0.05))
+    # Twin tangential S-curved Ilika-Valana Torana arch brackets springing from the Yali capital (+/-Y -> ring tangent!)
+    for y_sign in (-1.0, 1.0):
+        add_torana_s_bracket(bm, y_sign, 0.52, 2.02, 4.78, 5.92, thickness_x=0.28)
+
+    add_box(bm, (1.54, 1.54, 0.10), (0.0, 0.0, H - 0.05))
     return finalize_bmesh(bm, "StrongPeakPillar", col, mat, smooth_angle_deg=36.0, box_uv_scale=0.4)
+
+
+# ---- 1d. AvaiMonolith (3D Megalithic Tamil Anthropomorphic Monolith) -------
+
+
+def build_avai_monolith(col: bpy.types.Collection, mat: bpy.types.Material) -> bpy.types.Object:
+    """Monumental 3D Ancient Tamil Megalithic Anthropomorphic Standing Stone (Mottur /
+    Udaiyarnatham ~1000 BCE, unit height 1.0 m) — the historical origin of the AVAI emblem:
+    rounded weathered stone head, broad sweeping wing-like outstretched arms with arched
+    concave undersides, slender waist, wide flared monolithic base, hand-hewn granite thickness."""
+    bm = bmesh.new()
+
+    # Exact organic silhouette contour in (x, z) matching the Mottur / Udaiyarnatham monoliths
+    # Ordered counter-clockwise around the perimeter in the X-Z plane (front faces +/-Y).
+    outline = [
+        # Grounded flared monolithic base (left to right)
+        (-0.34, 0.00),
+        (0.34, 0.00),
+        # Right sweeping hip & tapered waist
+        (0.27, 0.12),
+        (0.20, 0.24),
+        (0.15, 0.36),
+        (0.145, 0.46),
+        # Right concave arched under-arm sweeping out to bold squared wingtip
+        (0.24, 0.50),
+        (0.36, 0.49),
+        (0.45, 0.46),
+        (0.48, 0.52),
+        (0.47, 0.65),
+        (0.44, 0.77),
+        # Right upper shoulder slope into neck
+        (0.34, 0.76),
+        (0.22, 0.74),
+        (0.12, 0.76),
+        (0.095, 0.81),
+        # Rounded megalithic head
+        (0.125, 0.88),
+        (0.115, 0.95),
+        (0.055, 0.995),
+        (0.00, 1.00),
+        (-0.055, 0.995),
+        (-0.115, 0.95),
+        (-0.125, 0.88),
+        # Left neck & upper sweeping shoulder (subtle natural megalithic lift)
+        (-0.095, 0.81),
+        (-0.12, 0.76),
+        (-0.23, 0.75),
+        (-0.36, 0.79),
+        (-0.46, 0.82),
+        # Left bold winged arm outer edge & concave arched underside
+        (-0.49, 0.70),
+        (-0.48, 0.54),
+        (-0.44, 0.47),
+        (-0.34, 0.50),
+        (-0.23, 0.50),
+        (-0.145, 0.46),
+        # Left tapered waist back down to flared base
+        (-0.15, 0.36),
+        (-0.21, 0.24),
+        (-0.28, 0.12),
+    ]
+
+    # Build a solid 3D hand-hewn granite monolith with beveled front/back faces & tapered thickness
+    n = len(outline)
+    cx, cz = 0.0, 0.48
+    rings = []
+    # 4 depth layers from back face (-Y) -> back bevel -> front bevel -> front face (+Y)
+    depth_layers = [
+        (-0.095, 0.87),
+        (-0.068, 1.00),
+        (0.068, 1.00),
+        (0.095, 0.87),
+    ]
+    for y_base, inset in depth_layers:
+        ring = []
+        for idx, (x, z) in enumerate(outline):
+            # Thicker at the base (grounded monolith), slightly leaner at wings & head
+            thick_scale = 1.28 - 0.42 * z
+            # Subtle organic hand-chiseled undulation so it looks carved from real megalithic stone
+            chisel = 0.006 * math.sin(idx * 1.9 + z * 9.0)
+            vx = cx + (x - cx) * inset + chisel * 0.4
+            vz = max(0.0, cz + (z - cz) * inset) if z > 0.01 else 0.0
+            vy = y_base * thick_scale + chisel
+            ring.append(bm.verts.new((vx, vy, vz)))
+        rings.append(ring)
+
+    # Connect side walls & chamfers cleanly
+    for r0, r1 in zip(rings, rings[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+
+    # Cap front & back faces via central spine vertex fan (clean convex/star-shaped triangulation via earcut)
+    front_face = bm.faces.new(rings[-1])
+    back_face = bm.faces.new(list(reversed(rings[0])))
+    bmesh.ops.triangulate(bm, faces=[front_face, back_face], quad_method="BEAUTY", ngon_method="BEAUTY")
+
+    return finalize_bmesh(bm, "AvaiMonolith", col, mat, smooth_angle_deg=34.0, ground_z=True, box_uv_scale=2.2)
+
+
+# ---- 1e. DravidaKuta (Karnata Dravida Hara Parapet Corner Shrine Finial) ---
+
+
+def build_dravida_kuta(col: bpy.types.Collection, mat: bpy.types.Material) -> bpy.types.Object:
+    """Karnata Dravida miniature Kuta / Sala parapet shrine (height ~2.4 m) crowning the
+    star corners of every horizontal roof Hara (Adam Hardy Progressive Multiplication +
+    octagonal well corner shrines): square plinth + carved gala + curved bell sikhara + Kalasha."""
+    bm = bmesh.new()
+    # Miniature square shrine body & cornice (0.00 -> 1.10 m)
+    add_prism_loft(
+        bm,
+        [
+            (0.92, 0.92, 0.00),
+            (0.92, 0.92, 0.24),
+            (0.76, 0.76, 0.34),
+            (0.76, 0.76, 0.84),
+            (0.94, 0.94, 0.96),
+            (0.94, 0.94, 1.10),
+            (0.68, 0.68, 1.18),
+        ],
+        sides=4,
+    )
+    # Recessed griva neck + curved octagonal Dravida bell sikhara dome (1.16 -> 1.98 m)
+    add_prism_loft(
+        bm,
+        [
+            (0.60, 0.60, 1.16),
+            (0.60, 0.60, 1.34),
+            (0.84, 0.84, 1.44),
+            (0.76, 0.76, 1.66),
+            (0.50, 0.50, 1.86),
+            (0.24, 0.24, 1.98),
+        ],
+        sides=8,
+        angle_offset=math.pi / 8,
+    )
+    # Exact 3:6:6:1/2:6 Kalasha bud finial crowning the Kuta (1.96 -> 2.48 m)
+    add_kalasha_finial(bm, 0.0, 0.0, 1.96, height=0.52, segments=10)
+    return finalize_bmesh(bm, "DravidaKuta", col, mat, smooth_angle_deg=36.0, box_uv_scale=0.8)
 
 
 # ---- 1c. PadmapithaRing (Double opposing lotus pedestal ring, REF-04) ------
@@ -1284,6 +1490,8 @@ def build_kit() -> dict[str, bpy.types.Object]:
     assets = {
         "SangamPillar": build_sangam_pillar(col, mat_granite),
         "StrongPeakPillar": build_strong_peak_pillar(col, mat_granite),
+        "AvaiMonolith": build_avai_monolith(col, mat_granite),
+        "DravidaKuta": build_dravida_kuta(col, mat_granite),
         "PadmapithaRing": build_padmapitha_ring(col, mat_plaster),
         "LotusCrownPetal": build_lotus_crown_petal(col, mat_plaster),
         "KutthuVilakku": build_kutthu_vilakku(col, mat_bronze),
