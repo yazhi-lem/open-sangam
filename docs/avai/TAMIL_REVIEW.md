@@ -164,7 +164,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 81 | `COPY.ask.offline` | அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | — |
 | 82 | `COPY.discuss.title` | அவையைக் கூட்டு | — |
 | 83 | `COPY.discuss.lead` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம் பாடல்களைச் சான்றாகக் காட்டி உரையாடுவர். | — |
-| 84 | `COPY.discuss.placeholder` | அவைமுன் வைக்கும் தலைப்புு… | — |
+| 84 | `COPY.discuss.placeholder` | அவைமுன் வைக்கும் தலைப்பு… | — |
 | 85 | `COPY.discuss.rounds` | சுற்றுகள் | — |
 | 86 | `COPY.discuss.roundsHint[0]` | தொடக்க உரை மட்டும் | — |
 | 87 | `COPY.discuss.roundsHint[1]` | ஒரு மறுமொழிச் சுற்று | — |
@@ -175,7 +175,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 92 | `COPY.discuss.convening` | நக்கீரர் அவையைக் கூட்டுகிறார்… | — |
 | 93 | `COPY.discuss.patience` | ஒவ்வொரு புலவரும் தம் பாடல்களில் சான்று தேடுகிறார். இது ஓரிரு மணித்துளிகள் ஆகலாம். | — |
 | 94 | `COPY.discuss.notOpen` | அவை கூடும் முறை இன்னும் இங்குத் தொடங்கப்படவில்லை. அதுவரை ஒரு புலவரிடம் கேட்கலாம். | — |
-| 95 | `COPY.discuss.failed` | அவையைக் கூட்ட இயலவில்லைை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள். | — |
+| 95 | `COPY.discuss.failed` | அவையைக் கூட்ட இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள். | — |
 | 96 | `COPY.discuss.allSilent` | எந்தப் புலவராலும் சான்றுடன் பேச இயலவில்லை. தலைப்பை வேறு சொற்களில் முன்வையுங்கள். | — |
 | 97 | `COPY.discuss.setAside` | ஒதுக்கப்பட்டது | — |
 | 98 | `COPY.discuss.respondsTo` | 1 உரைக்கு மறுமொழி | — |
@@ -206,7 +206,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 123 | `COPY.records.noteVerse` | எந்தப் பாடல் பற்றி? (விருப்பம்) | — |
 | 124 | `COPY.records.addNote` | குறிப்பைச் சேர் | — |
 | 125 | `COPY.records.noteFailed` | குறிப்பைச் சேர்க்க இயலவில்லை. | — |
-| 126 | `COPY.records.noServerCopy` | அவைச் சேவையகப் பதிவு இன்னும் கிடைக்கவில்லைை. இந்தக் கருவியில் சேமித்த படியைக் காட்டுகிறோம். | — |
+| 126 | `COPY.records.noServerCopy` | அவைச் சேவையகப் பதிவு இன்னும் கிடைக்கவில்லை. இந்தக் கருவியில் சேமித்த படியைக் காட்டுகிறோம். | — |
 | 127 | `COPY.records.remove` | இந்தக் கருவியிலிருந்து நீக்கு | — |
 | 128 | `COPY.records.back` | பதிவுகள் | — |
 | 129 | `COPY.records.question` | வினா | — |
@@ -281,7 +281,7 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | Floating launcher; bilingual, falls back to English. |
 | 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரைத் தானாகவே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
 | 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | Floating launcher; bilingual, falls back to English. |
-| 187 | `COPY.ta.offline` | சங்க அவையால் இப்போது விடையளிக்க இயலவில்லைை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
+| 187 | `COPY.ta.offline` | சங்க அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
 | 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | Floating launcher; bilingual, falls back to English. |
 | 189 | `COPY.ta.empty` | இந்த அவையில் உங்கள் வினாவைத் தொடங்குங்கள். | Floating launcher; bilingual, falls back to English. |
 | 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | Floating launcher; bilingual, falls back to English. |
