@@ -12,6 +12,8 @@
  * `nameTa` / `nameEn` are fallbacks for the offline display roster only; the
  * backend's `tamil_name` / `english_name` always win when capabilities load.
  */
+import { AVAI_MARK_BRONZE } from './avaiBrand.js'
+
 
 /** Presentation extras, keyed by poet id. Not a roster: see the module doc. */
 export const PULAVAR_DISPLAY = {
@@ -195,7 +197,7 @@ export const ASSEMBLY_DISPLAY = {
     bioTa: 'நக்கீரர் தலைமை தாங்க, ஔவையார், கபிலர், தொல்காப்பியர், பரணர் ஆகியோர் இணைந்து ஒருமித்து பதிலளிக்கும் முழுச் சங்க அவை.',
     bioEn: 'The interconnected council where Nakkirar coordinates Avvaiyar, Kapilar, Tholkappiyar, and Paranar dynamically.',
     avatarEmoji: '🏛️',
-    imageUrl: '/brand/avai/avai-mark-bronze.svg',
+    imageUrl: AVAI_MARK_BRONZE,
     tinai: 'முழுச் சங்கம்',
     tinaiEn: 'Entire Sangam Corpus',
     tag: 'முழுப் பேரவை • Swarm',

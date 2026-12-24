@@ -5,6 +5,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
+import { avaiMarkFor, MARK_ASPECT } from '../../../data/avaiBrand'
 import { councilMember, verseLabel, verseLink } from '../../../data/avaiCouncil'
 import { useTheme } from '../../../hooks/useTheme'
 import { MUPPAL_LABELS_TA, normalizeGates } from '../muppalGates'
@@ -15,12 +16,12 @@ import { MUPPAL_LABELS_TA, normalizeGates } from '../muppalGates'
  */
 export function AvaiMark({ className = '', label = '', width = 26 }) {
   const { isDark } = useTheme()
-  const src = isDark ? '/brand/avai/avai-mark-bronze.svg' : '/brand/avai/avai-mark.svg'
+  const src = avaiMarkFor(isDark)
   return (
     <img
       src={src}
       width={width}
-      height={Math.round((width * 100) / 88)}
+      height={Math.round(width / MARK_ASPECT)}
       alt={label}
       aria-hidden={label ? undefined : 'true'}
       className={className}
