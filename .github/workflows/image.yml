@@ -50,6 +50,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Release script rollback test
+        run: bash deploy/e2e/release_test.sh
+
       - uses: docker/setup-buildx-action@v3
 
       - name: Build api

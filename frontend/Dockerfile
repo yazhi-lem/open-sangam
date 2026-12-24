@@ -52,6 +52,10 @@ ENV XDG_CONFIG_HOME=/tmp/caddy XDG_DATA_HOME=/tmp/caddy
 COPY frontend/deploy.Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /app/headers.caddy /etc/caddy/headers.caddy
 COPY --from=build /app/frontend/dist /srv
+# The deploy folder travels inside the -web image, root-owned. yazhi-api's
+# deploy gate copies it out and runs its release.sh, so what deploys this build
+# is the reviewed code it came from, never a file CI sends to the server.
+COPY --chown=root:root --chmod=755 deploy/e2e /deploy
 USER 65534:65534
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

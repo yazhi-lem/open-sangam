@@ -5,17 +5,24 @@ name: Deploy to E2E
 #
 #   main push -> "CI" (tests) + "E2E images" (sha-<7> in the forge registry), side by side
 #             -> this workflow (Forgejo Actions on the forge) waits until both
-#                are green on that commit, then ships
-#                deploy/e2e to the VM, run its release.sh there.
+#                are green on that commit, then asks Yazhi Two's deploy gate
+#                to release that commit's images.
+#
+# The SSH key can do one thing: yazhi-api's deploy gate is its forced command
+# (yazhi-api docs/operations/DEPLOY_GATE.md). It accepts only
+# `release open-sangam sha-<hex>` and takes release.sh and the compose file out
+# of the -web image itself.
 #
 # OFF BY DEFAULT. Nothing runs until an admin sets:
-#   secrets   E2E_HOST (user@address), E2E_SSH_KEY (deploy-only key),
+#   secrets   E2E_HOST (deploy@<mesh name>), E2E_SSH_KEY (its authorized_keys line
+#             forces the deploy gate; never a key with a shell),
 #             E2E_KNOWN_HOSTS (`ssh-keyscan -t ed25519 <address>`, checked by hand),
 #             REGISTRY_PULL_USER / REGISTRY_PULL_TOKEN (pull-only token)
 #   variables REGISTRY_HOST / REGISTRY_NAMESPACE (the forge registry image.yml uses)
 #   variable  DEPLOY_ENABLED=true
 # and the VM has /opt/open-sangam/.env.production (from deploy/e2e/env.example).
-# Roll back: run this workflow by hand with an earlier commit's sha.
+# Roll back: run this workflow by hand with an earlier commit's full sha, or on
+# the server `sudo yazhi-deploy-gate "rollback open-sangam"`.
 
 on:
   push:
@@ -36,17 +43,32 @@ concurrency:
 jobs:
   deploy:
     name: Release on the E2E VM
+    # Only main deploys, whether pushed or started by hand.
     if: >-
       vars.DEPLOY_ENABLED == 'true' &&
+      github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       SHA: ${{ inputs.sha || github.sha }}
     steps:
+      - name: Check the commit
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha must be a full 40-character commit hash"; exit 1; }
+
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.SHA }}
+          fetch-depth: 0
+
+      - name: Check the commit is on main
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$SHA" origin/main \
+            || { echo "::error::$SHA is not on main; not deploying it"; exit 1; }
 
       # Forgejo Actions has no workflow_run trigger, so this workflow starts on
       # the push and waits here: every commit status the named workflows post
@@ -104,24 +126,23 @@ jobs:
           printf 'Host *\n  IdentityFile %s/key\n  IdentitiesOnly yes\n  UserKnownHostsFile %s/known_hosts\n  StrictHostKeyChecking yes\n  BatchMode yes\n' "$dir" "$dir" > "$dir/config"
           chmod 600 "$dir/key" "$dir/known_hosts" "$dir/config"
 
-      - name: Ship and release
+      - name: Release through the deploy gate
         env:
           E2E_HOST: ${{ secrets.E2E_HOST }}
-          # Pull-only: the VM can fetch images but never replace one.
+          # Pull-only: the server can fetch images but never replace one.
           REGISTRY_USER: ${{ secrets.REGISTRY_PULL_USER }}
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_PULL_TOKEN }}
           REG_HOST: ${{ vars.REGISTRY_HOST }}
           REG_NS: ${{ vars.REGISTRY_NAMESPACE || 'yazhi-lem' }}
         run: |
           set -euo pipefail
-          ssh_() { ssh -F "$RUNNER_TEMP/ssh/config" "$E2E_HOST" "$@"; }
-          sudo_='if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo -n "$@"; fi'
           [ -n "$REG_HOST" ] || { echo "::error::variable REGISTRY_HOST is not set"; exit 1; }
           [ -n "$REGISTRY_TOKEN" ] || { echo "::error::secret REGISTRY_PULL_TOKEN is not set"; exit 1; }
-          image="${REG_HOST}/${REG_NS}/open-sangam-web:sha-${SHA::7}"
-          echo "IMAGE=$image" >> "$GITHUB_ENV"
-          tar -C deploy/e2e -cf - . | ssh_ "as_root() { $sudo_; }; as_root mkdir -p /opt/open-sangam/deploy && as_root tar -C /opt/open-sangam/deploy -xf -"
-          printf '%s' "$REGISTRY_TOKEN" | ssh_ "as_root() { $sudo_; }; as_root env REGISTRY_USER='$REGISTRY_USER' APP_DIR=/opt/open-sangam bash /opt/open-sangam/deploy/release.sh '$image'"
+          tag="sha-${SHA::7}"
+          echo "IMAGE=${REG_HOST}/${REG_NS}/open-sangam-web:${tag}" >> "$GITHUB_ENV"
+          # The gate reads the pull user and token from stdin, one per line.
+          printf '%s\n%s\n' "$REGISTRY_USER" "$REGISTRY_TOKEN" \
+            | ssh -F "$RUNNER_TEMP/ssh/config" "$E2E_HOST" "release open-sangam ${tag}"
 
       - name: Summary
         if: always()
