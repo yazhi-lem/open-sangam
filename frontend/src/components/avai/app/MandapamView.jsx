@@ -28,6 +28,7 @@ import {
 import { COPY, COUNCIL } from '../../../data/avaiCouncil'
 import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import MandapamStage from './mandapam/MandapamStage'
+import StoneLogo from './StoneLogo'
 
 const M = COPY.mandapam
 const W = COPY.world
@@ -166,6 +167,11 @@ export default function MandapamView() {
             <RotateCcw size={15} aria-hidden="true" />
           </button>
         </div>
+
+        {/* The single AI entry point: a floating stone slab over the scene.
+            The shell it opens is an overlay, so the stage stays mounted and the
+            camera position survives opening and closing. */}
+        <StoneLogo />
 
         {/* Interactive 3D focus card when clicking a Pulavar seat, Bubble, Lamp, or Zone */}
         {selected && (

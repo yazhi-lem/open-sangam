@@ -1968,3 +1968,276 @@ textarea.av-field {
 .av-granite-cta:hover .av-granite-cta-arrow {
   transform: translateX(3px);
 }
+
+/* ==========================================================================
+   StoneLogo — the single AI entry point on the mandapam (PR 2).
+
+   One floating stone slab on the right edge: the reader's only way into the
+   assistant. No microphone button, no second floating control. It sits over the
+   scene without covering the hall, and honours the device's safe areas.
+   ========================================================================== */
+
+.av-stone-logo {
+  position: absolute;
+  top: 50%;
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  z-index: 4;
+  width: 3.5rem; /* 56px — a comfortable touch target on phones */
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--av-line);
+  border-radius: 1.15rem;
+  background: linear-gradient(158deg, #3b362e 0%, #232019 58%, #171512 100%);
+  color: var(--av-accent);
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow:
+    0 10px 24px rgb(0 0 0 / 0.38),
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.av-stone-logo:hover,
+.av-stone-logo:focus-visible {
+  border-color: var(--av-accent);
+  box-shadow:
+    0 12px 28px rgb(0 0 0 / 0.44),
+    0 0 18px rgb(215 182 107 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
+  transform: translateY(calc(-50% - 2px));
+}
+
+.av-stone-logo:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+/* Carved slab: the mark sits proud of the stone, not printed flat on it. */
+.av-stone-logo-slab {
+  position: absolute;
+  inset: 0.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.85rem;
+  background:
+    radial-gradient(circle at 50% 12%, rgb(255 255 255 / 0.13), transparent 62%),
+    linear-gradient(162deg, #6f6552, #4a4338);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -2px 6px rgb(0 0 0 / 0.4);
+}
+
+.av-stone-logo-slab img {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.45));
+  pointer-events: none;
+}
+
+/* Ambient glow — breathes, and opens up while the slab is held (voice, PR 4). */
+.av-stone-logo-glow {
+  position: absolute;
+  inset: -0.55rem;
+  border-radius: 1.6rem;
+  background: radial-gradient(circle, rgb(215 182 107 / 0.34), transparent 68%);
+  opacity: 0.55;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+  animation: av-stone-breathe 5.5s ease-in-out infinite;
+}
+
+.av-stone-logo[data-holding='true'] .av-stone-logo-glow,
+.av-stone-logo[data-open='true'] .av-stone-logo-glow {
+  opacity: 1;
+}
+
+/* Hold indicator: a ring that closes in while the slab is held. */
+.av-stone-logo-ring {
+  position: absolute;
+  inset: -0.4rem;
+  border: 2px solid var(--av-accent);
+  border-radius: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+
+.av-stone-logo[data-holding='true'] .av-stone-logo-ring {
+  opacity: 0.85;
+  animation: av-stone-ring 1.1s ease-out infinite;
+}
+
+/* Keyboard focus must be unmistakable on a dark scene. */
+.av-stone-logo:focus-visible {
+  outline: 2px solid var(--av-accent);
+  outline-offset: 3px;
+}
+
+/* ---- The assistant shell: an overlay, so the scene stays mounted behind it ---- */
+
+.av-stone-assist {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.6rem;
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom, 0px));
+  animation: av-stone-fade 0.18s ease both;
+}
+
+.av-stone-assist-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgb(6 6 5 / 0.38);
+  backdrop-filter: blur(3px);
+  cursor: pointer;
+}
+
+.av-stone-assist-sheet {
+  position: relative;
+  z-index: 1;
+  width: min(34rem, 100%);
+  max-height: min(62%, 26rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--av-line);
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgb(30 28 23 / 0.9), rgb(17 16 13 / 0.95));
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(20px) saturate(135%);
+  animation: av-stone-rise 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  overflow: hidden;
+}
+
+.av-stone-assist-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.75rem 0.6rem;
+  border-bottom: 1px solid var(--av-line);
+}
+
+.av-stone-assist-mark {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(160deg, #6f6552, #4a4338);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+
+.av-stone-assist-title {
+  flex: 1;
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--av-text);
+}
+
+.av-stone-assist-close {
+  display: grid;
+  place-items: center;
+  width: 2.1rem; /* 33.6px visual, sits in the 44px row target */
+  height: 2.1rem;
+  border: 1px solid var(--av-line);
+  border-radius: 999px;
+  background: var(--av-raised);
+  color: var(--av-text);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.av-stone-assist-close:hover,
+.av-stone-assist-close:focus-visible {
+  border-color: var(--av-accent);
+  background: var(--av-ground);
+}
+
+/* Empty by design — the conversation lands in a later PR. */
+.av-stone-assist-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 7.5rem;
+  padding: 1rem;
+}
+
+.av-stone-assist-dots {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.av-stone-assist-dots i {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 999px;
+  background: var(--av-accent);
+  opacity: 0.35;
+  animation: av-stone-dot 1.35s ease-in-out infinite;
+}
+
+.av-stone-assist-dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.av-stone-assist-dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* Short landscape phones: keep the slab clear of the top chips and the dock. */
+@media (max-height: 26rem) {
+  .av-stone-logo {
+    top: 46%;
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+}
+
+@keyframes av-stone-breathe {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.62; }
+}
+
+@keyframes av-stone-ring {
+  0% { inset: -0.25rem; opacity: 0.9; }
+  100% { inset: -0.75rem; opacity: 0; }
+}
+
+@keyframes av-stone-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes av-stone-rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes av-stone-dot {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 0.9; transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-stone-logo,
+  .av-stone-logo:hover,
+  .av-stone-assist,
+  .av-stone-assist-sheet {
+    transition: none;
+    animation: none;
+  }
+
+  .av-stone-logo-glow,
+  .av-stone-logo-ring,
+  .av-stone-assist-dots i {
+    animation: none;
+  }
+}
