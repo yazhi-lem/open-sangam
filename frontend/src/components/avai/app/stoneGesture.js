@@ -1,0 +1,108 @@
+/**
+ * stoneGesture — tap versus hold, as a pure state machine.
+ *
+ * The stone slab has to serve two gestures on the same button: a **tap** opens
+ * the assistant, a **hold** starts voice (PR 4). They must never fire together —
+ * the brief is explicit that a hold must not "accidentally activate" the
+ * assistant, and a tap must not start recording.
+ *
+ * This lived inline in the component as a `held` ref, and it was wrong: the
+ * pointerup path cleared the flag before the browser dispatched the click, so a
+ * press-and-hold still opened the sheet. Keeping the rule here, with injected
+ * time, makes it testable without a DOM and impossible to quietly regress —
+ * see stoneGesture.test.js.
+ *
+ * Time is passed in (`performance.now()` in the component) so a 450ms hold is a
+ * two-line test rather than a real wait.
+ */
+
+/** Long enough that a tap never registers as a hold; short enough to feel live. */
+export const HOLD_THRESHOLD_MS = 450
+
+export const GESTURE = {
+  /** No press in progress. */
+  NONE: 'none',
+  /** The press became a hold. */
+  HOLD: 'hold',
+  /** A short press: opens the assistant on click. */
+  TAP: 'tap',
+  /** The press was abandoned (pointer left, or was cancelled). */
+  CANCELLED: 'cancelled',
+}
+
+/**
+ * @param {{ thresholdMs?: number }} [options]
+ */
+export function createGestureTracker({ thresholdMs = HOLD_THRESHOLD_MS } = {}) {
+  let downAt = null
+  let held = false
+  // Set when a press became a hold, and only cleared when the click it belongs
+  // to has been rejected. That is the bug this module exists to prevent.
+  let suppressClick = false
+
+  return {
+    /**
+     * Begin a press. Only the primary button counts — a right-click or middle
+     * click must not arm a voice gesture.
+     * @returns {'pressed'|'ignored'}
+     */
+    down(now, button = 0) {
+      if (button !== 0) return 'ignored'
+      downAt = now
+      held = false
+      suppressClick = false
+      return 'pressed'
+    },
+
+    /**
+     * Polled while the pointer is down. True exactly once per press, at the
+     * moment the press becomes a hold, so the caller can start recording and
+     * raise the ring.
+     */
+    reachedHold(now) {
+      if (downAt === null || held) return false
+      if (now - downAt < thresholdMs) return false
+      held = true
+      suppressClick = true
+      return true
+    },
+
+    /** @returns {'hold'|'tap'|'none'} */
+    up(now) {
+      if (downAt === null) return GESTURE.NONE
+      const isHold = held || now - downAt >= thresholdMs
+      downAt = null
+      held = false
+      if (isHold) {
+        suppressClick = true
+        return GESTURE.HOLD
+      }
+      return GESTURE.TAP
+    },
+
+    /** @returns {'hold'|'cancelled'|'none'} */
+    cancel() {
+      if (downAt === null && !held) return GESTURE.NONE
+      const wasHold = held
+      downAt = null
+      held = false
+      if (wasHold) {
+        suppressClick = true
+        return GESTURE.HOLD
+      }
+      return GESTURE.CANCELLED
+    },
+
+    /**
+     * Whether the click that follows a pointerup should open the assistant.
+     * A hold consumes its click; the next tap gets a fresh answer.
+     */
+    clickOpens() {
+      if (suppressClick) {
+        suppressClick = false
+        return false
+      }
+      return true
+    },
+  }
+}

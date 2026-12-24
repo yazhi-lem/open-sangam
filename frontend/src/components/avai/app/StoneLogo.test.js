@@ -59,7 +59,7 @@ test('voice is prepared but not implemented', () => {
   assert.match(src, /onHoldEnd/, 'exposes the hold-end callback')
   assert.match(src, /onPointerDown/, 'measures the press')
   assert.match(src, /onPointerUp/, 'resolves tap versus hold')
-  assert.match(src, /HOLD_THRESHOLD_MS/, 'names the tap/hold threshold')
+  assert.match(code, /HOLD_THRESHOLD_MS/, 'names the tap/hold threshold')
 
   // No microphone, no recording, no speech APIs in this PR.
   for (const api of ['getUserMedia', 'mediaDevices', 'MediaRecorder', 'SpeechRecognition', 'AudioContext', 'AudioWorklet']) {
@@ -78,9 +78,13 @@ test('a tap opens a dialog that can always be closed', () => {
 })
 
 test('a tap never registers as a hold, and a hold never opens the shell', () => {
-  assert.match(src, /setTimeout\(/, 'hold is timed, not instantaneous')
-  assert.match(src, /if \(held\.current\) return/, 'the click after a hold does not open the shell')
-  assert.match(src, /onPointerCancel=\{cancelHold\}/, 'a cancelled press releases the hold')
+  // The rule itself is unit-tested in stoneGesture.test.js (injected time); this
+  // file only checks the component delegates to it rather than re-implementing it.
+  assert.match(code, /createGestureTracker/, 'the gesture rule comes from the tested module')
+  assert.match(code, /gesture\.clickOpens\(\)/, 'the click is screened by the tracker')
+  assert.match(code, /gesture\.reachedHold\(/, 'the hold is polled against the tracker')
+  assert.ok(!/held\.current/.test(code), 'no second copy of the rule inline')
+  assert.match(code, /onPointerCancel=\{onPointerCancel\}/, 'a cancelled press releases the hold')
 })
 
 test('the component carries no Tamil literal, so no copy dodges the review gate', () => {

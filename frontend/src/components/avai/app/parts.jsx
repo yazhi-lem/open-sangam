@@ -24,6 +24,7 @@ export function AvaiMark({ className = '', label = '', width = 26 }) {
       height={Math.round(width / MARK_ASPECT)}
       alt={label}
       aria-hidden={label ? undefined : 'true'}
+      draggable={false}
       className={className}
     />
   )

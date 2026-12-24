@@ -26,12 +26,13 @@ import { X } from 'lucide-react'
 import { COPY } from '../../../data/avaiCouncil'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import { AvaiMark } from './parts'
+import { createGestureTracker, HOLD_THRESHOLD_MS } from './stoneGesture'
 
 const M = COPY.mandapam
 const LABEL = COPY.tabs.ask
 
 /** Long enough that a tap never registers as a hold; short enough to feel live. */
-export const HOLD_THRESHOLD_MS = 450
+export { HOLD_THRESHOLD_MS }
 
 export default function StoneLogo({
   onHoldStart = () => {},
@@ -42,7 +43,9 @@ export default function StoneLogo({
   const [holding, setHolding] = useState(false)
   const dialogRef = useRef(null)
   const holdTimer = useRef(null)
-  const held = useRef(false)
+  // Tap-versus-hold lives in a tested pure module (stoneGesture.js): a hold must
+  // never open the sheet, and that rule is easy to break inline.
+  const [gesture] = useState(() => createGestureTracker({ thresholdMs: holdThresholdMs }))
 
   const close = useCallback(() => setOpen(false), [])
   useDialogFocus(dialogRef, close)
@@ -61,37 +64,59 @@ export default function StoneLogo({
     [],
   )
 
-  const cancelHold = useCallback(() => {
-    if (holdTimer.current) clearTimeout(holdTimer.current)
+  const endHold = useCallback(() => {
+    if (holdTimer.current) clearInterval(holdTimer.current)
     holdTimer.current = null
     setHolding(false)
-    if (held.current) {
-      held.current = false
-      onHoldEnd()
-    }
+    onHoldEnd()
   }, [onHoldEnd])
 
-  const startHold = useCallback(() => {
-    held.current = false
-    holdTimer.current = setTimeout(() => {
-      held.current = true
-      setHolding(true)
-      onHoldStart()
-    }, holdThresholdMs)
-  }, [holdThresholdMs, onHoldStart])
+  useEffect(
+    () => () => {
+      if (holdTimer.current) clearInterval(holdTimer.current)
+    },
+    [],
+  )
 
-  // A pointer press is either a tap (open) or a hold (voice, later). The hold
-  // path suppresses the click that follows it so one gesture never does both.
-  const onClick = useCallback(() => {
-    if (held.current) return
-    setOpen(true)
-  }, [])
+  // The press is polled against the threshold, which is what raises the ring and
+  // hands the gesture to whatever voice implementation PR 4 attaches.
+  const onPointerDown = useCallback(
+    (event) => {
+      if (gesture.down(performance.now(), event.button) !== 'pressed') return
+      if (holdTimer.current) clearInterval(holdTimer.current)
+      holdTimer.current = setInterval(() => {
+        if (!gesture.reachedHold(performance.now())) return
+        clearInterval(holdTimer.current)
+        holdTimer.current = null
+        setHolding(true)
+        onHoldStart()
+      }, 60)
+    },
+    [gesture, onHoldStart],
+  )
 
   const onPointerUp = useCallback(() => {
-    const wasHeld = held.current
-    cancelHold()
-    if (wasHeld) setOpen(false) // held gestures never open the shell
-  }, [cancelHold])
+    const outcome = gesture.up(performance.now())
+    if (holdTimer.current) clearInterval(holdTimer.current)
+    holdTimer.current = null
+    // A hold ends here; the click the browser dispatches next is consumed by
+    // gesture.clickOpens(), so one gesture never opens the sheet and records.
+    if (outcome === 'hold') endHold()
+    else setHolding(false)
+  }, [gesture, endHold])
+
+  const onPointerCancel = useCallback(() => {
+    const outcome = gesture.cancel()
+    if (holdTimer.current) clearInterval(holdTimer.current)
+    holdTimer.current = null
+    if (outcome === 'hold') endHold()
+    else setHolding(false)
+  }, [gesture, endHold])
+
+  const onClick = useCallback(() => {
+    if (!gesture.clickOpens()) return
+    setOpen(true)
+  }, [gesture])
 
   return (
     <>
@@ -104,11 +129,12 @@ export default function StoneLogo({
         title={LABEL}
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-controls="av-stone-assist"
         onClick={onClick}
-        onPointerDown={startHold}
+        onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
-        onPointerCancel={cancelHold}
-        onPointerLeave={cancelHold}
+        onPointerCancel={onPointerCancel}
+        onPointerLeave={onPointerCancel}
         onContextMenu={(e) => e.preventDefault()}
       >
         <span className="av-stone-logo-glow" aria-hidden="true" />
@@ -123,6 +149,7 @@ export default function StoneLogo({
           <button type="button" className="av-stone-assist-scrim" aria-label={M.controls.close} onClick={close} />
           <div
             ref={dialogRef}
+            id="av-stone-assist"
             className="av-stone-assist-sheet"
             role="dialog"
             aria-modal="true"
