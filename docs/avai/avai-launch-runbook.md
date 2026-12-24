@@ -1,4 +1,17 @@
-# Avai Demo Launch Runbook — target 14 November
+# Avai launch runbook
+
+**State on 2026-12-24:** the Pulavar backend has never been deployed. Every
+"Deploy Avai API to Cloud Run" run so far skipped its deploy steps because the
+GCP secrets are not set, and the Pages build has an empty `VITE_AVAI_API_URL`.
+`/avai` is off on the live site until §2–§4 are done and the Tamil is signed.
+
+The backend has two possible homes. Pick one:
+
+| | India VM (§4B) | Cloud Run, Mumbai (§4A) |
+|---|---|---|
+| Needs | A VM, DNS for `avai-api.yazhi.dev`, a model key | GCP project, service account key, a model key |
+| Records | Postgres on the VM, set up by the release | Ephemeral until a Postgres URL is supplied (#216) |
+| Deploys | `deploy/e2e/release.sh` run on the VM | Every push to `main` |
 
 This is the operational checklist for shipping the Sangam Avai agent swarm to
 production and running the public demo. It complements
@@ -7,17 +20,19 @@ production and running the public demo. It complements
 
 ## 1. What “launched” means
 
-- **Backend:** Cloud Run service `avai-api` serves `POST /avai/ask`,
+- **Backend:** `avai-api`, on the VM or Cloud Run, serves `POST /avai/ask`,
   `GET /avai/health/live`, `GET /avai/health/ready`, and
   `GET /avai/capabilities`.
 - **Frontend:** `sangam.yazhi.dev/avai` is visible in production and calls the
   deployed API through `VITE_AVAI_API_URL`.
 - **Health:** readiness is strict — corpus, knowledge graph, tiṇai context,
-  and the OpenRouter secret must all pass before the deploy succeeds.
+  and the model key must all pass before the deploy succeeds.
 - **Capability:** the capability endpoint reports all five poets, peer-mesh
   handoffs, workflows, tools, and live corpus/graph counts.
 
-## 2. One-time repository setup
+## 2. One-time repository setup (Cloud Run)
+
+For the VM, only `VITE_AVAI_API_URL` = `https://avai-api.yazhi.dev` is needed here.
 
 | Setting | Value |
 |---|---|
@@ -71,7 +86,7 @@ curl -s localhost:8080/avai/health/ready | python -m json.tool
 curl -s localhost:8080/avai/capabilities | python -m json.tool
 ```
 
-## 4. Deploy (T-2 days)
+## 4A. Deploy to Cloud Run
 
 1. Confirm `main` contains the health/capability work and the corpus changes.
 2. Push to `main` (or run **Actions → Deploy Avai API to Cloud Run →
@@ -85,6 +100,34 @@ curl -s localhost:8080/avai/capabilities | python -m json.tool
 6. Open `https://sangam.yazhi.dev/avai` and confirm the live badge reads
    “நேரலை • 5 புலவர்கள்”.
 
+## 4B. Deploy to the India VM
+
+Needs Docker with Compose, ports 80 and 443 open, and a DNS A record for
+`avai-api.yazhi.dev` pointing at the VM.
+
+```bash
+git clone https://github.com/yazhi-lem/open-sangam.git /opt/open-sangam/src
+cd /opt/open-sangam/src
+install -m 600 deploy/e2e/env.example /opt/open-sangam/.env.production
+# fill AVAI_DB_PASSWORD (openssl rand -hex 24) and the model key, then:
+sudo deploy/e2e/release.sh --standalone   # its own Caddy, when the VM runs only Avai
+sudo deploy/e2e/release.sh                # when yazhi-api's shared Caddy owns 80/443
+```
+
+The script builds the checked-out commit, starts it with Postgres, and requires
+strict readiness, five pulavars, and records that answer from Postgres. If a
+check fails it puts the last good release back. To update: `git pull`, then run
+it again. To go back: add `--rollback`.
+
+Then set the `VITE_AVAI_API_URL` repository secret to `https://avai-api.yazhi.dev`
+and follow steps 5–6 of §4A.
+
+Back up the records daily, and copy the file off the VM:
+
+```bash
+docker exec open-sangam-avai-postgres-1 pg_dump -U avai avai | gzip > avai-$(date +%F).sql.gz
+```
+
 ## 5. Demo-day checks (T-0)
 
 - [ ] `/avai/health/ready` returns `status=ready` (not `degraded`).
@@ -97,7 +140,8 @@ curl -s localhost:8080/avai/capabilities | python -m json.tool
 
 ## 6. Rollback
 
-Cloud Run keeps revisions. If the new revision is unhealthy:
+On the VM: `sudo deploy/e2e/release.sh --rollback` (with `--standalone` if you
+released that way). Cloud Run keeps revisions. If the new revision is unhealthy:
 
 ```bash
 gcloud run services update-traffic avai-api \

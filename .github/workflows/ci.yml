@@ -20,6 +20,7 @@ on:
       - 'data/**'
       - 'backend/python/**'
       - 'agents/**'
+      - 'deploy/**'
       - '.github/workflows/**'
   push:
     branches:
@@ -31,6 +32,7 @@ on:
       - 'data/**'
       - 'backend/python/**'
       - 'agents/**'
+      - 'deploy/**'
       - '.github/workflows/**'
 
 permissions:
