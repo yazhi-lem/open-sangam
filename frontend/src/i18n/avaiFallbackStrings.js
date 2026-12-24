@@ -35,14 +35,14 @@
 export const AVAI_FALLBACK_STRINGS = {
   backendError: {
     title: '⚠️ **சேவையகப் பிழை • Backend Error (HTTP {status})**',
-    body: 'மன்னிக்கவும், சங்க அவை சேவையகம் கோரிக்கையைச் செயலாக்கும்போது பிழையைத் தந்துள்ளது (HTTP {status}).',
+    body: 'மன்னிக்கவும், சங்க அவை சேவையகம் கோரிக்கையைச் செயலாக்கும்போது பிழை ஏற்பட்டது (HTTP {status}).',
     detail: '**பிழை விளக்கம் / Error Details:** `{detail}`',
     english:
       'The Sangam Avai backend responded with an HTTP {status} error. Please check your query or verify backend service logs.',
   },
 
   backendUnreachable: {
-    title: '⚠️ **அவை சேவையகம் இணைப்பிலில்லை • Avai Backend Unreachable**',
+    title: '⚠️ **அவை சேவையகம் இணைப்பில் இல்லை • Avai Backend Unreachable**',
     body:
       'மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் தொடர்புகொள்ள முடியவில்லை. நேரலைப் புலவர் உரையாடலைப் பெற, சேவையகம் இயங்குவதை உறுதிசெய்யவும்.',
     english:
