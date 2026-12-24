@@ -1,0 +1,13 @@
+# Copied to /opt/yazhi-front/sites/ on the VM; the yazhi-api Caddy imports it.
+# Only the Avai routes reach the API; its /docs and /openapi.json stay private.
+sangam.yazhi.dev {
+	encode zstd gzip
+
+	handle /avai/* {
+		reverse_proxy open-sangam-api:8080
+	}
+
+	handle {
+		reverse_proxy open-sangam-web:8080
+	}
+}

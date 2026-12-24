@@ -1,0 +1,65 @@
+# Open Sangam on the shared E2E VM (production). Deployed by
+# .github/workflows/deploy-e2e.yml to /opt/open-sangam; the VM and its front
+# door are described in yazhi-api docs/operations/E2E_PIPELINE.md.
+# (docker-compose.yml at the repo root stays the self-contained dev stack.)
+#
+#   web  the built site (frontend/Dockerfile, target web), static, read-only
+#   api  the Avai service (agents/avai/Dockerfile), replacing Cloud Run
+#
+# Both join `yazhi-front`, where the yazhi-api Caddy reaches them through
+# deploy/e2e/open-sangam.caddy: sangam.yazhi.dev/avai/* goes to api, the rest
+# to web, so the browser calls the API same-origin. Nothing is published on the
+# host, and neither container can reach yazhi-api's Postgres, Capitol or
+# yazhi-dev.
+
+name: open-sangam
+
+services:
+  web:
+    image: ${OPEN_SANGAM_WEB_IMAGE:?set OPEN_SANGAM_WEB_IMAGE to an immutable sha- tag from the E2E registry}
+    container_name: open-sangam-web
+    restart: unless-stopped
+    networks:
+      - front
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${OPEN_SANGAM_WEB_MEM:-128m}
+
+  api:
+    image: ${OPEN_SANGAM_API_IMAGE:?set OPEN_SANGAM_API_IMAGE to the matching api tag}
+    container_name: open-sangam-api
+    restart: unless-stopped
+    env_file:
+      # Written once on the VM from deploy/e2e/env.example, mode 600: the model
+      # backend and its key. Never in the image, never in CI.
+      - ${APP_DIR:-/opt/open-sangam}/.env.production
+    environment:
+      PORT: "8080"
+      AVAI_VERSION: ${OPEN_SANGAM_API_IMAGE}
+    networks:
+      - front
+    volumes:
+      # Research records (SQLite fallback), artifacts and the interaction
+      # graph: on Cloud Run these were lost with each instance; here they last.
+      - avai_generated:/app/data/generated
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: ${OPEN_SANGAM_API_MEM:-768m}
+
+networks:
+  front:
+    external: true
+    name: ${YAZHI_FRONT_NETWORK:-yazhi-front}
+
+volumes:
+  avai_generated:

@@ -1,0 +1,126 @@
+name: Deploy to E2E
+
+# Releases the image "E2E images" just published to the India VM on E2E
+# Networks (see yazhi-api docs/operations/E2E_PIPELINE.md):
+#
+#   main push -> "CI" (tests) + "E2E images" (sha-<7> in E2E's registry)
+#             -> this workflow: check the tests passed on that commit, ship
+#                deploy/e2e to the VM, run its release.sh there.
+#
+# OFF BY DEFAULT. Nothing runs until an admin sets:
+#   secrets   E2E_HOST (user@address), E2E_SSH_KEY (deploy-only key),
+#             E2E_KNOWN_HOSTS (`ssh-keyscan -t ed25519 <address>`, checked by hand),
+#             E2E_REGISTRY_PULL_USER / E2E_REGISTRY_PULL_TOKEN (pull-only token)
+#   variable  E2E_REGISTRY_PROJECT (the E2E registry project image.yml uses)
+#   variable  DEPLOY_ENABLED=true
+# and the VM has /opt/open-sangam/.env.production (from deploy/e2e/env.example).
+# Roll back: run this workflow by hand with an earlier commit's sha.
+
+on:
+  workflow_run:
+    workflows: ["E2E images"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Commit on main to deploy (its sha-<7> image must exist)"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deploy-e2e
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Release on the E2E VM
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SHA: ${{ inputs.sha || github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+
+      - name: Require green tests on this commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TEST_WORKFLOW: "CI"
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          url = (f"https://api.github.com/repos/{os.environ['REPO']}/actions/runs"
+                 f"?head_sha={os.environ['SHA']}&event=push&per_page=100")
+          req = urllib.request.Request(url, headers={
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "Accept": "application/vnd.github+json"})
+          runs = [r for r in json.load(urllib.request.urlopen(req))["workflow_runs"]
+                  if r["name"] == os.environ["TEST_WORKFLOW"]]
+          if not runs:
+              sys.exit(f"no {os.environ['TEST_WORKFLOW']} run for {os.environ['SHA']}: not deploying an untested commit")
+          latest = max(runs, key=lambda r: r["run_attempt"])
+          if latest["conclusion"] != "success":
+              sys.exit(f"tests on {os.environ['SHA']} are {latest['status']}/{latest['conclusion']}: not deploying")
+          print(f"tests passed: {latest['html_url']}")
+          PY
+
+      - name: SSH config (in RUNNER_TEMP only)
+        env:
+          E2E_HOST: ${{ secrets.E2E_HOST }}
+          E2E_SSH_KEY: ${{ secrets.E2E_SSH_KEY }}
+          E2E_KNOWN_HOSTS: ${{ secrets.E2E_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for v in E2E_HOST E2E_SSH_KEY E2E_KNOWN_HOSTS; do
+            [ -n "${!v}" ] || { echo "::error::secret $v is not set"; exit 1; }
+          done
+          dir="$RUNNER_TEMP/ssh"
+          install -d -m 700 "$dir"
+          printf '%s\n' "$E2E_SSH_KEY" > "$dir/key"
+          printf '%s\n' "$E2E_KNOWN_HOSTS" > "$dir/known_hosts"
+          printf 'Host *\n  IdentityFile %s/key\n  IdentitiesOnly yes\n  UserKnownHostsFile %s/known_hosts\n  StrictHostKeyChecking yes\n  BatchMode yes\n' "$dir" "$dir" > "$dir/config"
+          chmod 600 "$dir/key" "$dir/known_hosts" "$dir/config"
+
+      - name: Ship and release
+        env:
+          E2E_HOST: ${{ secrets.E2E_HOST }}
+          # Pull-only: the VM can fetch images but never replace one.
+          REGISTRY_USER: ${{ secrets.E2E_REGISTRY_PULL_USER }}
+          REGISTRY_TOKEN: ${{ secrets.E2E_REGISTRY_PULL_TOKEN }}
+          PROJECT: ${{ vars.E2E_REGISTRY_PROJECT }}
+        run: |
+          set -euo pipefail
+          ssh_() { ssh -F "$RUNNER_TEMP/ssh/config" "$E2E_HOST" "$@"; }
+          sudo_='if [ "$(id -u)" -eq 0 ]; then "$@"; else sudo -n "$@"; fi'
+          [ -n "$PROJECT" ] || { echo "::error::variable E2E_REGISTRY_PROJECT is not set"; exit 1; }
+          [ -n "$REGISTRY_TOKEN" ] || { echo "::error::secret E2E_REGISTRY_PULL_TOKEN is not set"; exit 1; }
+          image="registry.e2enetworks.net/${PROJECT}/open-sangam-web:sha-${SHA::7}"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          tar -C deploy/e2e -cf - . | ssh_ "as_root() { $sudo_; }; as_root mkdir -p /opt/open-sangam/deploy && as_root tar -C /opt/open-sangam/deploy -xf -"
+          printf '%s' "$REGISTRY_TOKEN" | ssh_ "as_root() { $sudo_; }; as_root env REGISTRY_USER='$REGISTRY_USER' APP_DIR=/opt/open-sangam bash /opt/open-sangam/deploy/release.sh '$image'"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Deploy to E2E"
+            echo "- Commit: \`${SHA}\`"
+            echo "- Image: \`${IMAGE:-not resolved}\`"
+            echo "- Outcome: ${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/ssh"

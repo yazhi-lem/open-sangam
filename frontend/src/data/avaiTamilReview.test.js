@@ -24,6 +24,8 @@ import { REVIEW_DOC, readSignOff } from '../../../mobile/scripts/avaiReviewGate.
 
 const DOC = readFileSync(REVIEW_DOC, 'utf8')
 const DEPLOY = readFileSync(new URL('../../../.github/workflows/deploy-cloudflare-pages.yml', import.meta.url), 'utf8')
+// The E2E images (deploy/e2e) build the same site; the gate holds there too.
+const E2E_IMAGES = readFileSync(new URL('../../../.github/workflows/image.yml', import.meta.url), 'utf8')
 
 /** Every visible string, with the path a reviewer and a developer both need. */
 function inventory() {
@@ -63,6 +65,8 @@ test('an unsigned Tamil review keeps /avai out of the production deploy', () => 
   assert.ok(flag, 'deploy-cloudflare-pages.yml no longer sets VITE_ENABLE_AVAI')
   if (!signOff.signed) {
     assert.equal(flag, 'false', 'the Tamil review is unsigned, so the deploy must not publish /avai')
+    const e2eFlag = E2E_IMAGES.match(/VITE_ENABLE_AVAI=(\w+)/)?.[1]
+    assert.equal(e2eFlag, 'false', 'the Tamil review is unsigned, so the E2E image must not publish /avai')
   } else {
     assert.ok(signOff.signedOn, 'a reviewer is named but the sign-off date is empty')
   }

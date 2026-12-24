@@ -9,6 +9,56 @@
 #
 # In docker compose the `dev` service runs this target behind the `api`
 # service; the Vite proxy target is set with AVAI_API_PROXY_TARGET.
+# --- Production site for the E2E VM (deploy/e2e) ---------------------------
+#
+#   docker build -f frontend/Dockerfile --target web -t open-sangam-web .
+#
+# The same `vite build` the Cloudflare Pages workflow runs, served by Caddy as
+# static files. VITE_* values are public by design (they ship in the bundle);
+# pass them as build args. VITE_ENABLE_AVAI stays 'false' until the Tamil
+# review gate signs off, as in deploy-cloudflare-pages.yml.
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY frontend/package.json frontend/package-lock.json /app/frontend/
+RUN cd /app/frontend && npm ci --no-audit --no-fund
+COPY frontend /app/frontend
+COPY data /app/data
+COPY content /app/content
+ARG VITE_FIREBASE_API_KEY= \
+    VITE_FIREBASE_AUTH_DOMAIN= \
+    VITE_FIREBASE_PROJECT_ID= \
+    VITE_FIREBASE_STORAGE_BUCKET= \
+    VITE_FIREBASE_MESSAGING_SENDER_ID= \
+    VITE_FIREBASE_APP_ID= \
+    VITE_FUNCTIONS_URL= \
+    VITE_AVAI_API_URL= \
+    VITE_ENABLE_AVAI=false
+ENV VITE_FIREBASE_API_KEY=$VITE_FIREBASE_API_KEY \
+    VITE_FIREBASE_AUTH_DOMAIN=$VITE_FIREBASE_AUTH_DOMAIN \
+    VITE_FIREBASE_PROJECT_ID=$VITE_FIREBASE_PROJECT_ID \
+    VITE_FIREBASE_STORAGE_BUCKET=$VITE_FIREBASE_STORAGE_BUCKET \
+    VITE_FIREBASE_MESSAGING_SENDER_ID=$VITE_FIREBASE_MESSAGING_SENDER_ID \
+    VITE_FIREBASE_APP_ID=$VITE_FIREBASE_APP_ID \
+    VITE_FUNCTIONS_URL=$VITE_FUNCTIONS_URL \
+    VITE_AVAI_API_URL=$VITE_AVAI_API_URL \
+    VITE_ENABLE_AVAI=$VITE_ENABLE_AVAI
+RUN cd /app/frontend && npm run build
+# One source for response headers: public/_headers becomes Caddy header lines.
+RUN awk -f /app/frontend/scripts/headers-to-caddy.awk /app/frontend/public/_headers > /app/headers.caddy \
+ && test -s /app/headers.caddy
+
+FROM caddy:2.8-alpine AS web
+ENV XDG_CONFIG_HOME=/tmp/caddy XDG_DATA_HOME=/tmp/caddy
+COPY frontend/deploy.Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/headers.caddy /etc/caddy/headers.caddy
+COPY --from=build /app/frontend/dist /srv
+USER 65534:65534
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+
+# --- Dev console (docker-compose.yml `dev`) --------------------------------
 FROM node:24-bookworm-slim AS dev
 
 ENV NODE_ENV=development
@@ -28,6 +78,7 @@ COPY --chown=node:node content /app/content
 # reads these. Keep aligned with the exceptions in .dockerignore.
 COPY --chown=node:node docs/avai/TAMIL_REVIEW.md /app/docs/avai/TAMIL_REVIEW.md
 COPY --chown=node:node .github/workflows/deploy-cloudflare-pages.yml /app/.github/workflows/deploy-cloudflare-pages.yml
+COPY --chown=node:node .github/workflows/image.yml /app/.github/workflows/image.yml
 COPY --chown=node:node mobile/scripts/avaiReviewGate.mjs /app/mobile/scripts/avaiReviewGate.mjs
 
 WORKDIR /app/frontend
