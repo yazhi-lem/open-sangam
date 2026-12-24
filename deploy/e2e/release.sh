@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs ON the E2E VM: release one immutable Open Sangam build (the -web image and its -api twin).
 #
-#   sudo deploy/e2e/release.sh forge.yazhi.dev/yazhi-lem/open-sangam-web:sha-abc1234 < pull-token
+#   sudo deploy/e2e/release.sh forge.yazhi.internal/yazhi-lem/open-sangam-web:sha-abc1234 < pull-token
 #   sudo deploy/e2e/release.sh --rollback
 #
 # The deploy workflow ships this folder to $APP_DIR/deploy and calls it with the
