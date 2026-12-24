@@ -75,7 +75,7 @@ origin.
 | REF-02 | 490×301 | none | The same generated Kirtimukha motif as the plate in REF-01, at its own size; not a photograph |
 | REF-03 | 907×1579 | none | Phone-shaped capture of **this project's own** `/avai/mandapam` page (Tamil interface, *before* frame), not third-party material |
 | REF-04 | 1230×885 | none | Visible `1,448 × 1,086` size badge (bottom right) + Lens icon (bottom left) in frame, dark viewer margins — consistent with a web image-search capture |
-| REF-05 | 1230×885 | none | Same dimensions as REF-04/REF-06, and the same viewer framing (dark margins at both edges) with the badge and icon cropped out of frame — no size badge or icon observed |
+| REF-05 | 1230×885 | none | Same dimensions as REF-04/REF-06, and the same viewer framing (dark margins at both edges); no size badge and no Lens icon in frame |
 | REF-06 | 1230×885 | none | Same dimensions as REF-04/REF-05; visible `622 × 415` size badge + Lens icon in frame, rounded corners — consistent with a web image-search capture |
 | REF-07 | 1077×474 | none | Visible `735 × 352` size badge (bottom right) and a viewer strip at the right edge; no Lens icon in frame — consistent with a web image-search capture |
 | REF-08 | 964×622 | none | Photograph of the monument under restoration (scaffolding and tie cables visible); no badge observed |

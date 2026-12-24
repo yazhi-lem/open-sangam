@@ -6,7 +6,7 @@
 - **Scope**: reference photographs, the Blender kit (`sangam-mandapam-kit.glb`), hall geometry (`mandapamPlan.js`, `mandapamStone.js`, `MandapamScene.jsx`), and mobile framing (`MandapamView.jsx`, `avai.css`).
 - **Period**: the stone vocabulary comes from the references, which are medieval (Kakatiya, 12th–13th century) and later. No Sangam-era hall survives to copy; only the standing stone (REF-09 to 11) is older than the Sangam age. Treat this as an imagined அவை, not a reconstruction.
 
-- **Provenance (open)**: no source, author or licence is recorded for any of the 15 reference images. REF-01 and REF-02 look like generated plates; REF-04, REF-05, REF-06 and REF-07 are screenshots of a web image viewer; REF-03 is a capture of our own page. Until that is settled, treat them as visual inspiration: they do not support a claim that any proportion here is canonical.
+- **Provenance (open)**: no source, author or licence is recorded for the 14 third-party reference images (`REF-03` is a capture of our own page). REF-01 and REF-02 look like generated plates; REF-04, REF-05, REF-06 and REF-07 are screenshots of a web image viewer. Until that is settled, treat them as visual inspiration: they do not support a claim that any proportion here is canonical.
 
 > **How to review atomically**: Each section below (`ATOM-01` to `ATOM-08`) maps one group of reference images directly to its 3D implementation and verification render. Reply per `ATOM-ID` using `APPROVE`, `SUGGESTION`, or `BLOCK` so individual elements can be tuned without holding up approved pieces.
 
@@ -130,9 +130,10 @@ building. What the files themselves show, measured rather than assumed:
 - `REF-03` is a screenshot of **this project's own** `/avai/mandapam` page, used
   as a *before* frame. It is not third-party material at all.
 - `REF-04`, `REF-05`, `REF-06` and `REF-07` are **screenshots of a web image
-  viewer**, not supplied originals. Each carries an on-frame size badge
-  (`1,448 × 1,086`, `622 × 415`, `735 × 352`); a Lens icon is visible in
-  `REF-04` and `REF-06` and cropped out of frame in `REF-05` and `REF-07`.
+  viewer**, not supplied originals. `REF-04` (`1,448 × 1,086`), `REF-06`
+  (`622 × 415`) and `REF-07` (`735 × 352`) carry an on-frame size badge; a Lens
+  icon is visible in `REF-04` and `REF-06` only (none in frame on `REF-05` or
+  `REF-07`; `REF-05` shares the same dark viewer framing with no badge).
 - `REF-08` is a **photograph of the monument under restoration**, with
   scaffolding in frame.
 - `REF-09`…`REF-11` are **photographs of standing stones**; `REF-12` a carved
