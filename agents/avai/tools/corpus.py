@@ -3,6 +3,7 @@
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
@@ -12,6 +13,12 @@ from .tinai import normalize_tinai
 DATA_TEXTS = Path(__file__).resolve().parents[3] / "data" / "texts"
 
 _TRIMMED_FIELDS = ("id", "poem", "number", "poet", "tinai", "sangamTamil", "urai", "english")
+_ZERO_WIDTH_JOINERS_RE = re.compile(r"[\u200c\u200d]")
+
+
+def normalize_tamil_text(text: str) -> str:
+    """Strip ZWNJ/ZWJ and normalize Unicode to NFC for consistent matching."""
+    return unicodedata.normalize("NFC", _ZERO_WIDTH_JOINERS_RE.sub("", text or ""))
 
 
 def _load_index() -> dict[str, dict]:
@@ -27,6 +34,23 @@ def _load_index() -> dict[str, dict]:
 
 
 _VERSE_INDEX = _load_index()
+
+
+def _verse_search_text(verse: dict) -> str:
+    """Build lowercased, NFC/ZWNJ-normalized search text for one record."""
+    haystack = " ".join(
+        str(verse.get(field, "") or "")
+        for field in ("sangamTamil", "urai", "english")
+    )
+    cultural_notes = verse.get("culturalNotes") or []
+    haystack += " " + " ".join(str(note) for note in cultural_notes)
+    return normalize_tamil_text(haystack).lower()
+
+
+_SEARCH_HAYSTACKS_SOURCE = _VERSE_INDEX
+_SEARCH_HAYSTACKS = {
+    vid: _verse_search_text(verse) for vid, verse in _VERSE_INDEX.items()
+}
 
 
 # Every normalized record says which part of its work it is in one of three
@@ -279,10 +303,13 @@ def search_verses(
         return []
     poem = poem or None
     tinai = normalize_tinai(tinai) if tinai and tinai.strip() else None
-    query_lower = query.lower()
+    query_normalized = normalize_tamil_text(query)
+    query_lower = query_normalized.lower()
+    if query.strip() and not query_lower.strip():
+        return []
     results = []
     exact_verse = None
-    resolution = resolve_reference(query)
+    resolution = resolve_reference(query_normalized)
     if resolution.state == REFERENCE_RESOLVED:
         reference = resolution.reference
         if poem and poem != reference.work_id:
@@ -294,7 +321,7 @@ def search_verses(
             return []
         if tinai and exact_verse.get("tinai") != tinai:
             return []
-        if [v for v in _stored_id_verses(query) if v["id"] != exact_verse["id"]]:
+        if [v for v in _stored_id_verses(query_normalized) if v["id"] != exact_verse["id"]]:
             # A stored id for a *different* verse elsewhere in the query names a
             # second verse, so this is a two-verse question: no exact match.
             exact_verse = None
@@ -305,7 +332,7 @@ def search_verses(
         # id ("innanarpathu_005"). A refusal is left alone: the text names more
         # than one verse, so picking one would be the one-sided hint the
         # tri-state refusal exists to prevent.
-        stored = _verse_for_stored_id(query)
+        stored = _verse_for_stored_id(query_normalized)
         if stored is not None:
             if poem and poem != stored.get("poem"):
                 return []
@@ -313,7 +340,8 @@ def search_verses(
                 return []
             exact_verse = stored
             results.append({**_trim(stored), "exact_match": True})
-    for verse in _VERSE_INDEX.values():
+    use_cached_haystacks = _VERSE_INDEX is _SEARCH_HAYSTACKS_SOURCE
+    for vid, verse in _VERSE_INDEX.items():
         # The limit is an invariant of the result list, not something to check
         # after appending: an exact match is already in ``results``, so a
         # post-append check could return ``limit + 1``.
@@ -325,13 +353,11 @@ def search_verses(
             continue
         if poem and verse.get("poem") != poem:
             continue
-        haystack = " ".join(
-            str(verse.get(field, "") or "")
-            for field in ("sangamTamil", "urai", "english")
-        )
-        cultural_notes = verse.get("culturalNotes") or []
-        haystack += " " + " ".join(str(note) for note in cultural_notes)
-        if query_lower in haystack.lower():
+        if use_cached_haystacks or _SEARCH_HAYSTACKS_SOURCE.get(vid) is verse:
+            haystack_lower = _SEARCH_HAYSTACKS[vid]
+        else:
+            haystack_lower = _verse_search_text(verse)
+        if query_lower in haystack_lower:
             results.append({**_trim(verse), "exact_match": False})
     return results
 
