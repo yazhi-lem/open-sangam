@@ -48,6 +48,13 @@ file no engine on this target would ever request. A face that lists `.woff`
 first, lists it alone, or is not referenced by a stylesheet keeps every file it
 has, and the build log names how many were kept.
 
+The trim is verified on CI, not only estimated: run 51783769622 measured
+57 files / 958,636 bytes and `webAssetsBytes` **3,492,912** (was 4,451,548).
+`LIMITS.webAssetsBytes` stays at 4,500,000 — that is 1.29x the measured build and
+38 % above the 2026-12-16 reference, i.e. inside the ~25-40 % band this module
+was set in. The trim restored that band rather than buying room to raise it, so
+there is nothing to tighten and nothing to justify.
+
 Both checks are enforced, not reported: `android-apk.yml` measures the APK with
 `scripts/measure_apk.py`, then runs `scripts/apkBudget.mjs … --budget debug|
 release`, which exits 1 on a breach **before** the artifact is uploaded. Raising
