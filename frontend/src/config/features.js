@@ -1,12 +1,20 @@
 /**
  * Feature flags, resolved at build time.
  *
- * Avai (சங்க அவை) needs a deployed API (VITE_AVAI_API_URL). It stays on in
- * `npm run dev` (the Vite proxy handles it). Production builds require both
- * VITE_ENABLE_AVAI=true and a real VITE_AVAI_API_URL, so merging the launch
- * flag before the backend secret exists cannot expose a broken /avai route.
+ * Avai (சங்க அவை) stays on in `npm run dev` (the Vite proxy handles it).
+ * A production build shows the public page when VITE_ENABLE_AVAI is 'true',
+ * even with no VITE_AVAI_API_URL. On 25 Dec 2026 the owner ordered that page
+ * shipped while the API URL is still unset. Asking with no URL is the offline
+ * notice in avaiService.js, not a live answer and not a made-up host.
+ * This does not sign the Tamil review. The APK still sets the flag from the
+ * worksheet, so an unsigned APK stays off.
  */
-export const AVAI_ENABLED = import.meta.env.DEV
-  ? true
-  : import.meta.env.VITE_ENABLE_AVAI === 'true' &&
-    Boolean(import.meta.env.VITE_AVAI_API_URL)
+export function resolveAvaiEnabled(env = {}) {
+  if (env.DEV) return true
+  return env.VITE_ENABLE_AVAI === 'true'
+}
+
+export const AVAI_ENABLED = resolveAvaiEnabled({
+  DEV: import.meta.env?.DEV,
+  VITE_ENABLE_AVAI: import.meta.env?.VITE_ENABLE_AVAI,
+})
