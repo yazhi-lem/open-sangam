@@ -9,7 +9,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,6 +30,24 @@ import {
 const BUDGET = fileURLToPath(new URL('./apkBudget.mjs', import.meta.url))
 const MEASURE = fileURLToPath(new URL('./measure_apk.py', import.meta.url))
 const WORKFLOW = fileURLToPath(new URL('../../.github/workflows/android-apk.yml', import.meta.url))
+
+/**
+ * The interpreter that runs the measurement script.
+ *
+ * The workflow calls `python3` (ubuntu runners have it); Windows developers have
+ * `python`. Probing keeps `npm test` honest on both, and the failure below is
+ * loud rather than a skip: a suite that silently stops exercising the script is
+ * exactly the gap this test exists to close.
+ */
+function resolvePython() {
+  for (const candidate of ['python3', 'python']) {
+    const probe = spawnSync(candidate, ['-c', 'import zipfile'], { encoding: 'utf8' })
+    if (probe.status === 0) return candidate
+  }
+  assert.fail('no Python interpreter with zipfile on PATH (tried python3, python): measure_apk.py cannot be exercised')
+}
+
+const PYTHON = resolvePython()
 
 /** The reference build, with one field pushed over its limit. */
 const over = (field) => ({ ...REFERENCE_MEASUREMENT, [field]: LIMITS[field] + 1 })
@@ -133,10 +151,11 @@ test('the release budget is enforced per field, not just reported (#240)', () =>
 
 test('the release budget cannot be looser than the recorded debug budget', () => {
   // Release sets `minifyEnabled true` and debug does not, and both package the
-  // same `assets/public/` tree, so the release artifact cannot be larger than the
-  // debug build whose measurement justified the debug limits. A release limit
-  // above the debug one would pass a build the measured budget rejected — a
-  // rubber stamp, which is the failure this whole module exists to prevent.
+  // same `assets/public/` tree, so the release artifact is expected to be
+  // smaller. Not strictly guaranteed — both are signed and the signing metadata
+  // is not byte-identical — which is why this compares limits rather than
+  // promising an artifact size: a release limit above the debug one would pass a
+  // build the measured budget rejected, i.e. a rubber stamp.
   for (const field of SIZE_FIELDS) {
     assert.ok(
       RELEASE_LIMITS[field] <= LIMITS[field],
@@ -217,6 +236,66 @@ test('the command fails the build on a breach and passes the reference', () => {
   })
   assert.equal(unknown.status, 2, 'a misspelled budget must fail rather than fall back to debug')
   assert.match(unknown.stderr, /unknown budget/)
+})
+
+test('the measurement script is executed, and its JSON is the shape the budget reads', () => {
+  // The prefix test above reads the script's source; this one runs it. A
+  // plausible-but-wrong measurement (a renamed key, `compress_size` instead of
+  // `file_size`, every entry instead of the prefixed ones) would satisfy the
+  // source check and enforce a number nobody can trust.
+  const dir = mkdtempSync(join(tmpdir(), 'apk-measure-'))
+  const apk = join(dir, 'app-release.apk')
+  const build = spawnSync(
+    PYTHON,
+    [
+      '-c',
+      [
+        'import sys, zipfile',
+        'with zipfile.ZipFile(sys.argv[1], "w") as z:',
+        '    z.writestr("assets/public/a", "a" * 1000)',
+        '    z.writestr("assets/public/b", "b" * 500)',
+        '    z.writestr("classes.dex", "c" * 300)',
+      ].join('\n'),
+      apk,
+    ],
+    { encoding: 'utf8' },
+  )
+  assert.equal(build.status, 0, build.stderr)
+
+  const measured = spawnSync(PYTHON, [MEASURE, apk], { encoding: 'utf8' })
+  assert.equal(measured.status, 0, measured.stderr)
+  const parsed = JSON.parse(measured.stdout)
+
+  assert.deepEqual(
+    Object.keys(parsed).sort(),
+    [...SIZE_FIELDS, 'fileCount', 'largest'].sort(),
+    'the keys must include every SIZE_FIELD: a renamed key is undefined, and the budget throws instead of passing',
+  )
+  assert.equal(parsed.webAssetsBytes, 1_500, 'webAssetsBytes is the uncompressed size of the prefixed entries only')
+  assert.equal(parsed.payloadBytes, 1_800, 'payloadBytes is every entry, prefixed or not')
+  assert.equal(parsed.fileCount, 3)
+  assert.equal(parsed.downloadBytes, statSync(apk).size, 'downloadBytes is the file on disk')
+  assert.deepEqual(
+    parsed.largest.map((entry) => entry.name),
+    ['assets/public/a', 'assets/public/b', 'classes.dex'],
+    'largest is sorted by uncompressed size, biggest first',
+  )
+
+  // The error paths are exit 2 — a broken workflow, not the budget's breach (1).
+  const corrupt = join(dir, 'corrupt.apk')
+  writeFileSync(corrupt, 'not a zip')
+  const truncated = spawnSync(PYTHON, [MEASURE, corrupt], { encoding: 'utf8' })
+  assert.equal(truncated.status, 2, 'a corrupt APK must be a workflow error, never a breach')
+  assert.match(truncated.stderr, /not a readable APK/)
+  assert.equal(truncated.stdout, '', 'nothing is measured, so nothing is printed for the budget to read')
+
+  const absent = spawnSync(PYTHON, [MEASURE, join(dir, 'absent.apk')], { encoding: 'utf8' })
+  assert.equal(absent.status, 2)
+  assert.match(absent.stderr, /no such APK/)
+
+  const noArgs = spawnSync(PYTHON, [MEASURE], { encoding: 'utf8' })
+  assert.equal(noArgs.status, 2)
+  assert.match(noArgs.stderr, /usage:/)
 })
 
 test('the workflow measures both APKs, and gates the release one before uploading it', () => {

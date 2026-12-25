@@ -9,6 +9,10 @@ Usage: python3 scripts/measure_apk.py <apk>   # the measurement as JSON on stdou
 
 This does no checking. ``apkBudget.mjs`` owns the limits and the verdict; this
 file only reports what the archive contains.
+
+Exit codes: 0 measured, 2 unreadable input (missing, corrupt, wrong arguments).
+1 is never returned here — it is the budget's "over the limit" code, and a
+measurement that failed must not read as a breach.
 """
 
 import json
@@ -51,7 +55,15 @@ def main(argv):
         # An absent APK is a broken workflow, not a measurement of 0 bytes.
         print(f"measure_apk: no such APK: {apk}", file=sys.stderr)
         return 2
-    print(json.dumps(measure(apk)))
+    try:
+        measured = measure(apk)
+    except (zipfile.BadZipFile, OSError) as error:
+        # A truncated or corrupt APK is the same kind of broken workflow as an
+        # absent one: the step must fail, and it must not fail with the breach
+        # exit code (1), which the budget owns.
+        print(f"measure_apk: not a readable APK: {apk}: {error}", file=sys.stderr)
+        return 2
+    print(json.dumps(measured))
     return 0
 
 

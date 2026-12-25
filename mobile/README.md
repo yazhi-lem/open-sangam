@@ -21,11 +21,15 @@ The size is measured on every build and checked against a budget in
 - **release** — the signed, minified APK a reader downloads from a store. Its
   limits are currently the debug ones, used as an upper bound: release sets
   `minifyEnabled true` and both build types package the same `assets/public/`
-  tree, so the release artifact cannot be larger than the debug build those
-  limits were recorded from. No signed release build has been measured yet, so
-  no release reference is written down — inventing one would be a claim without
-  a source. The release step prints its measurement in the job summary; the
-  first real build should be recorded and `RELEASE_LIMITS` tightened to it.
+  tree, so the release artifact is expected to be smaller than the debug build
+  those limits were recorded from — expected, not guaranteed byte-for-byte,
+  because both are signed and the signing metadata is not identical. The debug
+  measurement leaves 2.0 MB of headroom on download and 3.7 MB on payload, so
+  the signature cannot decide the gate. No signed release build has been
+  measured yet, so no release reference is written down — inventing one would be
+  a claim without a source. The release step prints its measurement in the job
+  summary; the first real build should be recorded and `RELEASE_LIMITS`
+  tightened to it.
 
 Both checks are enforced, not reported: `android-apk.yml` measures the APK with
 `scripts/measure_apk.py`, then runs `scripts/apkBudget.mjs … --budget debug|

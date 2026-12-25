@@ -61,8 +61,14 @@ export const LIMITS = Object.freeze({
  * one — inventing a reference number would be a claim with no source. They are
  * the debug limits, used as an upper bound, and that is defensible: release sets
  * `minifyEnabled true` while debug does not, and both build types package the
- * same `assets/public/` tree, so the minified artifact cannot be larger than the
- * unminified one it is built from.
+ * same `assets/public/` tree, so the minified artifact is expected to be smaller
+ * than the unminified one it is built from.
+ *
+ * "Expected", not "guaranteed byte-for-byte": both artifacts are signed and the
+ * signing metadata is not identical, which is why this module compares limits and
+ * never promises an artifact size. The recorded debug build leaves 2.0 MB of
+ * headroom on `downloadBytes` and 3.7 MB on `payloadBytes`, so the signature
+ * cannot be what decides the gate.
  *
  * That makes this the weaker of the two gates, which is why the release step
  * also writes its measurement into the job summary. The first signed release
