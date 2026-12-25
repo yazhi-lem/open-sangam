@@ -245,12 +245,197 @@ def test_find_parallel_verses_keeps_tinai_based_matches():
     [
         "ஆசிரியர் அறியப்படவில்லை.",
         "ஆசிரியர் அறியப்படவில்லை..",
+        "ஆசிரியர் அறியப்படவில்லை. .",
+        "ஆசிரியர்\u200c அறியப்படவில்லை..",
         "ஆசிரியர் பெயர் தெரியவில்லை.",
         "பாடியவர் பெயர் தெரியவில்லை.",
         "பாடியவர் பெயர் கிடைக்கவில்லை.",
+        "  Author   Unknown.\t.",
+        "\u200b\u200c\u200d",
+        ". . -",
     ],
 )
 def test_usable_poet_rejects_all_tamil_unknown_markers(marker):
     from avai.tools.crossref import _usable_poet
 
     assert _usable_poet(marker) is None
+
+
+_PERUNGADUNGO_VARIANTS = [
+    "பாலை பாடிய பெருங் கடுங்கோ.",
+    "பாலை பாடிய பெருங் கடுங்கோ.\t.",
+    "பாலை பாடிய பெருங்கடுங்கோ",
+    "பாலை பாடிய பெருங்கடுங்கோ.",
+    "பாலைபாடிய பெருங் கடுங்கோ.",
+    "பாலைபாடிய பெருங்கடுங்கோ.",
+]
+
+
+def test_usable_poet_cleans_display_names():
+    from avai.tools.crossref import _usable_poet
+
+    assert _usable_poet("கபிலர்.") == "கபிலர்"
+    assert _usable_poet("  ஓரம்\tபோகியார்.\t. ") == "ஓரம் போகியார்"
+    assert _usable_poet("பாலை பாடிய பெருங் கடுங்கோ.\t.") == "பாலை பாடிய பெருங் கடுங்கோ"
+    assert _usable_poet("பாலை\u200bபாடிய\u200c பெருங்\u200dகடுங்கோ.") == "பாலைபாடிய பெருங்கடுங்கோ"
+    assert _usable_poet("ஓரம்பே\u200cாகியார்") == "ஓரம்போகியார்"
+    assert _usable_poet("கபிலர\u0bcd.") == "கபிலர்"
+
+
+def test_poet_match_key_normalizes_tamil_and_latin():
+    import unicodedata
+    from avai.tools.crossref import _poet_match_key
+
+    # Trailing punctuation, internal whitespace, tabs, NFC/NFD, and ZWSP/ZWNJ/ZWJ.
+    expected = _poet_match_key("பாலைபாடிய பெருங்கடுங்கோ")
+    for variant in _PERUNGADUNGO_VARIANTS:
+        assert _poet_match_key(variant) == expected
+        assert _poet_match_key(unicodedata.normalize("NFD", variant)) == expected
+    assert _poet_match_key("பாலை\u200bபாடிய\u200c பெருங்\u200dகடுங்கோ") == expected
+    assert _poet_match_key("ஓரம்பே\u200cாகியார்") == _poet_match_key("ஓரம்போகியார்")
+    assert _poet_match_key("கபிலர்") == _poet_match_key("கபிலர்.")
+    assert _poet_match_key("பரணர்") == _poet_match_key("பரணர்.")
+    assert _poet_match_key("ஓரம்போகியார்") == _poet_match_key("ஓரம் போகியார்.")
+
+    # Latin fallback: lowercase and whitespace-insensitive, not collapsed to empty.
+    assert _poet_match_key("Kapilar") == "kapilar"
+    assert _poet_match_key("  Ka pi lar. ") == "kapilar"
+    assert _poet_match_key("\tKapilar.\t") == "kapilar"
+    assert _poet_match_key("\n  Ka\tpi\nlar.\t. ") == "kapilar"
+    assert _poet_match_key("Avvaiyar") != _poet_match_key("Kapilar")
+    assert _poet_match_key(None) == ""
+    assert _poet_match_key(" . - ") == ""
+
+
+def test_find_parallel_verses_matches_all_six_poet_variants(monkeypatch):
+    from avai.tools import crossref
+
+    records = {
+        f"synth_{idx:03d}": {
+            "id": f"synth_{idx:03d}",
+            "poem": "synth",
+            "number": idx,
+            "tinai": "unknown",
+            "poet": poet,
+            "sangamTamil": f"கல்{idx}",
+        }
+        for idx, poet in enumerate(_PERUNGADUNGO_VARIANTS, start=1)
+    }
+    records["synth_other"] = {
+        "id": "synth_other",
+        "poem": "synth",
+        "number": 99,
+        "tinai": "unknown",
+        "poet": "கபிலர்.",
+        "sangamTamil": "கல்1",
+    }
+
+    monkeypatch.setattr(crossref, "_VERSE_INDEX", records)
+    monkeypatch.setattr(crossref, "get_verse", lambda vid: records[vid])
+
+    results = crossref.find_parallel_verses("synth_001", limit=10)
+    assert [r["verseId"] for r in results] == [f"synth_{idx:03d}" for idx in range(2, 7)]
+    assert all(r["score"] == 4 for r in results)
+    assert all(r["reasons"] == ["Same poet: பாலை பாடிய பெருங் கடுங்கோ"] for r in results)
+    assert len(crossref.find_parallel_verses("synth_001", limit=2)) == 2
+
+
+def test_find_parallel_verses_matches_nfd_and_zero_width_poet_variants(monkeypatch):
+    import unicodedata
+    from avai.tools import crossref
+
+    records = {
+        "target_001": {
+            "id": "target_001",
+            "poem": "synth",
+            "number": 1,
+            "tinai": "unknown",
+            "poet": "ஓரம்பே\u200cாகியார்.",
+            "sangamTamil": "நீர்",
+        },
+        "match_nfd": {
+            "id": "match_nfd",
+            "poem": "synth",
+            "number": 2,
+            "tinai": "unknown",
+            "poet": unicodedata.normalize("NFD", "ஓரம்\u200bபோகியார்\u200d."),
+            "sangamTamil": "மலை",
+        },
+        "unknown_001": {
+            "id": "unknown_001",
+            "poem": "synth",
+            "number": 3,
+            "tinai": "unknown",
+            "poet": "ஆசிரியர்\u200c அறியப்படவில்லை..",
+            "sangamTamil": "நீர்",
+        },
+    }
+
+    monkeypatch.setattr(crossref, "_VERSE_INDEX", records)
+    monkeypatch.setattr(crossref, "get_verse", lambda vid: records[vid])
+
+    results = crossref.find_parallel_verses("target_001", limit=5)
+    assert [r["verseId"] for r in results] == ["match_nfd"]
+    assert results[0]["reasons"] == ["Same poet: ஓரம்போகியார்"]
+
+
+def test_corpus_poet_match_keys_match_poet_aliases():
+    import json
+    import re
+    import unicodedata
+    from collections import defaultdict
+    from pathlib import Path
+    from avai.tools import corpus, crossref
+
+    aliases_path = Path(__file__).resolve().parents[3] / "data" / "library" / "poet-aliases.json"
+    aliases = json.loads(aliases_path.read_text(encoding="utf-8"))["aliases"]
+
+    raw_usable = set()
+    by_key = defaultdict(set)
+    by_alias = defaultdict(set)
+    affected_verses = 0
+    verse_counts = defaultdict(int)
+
+    for verse in corpus._VERSE_INDEX.values():
+        raw_poet = verse.get("poet")
+        if crossref._usable_poet(raw_poet) is None:
+            continue
+        raw_key_stripped = raw_poet.strip()
+        raw_usable.add(raw_key_stripped)
+        verse_counts[raw_key_stripped] += 1
+        by_key[crossref._poet_match_key(raw_poet)].add(raw_key_stripped)
+
+        cleaned = unicodedata.normalize("NFC", raw_poet).replace("\u200b", "").replace("\t", " ")
+        cleaned = re.sub(r"\s+", " ", cleaned).strip().strip(".。,;:·-").strip()
+        by_alias[aliases.get(cleaned, cleaned)].add(raw_key_stripped)
+
+    multi_key_groups = [group for group in by_key.values() if len(group) > 1]
+    multi_alias_groups = [group for group in by_alias.values() if len(group) > 1]
+    affected_verses = sum(verse_counts[p] for group in multi_key_groups for p in group)
+
+    assert len(raw_usable) == 576
+    assert len(by_key) == 507
+    assert len(multi_key_groups) == 56
+    assert affected_verses == 1199
+    assert len(by_alias) == 507
+    assert {frozenset(g) for g in multi_key_groups} == {frozenset(g) for g in multi_alias_groups}
+
+    # Verify crossref has zero runtime dependency on poet-aliases.json or normalizer.poet_alias.
+    import ast
+
+    source = Path(crossref.__file__).read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    docstring_nodes = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if node.body and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant):
+                docstring_nodes.add(node.body[0].value)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            assert all("normalizer" not in alias.name and "poet_alias" not in alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            assert "normalizer" not in mod and "poet_alias" not in mod
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node not in docstring_nodes:
+            assert "poet-aliases" not in node.value
+            assert "data/library" not in node.value

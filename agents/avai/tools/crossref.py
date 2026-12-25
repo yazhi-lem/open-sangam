@@ -1,9 +1,14 @@
 """Parallel verse discovery and intertextuality tools for Sangam Avai."""
 
-from typing import Optional
+import re
+import unicodedata
 from .corpus import _VERSE_INDEX, get_verse
 
 
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d]")
+_WHITESPACE_RE = re.compile(r"\s+")
+_TAMIL_ONLY_RE = re.compile(r"[^\u0b80-\u0bff ]")
+_EDGE_PUNCTUATION = ".。,;:·-"
 
 _UNKNOWN_POET_MARKERS = {
     "unknown",
@@ -26,18 +31,33 @@ def _usable_tinai(value) -> str | None:
     return value
 
 
+def _poet_match_key(value: str | None) -> str:
+    """Return a punctuation- and whitespace-insensitive match key for a poet.
+
+    Mirrors ``backend/python/normalizer/poet_alias.py:name_key`` without adding
+    a runtime dependency on ``backend/python/`` or ``data/library/``.
+    """
+    if not isinstance(value, str):
+        return ""
+    text = unicodedata.normalize("NFC", _ZERO_WIDTH_RE.sub("", value))
+    tamil = _WHITESPACE_RE.sub("", _TAMIL_ONLY_RE.sub("", text))
+    if tamil:
+        return tamil
+    cleaned = _WHITESPACE_RE.sub(" ", text).strip(_EDGE_PUNCTUATION + " ")
+    return _WHITESPACE_RE.sub("", cleaned).casefold()
+
+
 def _usable_poet(value) -> str | None:
     if not isinstance(value, str):
         return None
-    value = value.strip()
-    if not value:
+    cleaned = unicodedata.normalize("NFC", _ZERO_WIDTH_RE.sub("", value))
+    cleaned = _WHITESPACE_RE.sub(" ", cleaned).strip()
+    cleaned = cleaned.strip(_EDGE_PUNCTUATION + " ")
+    if not cleaned:
         return None
-    normalized = value.rstrip(".").strip()
-    if not normalized:
+    if cleaned.casefold() in _UNKNOWN_POET_MARKERS or cleaned in _UNKNOWN_POET_MARKERS:
         return None
-    if normalized.casefold() in _UNKNOWN_POET_MARKERS or normalized in _UNKNOWN_POET_MARKERS:
-        return None
-    return value
+    return cleaned
 
 
 def find_parallel_verses(verse_id: str, limit: int = 5) -> list[dict]:
@@ -59,12 +79,13 @@ def find_parallel_verses(verse_id: str, limit: int = 5) -> list[dict]:
 
     target_tinai = _usable_tinai(target.get("tinai"))
     target_poet = _usable_poet(target.get("poet"))
+    target_poet_key = _poet_match_key(target_poet) if target_poet else ""
     target_text = (target.get("sangamTamil") or "").lower()
 
     # Extract candidate keywords (words longer than 3 chars)
     words = [w.strip(",.-! ") for w in target_text.split() if len(w.strip(",.-! ")) > 3]
 
-    if target_tinai is None and target_poet is None:
+    if target_tinai is None and not target_poet_key:
         return [{
             "verseId": verse_id,
             "insufficientEvidence": True,
@@ -88,9 +109,11 @@ def find_parallel_verses(verse_id: str, limit: int = 5) -> list[dict]:
             reasons.append(f"Matching tiṇai: {target_tinai}")
 
         # Poet match
-        if target_poet and _usable_poet(verse.get("poet")) == target_poet:
-            score += 4
-            reasons.append(f"Same poet: {target_poet}")
+        if target_poet_key:
+            candidate_poet = _usable_poet(verse.get("poet"))
+            if candidate_poet and _poet_match_key(candidate_poet) == target_poet_key:
+                score += 4
+                reasons.append(f"Same poet: {target_poet}")
 
         # Only evidence-backed parallels are surfaced; keyword overlap is a
         # secondary signal on tinai/poet-supported matches.
