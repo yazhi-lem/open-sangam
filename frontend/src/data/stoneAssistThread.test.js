@@ -16,6 +16,7 @@ import {
   THREAD_LIMIT,
   appendPoet,
   appendUser,
+  clearBackup,
   clearThread,
   emptyThread,
   hasAnsweredTurn,
@@ -464,6 +465,61 @@ test('recovering twice keeps one stable backup and never moves the original', ()
   assert.deepEqual(recoverThread(storage), { ok: true, backupKey: THREAD_BACKUP_KEY })
   assert.equal(storage.getItem(THREAD_BACKUP_KEY), first)
   assert.equal(storage.getItem(THREAD_KEY), CORRUPT)
+})
+
+test('trimming never opens the thread on an orphaned reply', () => {
+  // Twenty question/answer pairs, then a 41st message. A count-only trim would
+  // keep the last 40 and start on the answer `p0` with its question gone.
+  let thread = emptyThread({ now: T0, conversationId: 'conv-1' })
+  for (let i = 0; i < 20; i += 1) {
+    thread = appendUser(thread, `q${i}`, { now: T0, id: `u${i}` })
+    thread = appendPoet(thread, { text: `a${i}` }, { now: T0, id: `p${i}` })
+  }
+  thread = appendUser(thread, 'q20', { now: T1, id: 'u20' })
+  assert.equal(thread.messages.length, THREAD_LIMIT - 1, 'the orphaned reply is dropped too')
+  assert.equal(thread.messages[0].from, 'user', 'the thread opens on a question')
+  assert.equal(thread.messages[0].id, 'u1')
+  assert.equal(thread.messages.at(-1).id, 'u20')
+
+  // Save and load apply the same rule, so the stored head agrees with memory.
+  const stored = threadWith(
+    Array.from({ length: 41 }, (_, i) => (i % 2 === 0 ? user(`u${i}`, `q${i}`) : poet(`p${i}`, `a${i}`))),
+  )
+  const storage = memoryStorage()
+  assert.deepEqual(saveThread(storage, stored), { ok: true })
+  const loaded = loadThread(storage)
+  assert.equal(loaded.messages.length, THREAD_LIMIT - 1)
+  assert.equal(loaded.messages[0].from, 'user')
+})
+
+test('clearBackup removes only the recovery copy', () => {
+  const storage = memoryStorage({ [THREAD_KEY]: CORRUPT })
+  assert.deepEqual(recoverThread(storage), { ok: true, backupKey: THREAD_BACKUP_KEY })
+  assert.deepEqual(clearBackup(storage), { ok: true })
+  assert.equal(storage.getItem(THREAD_BACKUP_KEY), null)
+  assert.equal(storage.getItem(THREAD_KEY), CORRUPT, 'the conversation record is untouched')
+  assert.deepEqual(clearBackup(null), { ok: false, error: 'no-storage' })
+})
+
+test('an unusable injected clock throws instead of reading the real one', () => {
+  assert.throws(() => emptyThread({ now: 'not-a-date' }), /invalid `now`/)
+  assert.throws(() => emptyThread({ now: null }), /invalid `now`/)
+  assert.throws(() => appendUser(null, 'q', { now: 'yesterday-ish' }), /invalid `now`/)
+  assert.throws(() => appendPoet(null, { text: 'a' }, { now: 1e99 }), /invalid `now`/)
+  // Omitted means "the real clock", which is the one case that is allowed to move.
+  assert.match(emptyThread().createdAt, /^\d{4}-\d{2}-\d{2}T/)
+})
+
+test('a non-string reply sessionId cannot shadow the valid option', () => {
+  const base = threadWith([])
+  assert.equal(
+    appendPoet(base, { text: 'a', sessionId: 123 }, { now: T1, id: 'p1', sessionId: 'via-option' }).sessionId,
+    'via-option',
+  )
+  assert.equal(
+    appendPoet(base, { text: 'a', sessionId: { id: 'x' } }, { now: T1, id: 'p2', sessionId: 'via-option' }).sessionId,
+    'via-option',
+  )
 })
 
 test('the module stays free of React, the DOM and the network', () => {

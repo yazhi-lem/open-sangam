@@ -8,10 +8,11 @@
  * shape stays stable so a saved conversation can be summarised into an Olai
  * Suvadi without re-reading the screen.
  *
- * The message shape is the one `AskView` already writes and `recordAskTurn`
- * already consumes (`{ id, from: 'user', text }` and
- * `{ id, from: 'poet', text, pulavar, citations, abstained, fallback, verdict }`),
- * so the journal keeps working and nothing has to be translated between stores.
+ * The message shape is the one `AskView` already writes (`{ id, from: 'user', text }`
+ * and `{ id, from: 'poet', text, pulavar, citations, abstained, fallback, verdict }`).
+ * `recordAskTurn` is not a consumer of that shape: it takes the raw backend
+ * response (`response_text`, `isFallback`, `is_abstained`, `citations[].verse_id`),
+ * which the caller passes separately, so the journal keeps working as it does now.
  *
  * Rules that matter and are pinned by the tests:
  *   - the input thread is never mutated; every append returns a new object,
@@ -51,8 +52,17 @@
  * The three mutators (`appendUser`, `appendPoet`, `setSessionId`) throw a
  * `TypeError` when handed something that is neither a valid thread nor
  * `null`/`undefined`: they never replace the reader's conversation with a new
- * one. Every other export returns a value — a thread, a state string, or an
- * `{ ok: false, error }` result — and never throws.
+ * one. An injected `now` that is present but unparseable also throws, rather
+ * than quietly reading the real clock. Every other export returns a value — a
+ * thread, a state string, or an `{ ok: false, error }` result — and never throws.
+ *
+ * ## Known limits
+ *
+ * - Two tabs on one device race: the last `saveThread` wins and the other tab's
+ *   turns are lost. This store has no cross-tab coordination.
+ * - `normalizeThread` requires `conversationId`, `createdAt` and `updatedAt`, so
+ *   the older `open_sangam_avai_app_thread:<poet>` records that `AskView` still
+ *   keeps cannot be read by this module as they stand.
  */
 
 /** Storage key for this device's stone-assistant conversation. */
@@ -74,16 +84,18 @@ const FROM = new Set(['user', 'poet'])
 
 let sequence = 0
 
-/** Accept a Date, an ISO string or epoch ms; always return one ISO string. */
+/**
+ * Accept a Date, an ISO string or epoch ms; always return one ISO string.
+ *
+ * An omitted `now` means "the real clock". A `now` that was supplied but cannot
+ * be read throws: falling back to the real clock would hide a caller bug and turn
+ * an exact-timestamp test into a flaky one.
+ */
 function toIso(value) {
-  if (value instanceof Date) {
-    return Number.isNaN(value.getTime()) ? new Date().toISOString() : value.toISOString()
-  }
-  if (typeof value === 'string' || typeof value === 'number') {
-    const parsed = new Date(value)
-    if (!Number.isNaN(parsed.getTime())) return parsed.toISOString()
-  }
-  return new Date().toISOString()
+  if (value === undefined) return new Date().toISOString()
+  const parsed = value instanceof Date ? value : value === null ? new Date(Number.NaN) : new Date(value)
+  if (Number.isNaN(parsed.getTime())) throw new TypeError('stoneAssistThread: invalid `now` value')
+  return parsed.toISOString()
 }
 
 /** Fallback id generator; callers inject their own for deterministic tests. */
@@ -227,8 +239,22 @@ export function setSessionId(thread, sessionId, { replace = false } = {}) {
   return withSession(requireThread(thread), sessionId, { replace })
 }
 
+/**
+ * The newest `THREAD_LIMIT` messages, never opening on an orphaned reply.
+ *
+ * Trimming by count alone can cut a turn in half, leaving a poet answer at index
+ * 0 with the question that produced it gone. A summary built from these messages
+ * must not open on an answer, so a leading reply goes too when its question was
+ * the message that fell off. One rule, applied on append, save and load.
+ */
+function trimMessages(messages) {
+  const kept = messages.slice(-THREAD_LIMIT)
+  if (kept.length > 1 && kept[0].from === 'poet') return kept.slice(1)
+  return kept
+}
+
 function withMessage(thread, message, at) {
-  const messages = [...thread.messages, message].slice(-THREAD_LIMIT)
+  const messages = trimMessages([...thread.messages, message])
   return { ...thread, messages, updatedAt: at }
 }
 
@@ -272,7 +298,10 @@ export function appendPoet(thread, reply = {}, { now, id, sessionId } = {}) {
   }
   const next = withMessage(base, message, at)
   if (message.fallback) return next
-  return withSession(next, source.sessionId || sessionId)
+  // A malformed payload's non-string `sessionId` must not shadow the valid option
+  // (a number/object is truthy, and `withSession` would reject it, dropping the id).
+  const fromReply = typeof source.sessionId === 'string' ? source.sessionId : undefined
+  return withSession(next, fromReply || sessionId)
 }
 
 /** The raw stored value, or null. A throwing `getItem` is treated as absent. */
@@ -331,7 +360,7 @@ export function loadThread(storage) {
     parsed = null
   }
   if (!parsed) return emptyThread()
-  return { ...parsed, messages: parsed.messages.slice(-THREAD_LIMIT) }
+  return { ...parsed, messages: trimMessages(parsed.messages) }
 }
 
 /**
@@ -354,7 +383,7 @@ export function saveThread(storage, thread, { allowOverwrite = false } = {}) {
     return { ok: false, error: 'unreadable-store' }
   }
   try {
-    const capped = { ...normalized, messages: normalized.messages.slice(-THREAD_LIMIT) }
+    const capped = { ...normalized, messages: trimMessages(normalized.messages) }
     storage.setItem(THREAD_KEY, JSON.stringify(capped))
     return { ok: true }
   } catch (error) {
@@ -363,14 +392,31 @@ export function saveThread(storage, thread, { allowOverwrite = false } = {}) {
 }
 
 /**
- * Remove only this conversation's key. Other local data, including any recovery
- * backup, is left alone. This is also the explicit reset that lets a save
- * proceed after an unreadable record.
+ * Remove only this conversation's key. Other local data is left alone, including
+ * the recovery backup — `clearBackup` is the only export that deletes that. This
+ * is also the explicit reset that lets a save proceed after an unreadable record.
  */
 export function clearThread(storage) {
   if (!storage || typeof storage.removeItem !== 'function') return { ok: false, error: 'no-storage' }
   try {
     storage.removeItem(THREAD_KEY)
+    return { ok: true }
+  } catch (error) {
+    return { ok: false, error: (error && error.message) || 'remove-failed' }
+  }
+}
+
+/**
+ * Remove the recovery copy that `recoverThread` wrote. The conversation itself is
+ * untouched; this is the only export that deletes the backup, so a corrupt-record
+ * copy does not outlive the conversation on the reader's device forever.
+ *
+ * @returns {{ok: true} | {ok: false, error: string}}
+ */
+export function clearBackup(storage) {
+  if (!storage || typeof storage.removeItem !== 'function') return { ok: false, error: 'no-storage' }
+  try {
+    storage.removeItem(THREAD_BACKUP_KEY)
     return { ok: true }
   } catch (error) {
     return { ok: false, error: (error && error.message) || 'remove-failed' }
