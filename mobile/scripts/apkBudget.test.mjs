@@ -15,9 +15,12 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
+  BUDGETS,
+  DEFAULT_BUDGET,
   LIMITS,
   MAX_DRIFT,
   REFERENCE_MEASUREMENT,
+  RELEASE_LIMITS,
   SIZE_FIELDS,
   WEB_ASSETS_PREFIX,
   checkBudget,
@@ -25,6 +28,7 @@ import {
 } from './apkBudget.mjs'
 
 const BUDGET = fileURLToPath(new URL('./apkBudget.mjs', import.meta.url))
+const MEASURE = fileURLToPath(new URL('./measure_apk.py', import.meta.url))
 const WORKFLOW = fileURLToPath(new URL('../../.github/workflows/android-apk.yml', import.meta.url))
 
 /** The reference build, with one field pushed over its limit. */
@@ -96,15 +100,59 @@ test('every limit is justified by a recorded measurement', () => {
   }
 })
 
-test('the workflow measures the prefix the budget assumes', () => {
-  const yaml = readFileSync(WORKFLOW, 'utf8')
-  const filter = yaml.match(/entry\.filename\.startswith\("([^"]+)"\)/)
-  assert.ok(filter, 'the measure step must filter entries by a prefix, or webAssetsBytes is the whole payload')
+test('the measurement script filters on the prefix the budget assumes', () => {
+  // The prefix lives in two languages, so this is the join between them: a
+  // layout change on one side makes webAssetsBytes measure the whole payload
+  // (or nothing) while every test above stays green.
+  const script = readFileSync(MEASURE, 'utf8')
+  const filter = script.match(/WEB_ASSETS_PREFIX\s*=\s*"([^"]+)"/)
+  assert.ok(filter, 'the measurement must filter entries by a prefix, or webAssetsBytes is the whole payload')
   assert.equal(
     filter[1],
     WEB_ASSETS_PREFIX,
-    'the workflow prefix and WEB_ASSETS_PREFIX must agree: a layout change on one side makes the web budget measure nothing',
+    'the measurement prefix and WEB_ASSETS_PREFIX must agree: a layout change on one side makes the web budget measure nothing',
   )
+})
+
+test('each build type has its own budget, and release is not the debug one by accident', () => {
+  assert.equal(DEFAULT_BUDGET.name, 'debug', 'a caller that names no budget is measuring a debug build')
+  assert.equal(BUDGETS.debug.apk, 'app-debug.apk')
+  assert.equal(BUDGETS.release.apk, 'app-release.apk')
+  assert.equal(BUDGETS.debug.limits, LIMITS)
+  assert.equal(BUDGETS.release.limits, RELEASE_LIMITS)
+})
+
+test('the release budget is enforced per field, not just reported (#240)', () => {
+  for (const field of SIZE_FIELDS) {
+    const result = checkBudget({ ...REFERENCE_MEASUREMENT, [field]: RELEASE_LIMITS[field] + 1 }, RELEASE_LIMITS)
+    assert.equal(result.ok, false, `release ${field} over its limit must fail the build`)
+    assert.deepEqual(result.breaches.map((b) => b.field), [field])
+    assert.equal(result.breaches[0].limit, RELEASE_LIMITS[field])
+  }
+})
+
+test('the release budget cannot be looser than the recorded debug budget', () => {
+  // Release sets `minifyEnabled true` and debug does not, and both package the
+  // same `assets/public/` tree, so the release artifact cannot be larger than the
+  // debug build whose measurement justified the debug limits. A release limit
+  // above the debug one would pass a build the measured budget rejected — a
+  // rubber stamp, which is the failure this whole module exists to prevent.
+  for (const field of SIZE_FIELDS) {
+    assert.ok(
+      RELEASE_LIMITS[field] <= LIMITS[field],
+      `${field}: the release limit ${RELEASE_LIMITS[field]} is looser than the measured debug limit ${LIMITS[field]}`,
+    )
+  }
+})
+
+test('a breach report names the constant that was actually checked', () => {
+  const report = formatReport(
+    { ...REFERENCE_MEASUREMENT, payloadBytes: RELEASE_LIMITS.payloadBytes + 1 },
+    BUDGETS.release,
+  )
+  assert.match(report, /— release \(#215\)/)
+  assert.match(report, /RELEASE_LIMITS\.payloadBytes/)
+  assert.doesNotMatch(report, /raise `LIMITS\./, 'a release breach must not point the reader at the debug constant')
 })
 
 test('the report names the breached measurement', () => {
@@ -147,4 +195,38 @@ test('the command fails the build on a breach and passes the reference', () => {
     encoding: 'utf8',
   })
   assert.equal(zero.status, 2, 'a field that measured nothing must fail the step, not pass it')
+
+  // #240: the release build is gated by its own budget selected on the command
+  // line, and a breach there names the release constant.
+  const releasePass = spawnSync(process.execPath, [BUDGET, write('release-pass.json', REFERENCE_MEASUREMENT), '--budget', 'release'], {
+    encoding: 'utf8',
+  })
+  assert.equal(releasePass.status, 0, releasePass.stderr)
+  assert.match(releasePass.stdout, /— release \(#215\)/)
+
+  const releaseBreach = spawnSync(
+    process.execPath,
+    [BUDGET, write('release-breach.json', over('payloadBytes')), '--budget', 'release'],
+    { encoding: 'utf8' },
+  )
+  assert.equal(releaseBreach.status, 1, 'a release breach must exit non-zero so the workflow step fails')
+  assert.match(releaseBreach.stdout, /RELEASE_LIMITS\.payloadBytes/)
+
+  const unknown = spawnSync(process.execPath, [BUDGET, write('unknown.json', REFERENCE_MEASUREMENT), '--budget', 'relase'], {
+    encoding: 'utf8',
+  })
+  assert.equal(unknown.status, 2, 'a misspelled budget must fail rather than fall back to debug')
+  assert.match(unknown.stderr, /unknown budget/)
+})
+
+test('the workflow measures both APKs, and gates the release one before uploading it', () => {
+  const yaml = readFileSync(WORKFLOW, 'utf8')
+  assert.match(yaml, /measure_apk\.py[\s\S]*app-debug\.apk/, 'the debug APK must be measured by the shared script')
+  assert.match(yaml, /measure_apk\.py[\s\S]*app-release\.apk/, 'the signed release APK must be measured by the shared script')
+  assert.match(yaml, /--budget debug/)
+  assert.match(yaml, /--budget release/)
+  const gate = yaml.indexOf('Enforce the release APK size budget')
+  const upload = yaml.indexOf('avai-release-')
+  assert.ok(gate > 0, 'the release budget must be enforced in the workflow')
+  assert.ok(upload > gate, 'the release budget must fail the job before the artifact is uploaded')
 })
