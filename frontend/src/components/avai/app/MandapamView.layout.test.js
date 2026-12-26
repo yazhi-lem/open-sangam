@@ -40,6 +40,16 @@ test('the view has no permanent side panel', () => {
   assert.ok(!/<section[\s>]/.test(view), 'no <section> panel in the view')
 })
 
+// The class-name scan above only knows the panels that were deleted. A side
+// panel rebuilt under a new class name would slip past it, so the element that
+// carried the old one is pinned too: `<aside>` is the panel element, and the
+// only one this file may hold is the transient focus card.
+test('only the transient focus card may be an <aside>', () => {
+  const asides = [...view.matchAll(/<aside\b[^>]*>/g)].map((m) => m[0])
+  assert.equal(asides.length, 1, 'exactly one <aside> — a second one is a new panel')
+  assert.ok(asides[0].includes('av-focus-card'), 'the single <aside> must be the focus card')
+})
+
 test('the scene owns one full-bleed viewport and nothing sits beside it', () => {
   assert.equal((view.match(/<MandapamStage/g) ?? []).length, 1, 'exactly one MandapamStage')
 
