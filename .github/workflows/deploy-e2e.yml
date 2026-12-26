@@ -35,6 +35,8 @@ on:
 
 permissions:
   contents: read
+  # The wait step reads this commit's statuses with the job token.
+  statuses: read
 
 concurrency:
   group: deploy-e2e
@@ -49,7 +51,9 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ${{ vars.DEPLOY_RUNNER_LABEL || 'ubuntu-latest' }}
-    timeout-minutes: 20
+    # Long enough to wait out a cold image build (its job may take 30
+    # minutes) and still release; the wait loop gives up at 45.
+    timeout-minutes: 60
     env:
       SHA: ${{ inputs.sha || github.sha }}
     steps:
@@ -87,12 +91,12 @@ jobs:
           wanted = [w.strip() for w in os.environ["WAIT_FOR"].split(",") if w.strip()]
           done_ok = {"success", "skipped"}
           done_bad = {"failure", "error", "cancelled"}
-          deadline = time.time() + 60 * 60
+          deadline = time.time() + 45 * 60
           while True:
               req = urllib.request.Request(
                   f"{api}/repos/{repo}/commits/{sha}/statuses?limit=100",
                   headers={"Authorization": f"token {os.environ['TOKEN']}", "Accept": "application/json"})
-              statuses = json.load(urllib.request.urlopen(req))
+              statuses = json.load(urllib.request.urlopen(req, timeout=15))
               latest = {}
               for s in statuses:  # newest first
                   latest.setdefault(s["context"], s.get("status") or s.get("state"))

@@ -84,18 +84,31 @@ use_image() { export OPEN_SANGAM_WEB_IMAGE="$1" OPEN_SANGAM_API_IMAGE="${1/open-
 use_image "$image"
 export YAZHI_FRONT_NETWORK="$NETWORK" APP_DIR
 "${COMPOSE[@]}" config --quiet || die "compose config does not render"
-"${COMPOSE[@]}" pull --quiet
+# A sha- tag never changes, so images already on this machine (always the
+# case for a rollback) are used as they are. That keeps `rollback`, which the
+# gate runs with no registry login, from failing at a pull it does not need.
+if docker image inspect "$OPEN_SANGAM_WEB_IMAGE" >/dev/null 2>&1 \
+  && docker image inspect "$OPEN_SANGAM_API_IMAGE" >/dev/null 2>&1; then
+  log "using $image and its api twin, already on this machine"
+else
+  "${COMPOSE[@]}" pull --quiet
+fi
 read -r running _ <<<"$(history_top)"
 if ! "${COMPOSE[@]}" up -d --wait --wait-timeout 120; then
-  if [ "$kind" = release ] && [ -n "${running:-}" ] && [ "$running" != "$image" ]; then
+  if [ -n "${running:-}" ] && [ "$running" != "$image" ]; then
     log "$image did not become healthy; starting $running again"
     use_image "$running"
     "${COMPOSE[@]}" up -d --wait --wait-timeout 120 || die "$running did not come back either: the site is down"
-    die "released nothing: $image failed its health check, $running is serving again"
+    die "$kind of $image failed its health check; $running is serving again"
   fi
   die "$image did not become healthy"
 fi
 log "web and api are healthy on $image"
+
+# Record it now that this build is what runs, so releases.log always matches
+# the running containers, even if the front-door check below fails and someone
+# rolls back from there.
+printf '%s %s %s\n' "$(date -u +%FT%TZ)" "$image" "$kind" >> "$LOG"
 
 # Hand Caddy the site only once the container answers, then reload it in place.
 install -m 644 "$HERE/open-sangam.caddy" "$SITES_DIR/open-sangam.caddy"
@@ -119,5 +132,4 @@ if [ -n "$tls" ]; then
   log "https://sangam.yazhi.dev/ answers through Caddy"
 fi
 
-printf '%s %s %s\n' "$(date -u +%FT%TZ)" "$image" "$kind" >> "$LOG"
 if [ "$kind" = rollback ]; then log "rolled back to $image"; else log "released $image"; fi
