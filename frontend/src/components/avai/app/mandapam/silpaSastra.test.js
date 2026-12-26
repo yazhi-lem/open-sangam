@@ -100,3 +100,33 @@ test('the enclosure wraps the courtyard and the torana, and leaves the gates ope
     assert.ok(along + 1e-6 >= w.length / 2)
   }
 })
+
+test('the tables are frozen all the way down', () => {
+  assert.throws(() => {
+    ADHISHTHANA[0].parts = 9
+  }, TypeError)
+  assert.throws(() => {
+    GOPURA_TYPES[4].storeys.push(9)
+  }, TypeError)
+  assert.throws(() => {
+    PRAKARA.gates[0].axis = 1
+  }, TypeError)
+})
+
+test('an opening wider than a wall segment leaves no wall lost or misplaced', () => {
+  const wide = { ...PRAKARA, half: 50, wall: { ...PRAKARA.wall, segment: 4 } }
+  const segs = prakaraSegments(wide)
+  const gap = (g) => gopuraPlanParts(gopuraStoreys(g.prakara)).breadth * wide.part
+  assert.ok(gap(wide.gates[0]) > 4 * wide.wall.segment)
+  const wallLength = segs.reduce((s, w) => s + w.length, 0)
+  const gaps = wide.gates.reduce((s, g) => s + gap(g), 0)
+  assert.ok(close(wallLength + gaps, 8 * wide.half, 1e-6))
+  for (const w of segs) {
+    assert.ok(w.length > 0)
+    const onX = close(Math.abs(w.x), wide.half, 1e-6)
+    const axis = onX ? (w.x > 0 ? 0 : Math.PI) : w.z > 0 ? Math.PI / 2 : (3 * Math.PI) / 2
+    const gate = wide.gates.find((g) => close(g.axis, axis, 1e-6))
+    const along = onX ? Math.abs(w.z) : Math.abs(w.x)
+    assert.ok(along - w.length / 2 + 1e-6 >= gap(gate) / 2, 'no wall inside an opening')
+  }
+})

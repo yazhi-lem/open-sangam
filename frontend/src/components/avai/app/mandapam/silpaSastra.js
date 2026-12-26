@@ -18,8 +18,17 @@
  *     canonical.
  */
 
+/** Freezes a table and every object and array inside it. */
+function deepFreeze(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.values(value).forEach(deepFreeze)
+    Object.freeze(value)
+  }
+  return value
+}
+
 /** Pādabandha base, bottom to top. `parts` is height, `reach` how far it juts. */
-export const ADHISHTHANA = Object.freeze([
+export const ADHISHTHANA = deepFreeze([
   { id: 'upana', parts: 2, reach: 1 },
   { id: 'jagati', parts: 5, reach: 0.75 },
   { id: 'kumuda', parts: 4, reach: 0.6, round: true },
@@ -30,7 +39,7 @@ export const ADHISHTHANA = Object.freeze([
 ])
 
 /** Prastara (entablature), bottom to top: beam, fillet, curved cornice, frieze. */
-export const PRASTARA = Object.freeze([
+export const PRASTARA = deepFreeze([
   { id: 'uttira', parts: 2, reach: 0.2 },
   { id: 'vajana', parts: 0.5, reach: 0.45 },
   { id: 'kapota', parts: 2.5, reach: 1.2, round: true },
@@ -42,7 +51,7 @@ export const PRASTARA = Object.freeze([
  * octagonal bands alternate up the shaft, then the capital (kalaśa, kumbha,
  * padma, phalaka) and the corbel (potikā) that carries the beam.
  */
-export const PADA = Object.freeze([
+export const PADA = deepFreeze([
   { id: 'sadura', parts: 3, plan: 'square', width: 1 },
   { id: 'kattu', parts: 3, plan: 'octagon', width: 0.8 },
   { id: 'sadura', parts: 3, plan: 'square', width: 1 },
@@ -56,7 +65,7 @@ export const PADA = Object.freeze([
 ])
 
 /** Kāśyapa's five gateways, from the innermost enclosure out. */
-export const GOPURA_TYPES = Object.freeze([
+export const GOPURA_TYPES = deepFreeze([
   { id: 'dvarasobha', prakara: 1, storeys: [1, 3] },
   { id: 'dvarasala', prakara: 2, storeys: [2, 4] },
   { id: 'dvaraprasada', prakara: 3, storeys: [3, 5] },
@@ -144,7 +153,7 @@ export function gopuraStoreys(prakara, prefer = 'max') {
  * entry axis is the tallest (dvāragopura, seven storeys); the other three are
  * dvāraharmya. Corner shrines stand inside the four corners.
  */
-export const PRAKARA = Object.freeze({
+export const PRAKARA = deepFreeze({
   half: 118,
   wall: { height: 6.4, thickness: 1.8, segment: 6 },
   part: 1.6,
@@ -178,9 +187,11 @@ export function prakaraSegments(prakara = PRAKARA) {
     const tz = side.nx
     for (let s = -half; s < half - 1e-6; s += wall.segment) {
       const end = Math.min(half, s + wall.segment)
-      const pieces = end <= -gap || s >= gap ? [[s, end]] : [[s, -gap], [gap, end]]
+      // The segment minus the opening (-gap, gap): what lies left of it and
+      // what lies right of it, each clipped, so any gap width works.
+      const pieces = gap > 0 ? [[s, Math.min(end, -gap)], [Math.max(s, gap), end]] : [[s, end]]
       for (const [a, b] of pieces) {
-        if (b - a < 0.25) continue
+        if (b - a < 1e-6) continue
         const mid = (a + b) / 2
         out.push({ x: side.nx * half + tx * mid, z: side.nz * half + tz * mid, length: b - a, rotation: -side.axis })
       }
