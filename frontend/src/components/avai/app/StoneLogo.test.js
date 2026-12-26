@@ -171,6 +171,24 @@ test('the keyboard focus ring clears 3:1 in both rooms', () => {
   assert.ok(ratio('#c49a38', backing) >= 3, `gold on ${backing} must clear the 3:1 non-text floor`)
 })
 
+test('the modal region owns the scrim, and focus names the close button', () => {
+  // P4: with role/aria-modal on the sheet, the scrim was a sibling outside the
+  // modal region — inert background behind a modal for assistive tech.
+  const dialog = code.slice(code.indexOf('function StoneAssistDialog'))
+  assert.match(dialog, /className="av-stone-assist"[\s\S]*role="dialog"/, 'the overlay is the dialog')
+  assert.match(dialog, /aria-modal="true"/)
+  assert.match(dialog, /ref=\{dialogRef\}/)
+  // P5: "the first button" is the scrim now and becomes a chip in 3B.
+  assert.match(code, /closeRef/, 'focus targets the close button by ref')
+  assert.doesNotMatch(code, /querySelector\('button'\)/, 'no first-button fallback')
+})
+
+test('zoom and reset shortcuts survive a focused control', () => {
+  // P7: only activation keys defer to a control; +, - and R are scene shortcuts.
+  assert.match(view, /closest\?\.\('\[role="dialog"\]'\)/, 'the shell still owns every key while open')
+  assert.match(view, /e\.key === ' ' \|\| e\.key === 'Enter'/, 'only Space/Enter defer to a focused control')
+})
+
 test('the circular close button cannot be stretched into an oval on phones', () => {
   const close = css.match(/\.av-stone-assist-close\s*{([^}]*)}/)[1]
   assert.match(close, /min-width:\s*(44px|2\.45rem)/, 'index.css only floors min-height')

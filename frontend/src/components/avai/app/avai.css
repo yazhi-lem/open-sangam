@@ -2009,7 +2009,6 @@ textarea.av-field {
   -webkit-touch-callout: none;
 }
 
-.av-stone-logo:hover,
 .av-stone-logo:focus-visible {
   border-color: var(--av-accent);
   box-shadow:
@@ -2017,6 +2016,18 @@ textarea.av-field {
     0 0 18px rgb(215 182 107 / 0.28),
     inset 0 1px 0 rgb(255 255 255 / 0.16);
   transform: translateY(calc(-50% - 2px));
+}
+
+/* Touch has no hover: without this the slab stays lifted after a tap. */
+@media (hover: hover) {
+  .av-stone-logo:hover {
+    border-color: var(--av-accent);
+    box-shadow:
+      0 12px 28px rgb(0 0 0 / 0.44),
+      0 0 18px rgb(215 182 107 / 0.28),
+      inset 0 1px 0 rgb(255 255 255 / 0.16);
+    transform: translateY(calc(-50% - 2px));
+  }
 }
 
 .av-stone-logo:active {
@@ -2130,7 +2141,9 @@ textarea.av-field {
   border: 0;
   padding: 0;
   background: rgb(6 6 5 / 0.38);
-  backdrop-filter: blur(3px);
+  /* No blur here: a full-screen blur over an animating WebGL canvas is the one
+     cost that shows on a mid-range Android while adding nothing at 0.38 alpha.
+     The sheet keeps its own glass blur. */
   cursor: pointer;
 }
 

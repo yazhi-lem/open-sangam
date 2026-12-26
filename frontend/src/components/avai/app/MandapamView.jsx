@@ -69,10 +69,12 @@ export default function MandapamView() {
       const target = e.target
       const tag = target?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return
-      // Never swallow a key aimed at a control or at an open dialog: Space on the
-      // focused stone slab must activate it, not toggle the orbit, and the orbit
-      // shortcuts must pause while the assistant shell is up.
-      if (target?.closest?.('button, a, [role="button"], [role="dialog"]')) return
+      // The shell owns every key while it is open. Outside it, only an activation
+      // key defers to the focused control: Space on the stone slab must open it,
+      // while +, - and R are scene shortcuts that never collide with a button or
+      // a link and must keep working when a chip has focus.
+      if (target?.closest?.('[role="dialog"]')) return
+      if ((e.key === ' ' || e.key === 'Enter') && target?.closest?.('button, a, [role="button"]')) return
       if (e.key === ' ') {
         e.preventDefault()
         setAutoRotate((v) => !v)

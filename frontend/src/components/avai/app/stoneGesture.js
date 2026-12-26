@@ -63,7 +63,10 @@ export function createGestureTracker({ thresholdMs = HOLD_THRESHOLD_MS } = {}) {
      * @returns {'pressed'|'ignored'}
      */
     down(now, button = 0) {
-      if (button !== 0) return 'ignored'
+      // One press at a time: a second pointer landing mid-hold used to clear
+      // `held` and `suppressClick`, so the first finger's release re-armed the
+      // click and a live hold could open the sheet (accidental activation).
+      if (button !== 0 || downAt !== null) return 'ignored'
       downAt = now
       held = false
       suppressClick = false
@@ -119,6 +122,34 @@ export function createGestureTracker({ thresholdMs = HOLD_THRESHOLD_MS } = {}) {
         return false
       }
       return true
+    },
+  }
+}
+
+/**
+ * Whether a hold actually started, so `onHoldEnd` can never run without
+ * `onHoldStart`.
+ *
+ * `up()` reports HOLD from elapsed time alone, and that includes a release past
+ * the threshold whose armed timer never fired — one long frame in the WebGL loop
+ * is enough. The component must not treat that as "the hold is ending". Call
+ * `begin()` on pointerdown, `start()` when `reachedHold` fires, and `end()` when
+ * the press ends: it returns true exactly once, and only if `start()` ran for
+ * that press.
+ */
+export function createHoldLifecycle() {
+  let started = false
+  return {
+    begin() {
+      started = false
+    },
+    start() {
+      started = true
+    },
+    end() {
+      const was = started
+      started = false
+      return was
     },
   }
 }

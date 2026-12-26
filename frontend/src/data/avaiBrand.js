@@ -3,12 +3,12 @@
  *
  * Every logo reference in the app reads from here: the mark component
  * (`components/avai/app/parts.jsx` → `AvaiMark`), the onboarding seal, the
- * floating council launcher, the mark painted on the 3D Bubble, the header and
- * the pulavar roster. Before this module those five call sites each carried their
+ * floating council launcher, the mark painted on the 3D Bubble and the pulavar
+ * roster. Before this module those five call sites each carried their
  * own `'/brand/avai/avai-mark-*.svg'` string, which is how a logo drifts.
  *
  * Brand pairing, from the brand kit: **Bronze sits only on Ink**, so the mark
- * follows the room — `avaiMarkFor(isDark)` returns Bronze on the dark Ἀkam
+ * follows the room — `avaiMarkFor(isDark)` returns Bronze on the dark அகம்
  * surface and Deep Bronze on the light Puram one. Nothing here recolours the
  * artwork; it only picks which official variant belongs on that surface.
  *

@@ -9,7 +9,13 @@
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createGestureTracker, holdDelayMs, HOLD_THRESHOLD_MS, GESTURE } from './stoneGesture.js'
+import {
+  createGestureTracker,
+  createHoldLifecycle,
+  holdDelayMs,
+  HOLD_THRESHOLD_MS,
+  GESTURE,
+} from './stoneGesture.js'
 
 test('a quick tap is a tap, and its click opens the assistant', () => {
   const g = createGestureTracker()
@@ -92,6 +98,34 @@ test('an early timer re-arms for the remaining time instead of dropping the hold
   tracker.down(1000)
   assert.equal(tracker.reachedHold(1449.8), false)
   assert.equal(tracker.up(1455), 'hold')
+})
+
+test('a second pointer cannot re-arm the click while a press is in flight', () => {
+  const threshold = 450
+  const tracker = createGestureTracker({ thresholdMs: threshold })
+  assert.equal(tracker.down(1000), 'pressed')
+  assert.equal(tracker.down(1100), 'ignored', 'a press is already in flight')
+  assert.equal(tracker.reachedHold(1450), true)
+  assert.equal(tracker.up(1460), 'hold')
+  assert.equal(tracker.clickOpens(), false, "the first finger's click stays suppressed")
+})
+
+test('onHoldEnd can never run without onHoldStart', () => {
+  const lifecycle = createHoldLifecycle()
+  lifecycle.begin()
+  // The state `up()` reports as HOLD but no timer ever raised: nothing started.
+  assert.equal(lifecycle.end(), false, 'a hold that never started has nothing to end')
+
+  lifecycle.begin()
+  lifecycle.start()
+  assert.equal(lifecycle.end(), true, 'a real hold ends once')
+  assert.equal(lifecycle.end(), false, 'and not twice')
+
+  // Why this exists: `up()` derives HOLD from elapsed time with no poll at all.
+  const tracker = createGestureTracker({ thresholdMs: 450 })
+  tracker.down(1000)
+  assert.equal(tracker.up(1460), 'hold', 'released past the threshold, never polled')
+  assert.equal(tracker.clickOpens(), false, 'and the sheet must still not open')
 })
 
 test('an up without a down is a no-op, not a tap', () => {

@@ -26,7 +26,7 @@ import { X } from 'lucide-react'
 import { COPY } from '../../../data/avaiCouncil'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import { AvaiMark } from './parts'
-import { createGestureTracker, holdDelayMs, HOLD_THRESHOLD_MS } from './stoneGesture'
+import { createGestureTracker, createHoldLifecycle, holdDelayMs, HOLD_THRESHOLD_MS } from './stoneGesture'
 
 const M = COPY.mandapam
 const LABEL = COPY.tabs.ask
@@ -46,25 +46,28 @@ export { HOLD_THRESHOLD_MS }
  */
 function StoneAssistDialog({ onClose }) {
   const dialogRef = useRef(null)
+  const closeRef = useRef(null)
   useDialogFocus(dialogRef, onClose)
 
   // The shell takes focus when it appears, and the hook returns it to the slab
-  // when the shell unmounts.
+  // when the shell unmounts. The target is named explicitly: "the first button"
+  // is the scrim now, and becomes a suggestion chip once 3B adds the conversation.
   useEffect(() => {
-    dialogRef.current?.querySelector('button')?.focus()
+    closeRef.current?.focus()
   }, [])
 
   return (
-    <div className="av-stone-assist" data-open="true">
+    <div
+      ref={dialogRef}
+      id="av-stone-assist"
+      className="av-stone-assist"
+      data-open="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label={LABEL}
+    >
       <button type="button" className="av-stone-assist-scrim" aria-label={M.controls.close} onClick={onClose} />
-      <div
-        ref={dialogRef}
-        id="av-stone-assist"
-        className="av-stone-assist-sheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label={LABEL}
-      >
+      <div className="av-stone-assist-sheet">
         <div className="av-stone-assist-head">
           <span className="av-stone-assist-mark" aria-hidden="true">
             {/* The sheet is an Ink-like surface in both rooms, so the mark is the Bronze variant. */}
@@ -74,6 +77,7 @@ function StoneAssistDialog({ onClose }) {
             {LABEL}
           </span>
           <button
+            ref={closeRef}
             type="button"
             className="av-stone-assist-close"
             onClick={onClose}
@@ -99,6 +103,8 @@ function StoneAssistDialog({ onClose }) {
 export default function StoneLogo({
   onHoldStart = NOOP,
   onHoldEnd = NOOP,
+  // Initial-only: the gesture rule is created with this value on mount, and a
+  // later prop change would desynchronise it from the timer. Remount to change it.
   holdThresholdMs = HOLD_THRESHOLD_MS,
 }) {
   const [open, setOpen] = useState(false)
@@ -107,6 +113,8 @@ export default function StoneLogo({
   // Tap-versus-hold lives in a tested pure module (stoneGesture.js): a hold must
   // never open the sheet, and that rule is easy to break inline.
   const [gesture] = useState(() => createGestureTracker({ thresholdMs: holdThresholdMs }))
+  // Whether a hold really started, so onHoldEnd cannot run without onHoldStart.
+  const [lifecycle] = useState(() => createHoldLifecycle())
 
   const close = useCallback(() => setOpen(false), [])
 
@@ -121,8 +129,10 @@ export default function StoneLogo({
   const endHold = useCallback(() => {
     clearHoldTimer()
     setHolding(false)
-    onHoldEnd()
-  }, [clearHoldTimer, onHoldEnd])
+    // `up()` can report a hold that never raised the ring (release past the
+    // threshold while the timer was still pending); that press has no start to end.
+    if (lifecycle.end()) onHoldEnd()
+  }, [clearHoldTimer, lifecycle, onHoldEnd])
 
   // One timer per press, armed at the threshold and re-armed only if it fires
   // before the threshold the tracker measured. A single-shot timer that fired a
@@ -133,12 +143,14 @@ export default function StoneLogo({
     (event) => {
       const start = performance.now()
       if (gesture.down(start, event.button) !== 'pressed') return
+      lifecycle.begin()
       clearHoldTimer()
       const arm = () => {
         holdTimer.current = setTimeout(() => {
           holdTimer.current = null
           const at = performance.now()
           if (gesture.reachedHold(at)) {
+            lifecycle.start()
             setHolding(true)
             onHoldStart()
             return
@@ -151,7 +163,7 @@ export default function StoneLogo({
       }
       arm()
     },
-    [gesture, onHoldStart, holdThresholdMs, clearHoldTimer],
+    [gesture, lifecycle, onHoldStart, holdThresholdMs, clearHoldTimer],
   )
 
   const onPointerUp = useCallback(() => {
