@@ -112,7 +112,10 @@ printf '%s %s\n' "$(date -u +%FT%TZ)" "$sha" >> "$LOG"
 
 # The way a visitor reaches it, certificate included. Sent to this machine, so
 # it tests the front door and not DNS. A first certificate can take a minute.
+command -v curl >/dev/null 2>&1 \
+  || die "curl is not installed on this VM, and the public check needs it"
 host="$(awk '/^[a-z0-9.-]+ \{$/ {print $1; exit}' "$HERE/avai.caddy")"
+[ -n "$host" ] || die "no site address to check in $HERE/avai.caddy"
 for _ in $(seq "${AVAI_PUBLIC_TRIES:-18}"); do
   if curl -fsS -o /dev/null --max-time 5 --noproxy '*' --resolve "$host:443:127.0.0.1" "https://$host/avai/health/live" 2>/dev/null; then
     log "released $sha: https://$host answers"

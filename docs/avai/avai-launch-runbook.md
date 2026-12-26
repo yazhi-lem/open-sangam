@@ -101,7 +101,8 @@ secrets it fails on purpose. Kept for reference until the workflow is removed.
 
 ## 4B. Deploy to the India VM
 
-Needs Docker with Compose, ports 80 and 443 open, and a DNS A record for
+Needs Docker with Compose, ports 80 and 443 open, `curl` (the release's last
+check calls the public address through Caddy), and a DNS A record for
 `avai-api.yazhi.dev` pointing at the VM (in Cloudflare: DNS only, not proxied).
 
 ```bash
