@@ -66,7 +66,7 @@ Functions.
     }
   },
   "metadata": {
-    "model": "string, e.g. openrouter:google/gemini-2.5-flash",
+    "model": "string, e.g. sarvam:sarvam-105b",
     "elapsed_ms": "integer",
     "timestamp": "ISO-8601",
     "token_in": "integer",

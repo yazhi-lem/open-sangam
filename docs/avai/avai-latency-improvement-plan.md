@@ -71,8 +71,9 @@ first real query does not pay the load either.
 ### P1 — Disable reasoning behind an env flag
 
 Add `SANGAM_DISABLE_REASONING=1` handling in `config.py`: when set and the
-backend is `openrouter`, pass `reasoning={"enabled": False}` to `LiteLlm`.
-Default off, so no behavior change until someone opts in.
+backend is `sarvam`, send `reasoning_effort="low"` on the native Sarvam call
+(`SarvamLlm`, `sarvam_llm.py`). Default off, so no behavior change until
+someone opts in.
 
 - Expected: ~0.4s/turn saved on short prompts; more on long prompts where
   thinking is proportional to input.

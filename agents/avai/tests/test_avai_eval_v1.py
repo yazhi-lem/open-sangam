@@ -38,7 +38,7 @@ def _body(
     citations=(("kurunthokai_100", True),),
     failed_gates=(),
     gates=None,
-    model="openrouter:google/gemini-2.5-flash",
+    model="sarvam:sarvam-105b",
 ):
     return {
         "session_id": "s",
@@ -266,7 +266,7 @@ def test_capture_records_raw_body_routing_and_gates():
     assert turn.body == body  # raw payload kept verbatim
     assert turn.pulavar == "kapilar"
     assert turn.routing_reason == "classified"
-    assert turn.model_label == "openrouter:google/gemini-2.5-flash"
+    assert turn.model_label == "sarvam:sarvam-105b"
     assert turn.citations_verified == ["kurunthokai_100"]
     assert turn.gate_failed == []
     assert turn.gates["porul"]["passed"] is True

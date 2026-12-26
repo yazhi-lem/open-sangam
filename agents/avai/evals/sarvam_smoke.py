@@ -8,9 +8,9 @@ Usage (from agents/):
     python -m avai.evals.sarvam_smoke
     SANGAM_AGENT_MODEL=sarvam-105b python -m avai.evals.sarvam_smoke
 
-For the full Avvaiyar agent through Sarvam:
-    SANGAM_AGENT_BACKEND=sarvam SANGAM_AGENT_MODEL=sarvam-105b \
-        python -m avai.evals.qa_smoke
+Sarvam is the default backend, so the full Avvaiyar agent runs against it
+without extra env vars:
+    python -m avai.evals.qa_smoke
 """
 
 from __future__ import annotations

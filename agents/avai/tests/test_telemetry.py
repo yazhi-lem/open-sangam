@@ -61,6 +61,11 @@ def test_upstream_traceparent_is_preserved():
 
 
 def test_ask_records_tokens_cost_and_metrics(monkeypatch):
+    # The default backend is Sarvam, whose per-token USD price is a deployment
+    # setting (AVAI_MODEL_*_PRICE_PER_MTOK), not a hardcoded table entry, so
+    # the price is supplied here to exercise the cost attribution path.
+    monkeypatch.setenv("AVAI_MODEL_INPUT_PRICE_PER_MTOK", "0.50")
+    monkeypatch.setenv("AVAI_MODEL_OUTPUT_PRICE_PER_MTOK", "1.50")
     monkeypatch.setattr(
         app_module._RUNNERS["avvaiyar"],
         "run_async",

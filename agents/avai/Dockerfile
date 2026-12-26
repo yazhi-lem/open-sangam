@@ -3,7 +3,7 @@
 # Build from the REPOSITORY ROOT so the corpus and knowledge graph are in the
 # build context:
 #   docker build -f agents/avai/Dockerfile -t avai-api .
-#   docker run -p 8080:8080 -e OPENROUTER_API_KEY=... avai-api
+#   docker run -p 8080:8080 -e SARVAM_API_KEY=... avai-api
 #
 # The e2e VM stack is `docker compose up` from the repo root (services `api`
 # and `dev`); see docs/avai/docker-e2e-vm.md.

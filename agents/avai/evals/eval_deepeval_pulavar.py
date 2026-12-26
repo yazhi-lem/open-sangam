@@ -29,7 +29,7 @@ import dotenv
 # Load environment configuration
 dotenv.load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
-import litellm
+import httpx
 from deepeval.metrics import (
     AnswerRelevancyMetric,
     BaseMetric,
@@ -40,50 +40,79 @@ from deepeval.models import DeepEvalBaseLLM
 from deepeval.test_case import LLMTestCase
 
 from ..citation_validator import PulavarCitationValidator
+from ..sarvam_llm import (
+    AUTH_HEADER,
+    DEFAULT_SARVAM_API_BASE,
+    DEFAULT_SARVAM_MODEL,
+    DEFAULT_TIMEOUT_SECONDS,
+)
 from ..tools.corpus import _VERSE_INDEX, get_verse
 from .pulavar_gold_set import GOLD_SET_CASES
 
 
-class OpenRouterJudgeModel(DeepEvalBaseLLM):
-    """Custom DeepEval LLM judge leveraging OpenRouter backend (gemini-2.5-flash)."""
+class SarvamJudgeModel(DeepEvalBaseLLM):
+    """DeepEval LLM judge on Sarvam's own chat API (sarvam-105b by default)."""
 
     def __init__(self, model_name: Optional[str] = None):
         self.model_name = model_name or os.getenv(
-            "SANGAM_AGENT_MODEL", "google/gemini-2.5-flash"
+            "SANGAM_AGENT_MODEL", DEFAULT_SARVAM_MODEL
         )
-        self.api_key = os.getenv("OPENROUTER_API_KEY")
-        self.api_base = os.getenv(
-            "OPENROUTER_API_BASE", "https://openrouter.ai/api/v1"
-        )
+        self.api_key = os.getenv("SARVAM_API_KEY")
+        self.api_base = os.getenv("SARVAM_API_BASE", DEFAULT_SARVAM_API_BASE)
         super().__init__(model=self.model_name)
 
     def load_model(self):
         return self.model_name
 
+    def _url(self) -> str:
+        return self.api_base.rstrip("/") + "/chat/completions"
+
+    def _headers(self) -> Dict[str, str]:
+        if not self.api_key:
+            raise RuntimeError(
+                "SARVAM_API_KEY is not set; the DeepEval judge needs it."
+            )
+        return {AUTH_HEADER: self.api_key, "Content-Type": "application/json"}
+
+    def _payload(self, prompt: str, schema: Any) -> Dict[str, Any]:
+        payload: Dict[str, Any] = {
+            "model": self.model_name,
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        if schema is not None:
+            schema_json = (
+                schema.model_json_schema()
+                if hasattr(schema, "model_json_schema")
+                else schema
+            )
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "response", "schema": schema_json},
+            }
+        return payload
+
     def generate(self, prompt: str, schema=None, **kwargs) -> str:
-        messages = [{"role": "user", "content": prompt}]
-        resp = litellm.completion(
-            model=f"openrouter/{self.model_name}",
-            messages=messages,
-            api_key=self.api_key,
-            api_base=self.api_base,
-            response_format=schema if schema else None,
+        response = httpx.post(
+            self._url(),
+            json=self._payload(prompt, schema),
+            headers=self._headers(),
+            timeout=DEFAULT_TIMEOUT_SECONDS,
         )
-        return resp.choices[0].message.content
+        response.raise_for_status()
+        return response.json()["choices"][0]["message"].get("content") or ""
 
     async def a_generate(self, prompt: str, schema=None, **kwargs) -> str:
-        messages = [{"role": "user", "content": prompt}]
-        resp = await litellm.acompletion(
-            model=f"openrouter/{self.model_name}",
-            messages=messages,
-            api_key=self.api_key,
-            api_base=self.api_base,
-            response_format=schema if schema else None,
-        )
-        return resp.choices[0].message.content
+        async with httpx.AsyncClient(timeout=DEFAULT_TIMEOUT_SECONDS) as client:
+            response = await client.post(
+                self._url(),
+                json=self._payload(prompt, schema),
+                headers=self._headers(),
+            )
+        response.raise_for_status()
+        return response.json()["choices"][0]["message"].get("content") or ""
 
     def get_model_name(self) -> str:
-        return f"OpenRouter/{self.model_name}"
+        return f"Sarvam/{self.model_name}"
 
 
 # ---------------------------------------------------------------------------
@@ -293,7 +322,7 @@ def build_retrieval_context(case: dict) -> List[str]:
 def run_deepeval_suite(verbose: bool = True) -> Dict[str, Any]:
     """Runs DeepEval evaluation across all 20 test cases."""
     validator = PulavarCitationValidator()
-    judge_model = OpenRouterJudgeModel()
+    judge_model = SarvamJudgeModel()
 
     has_live_judge = bool(judge_model.api_key)
     if verbose:

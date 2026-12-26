@@ -13,7 +13,7 @@ production and running the public demo. It complements
 - **Frontend:** `sangam.yazhi.dev/avai` is visible in production and calls the
   deployed API through `VITE_AVAI_API_URL`.
 - **Health:** readiness is strict — corpus, knowledge graph, tiṇai context,
-  and the OpenRouter secret must all pass before the deploy succeeds.
+  and the Sarvam secret must all pass before the deploy succeeds.
 - **Capability:** the capability endpoint reports all five poets, peer-mesh
   handoffs, workflows, tools, and live corpus/graph counts.
 
@@ -23,7 +23,7 @@ production and running the public demo. It complements
 |---|---|
 | Secret `GCP_SA_KEY` | Service account JSON with `run.admin`, `artifactregistry.writer`, `iam.serviceAccountUser`, `secretmanager.secretAccessor` |
 | Secret `GCP_PROJECT_ID` | Google Cloud project id |
-| Secret Manager | `openrouter-api-key` = production OpenRouter key |
+| Secret Manager | `sarvam-api-key` = production Sarvam subscription key |
 | Secret `VITE_AVAI_API_URL` | Cloud Run service URL printed by the deploy workflow |
 | Artifact Registry | Docker repo `avai` in `asia-south1` (or `vars.AVAI_REGION`) |
 | Variable `AVAI_ALLOWED_ORIGINS` | `https://sangam.yazhi.dev,https://yazhi.dev,https://chat.yazhi.dev` |
@@ -57,7 +57,7 @@ Check the live model path once with a real key:
 
 ```bash
 cd ../agents
-python -m avai.evals.qa_smoke        # real OpenRouter tool-calling smoke
+python -m avai.evals.qa_smoke        # real Sarvam tool-calling smoke
 ```
 
 Run the API locally and verify all four contracts:
@@ -93,7 +93,7 @@ curl -s localhost:8080/avai/capabilities | python -m json.tool
 - [ ] Ask one live question in each workflow: Q&A, search, scenario, imagery.
 - [ ] Citation chip links to a real verse in `/book`.
 - [ ] Rate limit returns a friendly `429` after the configured burst.
-- [ ] Rotate the OpenRouter key if it was ever pasted into a public channel.
+- [ ] Rotate the Sarvam subscription key if it was ever pasted into a public channel.
 
 ## 6. Rollback
 

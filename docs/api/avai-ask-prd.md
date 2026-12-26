@@ -19,8 +19,8 @@ The Avai agent swarm (`agents/avai/`) only runs locally today, via
 `adk run avai` (terminal REPL) or `adk web` (browser dev UI). Neither is
 callable from another service. chat.yazhi.dev needs a stable HTTP contract
 to ask the ஔவையார் (Avvaiyar) Q&A agent questions about Sangam literature and
-get back cited, checkable answers — without embedding Python/ADK or an
-OpenRouter key in chat.yazhi.dev itself.
+get back cited, checkable answers — without embedding Python/ADK or the
+Sarvam subscription key in chat.yazhi.dev itself.
 
 ## 2. Goals (this phase)
 
@@ -33,7 +33,7 @@ OpenRouter key in chat.yazhi.dev itself.
   (`{"message": "..."}`, see `docs/api/api-contracts.md`), so callers already
   integrated with `/translate` and `/analyze-word` don't need a second error
   convention.
-- No new production secrets exposed to chat.yazhi.dev — the OpenRouter/Gemini
+- No new production secrets exposed to chat.yazhi.dev — the Sarvam/Gemini
   key stays server-side, same trust model as the existing
   `GEMINI_API_KEY` Cloud Functions secret.
 
@@ -88,7 +88,7 @@ POST /avai/ask
   "citations": [
     { "verse_id": "kurunthokai_100", "poem": "kurunthokai", "tinai": "kurinji", "poet": "..." }
   ],
-  "metadata": { "model": "openrouter:google/gemini-2.5-flash", "elapsed_ms": 1180, "timestamp": "2026-08-05T10:30:00+00:00" }
+  "metadata": { "model": "sarvam:sarvam-105b", "elapsed_ms": 1180, "timestamp": "2026-08-05T10:30:00+00:00" }
 }
 ```
 
@@ -159,7 +159,7 @@ capability without breaking the contract:
   no API key, consistent with the rest of `avai/tests`.
 - Manually verified end-to-end against a live `uvicorn` process: health
   check, missing-message 400, unimplemented-workflow 501, and a real `qa`
-  call without an `OPENROUTER_API_KEY` configured (confirms the 502 path
+  call without a `SARVAM_API_KEY` configured (confirms the 502 path
   fails gracefully rather than crashing the server).
 - Not yet covered: a live LLM smoke test through the API (the equivalent of
   `evals/qa_smoke.py`, but via HTTP) — worth adding once this deploys

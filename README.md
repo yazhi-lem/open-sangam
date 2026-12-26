@@ -29,7 +29,7 @@ cultural and historical context. Think "Duolingo for ancient literature".
 | Frontend | React 19 + Vite + Tailwind v4, deployed as static files to **Cloudflare Pages** (`sangam.yazhi.dev`) |
 | Corpus | Static JSON in `data/texts/`, validated against verse schema v2 in CI |
 | Data pipeline | Python: scrape → normalize → validate → knowledge graph → vectors |
-| Agents | Google ADK + LiteLLM (OpenRouter, Gemini, Ollama or vLLM), served by FastAPI on Cloud Run |
+| Agents | Google ADK on native Sarvam AI (Gemini, Ollama or vLLM optional), served by FastAPI on Cloud Run |
 
 ## Structure
 

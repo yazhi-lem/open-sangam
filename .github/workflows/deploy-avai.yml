@@ -8,11 +8,11 @@ name: Deploy Avai API to Cloud Run
 #                            run.admin, artifactregistry.writer,
 #                            iam.serviceAccountUser, secretmanager.secretAccessor
 #   secrets.GCP_PROJECT_ID   the Google Cloud project id
-#   Secret Manager secret    backend key: "openrouter-api-key", "sarvam-api-key",
-#                            or "gemini-api-key"
+#   Secret Manager secret    backend key: "sarvam-api-key" (default) or
+#                            "gemini-api-key"
 #   Artifact Registry repo   "avai" (Docker) in the region below
 # Optional repository variables:
-#   vars.AVAI_BACKEND                 openrouter (default), sarvam, or gemini
+#   vars.AVAI_BACKEND                 sarvam (default) or gemini
 #   vars.AVAI_MODEL                   model id; backend default when unset
 #   vars.AVAI_REGION                  default asia-south1 (Mumbai)
 #   vars.AVAI_ALLOWED_ORIGINS         default https://sangam.yazhi.dev,https://yazhi.dev,https://chat.yazhi.dev
@@ -128,7 +128,7 @@ jobs:
           PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
           ALLOWED_ORIGINS: ${{ vars.AVAI_ALLOWED_ORIGINS || 'https://sangam.yazhi.dev,https://yazhi.dev,https://chat.yazhi.dev' }}
           RATE_LIMIT: ${{ vars.AVAI_RATE_LIMIT_PER_MINUTE || '12' }}
-          BACKEND: ${{ vars.AVAI_BACKEND || 'openrouter' }}
+          BACKEND: ${{ vars.AVAI_BACKEND || 'sarvam' }}
           MODEL_OVERRIDE: ${{ vars.AVAI_MODEL }}
           # Name of the Secret Manager secret holding the records URL. Its
           # absence is not a failure (#216 is still open); it is an announced
@@ -149,8 +149,8 @@ jobs:
               secret_flag="GEMINI_API_KEY=gemini-api-key:latest"
               model="${MODEL_OVERRIDE:-gemini-2.5-flash}" ;;
             *)
-              secret_flag="OPENROUTER_API_KEY=openrouter-api-key:latest"
-              model="${MODEL_OVERRIDE:-google/gemini-2.5-flash}" ;;
+              echo "::error::vars.AVAI_BACKEND=$BACKEND is not a supported backend (sarvam or gemini)."
+              exit 1 ;;
           esac
           # Research records: only an explicit URL is durable across revisions
           # (agents/avai/store/records.py). Say which one this revision gets.

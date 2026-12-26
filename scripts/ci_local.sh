@@ -334,11 +334,11 @@ fi
 if [ "$RUN_LIVE" -eq 1 ]; then
 	step "Live smoke (live) — workflow avai-live-smoke.yml"
 	reset_log live
-	note "the workflow pins its default model (google/gemini-2.5-flash) and offers\
- openrouter or gemini only; this run uses SANGAM_AGENT_MODEL and avai config\
+	note "the workflow pins its default model (sarvam-105b) and offers\
+ sarvam or gemini only; this run uses SANGAM_AGENT_MODEL and avai config\
  defaults, so a green local live smoke does not prove that model works"
 	if [ -z "${SANGAM_AGENT_BACKEND:-}" ]; then
-		skip "SANGAM_AGENT_BACKEND is not set (choose openrouter, gemini or sarvam)"
+		skip "SANGAM_AGENT_BACKEND is not set (choose sarvam or gemini)"
 		PARTIAL+=("live (no SANGAM_AGENT_BACKEND)")
 	elif ! ensure_python avai 3.12; then
 		fail "a usable Python for .ci/venv-avai"
@@ -352,7 +352,6 @@ if [ "$RUN_LIVE" -eq 1 ]; then
 		# that behaviour rather than turning a missing secret into a red run.
 		key_var=""
 		case "${SANGAM_AGENT_BACKEND}" in
-		openrouter) key_var="OPENROUTER_API_KEY" ;;
 		gemini) key_var="GEMINI_API_KEY" ;;
 		sarvam) key_var="SARVAM_API_KEY" ;;
 		esac

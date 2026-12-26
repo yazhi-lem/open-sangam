@@ -70,9 +70,9 @@ about answers that chose to speak.
 cd agents
 # 1. capture 100 live answers, one JSON object per line
 #    {"id": "q001", "question": "…", "answer": "…"}
-#    needs a provider: OPENROUTER_API_KEY, or SANGAM_AGENT_BACKEND=gemini with
-#    GEMINI_API_KEY, or a self-hosted backend (ollama / vllm / sarvam, see
-#    agents/avai/config.py); no mock fallback
+#    needs a provider: SARVAM_API_KEY (default backend), or
+#    SANGAM_AGENT_BACKEND=gemini with GEMINI_API_KEY, or a self-hosted backend
+#    (ollama / vllm, see agents/avai/config.py); no mock fallback
 # 2. classify them and write the reviewer's sheet
 python -m avai.evals.citation_gate answers.jsonl --out record.md
 ```

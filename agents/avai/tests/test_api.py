@@ -1,6 +1,6 @@
 """No-LLM tests for the /avai/ask REST API: schema validation, error shapes,
 citation extraction, and session id handling. The agent Runner is monkeypatched
-so this suite runs without an OPENROUTER_API_KEY, matching the rest of
+so this suite runs without a SARVAM_API_KEY, matching the rest of
 avai/tests (see avai/evals/qa_smoke.py for the live-LLM equivalent).
 """
 
