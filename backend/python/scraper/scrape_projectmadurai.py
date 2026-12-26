@@ -28,6 +28,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import time
@@ -36,7 +37,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 from normalizer.corpus_write import write_files
-from normalizer.normalize_all import carries_annotation
+from normalizer.normalize_all import merge_generated_fields
 
 import requests
 from bs4 import BeautifulSoup
@@ -458,9 +459,9 @@ def fill_section(
     ops = _align(existing_texts, pm)
     new_lines: list[dict] = []
     used_existing: set[int] = set()
-    deleted_annotated: list[dict] = []
     added = 0
     repairs = 0
+    deleted = 0
 
     for op, ei, pi in ops:
         if op == "match" and ei is not None:
@@ -478,12 +479,9 @@ def fill_section(
         elif op == "delete" and ei is not None:
             # PM is the completeness authority here: an existing line that
             # did not align is either a corrupted placeholder or a duplicate
-            # introduced by an upstream page-overlap. Preserve any curated
-            # word annotations on the dropped line in `etymologyStale` and
-            # flag `annotationsNeedReview` (matching normalize_all.py #176/#186).
-            for word in existing[ei].get("words", []):
-                if carries_annotation(word):
-                    deleted_annotated.append(dict(word))
+            # introduced by an upstream page-overlap. Surviving word annotations
+            # are carried by surface form below via merge_generated_fields().
+            deleted += 1
             if _is_placeholder(existing_texts[ei]):
                 repairs += 1
 
@@ -492,22 +490,19 @@ def fill_section(
         len(new_lines) != len(existing)
         or added > 0
         or repairs > 0
-        or bool(deleted_annotated)
+        or deleted > 0
     )
     if not dry_run and changed:
+        snapshot = copy.deepcopy(record)
         for number, line in enumerate(new_lines, start=1):
             line["lineNumber"] = number
         record["lines"] = new_lines
         record["sangamTamil"] = "\n".join(line["text"] for line in new_lines)
         if pm_citation not in (record.get("source") or ""):
             record["source"] = f"{record.get('source', '')}; {pm_citation}".strip("; ")
-        if deleted_annotated:
-            stale = [dict(entry) for entry in (record.get("etymologyStale") or [])]
-            stale.extend(deleted_annotated)
-            record["etymologyStale"] = stale
-            record["annotationsNeedReview"] = True
-        if record.get("etymologyMeta"):
-            record["etymologyMeta"] = {**record["etymologyMeta"], "stale": True}
+        # Match surviving word annotations by surface form and park only
+        # genuinely unmatched entries in `etymologyStale` (matching #335/#176).
+        record = merge_generated_fields(record, snapshot)
 
     return record, added, repairs, unresolved
 
@@ -562,11 +557,12 @@ def fill_poem(poem: str, dry_run: bool, force: bool) -> FillReport:
         print(f"  ✓ {poem}: repaired {len(retargeted)} section line-range heading(s)")
 
     pending_writes: dict[Path, str] = {}
-    for path, record in zip(paths, records):
+    for idx, (path, record) in enumerate(zip(paths, records)):
         before = len(record["lines"])
         record, added, repairs, unresolved = fill_section(
             record, pm_lines, pm_citation, dry_run
         )
+        records[idx] = record
         after = len(record["lines"])
         if added or repairs or after != before or record["id"] in retargeted:
             report.sections_touched += 1

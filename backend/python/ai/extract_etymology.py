@@ -271,13 +271,57 @@ def annotate_once(backend, verse: dict) -> list[dict]:
 # --------------------------------------------------------------------------- #
 
 
+def _reconcile_review_queue(record: dict) -> None:
+    """Retire parked annotations whose word carries one again (#186).
+
+    Matches PR #332's ``reconcile_review_queue`` contract: backfills any empty
+    fields on a matched annotated word from its parked copy, consumes at most
+    one parked entry per annotated occurrence, keeps unplaced entries queued,
+    and clears ``etymologyStale`` / ``annotationsNeedReview`` together only
+    when nothing remains queued.
+    """
+    parked = [dict(entry) for entry in (record.get("etymologyStale") or [])]
+    if not parked:
+        return
+
+    by_form: dict[str, list[dict]] = {}
+    for word in flatten_words(record):
+        by_form.setdefault(word.get("form"), []).append(word)
+
+    remaining: list[dict] = []
+    consumed: set[int] = set()
+    for entry in parked:
+        target = next(
+            (
+                word
+                for word in by_form.get(entry.get("form"), [])
+                if any(word.get(f) for f in WORD_FIELDS) and id(word) not in consumed
+            ),
+            None,
+        )
+        if target is None:
+            remaining.append(entry)
+            continue
+        consumed.add(id(target))
+        for field in WORD_FIELDS:
+            if not target.get(field) and entry.get(field):
+                target[field] = entry.get(field)
+
+    if remaining:
+        record["etymologyStale"] = remaining
+        record["annotationsNeedReview"] = True
+        return
+    record.pop("etymologyStale", None)
+    record.pop("annotationsNeedReview", None)
+
+
 def apply_annotations(verse: dict, annotations: list[dict], backend, run_id: str) -> dict:
     """Return the verse with per-word annotations applied and provenance recorded.
 
     Refuses scholar-verified verses so direct callers cannot bypass
-    ``select_batch()`` and demote ``verified`` (#186). Clears stale review
-    queues (``etymologyStale`` / ``annotationsNeedReview``) once a fresh
-    annotation pass lands.
+    ``select_batch()`` and demote ``verified`` (#186). Reconciles stale review
+    queues (``etymologyStale`` / ``annotationsNeedReview``) so filled words
+    leave the queue while missing words and non-null parked fields survive.
 
     `verified` stays false: every AI draft is unverified until a scholar
     reviews it (docs/data-governance.md §2 and §5) — same convention as
@@ -293,9 +337,8 @@ def apply_annotations(verse: dict, annotations: list[dict], backend, run_id: str
         for field in WORD_FIELDS:
             word[field] = annotation[field]
 
+    _reconcile_review_queue(verse)
     verse["verified"] = False
-    verse.pop("etymologyStale", None)
-    verse.pop("annotationsNeedReview", None)
     verse["etymologyMeta"] = {
         "provider": backend.provider,
         "model": backend.model,

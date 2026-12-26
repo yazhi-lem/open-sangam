@@ -293,11 +293,13 @@ def test_apply_annotations_refuses_verified_verse():
 
 
 def test_apply_annotations_clears_etymology_stale_and_review_flag():
-    """#186: a fresh annotation pass clears stale queues and review flags."""
+    """#186: a fresh annotation pass clears matched entries and backfills nulls."""
     verse = {
         "id": "x_03",
         "verified": False,
-        "etymologyStale": [{"form": "old", "root": "r", "urichol": None, "etymology": None, "gloss": "g"}],
+        "etymologyStale": [
+            {"form": "a", "root": "parked-root", "urichol": None, "etymology": None, "gloss": "old-g"}
+        ],
         "annotationsNeedReview": True,
         "etymologyMeta": {"provider": "openrouter", "runId": "old", "stale": True},
         "lines": [
@@ -308,14 +310,45 @@ def test_apply_annotations_clears_etymology_stale_and_review_flag():
             }
         ],
     }
-    annotations = [{"root": "r2", "urichol": None, "etymology": "fresh", "gloss": "g2"}]
+    annotations = [{"root": None, "urichol": None, "etymology": "fresh", "gloss": "g2"}]
     result = pipeline.apply_annotations(verse, annotations, FakeBackend(), "run456")
 
     assert "etymologyStale" not in result
     assert "annotationsNeedReview" not in result
     assert "stale" not in result["etymologyMeta"]
+    assert result["lines"][0]["words"][0]["root"] == "parked-root"
+    assert result["lines"][0]["words"][0]["etymology"] == "fresh"
+    assert result["lines"][0]["words"][0]["gloss"] == "g2"
     assert result["etymologyMeta"]["runId"] == "run456"
     assert result["verified"] is False
+
+
+def test_apply_annotations_keeps_unplaced_parked_entries_queued():
+    """#186/#332: parked entries for absent words stay queued for human review."""
+    verse = {
+        "id": "x_04",
+        "verified": False,
+        "etymologyStale": [
+            {"form": "a", "root": "old-a", "urichol": None, "etymology": None, "gloss": None},
+            {"form": "absent", "root": "keep-me", "urichol": None, "etymology": None, "gloss": "kept"},
+        ],
+        "annotationsNeedReview": True,
+        "lines": [
+            {
+                "words": [
+                    {"form": "a", "root": None, "urichol": None, "etymology": None, "gloss": None}
+                ]
+            }
+        ],
+    }
+    annotations = [{"root": "new-a", "urichol": None, "etymology": "fresh", "gloss": "g"}]
+    result = pipeline.apply_annotations(verse, annotations, FakeBackend(), "run789")
+
+    assert result["annotationsNeedReview"] is True
+    assert result["etymologyStale"] == [
+        {"form": "absent", "root": "keep-me", "urichol": None, "etymology": None, "gloss": "kept"}
+    ]
+    assert result["lines"][0]["words"][0]["root"] == "new-a"
 
 
 def test_force_batch_skips_verified_verse_even_with_stale_review_flags(corpus):
