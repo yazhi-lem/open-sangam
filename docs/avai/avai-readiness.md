@@ -4,6 +4,7 @@ Status: current
 Owner: open-sangam maintainers
 Scope: the சங்க அவை agent council served by `POST /avai/ask` and the ADK path (`adk run` / `adk web`). The reader, library, and corpus pipeline are out of scope.
 Verified: 2026-12-01 against `main@c4928af2`; frontend rows re-checked 2026-12-08 against the open Track E PRs (#188, #189, #190, #191)
+Updated: 2026-12-26 — the default model backend is native Sarvam AI (`sarvam_llm.py`); the OpenRouter gateway was removed
 
 Download: [avai-readiness.pdf](avai-readiness.pdf)
 
@@ -38,7 +39,7 @@ single readiness owner; the plans under `docs/avai/` hold the design rationale.
 | Formal ADK evalset — live run | `avai/evals/avai_v1.evalset.json` (13 cases: routing, citation, abstention, purity, mupporul) and `test_config.json` exist and are checked offline; no live `adk eval` run yet (needs provider and judge keys) | #157 |
 | Silent failure logging | Some Avai failures still lack structured logs | #150 |
 | Injected HTML sanitisation | If Avai renders user/model HTML, `dangerouslySetInnerHTML` paths need sanitising | #149 |
-| Production defaults | Default backend is OpenRouter (foreign API); sessions are memory-only; rate limiting is off by default; image backend is off; auth is optional | — |
+| Production defaults | Default backend is native Sarvam AI (Indian provider); sessions are memory-only; rate limiting is off by default; image backend is off; auth is optional | — |
 | Child safety / release gate | If the panel is child-facing, the org குழந்தை காப்பு gate applies before exposure | — |
 
 ## Track scorecard
@@ -136,7 +137,7 @@ scope. A refusal the reader can rephrase beats an answer they cannot check.
 4. **Formal evals (1–2 d).** Add a structured `adk eval` evalset for routing, citations, abstention, purity, and `mupporul`.
 5. **Frontend (1.5 d + review).** Drop the duplicate JS router, read `/avai/capabilities`, and render `muppal` + `mupporul`. Update #158.
 6. **Ops hardening (1–2 d).** Structured logging (#150), HTML sanitisation if needed (#149), durable session backend, rate limiting, and auth for the deployed environment.
-7. **Sovereign default (3–5 d).** Evaluate a self-hosted model against the gold set and either make it the production default or publish a dated owner waiver. The current OpenRouter default does not satisfy the sovereign default.
+7. **Sovereign default (3–5 d).** The OpenRouter gateway is gone and Sarvam (Indian provider) is the default. To close sovereign fully, evaluate a self-hosted model against the gold set and either make it the production default or publish a dated owner waiver.
 8. **Release gate (1 d).** Child-safety review if the panel is child-facing, approved runbook, rollback, and a final live `adk run` + `adk web` smoke.
 
 Estimated remaining: **~10–15 engineering days plus 2–3 review days**, excluding

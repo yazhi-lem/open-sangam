@@ -87,7 +87,7 @@ Neither rule touches an anchor or a success threshold. Rubric v1.1 is the first 
 5. Rerun the same 30 prompts with identical settings and the same rubric.
 6. Report gains, regressions, citation failures and what was deliberately not changed.
 
-**Which backend the baseline runs on.** The runner captures against whatever `SANGAM_AGENT_BACKEND` is set, and the report records the backend and model in `settings.model`. A baseline on a foreign provider (`openrouter:`, `gemini:`) describes a deployment we do not ship (தற்சார்பு), so round 1 is tuned against the model intended for production. If the first baseline uses another backend, its numbers are a reference point only and must not be compared with a sovereign-model round — this is the lead's open question, recorded here rather than decided.
+**Which backend the baseline runs on.** The runner captures against whatever `SANGAM_AGENT_BACKEND` is set, and the report records the backend and model in `settings.model`. A baseline on a foreign provider (`gemini:`) describes a deployment we do not ship (தற்சார்பு), so round 1 is tuned against the model intended for production. If the first baseline uses another backend, its numbers are a reference point only and must not be compared with a sovereign-model round — this is the lead's open question, recorded here rather than decided.
 
 ## Blockers found before the baseline
 

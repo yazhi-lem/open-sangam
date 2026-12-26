@@ -6,7 +6,7 @@ pytest==8.4.2
 # REST API (POST /avai/ask) — see api/app.py
 fastapi==0.141.1
 uvicorn[standard]==0.52.1
-httpx==0.28.1  # fastapi.testclient (tests/test_api.py), not used at runtime
+httpx==0.28.1  # native Sarvam chat client (sarvam_llm.py) + fastapi.testclient
 
 # Durable sessions + distributed rate limiting (persistence.py, rate_limit.py)
 sqlalchemy>=2.0,<3
@@ -16,6 +16,7 @@ redis>=5.2,<7
 # Evaluation framework (DeepEval LLM judges & metrics)
 deepeval==4.2.7
 
-# Sarvam AI SDK — direct chat smoke test (avai/evals/sarvam_smoke.py).
-# The agent itself reaches Sarvam through LiteLLM, so this is not a runtime dep.
+# Sarvam AI SDK — the independent single-call smoke test
+# (avai/evals/sarvam_smoke.py). The agent reaches Sarvam through sarvam_llm.py
+# (httpx), so this SDK is a dev-only check, not a runtime dep.
 sarvamai==0.1.43

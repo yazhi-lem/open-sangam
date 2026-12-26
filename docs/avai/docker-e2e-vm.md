@@ -34,8 +34,8 @@ in the request path.
 
 ```bash
 cp .env.example .env
-# edit .env: set OPENROUTER_API_KEY (or SARVAM_API_KEY / GEMINI_API_KEY and
-# matching SANGAM_AGENT_BACKEND), IMAGE_TAG, ports if needed
+# edit .env: set SARVAM_API_KEY (or GEMINI_API_KEY and matching
+# SANGAM_AGENT_BACKEND), IMAGE_TAG, ports if needed
 ```
 
 Root `.env.example` documents every compose variable. Provider keys are only
@@ -49,9 +49,9 @@ Key variables:
 | `IMAGE_TAG` | `local` | both images | Tag builds with a commit SHA on the VM |
 | `API_PORT` | `8080` | host publish | Host port for the API |
 | `FRONTEND_PORT` | `5173` | host publish | Host port for the dev console |
-| `SANGAM_AGENT_BACKEND` | `openrouter` | api | `openrouter`, `sarvam`, `gemini`, `ollama`, `vllm` |
-| `SANGAM_AGENT_MODEL` | `google/gemini-2.5-flash` | api | Model id for the backend |
-| `OPENROUTER_API_KEY` / `SARVAM_API_KEY` / `GEMINI_API_KEY` | empty | api | Provider credential matching the backend |
+| `SANGAM_AGENT_BACKEND` | `sarvam` | api | `sarvam`, `gemini`, `ollama`, `vllm` |
+| `SANGAM_AGENT_MODEL` | `sarvam-105b` | api | Model id for the backend |
+| `SARVAM_API_KEY` / `GEMINI_API_KEY` | empty | api | Provider credential matching the backend |
 | `SANGAM_MODEL_API_BASE` | backend default | api | Self-hosted endpoint for `ollama` / `vllm` |
 | `AVAI_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | api | Comma-separated CORS origins for direct API calls |
 | `AVAI_RATE_LIMIT_PER_MINUTE` | `0` | api | `/avai/ask` limit per client per minute; `0` off |

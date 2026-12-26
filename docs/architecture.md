@@ -14,7 +14,7 @@ Browser ──HTTPS──► Cloudflare Pages (sangam.yazhi.dev)
                        citation validator · rate limit · telemetry
                               │
                               ▼
-                     model backend (LiteLLM: OpenRouter · Gemini · Ollama · vLLM)
+                     model backend (native Sarvam AI · Gemini · Ollama · vLLM)
 
 No Cloud Functions are deployed. `/translate` and `/analyze-word` were removed; the reader resolves glosses from the corpus only.
 Firestore: rules exist, but no data (the reader ships static JSON)

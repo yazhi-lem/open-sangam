@@ -124,7 +124,7 @@ no API key, so it tests the validator and the abstention policy, not a live mode
 
 ## 7. DeepEval Multi-Dimensional Evaluation
 
-DeepEval 4.2.7 over the same 20 cases. The LLM judge (Gemini 2.5 Flash via OpenRouter, needs `OPENROUTER_API_KEY`)
+DeepEval 4.2.7 over the same 20 cases. The LLM judge (`sarvam-105b` via Sarvam's own API, needs `SARVAM_API_KEY`)
 scores relevancy, faithfulness and hallucination. Custom deterministic metrics score citation correctness, claim
 grounding and abstention. Without a key, only the deterministic metrics run; no judge scores are invented.
 

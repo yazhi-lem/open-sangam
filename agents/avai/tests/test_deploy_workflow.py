@@ -83,7 +83,7 @@ def _run_deploy(
         "PROJECT_ID": "yazhi-test",
         "ALLOWED_ORIGINS": "https://sangam.yazhi.dev,https://yazhi.dev",
         "RATE_LIMIT": "12",
-        "BACKEND": "openrouter",
+        "BACKEND": "sarvam",
         "MODEL_OVERRIDE": "",
         "RECORDS_SECRET": records_secret,
         "LEGACY_RECORDS_URL": legacy_records_url,
@@ -119,7 +119,7 @@ def test_a_pipe_in_the_records_password_cannot_split_the_env_list(tmp_path):
     secrets = _flag_value(deploy, "--set-secrets")
     assert "AVAI_RECORDS_DATABASE_URL=avai-records-database-url:latest" in secrets
     # The provider key still rides the same flag.
-    assert "OPENROUTER_API_KEY=openrouter-api-key:latest" in secrets
+    assert "SARVAM_API_KEY=sarvam-api-key:latest" in secrets
     assert "RECORDS_STATE=durable" in _env
     assert "durable" in summary
 
@@ -128,7 +128,7 @@ def test_an_unset_records_secret_is_announced_not_silent(tmp_path):
     calls, env, summary = _run_deploy(tmp_path, records_secret="")
     deploy = next(call for call in calls if "run deploy" in call)
     assert "AVAI_RECORDS_DATABASE_URL" not in _flag_value(deploy, "--set-secrets")
-    assert _flag_value(deploy, "--set-secrets") == "OPENROUTER_API_KEY=openrouter-api-key:latest"
+    assert _flag_value(deploy, "--set-secrets") == "SARVAM_API_KEY=sarvam-api-key:latest"
     assert "RECORDS_STATE=ephemeral" in env
     assert "ephemeral" in summary
 

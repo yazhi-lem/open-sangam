@@ -79,7 +79,6 @@ ENV_VARS = (
     "SANGAM_AGENT_BACKEND",
     "SANGAM_AGENT_MODEL",
     "SANGAM_MODEL_API_BASE",
-    "OPENROUTER_API_BASE",
     "SARVAM_API_BASE",
     # Recorded because the run defaults it rather than forcing it: a caller's
     # warm-box rate limit survives, so a 429 must be visible in the report.
