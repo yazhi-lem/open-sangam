@@ -28,12 +28,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import time
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 from pathlib import Path
+
+from normalizer.corpus_write import write_files
+from normalizer.normalize_all import merge_generated_fields
 
 import requests
 from bs4 import BeautifulSoup
@@ -312,19 +316,44 @@ def _retarget_sections(
                     best_start = start
         proposed.append(best_start if best_score >= 0.6 else None)
 
+    # Verified sections anchor their own ranges so unverified neighbours
+    # cannot be pulled across a frozen citation boundary (#186).
+    for i, rec in enumerate(ordered):
+        if rec.get("verified"):
+            proposed[i] = rec["lineStart"]
+
     # Fill gaps in the proposal from neighbouring sections, then make every
     # range contiguous so a bad match cannot silently overlap another section.
     for i, start in enumerate(proposed):
         if start is not None:
             continue
+        prev_rec = ordered[i - 1] if i > 0 else None
+        if prev_rec and prev_rec.get("verified"):
+            proposed[i] = prev_rec["lineEnd"] + 1
+            continue
         prev = next((s for s in reversed(proposed[:i]) if s is not None), None)
         proposed[i] = prev + 1 if prev is not None else 1
 
     for i, rec in enumerate(ordered):
-        start = proposed[i] or 1
+        if rec.get("verified"):
+            continue
+        min_start = 1
+        for prev_rec in reversed(ordered[:i]):
+            if prev_rec.get("verified"):
+                min_start = prev_rec["lineEnd"] + 1
+                break
+        max_end = total
+        for next_rec in ordered[i + 1 :]:
+            if next_rec.get("verified"):
+                max_end = next_rec["lineStart"] - 1
+                break
+
+        start = max(proposed[i] or 1, min_start)
         end = (proposed[i + 1] - 1) if i + 1 < len(proposed) else total
+        end = min(end, max_end)
         if end < start:
-            end = start
+            # No non-overlapping range remains between frozen verified sections.
+            continue
         if rec.get("lineStart") != start or rec.get("lineEnd") != end:
             rec["lineStart"] = start
             rec["lineEnd"] = end
@@ -406,6 +435,10 @@ def fill_section(
     record: dict, pm_lines: list[str | None], pm_citation: str, dry_run: bool
 ) -> tuple[dict, int, int, int]:
     """Return (updated_record, lines_added, repairs, unresolved)."""
+    # Never mutate a scholar-verified section (#186).
+    if record.get("verified"):
+        return record, 0, 0, 0
+
     start, end = record["lineStart"], record["lineEnd"]
     expected_len = end - start + 1
     # Complete sections are left byte-for-byte untouched so word annotations
@@ -428,6 +461,7 @@ def fill_section(
     used_existing: set[int] = set()
     added = 0
     repairs = 0
+    deleted = 0
 
     for op, ei, pi in ops:
         if op == "match" and ei is not None:
@@ -445,39 +479,59 @@ def fill_section(
         elif op == "delete" and ei is not None:
             # PM is the completeness authority here: an existing line that
             # did not align is either a corrupted placeholder or a duplicate
-            # introduced by an upstream page-overlap. Drop it; the matching
-            # PM line is emitted by an ("insert", ...) op.
+            # introduced by an upstream page-overlap. Surviving word annotations
+            # are carried by surface form below via merge_generated_fields().
+            deleted += 1
             if _is_placeholder(existing_texts[ei]):
                 repairs += 1
 
     unresolved = max(0, (end - start + 1) - len(new_lines))
-    if not dry_run and len(new_lines) != len(existing):
+    changed = (
+        len(new_lines) != len(existing)
+        or added > 0
+        or repairs > 0
+        or deleted > 0
+    )
+    if not dry_run and changed:
+        snapshot = copy.deepcopy(record)
         for number, line in enumerate(new_lines, start=1):
             line["lineNumber"] = number
         record["lines"] = new_lines
         record["sangamTamil"] = "\n".join(line["text"] for line in new_lines)
         if pm_citation not in (record.get("source") or ""):
             record["source"] = f"{record.get('source', '')}; {pm_citation}".strip("; ")
+        # Match surviving word annotations by surface form and park only
+        # genuinely unmatched entries in `etymologyStale` (matching #335/#176).
+        record = merge_generated_fields(record, snapshot)
 
     return record, added, repairs, unresolved
 
 
-def refresh_poem_artifacts(poem: str, records: list[dict]) -> None:
-    """Rebuild the combined JSON + datapackage from normalized records."""
+def _build_poem_artifact_writes(poem: str, records: list[dict]) -> dict[Path, str]:
+    """Return the combined JSON + datapackage payloads for atomic writing."""
     poem_dir = DATA_BASE / poem
     combined = poem_dir / f"{poem}.json"
-    combined.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+    pending: dict[Path, str] = {
+        combined: json.dumps(records, ensure_ascii=False, indent=2)
+    }
 
     try:
         from normalizer.normalize_all import build_datapackage
         from scraper.registry import POEM_BY_ID
 
         dp = build_datapackage(POEM_BY_ID[poem], records)
-        (poem_dir / "datapackage.json").write_text(
-            json.dumps(dp, ensure_ascii=False, indent=2), encoding="utf-8"
+        pending[poem_dir / "datapackage.json"] = json.dumps(
+            dp, ensure_ascii=False, indent=2
         )
     except Exception as exc:  # pragma: no cover - metadata refresh is best effort
         print(f"    ⚠ could not rebuild datapackage: {exc}")
+
+    return pending
+
+
+def refresh_poem_artifacts(poem: str, records: list[dict]) -> None:
+    """Rebuild the combined JSON + datapackage from normalized records."""
+    write_files(_build_poem_artifact_writes(poem, records))
 
 
 def fill_poem(poem: str, dry_run: bool, force: bool) -> FillReport:
@@ -494,21 +548,21 @@ def fill_poem(poem: str, dry_run: bool, force: bool) -> FillReport:
         )
 
     norm_dir = DATA_BASE / poem / "normalized"
-    records = []
-    for path in sorted(norm_dir.glob("*.json")):
-        record = json.loads(path.read_text(encoding="utf-8"))
-        records.append(record)
+    paths = sorted(norm_dir.glob("*.json"))
+    records = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
 
     pm_citation = f"Project Madurai {PM_SOURCES[poem][0]}"
     retargeted = _retarget_sections(records, pm_lines, total)
     if retargeted:
         print(f"  ✓ {poem}: repaired {len(retargeted)} section line-range heading(s)")
 
-    for path, record in zip(sorted(norm_dir.glob("*.json")), records):
+    pending_writes: dict[Path, str] = {}
+    for idx, (path, record) in enumerate(zip(paths, records)):
         before = len(record["lines"])
         record, added, repairs, unresolved = fill_section(
             record, pm_lines, pm_citation, dry_run
         )
+        records[idx] = record
         after = len(record["lines"])
         if added or repairs or after != before or record["id"] in retargeted:
             report.sections_touched += 1
@@ -516,12 +570,11 @@ def fill_poem(poem: str, dry_run: bool, force: bool) -> FillReport:
             report.placeholder_repairs += repairs
             report.unresolved += unresolved
             if not dry_run:
-                path.write_text(
-                    json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
+                pending_writes[path] = json.dumps(record, ensure_ascii=False, indent=2)
 
     if not dry_run:
-        refresh_poem_artifacts(poem, records)
+        pending_writes.update(_build_poem_artifact_writes(poem, records))
+        write_files(pending_writes)
 
     print(
         f"  ✓ {poem}: {report.sections_touched} section(s), "
@@ -586,8 +639,8 @@ def update_known_gaps(dry_run: bool) -> None:
     if not data["rangeIssues"]:
         print("  known_line_gaps.json: no heading-range defects remain")
     if not dry_run:
-        KNOWN_GAPS_PATH.write_text(
-            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        write_files(
+            {KNOWN_GAPS_PATH: json.dumps(data, ensure_ascii=False, indent=2) + "\n"}
         )
 
 

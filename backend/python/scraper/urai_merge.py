@@ -27,6 +27,10 @@ MISSING = "missing"
 def merge_urai(record: dict, extracted: Optional[str]) -> str:
     """Store *extracted* into ``record["urai"]`` without erasing a stored one.
 
+    Scholar-verified records (``record.get("verified")``) with a non-empty
+    stored commentary are always preserved untouched, even when *extracted*
+    is non-empty (#186).
+
     Args:
         record: The normalized verse record, updated in place.
         extracted: Commentary text from this scrape, or None/empty when the
@@ -35,11 +39,14 @@ def merge_urai(record: dict, extracted: Optional[str]) -> str:
     Returns:
         ``UPDATED``, ``PRESERVED`` or ``MISSING`` (see the module docstring).
     """
+    stored = record.get("urai")
+    has_stored = bool(stored and str(stored).strip())
+    if record.get("verified") and has_stored:
+        return PRESERVED
     if extracted and str(extracted).strip():
         record["urai"] = extracted
         return UPDATED
-    stored = record.get("urai")
-    if stored and str(stored).strip():
+    if has_stored:
         return PRESERVED
     record["urai"] = None
     return MISSING
