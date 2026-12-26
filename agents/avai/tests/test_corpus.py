@@ -740,3 +740,34 @@ def test_search_verses_cache_ignores_stale_entry_when_record_replaced(monkeypatc
     results = corpus.search_verses("தொடு", limit=5)
     assert [r["id"] for r in results] == ["kurunthokai_100"]
     assert corpus.search_verses("அருவி", limit=5) == []
+
+
+def test_search_verses_cache_handles_in_place_mutation(monkeypatch):
+    import avai.tools.corpus as corpus
+
+    original = corpus._VERSE_INDEX["kurunthokai_100"]
+    replaced = {
+        **original,
+        "sangamTamil": "சோதனைத்தொடு புதிய சொல்",
+        "urai": "",
+        "english": "",
+        "culturalNotes": [],
+    }
+    inserted = {
+        "id": "synth_inplace_001",
+        "poem": "synth",
+        "number": 1,
+        "tinai": "kurinji",
+        "poet": "கபிலர்",
+        "sangamTamil": "புதியசேர்க்கை தனித்தமிழ்",
+        "urai": "",
+        "english": "",
+        "culturalNotes": [],
+    }
+    monkeypatch.setitem(corpus._VERSE_INDEX, "kurunthokai_100", replaced)
+    monkeypatch.setitem(corpus._VERSE_INDEX, "synth_inplace_001", inserted)
+
+    replaced_hits = [r["id"] for r in corpus.search_verses("சோதனைத்தொடு", limit=5)]
+    assert replaced_hits == ["kurunthokai_100"]
+    inserted_hits = [r["id"] for r in corpus.search_verses("புதியசேர்க்கை", limit=5)]
+    assert inserted_hits == ["synth_inplace_001"]

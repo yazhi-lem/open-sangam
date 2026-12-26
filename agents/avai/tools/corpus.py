@@ -47,9 +47,9 @@ def _verse_search_text(verse: dict) -> str:
     return normalize_tamil_text(haystack).lower()
 
 
-_SEARCH_HAYSTACKS_SOURCE = _VERSE_INDEX
+_SEARCH_HAYSTACKS_RECORDS = dict(_VERSE_INDEX)
 _SEARCH_HAYSTACKS = {
-    vid: _verse_search_text(verse) for vid, verse in _VERSE_INDEX.items()
+    vid: _verse_search_text(verse) for vid, verse in _SEARCH_HAYSTACKS_RECORDS.items()
 }
 
 
@@ -340,7 +340,6 @@ def search_verses(
                 return []
             exact_verse = stored
             results.append({**_trim(stored), "exact_match": True})
-    use_cached_haystacks = _VERSE_INDEX is _SEARCH_HAYSTACKS_SOURCE
     for vid, verse in _VERSE_INDEX.items():
         # The limit is an invariant of the result list, not something to check
         # after appending: an exact match is already in ``results``, so a
@@ -353,7 +352,7 @@ def search_verses(
             continue
         if poem and verse.get("poem") != poem:
             continue
-        if use_cached_haystacks or _SEARCH_HAYSTACKS_SOURCE.get(vid) is verse:
+        if _SEARCH_HAYSTACKS_RECORDS.get(vid) is verse:
             haystack_lower = _SEARCH_HAYSTACKS[vid]
         else:
             haystack_lower = _verse_search_text(verse)
