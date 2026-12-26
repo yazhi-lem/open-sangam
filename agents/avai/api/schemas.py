@@ -74,8 +74,8 @@ class AskRequest(BaseModel):
         description=(
             "Optional override for strict scholarly citation/scope/purity gating. "
             "Defaults to AVAI_STRICT_MODE, which is strict (True) unless the operator set "
-            "AVAI_STRICT_MODE=0. False is opt-in personal Agam/Puram mode; True can tighten a "
-            "deployment, never weaken one that is strict."
+            "AVAI_STRICT_MODE=0 (personal Agam/Puram mode). True can tighten a deployment. "
+            "Literature questions are always strict; false never switches off a gate."
         ),
     )
     context: AskContext = Field(default_factory=AskContext)
@@ -159,6 +159,10 @@ class AskResponse(BaseModel):
     pulavar_answer: Optional[PulavarAnswer] = None
     # Advisory in personal mode; blocking when strict=true / AVAI_STRICT_MODE=1.
     muppal: Optional[MuppalVerdict] = None
+    care_notice: bool = Field(
+        default=False,
+        description="True when the reply is the fixed helpline message; clients must not save or decorate it.",
+    )
 
 
 DiscussionPulavar = Literal["avvaiyar", "kapilar", "paranar", "tholkappiyar"]
@@ -189,8 +193,8 @@ class DiscussRequest(BaseModel):
         description=(
             "Optional override for strict own-poem citation enforcement. "
             "Defaults to AVAI_STRICT_MODE, which is strict (True) unless the operator set "
-            "AVAI_STRICT_MODE=0. False is opt-in lenient wellness/discussion mode; True can tighten "
-            "a deployment, never weaken one that is strict."
+            "AVAI_STRICT_MODE=0 (lenient wellness/discussion mode). True can tighten a deployment. "
+            "Literature questions are always strict; false never switches off a gate."
         ),
     )
 
@@ -227,6 +231,10 @@ class DiscussMetadata(BaseModel):
 class DiscussResponse(BaseModel):
     discussion: AvaiDiscussion
     metadata: DiscussMetadata
+    care_notice: bool = Field(
+        default=False,
+        description="True when the summary is the fixed helpline message; clients must not save or decorate it.",
+    )
 
 
 class AnnotationRequest(BaseModel):

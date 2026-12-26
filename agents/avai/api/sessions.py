@@ -28,6 +28,9 @@ class _SessionRecord:
     # nothing of its own, so the scope rule needs the conversation to know the
     # subject (#250).
     in_scope: bool = False
+    # Whether the latest turn was a literature question, so a short follow-up
+    # ("ஏன்?") keeps the same citation rule.
+    literature: bool = False
 
 
 _sessions: dict[tuple[str, str], _SessionRecord] = {}
@@ -67,6 +70,18 @@ def conversation_in_scope(session_id: str | None, user_id: str | None = None) ->
     return any(
         record.in_scope for (_, sid), record in _sessions.items() if sid == session_id
     )
+
+
+def set_literature(session_id: str, user_id: str, value: bool) -> None:
+    """Remember whether this session's latest turn was a literature question."""
+    record = _sessions.get((user_id, session_id))
+    if record is not None:
+        record.literature = value
+
+
+def is_literature(session_id: str | None, user_id: str) -> bool:
+    record = _sessions.get((user_id, session_id)) if session_id else None
+    return bool(record and record.literature)
 
 
 def exists(session_id: str, user_id: str | None = None) -> bool:

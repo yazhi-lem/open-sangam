@@ -13,7 +13,7 @@ import logging
 import re
 import unicodedata
 from dataclasses import dataclass
-from typing import Any, List, Mapping, Optional, Tuple
+from typing import Any, Callable, List, Mapping, Optional, Tuple
 
 from . import telemetry
 from .schemas import (
@@ -37,39 +37,69 @@ _INLINE_CITATION_REGEX = re.compile(r"\[\^?(\d+|[a-z0-9_-]+)\]", re.IGNORECASE)
 _FOOTNOTE_DEF_REGEX = re.compile(
     r"^\[\^?(\d+|[a-z0-9_-]+)\]:\s*(.+)$", re.MULTILINE
 )
-# A verse id written inside brackets, e.g. ``[not_a_poem_999]``.
-_BRACKETED_SOURCE_ID_REGEX = re.compile(r"[a-z0-9]+(?:_[a-z0-9]+)*_\d{1,4}")
+# Anything shaped like a verse id, including one with extra underscores such as
+# ``not_a_poem_999``. Personal mode uses it both to verify and to strip.
+_CLAIMED_SOURCE_REGEX = re.compile(
+    r"(?<!\w)[a-z0-9]+(?:_[a-z0-9]+)*_\d{1,4}(?!\w)", re.IGNORECASE
+)
+# Markdown links and images, and bare URLs: ``scene_12.png`` there is no citation.
+_LINK_REGEX = re.compile(r"!?\[[^\[\]\n]*\]\([^()\s]*\)|https?://\S+")
+_BRACKET_GROUP_REGEX = re.compile(r"\[([^\[\]\n]+)\]")
 
 
 _PUNCTUATION_STRIP_REGEX = re.compile(r"[\s\.,;:!?\"'“”‘’—–\(\)\[\]{}]+")
 
 
+def _outside_links(text: str, edit: "Callable[[str], str]") -> str:
+    """Apply ``edit`` to the prose of ``text`` and leave links untouched."""
+    pieces, end = [], 0
+    for link in _LINK_REGEX.finditer(text):
+        pieces += [edit(text[end : link.start()]), link.group(0)]
+        end = link.end()
+    return "".join([*pieces, edit(text[end:])])
+
+
 def _strip_unverified_references(
-    text: str, dropped_ids: "list[str]", kept_footnote_keys: set[str]
+    text: str, verified_ids: set[str], kept_footnote_keys: set[str]
 ) -> str:
     """Remove fabricated verse IDs and footnote markers left without a definition.
 
     Personal mode keeps the reply but never keeps a reference it could not
-    verify: a bare ``kurunthokai_999`` that does not exist is dropped from the
-    prose, and a ``[^2]`` whose definition pointed only at a fake ID is dropped
-    with it so no dangling marker survives (#288 review, item 2).
+    verify: a ``kurunthokai_9999`` that does not exist is dropped from the prose,
+    and a ``[^2]`` whose definition pointed only at a fake ID is dropped with it
+    so no dangling marker survives (#288 review, item 2). In a mixed list such as
+    ``[kurunthokai_40, kurunthokai_9999]`` the real ID stays.
     """
-    cleaned = text
-    for vid in dict.fromkeys(dropped_ids):
-        pattern = re.escape(vid)
-        # A bracketed reference such as ``[not_a_poem_999]`` matches only as a
-        # whole group: the regex that found ``poem_999`` inside it has a word
-        # boundary the bracket text itself does not.
-        cleaned = re.sub(rf"\[[^\[\]]*{pattern}[^\[\]]*\]", "", cleaned, flags=re.IGNORECASE)
-        cleaned = re.sub(pattern, "", cleaned, flags=re.IGNORECASE)
 
-    def _marker(match: "re.Match[str]") -> str:
-        return match.group(0) if match.group(1) in kept_footnote_keys else ""
+    def _is_dead(part: str) -> bool:
+        key = part.removeprefix("^")
+        if key.lower() in verified_ids:
+            return False
+        if part.startswith("^"):
+            return key not in kept_footnote_keys
+        return bool(_CLAIMED_SOURCE_REGEX.fullmatch(key))
 
-    cleaned = re.sub(r"\[\^([^\]]+)\]", _marker, cleaned)
+    def _group(match: "re.Match[str]") -> str:
+        parts = [part.strip() for part in match.group(1).split(",")]
+        kept = [part for part in parts if not _is_dead(part)]
+        if len(kept) == len(parts):
+            return match.group(0)
+        return f"[{', '.join(kept)}]" if kept else ""
+
+    def _bare(match: "re.Match[str]") -> str:
+        return match.group(0) if match.group(0).lower() in verified_ids else ""
+
+    def _edit(prose: str) -> str:
+        prose = _BRACKET_GROUP_REGEX.sub(_group, prose)
+        return _CLAIMED_SOURCE_REGEX.sub(_bare, prose)
+
+    cleaned = _outside_links(text, _edit)
+    if cleaned == text:
+        return text.strip()
     cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
     cleaned = re.sub(r"[ \t]+([.,;:!?])", r"\1", cleaned)
     return cleaned.strip()
+
 
 _POET_NAME_STRIP = " \t.,;:!?\"'“”‘’—–()[]{}"
 
@@ -1480,20 +1510,10 @@ class PulavarCitationValidator:
 
         footnotes = parsed.get("raw_footnotes") or {}
         candidate_ids: list[str] = []
-        for match in _VERSE_ID_REGEX.findall(answer_text):
-            candidate_ids.append(match.lower())
-        # A bracketed reference such as ``[not_a_poem_999]`` hides its id from
-        # the word-boundary regex above, so it would survive as an unverified
-        # citation-shaped token. Any bracketed ``word_999`` is a claimed source:
-        # it gets verified or dropped like any other.
-        for inline in _INLINE_CITATION_REGEX.finditer(answer_text):
-            token = inline.group(1).lower()
-            if _BRACKETED_SOURCE_ID_REGEX.fullmatch(token):
-                candidate_ids.append(token)
-        for target in footnotes.values():
-            if isinstance(target, str):
-                for match in _VERSE_ID_REGEX.findall(target):
-                    candidate_ids.append(match.lower())
+        for text in (answer_text, *footnotes.values()):
+            if isinstance(text, str):
+                prose = _LINK_REGEX.sub(" ", text)
+                candidate_ids += [m.lower() for m in _CLAIMED_SOURCE_REGEX.findall(prose)]
 
         verified_citations: list[PulavarCitation] = []
         dropped_ids: list[str] = []
@@ -1552,17 +1572,18 @@ class PulavarCitationValidator:
             )
 
         # Keep valid footnote definitions; drop lines pointing only to fake ids.
+        verified_ids = {c.source_id.lower() for c in verified_citations}
         kept_defs = []
         kept_keys: set[str] = set()
         for key, target in footnotes.items():
             if not isinstance(target, str):
                 continue
             vids = [v.lower() for v in _VERSE_ID_REGEX.findall(target)]
-            valid_vids = [v for v in vids if any(c.source_id.lower() == v for c in verified_citations)]
+            valid_vids = [v for v in vids if v in verified_ids]
             if valid_vids:
                 kept_defs.append(f"[^{key}]: {', '.join(dict.fromkeys(valid_vids))}")
                 kept_keys.add(key)
-        final_text = _strip_unverified_references(answer_text, dropped_ids, kept_keys)
+        final_text = _strip_unverified_references(answer_text, verified_ids, kept_keys)
         if kept_defs:
             final_text = f"{final_text}\n\n" + "\n".join(kept_defs)
 

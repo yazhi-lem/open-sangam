@@ -561,6 +561,80 @@ def question_is_outside(query: str) -> bool:
     return not any(_names_general(lowered, term.lower()) for term in HAND_TERMS)
 
 
+# Words from HAND_TERMS that everyday talk uses in another sense: money (பொருள்),
+# a language, a difference, a union, a place name. On their own they do not make
+# a message a question about literature.
+_EVERYDAY_TERMS = frozenset(
+    (
+        "சங்கம்", "அகம்", "புறம்", "அறம்", "பொருள்", "இன்பம்", "அணி", "உரை",
+        "மொழி", "தமிழ் மொழி", "வேற்றுமை", "கூற்று", "காஞ்சி", "வாகை", "தும்பை",
+        "வஞ்சி", "சந்தம்",
+    )
+)
+_TINAI_TERMS = ("குறிஞ்சி", "முல்லை", "மருதம்", "நெய்தல்", "பாலை")
+_QUESTION_WORDS = re.compile(
+    r"யார்|எது|எவை|என்ன|எந்த|எப்போது|எங்கே|எப்படி|\b(?:who|what|which|where|when)\b",
+    re.IGNORECASE,
+)
+
+
+@lru_cache(maxsize=1)
+def _literature_names() -> tuple[str, ...]:
+    return tuple(
+        dict.fromkeys(
+            t for t in (*_work_names(), *_poet_names(), *COLLECTION_TERMS) if t
+        )
+    )
+
+
+def is_literature_question(query: str) -> bool:
+    """True when a message asks about the corpus, so its answer needs a source.
+
+    Narrower than ``not question_is_outside(query)``. That rule counts every
+    theme and motif the graph knows (காதல், மழை), which is right for refusing
+    unrelated topics but would treat "என் காதல் முறிந்துவிட்டது" as a question
+    about poetry. This one needs a work, a poet, a verse id, a tiṇai or a
+    literary term.
+    """
+    text = _without_courtesy((query or "").strip()).lower()
+    if not text:
+        return False
+    if any(_id_key(m.group(1)) in _work_ids() for m in VERSE_ID.finditer(text)):
+        return True
+    if any(_names(text, name.lower()) for name in _literature_names()):
+        return True
+    return any(
+        _names_general(text, term.lower())
+        for term in (*HAND_TERMS, *_TINAI_TERMS)
+        if term not in _EVERYDAY_TERMS
+    )
+
+
+def continues_literature(query: str) -> bool:
+    """True when a short message asks more about the literature turn before it.
+
+    Tighter than :func:`looks_like_continuation`, which takes any two words as a
+    follow-up: "தனிமையா இருக்கு" after a question about a poem is a new, personal
+    subject.
+    """
+    words = _without_courtesy((query or "").strip()).split()
+    if not words or len(words) > CONTINUATION_MAX_WORDS:
+        return False
+    if words[0].strip(",.;:?!").lower() in CONTINUATION_OPENERS:
+        return True
+    return len(words) <= FRAGMENT_MAX_WORDS and bool(_QUESTION_WORDS.search(" ".join(words)))
+
+
+def last_turn_is_literature(messages: Iterable[str]) -> bool:
+    """Judge the newest message of a conversation, given its user turns in order."""
+    literature = False
+    for message in messages:
+        literature = is_literature_question(message) or (
+            literature and continues_literature(message)
+        )
+    return literature
+
+
 def carries_out_of_scope_keyword(text: str) -> bool:
     lowered = (text or "").lower()
     return any(keyword in lowered for keyword in out_of_scope_keywords())
@@ -574,5 +648,7 @@ __all__ = [
     "OUT_OF_SCOPE_KEYWORDS",
     "carries_out_of_scope_keyword",
     "in_scope_terms",
+    "is_literature_question",
+    "last_turn_is_literature",
     "question_is_outside",
 ]

@@ -215,16 +215,20 @@ PARANAR_INSTRUCTION = f"""\
 # provider instead of being prepended to the user turn (#288 review, item 5).
 
 SESSION_FOCUS_STATE_KEY = "avai_session_focus"
+# The "cite every statement" reminder for a literature question, same channel.
+LITERATURE_RULE_STATE_KEY = "avai_literature_rule"
 
 
 def focus_aware(instruction: str) -> "Callable[[ReadonlyContext], str]":
-    """Return an ADK instruction provider: ``instruction`` + this session's focus."""
+    """Return an ADK instruction provider: this turn's guidance + ``instruction``."""
 
     def _provider(context: "ReadonlyContext") -> str:
         state = getattr(context, "state", None) or {}
-        focus = state.get(SESSION_FOCUS_STATE_KEY) or ""
-        if not focus:
-            return instruction
-        return f"{focus}\n{instruction}"
+        guidance = [
+            text
+            for key in (LITERATURE_RULE_STATE_KEY, SESSION_FOCUS_STATE_KEY)
+            if (text := state.get(key))
+        ]
+        return "\n".join([*guidance, instruction])
 
     return _provider

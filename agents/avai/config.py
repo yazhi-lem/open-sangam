@@ -40,13 +40,12 @@ def is_strict_mode() -> bool:
     """Return True when strict scholarly citation/scope/purity gating is enabled.
 
     Default is True (scholar), and personal Agam/Puram wellness mode is an
-    explicit opt-in: ``strict: false`` on a request, or ``AVAI_STRICT_MODE=0``
-    for a whole deployment.
+    explicit opt-in for a whole deployment: ``AVAI_STRICT_MODE=0``. Even then
+    a literature question is gated strictly (``scope.is_literature_question``).
 
     Personal mode stays opt-in until the three things #288's review asked for
-    exist, because it currently invites distress/wellness topics with no
-    non-professional disclaimer, no distress/crisis routing, and no signed-off
-    Tamil copy:
+    exist. The distress path is built (`care.py`: a fixed helpline reply), but
+    its wording is unsigned; the other two are still missing:
     - a visible "not a doctor or counsellor" disclaimer in personal-mode answers,
     - a distress path that names a human or a helpline instead of counselling,
     - native-speaker sign-off on the personal-mode copy.
@@ -59,6 +58,16 @@ def is_strict_mode() -> bool:
         os.getenv("AVAI_STRICT_MODE", "1").strip().lower()
         not in {"0", "false", "no", "off"}
     )
+
+
+def resolve_strict_mode(requested: bool | None) -> bool:
+    """Combine a caller's ``strict`` flag with the operator's setting.
+
+    ``AVAI_STRICT_MODE=1`` is a floor: a caller may ask for strict gating on a
+    personal-mode deployment, but ``strict: false`` cannot switch off gates the
+    operator turned on.
+    """
+    return is_strict_mode() or bool(requested)
 
 
 def get_model_config() -> dict:

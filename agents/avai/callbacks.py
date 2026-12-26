@@ -18,7 +18,7 @@ from typing import Any, Optional
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 
-from . import scope, telemetry
+from . import config, scope, telemetry
 from .output_contract import FinalAnswer, finalize_text
 
 logger = logging.getLogger(__name__)
@@ -141,6 +141,22 @@ def _conversation_in_scope(context: Any) -> bool:
         if text and not scope.question_is_outside(text):
             return True
     return False
+
+
+def _strict(context: Any) -> bool:
+    """The REST door's rule: literature questions are always gated strictly."""
+    session = getattr(context, "session", None)
+    events = list(getattr(session, "events", None) or [])
+    asked = [
+        text
+        for event in events
+        if getattr(event, "author", None) == "user"
+        and (text := _content_text(getattr(event, "content", None)).strip())
+    ]
+    query = _user_query(context)
+    if query and (not asked or asked[-1] != query):
+        asked.append(query)
+    return config.resolve_strict_mode(None) or scope.last_turn_is_literature(asked)
 
 
 def _user_query(context: Any) -> str:
@@ -295,6 +311,7 @@ def _final_model_response(context: Any, llm_response: Any, full_text: str) -> Ll
         full_text,
         user_query=_user_query(context),
         conversation_in_scope=_conversation_in_scope(context),
+        strict=_strict(context),
     )
     _mark_invocation_enforced(context)
     return llm_response.model_copy(
@@ -361,6 +378,7 @@ async def harness_after_agent_callback(
         raw_text,
         user_query=_user_query(callback_context),
         conversation_in_scope=_conversation_in_scope(callback_context),
+        strict=_strict(callback_context),
     )
     return _enforce(callback_context, event, raw_text, result)
 
