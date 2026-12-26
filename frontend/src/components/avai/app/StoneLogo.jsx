@@ -26,7 +26,7 @@ import { X } from 'lucide-react'
 import { COPY } from '../../../data/avaiCouncil'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import { AvaiMark } from './parts'
-import { createGestureTracker, HOLD_THRESHOLD_MS } from './stoneGesture'
+import { createGestureTracker, holdDelayMs, HOLD_THRESHOLD_MS } from './stoneGesture'
 
 const M = COPY.mandapam
 const LABEL = COPY.tabs.ask
@@ -124,19 +124,32 @@ export default function StoneLogo({
     onHoldEnd()
   }, [clearHoldTimer, onHoldEnd])
 
-  // One timer per press, armed at the threshold: the hold is a single decision,
-  // not a 60ms sample of one. What it raises is the ring and the callback that
-  // PR 4 will connect to recording.
+  // One timer per press, armed at the threshold and re-armed only if it fires
+  // before the threshold the tracker measured. A single-shot timer that fired a
+  // hair early used to drop the hold entirely: `reachedHold` said no, nothing
+  // re-armed, and the later pointerup still reported a hold — so `onHoldEnd` ran
+  // without `onHoldStart` and the ring (and, in PR 4, recording) never started.
   const onPointerDown = useCallback(
     (event) => {
-      if (gesture.down(performance.now(), event.button) !== 'pressed') return
+      const start = performance.now()
+      if (gesture.down(start, event.button) !== 'pressed') return
       clearHoldTimer()
-      holdTimer.current = setTimeout(() => {
-        holdTimer.current = null
-        if (!gesture.reachedHold(performance.now())) return
-        setHolding(true)
-        onHoldStart()
-      }, holdThresholdMs)
+      const arm = () => {
+        holdTimer.current = setTimeout(() => {
+          holdTimer.current = null
+          const at = performance.now()
+          if (gesture.reachedHold(at)) {
+            setHolding(true)
+            onHoldStart()
+            return
+          }
+          // Re-arm only while the press is still short of the threshold. Past it,
+          // a false answer means the press is over or the hold already fired, so
+          // re-arming would only spin (the tracker returns false in both cases).
+          if (at - start < holdThresholdMs) arm()
+        }, holdDelayMs(performance.now() - start, holdThresholdMs))
+      }
+      arm()
     },
     [gesture, onHoldStart, holdThresholdMs, clearHoldTimer],
   )

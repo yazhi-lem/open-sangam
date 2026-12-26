@@ -60,6 +60,9 @@ test('voice is prepared but not implemented', () => {
   assert.match(src, /onPointerDown/, 'measures the press')
   assert.match(src, /onPointerUp/, 'resolves tap versus hold')
   assert.match(code, /HOLD_THRESHOLD_MS/, 'names the tap/hold threshold')
+  assert.match(code, /holdDelayMs\(/, 're-arms instead of dropping an early hold')
+  assert.ok((code.match(/\barm\(\)/g) ?? []).length >= 2, 'the timer re-arms and starts')
+  assert.match(code, /at - start < holdThresholdMs/, 'the re-arm stops once the threshold is past')
 
   // No microphone, no recording, no speech APIs in this PR.
   for (const api of ['getUserMedia', 'mediaDevices', 'MediaRecorder', 'SpeechRecognition', 'AudioContext', 'AudioWorklet']) {
@@ -142,6 +145,30 @@ test('the stone surfaces pin Ink ink, so Puram copy stays readable', () => {
   // A `color` on the close button loses to `.avai-app button { color: inherit }`,
   // so the ink must sit on the surface the button inherits from.
   assert.match(pinned[1], /color:\s*var\(--av-text\)/)
+})
+
+test('the keyboard focus ring clears 3:1 in both rooms', () => {
+  // The gold outline is 2.40:1 on Puram's cream ground, so it must sit on a dark
+  // backing ring; this pins both the ring and the ratio it buys.
+  const rules = [...css.matchAll(/\.av-stone-logo:focus-visible\s*{([^}]*)}/g)].map((m) => m[1])
+  const ring = rules.find((body) => /outline:\s*2px solid var\(--av-accent\)/.test(body))
+  assert.ok(ring, 'the focus ring rule exists')
+  const backing = ring.match(/box-shadow:[^;]*0 0 0 \d+px (#[0-9a-f]{6})/i)?.[1]
+  assert.ok(backing, 'the gold outline sits on a dark backing ring')
+
+  const luminance = (hex) => {
+    const linear = (value) => {
+      const c = parseInt(value, 16) / 255
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    }
+    const [r, g, b] = [1, 3, 5].map((i) => linear(hex.slice(i, i + 2)))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const ratio = (a, b) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+    return (hi + 0.05) / (lo + 0.05)
+  }
+  assert.ok(ratio('#c49a38', backing) >= 3, `gold on ${backing} must clear the 3:1 non-text floor`)
 })
 
 test('the circular close button cannot be stretched into an oval on phones', () => {

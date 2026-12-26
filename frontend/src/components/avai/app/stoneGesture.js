@@ -19,6 +19,22 @@
 /** Long enough that a tap never registers as a hold; short enough to feel live. */
 export const HOLD_THRESHOLD_MS = 450
 
+/**
+ * Milliseconds until the next `reachedHold` poll for a press that started
+ * `elapsedMs` ago.
+ *
+ * A timer can fire a fraction of a millisecond before the threshold measured with
+ * the same clock. A single-shot timer would then see `reachedHold` say no, give
+ * up, and leave the hold to be reported only on release — so the ring never rises
+ * and `onHoldEnd` would run without `onHoldStart`. The caller re-arms with this
+ * instead of deciding once. Never 0: the caller only asks after `reachedHold` has
+ * already said no, and a 0 ms timer would spin.
+ */
+export function holdDelayMs(elapsedMs, thresholdMs = HOLD_THRESHOLD_MS) {
+  const remaining = thresholdMs - elapsedMs
+  return remaining <= 0 ? 1 : Math.max(1, Math.ceil(remaining))
+}
+
 export const GESTURE = {
   /** No press in progress. */
   NONE: 'none',

@@ -2076,10 +2076,19 @@ textarea.av-field {
   animation: av-stone-ring 1.1s ease-out infinite;
 }
 
-/* Keyboard focus must be unmistakable on a dark scene. */
+/* Keyboard focus must be unmistakable in both rooms. The gold outline alone is
+   2.40:1 on Puram's cream ground (#c49a38 on #f8f5ef), below the 3:1 non-text
+   floor, so it sits on a dark backing ring that paints underneath it (box-shadow
+   0-5 px, outline 3-5 px). Gold on #0d0b09 is 7.5:1 wherever the slab sits. The
+   elevation lines are repeated because this rule wins over the :hover/:focus rule
+   above and would otherwise drop the lift. */
 .av-stone-logo:focus-visible {
   outline: 2px solid var(--av-accent);
   outline-offset: 3px;
+  box-shadow:
+    0 0 0 5px #0d0b09,
+    0 12px 28px rgb(0 0 0 / 0.44),
+    inset 0 1px 0 rgb(255 255 255 / 0.16);
 }
 
 /* ---- The assistant shell: an overlay, so the scene stays mounted behind it ---- */

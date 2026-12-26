@@ -9,7 +9,7 @@
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createGestureTracker, HOLD_THRESHOLD_MS, GESTURE } from './stoneGesture.js'
+import { createGestureTracker, holdDelayMs, HOLD_THRESHOLD_MS, GESTURE } from './stoneGesture.js'
 
 test('a quick tap is a tap, and its click opens the assistant', () => {
   const g = createGestureTracker()
@@ -75,6 +75,23 @@ test('a non-primary button never arms the gesture', () => {
   assert.equal(g.reachedHold(900), false)
   assert.equal(g.up(900), GESTURE.NONE)
   assert.equal(g.clickOpens(), true)
+})
+
+test('an early timer re-arms for the remaining time instead of dropping the hold', () => {
+  const threshold = 450
+  assert.equal(holdDelayMs(threshold - 0.2, threshold), 1, 'sub-millisecond early')
+  assert.equal(holdDelayMs(440, threshold), 10, 'ceil of what is left')
+  assert.equal(holdDelayMs(threshold, threshold), 1, 'never 0, so a re-arm always runs')
+  assert.equal(holdDelayMs(threshold * 3, threshold), 1)
+  assert.equal(holdDelayMs(0), HOLD_THRESHOLD_MS, 'defaults to the shipped threshold')
+
+  // Why the re-arm exists: the tracker refuses a poll a hair early and still
+  // reports a hold on release, so a single-shot timer would lose the gesture —
+  // the ring would never rise, and onHoldEnd would run without onHoldStart.
+  const tracker = createGestureTracker({ thresholdMs: threshold })
+  tracker.down(1000)
+  assert.equal(tracker.reachedHold(1449.8), false)
+  assert.equal(tracker.up(1455), 'hold')
 })
 
 test('an up without a down is a no-op, not a tap', () => {
