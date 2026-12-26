@@ -21,6 +21,7 @@ on:
       - 'backend/python/**'
       - 'agents/**'
       - '.github/workflows/**'
+      - 'deploy/e2e/**'
   push:
     branches:
       - main
@@ -32,6 +33,7 @@ on:
       - 'backend/python/**'
       - 'agents/**'
       - '.github/workflows/**'
+      - 'deploy/e2e/**'
 
 permissions:
   contents: read

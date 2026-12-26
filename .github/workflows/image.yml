@@ -1,0 +1,134 @@
+name: E2E images
+
+# Builds the two images Open Sangam runs on the shared E2E VM in India
+# (deploy/e2e): open-sangam-web (frontend/Dockerfile, target web: the same
+# `vite build` as the Cloudflare Pages deploy, served by Caddy) and
+# open-sangam-api (agents/avai/Dockerfile, the Avai service now on Cloud Run).
+# Pull requests build and boot-check both; a push to main also publishes
+#   <REGISTRY_HOST>/<REGISTRY_NAMESPACE>/open-sangam-{web,api}:sha-<7>
+# to the forge's registry on the E2E VM (yazhi-api docs/operations/FORGE.md).
+# Publishing needs the variables REGISTRY_HOST / REGISTRY_NAMESPACE and the
+# secrets REGISTRY_USER / REGISTRY_TOKEN; until then it skips with a notice.
+
+on:
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - 'data/**'
+      - 'agents/**'
+      - 'deploy/e2e/**'
+      - '.github/workflows/image.yml'
+  push:
+    branches: [main]
+    # The same paths CI runs on, so every published image has a CI verdict
+    # the deploy can check.
+    paths:
+      - 'frontend/**'
+      - 'mobile/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
+      - 'data/**'
+      - 'backend/python/**'
+      - 'agents/**'
+      - '.github/workflows/**'
+      - 'deploy/e2e/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  REGISTRY: ${{ vars.REGISTRY_HOST || 'unset' }}/${{ vars.REGISTRY_NAMESPACE || 'yazhi-lem' }}
+
+jobs:
+  images:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release script rollback test
+        run: bash deploy/e2e/release_test.sh
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build api
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: agents/avai/Dockerfile
+          load: true
+          tags: open-sangam-api:ci
+
+      # The Firebase web config is public (it ships in the bundle), so it is a
+      # build arg. Pull requests from forks get none of these and build an
+      # unconfigured site, which is still a valid boot check.
+      # VITE_ENABLE_AVAI follows deploy-cloudflare-pages.yml (the 25 Dec 2026
+      # owner order); frontend/src/data/avaiTamilReview.test.js fails if the two
+      # differ. VITE_AVAI_API_URL stays empty on the VM: Caddy sends /avai/* on
+      # sangam.yazhi.dev to the api twin, so the page asks its own origin.
+      - name: Build web
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: frontend/Dockerfile
+          target: web
+          load: true
+          tags: open-sangam-web:ci
+          build-args: |
+            VITE_FIREBASE_API_KEY=${{ secrets.VITE_FIREBASE_API_KEY }}
+            VITE_FIREBASE_AUTH_DOMAIN=${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+            VITE_FIREBASE_PROJECT_ID=${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+            VITE_FIREBASE_STORAGE_BUCKET=${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+            VITE_FIREBASE_MESSAGING_SENDER_ID=${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+            VITE_FIREBASE_APP_ID=${{ secrets.VITE_FIREBASE_APP_ID }}
+            VITE_FUNCTIONS_URL=${{ secrets.VITE_FUNCTIONS_URL }}
+            VITE_AVAI_API_URL=${{ vars.E2E_AVAI_API_URL }}
+            VITE_ENABLE_AVAI=true
+
+      - name: Boot check
+        run: |
+          set -euo pipefail
+          docker run -d --name api-boot -p 127.0.0.1:3901:8080 open-sangam-api:ci
+          docker run -d --name web-boot -p 127.0.0.1:3902:8080 open-sangam-web:ci
+          ok=0
+          for i in $(seq 1 45); do
+            if curl -fsS -o /dev/null http://127.0.0.1:3901/avai/health/live \
+               && curl -fsS -o /dev/null http://127.0.0.1:3902/; then ok=1; break; fi
+            sleep 2
+          done
+          echo "--- web headers"; curl -sSI http://127.0.0.1:3902/ | head -n 20 || true
+          docker logs api-boot 2>&1 | tail -n 15
+          docker rm -f api-boot web-boot >/dev/null
+          [ "$ok" = 1 ] || { echo "::error::the images did not answer within 90s"; exit 1; }
+
+      - name: Publish
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          REG_HOST: ${{ vars.REGISTRY_HOST }}
+          REG_USER: ${{ secrets.REGISTRY_USER }}
+          REG_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          DEPLOY_ENABLED: ${{ vars.DEPLOY_ENABLED }}
+        run: |
+          set -euo pipefail
+          if [ -z "$REG_HOST" ] || [ -z "$REG_USER" ] || [ -z "$REG_TOKEN" ]; then
+            # With deploys on, a green run must mean the image was pushed, or
+            # deploy-e2e.yml would go on to pull a tag nobody published.
+            if [ "$DEPLOY_ENABLED" = true ]; then
+              echo "::error::DEPLOY_ENABLED is true but the registry is not set up: set REGISTRY_HOST (variable) and REGISTRY_USER / REGISTRY_TOKEN (secrets)."
+              exit 1
+            fi
+            echo "::notice::Not publishing: set REGISTRY_HOST (variable) and REGISTRY_USER / REGISTRY_TOKEN (secrets)."
+            exit 0
+          fi
+          printf '%s' "$REG_TOKEN" | docker login "$REG_HOST" -u "$REG_USER" --password-stdin
+          for name in web api; do
+            tag="${REGISTRY}/open-sangam-${name}:sha-${GITHUB_SHA::7}"
+            docker tag "open-sangam-${name}:ci" "$tag"
+            docker push "$tag"
+            echo "Published \`$tag\`" >> "$GITHUB_STEP_SUMMARY"
+          done
