@@ -621,3 +621,153 @@ def test_the_same_verse_named_twice_is_still_exact():
 
     assert results[0]["id"] == "purananooru_001"
     assert results[0]["exact_match"] is True
+
+
+# --------------------------------------------------------------------------- #
+# Issue #319: Unicode NFC/NFD parity and ZWNJ/ZWJ-insensitive search_verses().
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    ("nfc_query", "nfd_query", "poem", "expected_id"),
+    [
+        ("கொட்ப", "\u0b95\u0bc6\u0bbe\u0b9f\u0bcd\u0baa", "maduraikanchi", "maduraikanchi_001"),
+        ("தொடுப்பின்", "\u0ba4\u0bc6\u0bbe\u0b9f\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0ba9\u0bcd", "maduraikanchi", "maduraikanchi_001"),
+        ("அவிரொளி", "\u0b85\u0bb5\u0bbf\u0bb0\u0bc6\u0bbe\u0bb3\u0bbf", "thirumurugatrupadai", "thirumurugatrupadai_01"),
+        ("கொல்", "\u0b95\u0bc6\u0bbe\u0bb2\u0bcd", "sirupanatrupadai", "sirupanatrupadai_01"),
+    ],
+)
+def test_search_verses_matches_nfc_and_nfd_identically(
+    nfc_query, nfd_query, poem, expected_id
+):
+    nfc_results = search_verses(nfc_query, poem=poem, limit=20)
+    nfd_results = search_verses(nfd_query, poem=poem, limit=20)
+    assert nfc_results == nfd_results
+    assert expected_id in {r["id"] for r in nfc_results}
+
+
+@pytest.mark.parametrize(
+    ("query", "poem", "expected_id"),
+    [
+        ("ழகிலொடு", "nedunalvadai", "nedunalvadai_06"),
+        ("றண்ணீ", "nedunalvadai", "nedunalvadai_06"),
+        ("மலியோதத்", "pattinappalai", "pattinappalai_06"),
+        ("மலவ", "pattinappalai", "pattinappalai_06"),
+        ("மகலாக்", "pattinappalai", "pattinappalai_06"),
+    ],
+)
+def test_search_verses_matches_plain_query_against_zwnj_corpus_lines(
+    query, poem, expected_id
+):
+    results = search_verses(query, poem=poem, limit=20)
+    assert expected_id in {r["id"] for r in results}
+
+
+@pytest.mark.parametrize(
+    ("stored_text", "query"),
+    [
+        ("\u0ba4\u0bc7\u0bbe\u0b9f\u0bc1", "\u0ba4\u0bcb\u0b9f\u0bc1"),             # தோடு (ோ)
+        ("\u0b95\u0bc6\u0bd7\u0bb0\u0bb5\u0bae\u0bcd", "\u0b95\u0bcc\u0bb0\u0bb5\u0bae\u0bcd"),  # கௌரவம் (ௌ)
+        ("\u0b92\u0bd7\u0bb5\u0bc8", "\u0b94\u0bb5\u0bc8"),                         # ஔவை (ஔ)
+        ("\u0ba4\u0bc6\u200c\u0bbe\u0b9f\u0bc1", "\u0ba4\u0bca\u0b9f\u0bc1"),       # ZWNJ-split தொடு
+        ("\u0ba4\u0bc6\u200d\u0bbe\u0b9f\u0bc1", "\u0ba4\u0bca\u0b9f\u0bc1"),       # ZWJ-split தொடு
+    ],
+)
+def test_search_verses_normalizes_remaining_tamil_compositions_and_joiners(
+    monkeypatch, stored_text, query
+):
+    import avai.tools.corpus as corpus
+
+    fake = {
+        "synthetic_001": {
+            "id": "synthetic_001",
+            "poem": "kurunthokai",
+            "number": 1,
+            "poet": "கபிலர்",
+            "tinai": "kurinji",
+            "sangamTamil": stored_text,
+            "urai": "",
+            "english": "",
+            "culturalNotes": [],
+        }
+    }
+    monkeypatch.setattr(corpus, "_VERSE_INDEX", fake)
+    results = corpus.search_verses(query, limit=5)
+    assert [r["id"] for r in results] == ["synthetic_001"]
+    assert results[0]["sangamTamil"] == stored_text
+
+
+@pytest.mark.parametrize(
+    "query", ["\u200c", "\u200d", "\u200c\u200d", "\u200c \u200d", "\u200c   \u200d"]
+)
+def test_search_verses_joiner_only_query_returns_empty(query):
+    assert search_verses(query, limit=5) == []
+
+
+@pytest.mark.parametrize("query", ["", "   "])
+def test_search_verses_empty_query_still_supports_tinai_filter(query):
+    results = search_verses(query, tinai="kurinji", limit=5)
+    assert len(results) == 5
+    assert all(r["tinai"] == "kurinji" for r in results)
+
+
+@pytest.mark.parametrize(
+    ("query", "expected_id"),
+    [
+        ("கு\u200cறுந்தொகை 100", "kurunthokai_100"),
+        ("மது\u200dரைக்காஞ்சி 5", "maduraikanchi_005"),
+        ("kuru\u200cnthokai_100", "kurunthokai_100"),
+    ],
+)
+def test_search_verses_resolves_exact_reference_across_zwnj_and_zwj(query, expected_id):
+    results = search_verses(query, limit=2)
+    assert results
+    assert results[0]["id"] == expected_id
+    assert results[0]["exact_match"] is True
+
+
+def test_search_verses_cache_ignores_stale_entry_when_record_replaced(monkeypatch):
+    import avai.tools.corpus as corpus
+
+    replaced = {
+        **corpus.get_verse("kurunthokai_100"),
+        "sangamTamil": "த\u0bc6\u200c\u0bbeடு குறித்த சோதனை",
+        "urai": "",
+        "english": "",
+        "culturalNotes": [],
+    }
+    monkeypatch.setattr(corpus, "_VERSE_INDEX", {"kurunthokai_100": replaced})
+    results = corpus.search_verses("தொடு", limit=5)
+    assert [r["id"] for r in results] == ["kurunthokai_100"]
+    assert corpus.search_verses("அருவி", limit=5) == []
+
+
+def test_search_verses_cache_handles_in_place_mutation(monkeypatch):
+    import avai.tools.corpus as corpus
+
+    original = corpus._VERSE_INDEX["kurunthokai_100"]
+    replaced = {
+        **original,
+        "sangamTamil": "சோதனைத்தொடு புதிய சொல்",
+        "urai": "",
+        "english": "",
+        "culturalNotes": [],
+    }
+    inserted = {
+        "id": "synth_inplace_001",
+        "poem": "synth",
+        "number": 1,
+        "tinai": "kurinji",
+        "poet": "கபிலர்",
+        "sangamTamil": "புதியசேர்க்கை தனித்தமிழ்",
+        "urai": "",
+        "english": "",
+        "culturalNotes": [],
+    }
+    monkeypatch.setitem(corpus._VERSE_INDEX, "kurunthokai_100", replaced)
+    monkeypatch.setitem(corpus._VERSE_INDEX, "synth_inplace_001", inserted)
+
+    replaced_hits = [r["id"] for r in corpus.search_verses("சோதனைத்தொடு", limit=5)]
+    assert replaced_hits == ["kurunthokai_100"]
+    inserted_hits = [r["id"] for r in corpus.search_verses("புதியசேர்க்கை", limit=5)]
+    assert inserted_hits == ["synth_inplace_001"]

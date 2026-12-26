@@ -38,6 +38,7 @@ from .corpus import (
     _stored_id_verses,
     _verse_for_stored_id,
     get_verse_by_number,
+    normalize_tamil_text,
     numbering_scheme,
 )
 
@@ -50,6 +51,9 @@ B = 0.75
 _LOCATOR_RE = re.compile(r"\d+")
 
 _TOKEN_RE = re.compile(r"[\u0B80-\u0BFFa-zA-Z]+")
+# Tamil base letters (vowels, consonants, aytham) and ASCII letters; used to
+# distinguish poet colophon lines from trailing hyphen dividers.
+_LETTER_RE = re.compile(r"[\u0B83\u0B85-\u0BB9a-zA-Z]")
 # Tamil dependent vowel signs, pulli (U+0BCD) and the au length mark (U+0BD7)
 # attach to the preceding letter; they never start a grapheme cluster.
 _TAMIL_COMBINING = set(range(0x0BBE, 0x0BCE)) | {0x0BD7}
@@ -68,8 +72,9 @@ def graphemes(word: str) -> list[str]:
 
 def tokenize(text: str) -> list[str]:
     """Split Tamil/Latin text into lowercase word tokens plus prefix stems."""
+    normalized = normalize_tamil_text(text)
     terms: list[str] = []
-    for tok in _TOKEN_RE.findall(text or ""):
+    for tok in _TOKEN_RE.findall(normalized):
         tok = tok.lower()
         terms.append(tok)
         letters = graphemes(tok)
@@ -97,11 +102,13 @@ def _passages(index: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
             "tinai": verse.get("tinai"),
         }
         line_start = verse.get("lineStart")
-        lines = verse.get("lines") or []
-        for pos, line in enumerate(lines):
-            text = (line.get("text") or "").strip()
-            if not text:
-                continue
+        non_empty_lines = [
+            (line, (line.get("text") or "").strip())
+            for line in (verse.get("lines") or [])
+            if (line.get("text") or "").strip()
+        ]
+        last_pos = len(non_empty_lines) - 1
+        for pos, (line, text) in enumerate(non_empty_lines):
             n = line.get("lineNumber")
             poem_line = (
                 line_start + n - 1
@@ -109,8 +116,14 @@ def _passages(index: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
                 else n
             )
             # Kuṟuntokai/Naṟṟiṇai/Akanāṉūṟu records carry the poet colophon
-            # ("- கபிலர்.") as their last line; it is attribution, not verse.
-            is_colophon = pos == len(lines) - 1 and text.startswith("-")
+            # ("- கபிலர்.") as their last non-empty line; it is attribution,
+            # not verse. Require a base letter so trailing dividers ("- .",
+            # "---------") remain "sangam".
+            is_colophon = (
+                pos == last_pos
+                and text.startswith("-")
+                and bool(_LETTER_RE.search(text))
+            )
             passages.append(
                 {
                     **base,
@@ -229,7 +242,8 @@ def retrieve_passages(
         limit: maximum number of passages (1-20). ``limit <= 0`` returns
             nothing, so ask for a positive limit.
     """
-    if not query or not query.strip():
+    query_normalized = normalize_tamil_text(query)
+    if not query_normalized or not query_normalized.strip():
         return []
     limit = int(limit)
     if limit <= 0:
@@ -240,7 +254,7 @@ def retrieve_passages(
 
     exact_passages: list[dict[str, Any]] = []
     fallback_scope: Optional[str] = None
-    resolution = resolve_reference(query)
+    resolution = resolve_reference(query_normalized)
     if resolution.state == REFERENCE_RESOLVED:
         reference = resolution.reference
         work_id = reference.work_id
@@ -257,7 +271,7 @@ def retrieve_passages(
             # poem, and leave every result marked exact_match: False — a line we
             # could not locate is never answered with a section as if it matched.
             fallback_scope = work_id
-        elif [v for v in _stored_id_verses(query) if v["id"] != verse["id"]]:
+        elif [v for v in _stored_id_verses(query_normalized) if v["id"] != verse["id"]]:
             # A stored id for a different verse elsewhere in the query names a
             # second verse, so no one-sided exact match is offered; BM25 fills
             # the answer the way it does for any other multi-verse question.
@@ -281,7 +295,7 @@ def retrieve_passages(
         # No "<work> <number>" reference, so the query may still *be* a stored
         # id ("innanarpathu_005"). A refusal is left alone: the text names more
         # than one verse, and one of them would be an arbitrary pick.
-        stored = _verse_for_stored_id(query)
+        stored = _verse_for_stored_id(query_normalized)
         if stored is not None:
             if poem and poem != stored.get("poem"):
                 return []
@@ -297,7 +311,7 @@ def retrieve_passages(
 
     # The unresolved number is the locator, so it is dropped from the fallback
     # text: "மதுரைக்காஞ்சி 9999 மழை" scopes to the rain lines of Maduraikkanchi.
-    search_query = _LOCATOR_RE.sub(" ", query) if fallback_scope else query
+    search_query = _LOCATOR_RE.sub(" ", query_normalized) if fallback_scope else query_normalized
     scored = index.search(search_query, limit, poem=fallback_scope or poem)
     # A deterministic score above this call's best BM25 hit keeps an exact
     # reference first even for a caller that sorts by score.
