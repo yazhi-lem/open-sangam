@@ -306,3 +306,13 @@ def test_the_vm_template_does_not_default_to_a_foreign_model_host():
     template = (_VM / "env.example").read_text(encoding="utf-8")
     assert re.search(r"^SANGAM_AGENT_BACKEND=sarvam$", template, re.M)
     assert "OPENROUTER" not in template and "GEMINI" not in template
+
+
+def test_the_vm_stack_publishes_nothing_but_the_front_door():
+    yaml = pytest.importorskip("yaml")
+    stack = yaml.safe_load((_VM / "compose.yml").read_text(encoding="utf-8"))
+    services = stack["services"]
+    assert {name for name, unit in services.items() if "ports" in unit} == {"caddy"}
+    assert stack["networks"]["data"]["internal"] is True
+    assert services["postgres"]["networks"] == ["data"]
+    assert services["api"]["cap_drop"] == ["ALL"]

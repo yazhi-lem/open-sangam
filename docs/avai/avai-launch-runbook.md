@@ -84,7 +84,10 @@ curl -s localhost:8080/avai/health/ready | python -m json.tool
 curl -s localhost:8080/avai/capabilities | python -m json.tool
 ```
 
-## 4A. Deploy to Cloud Run
+## 4A. Deploy to Cloud Run (not the chosen route)
+
+The owner chose the VM. Do not start this workflow by hand: without the GCP
+secrets it fails on purpose. Kept for reference until the workflow is removed.
 
 1. Confirm `main` contains the health/capability work and the corpus changes.
 2. Push to `main` (or run **Actions → Deploy Avai API to Cloud Run →
@@ -99,7 +102,7 @@ curl -s localhost:8080/avai/capabilities | python -m json.tool
 ## 4B. Deploy to the India VM
 
 Needs Docker with Compose, ports 80 and 443 open, and a DNS A record for
-`avai-api.yazhi.dev` pointing at the VM.
+`avai-api.yazhi.dev` pointing at the VM (in Cloudflare: DNS only, not proxied).
 
 ```bash
 git clone https://github.com/yazhi-lem/open-sangam.git /opt/avai/src
@@ -112,11 +115,15 @@ sudo deploy/avai-vm/release.sh                # when yazhi-api's shared Caddy ow
 
 The script builds the checked-out commit, starts it with Postgres, and requires
 strict readiness, five pulavars, and records that answer from Postgres. If a
-check fails it puts the last good release back. To update: `git pull`, then run
+check fails it puts the last good release back. Last, it calls the public address
+through Caddy, and fails if that does not answer. To update: `git pull`, then run
 it again. To go back: add `--rollback`.
 
 Then set the `VITE_AVAI_API_URL` repository secret to `https://avai-api.yazhi.dev`
 and follow steps 5–6 of §4A.
+
+Leave `AVAI_API_TOKEN` unset: the website sends no token, so setting it refuses
+every visitor's question. A record is readable by whoever holds its session id.
 
 Back up the records daily, and copy the file off the VM:
 

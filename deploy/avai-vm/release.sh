@@ -100,11 +100,24 @@ if [ "$standalone" = 0 ] && [ -d "$SITES_DIR" ]; then
   if [ -n "$tls" ]; then
     docker exec "$tls" caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
   else
-    log "warning: the shared Caddy is not running, so the API is up but not public"
+    log "the shared Caddy is not running"
   fi
 elif [ "$standalone" = 0 ]; then
-  log "warning: $SITES_DIR not found, so the API is up but not public"
+  log "$SITES_DIR not found, so the shared Caddy has no route here"
 fi
 
+# The API is good, so it goes in the history that --rollback reads, even if the
+# front door below is not.
 printf '%s %s\n' "$(date -u +%FT%TZ)" "$sha" >> "$LOG"
-log "released $sha"
+
+# The way a visitor reaches it, certificate included. Sent to this machine, so
+# it tests the front door and not DNS. A first certificate can take a minute.
+host="$(awk '/^[a-z0-9.-]+ \{$/ {print $1; exit}' "$HERE/avai.caddy")"
+for _ in $(seq "${AVAI_PUBLIC_TRIES:-18}"); do
+  if curl -fsS -o /dev/null --max-time 5 --noproxy '*' --resolve "$host:443:127.0.0.1" "https://$host/avai/health/live" 2>/dev/null; then
+    log "released $sha: https://$host answers"
+    exit 0
+  fi
+  sleep 5
+done
+die "$sha is running, but https://$host does not answer through Caddy: check that DNS points here, ports 80 and 443 are open, and the Caddy logs"
