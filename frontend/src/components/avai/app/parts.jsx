@@ -5,6 +5,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
+import { avaiMarkFor, MARK_ASPECT } from '../../../data/avaiBrand'
 import { councilMember, verseLabel, verseLink } from '../../../data/avaiCouncil'
 import { useTheme } from '../../../hooks/useTheme'
 import { MUPPAL_LABELS_TA, normalizeGates } from '../muppalGates'
@@ -12,17 +13,22 @@ import { MUPPAL_LABELS_TA, normalizeGates } from '../muppalGates'
 /**
  * The AVAI emblem. Brand kit pairing: Bronze only on Ink, Deep Bronze on Cream.
  * Decorative unless `label` is given.
+ *
+ * `onInk` is for surfaces that are Ink whatever the room is — the carved stone
+ * slab and the assistant shell over the mandapam are dark in Puram too, and the
+ * Deep Bronze variant would disappear on them (#5c422d on #6f6552 is 1.06:1).
  */
-export function AvaiMark({ className = '', label = '', width = 26 }) {
+export function AvaiMark({ className = '', label = '', width = 26, onInk = false }) {
   const { isDark } = useTheme()
-  const src = isDark ? '/brand/avai/avai-mark-bronze.svg' : '/brand/avai/avai-mark.svg'
+  const src = avaiMarkFor(isDark || onInk)
   return (
     <img
       src={src}
       width={width}
-      height={Math.round((width * 100) / 88)}
+      height={Math.round(width / MARK_ASPECT)}
       alt={label}
       aria-hidden={label ? undefined : 'true'}
+      draggable={false}
       className={className}
     />
   )
