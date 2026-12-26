@@ -243,7 +243,7 @@ class FakeBackend:
 def test_apply_annotations_fills_words_and_records_provenance():
     verse = {
         "id": "x_01",
-        "verified": True,
+        "verified": False,
         "lines": [
             {
                 "words": [
@@ -267,6 +267,82 @@ def test_apply_annotations_fills_words_and_records_provenance():
     assert result["etymologyMeta"]["promptVersion"] == pipeline.PROMPT_VERSION
     assert result["etymologyMeta"]["runId"] == "run123"
     assert result["etymologyMeta"]["wordsAnnotated"] == 2
+
+
+def test_apply_annotations_refuses_verified_verse():
+    """#186: direct callers must not bypass select_batch() and demote verified."""
+    verse = {
+        "id": "x_02",
+        "verified": True,
+        "etymologyMeta": {"provider": "scholar", "runId": "signed-off"},
+        "lines": [
+            {
+                "words": [
+                    {"form": "a", "root": "kept", "urichol": None, "etymology": "note", "gloss": "old"}
+                ]
+            }
+        ],
+    }
+    annotations = [{"root": "new-root", "urichol": None, "etymology": "ai", "gloss": "new"}]
+    with pytest.raises(ValueError, match="scholar-verified"):
+        pipeline.apply_annotations(verse, annotations, FakeBackend(), "run999")
+
+    assert verse["verified"] is True
+    assert verse["lines"][0]["words"][0]["root"] == "kept"
+    assert verse["etymologyMeta"]["runId"] == "signed-off"
+
+
+def test_apply_annotations_clears_etymology_stale_and_review_flag():
+    """#186: a fresh annotation pass clears stale queues and review flags."""
+    verse = {
+        "id": "x_03",
+        "verified": False,
+        "etymologyStale": [{"form": "old", "root": "r", "urichol": None, "etymology": None, "gloss": "g"}],
+        "annotationsNeedReview": True,
+        "etymologyMeta": {"provider": "openrouter", "runId": "old", "stale": True},
+        "lines": [
+            {
+                "words": [
+                    {"form": "a", "root": None, "urichol": None, "etymology": None, "gloss": None}
+                ]
+            }
+        ],
+    }
+    annotations = [{"root": "r2", "urichol": None, "etymology": "fresh", "gloss": "g2"}]
+    result = pipeline.apply_annotations(verse, annotations, FakeBackend(), "run456")
+
+    assert "etymologyStale" not in result
+    assert "annotationsNeedReview" not in result
+    assert "stale" not in result["etymologyMeta"]
+    assert result["etymologyMeta"]["runId"] == "run456"
+    assert result["verified"] is False
+
+
+def test_force_batch_skips_verified_verse_even_with_stale_review_flags(corpus):
+    """W4/#186: --force never selects verified records carrying stale queues."""
+    verified_path = corpus / "mullaippattu" / "normalized" / "mullaippattu_02.json"
+    verified = json.loads(verified_path.read_text(encoding="utf-8"))
+    verified["verified"] = True
+    verified["etymologyStale"] = [{"form": "old", "root": "kept"}]
+    verified["annotationsNeedReview"] = True
+    verified["etymologyMeta"] = {"provider": "scholar", "runId": "r1", "stale": True}
+    verified_path.write_text(json.dumps(verified, ensure_ascii=False), encoding="utf-8")
+
+    unverified_path = corpus / "mullaippattu" / "normalized" / "mullaippattu_03.json"
+    unverified = json.loads(unverified_path.read_text(encoding="utf-8"))
+    unverified["etymologyStale"] = [{"form": "old", "root": "r"}]
+    unverified["annotationsNeedReview"] = True
+    unverified["etymologyMeta"] = {"provider": "openrouter", "runId": "r2", "stale": True}
+    unverified_path.write_text(json.dumps(unverified, ensure_ascii=False), encoding="utf-8")
+
+    selected_ids = {v["id"] for _, v in pipeline.select_batch(limit=50, force=True)}
+    assert "mullaippattu_02" not in selected_ids
+    assert "mullaippattu_03" in selected_ids
+
+    reloaded = json.loads(verified_path.read_text(encoding="utf-8"))
+    assert reloaded["verified"] is True
+    assert reloaded["etymologyStale"] == [{"form": "old", "root": "kept"}]
+    assert reloaded["annotationsNeedReview"] is True
 
 
 # --------------------------------------------------------------------------- #

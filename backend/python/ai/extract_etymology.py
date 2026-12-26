@@ -274,16 +274,28 @@ def annotate_once(backend, verse: dict) -> list[dict]:
 def apply_annotations(verse: dict, annotations: list[dict], backend, run_id: str) -> dict:
     """Return the verse with per-word annotations applied and provenance recorded.
 
+    Refuses scholar-verified verses so direct callers cannot bypass
+    ``select_batch()`` and demote ``verified`` (#186). Clears stale review
+    queues (``etymologyStale`` / ``annotationsNeedReview``) once a fresh
+    annotation pass lands.
+
     `verified` stays false: every AI draft is unverified until a scholar
     reviews it (docs/data-governance.md §2 and §5) — same convention as
     apply_translation() in translate_with_gemini.py.
     """
+    if verse.get("verified"):
+        raise ValueError(
+            f"Refusing to overwrite scholar-verified verse {verse.get('id', '<unknown>')!r} (#186)"
+        )
+
     words = flatten_words(verse)
     for word, annotation in zip(words, annotations):
         for field in WORD_FIELDS:
             word[field] = annotation[field]
 
     verse["verified"] = False
+    verse.pop("etymologyStale", None)
+    verse.pop("annotationsNeedReview", None)
     verse["etymologyMeta"] = {
         "provider": backend.provider,
         "model": backend.model,
