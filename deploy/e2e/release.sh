@@ -73,7 +73,10 @@ records = caps["research_records"]
 poets = {p["id"] for p in caps["poets"]}
 if ready["status"] != "ready":
     sys.exit(f"[avai] not ready: {ready}")
-if not (records["durable"] and records["reachable"]):
+# `.get`: a store that is not configured at all reports `durable` and no
+# `reachable` key, and a KeyError here would read as a script bug, not a
+# misconfigured release.
+if not (records.get("durable") and records.get("reachable")):
     sys.exit(f"[avai] research records are not in a working Postgres: {records}")
 if poets != {"nakkirar", "avvaiyar", "kapilar", "tholkappiyar", "paranar"}:
     sys.exit(f"[avai] expected the five pulavars, got {sorted(poets)}")
