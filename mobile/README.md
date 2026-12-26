@@ -55,6 +55,12 @@ The trim is verified on CI, not only estimated: run 51783769622 measured
 was set in. The trim restored that band rather than buying room to raise it, so
 there is nothing to tighten and nothing to justify.
 
+It edits `frontend/dist` **in place**, so a local run leaves that tree without its
+`.woff` fallbacks. That is what CI wants — it builds, trims, `cap sync`s and stops
+— but if you run `npm run web` and then serve `frontend/dist` as a site, rebuild
+with `cd frontend && npm run build` to get the fallbacks back. The Cloudflare
+Pages build never runs this script.
+
 Both checks are enforced, not reported: `android-apk.yml` measures the APK with
 `scripts/measure_apk.py`, then runs `scripts/apkBudget.mjs … --budget debug|
 release`, which exits 1 on a breach **before** the artifact is uploaded. Raising

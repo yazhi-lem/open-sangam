@@ -26,9 +26,16 @@
  *
  * So the redundancy is read from the one place that states it: the `@font-face`
  * block. A `.woff` is removed only when the same block already lists a `.woff2`
- * **earlier** in its `src` list. That is the browser's own preference order, so
- * the file being removed is one no engine on this target would ever request —
- * and a face that lists `.woff` first, or only `.woff`, keeps every file it has.
+ * **earlier** in its `src` list *and* that `.woff2` exists in the tree. That is
+ * the browser's own preference order, so the file being removed is one no engine
+ * on this target would ever request — and a face that lists `.woff` first, lists
+ * it alone, or points at a missing or remote `.woff2` keeps every file it has.
+ *
+ * The block is the decision unit but the deletion is per file, so a `.woff` any
+ * block may still need is never removed, even when another block supersedes it.
+ * That cannot happen with today's `@fontsource` output — one pair per face — but
+ * a fallback shared by two `@font-face` blocks would otherwise be deleted and
+ * leave one family rendering in a fallback font, with a clean-looking report.
  */
 
 import { existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
@@ -39,6 +46,20 @@ export const DROPPABLE_EXTENSION = '.woff'
 
 /** The format kept. Listing it earlier in the same `src` is the precondition. */
 export const KEPT_EXTENSION = '.woff2'
+
+/**
+ * The font extension a `url()` names, lowercased.
+ *
+ * Matched case-insensitively because a dist tree can be assembled on a
+ * case-insensitive filesystem and measured on a case-sensitive one; a `.WOFF`
+ * that slipped past the filter would simply never be trimmed.
+ */
+function fontExtension(url) {
+  const path = url.split(/[?#]/)[0].toLowerCase()
+  if (path.endsWith(KEPT_EXTENSION)) return KEPT_EXTENSION
+  if (path.endsWith(DROPPABLE_EXTENSION)) return DROPPABLE_EXTENSION
+  return null
+}
 
 /** Depth-first walk, so the caller does not care how Vite nests `assets/`. */
 function* walkFiles(dir) {
@@ -92,36 +113,47 @@ export function trimWebAssets(distDir) {
   }
 
   const files = [...walkFiles(distDir)]
-  const removable = new Set()
-  const referenced = new Set()
+  // A `.woff` is a *candidate* when one block reaches its `.woff2` first — but
+  // the decision unit is the block and the deletion is per file, so another
+  // block may still name the same file as its only source. `needed` is that
+  // guard: a file any block may still request is never removed.
+  const candidates = new Set()
+  const needed = new Set()
 
-  for (const file of files.filter((path) => path.endsWith('.css'))) {
+  for (const file of files.filter((path) => path.toLowerCase().endsWith('.css'))) {
     const css = readFileSync(file, 'utf8')
     for (const [, block] of css.matchAll(FONT_FACE)) {
       const declaration = SRC_DECLARATION.exec(block)
       if (!declaration) continue
-      const urls = [...declaration[1].matchAll(URL_TOKEN)].map((match) => match[2])
-      const firstKept = urls.findIndex((url) => url.split(/[?#]/)[0].endsWith(KEPT_EXTENSION))
-      if (firstKept === -1) continue
-      urls.forEach((url, index) => {
-        if (!url.split(/[?#]/)[0].endsWith(DROPPABLE_EXTENSION)) return
-        const path = resolveUrl(url, file, distDir)
-        if (!path) return
-        referenced.add(path)
+      const sources = [...declaration[1].matchAll(URL_TOKEN)]
+        .map((match) => ({ extension: fontExtension(match[2]), path: resolveUrl(match[2], file, distDir) }))
+        .filter((source) => source.extension && source.path)
+
+      // The `.woff2` has to be really there to supersede anything: a missing or
+      // remote one leaves the `.woff` as the only source this face has.
+      const firstKept = sources.findIndex(
+        (source) => source.extension === KEPT_EXTENSION && existsSync(source.path)
+      )
+      sources.forEach((source, index) => {
+        if (source.extension !== DROPPABLE_EXTENSION) return
         // Only the ones the engine would never reach: after the woff2 source.
-        if (index > firstKept) removable.add(path)
+        if (firstKept !== -1 && index > firstKept) candidates.add(source.path)
+        else needed.add(source.path)
       })
     }
   }
 
   const removed = { files: [], bytes: 0, kept: [] }
-  for (const path of removable) {
+  for (const path of candidates) {
+    if (needed.has(path)) continue
     if (!existsSync(path)) continue
     removed.bytes += statSync(path).size
     rmSync(path)
     removed.files.push(path)
   }
-  removed.kept = files.filter((path) => path.endsWith(DROPPABLE_EXTENSION) && existsSync(path))
+  removed.kept = files.filter(
+    (path) => path.toLowerCase().endsWith(DROPPABLE_EXTENSION) && existsSync(path)
+  )
   return removed
 }
 

@@ -155,6 +155,74 @@ test('stylesheets are not rewritten', () => {
   assert.equal(readFileSync(join(dist, 'index.css'), 'utf8'), css, 'only files are removed; the css still lists both sources')
 })
 
+test('a .woff another block still needs is kept, even when one block supersedes it', () => {
+  // The block is the decision unit, the deletion is per file. Family B asks for
+  // `shared.woff` as its only source while family A prefers `shared.woff2`;
+  // deleting the file would leave B rendering in a fallback face, and the report
+  // would say nothing because the file is not in `kept` either.
+  const dist = makeDist({
+    files: { 'shared-AAAA.woff2': bytes(8), 'shared-BBBB.woff': bytes(8), 'only-CCCC.woff': bytes(8) },
+    css: {
+      'index.css': [
+        fontFace('A', '/assets/shared-AAAA.woff2', '/assets/shared-BBBB.woff'),
+        fontFace('B', '/assets/shared-BBBB.woff'),
+        fontFace('C', '/assets/only-CCCC.woff'),
+      ].join('\n'),
+    },
+  })
+
+  const removed = trimWebAssets(dist)
+
+  assert.deepEqual(removed.files, [], 'a file any block may request is never removed')
+  assert.deepEqual(
+    removed.kept.sort(),
+    [join(dist, 'assets', 'only-CCCC.woff'), join(dist, 'assets', 'shared-BBBB.woff')],
+  )
+  assert.deepEqual(names(dist), ['only-CCCC.woff', 'shared-AAAA.woff2', 'shared-BBBB.woff'])
+})
+
+test('a .woff2 that is not in the tree cannot supersede the .woff beside it', () => {
+  // A stale stylesheet can name a hashed `.woff2` this build never emitted.
+  // Treating the suffix as proof would delete the only source the face has.
+  const dist = makeDist({
+    files: { 'inter-400-BBBB.woff': bytes(12) },
+    css: { 'index.css': fontFace('Inter', '/assets/inter-400-AAAA.woff2', '/assets/inter-400-BBBB.woff') },
+  })
+
+  const removed = trimWebAssets(dist)
+
+  assert.deepEqual(removed.files, [])
+  assert.ok(present(dist, 'inter-400-BBBB.woff'))
+})
+
+test('a remote .woff2 cannot supersede a local .woff', () => {
+  const dist = makeDist({
+    files: { 'inter-400-BBBB.woff': bytes(12) },
+    css: {
+      'index.css': fontFace('Inter', 'https://cdn.example.com/inter-400-AAAA.woff2', '/assets/inter-400-BBBB.woff'),
+    },
+  })
+
+  const removed = trimWebAssets(dist)
+
+  assert.deepEqual(removed.files, [], 'a URL this trim cannot measure is not proof of a local copy')
+  assert.ok(present(dist, 'inter-400-BBBB.woff'))
+})
+
+test('the extension match is case-insensitive', () => {
+  // A tree assembled on a case-insensitive filesystem can carry `.WOFF`; a
+  // case-sensitive suffix test would skip it and trim nothing.
+  const dist = makeDist({
+    files: { 'inter-400-AAAA.WOFF2': bytes(10), 'inter-400-BBBB.WOFF': bytes(20) },
+    css: { 'index.css': fontFace('Inter', '/assets/inter-400-AAAA.WOFF2', '/assets/inter-400-BBBB.WOFF') },
+  })
+
+  const removed = trimWebAssets(dist)
+
+  assert.equal(removed.bytes, 20)
+  assert.deepEqual(names(dist), ['inter-400-AAAA.WOFF2'])
+})
+
 test('a second run removes nothing: the trim is idempotent', () => {
   const dist = makeDist({
     files: { 'inter-400-AAAA.woff2': bytes(10), 'inter-400-BBBB.woff': bytes(20) },
