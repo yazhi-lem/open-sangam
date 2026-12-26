@@ -1,5 +1,5 @@
 # The Pulavar backend (Avai API + its Postgres) on an India VM.
-# Started by deploy/e2e/release.sh; steps in docs/avai/avai-launch-runbook.md §4B.
+# Started by deploy/avai-vm/release.sh; steps in docs/avai/avai-launch-runbook.md §4B.
 #
 # Postgres sits on an internal network with no route out and no host port. It
 # holds sessions and research records, so both survive a release (#216).
@@ -14,7 +14,7 @@ services:
     container_name: avai-api
     restart: unless-stopped
     env_file:
-      - ${AVAI_ENV_FILE:-/opt/open-sangam/.env.production}
+      - ${AVAI_ENV_FILE:-/opt/avai/.env.production}
     environment:
       PORT: "8080"
       AVAI_VERSION: ${AVAI_VERSION:?release.sh sets this to the commit}

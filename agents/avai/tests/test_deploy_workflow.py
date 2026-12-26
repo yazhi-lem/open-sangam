@@ -269,7 +269,7 @@ def test_a_deploy_started_by_hand_without_credentials_fails(tmp_path):
     assert result.returncode != 0
 
 
-_E2E = WORKFLOW.parents[2] / "deploy" / "e2e"
+_VM = WORKFLOW.parents[2] / "deploy" / "avai-vm"
 
 
 def _release(tmp_path, env_file: str | None, *args: str) -> subprocess.CompletedProcess:
@@ -277,7 +277,7 @@ def _release(tmp_path, env_file: str | None, *args: str) -> subprocess.Completed
     if env_file is not None:
         (tmp_path / ".env.production").write_text(env_file, encoding="utf-8")
     return subprocess.run(
-        ["bash", str(_E2E / "release.sh"), *args],
+        ["bash", str(_VM / "release.sh"), *args],
         env={"PATH": os.environ["PATH"], "APP_DIR": str(tmp_path)},
         capture_output=True,
         text=True,
@@ -285,7 +285,7 @@ def _release(tmp_path, env_file: str | None, *args: str) -> subprocess.Completed
 
 
 def test_the_vm_release_refuses_a_password_that_would_break_the_database_url(tmp_path):
-    template = (_E2E / "env.example").read_text(encoding="utf-8")
+    template = (_VM / "env.example").read_text(encoding="utf-8")
     assert "AVAI_DB_PASSWORD" in _release(tmp_path, template).stderr  # still blank
     unsafe = template.replace("AVAI_DB_PASSWORD=", "AVAI_DB_PASSWORD=abcdefgh@ijklmnop/q")
     assert "AVAI_DB_PASSWORD" in _release(tmp_path, unsafe).stderr
@@ -298,5 +298,11 @@ def test_a_vm_rollback_without_history_is_refused(tmp_path):
 
 
 def test_the_vm_template_launches_with_personal_talk_off():
-    template = (_E2E / "env.example").read_text(encoding="utf-8")
+    template = (_VM / "env.example").read_text(encoding="utf-8")
     assert re.search(r"^AVAI_STRICT_MODE=1$", template, re.M)
+
+
+def test_the_vm_template_does_not_default_to_a_foreign_model_host():
+    template = (_VM / "env.example").read_text(encoding="utf-8")
+    assert re.search(r"^SANGAM_AGENT_BACKEND=sarvam$", template, re.M)
+    assert "OPENROUTER" not in template and "GEMINI" not in template

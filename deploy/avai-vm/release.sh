@@ -2,12 +2,12 @@
 # Runs ON the VM, from a clean checkout of open-sangam: build this commit,
 # start it, and check it answers before calling it released.
 #
-#   sudo deploy/e2e/release.sh                 behind yazhi-api's shared Caddy
-#   sudo deploy/e2e/release.sh --standalone    with its own Caddy on 80/443
-#   sudo deploy/e2e/release.sh --rollback      the previous image, same front door
+#   sudo deploy/avai-vm/release.sh                 behind yazhi-api's shared Caddy
+#   sudo deploy/avai-vm/release.sh --standalone    with its own Caddy on 80/443
+#   sudo deploy/avai-vm/release.sh --rollback      the previous image, same front door
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/opt/open-sangam}"
+APP_DIR="${APP_DIR:-/opt/avai}"
 SITES_DIR="${YAZHI_FRONT_SITES:-/opt/yazhi-front/sites}"
 export YAZHI_FRONT_NETWORK="${YAZHI_FRONT_NETWORK:-yazhi-front}"
 export AVAI_ENV_FILE="$APP_DIR/.env.production"
@@ -27,7 +27,7 @@ for arg in "$@"; do
   esac
 done
 
-[ -f "$AVAI_ENV_FILE" ] || die "$AVAI_ENV_FILE is missing (copy deploy/e2e/env.example and fill it)"
+[ -f "$AVAI_ENV_FILE" ] || die "$AVAI_ENV_FILE is missing (copy deploy/avai-vm/env.example and fill it)"
 grep -Eq '^AVAI_DB_PASSWORD=[A-Za-z0-9]{16,}$' "$AVAI_ENV_FILE" \
   || die "AVAI_DB_PASSWORD must be 16 or more letters and digits (openssl rand -hex 24)"
 
