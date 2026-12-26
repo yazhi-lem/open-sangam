@@ -279,9 +279,9 @@ def apply_annotations(verse: dict, annotations: list[dict], backend, run_id: str
     """Return the verse with per-word annotations applied and provenance recorded.
 
     Refuses scholar-verified verses so direct callers cannot bypass
-    ``select_batch()`` and demote ``verified`` (#186). Clears stale review
-    queues (``etymologyStale`` / ``annotationsNeedReview``) once a fresh
-    annotation pass lands.
+    ``select_batch()`` and demote ``verified`` (#186). Reconciles stale review
+    queues (``etymologyStale`` / ``annotationsNeedReview``) so filled words
+    leave the queue while missing words and non-null parked fields survive.
 
     `verified` stays false: every AI draft is unverified until a scholar
     reviews it (docs/data-governance.md §2 and §5) — same convention as
@@ -301,10 +301,7 @@ def apply_annotations(verse: dict, annotations: list[dict], backend, run_id: str
     # now carries its annotation again must leave the review queue (#186);
     # otherwise the queue never empties and the flag stays on forever.
     reconcile_review_queue(verse)
-
     verse["verified"] = False
-    verse.pop("etymologyStale", None)
-    verse.pop("annotationsNeedReview", None)
     verse["etymologyMeta"] = {
         "provider": backend.provider,
         "model": backend.model,

@@ -95,7 +95,7 @@ def test_fill_section_parks_deleted_line_annotations_and_marks_stale():
         ],
         "sangamTamil": "பழைய வரி",
     }
-    pm_lines = [None, "முற்றிலும் புதிய வரி ஒன்று", "இரண்டாவது புதிய வரி"]
+    pm_lines = [None, "முற்றிலும் புதிய ஒன்று", "இரண்டாவது புதிய நிலை"]
     updated, added, _repairs, _unresolved = pm.fill_section(
         record, pm_lines, "Project Madurai pmuni0496", dry_run=False
     )
@@ -104,6 +104,48 @@ def test_fill_section_parks_deleted_line_annotations_and_marks_stale():
     assert updated["etymologyStale"] == [annotated_word]
     assert updated["etymologyMeta"]["stale"] is True
     assert updated["source"] == "orig; Project Madurai pmuni0496"
+
+
+def test_fill_section_carries_surviving_annotations_by_surface_form():
+    """#186/#335: matching word on a replacement line keeps its annotation."""
+    surviving = {
+        "form": "உலகம்",
+        "root": "உலகு",
+        "urichol": None,
+        "etymology": "kept note",
+        "gloss": "world",
+    }
+    dropped = {
+        "form": "பழஞ்சொல்",
+        "root": "பழ",
+        "urichol": None,
+        "etymology": "old note",
+        "gloss": "archaic",
+    }
+    record = {
+        "id": "mullaippattu_01",
+        "sectionNumber": 1,
+        "lineStart": 1,
+        "lineEnd": 2,
+        "verified": False,
+        "source": "orig",
+        "etymologyMeta": {"provider": "openrouter", "runId": "r1"},
+        "lines": [
+            _line(1, "பழஞ்சொல் உலகம்", [dropped, surviving]),
+        ],
+        "sangamTamil": "பழஞ்சொல் உலகம்",
+    }
+    pm_lines = [None, "நனந்தலை உலகம் வளைஇ", "நேமியோடு வலம்புரி"]
+    updated, added, _repairs, _unresolved = pm.fill_section(
+        record, pm_lines, "Project Madurai pmuni0496", dry_run=False
+    )
+    assert added == 2
+    words_line1 = {w["form"]: w for w in updated["lines"][0]["words"]}
+    assert words_line1["உலகம்"]["root"] == "உலகு"
+    assert words_line1["உலகம்"]["gloss"] == "world"
+    assert updated["etymologyStale"] == [dropped]
+    assert updated["annotationsNeedReview"] is True
+    assert updated["etymologyMeta"]["stale"] is True
 
 
 def test_fill_section_persists_one_for_one_placeholder_replacement():
@@ -136,6 +178,51 @@ def test_fill_section_persists_one_for_one_placeholder_replacement():
     assert updated["lines"][1]["text"] == "வலம்புரி பொறித்த மாதாங்கு தடக்கை"
     assert "வலம்புரி பொறித்த மாதாங்கு தடக்கை" in updated["sangamTamil"]
     assert "Project Madurai pmuni0496" in updated["source"]
+
+
+def test_fill_poem_persists_one_for_one_placeholder_replacement(tmp_path, monkeypatch):
+    """End-to-end fill_poem() write-trigger check for same-length placeholder repair."""
+    data_base = tmp_path / "data" / "texts"
+    norm_dir = data_base / "mullaippattu" / "normalized"
+    norm_dir.mkdir(parents=True)
+    rec_path = norm_dir / "mullaippattu_01.json"
+    record = {
+        "id": "mullaippattu_01",
+        "poem": "mullaippattu",
+        "sectionNumber": 1,
+        "lineStart": 1,
+        "lineEnd": 2,
+        "verified": False,
+        "source": "orig",
+        "lines": [
+            _line(1, "நனந்தலை உலகம் வளைஇ நேமியோடு"),
+            _line(2, "....."),
+        ],
+        "sangamTamil": "நனந்தலை உலகம் வளைஇ நேமியோடு\n.....",
+    }
+    rec_path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    monkeypatch.setattr(pm, "DATA_BASE", data_base)
+    monkeypatch.setattr(pm, "PM_SOURCES", {**pm.PM_SOURCES, "mullaippattu": ("pmuni0496", 2)})
+    monkeypatch.setattr(pm, "fetch_page", lambda poem, force=False: "")
+    monkeypatch.setattr(
+        pm,
+        "parse_verse_lines",
+        lambda html, total: [
+            None,
+            "நனந்தலை உலகம் வளைஇ நேமியோடு",
+            "வலம்புரி பொறித்த மாதாங்கு தடக்கை",
+        ],
+    )
+
+    report = pm.fill_poem("mullaippattu", dry_run=False, force=False)
+    assert report.sections_touched == 1
+    assert report.placeholder_repairs == 1
+    saved = json.loads(rec_path.read_text(encoding="utf-8"))
+    assert len(saved["lines"]) == 2
+    assert saved["lines"][1]["text"] == "வலம்புரி பொறித்த மாதாங்கு தடக்கை"
+    combined = json.loads((data_base / "mullaippattu" / "mullaippattu.json").read_text(encoding="utf-8"))
+    assert combined[0]["lines"][1]["text"] == "வலம்புரி பொறித்த மாதாங்கு தடக்கை"
 
 
 def test_retarget_sections_does_not_overlap_frozen_verified_sections():
@@ -230,6 +317,7 @@ def test_fill_poem_rolls_back_normalized_and_artifacts_on_os_replace_failure(
     rec_path.write_text(original_text, encoding="utf-8")
 
     monkeypatch.setattr(pm, "DATA_BASE", data_base)
+    monkeypatch.setattr(pm, "PM_SOURCES", {**pm.PM_SOURCES, "mullaippattu": ("pmuni0496", 2)})
     monkeypatch.setattr(pm, "fetch_page", lambda poem, force=False: "")
     monkeypatch.setattr(
         pm,
