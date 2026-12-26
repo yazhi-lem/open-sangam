@@ -77,6 +77,8 @@ cp .env.example .env           # fill a provider key if tests ask live questions
 docker compose up -d --build   # api on :8080, dev console on :5173; see docs/avai/docker-e2e-vm.md
 ```
 
+Want to help? [`CONTRIBUTING.md`](./CONTRIBUTING.md) has the setup, test and CI commands for each part.
+
 Full agent runbook: [`agents/avai/README.md`](./agents/avai/README.md). Pipeline rules: re-running a script never
 destroys a field another script produced ([`docs/data/pipeline-scripts.md`](./docs/data/pipeline-scripts.md)).
 
