@@ -26,9 +26,9 @@ export default function MandapamMark({ view = 'side', size = 120, title = '', cl
       </svg>
     )
   }
-  // Side view: circular steps, a row of turned pillars under the canopy, the
+  // Side view: steps, the six pillars of one side under the canopy, the
   // lotus crown, and the Bubble dome seated in it.
-  const pillars = Array.from({ length: 11 }, (_, i) => 19 + i * 8.2)
+  const pillars = Array.from({ length: 6 }, (_, i) => 18 + i * 16.8)
   const petals = Array.from({ length: 7 }, (_, i) => 36 + i * 8)
   return (
     <svg viewBox="0 0 120 120" width={size} height={size} className={className} {...label}>
@@ -37,7 +37,7 @@ export default function MandapamMark({ view = 'side', size = 120, title = '', cl
         <rect x="11" y="98" width="98" height="6" rx="2" opacity="0.85" />
         <rect x="15" y="92" width="90" height="6" rx="2" />
         {pillars.map((x) => (
-          <rect key={x} x={x - 1.6} y="66" width="3.2" height="26" rx="1" opacity="0.9" />
+          <rect key={x} x={x - 2.4} y="66" width="4.8" height="26" rx="1" opacity="0.9" />
         ))}
         <rect x="10" y="60" width="100" height="6" rx="2" />
         {petals.map((x) => (

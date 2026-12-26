@@ -1,15 +1,44 @@
-# Docker build context is the repo root (see agents/avai/Dockerfile).
+# Docker build context is the repo root for both images:
+#   - agents/avai/Dockerfile (api): needs data/texts + data/knowledge + agents/avai
+#   - frontend/Dockerfile (dev): needs frontend + data + content (Vite imports
+#     and build-articles/build-prereads read content/ and data/ from the repo),
+#     plus three small files read only by frontend unit tests.
+#
+# Keep this list aligned with those COPY inputs. Excluding heavy directories
+# that neither image reads keeps the build context small on an e2e VM.
 .git
+# Keep the handful of files frontend unit tests read (avaiTamilReview.test.js)
+# so `docker compose run --rm --no-deps dev npm test` passes in the container.
+.github/*
+!.github/workflows
+.github/workflows/*
+!.github/workflows/deploy-cloudflare-pages.yml
+.ci
+.playwright-mcp
 **/node_modules
 **/.venv
 **/venv
 **/__pycache__
 **/.pytest_cache
 **/.env
-frontend
+**/.env.local
+**/*.local
+frontend/dist
+frontend/coverage
 backend
-docs
-content
+docs/*
+!docs/avai
+docs/avai/*
+!docs/avai/TAMIL_REVIEW.md
+mobile/*
+!mobile/scripts
+mobile/scripts/*
+!mobile/scripts/avaiReviewGate.mjs
+avai-android
+obsidian-vault
+archives
+translate
+skills
 data/generated
 data/texts/*/raw
 agents/avai/tests

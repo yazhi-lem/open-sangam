@@ -556,7 +556,6 @@ def test_find_parallel_verses():
         assert "score" in first
         assert "reasons" in first
 
-
 def test_stripped_trailing_lines_look_like_colophons():
     """Guard the trailing-dash heuristic so a future dialogue dash fails loudly."""
     import re
@@ -572,3 +571,51 @@ def test_stripped_trailing_lines_look_like_colophons():
             assert colophon_shape.match(last), f"{vid}: unexpected stripped trailing line {last!r}"
             stripped.append(vid)
     assert len(stripped) > 0
+
+
+def test_find_parallel_verses_insufficient_evidence_for_unknown_tinai_and_poet():
+    # Purananooru 2 has no usable tinai/poet evidence in normalized data.
+    results = find_parallel_verses("purananooru_002", limit=3)
+    assert isinstance(results, list)
+    assert len(results) == 1
+    assert results[0]["verseId"] == "purananooru_002"
+    assert results[0]["insufficientEvidence"] is True
+    assert "keyword-only" in results[0]["reason"].lower()
+
+
+def test_find_parallel_verses_unknown_poet_marker_blocks_keyword_only_false_parallels():
+    # kurunthokai_191 has tinai but poet is the Tamil unrecorded-marker string.
+    # Unsupported keyword-only cross-collection matches must not be surfaced.
+    results = find_parallel_verses("kurunthokai_191", limit=10)
+    assert isinstance(results, list)
+    assert results
+    assert all("insufficientEvidence" not in r for r in results)
+    assert all(any(reason.startswith("Matching ti") or reason.startswith("Same poet:") for reason in r.get("reasons", [])) for r in results)
+    assert all(r.get("poem") != "ramavataram" for r in results)
+
+
+def test_find_parallel_verses_keeps_tinai_based_matches():
+    # Kurunthokai 1 has usable tinai/poet evidence; normal parallel search should remain.
+    results = find_parallel_verses("kurunthokai_001", limit=3)
+    assert isinstance(results, list)
+    assert results
+    assert all("insufficientEvidence" not in r for r in results)
+    assert all(r.get("verseId") != "kurunthokai_001" for r in results)
+    assert all(isinstance(r.get("score", 0), int) and r["score"] > 0 for r in results)
+    assert all(any(reason.startswith("Matching ti") or reason.startswith("Same poet:") for reason in r.get("reasons", [])) for r in results)
+
+
+@pytest.mark.parametrize(
+    "marker",
+    [
+        "ஆசிரியர் அறியப்படவில்லை.",
+        "ஆசிரியர் அறியப்படவில்லை..",
+        "ஆசிரியர் பெயர் தெரியவில்லை.",
+        "பாடியவர் பெயர் தெரியவில்லை.",
+        "பாடியவர் பெயர் கிடைக்கவில்லை.",
+    ],
+)
+def test_usable_poet_rejects_all_tamil_unknown_markers(marker):
+    from avai.tools.crossref import _usable_poet
+
+    assert _usable_poet(marker) is None

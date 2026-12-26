@@ -55,11 +55,8 @@ jobs:
           # Cloud Run URL printed by deploy-avai.yml; without it the Avai chat
           # posts to same-origin /avai/ask, which Pages can't serve.
           VITE_AVAI_API_URL: ${{ secrets.VITE_AVAI_API_URL }}
-          # Launch flag: show /avai in the production nav/router.
-          # Held off until the app's Tamil has a named native reviewer
-          # (docs/avai/TAMIL_REVIEW.md). Flip to 'true' in the PR that
-          # records the sign-off.
-          VITE_ENABLE_AVAI: 'false'
+          # on 25 Dec 2026 the owner ordered the public sangam page shipped while the native Tamil review is still unsigned. This flag is that order. It does not sign the review. The APK gate stays on the worksheet.
+          VITE_ENABLE_AVAI: 'true'
         run: npm run build
 
       - name: Verify CSP hash

@@ -13,13 +13,33 @@ part of the app, so its chunk stays). The build output is `index.html` +
 `android/app/src/main/assets/public`.
 
 The size is measured on every build and checked against a budget in
-`scripts/apkBudget.mjs` (9 MB download / 18 MB payload / 4.5 MB web assets,
-set from the 7.0 MB / 14.3 MB build of 2026-12-16). A build over budget fails
-`android-apk.yml` before the artifact is uploaded, so the limit is enforced
-rather than reported. Raising a limit is a deliberate commit that says why. A
-measurement that reads 0 for any field fails the check instead of passing it: the
-web-asset count drops to 0 if `cap sync` ever stops writing the build under
-`assets/public/`, and a budget that can read 0 is not measuring anything.
+`scripts/apkBudget.mjs`. There are two budgets, because there are two artifacts
+(#240):
+
+- **debug** — 9 MB download / 18 MB payload / 4.5 MB web assets, set from the
+  7.0 MB / 14.3 MB build of 2026-12-16. Measured on every PR and push.
+- **release** — the signed, minified APK a reader downloads from a store. Its
+  limits are currently the debug ones, used as an upper bound: release sets
+  `minifyEnabled true` and both build types package the same `assets/public/`
+  tree, so the release artifact is expected to be smaller than the debug build
+  those limits were recorded from — expected, not guaranteed byte-for-byte,
+  because both are signed and the signing metadata is not identical. The debug
+  measurement leaves 2.0 MB of headroom on download and 3.7 MB on payload, so
+  the signature cannot decide the gate. No signed release build has been
+  measured yet, so no release reference is written down — inventing one would be
+  a claim without a source. The release step prints its measurement in the job
+  summary; the first real build should be recorded and `RELEASE_LIMITS`
+  tightened to it.
+
+Both checks are enforced, not reported: `android-apk.yml` measures the APK with
+`scripts/measure_apk.py`, then runs `scripts/apkBudget.mjs … --budget debug|
+release`, which exits 1 on a breach **before** the artifact is uploaded. Raising
+a limit is a deliberate commit that says why. A measurement that reads 0 for any
+field fails the check instead of passing it: the web-asset count drops to 0 if
+`cap sync` ever stops writing the build under `assets/public/`, and a budget that
+can read 0 is not measuring anything. A misspelled `--budget` name is an error
+rather than the debug default, so the release job cannot silently check the
+wrong limits.
 
 Nothing here deploys the site. Both builds are gated on the same native sign-off:
 the site keeps `VITE_ENABLE_AVAI` off while `docs/avai/TAMIL_REVIEW.md` has no

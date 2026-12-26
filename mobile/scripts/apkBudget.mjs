@@ -1,18 +1,25 @@
 /**
- * The debug APK's size budget (#215).
+ * The APK size budgets (#215).
  *
  * M1 made the size visible on every run, M2 stopped the APK carrying the whole
  * site build. Neither stops it growing back: without a limit, "the artifact got
  * smaller" and "the artifact stayed small" are both unverifiable claims, and a
  * reader feature that lands in the /avai chunk set adds weight nobody sees.
  *
- * This module is the policy only. Reading the APK is the workflow's job (it has
- * `zipfile` on the runner); this file takes the measurement as JSON and answers
- * one question:
+ * There are two build types and they are two different artifacts (#240):
  *
- *     is this build inside the budget?
+ * - `debug` — symbols kept, no shrinking. The cheap early warning, measured on
+ *   every pull request.
+ * - `release` — signed, `minifyEnabled true` (`android/app/build.gradle`), and
+ *   the only one a reader downloads from a store. Measured on the release job,
+ *   which used to upload it with no size gate at all.
  *
- * `REFERENCE_MEASUREMENT` is the build the limits were set from — the
+ * This module is the policy only. Reading the APK is `measure_apk.py`'s job;
+ * this file takes the measurement as JSON and answers one question:
+ *
+ *     is this build inside its budget?
+ *
+ * `REFERENCE_MEASUREMENT` is the build the debug limits were set from — the
  * `-offline` debug APK of run 49815052965 on `4b5674d7`, 2026-12-16. It is
  * exported so the tests can hold the limits to it: a limit that drifts far above
  * the build it was set from is not a budget, it is a rubber stamp.
@@ -46,6 +53,49 @@ export const LIMITS = Object.freeze({
   payloadBytes: 18_000_000,
   webAssetsBytes: 4_500_000,
 })
+
+/**
+ * The signed release APK's budget (#215, absorbs #240).
+ *
+ * No signed release build has been measured yet, so these are not a recording of
+ * one — inventing a reference number would be a claim with no source. They are
+ * the debug limits, used as an upper bound, and that is defensible: release sets
+ * `minifyEnabled true` while debug does not, and both build types package the
+ * same `assets/public/` tree, so the minified artifact is expected to be smaller
+ * than the unminified one it is built from.
+ *
+ * "Expected", not "guaranteed byte-for-byte": both artifacts are signed and the
+ * signing metadata is not identical, which is why this module compares limits and
+ * never promises an artifact size. The recorded debug build leaves 2.0 MB of
+ * headroom on `downloadBytes` and 3.7 MB on `payloadBytes`, so the signature
+ * cannot be what decides the gate.
+ *
+ * That makes this the weaker of the two gates, which is why the release step
+ * also writes its measurement into the job summary. The first signed release
+ * build should be recorded as `RELEASE_REFERENCE_MEASUREMENT` and these limits
+ * tightened to it — the same rule as debug: a limit is set from a build, and
+ * the commit that moves it says why.
+ */
+export const RELEASE_LIMITS = Object.freeze({
+  downloadBytes: 9_000_000,
+  payloadBytes: 18_000_000,
+  webAssetsBytes: 4_500_000,
+})
+
+/**
+ * The budget per build type.
+ *
+ * The workflow names a build type, never a set of numbers, and `formatReport`
+ * uses `constant` so the fix it prints points at the constant that was actually
+ * breached instead of the debug one.
+ */
+export const BUDGETS = Object.freeze({
+  debug: Object.freeze({ name: 'debug', constant: 'LIMITS', apk: 'app-debug.apk', limits: LIMITS }),
+  release: Object.freeze({ name: 'release', constant: 'RELEASE_LIMITS', apk: 'app-release.apk', limits: RELEASE_LIMITS }),
+})
+
+/** The budget a build is checked against when the caller names none. */
+export const DEFAULT_BUDGET = BUDGETS.debug
 
 /**
  * Every measured field must be an integer (and the web-asset count positive).
@@ -110,7 +160,7 @@ export function checkBudget(measured, limits = LIMITS) {
 /** Why a 0 is a broken workflow for this particular field, when it is known. */
 function zeroHint(field, value) {
   if (value === 0 && field === 'webAssetsBytes') {
-    return `: nothing matched \`${WEB_ASSETS_PREFIX}\`, so the web budget is measuring nothing. Check the measurement step in .github/workflows/android-apk.yml against what \`cap sync android\` writes.`
+    return `: nothing matched \`${WEB_ASSETS_PREFIX}\`, so the web budget is measuring nothing. Check \`mobile/scripts/measure_apk.py\` against what \`cap sync android\` writes.`
   }
   return ''
 }
@@ -118,9 +168,10 @@ function zeroHint(field, value) {
 const mb = (bytes) => `${(bytes / 1_000_000).toFixed(1)} MB`
 
 /** The job summary. Reads as a table whether or not the build is inside budget. */
-export function formatReport(measured, limits = LIMITS) {
+export function formatReport(measured, budget = DEFAULT_BUDGET) {
+  const { limits, name, constant } = budget
   const { ok, breaches } = checkBudget(measured, limits)
-  const lines = ['### Avai APK size (#215)', '']
+  const lines = [`### Avai APK size — ${name} (#215)`, '']
   lines.push(`- ${ok ? 'inside' : '**over**'} the budget`)
   lines.push('')
   lines.push('| measurement | bytes | budget | |')
@@ -132,7 +183,7 @@ export function formatReport(measured, limits = LIMITS) {
   for (const breach of breaches) {
     lines.push('')
     const excess = breach.actual - breach.limit
-    lines.push(`> \`${breach.field}\` is over by ${excess} byte${excess === 1 ? '' : 's'}: raise \`LIMITS.${breach.field}\` in \`mobile/scripts/apkBudget.mjs\` **in a commit that says why**.`)
+    lines.push(`> \`${breach.field}\` is over by ${excess} byte${excess === 1 ? '' : 's'}: raise \`${constant}.${breach.field}\` in \`mobile/scripts/apkBudget.mjs\` **in a commit that says why**.`)
   }
   if (Array.isArray(measured.largest) && measured.largest.length > 0) {
     lines.push('')
@@ -145,13 +196,47 @@ export function formatReport(measured, limits = LIMITS) {
   return lines.join('\n')
 }
 
-/** CLI: `node scripts/apkBudget.mjs <measurement.json>` — exit 1 on a breach. */
+/** CLI: `node scripts/apkBudget.mjs <measurement.json> [--budget debug|release]` */
+const USAGE = 'usage: node scripts/apkBudget.mjs <measurement.json> [--budget debug|release]'
+
+/**
+ * Read the CLI arguments.
+ *
+ * An unknown budget name is an error, not the debug budget: a typo in the
+ * workflow would otherwise enforce the debug limits on the release APK and the
+ * job would stay green while measuring the wrong thing.
+ */
+function parseArgs(argv) {
+  const positional = []
+  let budgetName = DEFAULT_BUDGET.name
+  for (let index = 2; index < argv.length; index += 1) {
+    const arg = argv[index]
+    if (arg === '--budget' || arg.startsWith('--budget=')) {
+      if (arg === '--budget') {
+        budgetName = argv[index + 1]
+        index += 1
+        if (budgetName === undefined) return { error: `--budget needs a name: ${Object.keys(BUDGETS).join(' | ')}` }
+      } else {
+        budgetName = arg.slice('--budget='.length)
+      }
+      continue
+    }
+    positional.push(arg)
+  }
+  if (positional.length !== 1) return { error: USAGE }
+  if (!Object.hasOwn(BUDGETS, budgetName)) {
+    return { error: `apk budget: unknown budget ${JSON.stringify(budgetName)}; expected one of ${Object.keys(BUDGETS).join(', ')}` }
+  }
+  return { path: positional[0], budget: BUDGETS[budgetName] }
+}
+
 async function main(argv) {
-  const path = argv[2]
-  if (!path) {
-    console.error('usage: node scripts/apkBudget.mjs <measurement.json>')
+  const parsed = parseArgs(argv)
+  if (parsed.error) {
+    console.error(parsed.error)
     return 2
   }
+  const { path, budget } = parsed
   let measured
   try {
     const { readFileSync } = await import('node:fs')
@@ -162,12 +247,12 @@ async function main(argv) {
   }
   let report
   try {
-    report = formatReport(measured)
+    report = formatReport(measured, budget)
   } catch (error) {
     console.error(error.message)
     return 2
   }
-  const { ok } = checkBudget(measured)
+  const { ok } = checkBudget(measured, budget.limits)
   console.log(report)
   return ok ? 0 : 1
 }

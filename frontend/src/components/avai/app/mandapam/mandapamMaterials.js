@@ -3,7 +3,7 @@
  * அவை மண்டபம் and ஔவை உலகம்.
  *
  * Synthesised on small offscreen canvases so the 3D world gains authentic
- * chiselled granite grain, ashlar stonework, carved lotus dais inlay, rippled
+ * chiselled granite grain, stone bricks, veined lotus petals, carved lotus dais inlay, rippled
  * water, and warm oil-lamp glow without adding heavy image assets to the
  * web bundle or Android APK.
  *
@@ -306,6 +306,142 @@ function buildGlowTexture(size = 128) {
   return asTexture(canvas, { repeat: 1, srgb: true, wrap: THREE.ClampToEdgeWrapping })
 }
 
+/** World size of one tile of the stone-brick texture: four 1.2 m bricks by eight 0.4 m courses. */
+const BRICK_TILE = [4.8, 3.2]
+
+/**
+ * Dressed stone bricks in running bond (albedo + bump), for stairs, roofs and
+ * copings. Every brick has its own tone, chipped edges and a sunk joint. UVs are
+ * expected in metres.
+ */
+function buildBrickMaps(size = 512) {
+  const [albedoC, aCtx] = makeCanvas(size)
+  const [bumpC, bCtx] = makeCanvas(size)
+  const rand = seeded(3301)
+  const cols = 4
+  const rows = 8
+  const w = size / cols
+  const h = size / rows
+  const joint = 3.2
+
+  aCtx.fillStyle = '#8d8172'
+  aCtx.fillRect(0, 0, size, size)
+  bCtx.fillStyle = '#1e1e1e'
+  bCtx.fillRect(0, 0, size, size)
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const tone = 206 + rand() * 46
+      const warm = rand() * 16
+      const lift = 128 + rand() * 44
+      const x = c * w + (r % 2) * (w / 2)
+      const chips = Array.from({ length: 5 }, () => [rand(), rand() > 0.5 ? 0 : 1, 1.5 + rand() * 3.5])
+      for (const ox of [0, -size]) {
+        const x0 = x + ox + joint / 2
+        const y0 = r * h + joint / 2
+        aCtx.fillStyle = `rgb(${tone | 0},${(tone - warm * 0.45) | 0},${(tone - warm) | 0})`
+        aCtx.fillRect(x0, y0, w - joint, h - joint)
+        bCtx.fillStyle = `rgb(${(lift * 0.72) | 0},${(lift * 0.72) | 0},${(lift * 0.72) | 0})`
+        bCtx.fillRect(x0, y0, w - joint, h - joint)
+        bCtx.fillStyle = `rgb(${lift | 0},${lift | 0},${lift | 0})`
+        bCtx.fillRect(x0 + 2.5, y0 + 2.5, w - joint - 5, h - joint - 5)
+        // Worn edges: light along the top arris, shade along the foot
+        aCtx.fillStyle = 'rgba(255,252,244,0.5)'
+        aCtx.fillRect(x0, y0, w - joint, 1.6)
+        aCtx.fillStyle = 'rgba(70,56,40,0.3)'
+        aCtx.fillRect(x0, y0 + h - joint - 2, w - joint, 2)
+        for (const [t, side, radius] of chips) {
+          for (const [ctx, colour] of [[aCtx, 'rgba(112,98,82,0.55)'], [bCtx, 'rgba(48,48,48,0.8)']]) {
+            ctx.fillStyle = colour
+            ctx.beginPath()
+            ctx.arc(x0 + t * (w - joint), y0 + side * (h - joint), radius, 0, Math.PI * 2)
+            ctx.fill()
+          }
+        }
+      }
+    }
+  }
+
+  const aImg = aCtx.getImageData(0, 0, size, size)
+  const bImg = bCtx.getImageData(0, 0, size, size)
+  for (let p = 0; p < aImg.data.length; p += 4) {
+    const g = (rand() - 0.5) * 20 + (rand() > 0.985 ? -30 : 0)
+    for (let k = 0; k < 3; k++) {
+      aImg.data[p + k] += g * 0.7
+      bImg.data[p + k] += g
+    }
+  }
+  aCtx.putImageData(aImg, 0, 0)
+  bCtx.putImageData(bImg, 0, 0)
+
+  const map = asTexture(albedoC)
+  const bumpMap = asTexture(bumpC, { srgb: false })
+  for (const tex of [map, bumpMap]) {
+    tex.repeat.set(1 / BRICK_TILE[0], 1 / BRICK_TILE[1])
+    tex.anisotropy = 8
+  }
+  return { map, bumpMap }
+}
+
+/**
+ * One lotus petal (albedo + bump), laid foot at the top of the canvas and point
+ * at the bottom to match the kit's glTF UVs: pale gold foot, blush body, rose
+ * point and margin, with fine veins that fork on their way up.
+ */
+function buildPetalMaps(size = 512) {
+  const [albedoC, aCtx] = makeCanvas(size)
+  const [bumpC, bCtx] = makeCanvas(size)
+  const rand = seeded(1441)
+
+  const body = aCtx.createLinearGradient(0, 0, 0, size)
+  body.addColorStop(0, '#dfd48e')
+  body.addColorStop(0.12, '#f3e7c4')
+  body.addColorStop(0.36, '#fbe6dd')
+  body.addColorStop(0.62, '#f8cdcd')
+  body.addColorStop(0.84, '#ec9bab')
+  body.addColorStop(1, '#cf5478')
+  aCtx.fillStyle = body
+  aCtx.fillRect(0, 0, size, size)
+  // The margins blush first
+  for (const [x0, x1] of [[0, size * 0.3], [size, size * 0.7]]) {
+    const edge = aCtx.createLinearGradient(x0, 0, x1, 0)
+    edge.addColorStop(0, 'rgba(222,104,136,0.42)')
+    edge.addColorStop(1, 'rgba(222,104,136,0)')
+    aCtx.fillStyle = edge
+    aCtx.fillRect(0, size * 0.18, size, size * 0.82)
+  }
+  bCtx.fillStyle = '#8a8a8a'
+  bCtx.fillRect(0, 0, size, size)
+
+  const vein = (x, from, to, drift, width, alpha) => {
+    const wobble = (rand() - 0.5) * 8
+    for (const [ctx, colour, w] of [
+      [aCtx, `rgba(190,62,104,${alpha})`, width],
+      [bCtx, 'rgba(30,30,30,0.7)', width * 1.5],
+    ]) {
+      ctx.strokeStyle = colour
+      ctx.lineWidth = w
+      ctx.beginPath()
+      ctx.moveTo(x, from * size)
+      ctx.bezierCurveTo(x + wobble, size * (from + (to - from) * 0.35), x + drift - wobble, size * (from + (to - from) * 0.7), x + drift, to * size)
+      ctx.stroke()
+    }
+  }
+  const main = 13
+  for (let i = 0; i < main; i++) {
+    const t = i / (main - 1) - 0.5
+    const x = size * (0.5 + t * 0.94)
+    vein(x, 0.02, 1, 0, 2.6 - Math.abs(t) * 1.6, 0.34)
+    for (const side of [-1, 1]) {
+      const start = 0.24 + rand() * 0.3
+      vein(x, start, Math.min(1, start + 0.36 + rand() * 0.22), side * size * 0.035, 1.1, 0.24)
+    }
+  }
+  vein(size / 2, 0, 1, 0, 5, 0.26)
+
+  return { map: asTexture(albedoC, { wrap: THREE.ClampToEdgeWrapping }), bumpMap: asTexture(bumpC, { srgb: false, wrap: THREE.ClampToEdgeWrapping }) }
+}
+
 /** Create the full procedural texture bundle and return a disposer. */
 export function createMandapamTextures() {
   const granite = buildGraniteMaps(256)
@@ -313,8 +449,10 @@ export function createMandapamTextures() {
   const debateMedallion = buildDebateMedallionMap(512)
   const waterBump = buildWaterBumpMap(256)
   const glow = buildGlowTexture(128)
+  const brick = buildBrickMaps(512)
+  const petal = buildPetalMaps(512)
 
-  const all = [granite.map, granite.bumpMap, paving.map, paving.bumpMap, debateMedallion, waterBump, glow]
+  const all = [granite.map, granite.bumpMap, paving.map, paving.bumpMap, debateMedallion, waterBump, glow, brick.map, brick.bumpMap, petal.map, petal.bumpMap]
 
   return {
     granite,
@@ -322,6 +460,8 @@ export function createMandapamTextures() {
     debateMedallion,
     waterBump,
     glow,
+    brick,
+    petal,
     dispose() {
       for (const tex of all) tex.dispose()
     },
