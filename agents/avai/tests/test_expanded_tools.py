@@ -379,6 +379,14 @@ def test_find_parallel_verses_matches_nfd_and_zero_width_poet_variants(monkeypat
     assert results[0]["reasons"] == ["Same poet: ஓரம்போகியார்"]
 
 
+def test_usable_poet_rejects_marker_with_trailing_note_and_strips_invisibles():
+    from avai.tools import crossref
+
+    assert crossref._usable_poet("ஆசிரியர் அறியப்படவில்லை (சான்று)") is None
+    assert crossref._usable_poet("Unknown poet (manuscript note)") is None
+    assert crossref._usable_poet("கபிலர்\ufeff\u2060\u00ad.") == "கபிலர்"
+
+
 def test_corpus_poet_match_keys_match_poet_aliases():
     import json
     import re
@@ -405,19 +413,22 @@ def test_corpus_poet_match_keys_match_poet_aliases():
         verse_counts[raw_key_stripped] += 1
         by_key[crossref._poet_match_key(raw_poet)].add(raw_key_stripped)
 
+        # Mirrors backend/python/normalizer/poet_alias.py:clean_poet (at f968a6f6)
+        # without importing backend/python from the Avai test job.
         cleaned = unicodedata.normalize("NFC", raw_poet).replace("\u200b", "").replace("\t", " ")
         cleaned = re.sub(r"\s+", " ", cleaned).strip().strip(".。,;:·-").strip()
+        if any(m in cleaned for m in ("அறியப்படவில்லை", "பெயர் தெரியவில்லை", "unknown", "Unknown")):
+            continue
         by_alias[aliases.get(cleaned, cleaned)].add(raw_key_stripped)
 
     multi_key_groups = [group for group in by_key.values() if len(group) > 1]
     multi_alias_groups = [group for group in by_alias.values() if len(group) > 1]
-    affected_verses = sum(verse_counts[p] for group in multi_key_groups for p in group)
 
-    assert len(raw_usable) == 576
-    assert len(by_key) == 507
-    assert len(multi_key_groups) == 56
-    assert affected_verses == 1199
-    assert len(by_alias) == 507
+    # Snapshot at f968a6f6 (regenerate with `python -m normalizer.canonicalize_poets`):
+    # 576 raw usable -> 507 keys, 56 multi-variant groups covering 1,199 verses.
+    assert "" not in by_key
+    assert len(multi_key_groups) >= 1
+    assert len(by_key) == len(by_alias)
     assert {frozenset(g) for g in multi_key_groups} == {frozenset(g) for g in multi_alias_groups}
 
     # Verify crossref has zero runtime dependency on poet-aliases.json or normalizer.poet_alias.

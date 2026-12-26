@@ -1,11 +1,12 @@
 """Parallel verse discovery and intertextuality tools for Sangam Avai."""
 
+from functools import lru_cache
 import re
 import unicodedata
 from .corpus import _VERSE_INDEX, get_verse
 
 
-_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d]")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\ufeff\u2060\u00ad]")
 _WHITESPACE_RE = re.compile(r"\s+")
 _TAMIL_ONLY_RE = re.compile(r"[^\u0b80-\u0bff ]")
 _EDGE_PUNCTUATION = ".。,;:·-"
@@ -31,11 +32,13 @@ def _usable_tinai(value) -> str | None:
     return value
 
 
+@lru_cache(maxsize=4096)
 def _poet_match_key(value: str | None) -> str:
     """Return a punctuation- and whitespace-insensitive match key for a poet.
 
-    Mirrors ``backend/python/normalizer/poet_alias.py:name_key`` without adding
-    a runtime dependency on ``backend/python/`` or ``data/library/``.
+    Mirrors the Tamil path of ``backend/python/normalizer/poet_alias.py:name_key``
+    and tightens the Latin fallback (strips edge punctuation and uses ``casefold()``),
+    without adding a runtime dependency on ``backend/python/`` or ``data/library/``.
     """
     if not isinstance(value, str):
         return ""
@@ -55,7 +58,8 @@ def _usable_poet(value) -> str | None:
     cleaned = cleaned.strip(_EDGE_PUNCTUATION + " ")
     if not cleaned:
         return None
-    if cleaned.casefold() in _UNKNOWN_POET_MARKERS or cleaned in _UNKNOWN_POET_MARKERS:
+    folded = cleaned.casefold()
+    if any(marker in folded or marker in cleaned for marker in _UNKNOWN_POET_MARKERS):
         return None
     return cleaned
 
