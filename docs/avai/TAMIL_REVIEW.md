@@ -20,8 +20,8 @@ listing a visible string, and `mobile/scripts/avaiReviewGate.test.mjs` fails if
 a placeholder reviewer, a reviewer that is not a person's name, a date that is
 not a real `YYYY-MM-DD`, or an environment variable can switch the APK gate on.
 
-Reviewer: (unfilled)
-Signed: (unfilled)
+Reviewer: Preethi
+Signed: 2026-12-24
 
 These two lines are the whole sign-off. Both builds read them and nothing else
 in this file; § Sign-off at the end explains the rules and does not repeat the
@@ -161,7 +161,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 78 | `COPY.ask.cited` | சான்றுகள் | — |
 | 79 | `COPY.ask.newThread` | புதிய உரையாடல் | — |
 | 80 | `COPY.ask.toRecord` | பதிவாகக் காண் | — |
-| 81 | `COPY.ask.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | — |
+| 81 | `COPY.ask.offline` | அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | — |
 | 82 | `COPY.discuss.title` | அவையைக் கூட்டு | — |
 | 83 | `COPY.discuss.lead` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம் பாடல்களைச் சான்றாகக் காட்டி உரையாடுவர். | — |
 | 84 | `COPY.discuss.placeholder` | அவை முன் வைக்கும் தலைப்பு… | — |
@@ -174,9 +174,9 @@ sign-off, and each row below still appears in the table with its new text.
 | 91 | `COPY.discuss.start` | அவையைக் கூட்டு | — |
 | 92 | `COPY.discuss.convening` | நக்கீரர் அவையைக் கூட்டுகிறார்… | — |
 | 93 | `COPY.discuss.patience` | ஒவ்வொரு புலவரும் தம் பாடல்களில் சான்று தேடுகிறார். இது ஓரிரு மணித்துளிகள் ஆகலாம். | — |
-| 94 | `COPY.discuss.notOpen` | அவை கூடும் முறை இன்னும் இங்குத் திறக்கப்படவில்லை. அதுவரை ஒரு புலவரிடம் கேட்கலாம். | — |
-| 95 | `COPY.discuss.failed` | அவை கூட இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள். | — |
-| 96 | `COPY.discuss.allSilent` | எந்தப் புலவரும் சான்றுடன் பேச இயலவில்லை. தலைப்பை வேறு சொற்களில் முன்வையுங்கள். | — |
+| 94 | `COPY.discuss.notOpen` | அவை கூடும் முறை இன்னும் இங்குத் தொடங்கப்படவில்லை. அதுவரை ஒரு புலவரிடம் கேட்கலாம். | — |
+| 95 | `COPY.discuss.failed` | அவையைக் கூட்ட இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள். | — |
+| 96 | `COPY.discuss.allSilent` | எந்தப் புலவராலும் சான்றுடன் பேச இயலவில்லை. தலைப்பை வேறு சொற்களில் முன்வையுங்கள். | — |
 | 97 | `COPY.discuss.setAside` | ஒதுக்கப்பட்டது | — |
 | 98 | `COPY.discuss.respondsTo` | 1 உரைக்கு மறுமொழி | — |
 | 99 | `COPY.discuss.round` | சுற்று 1 | — |
@@ -184,7 +184,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 101 | `COPY.discuss.again` | புதிய தலைப்பு | — |
 | 102 | `COPY.discuss.saved` | இந்த அவை பதிவுகளில் சேமிக்கப்பட்டது | — |
 | 103 | `COPY.discuss.openRecord` | பதிவைத் திற | — |
-| 104 | `COPY.records.title` |  பதிவுகள் | `ஆய்வுப் பதிவுகள்` here, `பதிவுகள்` in the tab bar and in COPY.records.back: one thing under two names. |
+| 104 | `COPY.records.title` | பதிவுகள் | `ஆய்வுப் பதிவுகள்` here, `பதிவுகள்` in the tab bar and in COPY.records.back: one thing under two names. |
 | 105 | `COPY.records.lead` | ஒவ்வொரு வினாவும் அவையும் சான்றுகளுடன் இங்குச் சேரும். | — |
 | 106 | `COPY.records.empty` | இன்னும் பதிவு இல்லை. ஒரு வினா கேளுங்கள் அல்லது அவையைக் கூட்டுங்கள். | — |
 | 107 | `COPY.records.kindAsk` | வினா | — |
@@ -206,7 +206,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 123 | `COPY.records.noteVerse` | எந்தப் பாடல் பற்றி? (விருப்பம்) | — |
 | 124 | `COPY.records.addNote` | குறிப்பைச் சேர் | — |
 | 125 | `COPY.records.noteFailed` | குறிப்பைச் சேர்க்க இயலவில்லை. | — |
-| 126 | `COPY.records.noServerCopy` | அவையின் நிலையான பதிவு இன்னும் கிடைக்கவில்லை. இந்தக் கருவியில் சேமித்த படியைக் காட்டுகிறோம். | — |
+| 126 | `COPY.records.noServerCopy` | அவைச் சேவையகப் பதிவு இன்னும் கிடைக்கவில்லை. இந்தக் கருவியில் சேமித்த படியைக் காட்டுகிறோம். | — |
 | 127 | `COPY.records.remove` | இந்தக் கருவியிலிருந்து நீக்கு | — |
 | 128 | `COPY.records.back` | பதிவுகள் | — |
 | 129 | `COPY.records.question` | வினா | — |
@@ -267,7 +267,7 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | # | Key | Current text | Concern |
 |---:|---|---|---|
 | 172 | `ROUTE_LABELS.explicit_pulavar_selected.ta` | நேரடித் தேர்வு | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
-| 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்த பணிப்பாதை | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்தெடுத்த பணிப்பாதை | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 174 | `ROUTE_LABELS.greeting_or_meta.ta` | வாழ்த்து / தகவல் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 175 | `ROUTE_LABELS.verse_search_intent.ta` | பாடல் தேடல் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 176 | `ROUTE_LABELS.imagery_intent.ta` | காட்சி உருவகம் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
@@ -279,13 +279,13 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 182 | `COPY.ta.subtitle` | ஐந்து புலவர்கள் • ஒரே அவை | Floating launcher; bilingual, falls back to English. |
 | 183 | `COPY.ta.fullPage` | முழுப் பக்கத்தைத் திற | Floating launcher; bilingual, falls back to English. |
 | 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | Floating launcher; bilingual, falls back to English. |
-| 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
+| 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரைத் அவையே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
 | 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | Floating launcher; bilingual, falls back to English. |
-| 187 | `COPY.ta.offline` | சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
+| 187 | `COPY.ta.offline` | சங்க அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
 | 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | Floating launcher; bilingual, falls back to English. |
 | 189 | `COPY.ta.empty` | இந்த அவையில் உங்கள் வினாவைத் தொடங்குங்கள். | Floating launcher; bilingual, falls back to English. |
 | 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | Floating launcher; bilingual, falls back to English. |
-| 191 | `COPY.ta.abstained` | சான்று போதாததால் புலவர் விடை தவிர்த்தார் | Floating launcher; bilingual, falls back to English. |
+| 191 | `COPY.ta.abstained` | சான்று போதாமையால் புலவர் விடை தவிர்த்தார் | Floating launcher; bilingual, falls back to English. |
 | 192 | `COPY.ta.locallyAnswered` | உள்ளூர் நூலகச் சான்று | Floating launcher; bilingual, falls back to English. |
 | 192a | `COPY.ta.nakkirarBadge` | நக்கீரரின் வரவேற்பு | Floating launcher; Nakkirar welcome badge in the Mandapam chamber. |
 | 192b | `COPY.ta.nakkirarName` | நக்கீரர் · அவைத் தலைவர் | Floating launcher; Nakkirar title in the welcome brief. |
@@ -294,7 +294,7 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 192e | `COPY.ta.welcomeWorld` | ஐந்திணை உலகிலிருந்து வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன். | Floating launcher; Nakkirar greeting when arriving from Sangam World. |
 | 192f | `COPY.ta.welcomeArticles` | ஆய்வுக் கட்டுரைகள் வழி வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன். | Floating launcher; Nakkirar greeting when arriving from research essays. |
 | 192g | `COPY.ta.briefAssembly` | ஐந்து புலவர்களும் ஓரணியில் கூடியுள்ளோம். தொடங்கிடக் கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொடுங்கள். | Floating launcher; Nakkirar assembly brief introducing the three suvadis. |
-| 192h | `COPY.ta.briefPoet` | இப்போது நீங்கள் தேர்ந்த புலவர் உங்களோடு உரையாடக் காத்திருக்கிறார். கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொட்டுத் தொடங்குங்கள். | Floating launcher; Nakkirar single-poet brief introducing the three suvadis. |
+| 192h | `COPY.ta.briefPoet` | இப்போது நீங்கள் தேர்ந்தெடுத்த புலவர் உங்களோடு உரையாடக் காத்திருக்கிறார். கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொட்டுத் தொடங்குங்கள். | Floating launcher; Nakkirar single-poet brief introducing the three suvadis. |
 | 192i | `COPY.ta.suvadisTitle` | தொடங்கிட மூன்று ஓலைச் சுவடிகள் | Floating launcher; heading above the three palm-leaf suvadi prompts. |
 | 193 | `MUPPAL_GATES[0].ta` | அறம் | முப்பால் verdict; shown on every answer, including a failed gate. |
 | 194 | `MUPPAL_GATES[0].questionTa` | உண்மையும் நேர்மையும் | முப்பால் verdict; shown on every answer, including a failed gate. |
@@ -307,9 +307,9 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 201 | `MUPPAL_LABELS_TA.pass` | தேர்ந்தது | முப்பால் verdict; shown on every answer, including a failed gate. |
 | 202 | `MUPPAL_LABELS_TA.fail` | தேரவில்லை | முப்பால் verdict; shown on every answer, including a failed gate. |
 | 203 | `AVAI_FALLBACK_STRINGS.backendError.title` | ⚠️ **சேவையகப் பிழை • Backend Error (HTTP {status})** | Production fallback prose for a deployed visitor. |
-| 204 | `AVAI_FALLBACK_STRINGS.backendError.body` | மன்னிக்கவும், சங்க அவை சேவையகம் கோரிக்கையைச் செயலாக்கும்போது பிழையைத் தந்துள்ளது (HTTP {status}). | Production fallback prose for a deployed visitor. |
+| 204 | `AVAI_FALLBACK_STRINGS.backendError.body` | மன்னிக்கவும், சங்க அவை சேவையகம் கோரிக்கையைச் செயலாக்கும்போது பிழை ஏற்பட்டது (HTTP {status}). | Production fallback prose for a deployed visitor. |
 | 205 | `AVAI_FALLBACK_STRINGS.backendError.detail` | **பிழை விளக்கம் / Error Details:** `{detail}` | Production fallback prose for a deployed visitor. |
-| 206 | `AVAI_FALLBACK_STRINGS.backendUnreachable.title` | ⚠️ **அவை சேவையகம் இணைப்பிலில்லை • Avai Backend Unreachable** | Developer-only: renders under `import.meta.env.DEV`. |
+| 206 | `AVAI_FALLBACK_STRINGS.backendUnreachable.title` | ⚠️ **அவை சேவையகம் இணைப்பில் இல்லை • Avai Backend Unreachable** | Developer-only: renders under `import.meta.env.DEV`. |
 | 207 | `AVAI_FALLBACK_STRINGS.backendUnreachable.body` | மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் தொடர்புகொள்ள முடியவில்லை. நேரலைப் புலவர் உரையாடலைப் பெற, சேவையகம் இயங்குவதை உறுதிசெய்யவும். | Developer-only: renders under `import.meta.env.DEV`. |
 | 208 | `AVAI_FALLBACK_STRINGS.backendUnreachable.howToTitle` | **சேவையகத்தை இயக்கும் முறை / How to start the backend:** | Developer-only: renders under `import.meta.env.DEV`. |
 | 209 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1` | 1. `agents/` அடைவிலிருந்து சேவையகத்தை இயக்கவும்: | Developer-only: renders under `import.meta.env.DEV`. |
@@ -336,7 +336,7 @@ Added with the அகம் / புறம் rooms and the 3D மண்டப�
 | 222 | `COPY.modes.agam.switchTo` | அகத்துக்குச் செல் | Tooltip only. |
 | 223 | `COPY.modes.puram.name` | புறம் | The light room; also the theme. |
 | 224 | `COPY.modes.puram.traits` | ஒளி · வெளி · பொது · ஊர் | From the sketch: light, outer, public, common. Is ஊர் right for 'common'? |
-| 225 | `COPY.modes.puram.lead` | புறம் வெளியுலகின் அவை. உறவு, மானம், புகழ், வாழ்க்கைத் திறன் எல்லாம் சங்கப் பாடல்களிலிருந்து எடுத்து, அன்றாட வாழ்வுக்கு வழி காட்டும். | — |
+| 225 | `COPY.modes.puram.lead` | புறம் வெளியுலகின் அவை. உறவு, மானம், புகழ், வாழ்க்கைத் திறன் எல்லாவற்றையும் சங்கப் பாடல்களிலிருந்து எடுத்து, அன்றாட வாழ்வுக்கு வழி காட்டும். | — |
 | 226 | `COPY.modes.puram.switchTo` | புறத்துக்குச் செல் | Tooltip only. |
 | 227 | `COPY.mandapam.title` | அவை மண்டபம் | மண்டபம் is attested in முல்லைப்பாட்டு; மன்றம் is the alternative if the reviewer prefers it. |
 | 228 | `COPY.mandapam.motto` | உணர்ந்து வாழ் | The sketch's 'Experience & Live'. |
@@ -410,7 +410,7 @@ to `true`. Review them as files:
 | # | Key | Current text | Concern |
 |---:|---|---|---|
 | 262 | `COPY.library.title` | சங்க அறிவு நூலகம் | — |
-| 263 | `COPY.library.lead` | மூன்று நாளுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | — |
+| 263 | `COPY.library.lead` | மூன்று நாள்களுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | — |
 | 264 | `COPY.library.next` | அடுத்த முன்வாசிப்பு 1 அன்று | Rendered with a date (day.month.year). |
 | 265 | `COPY.library.minutes` | 1 மணித்துளி வாசிப்பு | மணித்துளி for minute, not the loan நிமிடம். |
 | 266 | `COPY.library.all` | எல்லா முன்வாசிப்புகளும் | — |
