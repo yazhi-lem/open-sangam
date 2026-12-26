@@ -164,7 +164,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 81 | `COPY.ask.offline` | அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | — |
 | 82 | `COPY.discuss.title` | அவையைக் கூட்டு | — |
 | 83 | `COPY.discuss.lead` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம் பாடல்களைச் சான்றாகக் காட்டி உரையாடுவர். | — |
-| 84 | `COPY.discuss.placeholder` | அவைமுன் வைக்கும் தலைப்பு… | — |
+| 84 | `COPY.discuss.placeholder` | அவை முன் வைக்கும் தலைப்பு… | — |
 | 85 | `COPY.discuss.rounds` | சுற்றுகள் | — |
 | 86 | `COPY.discuss.roundsHint[0]` | தொடக்க உரை மட்டும் | — |
 | 87 | `COPY.discuss.roundsHint[1]` | ஒரு மறுமொழிச் சுற்று | — |
