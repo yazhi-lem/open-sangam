@@ -555,3 +555,20 @@ def test_find_parallel_verses():
         assert first["verseId"] != "kurunthokai_001"
         assert "score" in first
         assert "reasons" in first
+
+
+def test_stripped_trailing_lines_look_like_colophons():
+    """Guard the trailing-dash heuristic so a future dialogue dash fails loudly."""
+    import re
+    from avai.tools import analysis, corpus
+
+    colophon_shape = re.compile(r"^-\s*(?:[\u0B80-\u0BFF]|\.\s*$)")
+    stripped = []
+    for vid, verse in corpus._VERSE_INDEX.items():
+        lines = [line.get("text", "").strip() for line in verse.get("lines", []) if line.get("text", "").strip()]
+        kept = analysis._strip_trailing_colophon(lines)
+        if len(kept) < len(lines):
+            last = lines[-1]
+            assert colophon_shape.match(last), f"{vid}: unexpected stripped trailing line {last!r}"
+            stripped.append(vid)
+    assert len(stripped) > 0

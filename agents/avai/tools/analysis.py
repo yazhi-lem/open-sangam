@@ -30,6 +30,8 @@ _TAMIL_MARK = "\u0BBE-\u0BCD\u0BD7"
 # sees and invent a letter that does not exist; instead the mark strands onto
 # the visible character, and the grapheme filter below drops that cluster.
 # Whitespace is likewise kept, so a mark cannot attach across a word boundary.
+# ZWSP (U+200B) and BOM (U+FEFF) are intentionally not listed here yet (zero
+# corpus occurrences today; only U+200C occurs on 17 lines).
 _STRIP_BEFORE_NFC_RE = re.compile(rf"[\u200c\u200d]|['\u2018\u2019](?=[{_TAMIL_MARK}])")
 # A line made only of hyphens and spaces is a structural divider, not a poet
 # colophon: pattinappalai_29 and sirupanatrupadai_22 use them mid-poem.
