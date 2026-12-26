@@ -33,6 +33,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
+import { AVAI_MARK_BRONZE } from '../../data/avaiBrand'
 import useAppStore from '../../store/useAppStore'
 import LanguageText from '../ui/LanguageText'
 import Markdown from '../ui/Markdown'
@@ -52,7 +53,7 @@ import {
   saveChat,
 } from '../../services/avaiService'
 
-const LOGO_SRC = '/brand/avai/avai-mark-bronze.svg'
+const LOGO_SRC = AVAI_MARK_BRONZE
 const NAKKIRAR_AVATAR = '/brand/avai/avatars/nakkirar.png'
 
 /** Decorative carved-stone Sangam Mandapam backdrop behind the floating chamber. */
