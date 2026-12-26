@@ -290,6 +290,23 @@ def test_reconcile_keeps_the_entries_it_could_not_place():
     assert record["annotationsNeedReview"] is True
 
 
+def test_reconcile_keeps_an_entry_without_a_form_queued():
+    # The schema requires `form`, so a parked entry without one is malformed. It
+    # must stay in the queue rather than pair with a word that also has no form,
+    # even when that word carries a fresh annotation.
+    record = record_with_words("தமிழ்")
+    word = record["lines"][0]["words"][0]
+    word.pop("form", None)
+    word.update(root="root:தமிழ்", gloss="gloss:தமிழ்")
+    record["etymologyStale"] = [{"root": "old", "urichol": None, "etymology": None, "gloss": None}]
+
+    pipeline.reconcile_review_queue(record)
+
+    assert [entry.get("form") for entry in record["etymologyStale"]] == [None]
+    assert record["etymologyStale"][0]["root"] == "old", "a malformed entry is not absorbed"
+    assert record["annotationsNeedReview"] is True
+
+
 def test_reconcile_invents_nothing_on_a_record_with_no_queue():
     record = record_with_words("தமிழ் சொல்")
     before = json.loads(json.dumps(record))

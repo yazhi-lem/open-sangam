@@ -234,6 +234,12 @@ def reconcile_review_queue(record: dict) -> None:
     remaining: list[dict] = []
     consumed: set[int] = set()
     for entry in parked:
+        # The schema requires a non-empty `form`, so an entry without one is
+        # malformed. It cannot be matched, and grouping it under `None` would
+        # pair it with a word that also has no form and absorb onto it.
+        if not entry.get("form"):
+            remaining.append(entry)
+            continue
         target = next(
             (
                 word
