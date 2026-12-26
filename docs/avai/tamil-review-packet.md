@@ -28,7 +28,9 @@ that copy is the least reviewed.
 
 1. **English inside Tamil copy — 14 rows, three kinds.** 11 carry English words:
    `(.md)/(.json)/(.bib)` 113–115, **`அவை – சங்க இலக்கிய AI` 181 — the one token
-   a visitor reads**, `Enter`/`Shift + Enter` 190, `Backend Error` 203, `HTTP`
+   a visitor reads** (settled in batch A, #261: the token is dropped; this
+   list describes the 2026-12-18 state of the worksheet),
+   `Enter`/`Shift + Enter` 190, `Backend Error` 203, `HTTP`
    204, `Error Details` 205, `Avai Backend Unreachable` 206, `How to start the
    backend` 208, `The poets are resting` 212. Two are paths only (209, 210 —
    decision 2) and one is a placeholder only (217). Rows 207, 211 and 213 are pure
