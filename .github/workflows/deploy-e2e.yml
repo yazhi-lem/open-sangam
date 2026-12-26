@@ -61,7 +61,10 @@ jobs:
       vars.DEPLOY_ENABLED == 'true' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
-    runs-on: ${{ vars.DEPLOY_RUNNER_LABEL || 'ubuntu-latest' }}
+    # Only the forge's deploy runner (label `deploy`) ever holds the SSH key
+    # and pull token. No fallback: with no such runner the job waits instead of
+    # running on a shared or hosted one.
+    runs-on: deploy
     # Long enough to wait out a cold image build (its job may take 30
     # minutes) and still release; the wait loop gives up at 45.
     timeout-minutes: 60
