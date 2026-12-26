@@ -279,7 +279,7 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 182 | `COPY.ta.subtitle` | ஐந்து புலவர்கள் • ஒரே அவை | Floating launcher; bilingual, falls back to English. |
 | 183 | `COPY.ta.fullPage` | முழுப் பக்கத்தைத் திற | Floating launcher; bilingual, falls back to English. |
 | 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | Floating launcher; bilingual, falls back to English. |
-| 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரைத் தானாகவே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
+| 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரைத் அவையே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
 | 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | Floating launcher; bilingual, falls back to English. |
 | 187 | `COPY.ta.offline` | சங்க அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
 | 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | Floating launcher; bilingual, falls back to English. |
