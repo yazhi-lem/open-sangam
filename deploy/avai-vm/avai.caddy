@@ -1,0 +1,8 @@
+# Public address of the Pulavar backend. release.sh copies this into the shared
+# front door's sites folder, or mounts it as the whole Caddyfile (--standalone).
+avai-api.yazhi.dev {
+	encode zstd gzip
+	# Counters are for operators on the VM, not the public.
+	respond /avai/metrics 404
+	reverse_proxy avai-api:8080
+}

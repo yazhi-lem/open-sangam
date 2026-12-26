@@ -6,7 +6,9 @@
 #   docker run -p 8080:8080 -e OPENROUTER_API_KEY=... avai-api
 #
 # The e2e VM stack is `docker compose up` from the repo root (services `api`
-# and `dev`); see docs/avai/docker-e2e-vm.md.
+# and `dev`); see docs/avai/docker-e2e-vm.md. The production VM stack (API +
+# its own Postgres + Caddy, releases and rollback) is deploy/avai-vm/compose.yml,
+# started by deploy/avai-vm/release.sh: docs/avai/avai-launch-runbook.md §4B.
 #
 # The tools resolve data relative to the package (parents[3] of avai/tools/*),
 # so the image mirrors the repo layout: /app/agents/avai + /app/data.

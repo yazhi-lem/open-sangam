@@ -89,8 +89,13 @@ jobs:
           GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
         run: |
           if [ -z "$GCP_SA_KEY" ] || [ -z "$GCP_PROJECT_ID" ]; then
-            echo "GCP_SA_KEY / GCP_PROJECT_ID not set — skipping the Cloud Run deploy." >> "$GITHUB_STEP_SUMMARY"
+            # A skipped deploy used to end green and silent; the first 64
+            # "successful" runs deployed nothing. A run someone started by hand
+            # asked for a deploy, so there it is a failure.
+            echo "::warning title=Avai API not deployed::GCP_SA_KEY / GCP_PROJECT_ID are not set, so this run deployed nothing."
+            echo "⚠️ **Nothing was deployed**: GCP_SA_KEY / GCP_PROJECT_ID are not set. See docs/avai/avai-launch-runbook.md." >> "$GITHUB_STEP_SUMMARY"
             echo "ready=false" >> "$GITHUB_OUTPUT"
+            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then exit 1; fi
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
