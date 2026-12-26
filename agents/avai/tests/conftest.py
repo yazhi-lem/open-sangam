@@ -147,3 +147,23 @@ def work_locators(corpus_index):
         if isinstance(locator, int) and not isinstance(locator, bool):
             grouped.setdefault(poem, set()).add(locator)
     return {poem: tuple(sorted(values)) for poem, values in grouped.items()}
+
+
+class _FocusFreeContext:
+    """Stand-in for ADK's ReadonlyContext: a session with no focus hint."""
+
+    state: dict = {}
+
+
+def resolved_instruction(agent) -> str:
+    """The instruction text an agent runs with, for a session with no focus.
+
+    Poet agents take an ADK instruction *provider* (``instructions.focus_aware``)
+    so the Agam/Puram focus hint can travel as instruction context rather than
+    being prepended to the user turn (#288 review, item 5). A test that wants
+    the persona text has to call the provider the way ADK does.
+    """
+    instruction = getattr(agent, "instruction", None)
+    if callable(instruction):
+        return instruction(_FocusFreeContext())
+    return instruction or ""

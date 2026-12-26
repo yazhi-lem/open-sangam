@@ -21,7 +21,7 @@ class _FakePart:
 
 
 def _fake_runner(reply_text):
-    async def _run(*, user_id, session_id, new_message):
+    async def _run(*, user_id, session_id, new_message, state_delta=None):
         yield SimpleNamespace(content=SimpleNamespace(parts=[_FakePart(reply_text)]))
 
     return _run

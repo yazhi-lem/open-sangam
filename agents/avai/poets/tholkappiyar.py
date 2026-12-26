@@ -4,7 +4,7 @@ from google.adk.agents import LlmAgent, SequentialAgent
 from pydantic import PrivateAttr
 
 from ..config import get_model
-from ..instructions import THOLKAPPIYAR_INSTRUCTION
+from ..instructions import THOLKAPPIYAR_INSTRUCTION, focus_aware
 from ..schemas import Scenario
 from ..tools import (
     analyze_prosody,
@@ -18,7 +18,7 @@ _tholkappiyar_researcher = LlmAgent(
     name="_tholkappiyar_researcher",
     model=get_model(),
     description="பாடல்களையும் அகம்/புறம் சூழல்களையும் திரட்டித் தெளிவாகப் பகுக்கும் முகவர்.",
-    instruction=THOLKAPPIYAR_INSTRUCTION,
+    instruction=focus_aware(THOLKAPPIYAR_INSTRUCTION),
     tools=[get_verse, search_verses, get_tinai_context, analyze_prosody, get_colophon_metadata],
 )
 

@@ -150,8 +150,10 @@ def finalize_text(
 ) -> FinalAnswer:
     """Validate ``raw_text`` once, then run the Track D harness once.
 
-    When ``strict`` is omitted it follows :func:`avai.config.is_strict_mode`
-    (default ``False`` — personal Agam/Puram wellness & discussion mode).
+    When ``strict`` is omitted it follows :func:`avai.config.is_strict_mode`,
+    which is strict unless the operator opted into personal mode with
+    ``AVAI_STRICT_MODE=0`` (#288 review, item 1: personal mode has no disclaimer,
+    no distress routing and no signed-off Tamil copy yet, so it stays opt-in).
 
     In lenient mode:
     - Output safety (secret redaction, script-injection neutralization) and

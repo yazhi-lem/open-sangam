@@ -11,7 +11,7 @@ from google.genai import types
 from pydantic import PrivateAttr
 
 from ..config import get_model
-from ..instructions import PARANAR_INSTRUCTION
+from ..instructions import PARANAR_INSTRUCTION, focus_aware
 from ..tools import get_tinai_context, get_verse, list_poems, query_knowledge_graph, search_verses
 from ..tools.image import generate_image
 
@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 _paranar_researcher = LlmAgent(
     name="_paranar_researcher",
     description="பாடல்களையும் திணைச் சூழல்களையும் திரட்டி விரிவான காட்சி விவரிப்பை உருவாக்கும் முகவர்.",
-    instruction=PARANAR_INSTRUCTION,
+    instruction=focus_aware(PARANAR_INSTRUCTION),
     model=get_model(),
     tools=[get_verse, search_verses, list_poems, query_knowledge_graph, get_tinai_context],
 )

@@ -227,6 +227,50 @@ def test_a_bare_departament_word_is_not_a_literary_signal():
     assert scope.question_is_outside("வேலைவாய்ப்புத் துறை பற்றி சொல்") is True
 
 
+@pytest.mark.parametrize(
+    "term",
+    [
+        "வெட்சி",
+        "கரந்தை",
+        "வஞ்சி",
+        "காஞ்சி",
+        "நொச்சி",
+        "உழிஞை",
+        "தும்பை",
+        "வாகை",
+        "பாடாண்",
+        "பொதுவியல்",
+        "கைக்கிளை",
+        "பெருந்திணை",
+    ],
+)
+def test_all_twelve_puram_tradition_terms_stay_in_scope(term):
+    """Topic-scope recognition for all 12 terms (no literary classification implied)."""
+    assert scope.question_is_outside(f"{term} என்றால் என்ன?") is False
+
+
+@pytest.mark.parametrize(
+    "query",
+    ["கரந்தையில்", "நொச்சியில்", "கைக்கிளையின்", "பெருந்திணையை"],
+)
+def test_added_puram_terms_match_case_inflections(query):
+    assert scope.question_is_outside(query) is False
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "கரந்தைப்பூ மருந்து",
+        "நொச்சிக்கொத்து வைத்தியம்",
+        "நொச்சியிலை சாறு",
+        "கைக்கிளையார் கடை",
+        "பெருந்திணையாளர்",
+    ],
+)
+def test_added_puram_terms_do_not_match_unrelated_compounds(query):
+    assert scope.question_is_outside(query) is True
+
+
 @pytest.mark.parametrize("query,label", _INSIDE_QUESTIONS, ids=[q[1] for q in _INSIDE_QUESTIONS])
 def test_a_question_that_names_the_corpus_stays_in_scope(query, label):
     assert scope.question_is_outside(query) is False
@@ -374,3 +418,18 @@ def test_a_term_does_not_match_inside_an_unrelated_word():
     # …while a suffix on the term itself still matches.
     assert scope._names("புறநானூற்றின்", "புறநானூறு") is True
     assert scope._names("சங்க இலக்கியத்தில்", "சங்க இலக்கியம்") is True
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "இலக்கியத்திற்கும்",
+        "அகத்தாலும்",
+        "புறத்தோடும்",
+        "இலக்கணத்தினாலும்",
+    ],
+    ids=["itthirkum", "aththalum", "aththodum", "aththinalum"],
+)
+def test_am_inclusive_endings_keep_hand_terms_in_scope(query):
+    """Inclusive -ம் endings added to tani_tamil._AM_ENDINGS also apply to scope."""
+    assert scope.question_is_outside(query) is False

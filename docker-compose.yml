@@ -1,0 +1,79 @@
+# E2E VM stack: `api` (FastAPI Avai service) + `dev` (Vite dev console).
+#
+#   cp .env.example .env    # fill a provider key if tests ask live questions
+#   docker compose up -d --build
+#   docker compose ps       # both services should be healthy
+#
+# Full runbook and env reference: docs/avai/docker-e2e-vm.md
+name: open-sangam
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: agents/avai/Dockerfile
+    image: open-sangam/api:${IMAGE_TAG:-local}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Structural defaults only; provider keys and SANGAM_AGENT_* come from
+      # .env (or the shell) and are never baked into the image.
+      PORT: "8080"
+      AVAI_ALLOWED_ORIGINS: ${AVAI_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      AVAI_VERSION: ${AVAI_VERSION:-compose-local}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    volumes:
+      # agent_artifacts.jsonl, interaction_graph.json and the fallback SQLite
+      # records file survive `docker compose restart` / `up` recreates.
+      - avai-generated:/app/data/generated
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:%s/avai/health/live' % os.environ.get('PORT', '8080'), timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - sangam
+
+  dev:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: dev
+    image: open-sangam/dev:${IMAGE_TAG:-local}
+    environment:
+      # Browser requests stay relative (/avai/...) and Vite proxies them to
+      # the api service; no VITE_* URL is baked into this dev server.
+      AVAI_API_PROXY_TARGET: http://api:8080
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5173/avai/health/live').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - sangam
+
+volumes:
+  avai-generated:
+
+networks:
+  sangam:
+    driver: bridge

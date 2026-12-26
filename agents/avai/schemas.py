@@ -131,7 +131,18 @@ class ImageResult(BaseModel):
         description="Mandatory disclaimer for all generated images."
     )
 
-EvidenceStatus = Literal["verified", "partially_verified", "unsupported", "conflicting", "abstained"]
+EvidenceStatus = Literal[
+    "verified",
+    "partially_verified",
+    "conversational",
+    "unsupported",
+    "conflicting",
+    "abstained",
+]
+
+# ``conversational`` is personal-mode only: the reply cited no verse and claimed
+# no corpus evidence, so nothing was verified. It is deliberately not
+# ``verified`` — a warm answer that cites nothing has no evidence to stand on.
 
 AbstentionReason = Literal[
     "insufficient_evidence",
@@ -182,7 +193,13 @@ class PulavarAnswer(BaseModel):
         default=None,
         description="Tolkappiyam முப்பொருள்: முதல், கரு, உரி — each with a source",
     )
-    evidence_status: EvidenceStatus = Field(default="verified", description="Overall evidence status")
+    evidence_status: EvidenceStatus = Field(
+        default="verified",
+        description=(
+            "Overall evidence status. 'conversational' means the reply claimed "
+            "no corpus evidence at all (personal mode)."
+        ),
+    )
     is_abstained: bool = Field(default=False, description="True if Pulavar abstains from answering")
     abstention_reason: AbstentionReason = Field(default="none", description="Reason for abstention")
     abstention_message_ta: Optional[str] = Field(default=None, description="Tamil explanation for abstention")

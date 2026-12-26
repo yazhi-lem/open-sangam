@@ -127,29 +127,10 @@ jobs:
       # before the artifact is uploaded, so an over-budget APK cannot be
       # downloaded as if it were fine.
       - name: Measure the debug APK
-        working-directory: mobile/android/app/build/outputs/apk/debug
         run: |
-          python3 - > "$RUNNER_TEMP/apk-size.json" <<'PY'
-          import json
-          import pathlib
-          import zipfile
-
-          apk = pathlib.Path("app-debug.apk")
-          with zipfile.ZipFile(apk) as archive:
-              entries = archive.infolist()
-              public = [entry for entry in entries if entry.filename.startswith("assets/public/")]
-              measured = {
-                  "downloadBytes": apk.stat().st_size,
-                  "payloadBytes": sum(entry.file_size for entry in entries),
-                  "webAssetsBytes": sum(entry.file_size for entry in public),
-                  "fileCount": len(entries),
-                  "largest": [
-                      {"name": entry.filename, "bytes": entry.file_size}
-                      for entry in sorted(entries, key=lambda entry: entry.file_size, reverse=True)[:15]
-                  ],
-              }
-          print(json.dumps(measured))
-          PY
+          python3 mobile/scripts/measure_apk.py \
+            mobile/android/app/build/outputs/apk/debug/app-debug.apk \
+            > "$RUNNER_TEMP/apk-debug-size.json"
 
       # `tee` rather than `>>`: a breach fails this step with exit 1, and a
       # failed step whose log is empty sends the reader looking for a cause the
@@ -157,10 +138,10 @@ jobs:
       # pipeline would exit with tee's 0 and an over-budget APK would pass.
       # `pipefail` is a bash option and POSIX `sh` does not define it, so this
       # step must keep the default `bash` shell.
-      - name: Enforce the APK size budget
+      - name: Enforce the debug APK size budget
         run: |
           set -o pipefail
-          node mobile/scripts/apkBudget.mjs "$RUNNER_TEMP/apk-size.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          node mobile/scripts/apkBudget.mjs "$RUNNER_TEMP/apk-debug-size.json" --budget debug | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -196,6 +177,24 @@ jobs:
           AVAI_KEY_ALIAS: ${{ secrets.AVAI_KEY_ALIAS }}
           AVAI_KEY_PASSWORD: ${{ secrets.AVAI_KEY_PASSWORD }}
         run: ./gradlew assembleRelease bundleRelease --no-daemon
+
+      # The signed release APK is the artifact a reader downloads from a store,
+      # and it is a different one from the debug build measured above: minified
+      # and shrunk, with its own limits (RELEASE_LIMITS). Until #240 this job
+      # uploaded it with no size gate at all. The gate runs before the upload,
+      # so an over-budget release cannot be attached to a run as if it were fine.
+      - name: Measure the signed release APK
+        if: steps.signing.outputs.ready == 'true'
+        run: |
+          python3 mobile/scripts/measure_apk.py \
+            mobile/android/app/build/outputs/apk/release/app-release.apk \
+            > "$RUNNER_TEMP/apk-release-size.json"
+
+      - name: Enforce the release APK size budget
+        if: steps.signing.outputs.ready == 'true'
+        run: |
+          set -o pipefail
+          node mobile/scripts/apkBudget.mjs "$RUNNER_TEMP/apk-release-size.json" --budget release | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         if: steps.signing.outputs.ready == 'true'

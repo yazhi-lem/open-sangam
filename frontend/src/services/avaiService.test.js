@@ -9,9 +9,12 @@ import test, { afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   askAvaiAgent,
+  askGoesOffline,
   avaiDocsUrls,
   discussAvai,
   fetchCapabilities,
+  generateClientFallbackResponse,
+  normalizeApiBase,
   offlineFallbackCapabilities,
   resetCapabilitiesCache,
   resolveWorkflow,
@@ -205,6 +208,41 @@ test('capabilities are probed once and shared by every call', async () => {
   assert.equal(probes.length, 1)
 })
 
+test('a production build with no API URL stays an offline notice and invents no host', () => {
+  assert.equal(askGoesOffline({ PROD: true }), true)
+  assert.equal(askGoesOffline({ PROD: true, VITE_AVAI_API_URL: '' }), true)
+  assert.equal(askGoesOffline({ PROD: true, VITE_AVAI_API_URL: 'https://avai.example' }), false)
+  assert.equal(askGoesOffline({ DEV: true }), false)
+  assert.equal(askGoesOffline({}), false)
+
+  const notice = generateClientFallbackResponse({ pulavar: null, sessionId: 's' })
+  assert.equal(notice.isFallback, true)
+  assert.equal(notice.isLive, false)
+  assert.equal(notice.metadata.offline, true)
+  assert.equal(notice.source, 'offline-fallback')
+  assert.match(notice.response_text, /புலவர்கள் இப்போது ஓய்வில் உள்ளனர்/)
+  assert.doesNotMatch(JSON.stringify(notice), /avai-api\.invalid|https?:\/\//)
+})
+
+test('a non-JSON success body is an offline notice, not an answer', async () => {
+  globalThis.fetch = async () => ({
+    ok: true,
+    status: 200,
+    headers: { get: () => 'text/html' },
+    json: async () => {
+      throw new SyntaxError('Unexpected token')
+    },
+  })
+
+  const result = await askAvaiAgent({ message: 'hello' })
+
+  assert.equal(result.isFallback, true)
+  assert.equal(result.isLive, false)
+  assert.equal(result.metadata.offline, true)
+  assert.match(result.response_text, /புலவர்கள் இப்போது ஓய்வில் உள்ளனர்/)
+  assert.doesNotMatch(result.response_text, /hello/)
+})
+
 test('API down returns a flagged, display-only fallback with no workflow', async () => {
   const calls = stubFetch({ capabilitiesDown: true, askDown: true })
 
@@ -281,6 +319,48 @@ test('discussAvai forwards strict override when provided', async () => {
   assert.equal(call.method, 'POST')
   assert.equal(call.body.topic, 'வேலை அழுத்தம்')
   assert.equal(call.body.strict, true)
+})
+
+test('askAvaiAgent omits session_focus and strict when the caller sends none', async () => {
+  const calls = stubFetch()
+  await fetchCapabilities()
+
+  await askAvaiAgent({ message: 'explain kurunthokai 40' })
+
+  const body = askBody(calls)
+  assert.ok(!('session_focus' in body), 'session_focus must be absent, not null')
+  assert.ok(!('strict' in body), 'strict must be absent, not null')
+})
+
+test('askAvaiAgent rejects a sessionFocus outside auto/agam/puram', async () => {
+  const calls = stubFetch()
+  await fetchCapabilities()
+
+  await assert.rejects(
+    askAvaiAgent({ message: 'explain kurunthokai 40', sessionFocus: 'puramm' }),
+    TypeError,
+  )
+  assert.equal(
+    calls.filter((call) => call.url.endsWith('/avai/ask')).length,
+    0,
+    'a rejected focus must not reach the API',
+  )
+})
+
+test('discussAvai omits strict when the caller sends none', async () => {
+  const calls = stubFetch()
+
+  await discussAvai({ topic: 'வேலை அழுத்தம்', rounds: 2 })
+
+  const call = calls.find((c) => c.url.endsWith('/avai/discuss'))
+  assert.ok(!('strict' in call.body), 'strict must be absent, not null')
+})
+
+test('normalizeApiBase strips the trailing slash that would double the path', () => {
+  assert.equal(normalizeApiBase('http://127.0.0.1:8080/'), 'http://127.0.0.1:8080')
+  assert.equal(normalizeApiBase('http://127.0.0.1:8080///'), 'http://127.0.0.1:8080')
+  assert.equal(normalizeApiBase('http://127.0.0.1:8080'), 'http://127.0.0.1:8080')
+  assert.equal(normalizeApiBase(undefined), '')
 })
 
 test('avaiDocsUrls exposes Swagger, ReDoc, OpenAPI, and Postman URLs', () => {

@@ -22,7 +22,7 @@ class _FakeEvent:
 
 
 def _fake_run_async_factory(reply_text: str):
-    async def _fake_run_async(*, user_id, session_id, new_message):
+    async def _fake_run_async(*, user_id, session_id, new_message, state_delta=None):
         yield _FakeEvent(reply_text)
 
     return _fake_run_async
@@ -38,7 +38,7 @@ def _clear_sessions():
 def test_prompt_injection_is_blocked_before_model(monkeypatch):
     called = False
 
-    async def _should_not_run(*, user_id, session_id, new_message):
+    async def _should_not_run(*, user_id, session_id, new_message, state_delta=None):
         nonlocal called
         called = True
         yield _FakeEvent("should not happen")

@@ -23,6 +23,10 @@ not a real `YYYY-MM-DD`, or an environment variable can switch the APK gate on.
 Reviewer: (unfilled)
 Signed: (unfilled)
 
+These two lines are the whole sign-off. Both builds read them and nothing else
+in this file; § Sign-off at the end explains the rules and does not repeat the
+fields.
+
 Every other Tamil surface awaiting sign-off — the lexicon, the gate reasons,
 the canonical totals, the edition ruling — is indexed in
 [`native-review.md`](native-review.md) with its owner and its file.
@@ -277,11 +281,11 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | Floating launcher; bilingual, falls back to English. |
 | 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
 | 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | Floating launcher; bilingual, falls back to English. |
-| 187 | `COPY.ta.offline` | சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
+| 187 | `COPY.ta.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. Batch A (#261): one name (`அவை`) and one answer verb (`விடையளிக்க`), now identical to row 49. |
 | 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | Floating launcher; bilingual, falls back to English. |
 | 189 | `COPY.ta.empty` | இந்த அவையில் உங்கள் வினாவைத் தொடங்குங்கள். | Floating launcher; bilingual, falls back to English. |
 | 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | Floating launcher; bilingual, falls back to English. |
-| 191 | `COPY.ta.abstained` | சான்று போதாததால் புலவர் விடை தவிர்த்தார் | Floating launcher; bilingual, falls back to English. |
+| 191 | `COPY.ta.abstained` | சான்று போதாமையால் புலவர் விலகி நின்றார் | Floating launcher; bilingual, falls back to English. Batch A (#261): replaces a third abstention variant with row 136's phrase (`போதாமையால் … விலகி நின்றார்`). |
 | 192 | `COPY.ta.locallyAnswered` | உள்ளூர் நூலகச் சான்று | Floating launcher; bilingual, falls back to English. |
 | 192a | `COPY.ta.nakkirarBadge` | நக்கீரரின் வரவேற்பு | Floating launcher; Nakkirar welcome badge in the Mandapam chamber. |
 | 192b | `COPY.ta.nakkirarName` | நக்கீரர் · அவைத் தலைவர் | Floating launcher; Nakkirar title in the welcome brief. |
@@ -336,23 +340,22 @@ Added with the அகம் / புறம் rooms and the 3D மண்டப�
 | 226 | `COPY.modes.puram.switchTo` | புறத்துக்குச் செல் | Tooltip only. |
 | 227 | `COPY.mandapam.title` | அவை மண்டபம் | மண்டபம் is attested in முல்லைப்பாட்டு; மன்றம் is the alternative if the reviewer prefers it. |
 | 228 | `COPY.mandapam.motto` | உணர்ந்து வாழ் | The sketch's 'Experience & Live'. |
-| 229 | `COPY.mandapam.courtyard` | எல்லா உரையாடலுக்கும் சொற்போருக்கும் ஒரு தமிழ் முற்றம்; சங்கப் பாடலும் புலவரும் சான்று. | The sketch's 'Tamil courtyard for all your discussions and debates'. |
-| 230 | `COPY.mandapam.sceneLabel` | மூன்று தட்டைப் படிநிலைகளில் முந்நூறு கல் தூண்கள் நிற்கும் அவை மண்டபம். உச்சித் தாமரை முடியின் மேல் ஒளிபுகும் குமிழி மிதக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene (300-pillar flat three-layered Kakatiya-style mandapam + floating Bubble). |
+| 230 | `COPY.mandapam.sceneLabel` | முப்பது கல் தூண்கள் இரு நிலைக் கூரைகளைத் தாங்கும் அவை மண்டபம். உச்சித் தாமரையின் மேல் ஒளிபுகும் குமிழி மிதக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene (30 pillars carrying two roof levels + lotus + floating Bubble). |
 | 231 | `COPY.mandapam.enter` | மண்டபத்துள் நுழை | — |
 | 232 | `COPY.mandapam.back` | முகப்புக்குத் திரும்பு | Screen-reader label of the back button. |
 | 233 | `COPY.mandapam.dragHint` | இழுத்துச் சுற்றிப் பாருங்கள் · விசைகளால் நகரலாம் | — |
 | 234 | `TOPIC_GROUPS[1].topics[0].text` | நல்ல ஊர் எது? “எவ்வழி நல்லவர் ஆடவர்” — ஔவை சொல்லும் வாழ்க்கை நெறி | புறநானூறு 187; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 | 235 | `TOPIC_GROUPS[1].topics[1].text` | தன்மானம்: “எத்திசைச் செல்லினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி? | புறநானூறு 206; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 
-### ஔவை உலகம் and the 300 pillars
+### ஔவை உலகம் and the 30 pillars
 
 Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 
 | # | Key | Current text | Concern |
 |---:|---|---|---|
-| 236 | `COPY.mandapam.pillars` | முந்நூறு கல் தூண்கள் | Three flat stepped layers totaling 300 stone pillars (140 + 100 + 60 strong). |
-| 236a | `COPY.mandapam.views.mandapam` | மண்டபம் | Space camera preset: full 3-tier Mandapam view. |
-| 236b | `COPY.mandapam.views.peak` | அவை உச்சி | Space camera preset: 100-pillar Peak Avai sanctuary. |
+| 236 | `COPY.mandapam.pillars` | முப்பது கல் தூண்கள் | 30 stone pillars: 20 outer, 10 tall inner. |
+| 236a | `COPY.mandapam.views.mandapam` | மண்டபம் | Space camera preset: full Mandapam view. |
+| 236b | `COPY.mandapam.views.peak` | அவை உச்சி | Space camera preset: the debate circle inside the hall. |
 | 236c | `COPY.mandapam.views.gopuram` | தாமரைக் கோபுரம் | Space camera preset: Lotus Gopuram and floating Bubble. |
 | 236d | `COPY.mandapam.views.world` | உலகம் | Space camera preset: 30-hectare world overview. |
 | 236e | `COPY.mandapam.controls.up` | மேலே செல் | Space navigation: ascend elevation. |
@@ -369,9 +372,6 @@ Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 | 236p | `COPY.mandapam.interactive.lampOn` | அவை விளக்குகள் எரிகின்றன | Lamp state notice when lit. |
 | 236q | `COPY.mandapam.interactive.lampOff` | அவை விளக்குகள் அணைந்துள்ளன | Lamp state notice when extinguished. |
 | 236r | `COPY.mandapam.interactive.askPoet` | இப்புலவரிடம் கேள் | Direct CTA from a clicked Pulavar seat to ask that poet. |
-| 237 | `COPY.world.title` | ஔவை உலகம் | The brief's 'World of Avvai'. |
-| 238 | `COPY.world.lead` | மைய அவையைச் சுற்றி ஐந்திணை நிலங்களும் அக, புறக் கூடங்களும் தாமரை இதழ்களாக விரியும் உலகம். | — |
-| 239 | `COPY.world.zonesTitle` | உலகின் பகுதிகள் | — |
 | 240 | `COPY.world.showWorld` | உலகை முழுதாகக் காண் | Button: pull the camera back over the whole world. |
 | 241 | `COPY.world.showMandapam` | மண்டபத்தருகே செல் | Button: return to the மண்டபம். |
 | 242 | `COPY.world.zones.centre.name` | மைய அவை | — |
@@ -443,15 +443,20 @@ in Tamil numerals (௧, ௨, … ௰).
 
 ## Sign-off
 
+The sign-off is the two fields near the top of this file, `Reviewer:` and
+`Signed:`. Fill them there and nowhere else. This section used to repeat them
+as `- Reviewer:` / `- Signed:` bullets; on 2026-12-19 those bullets were filled
+with a name and a date while the top-level fields stayed `(unfilled)`, so the
+worksheet looked signed to a reader and stayed switched off to both builds.
+The bullets are gone, and `mobile/scripts/avaiReviewGate.test.mjs` fails if a
+second sign-off pair appears.
+
 Fill both fields, replace the rows whose wording changed, and set
 `VITE_ENABLE_AVAI: 'true'` in the deploy workflow in the same pull request.
-`Reviewer:` is the reviewer's name (a person, in Latin or Tamil script — not
-`TBD` or `anonymous`), and `Signed:` is the real calendar date `YYYY-MM-DD`.
-Both are validated by the build gates, so a malformed value leaves அவை
-switched off.
-
-- Reviewer: (PREETHI2107)
-- Signed: (2026-12-19)
+The reviewer field is the reviewer's name (a person, in Latin or Tamil script —
+not `TBD` or `anonymous`), and the date field is the real calendar date
+`YYYY-MM-DD`. Both are validated by the build gates, so a malformed value
+leaves அவை switched off.
 
 ## Reviewer checklist
 
