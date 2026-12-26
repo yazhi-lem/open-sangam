@@ -83,6 +83,354 @@ def test_analyze_prosody_invalid():
     assert "error" in result
 
 
+def test_analyze_prosody_kurunthokai_001_graphemes_and_colophon():
+    result = analyze_prosody("kurunthokai_001")
+    assert result["lineCount"] == 4
+    assert all(not line.startswith("-") for line in result["lines"])
+    monai = result["prosodicElements"]["monai"]
+    etukai = result["prosodicElements"]["etukai"]
+    assert any(entry.startswith("Lines 1-2: 'செ'") for entry in monai)
+    assert not any(entry.startswith("Lines 3-4:") for entry in monai)
+    assert any(entry.startswith("Lines 1-2: 'ங்'") for entry in etukai)
+
+
+def test_analyze_prosody_excludes_colophon_without_trailing_period():
+    result = analyze_prosody("kurunthokai_076")
+    assert result["lineCount"] == 6
+    assert all(not line.startswith("-") for line in result["lines"])
+
+
+@pytest.mark.parametrize(
+    "verse_id,expected_lines",
+    [
+        ("kurunthokai_322", 7),  # 8 stored lines: 7 verse lines + the '- .' placeholder
+        ("kurunthokai_368", 8),  # 9 stored lines: 8 verse lines + the '- .' placeholder
+    ],
+)
+def test_analyze_prosody_excludes_empty_colophon_placeholder(verse_id, expected_lines):
+    result = analyze_prosody(verse_id)
+    assert result["lineCount"] == expected_lines
+    assert "- ." not in result["lines"]
+    assert result["lines"][-1] != "- ."
+
+
+@pytest.mark.parametrize(
+    "verse_id,pair_prefix",
+    [
+        ("ainkurunooru_002", "Lines 1-2:"),  # வாழி vs விளைக
+        ("ainkurunooru_006", "Lines 1-2:"),  # வாழி vs வேந்துபகை
+    ],
+)
+def test_analyze_prosody_avoids_raw_code_unit_monai_false_positives(verse_id, pair_prefix):
+    result = analyze_prosody(verse_id)
+    assert not any(entry.startswith(pair_prefix) for entry in result["prosodicElements"]["monai"])
+
+
+@pytest.mark.parametrize(
+    "verse_id,pair_prefix",
+    [
+        ("ainkurunooru_003", "Lines 1-2:"),  # வாழி vs பால்பல (raw 'ா' != 2nd grapheme)
+        ("ainkurunooru_001", "Lines 3-4:"),  # எனவேட் vs நனைய (ன vs னை)
+    ],
+)
+def test_analyze_prosody_avoids_raw_code_unit_etukai_false_positives(verse_id, pair_prefix):
+    result = analyze_prosody(verse_id)
+    assert not any(entry.startswith(pair_prefix) for entry in result["prosodicElements"]["etukai"])
+
+
+@pytest.mark.parametrize(
+    "verse_id,expected_prefix",
+    [
+        ("ainkurunooru_007", "Lines 5-6: 'ண்'"),  # தண் vs கொண்
+        ("ainkurunooru_012", "Lines 3-4: 'ற்'"),  # ஆற் vs தோற்
+    ],
+)
+def test_analyze_prosody_detects_grapheme_etukai_matches(verse_id, expected_prefix):
+    result = analyze_prosody(verse_id)
+    assert any(entry.startswith(expected_prefix) for entry in result["prosodicElements"]["etukai"])
+
+
+def test_analyze_prosody_strips_leading_punctuation_and_colophon():
+    from avai.tools import analysis
+
+    ak = analyze_prosody("akananooru_001")
+    assert ak["lineCount"] == 19
+    assert ak["lines"][0].startswith("'வண்டு")
+    assert all(not line.startswith("-") for line in ak["lines"])
+    assert analysis._line_graphemes(ak["lines"][0])[:2] == ["வ", "ண்"]
+
+
+def test_analyze_prosody_strips_leading_quotes_during_matching(monkeypatch):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {
+            "poem": "kurunthokai",
+            "lines": [
+                {"text": "'வண்டு படத் ததைந்த கண்ணி"},
+                {"text": "வண்டின் நீலம் ஒத்த கண்"},
+            ],
+        },
+    )
+    result = analyze_prosody("synthetic_quote")
+    assert any(entry.startswith("Lines 1-2: 'வ'") for entry in result["prosodicElements"]["monai"])
+    assert any(entry.startswith("Lines 1-2: 'ண்'") for entry in result["prosodicElements"]["etukai"])
+
+
+@pytest.mark.parametrize(
+    "verse_id,expected_lines,divider",
+    [
+        ("pattinappalai_29", 15, "- - - - - - -"),
+        ("sirupanatrupadai_22", 15, "---------"),
+    ],
+)
+def test_analyze_prosody_preserves_non_last_divider_lines(verse_id, expected_lines, divider):
+    result = analyze_prosody(verse_id)
+    assert result["lineCount"] == expected_lines
+    assert divider in result["lines"]
+
+
+@pytest.mark.parametrize("divider", ["---------", "- - - - - - -"])
+def test_analyze_prosody_preserves_trailing_divider_line(monkeypatch, divider):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {
+            "poem": "kurunthokai",
+            "lines": [
+                {"text": "செங்களம் படக் கொன்ற"},
+                {"text": divider},
+            ],
+        },
+    )
+    result = analyze_prosody("synthetic_divider")
+    assert result["lineCount"] == 2
+    assert result["lines"][-1] == divider
+
+
+@pytest.mark.parametrize(
+    "verse_id,line_index,expected_pair",
+    [
+        ("elathi_043", 0, ["சூ", "து"]),        # சூ(து)...
+        ("kalithokai_094", 21, ["போ", "சீ"]),   # 'போ, சீத்தை!...
+        ("paripadal_03", 8, ["மூ", "ஏ"]),       # மூ-ஏழ்...
+        ("paripadal_03", 13, ["நீ", "எ"]),      # நீ' என...
+        ("perunkathai_002", 87, ["து", "க"]),   # து… க…
+        ("pattinappalai_06", 23, ["ம", "ல"]),   # ம\u200cலவ...
+        ("pattinappalai_06", 25, ["ம", "க"]),   # ம\u200cகலாக்...
+    ],
+)
+def test_analyze_prosody_skips_internal_punctuation_and_zwnj(verse_id, line_index, expected_pair):
+    from avai.tools import analysis
+
+    result = analyze_prosody(verse_id)
+    assert analysis._line_graphemes(result["lines"][line_index])[:2] == expected_pair
+
+
+@pytest.mark.parametrize("joiner", ["\u200c", "\u200d"])
+def test_analyze_prosody_ignores_zwnj_and_zwj_in_etukai(monkeypatch, joiner):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {
+            "poem": "pattinappalai",
+            "lines": [
+                {"text": f"ம{joiner}லவ னாட்டியு"},
+                {"text": f"ம{joiner}கலாக் காதலொடு"},
+            ],
+        },
+    )
+    result = analyze_prosody("synthetic_zw")
+    assert any(entry.startswith("Lines 1-2: 'ம'") for entry in result["prosodicElements"]["monai"])
+    assert not any(entry.startswith("Lines 1-2:") for entry in result["prosodicElements"]["etukai"])
+
+
+def test_analyze_prosody_normalizes_nfd_tamil_to_nfc(monkeypatch):
+    from avai.tools import analysis
+
+    mk = analyze_prosody("maduraikanchi_001")
+    # Line 11 stores NFD 'தொடுப்பின' (த + U+0BC6 + U+0BBE); NFC yields 'தொ'.
+    assert analysis._line_graphemes(mk["lines"][10])[0] == "தொ"
+
+    nfd_line = "\u0ba4\u0bc6\u0bbe\u0b9f\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0ba9"  # தொடுப்பின (NFD)
+    nfc_line = "\u0ba4\u0bca\u0b9f\u0bc1\u0b95\u0bcd\u0b95\u0bc1"              # தொடுக்கு (NFC)
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {
+            "poem": "maduraikanchi",
+            "lines": [{"text": nfd_line}, {"text": nfc_line}],
+        },
+    )
+    result = analyze_prosody("synthetic_nfc")
+    assert any(entry.startswith("Lines 1-2: 'தொ'") for entry in result["prosodicElements"]["monai"])
+    assert any(entry.startswith("Lines 1-2: 'டு'") for entry in result["prosodicElements"]["etukai"])
+
+
+@pytest.mark.parametrize(
+    "raw_line,expected_clusters",
+    [
+        ("ம\u200c\u0bbeல", ["மா", "ல"]),        # ZWNJ before vowel sign 'ா'
+        ("ம\u200d\u0bcdல", ["ம்", "ல"]),        # ZWJ before pulli '்'
+        ("ம'\u0bcdல", ["ம்", "ல"]),             # punctuation before pulli '்'
+        ("த\u0bc6\u200c\u0bbeட", ["தொ", "ட"]),  # ZWNJ inside split vowel 'ெ' + 'ா'
+        ("த\u0bc6\u200d\u0bbeட", ["தொ", "ட"]),  # ZWJ inside split vowel 'ெ' + 'ா'
+        ("'\u0bbeவண்டு", ["வ", "ண்", "டு"]),    # leading orphan mark still discarded
+        ("க \u0bbeல", ["க", "ல"]),              # space blocks cross-word attachment
+    ],
+)
+def test_line_graphemes_preserves_tamil_marks_past_joiners_and_punctuation(
+    raw_line, expected_clusters
+):
+    from avai.tools import analysis
+
+    assert analysis._line_graphemes(raw_line) == expected_clusters
+
+
+@pytest.mark.parametrize(
+    "raw_line,expected_clusters",
+    [
+        # digit stays visible, so the mark must not fuse into 'வா'
+        ("வ1\u0bbeண்டு", ["வ", "ண்", "டு"]),
+        # the comma takes the mark; 'அ' must never be followed by a bare mark
+        ("அ,'\u0bbeப", ["அ", "ப"]),
+        # emoji stays visible, so the mark must not fuse into 'கா'
+        ("க\U0001F600\u0bbeல", ["க", "ல"]),
+    ],
+)
+def test_line_graphemes_does_not_fuse_marks_across_visible_characters(
+    raw_line, expected_clusters
+):
+    """Only joiners (and an intra-word apostrophe) may be skipped for a mark.
+
+    Deleting digits, commas, or emoji before NFC would fuse the mark onto the
+    preceding letter and invent one (a vowel followed by a bare dependent vowel
+    sign is not a Tamil letter). Leaving them in place strands the mark on a
+    visible character, and the grapheme filter drops the stranded cluster.
+    """
+    from avai.tools import analysis
+
+    assert analysis._line_graphemes(raw_line) == expected_clusters
+
+
+@pytest.mark.parametrize(
+    "raw_line,expected_clusters",
+    [
+        ("\u0ba6வ்ருஉம்", ["வ்", "ரு", "உ", "ம்"]),  # U+0BA6 (thirukkural_0599)
+        ("நா\u0ba2மா", ["நா", "மா"]),  # U+0BA2 (naladiyar_152)
+        ("\u0ba1ளர்", ["ள", "ர்"]),  # U+0BA1 (elathi_056)
+    ],
+)
+def test_line_graphemes_drops_unassigned_tamil_code_points(raw_line, expected_clusters):
+    """Unassigned code points inside the Tamil block are OCR damage, not letters.
+
+    They must not occupy a monai/etukai position; the corpus fix is to repair
+    the source line (tracked separately), not to treat the damage as a letter.
+    """
+    from avai.tools import analysis
+
+    assert analysis._line_graphemes(raw_line) == expected_clusters
+
+
+def test_analyze_prosody_skips_unassigned_code_points_in_corpus():
+    from avai.tools import analysis
+
+    thirukkural = analyze_prosody("thirukkural_0599")
+    assert analysis._line_graphemes(thirukkural["lines"][1])[0] == "வ்"
+
+    naladiyar = analyze_prosody("naladiyar_152")
+    clusters = analysis._line_graphemes(naladiyar["lines"][2])
+    assert clusters[:2] == ["நா", "மா"]
+
+
+def test_analyze_prosody_matches_across_zwnj_zwj_and_punctuation_marks(monkeypatch):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {
+            "poem": "kurunthokai",
+            "lines": [
+                {"text": "த\u0bc6\u200c\u0bbeம\u200c\u0bbeல"},  # தொ + மா
+                {"text": "\u0ba4\u0bca\u0bae\u0bbeல"},          # தொ + மா (NFC)
+                {"text": "தொம'\u0bcdல"},                        # தொ + ம்
+                {"text": "தொம\u200d\u0bcdல"},                   # தொ + ம்
+            ],
+        },
+    )
+    result = analyze_prosody("synthetic_marks")
+    assert result["meterStatus"] == "work_default"
+    monai = result["prosodicElements"]["monai"]
+    etukai = result["prosodicElements"]["etukai"]
+    assert any(entry.startswith("Lines 1-2: 'தொ'") for entry in monai)
+    assert any(entry.startswith("Lines 1-2: 'மா'") for entry in etukai)
+    assert any(entry.startswith("Lines 3-4: 'ம்'") for entry in etukai)
+    # Line 2 is 'தொ மா ல', line 3 is 'தொ ம் ல': first clusters agree, seconds
+    # ('மா' vs 'ம்') do not, so only monai may report for that pair.
+    assert any(entry.startswith("Lines 2-3: 'தொ'") for entry in monai)
+    assert not any(entry.startswith("Lines 2-3:") for entry in etukai)
+
+
+@pytest.mark.parametrize(
+    "nfd_line,nfc_line,expected_monai,expected_etukai",
+    [
+        (
+            "\u0ba4\u0bc7\u0bbe\u0b9f\u0bc1",  # தோடு (U+0BC7 + U+0BBE -> U+0BCB)
+            "\u0ba4\u0bcb\u0b9f\u0bc1",        # தோடு
+            "தோ",
+            "டு",
+        ),
+        (
+            "\u0b95\u0bc6\u0bd7\u0bb0\u0bb5\u0bae\u0bcd",  # கௌரவம் (U+0BC6 + U+0BD7 -> U+0BCC)
+            "\u0b95\u0bcc\u0bb0\u0bb5\u0bae\u0bcd",        # கௌரவம்
+            "கௌ",
+            "ர",
+        ),
+        (
+            "\u0b92\u0bd7\u0bb5\u0bc8",  # ஔவை (U+0B92 + U+0BD7 -> U+0B94)
+            "\u0b94\u0bb5\u0bc8",        # ஔவை
+            "ஔ",
+            "வை",
+        ),
+        (
+            "\u0ba4\u0bc6\u200c\u0bbe\u0b9f\u0bc1",  # த + ெ + ZWNJ + ா + டு
+            "\u0ba4\u0bca\u0b9f\u0bc1",              # தொடு
+            "தொ",
+            "டு",
+        ),
+    ],
+)
+def test_analyze_prosody_normalizes_remaining_tamil_nfc_compositions(
+    monkeypatch, nfd_line, nfc_line, expected_monai, expected_etukai
+):
+    from avai.tools import analysis
+
+    monkeypatch.setattr(
+        analysis,
+        "get_verse",
+        lambda vid: {
+            "poem": "maduraikanchi",
+            "lines": [{"text": nfd_line}, {"text": nfc_line}],
+        },
+    )
+    result = analyze_prosody("synthetic_nfc_variants")
+    assert any(
+        entry.startswith(f"Lines 1-2: '{expected_monai}'")
+        for entry in result["prosodicElements"]["monai"]
+    )
+    assert any(
+        entry.startswith(f"Lines 1-2: '{expected_etukai}'")
+        for entry in result["prosodicElements"]["etukai"]
+    )
+
+
 def test_get_colophon_metadata_valid():
     result = get_colophon_metadata("kurunthokai_001")
     assert "error" not in result
@@ -207,6 +555,23 @@ def test_find_parallel_verses():
         assert first["verseId"] != "kurunthokai_001"
         assert "score" in first
         assert "reasons" in first
+
+def test_stripped_trailing_lines_look_like_colophons():
+    """Guard the trailing-dash heuristic so a future dialogue dash fails loudly."""
+    import re
+    from avai.tools import analysis, corpus
+
+    colophon_shape = re.compile(r"^-\s*(?:[\u0B80-\u0BFF]|\.\s*$)")
+    stripped = []
+    for vid, verse in corpus._VERSE_INDEX.items():
+        lines = [line.get("text", "").strip() for line in verse.get("lines", []) if line.get("text", "").strip()]
+        kept = analysis._strip_trailing_colophon(lines)
+        if len(kept) < len(lines):
+            last = lines[-1]
+            assert colophon_shape.match(last), f"{vid}: unexpected stripped trailing line {last!r}"
+            stripped.append(vid)
+    assert len(stripped) > 0
+
 
 def test_find_parallel_verses_insufficient_evidence_for_unknown_tinai_and_poet():
     # Purananooru 2 has no usable tinai/poet evidence in normalized data.
