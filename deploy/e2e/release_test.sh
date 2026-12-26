@@ -55,7 +55,7 @@ printf '#!/bin/sh\nexit 7\n' > "$bin/curl"   # the front door never answers
 printf '#!/bin/sh\nexit 0\n' > "$bin/sleep"
 chmod +x "$bin/sleep"
 chmod +x "$bin/docker" "$bin/curl"
-touch "$dir/.env.production"
+printf 'SANGAM_AGENT_BACKEND=sarvam\n' > "$dir/.env.production"
 run() {  # run release.sh with the fake docker; prints its exit code
   : > "$dir/calls"
   set +e
@@ -90,5 +90,18 @@ printf 't %s release\n' "$B" > "$dir/releases.log"
 code="$(FAKE_LOCAL="$B ${B/-web:/-api:}" FAKE_UNHEALTHY="" FAKE_TLS=1 run "$C")"
 check "a healthy release is recorded even when the front-door check then fails" \
   test "$code" != 0 -a -n "$(grep "$C release" "$dir/releases.log")"
+
+printf 'SANGAM_AGENT_BACKEND=\n' > "$dir/.env.production"
+code="$(FAKE_LOCAL="" FAKE_UNHEALTHY="" run "$C")"
+check "an empty model backend is refused (the app would fall back to a host outside India)" \
+  test "$code" != 0 -a -n "$(grep SANGAM_AGENT_BACKEND "$dir/out")" -a ! -s "$dir/calls"
+printf 'SANGAM_AGENT_BACKEND=sarvam\n' > "$dir/.env.production"
+
+# The template the operator copies.
+tpl="$here/env.example"
+check "the template pins the sarvam backend" grep -qx 'SANGAM_AGENT_BACKEND=sarvam' "$tpl"
+check "the template names no model host outside India" sh -c "! grep -qiE 'openrouter|gemini|openai\.com|anthropic' '$tpl'"
+check "the template fails readiness without a model key" grep -qx 'AVAI_STRICT_READINESS=1' "$tpl"
+check "the Caddy site keeps the API's counters private" grep -q 'handle /avai/metrics' "$here/open-sangam.caddy"
 
 exit "$fail"

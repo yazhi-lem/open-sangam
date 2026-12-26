@@ -30,6 +30,7 @@ on:
       - 'backend/python/**'
       - 'agents/**'
       - '.github/workflows/**'
+      - 'deploy/e2e/**'
   workflow_dispatch:
 
 permissions:
@@ -66,6 +67,10 @@ jobs:
       # The Firebase web config is public (it ships in the bundle), so it is a
       # build arg. Pull requests from forks get none of these and build an
       # unconfigured site, which is still a valid boot check.
+      # VITE_ENABLE_AVAI follows deploy-cloudflare-pages.yml (the 25 Dec 2026
+      # owner order); frontend/src/data/avaiTamilReview.test.js fails if the two
+      # differ. VITE_AVAI_API_URL stays empty on the VM: Caddy sends /avai/* on
+      # sangam.yazhi.dev to the api twin, so the page asks its own origin.
       - name: Build web
         uses: docker/build-push-action@v6
         with:
@@ -82,7 +87,8 @@ jobs:
             VITE_FIREBASE_MESSAGING_SENDER_ID=${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
             VITE_FIREBASE_APP_ID=${{ secrets.VITE_FIREBASE_APP_ID }}
             VITE_FUNCTIONS_URL=${{ secrets.VITE_FUNCTIONS_URL }}
-            VITE_ENABLE_AVAI=false
+            VITE_AVAI_API_URL=${{ vars.E2E_AVAI_API_URL }}
+            VITE_ENABLE_AVAI=true
 
       - name: Boot check
         run: |
@@ -106,9 +112,16 @@ jobs:
           REG_HOST: ${{ vars.REGISTRY_HOST }}
           REG_USER: ${{ secrets.REGISTRY_USER }}
           REG_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          DEPLOY_ENABLED: ${{ vars.DEPLOY_ENABLED }}
         run: |
           set -euo pipefail
           if [ -z "$REG_HOST" ] || [ -z "$REG_USER" ] || [ -z "$REG_TOKEN" ]; then
+            # With deploys on, a green run must mean the image was pushed, or
+            # deploy-e2e.yml would go on to pull a tag nobody published.
+            if [ "$DEPLOY_ENABLED" = true ]; then
+              echo "::error::DEPLOY_ENABLED is true but the registry is not set up: set REGISTRY_HOST (variable) and REGISTRY_USER / REGISTRY_TOKEN (secrets)."
+              exit 1
+            fi
             echo "::notice::Not publishing: set REGISTRY_HOST (variable) and REGISTRY_USER / REGISTRY_TOKEN (secrets)."
             exit 0
           fi

@@ -61,6 +61,10 @@ case "${image##*/}" in
 esac
 
 [ -f "$APP_DIR/.env.production" ] || die "$APP_DIR/.env.production is missing (copy deploy/e2e/env.example and fill it)"
+# An empty or missing backend makes the app fall back to a model host outside
+# India (agents/avai/config.py), so refuse it here.
+backend="$(sed -n 's/^SANGAM_AGENT_BACKEND=//p' "$APP_DIR/.env.production" | tail -n 1 | tr -d '"'"'"'[:space:]')"
+[ -n "$backend" ] || die "SANGAM_AGENT_BACKEND is empty in $APP_DIR/.env.production: set it (sarvam, vllm or ollama)"
 docker network inspect "$NETWORK" >/dev/null 2>&1 \
   || die "network $NETWORK not found: release yazhi-api with --with tls --with front first"
 [ -d "$SITES_DIR" ] || die "$SITES_DIR not found: release yazhi-api with --with front first"
@@ -125,11 +129,12 @@ fi
 if [ -n "$tls" ]; then
   ok=0
   for _ in 1 2 3 4 5 6; do
-    if curl -fsS -o /dev/null --max-time 5 --resolve "sangam.yazhi.dev:443:127.0.0.1" https://sangam.yazhi.dev/; then ok=1; break; fi
+    if curl -fsS -o /dev/null --max-time 5 --resolve "sangam.yazhi.dev:443:127.0.0.1" https://sangam.yazhi.dev/ \
+      && curl -fsS -o /dev/null --max-time 5 --resolve "sangam.yazhi.dev:443:127.0.0.1" https://sangam.yazhi.dev/avai/health/live; then ok=1; break; fi
     sleep 5
   done
-  [ "$ok" = 1 ] || die "https://sangam.yazhi.dev/ did not answer through Caddy after release: check the front door, or run --rollback"
-  log "https://sangam.yazhi.dev/ answers through Caddy"
+  [ "$ok" = 1 ] || die "https://sangam.yazhi.dev/ or /avai/health/live did not answer through Caddy after release: check the front door, or run --rollback"
+  log "https://sangam.yazhi.dev/ and /avai/health/live answer through Caddy"
 fi
 
 if [ "$kind" = rollback ]; then log "rolled back to $image"; else log "released $image"; fi

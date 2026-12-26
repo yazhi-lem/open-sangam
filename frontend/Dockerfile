@@ -15,8 +15,9 @@
 #
 # The same `vite build` the Cloudflare Pages workflow runs, served by Caddy as
 # static files. VITE_* values are public by design (they ship in the bundle);
-# pass them as build args. VITE_ENABLE_AVAI stays 'false' until the Tamil
-# review gate signs off, as in deploy-cloudflare-pages.yml.
+# pass them as build args. VITE_ENABLE_AVAI defaults to 'false'; image.yml
+# passes the same value as deploy-cloudflare-pages.yml, and a test holds them
+# together.
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json /app/frontend/

@@ -27,6 +27,17 @@ name: Deploy to E2E
 on:
   push:
     branches: [main]
+    # Exactly the pushes that build an image and run CI (image.yml, ci.yml),
+    # so the wait below always has statuses to wait for.
+    paths:
+      - 'frontend/**'
+      - 'mobile/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
+      - 'data/**'
+      - 'backend/python/**'
+      - 'agents/**'
+      - '.github/workflows/**'
+      - 'deploy/e2e/**'
   workflow_dispatch:
     inputs:
       sha:
@@ -89,7 +100,7 @@ jobs:
           import json, os, sys, time, urllib.request
           api, repo, sha = os.environ["API"], os.environ["REPO"], os.environ["SHA"]
           wanted = [w.strip() for w in os.environ["WAIT_FOR"].split(",") if w.strip()]
-          done_ok = {"success", "skipped"}
+          done_ok = {"success"}  # a skipped job published nothing
           done_bad = {"failure", "error", "cancelled"}
           deadline = time.time() + 45 * 60
           while True:
