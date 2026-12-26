@@ -101,6 +101,20 @@ def test_analyze_prosody_excludes_colophon_without_trailing_period():
 
 
 @pytest.mark.parametrize(
+    "verse_id,expected_lines",
+    [
+        ("kurunthokai_322", 7),  # 8 stored lines: 7 verse lines + the '- .' placeholder
+        ("kurunthokai_368", 8),  # 9 stored lines: 8 verse lines + the '- .' placeholder
+    ],
+)
+def test_analyze_prosody_excludes_empty_colophon_placeholder(verse_id, expected_lines):
+    result = analyze_prosody(verse_id)
+    assert result["lineCount"] == expected_lines
+    assert "- ." not in result["lines"]
+    assert result["lines"][-1] != "- ."
+
+
+@pytest.mark.parametrize(
     "verse_id,pair_prefix",
     [
         ("ainkurunooru_002", "Lines 1-2:"),  # வாழி vs விளைக
@@ -279,6 +293,62 @@ def test_line_graphemes_preserves_tamil_marks_past_joiners_and_punctuation(
     assert analysis._line_graphemes(raw_line) == expected_clusters
 
 
+@pytest.mark.parametrize(
+    "raw_line,expected_clusters",
+    [
+        # digit stays visible, so the mark must not fuse into 'வா'
+        ("வ1\u0bbeண்டு", ["வ", "ண்", "டு"]),
+        # the comma takes the mark; 'அ' must never be followed by a bare mark
+        ("அ,'\u0bbeப", ["அ", "ப"]),
+        # emoji stays visible, so the mark must not fuse into 'கா'
+        ("க\U0001F600\u0bbeல", ["க", "ல"]),
+    ],
+)
+def test_line_graphemes_does_not_fuse_marks_across_visible_characters(
+    raw_line, expected_clusters
+):
+    """Only joiners (and an intra-word apostrophe) may be skipped for a mark.
+
+    Deleting digits, commas, or emoji before NFC would fuse the mark onto the
+    preceding letter and invent one (a vowel followed by a bare dependent vowel
+    sign is not a Tamil letter). Leaving them in place strands the mark on a
+    visible character, and the grapheme filter drops the stranded cluster.
+    """
+    from avai.tools import analysis
+
+    assert analysis._line_graphemes(raw_line) == expected_clusters
+
+
+@pytest.mark.parametrize(
+    "raw_line,expected_clusters",
+    [
+        ("\u0ba6வ்ருஉம்", ["வ்", "ரு", "உ", "ம்"]),  # U+0BA6 (thirukkural_0599)
+        ("நா\u0ba2மா", ["நா", "மா"]),  # U+0BA2 (naladiyar_152)
+        ("\u0ba1ளர்", ["ள", "ர்"]),  # U+0BA1 (elathi_056)
+    ],
+)
+def test_line_graphemes_drops_unassigned_tamil_code_points(raw_line, expected_clusters):
+    """Unassigned code points inside the Tamil block are OCR damage, not letters.
+
+    They must not occupy a monai/etukai position; the corpus fix is to repair
+    the source line (tracked separately), not to treat the damage as a letter.
+    """
+    from avai.tools import analysis
+
+    assert analysis._line_graphemes(raw_line) == expected_clusters
+
+
+def test_analyze_prosody_skips_unassigned_code_points_in_corpus():
+    from avai.tools import analysis
+
+    thirukkural = analyze_prosody("thirukkural_0599")
+    assert analysis._line_graphemes(thirukkural["lines"][1])[0] == "வ்"
+
+    naladiyar = analyze_prosody("naladiyar_152")
+    clusters = analysis._line_graphemes(naladiyar["lines"][2])
+    assert clusters[:2] == ["நா", "மா"]
+
+
 def test_analyze_prosody_matches_across_zwnj_zwj_and_punctuation_marks(monkeypatch):
     from avai.tools import analysis
 
@@ -302,6 +372,10 @@ def test_analyze_prosody_matches_across_zwnj_zwj_and_punctuation_marks(monkeypat
     assert any(entry.startswith("Lines 1-2: 'தொ'") for entry in monai)
     assert any(entry.startswith("Lines 1-2: 'மா'") for entry in etukai)
     assert any(entry.startswith("Lines 3-4: 'ம்'") for entry in etukai)
+    # Line 2 is 'தொ மா ல', line 3 is 'தொ ம் ல': first clusters agree, seconds
+    # ('மா' vs 'ம்') do not, so only monai may report for that pair.
+    assert any(entry.startswith("Lines 2-3: 'தொ'") for entry in monai)
+    assert not any(entry.startswith("Lines 2-3:") for entry in etukai)
 
 
 @pytest.mark.parametrize(

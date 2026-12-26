@@ -7,31 +7,53 @@ from typing import Optional
 from .corpus import _VERSE_INDEX, get_verse
 from .retrieval import graphemes
 
-# Tamil base letters (vowels, consonants, aytham) and ASCII letters; used to
-# distinguish real poet colophon lines from hyphen dividers and to keep only
-# letter grapheme clusters during prosody matching (excluding punctuation,
-# whitespace, and ZWNJ/ZWJ).
-_LETTER_RE = re.compile(r"[\u0B83\u0B85-\u0BB9a-zA-Z]")
-# Keep letters, Tamil combining marks (vowel signs, pulli, au length mark),
-# and whitespace before NFC/grapheme extraction so ZWNJ/ZWJ or punctuation
-# neither block Tamil NFC composition nor absorb combining marks that
-# graphemes() would later attach and discard. Whitespace is preserved so marks
-# cannot attach across word boundaries.
-_NON_LETTER_OR_TAMIL_MARK_RE = re.compile(
-    r"[^\u0B83\u0B85-\u0BB9\u0BBE-\u0BCD\u0BD7a-zA-Z\s]"
+# Assigned Tamil base letters (independent vowels, consonants, the aytham, and
+# the OM sign) plus ASCII letters. The unassigned holes inside U+0B85-U+0BB9
+# (e.g. U+0BA2, U+0BA6) are deliberately excluded: they are OCR damage in
+# naladiyar_152 and thirukkural_0599, so they must not occupy a prosody
+# position as if they were letters.
+_TAMIL_BASE = (
+    "\u0B83"
+    "\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95"
+    "\u0B99-\u0B9A\u0B9C\u0B9E-\u0B9F"
+    "\u0BA3-\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9"
+    "\u0BD0"
 )
+_LETTER_RE = re.compile(rf"[{_TAMIL_BASE}a-zA-Z]")
+# Tamil dependent vowel signs, pulli (U+0BCD), and the au length mark (U+0BD7).
+_TAMIL_MARK = "\u0BBE-\u0BCD\u0BD7"
+# Removed before NFC so a mark can still compose with, or attach to, its own
+# letter: ZWNJ/ZWJ anywhere, and a stray intra-word apostrophe standing
+# directly before a mark (the synthetic ம-apostrophe-pulli case in the tests).
+# Nothing else is removed. Digits, commas, symbols, and emoji are visible
+# characters, so deleting them would fuse a mark across something the reader
+# sees and invent a letter that does not exist; instead the mark strands onto
+# the visible character, and the grapheme filter below drops that cluster.
+# Whitespace is likewise kept, so a mark cannot attach across a word boundary.
+_STRIP_BEFORE_NFC_RE = re.compile(rf"[\u200c\u200d]|['\u2018\u2019](?=[{_TAMIL_MARK}])")
+# A line made only of hyphens and spaces is a structural divider, not a poet
+# colophon: pattinappalai_29 and sirupanatrupadai_22 use them mid-poem.
+_HYPHEN_DIVIDER_RE = re.compile(r"^[-\s]+$")
 
 
 def _strip_trailing_colophon(line_texts: list[str]) -> list[str]:
-    """Exclude a trailing poet colophon line ('- கபிலர்.'), preserving dividers."""
-    if line_texts and line_texts[-1].startswith("-") and _LETTER_RE.search(line_texts[-1]):
+    """Exclude a trailing poet colophon line ('- கபிலர்.'), preserving dividers.
+
+    Any other last line opening with '-' is a colophon, including the empty
+    placeholder '- .' that kurunthokai_322 and kurunthokai_368 carry where the
+    poet's name is missing; a placeholder is still not verse.
+    """
+    if not line_texts:
+        return line_texts
+    last = line_texts[-1]
+    if last.startswith("-") and not _HYPHEN_DIVIDER_RE.match(last):
         return line_texts[:-1]
     return line_texts
 
 
 def _line_graphemes(line: str) -> list[str]:
     """Return NFC-normalized letter grapheme clusters for prosody matching."""
-    cleaned = _NON_LETTER_OR_TAMIL_MARK_RE.sub("", line)
+    cleaned = _STRIP_BEFORE_NFC_RE.sub("", line)
     normalized = unicodedata.normalize("NFC", cleaned)
     return [cluster for cluster in graphemes(normalized) if _LETTER_RE.match(cluster)]
 
