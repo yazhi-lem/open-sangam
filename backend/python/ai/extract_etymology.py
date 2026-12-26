@@ -67,6 +67,7 @@ from ai.translate_with_gemini import (
     verse_files,
     write_json,
 )
+from normalizer.normalize_all import WORD_ANNOTATION_FIELDS, reconcile_review_queue
 
 STATE_FILE = REPO_ROOT / "data" / "pipeline" / "etymology-state.json"
 
@@ -80,7 +81,10 @@ STATE_SCHEMA_VERSION = 1
 MAX_RUN_HISTORY = 30
 
 MAX_ATTEMPTS = 5
-WORD_FIELDS = ("root", "urichol", "etymology", "gloss")
+# The four word fields the fill writes. Imported rather than redeclared: the
+# review-queue reconciliation treats a word as annotated by this same tuple, so
+# a copy that drifted would clear the queue for fields that were never written.
+WORD_FIELDS = WORD_ANNOTATION_FIELDS
 
 
 # --------------------------------------------------------------------------- #
@@ -282,6 +286,11 @@ def apply_annotations(verse: dict, annotations: list[dict], backend, run_id: str
     for word, annotation in zip(words, annotations):
         for field in WORD_FIELDS:
             word[field] = annotation[field]
+
+    # A word that was parked in `etymologyStale` by an earlier text correction and
+    # now carries its annotation again must leave the review queue (#186);
+    # otherwise the queue never empties and the flag stays on forever.
+    reconcile_review_queue(verse)
 
     verse["verified"] = False
     verse["etymologyMeta"] = {

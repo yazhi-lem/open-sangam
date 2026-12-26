@@ -222,6 +222,100 @@ def test_merge_moves_a_removed_word_annotation_to_the_side_field():
     assert "needs_review" not in merged  # that flag means a revoked sign-off
 
 
+def test_reconcile_retires_a_parked_annotation_once_its_word_is_filled_again():
+    # What a fill run produces: the word that a text correction parked is back in
+    # the verse and carries a fresh annotation.
+    record = record_with_words("தமிழ் சொல்")
+    record["lines"][0]["words"][1].update(
+        root="root:சொல்", urichol="urichol:சொல்", etymology="etym", gloss="gloss:சொல்"
+    )
+    record["etymologyStale"] = [
+        {"form": "சொல்", "root": "old-root", "urichol": None, "etymology": None, "gloss": None}
+    ]
+    record["annotationsNeedReview"] = True
+
+    pipeline.reconcile_review_queue(record)
+
+    assert "etymologyStale" not in record, "the queue must empty once nothing is out of place"
+    assert "annotationsNeedReview" not in record, "the pair is only ever written together"
+    assert record["lines"][0]["words"][1]["root"] == "root:சொல்", "the fresh annotation wins"
+
+
+def test_reconcile_backfills_what_the_fresh_run_left_empty():
+    # Governance rule from merge_word_annotations: an annotation is only ever
+    # moved, never erased. A particle has no root, so a fresh null must not throw
+    # away the root already computed for that form.
+    record = record_with_words("சொல்")
+    record["lines"][0]["words"][0]["gloss"] = "fresh-gloss"
+    record["etymologyStale"] = [
+        {"form": "சொல்", "root": "old-root", "urichol": "old-class", "etymology": None, "gloss": "old-gloss"}
+    ]
+
+    pipeline.reconcile_review_queue(record)
+
+    word = record["lines"][0]["words"][0]
+    assert word["root"] == "old-root"
+    assert word["urichol"] == "old-class"
+    assert word["gloss"] == "fresh-gloss", "a field the fresh run wrote is never overwritten"
+    assert "etymologyStale" not in record
+
+
+def test_reconcile_keeps_a_parked_word_that_is_still_bare():
+    record = record_with_words("தமிழ் சொல்")
+    record["lines"][0]["words"][0]["root"] = "root:தமிழ்"
+    entry = {"form": "சொல்", "root": "old-root", "urichol": None, "etymology": None, "gloss": None}
+    record["etymologyStale"] = [dict(entry)]
+    record["annotationsNeedReview"] = True
+
+    pipeline.reconcile_review_queue(record)
+
+    assert record["etymologyStale"] == [entry], "a bare word is still waiting for a human"
+    assert record["annotationsNeedReview"] is True
+    assert record["lines"][0]["words"][1]["root"] is None, "a parked entry is not applied to a bare word"
+
+
+def test_reconcile_keeps_the_entries_it_could_not_place():
+    # One word came back annotated, the other did not: the queue shrinks, and it
+    # does not lose the entry that still needs attention.
+    record = record_with_words("தமிழ் சொல்")
+    record["lines"][0]["words"][0].update(root="root:தமிழ்", gloss="gloss:தமிழ்")
+    record["etymologyStale"] = [
+        {"form": "தமிழ்", "root": "old", "urichol": None, "etymology": None, "gloss": None},
+        {"form": "சொல்", "root": "old", "urichol": None, "etymology": None, "gloss": None},
+    ]
+
+    pipeline.reconcile_review_queue(record)
+
+    assert [entry["form"] for entry in record["etymologyStale"]] == ["சொல்"]
+    assert record["annotationsNeedReview"] is True
+
+
+def test_reconcile_invents_nothing_on_a_record_with_no_queue():
+    record = record_with_words("தமிழ் சொல்")
+    before = json.loads(json.dumps(record))
+
+    pipeline.reconcile_review_queue(record)
+
+    assert record == before, "no queue means no flag and no touched word"
+    assert "annotationsNeedReview" not in record
+
+
+def test_reconcile_drops_at_most_one_annotation_per_matching_word():
+    # Two parked copies of the same form, one annotated word: only one can be
+    # absorbed, so the other stays queued rather than silently disappearing.
+    record = record_with_words("தமிழ் சொல்")
+    record["lines"][0]["words"][1].update(root="root:சொல்", gloss="gloss:சொல்")
+    record["etymologyStale"] = [
+        {"form": "சொல்", "root": "first", "urichol": None, "etymology": None, "gloss": None},
+        {"form": "சொல்", "root": "second", "urichol": None, "etymology": None, "gloss": None},
+    ]
+
+    pipeline.reconcile_review_queue(record)
+
+    assert len(record["etymologyStale"]) == 1
+    assert record["lines"][0]["words"][1]["root"] == "root:சொல்"
+
+
 def test_merge_matches_repeated_words_in_order():
     existing = record_with_words("சொல் சொல்")
     existing["lines"][0]["words"][0]["gloss"] = "first"

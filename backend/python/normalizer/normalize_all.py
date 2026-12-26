@@ -206,6 +206,61 @@ def merge_word_annotations(record: dict, existing: dict) -> None:
         record["annotationsNeedReview"] = True
 
 
+def reconcile_review_queue(record: dict) -> None:
+    """Retire parked annotations whose word carries one again (#186).
+
+    A fill run writes a word's four fields straight into `lines`, but the record
+    can still list that word's previous annotation in `etymologyStale` from an
+    earlier text correction (#176). Nothing recomputed the queue afterwards, so
+    it never emptied, `annotationsNeedReview` stayed on forever, and a reviewer
+    was sent back to a word that is already annotated.
+
+    This applies `merge_word_annotations`' own rule to the outcome of that fill,
+    keeping the module's promise that an annotation is only ever *moved*: the
+    parked copy backfills the fields the fresh run left empty, then leaves the
+    queue. An entry whose word is still bare stays queued — that word is still
+    waiting for a human — and an empty queue clears both fields together, because
+    `merge_word_annotations` only ever writes them as a pair and clearing one
+    would leave the record looking unfinished.
+    """
+    parked = [dict(entry) for entry in (record.get("etymologyStale") or [])]
+    if not parked:
+        return
+
+    by_form: dict[str, list[dict]] = defaultdict(list)
+    for word in record_words(record):
+        by_form[word.get("form")].append(word)
+
+    remaining: list[dict] = []
+    consumed: set[int] = set()
+    for entry in parked:
+        target = next(
+            (
+                word
+                for word in by_form.get(entry.get("form")) or []
+                # Only a word that already carries an annotation is the one the
+                # fresh run meant; a duplicate occurrence that is still bare
+                # must not absorb an annotation meant for its twin.
+                if carries_annotation(word) and id(word) not in consumed
+            ),
+            None,
+        )
+        if target is None:
+            remaining.append(entry)
+            continue
+        consumed.add(id(target))
+        for field in WORD_ANNOTATION_FIELDS:
+            if not target.get(field) and entry.get(field):
+                target[field] = entry.get(field)
+
+    if remaining:
+        record["etymologyStale"] = remaining
+        record["annotationsNeedReview"] = True
+        return
+    record.pop("etymologyStale", None)
+    record.pop("annotationsNeedReview", None)
+
+
 def merge_generated_fields(record: dict, existing: dict | None) -> dict:
     """Carry forward what raw/ never contains, so a rebuild cannot erase it.
 
