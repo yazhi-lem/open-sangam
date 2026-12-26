@@ -1036,12 +1036,21 @@ textarea.av-field {
   flex: 1;
   min-height: 0;
   display: flex;
+}
+
+.av-mandapam-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 .av-mandapam-scene {
-  flex: 1 0 22rem;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
 }
 
 .av-mandapam-top {
@@ -1049,10 +1058,11 @@ textarea.av-field {
   top: 0;
   left: 0;
   right: 0;
+  z-index: 3;
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.8rem;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
   pointer-events: none;
 }
 
@@ -1074,330 +1084,9 @@ textarea.av-field {
   color: var(--av-accent);
 }
 
-.av-mandapam-panel {
-  flex: none;
-  width: 100%;
-  max-width: 38rem;
-  margin: 0 auto;
-  padding: 0.6rem 0.8rem 1.2rem;
-}
-
-.av-mandapam-courtyard {
-  margin: 0 0 0.7rem;
-}
-
-.av-room-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.65rem;
-  margin-bottom: 0.85rem;
-}
-
-.av-room-card {
-  --granite-a: #928574;
-  --granite-b: #5d5448;
-  --granite-edge: #baab93;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.55rem;
-  min-height: 7.2rem;
-  padding: 0.8rem 0.85rem 0.7rem;
-  border-radius: 1.05rem 1.05rem 0.9rem 0.9rem;
-  border: 1px solid var(--granite-edge);
-  border-bottom: 4px solid #3e372f;
-  color: #f8f5ef;
-  text-align: left;
-  cursor: pointer;
-  background-color: var(--granite-b);
-  background-image:
-    radial-gradient(circle at 18% 22%, rgb(255 255 255 / 0.2) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 72% 68%, rgb(0 0 0 / 0.32) 0 1.2px, transparent 1.9px),
-    radial-gradient(circle at 42% 83%, rgb(255 255 255 / 0.14) 0 1px, transparent 1.6px),
-    var(--av-granite-noise),
-    linear-gradient(145deg, var(--granite-a), var(--granite-b) 58%, #3d3730);
-  background-size: 37px 41px, 29px 31px, 43px 47px, 120px 120px, 100% 100%;
-  background-blend-mode: normal, normal, normal, soft-light, normal;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.38),
-    inset 0 -2px 0 rgb(0 0 0 / 0.4),
-    0 3px 0 rgb(0 0 0 / 0.36),
-    0 8px 18px rgb(0 0 0 / 0.28);
-  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-
-.av-room-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-.av-room-card[data-mode='agam'] {
-  --granite-a: #7f7f7c;
-  --granite-b: #4c4b49;
-  --granite-edge: #aab1b9;
-}
-
-.av-room-card[data-mode='puram'] {
-  --granite-a: #ad9063;
-  --granite-b: #705a3b;
-  --granite-edge: #e2bc76;
-}
-
-.av-room-card::after {
-  content: '';
-  position: absolute;
-  inset: -45% -65%;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(112deg, transparent 42%, rgb(255 255 255 / 0.4) 50%, transparent 58%);
-  mix-blend-mode: screen;
-  opacity: 0;
-  transform: translateX(-85%) rotate(4deg);
-  animation: av-slab-glitter 5.4s ease-in-out infinite;
-}
-
-.av-room-card[data-mode='agam']::after {
-  animation-delay: 2.5s;
-}
-
-.av-room-card[data-mode='puram']::after {
-  animation-delay: 0.6s;
-}
-
-.av-room-card:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-}
-
-.av-room-card:active {
-  transform: translateY(1px);
-}
-
-.av-room-card[aria-pressed='true'] {
-  border-color: #f0d7a0;
-  filter: brightness(1.08);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -2px 0 rgb(0 0 0 / 0.4),
-    0 3px 0 rgb(0 0 0 / 0.36),
-    0 0 0 2px rgb(255 255 255 / 0.16),
-    0 0 24px rgb(255 206 120 / 0.3);
-}
-
-.av-room-card[data-mode='agam'][aria-pressed='true'] {
-  border-color: #d4dfec;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -2px 0 rgb(0 0 0 / 0.4),
-    0 3px 0 rgb(0 0 0 / 0.36),
-    0 0 0 2px rgb(190 214 247 / 0.22),
-    0 0 24px rgb(169 200 246 / 0.32);
-}
-
-.av-room-card[data-mode='puram'][aria-pressed='true'] {
-  border-color: #ffe0a0;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.5),
-    inset 0 -2px 0 rgb(0 0 0 / 0.4),
-    0 3px 0 rgb(0 0 0 / 0.36),
-    0 0 0 2px rgb(255 214 137 / 0.24),
-    0 0 24px rgb(255 198 95 / 0.36);
-}
-
-.av-room-card-orb {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.34);
-  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.24), rgb(0 0 0 / 0.3));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 -2px 5px rgb(0 0 0 / 0.38),
-    0 2px 4px rgb(0 0 0 / 0.34);
-  color: #f8f5ef;
-}
-
-.av-room-card[data-mode='agam'] .av-room-card-orb {
-  color: #dbe8ff;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 -2px 5px rgb(0 0 0 / 0.38),
-    0 2px 4px rgb(0 0 0 / 0.34),
-    0 0 14px rgb(163 196 250 / 0.38);
-}
-
-.av-room-card[data-mode='puram'] .av-room-card-orb {
-  color: #ffe1a0;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.4),
-    inset 0 -2px 5px rgb(0 0 0 / 0.34),
-    0 2px 4px rgb(0 0 0 / 0.34),
-    0 0 16px rgb(255 191 82 / 0.48);
-}
-
-.av-room-card-spark {
-  position: absolute;
-  color: #fff;
-  filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.85));
-  animation: av-sparkle 2.7s ease-in-out infinite;
-}
-
-.av-room-card[data-mode='agam'] .av-room-card-spark {
-  color: #e8f1ff;
-  filter: drop-shadow(0 0 4px rgb(190 214 255 / 0.9));
-}
-
-.av-room-card[data-mode='puram'] .av-room-card-spark {
-  color: #fff0c2;
-  filter: drop-shadow(0 0 4px rgb(255 218 140 / 0.95));
-}
-
-.av-room-card-spark[data-spark='a'] {
-  top: -0.16rem;
-  right: -0.2rem;
-}
-
-.av-room-card-spark[data-spark='b'] {
-  bottom: 0.04rem;
-  left: -0.18rem;
-  animation-delay: 1.15s;
-}
-
-@keyframes av-slab-glitter {
-  0%, 62% {
-    opacity: 0;
-    transform: translateX(-85%) rotate(4deg);
-  }
-  68% {
-    opacity: 0.85;
-  }
-  86%, 100% {
-    opacity: 0;
-    transform: translateX(85%) rotate(4deg);
-  }
-}
-
-@keyframes av-sparkle {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.72) rotate(0deg);
-  }
-  45% {
-    opacity: 1;
-    transform: scale(1.18) rotate(18deg);
-  }
-  65% {
-    opacity: 0.7;
-    transform: scale(0.92) rotate(32deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .av-room-card,
-  .av-room-card::after,
-  .av-room-card-spark {
-    animation: none;
-    transition: none;
-  }
-
-  .av-room-card::after {
-    opacity: 0;
-  }
-}
-
-.av-room-card-single {
-  display: none;
-  width: 100%;
-  min-height: 6.2rem;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.8rem;
-  text-align: left;
-  margin-bottom: 0.85rem;
-}
-
-.av-room-card-single .av-room-card-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.av-room-card-next {
-  flex: none;
-  max-width: 6.5rem;
-  font-size: 0.62rem;
-  line-height: 1.35;
-  color: rgb(248 245 239 / 0.78);
-  text-align: right;
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.4);
-}
-
-.av-room-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.av-room-card-name {
-  font-family: var(--av-font-head);
-  font-weight: 600;
-  font-size: 1.1rem;
-  line-height: 1.25;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
-}
-
-.av-room-card-traits {
-  font-size: 0.64rem;
-  color: rgb(248 245 239 / 0.82);
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.4);
-}
-
-.av-mandapam-lead {
-  margin: 0 0 0.8rem;
-}
-
-.av-mandapam-hint {
-  margin: 0.8rem 0 0;
-  text-align: center;
-}
-
 @media (min-width: 900px) {
   .av-hero .av-scene {
     height: 20rem;
-  }
-
-  .av-mandapam {
-    flex-direction: row;
-    overflow: hidden;
-  }
-
-  .av-mandapam-scene {
-    flex: 1 1 auto;
-  }
-
-  .av-mandapam-panel {
-    flex: 0 0 24rem;
-    align-self: center;
-    margin: 0;
-    padding: 1.2rem;
-  }
-}
-
-@media (max-width: 700px) {
-  .av-room-cards {
-    display: none;
-  }
-
-  .av-room-card-single {
-    display: flex;
   }
 }
 
@@ -1414,26 +1103,35 @@ textarea.av-field {
   }
 }
 
-/* ஔவை உலகம்: the view toggle, the zone labels over the scene, the zone list. */
+/* ஔவை உலகம்: the view toggle, the zone labels over the scene. */
 
 .av-space-views {
   position: absolute;
-  top: 4.7rem;
-  left: 0.8rem;
+  top: 4.15rem;
+  left: 0.75rem;
+  right: 0.75rem;
   z-index: 3;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.35rem;
-  max-width: calc(100% - 1.6rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.av-space-views::-webkit-scrollbar {
+  display: none;
 }
 
 .av-space-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
   background: var(--av-raised);
   border-color: var(--av-line);
   color: var(--av-text);
-  font-size: 0.68rem;
-  min-height: 2rem;
-  padding: 0.2rem 0.65rem;
+  font-size: 0.66rem;
+  min-height: 1.9rem;
+  padding: 0.18rem 0.62rem;
 }
 
 .av-space-tab[data-active='true'] {
@@ -1445,16 +1143,33 @@ textarea.av-field {
 .av-space-dock {
   position: absolute;
   left: 5.4rem;
-  bottom: 0.85rem;
+  bottom: 0.75rem;
   z-index: 3;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  padding: 0.3rem;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  padding: 0.26rem;
   border-radius: 999px;
   background: var(--av-raised);
   border: 1px solid var(--av-line);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.16);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+
+@media (max-width: 700px) {
+  /* Clear of the stone switch in the bottom-left corner */
+  .av-space-dock {
+    left: auto;
+    right: 0.6rem;
+    gap: 0.1rem;
+    bottom: 0.6rem;
+  }
+
+  .av-focus-card {
+    left: 0.75rem;
+    right: 0.75rem;
+    max-width: none;
+    bottom: 3.7rem;
+  }
 }
 
 .av-space-btn {
@@ -1564,74 +1279,6 @@ textarea.av-field {
   background: var(--av-accent);
   border-color: var(--av-accent);
   color: var(--av-on-accent);
-}
-
-.av-zones {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.4rem;
-}
-
-.av-zone {
-  padding: 0;
-  border-radius: var(--av-radius-sm);
-  border: 1px solid var(--av-line);
-  background: var(--av-raised);
-  overflow: hidden;
-}
-
-.av-zone-btn {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 0.1rem;
-  padding: 0.5rem 0.65rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.av-zone-btn:hover,
-.av-zone-btn[data-active='true'] {
-  background: var(--av-ground);
-}
-
-.av-zone-btn[data-active='true'] .av-zone-name {
-  color: var(--av-accent);
-}
-
-.av-zone-name {
-  font-family: var(--av-font-head);
-  font-weight: 600;
-  font-size: 0.75rem;
-}
-
-.av-zone-theme {
-  font-size: 0.6rem;
-  color: var(--av-muted);
-}
-
-@media (min-width: 900px) {
-  .av-mandapam-panel {
-    max-height: 100%;
-    overflow-y: auto;
-    align-self: stretch;
-  }
-}
-
-.av-h3 {
-  font-family: var(--av-font-head);
-  font-weight: 600;
-  font-size: 0.78rem;
-  margin: 0.9rem 0 0.5rem;
 }
 
 /* Keep the title readable over a busy scene. */
@@ -2184,6 +1831,20 @@ textarea.av-field {
 }
 
 /* ---- onboarding granite Avai CTA button -------------------------------- */
+
+@keyframes av-slab-glitter {
+  0%, 62% {
+    opacity: 0;
+    transform: translateX(-85%) rotate(4deg);
+  }
+  68% {
+    opacity: 0.85;
+  }
+  86%, 100% {
+    opacity: 0;
+    transform: translateX(85%) rotate(4deg);
+  }
+}
 
 .avai-app .av-granite-cta {
   --granite-a: #928574;

@@ -340,23 +340,22 @@ Added with the அகம் / புறம் rooms and the 3D மண்டப�
 | 226 | `COPY.modes.puram.switchTo` | புறத்துக்குச் செல் | Tooltip only. |
 | 227 | `COPY.mandapam.title` | அவை மண்டபம் | மண்டபம் is attested in முல்லைப்பாட்டு; மன்றம் is the alternative if the reviewer prefers it. |
 | 228 | `COPY.mandapam.motto` | உணர்ந்து வாழ் | The sketch's 'Experience & Live'. |
-| 229 | `COPY.mandapam.courtyard` | எல்லா உரையாடலுக்கும் சொற்போருக்கும் ஒரு தமிழ் முற்றம்; சங்கப் பாடலும் புலவரும் சான்று. | The sketch's 'Tamil courtyard for all your discussions and debates'. |
-| 230 | `COPY.mandapam.sceneLabel` | மூன்று தட்டைப் படிநிலைகளில் முந்நூறு கல் தூண்கள் நிற்கும் அவை மண்டபம். உச்சித் தாமரை முடியின் மேல் ஒளிபுகும் குமிழி மிதக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene (300-pillar flat three-layered Kakatiya-style mandapam + floating Bubble). |
+| 230 | `COPY.mandapam.sceneLabel` | முப்பது கல் தூண்கள் இரு நிலைக் கூரைகளைத் தாங்கும் அவை மண்டபம். உச்சித் தாமரையின் மேல் ஒளிபுகும் குமிழி மிதக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene (30 pillars carrying two roof levels + lotus + floating Bubble). |
 | 231 | `COPY.mandapam.enter` | மண்டபத்துள் நுழை | — |
 | 232 | `COPY.mandapam.back` | முகப்புக்குத் திரும்பு | Screen-reader label of the back button. |
 | 233 | `COPY.mandapam.dragHint` | இழுத்துச் சுற்றிப் பாருங்கள் · விசைகளால் நகரலாம் | — |
 | 234 | `TOPIC_GROUPS[1].topics[0].text` | நல்ல ஊர் எது? “எவ்வழி நல்லவர் ஆடவர்” — ஔவை சொல்லும் வாழ்க்கை நெறி | புறநானூறு 187; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 | 235 | `TOPIC_GROUPS[1].topics[1].text` | தன்மானம்: “எத்திசைச் செல்லினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி? | புறநானூறு 206; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 
-### ஔவை உலகம் and the 300 pillars
+### ஔவை உலகம் and the 30 pillars
 
 Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 
 | # | Key | Current text | Concern |
 |---:|---|---|---|
-| 236 | `COPY.mandapam.pillars` | முந்நூறு கல் தூண்கள் | Three flat stepped layers totaling 300 stone pillars (140 + 100 + 60 strong). |
-| 236a | `COPY.mandapam.views.mandapam` | மண்டபம் | Space camera preset: full 3-tier Mandapam view. |
-| 236b | `COPY.mandapam.views.peak` | அவை உச்சி | Space camera preset: 100-pillar Peak Avai sanctuary. |
+| 236 | `COPY.mandapam.pillars` | முப்பது கல் தூண்கள் | 30 stone pillars: 20 outer, 10 tall inner. |
+| 236a | `COPY.mandapam.views.mandapam` | மண்டபம் | Space camera preset: full Mandapam view. |
+| 236b | `COPY.mandapam.views.peak` | அவை உச்சி | Space camera preset: the debate circle inside the hall. |
 | 236c | `COPY.mandapam.views.gopuram` | தாமரைக் கோபுரம் | Space camera preset: Lotus Gopuram and floating Bubble. |
 | 236d | `COPY.mandapam.views.world` | உலகம் | Space camera preset: 30-hectare world overview. |
 | 236e | `COPY.mandapam.controls.up` | மேலே செல் | Space navigation: ascend elevation. |
@@ -373,9 +372,6 @@ Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 | 236p | `COPY.mandapam.interactive.lampOn` | அவை விளக்குகள் எரிகின்றன | Lamp state notice when lit. |
 | 236q | `COPY.mandapam.interactive.lampOff` | அவை விளக்குகள் அணைந்துள்ளன | Lamp state notice when extinguished. |
 | 236r | `COPY.mandapam.interactive.askPoet` | இப்புலவரிடம் கேள் | Direct CTA from a clicked Pulavar seat to ask that poet. |
-| 237 | `COPY.world.title` | ஔவை உலகம் | The brief's 'World of Avvai'. |
-| 238 | `COPY.world.lead` | மைய அவையைச் சுற்றி ஐந்திணை நிலங்களும் அக, புறக் கூடங்களும் தாமரை இதழ்களாக விரியும் உலகம். | — |
-| 239 | `COPY.world.zonesTitle` | உலகின் பகுதிகள் | — |
 | 240 | `COPY.world.showWorld` | உலகை முழுதாகக் காண் | Button: pull the camera back over the whole world. |
 | 241 | `COPY.world.showMandapam` | மண்டபத்தருகே செல் | Button: return to the மண்டபம். |
 | 242 | `COPY.world.zones.centre.name` | மைய அவை | — |

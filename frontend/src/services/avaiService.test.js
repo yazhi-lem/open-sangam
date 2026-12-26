@@ -9,9 +9,11 @@ import test, { afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   askAvaiAgent,
+  askGoesOffline,
   avaiDocsUrls,
   discussAvai,
   fetchCapabilities,
+  generateClientFallbackResponse,
   normalizeApiBase,
   offlineFallbackCapabilities,
   resetCapabilitiesCache,
@@ -204,6 +206,41 @@ test('capabilities are probed once and shared by every call', async () => {
 
   const probes = calls.filter((call) => call.url.endsWith('/avai/capabilities'))
   assert.equal(probes.length, 1)
+})
+
+test('a production build with no API URL stays an offline notice and invents no host', () => {
+  assert.equal(askGoesOffline({ PROD: true }), true)
+  assert.equal(askGoesOffline({ PROD: true, VITE_AVAI_API_URL: '' }), true)
+  assert.equal(askGoesOffline({ PROD: true, VITE_AVAI_API_URL: 'https://avai.example' }), false)
+  assert.equal(askGoesOffline({ DEV: true }), false)
+  assert.equal(askGoesOffline({}), false)
+
+  const notice = generateClientFallbackResponse({ pulavar: null, sessionId: 's' })
+  assert.equal(notice.isFallback, true)
+  assert.equal(notice.isLive, false)
+  assert.equal(notice.metadata.offline, true)
+  assert.equal(notice.source, 'offline-fallback')
+  assert.match(notice.response_text, /புலவர்கள் இப்போது ஓய்வில் உள்ளனர்/)
+  assert.doesNotMatch(JSON.stringify(notice), /avai-api\.invalid|https?:\/\//)
+})
+
+test('a non-JSON success body is an offline notice, not an answer', async () => {
+  globalThis.fetch = async () => ({
+    ok: true,
+    status: 200,
+    headers: { get: () => 'text/html' },
+    json: async () => {
+      throw new SyntaxError('Unexpected token')
+    },
+  })
+
+  const result = await askAvaiAgent({ message: 'hello' })
+
+  assert.equal(result.isFallback, true)
+  assert.equal(result.isLive, false)
+  assert.equal(result.metadata.offline, true)
+  assert.match(result.response_text, /புலவர்கள் இப்போது ஓய்வில் உள்ளனர்/)
+  assert.doesNotMatch(result.response_text, /hello/)
 })
 
 test('API down returns a flagged, display-only fallback with no workflow', async () => {

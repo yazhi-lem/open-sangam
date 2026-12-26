@@ -20,6 +20,18 @@ export function normalizeApiBase(raw) {
 // suite imports it directly) instead of throwing on `import.meta.env`.
 const AVAI_API_BASE = normalizeApiBase(import.meta.env?.VITE_AVAI_API_URL)
 
+/**
+ * A production build with no API URL cannot ask. Dev keeps the relative
+ * proxy, and node tests have no PROD flag, so they still exercise fetch.
+ * This never substitutes a placeholder host.
+ *
+ * @param {object} [env]
+ * @returns {boolean}
+ */
+export function askGoesOffline(env = {}) {
+  return env.PROD === true && !normalizeApiBase(env.VITE_AVAI_API_URL)
+}
+
 /** The Agam/Puram values `AskRequest.session_focus` accepts (api/schemas.py). */
 const SESSION_FOCUS_VALUES = new Set(['auto', 'agam', 'puram'])
 
@@ -238,6 +250,18 @@ export async function askAvaiAgent({
 }) {
   const targetPulavar = pulavar || poet || null
 
+  // No API URL on the public build: say so. Do not POST to the Pages origin
+  // and do not invent a host. The notice is the resting copy, not an answer.
+  if (askGoesOffline({
+    PROD: import.meta.env?.PROD,
+    VITE_AVAI_API_URL: import.meta.env?.VITE_AVAI_API_URL,
+  })) {
+    return generateClientFallbackResponse({
+      pulavar: targetPulavar,
+      sessionId,
+    })
+  }
+
   // Routing comes from the backend, never from a table in this file, and the
   // display probe never delays a question: if it has not resolved yet, we warm
   // it for the next turn and send no workflow, so this POST goes out at once
@@ -299,7 +323,18 @@ export async function askAvaiAgent({
 
   if (res) {
     if (res.ok) {
-      const data = await res.json()
+      let data
+      try {
+        data = await res.json()
+      } catch {
+        // A 200 HTML document (the site shell) is not an answer.
+        console.warn('[AvaiService] /avai/ask returned a non-JSON body. Returning offline notice.')
+        return generateClientFallbackResponse({
+          pulavar: fallbackPulavar(),
+          sessionId,
+          workflow: targetWorkflow,
+        })
+      }
       // The backend just answered, so a probe that failed earlier is out of
       // date. Re-probe once (never while one is already in flight); the result
       // is published through subscribeCapabilities(), so a surface stuck on the

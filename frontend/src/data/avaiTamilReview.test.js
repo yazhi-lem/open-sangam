@@ -8,10 +8,14 @@
  *   - every Tamil literal in the rest of the /avai app surface (the verdict
  *     labels, the floating launcher, the fallback prose, the roster states) is
  *     listed there too — that surface was unlisted until #214;
- *   - while that review is unsigned, the Cloudflare Pages deploy keeps
- *     VITE_ENABLE_AVAI at 'false', so /avai is not published, and the Android
- *     build refuses to switch it on (`mobile/scripts/avaiReviewGate.mjs`).
- * Filling in the reviewer and signing re-enables both; see the doc.
+ *   - the Cloudflare Pages flag may be 'true' while this worksheet is still
+ *     unsigned only when the workflow carries the 25 Dec 2026 owner order to
+ *     ship the public page. That line is not a sign-off. A missing line keeps
+ *     an unsigned review at 'false'. A signed worksheet requires 'true'.
+ *     The APK gate still reads only the worksheet
+ *     (`mobile/scripts/avaiReviewGate.mjs`).
+ * Filling in the reviewer and the date signs the worksheet. It is the only
+ * thing that turns the APK on.
  */
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -57,15 +61,38 @@ test('every visible Tamil string is listed for the native reviewer', () => {
   assert.deepEqual(missing.map((m) => m.path), [], 'these strings are not in docs/avai/TAMIL_REVIEW.md')
 })
 
-test('an unsigned Tamil review keeps /avai out of the production deploy', () => {
+// The dated owner line in the Pages workflow. It ships the public page.
+// It does not sign docs/avai/TAMIL_REVIEW.md, and the APK gate ignores it.
+const OWNER_ORDER =
+  'on 25 Dec 2026 the owner ordered the public sangam page shipped while the native Tamil review is still unsigned'
+
+test('the deploy flag follows the Tamil sign-off', () => {
   const signOff = readSignOff(DOC)
   const flag = DEPLOY.match(/VITE_ENABLE_AVAI:\s*'(\w+)'/)?.[1]
   assert.ok(flag, 'deploy-cloudflare-pages.yml no longer sets VITE_ENABLE_AVAI')
-  if (!signOff.signed) {
-    assert.equal(flag, 'false', 'the Tamil review is unsigned, so the deploy must not publish /avai')
-  } else {
-    assert.ok(signOff.signedOn, 'a reviewer is named but the sign-off date is empty')
+  const waiver = DEPLOY.includes(OWNER_ORDER)
+  if (signOff.signed) {
+    assert.equal(flag, 'true', 'the Tamil review is signed, so the deploy must publish /avai')
+    return
   }
+  if (!waiver) {
+    assert.equal(
+      flag,
+      'false',
+      'the Tamil review is unsigned, so the deploy must not publish /avai',
+    )
+    return
+  }
+  assert.match(
+    DEPLOY,
+    /This flag is that order\. It does not sign the review\. The APK gate stays on the worksheet\./,
+    'the owner order must say the flag is not a sign-off and the APK gate stays on the worksheet',
+  )
+  assert.equal(
+    flag,
+    'true',
+    'the owner ordered the public sangam page shipped on 25 Dec 2026 while the review stays unsigned',
+  )
 })
 
 // The /avai surface outside avaiCouncil.js. These files drew Tamil copy that the

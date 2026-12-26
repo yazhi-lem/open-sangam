@@ -39,7 +39,7 @@ wrote.
 |---|---|
 | Which commit, which tag, which `versionCode` | A tester's "it crashes" is unactionable without it |
 | The `sha256` of `app-release.apk` | Proves the installed APK is the published one. Name the file: the release upload also carries `app-release.aab`, which nothing sideloads, so an unqualified hash lets a tester compare against the wrong one |
-| The size of `app-release.apk`, measured | Nothing in `.github/workflows/android-apk.yml` prints the *release* size — the only size step reports the debug APK — so the note records it by hand, and says it is unbudgeted. A threshold is its own commit (#240 gives a signed release its own) |
+| The size of `app-release.apk`, measured | `.github/workflows/android-apk.yml` measures the signed release APK and fails the job before upload if it is over `RELEASE_LIMITS` (`mobile/scripts/apkBudget.mjs`), so the note quotes the enforced number rather than an unbudgeted one |
 | Is அவை **on** in this build (sign-off state)? | An unsigned build shows a switched-off notice; that is not a bug report |
 | Where answers come from | If the API is hosted and its provider is external, say so; the app ships no key, but the reader is entitled to know |
 | Do saved records survive a restart? | Today they may not (`/avai/capabilities` reports non-durable until #216 lands). A tester who saves a record and loses it will report a bug you already know about |
@@ -83,10 +83,14 @@ Say explicitly whether this build can update a previous install.>
 - A note is published only after
   [`DEVICE_CHECKLIST.md`](DEVICE_CHECKLIST.md) has been run on a real device.
   A release note without a completed checklist is a claim, not a release.
-- Do not invent a size budget for this note. None is enforced yet: the only
-  size machinery is `.github/workflows/android-apk.yml` § *Report the debug APK
-  size*, which writes the bytes to the run summary so the trim (#215) can be
-  measured. Adding a threshold is its own commit with a reason — until then the
-  note quotes the measured size and says it is unbudgeted.
+- Quote the size the workflow enforced, not a number you hoped for. The
+  signed release APK is measured and checked against `RELEASE_LIMITS`
+  (`mobile/scripts/apkBudget.mjs`) before the artifact is uploaded, and the
+  check writes its table to the run summary — copy the `downloadBytes` row from
+  there. Those release limits are currently the debug limits used as an upper
+  bound because no signed release build had been recorded when they were set;
+  if this build is the first real one, record it as
+  `RELEASE_REFERENCE_MEASUREMENT` and tighten the limits in a commit that says
+  why. Do not describe the limit as measured from this build until it is.
 - Never publish an APK whose Tamil copy is unsigned as if it were signed. The
   sign-off lives in `docs/avai/TAMIL_REVIEW.md`; the build already follows it.
