@@ -10,6 +10,32 @@
 
 > **How to review atomically**: Each section below (`ATOM-01` to `ATOM-08`) maps one group of reference images directly to its 3D implementation and verification render. Reply per `ATOM-ID` using `APPROVE`, `SUGGESTION`, or `BLOCK` so individual elements can be tuned without holding up approved pieces.
 
+- **Geometry audited at**: `5af27699` · **Re-checked for drift at**: `5f1ce1e9`
+
+## Geometry history — why some references depict a plan we no longer draw
+
+This packet was opened while the hall was modelled on a **stellate** (star-plan)
+Kakatiya reading. Commit `894517fb` built that plan. Commit `5af27699` replaced it
+with the current **straight-edged arithmetic plan** (*ratha* classification
+unconfirmed — the measured profile supports neither a five- nor a seven-ratha
+reading; see [`SIGNOFF.md`](SIGNOFF.md), Audit A).
+
+Both steps are recorded here rather than rewritten, because the photographs were
+collected for the stellate study — they are kept as precedent, not as evidence of
+the shipped outline:
+
+| Reference | What the image shows | Valid evidence for the shipped geometry? |
+|---|---|---|
+| REF-06 | Rectilinear pillared mandapam, flat slab roof, Nandi approach | **Yes** — same plan family as the shipped straight-edged outline |
+| REF-07 | Stellate plan seen from above | **No** — the shipped outline is strictly straight; read as historical precedent only |
+| REF-08 | Stellate plinth under restoration | **Partly** — the interlocking masonry courses are precedent; the star outline is not |
+
+A reviewer who approves an `ATOM` is approving the implementation named in that
+`ATOM`'s **Files** line, not the plan drawn in every photograph beside it. The
+`ATOM` sections below were written against the stellate study; where a number in
+them no longer matches `5f1ce1e9`, `SIGNOFF.md` now says so explicitly instead of
+quietly carrying the old figure.
+
 ---
 
 ## ATOM-01 — Sacred Proportions, Pancharatha Layout & Carved Kirtimukha Decor
