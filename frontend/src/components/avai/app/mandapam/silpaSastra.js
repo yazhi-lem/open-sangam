@@ -73,16 +73,25 @@ export const GOPURA_TYPES = deepFreeze([
   { id: 'dvaragopura', prakara: 5, storeys: [5, 7] },
 ])
 
+/** Throws unless `value` is a finite number above zero. */
+function assertPositive(name, value) {
+  if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${name} must be a number above 0: ${value}`)
+}
+
 /**
  * Stacks a moulding order into courses `height` metres tall: each course gets
- * its share of the parts, and `y0`/`y1` run from 0 at the bottom.
+ * its share of the parts, and `y0`/`y1` run from 0 at the bottom. Names repeat
+ * in an order (two kampa fillets, three sadura blocks), so each course also
+ * gets a `key`, its name plus its place in the order, unique within the stack.
  */
 export function courses(order, height) {
+  assertPositive('height', height)
+  if (!order.length) throw new RangeError('a moulding order needs at least one course')
   const total = order.reduce((sum, c) => sum + c.parts, 0)
   let y = 0
-  return order.map((c) => {
+  return order.map((c, index) => {
     const h = (c.parts / total) * height
-    const course = { ...c, y0: y, y1: y + h }
+    const course = { ...c, key: `${c.id}-${index}`, y0: y, y1: y + h }
     y += h
     return course
   })
@@ -106,12 +115,16 @@ export function gopuraPlanParts(storeys) {
 export const kalasaCount = (storeys) => (storeys % 2 ? storeys : storeys + 1)
 
 /**
+ * Not the GOPURAM in mandapamPlan.js, which is the hall's lotus pedestal ring
+ * round the sky opening: this is a gateway tower in the enclosure wall.
+ *
  * The massing of a gopura with `storeys` tiers on a part of `part` metres:
  * a stone base (adhiṣṭhāna, wall with the doorway, prastara), then brick and
  * stucco storeys (talas) that narrow evenly to half the base, each with its
  * own cornice, then the barrel-vaulted śālā with its kalaśas.
  */
 export function gopuraMassing(storeys, part = 1.6) {
+  assertPositive('part', part)
   const plan = gopuraPlanParts(storeys)
   const breadth = plan.breadth * part
   const depth = plan.depth * part
@@ -158,8 +171,9 @@ export function gopuraStoreys(prakara, prefer = 'max') {
 
 /**
  * The four avenues, by index, as angles in the enclosure's frame: 0 is the
- * entry axis (+x), then a quarter-turn each. Gates name an avenue by index,
- * so matching a gate to its side of the wall never compares floats.
+ * entry axis (+x), then a quarter-turn each. Gates name an avenue by index
+ * (read its angle as `AVENUES[gate.avenue]`), so matching a gate to its side
+ * of the wall never compares floats.
  */
 export const AVENUES = deepFreeze([0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2])
 
@@ -174,10 +188,10 @@ export const PRAKARA = deepFreeze({
   wall: { height: 6.4, thickness: 1.8, segment: 6 },
   part: 1.6,
   gates: [
-    { avenue: 0, axis: AVENUES[0], prakara: 5 },
-    { avenue: 1, axis: AVENUES[1], prakara: 4 },
-    { avenue: 2, axis: AVENUES[2], prakara: 4 },
-    { avenue: 3, axis: AVENUES[3], prakara: 4 },
+    { avenue: 0, prakara: 5 },
+    { avenue: 1, prakara: 4 },
+    { avenue: 2, prakara: 4 },
+    { avenue: 3, prakara: 4 },
   ],
   shrine: { side: 7.2, inset: 12 },
 })
@@ -189,6 +203,9 @@ export const PRAKARA = deepFreeze({
  */
 export function prakaraSegments(prakara = PRAKARA) {
   const { half, wall, gates, part } = prakara
+  assertPositive('half', half)
+  assertPositive('wall.segment', wall.segment)
+  assertPositive('part', part)
   const out = []
   const sides = AVENUES.map((axis, avenue) => ({
     avenue,

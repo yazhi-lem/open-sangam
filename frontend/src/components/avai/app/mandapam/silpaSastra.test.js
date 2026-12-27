@@ -110,7 +110,7 @@ test('the tables are frozen all the way down', () => {
     GOPURA_TYPES[4].storeys.push(9)
   }, TypeError)
   assert.throws(() => {
-    PRAKARA.gates[0].axis = 1
+    PRAKARA.gates[0].avenue = 1
   }, TypeError)
 })
 
@@ -145,7 +145,7 @@ test('every gate names one of the four avenues, once', () => {
     PRAKARA.gates.map((g) => g.avenue).sort(),
     [0, 1, 2, 3],
   )
-  for (const g of PRAKARA.gates) assert.equal(g.axis, AVENUES[g.avenue])
+  assert.equal(AVENUES.length, 4)
 })
 
 test('wall segments are frozen too', () => {
@@ -154,4 +154,21 @@ test('wall segments are frozen too', () => {
   assert.throws(() => {
     segs[0].length = 0
   }, TypeError)
+})
+
+test('a bad wall, part or height throws instead of hanging', () => {
+  for (const segment of [0, -6, Number.NaN]) {
+    assert.throws(() => prakaraSegments({ ...PRAKARA, wall: { ...PRAKARA.wall, segment } }), RangeError)
+  }
+  assert.throws(() => prakaraSegments({ ...PRAKARA, half: 0 }), RangeError)
+  assert.throws(() => gopuraMassing(7, 0), RangeError)
+  assert.throws(() => courses(PRASTARA, -1), RangeError)
+  assert.throws(() => courses([], 2), RangeError)
+})
+
+test('every course has a key unique within its stack', () => {
+  for (const order of [ADHISHTHANA, PRASTARA, PADA]) {
+    const keys = courses(order, 2).map((c) => c.key)
+    assert.equal(new Set(keys).size, keys.length)
+  }
 })
