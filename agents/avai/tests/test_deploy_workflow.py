@@ -236,3 +236,83 @@ def test_the_declared_state_that_matches_the_revision_passes(tmp_path):
         declared="ephemeral",
     )
     assert ephemeral.returncode == 0, ephemeral.stderr
+
+
+def _run_credential_check(tmp_path, event: str) -> tuple[subprocess.CompletedProcess, str]:
+    output, summary = tmp_path / "output", tmp_path / "summary.md"
+    result = subprocess.run(
+        ["bash", "-e", "-c", _step_script("Check deploy credentials")],
+        env={
+            "PATH": os.environ["PATH"],
+            "GITHUB_OUTPUT": str(output),
+            "GITHUB_STEP_SUMMARY": str(summary),
+            "GITHUB_EVENT_NAME": event,
+            "GCP_SA_KEY": "",
+            "GCP_PROJECT_ID": "",
+        },
+        capture_output=True,
+        text=True,
+    )
+    assert "ready=false" in output.read_text(encoding="utf-8")
+    return result, summary.read_text(encoding="utf-8")
+
+
+def test_a_push_without_credentials_warns_that_nothing_was_deployed(tmp_path):
+    result, summary = _run_credential_check(tmp_path, "push")
+    assert result.returncode == 0
+    assert "::warning" in result.stdout
+    assert "Nothing was deployed" in summary
+
+
+def test_a_deploy_started_by_hand_without_credentials_fails(tmp_path):
+    result, _summary = _run_credential_check(tmp_path, "workflow_dispatch")
+    assert result.returncode != 0
+
+
+_VM = WORKFLOW.parents[2] / "deploy" / "avai-vm"
+
+
+def _release(tmp_path, env_file: str | None, *args: str) -> subprocess.CompletedProcess:
+    """Run the VM release script; every case here stops before it needs Docker."""
+    if env_file is not None:
+        (tmp_path / ".env.production").write_text(env_file, encoding="utf-8")
+    return subprocess.run(
+        ["bash", str(_VM / "release.sh"), *args],
+        env={"PATH": os.environ["PATH"], "APP_DIR": str(tmp_path)},
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_the_vm_release_refuses_a_password_that_would_break_the_database_url(tmp_path):
+    template = (_VM / "env.example").read_text(encoding="utf-8")
+    assert "AVAI_DB_PASSWORD" in _release(tmp_path, template).stderr  # still blank
+    unsafe = template.replace("AVAI_DB_PASSWORD=", "AVAI_DB_PASSWORD=abcdefgh@ijklmnop/q")
+    assert "AVAI_DB_PASSWORD" in _release(tmp_path, unsafe).stderr
+
+
+def test_a_vm_rollback_without_history_is_refused(tmp_path):
+    result = _release(tmp_path, "AVAI_DB_PASSWORD=" + "a" * 24 + "\n", "--rollback")
+    assert result.returncode == 1
+    assert "no release history" in result.stderr
+
+
+def test_the_vm_template_launches_with_personal_talk_off():
+    template = (_VM / "env.example").read_text(encoding="utf-8")
+    assert re.search(r"^AVAI_STRICT_MODE=1$", template, re.M)
+
+
+def test_the_vm_template_does_not_default_to_a_foreign_model_host():
+    template = (_VM / "env.example").read_text(encoding="utf-8")
+    assert re.search(r"^SANGAM_AGENT_BACKEND=sarvam$", template, re.M)
+    assert "OPENROUTER" not in template and "GEMINI" not in template
+
+
+def test_the_vm_stack_publishes_nothing_but_the_front_door():
+    yaml = pytest.importorskip("yaml")
+    stack = yaml.safe_load((_VM / "compose.yml").read_text(encoding="utf-8"))
+    services = stack["services"]
+    assert {name for name, unit in services.items() if "ports" in unit} == {"caddy"}
+    assert stack["networks"]["data"]["internal"] is True
+    assert services["postgres"]["networks"] == ["data"]
+    assert services["api"]["cap_drop"] == ["ALL"]

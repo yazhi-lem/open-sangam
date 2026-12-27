@@ -518,6 +518,12 @@
   text-decoration: none;
 }
 
+/* `.avai-app button { color: inherit }` outranks .av-btn, which left the filled
+   button's label dark on dark (about 2:1). */
+.avai-app .av-btn:not([data-variant='ghost']) {
+  color: var(--av-on-accent);
+}
+
 .av-btn[data-variant='ghost'] {
   background: transparent;
   color: var(--av-text);

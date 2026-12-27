@@ -1,4 +1,18 @@
-# Avai Demo Launch Runbook — target 14 November
+# Avai launch runbook
+
+**State on 2026-12-26:** `/avai` is public on sangam.yazhi.dev (#326, owner's
+order of 25 December, with the Tamil review still unsigned), but the Pulavar
+backend has never been deployed, so every question gets the offline notice.
+Every "Deploy Avai API to Cloud Run" run so far skipped its deploy steps because
+the GCP secrets are not set. The owner chose the India VM (§4B) on 26 December.
+
+The two possible homes:
+
+| | India VM (§4B) | Cloud Run, Mumbai (§4A) |
+|---|---|---|
+| Needs | A VM, DNS for `avai-api.yazhi.dev`, a model key | GCP project, service account key, a model key |
+| Records | Postgres on the VM, set up by the release | Ephemeral until a Postgres URL is supplied (#216) |
+| Deploys | `deploy/avai-vm/release.sh` run on the VM | Every push to `main` |
 
 This is the operational checklist for shipping the Sangam Avai agent swarm to
 production and running the public demo. It complements
@@ -7,17 +21,19 @@ production and running the public demo. It complements
 
 ## 1. What “launched” means
 
-- **Backend:** Cloud Run service `avai-api` serves `POST /avai/ask`,
+- **Backend:** `avai-api`, on the VM or Cloud Run, serves `POST /avai/ask`,
   `GET /avai/health/live`, `GET /avai/health/ready`, and
   `GET /avai/capabilities`.
 - **Frontend:** `sangam.yazhi.dev/avai` is visible in production and calls the
   deployed API through `VITE_AVAI_API_URL`.
 - **Health:** readiness is strict — corpus, knowledge graph, tiṇai context,
-  and the OpenRouter secret must all pass before the deploy succeeds.
+  and the model key must all pass before the deploy succeeds.
 - **Capability:** the capability endpoint reports all five poets, peer-mesh
   handoffs, workflows, tools, and live corpus/graph counts.
 
-## 2. One-time repository setup
+## 2. One-time repository setup (Cloud Run)
+
+For the VM, only `VITE_AVAI_API_URL` = `https://avai-api.yazhi.dev` is needed here.
 
 | Setting | Value |
 |---|---|
@@ -39,11 +55,8 @@ secret. The deploy fails when the old repository secret is still set and
 `AVAI_RECORDS_SECRET` is empty, instead of quietly falling back to ephemeral
 records.
 
-The Pages workflow sets `VITE_ENABLE_AVAI=false` until the சங்க அவை app's
-Tamil copy is signed off (`docs/avai/TAMIL_REVIEW.md`); flip it to `true`
-in the PR that records the reviewer and date. The `/avai` route also needs
-`VITE_AVAI_API_URL`, so the flag can land before the backend secret exists
-without exposing a broken page.
+The page and the backend switch on separately: `VITE_ENABLE_AVAI` shows the
+page, and `VITE_AVAI_API_URL` connects it to the backend.
 
 ## 3. Preflight (T-7 days)
 
@@ -71,7 +84,10 @@ curl -s localhost:8080/avai/health/ready | python -m json.tool
 curl -s localhost:8080/avai/capabilities | python -m json.tool
 ```
 
-## 4. Deploy (T-2 days)
+## 4A. Deploy to Cloud Run (not the chosen route)
+
+The owner chose the VM. Do not start this workflow by hand: without the GCP
+secrets it fails on purpose. Kept for reference until the workflow is removed.
 
 1. Confirm `main` contains the health/capability work and the corpus changes.
 2. Push to `main` (or run **Actions → Deploy Avai API to Cloud Run →
@@ -79,11 +95,42 @@ curl -s localhost:8080/avai/capabilities | python -m json.tool
 3. The workflow runs tests → builds image → deploys with startup/liveness
    probes → smoke-tests health, strict readiness, and capabilities.
 4. Copy the printed service URL into the `VITE_AVAI_API_URL` repository secret.
-5. Re-run **Deploy Cloudflare Pages** so the frontend picks up the URL. Leave
-   `VITE_ENABLE_AVAI=false` until the app's Tamil review is recorded in
-   `docs/avai/TAMIL_REVIEW.md`, then flip it in that PR.
+5. Re-run **Deploy Cloudflare Pages** so the frontend picks up the URL.
 6. Open `https://sangam.yazhi.dev/avai` and confirm the live badge reads
    “நேரலை • 5 புலவர்கள்”.
+
+## 4B. Deploy to the India VM
+
+Needs Docker with Compose, ports 80 and 443 open, `curl` (the release's last
+check calls the public address through Caddy), and a DNS A record for
+`avai-api.yazhi.dev` pointing at the VM (in Cloudflare: DNS only, not proxied).
+
+```bash
+git clone https://github.com/yazhi-lem/open-sangam.git /opt/avai/src
+cd /opt/avai/src
+install -m 600 deploy/avai-vm/env.example /opt/avai/.env.production
+# fill AVAI_DB_PASSWORD (openssl rand -hex 24) and SARVAM_API_KEY, then:
+sudo deploy/avai-vm/release.sh --standalone   # its own Caddy, when the VM runs only Avai
+sudo deploy/avai-vm/release.sh                # when yazhi-api's shared Caddy owns 80/443
+```
+
+The script builds the checked-out commit, starts it with Postgres, and requires
+strict readiness, five pulavars, and records that answer from Postgres. If a
+check fails it puts the last good release back. Last, it calls the public address
+through Caddy, and fails if that does not answer. To update: `git pull`, then run
+it again. To go back: add `--rollback`.
+
+Then set the `VITE_AVAI_API_URL` repository secret to `https://avai-api.yazhi.dev`
+and follow steps 5–6 of §4A.
+
+Leave `AVAI_API_TOKEN` unset: the website sends no token, so setting it refuses
+every visitor's question. A record is readable by whoever holds its session id.
+
+Back up the records daily, and copy the file off the VM:
+
+```bash
+docker exec open-sangam-avai-postgres-1 pg_dump -U avai avai | gzip > avai-$(date +%F).sql.gz
+```
 
 ## 5. Demo-day checks (T-0)
 
@@ -93,11 +140,13 @@ curl -s localhost:8080/avai/capabilities | python -m json.tool
 - [ ] Ask one live question in each workflow: Q&A, search, scenario, imagery.
 - [ ] Citation chip links to a real verse in `/book`.
 - [ ] Rate limit returns a friendly `429` after the configured burst.
-- [ ] Rotate the OpenRouter key if it was ever pasted into a public channel.
+- [ ] The model is Sarvam or self-hosted, not OpenRouter or Gemini.
+- [ ] Rotate the model key if it was ever pasted into a public channel.
 
 ## 6. Rollback
 
-Cloud Run keeps revisions. If the new revision is unhealthy:
+On the VM: `sudo deploy/avai-vm/release.sh --rollback` (with `--standalone` if you
+released that way). Cloud Run keeps revisions. If the new revision is unhealthy:
 
 ```bash
 gcloud run services update-traffic avai-api \

@@ -1,0 +1,70 @@
+# The Pulavar backend (Avai API + its Postgres) on an India VM.
+# Started by deploy/avai-vm/release.sh; steps in docs/avai/avai-launch-runbook.md §4B.
+#
+# Postgres sits on an internal network with no route out and no host port. It
+# holds sessions and research records, so both survive a release (#216).
+# The API is reached only through Caddy: either the shared front door from
+# yazhi-api (network `yazhi-front`), or the `caddy` unit here with --standalone.
+
+name: open-sangam-avai
+
+services:
+  api:
+    image: ${AVAI_IMAGE:?release.sh sets this to open-sangam/api:sha-<commit>}
+    container_name: avai-api
+    restart: unless-stopped
+    env_file:
+      - ${AVAI_ENV_FILE:-/opt/avai/.env.production}
+    environment:
+      PORT: "8080"
+      AVAI_VERSION: ${AVAI_VERSION:?release.sh sets this to the commit}
+      AVAI_STRICT_READINESS: "1"
+      AVAI_DATABASE_URL: postgresql+psycopg://avai:${AVAI_DB_PASSWORD:?}@postgres:5432/avai
+      AVAI_RECORDS_DATABASE_URL: postgresql+psycopg://avai:${AVAI_DB_PASSWORD:?}@postgres:5432/avai
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data, front]
+    volumes:
+      - generated:/app/data/generated
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${AVAI_MEM:-1536m}
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: avai
+      POSTGRES_DB: avai
+      POSTGRES_PASSWORD: ${AVAI_DB_PASSWORD:?}
+    networks: [data]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U avai -d avai"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  caddy:
+    profiles: [standalone]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    networks: [front]
+    volumes:
+      - ./avai.caddy:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+volumes:
+  postgres:
+  generated:
+  caddy:
+
+networks:
+  data:
+    internal: true
+  front:
+    external: true
+    name: ${YAZHI_FRONT_NETWORK:-yazhi-front}
