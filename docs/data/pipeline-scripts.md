@@ -91,6 +91,14 @@ and word annotations are preserved; only missing lines are inserted, and section
 script also updates `data/schema/known_line_gaps.json`, so a clean validation
 run stays its normal green state.
 
+Every record this pass edits is merged against the copy it read (#186), so the
+repair cannot quietly erase a value it did not author: annotations on a replaced
+line are carried onto the words that survived and the rest are parked in
+`etymologyStale` (`annotationsNeedReview`), and a `verified` sign-off is revoked
+with `needs_review` when the citation it names — `sangamTamil`, `lineStart`,
+`lineEnd` — moved. See § *Still unprotected* for the two things this still does
+not do.
+
 Source pages are cached under the already-ignored `data/texts/<poem>/raw/`.
 
 ### `scraper/scrape_pathinen.py` — Thirukkural + Naladiyar
@@ -832,14 +840,26 @@ intentionally not counted: it is a written decision, not a field.
 ### Still unprotected — read before trusting a full re-run
 
 The verse-text refusal in §2 covers `scrape_poem`, `scrape_pathinen`,
-`scrape_wikisource` and `scrape_pathinen_minor`. Three paths still lose or move
-data without asking, and a full pipeline re-run will exercise all three:
+`scrape_wikisource` and `scrape_pathinen_minor`. Two paths still lose or move
+data without asking, and a full pipeline re-run will exercise both:
 
 | Path | What it still does |
 |---|---|
-| `scraper/scrape_projectmadurai.py` | Edits stored records in place. A **replaced** line loses that line's annotations without parking them in `etymologyStale`, and a retargeted line range changes the citation **without revoking `verified`**. It is also the script that produced the repair the mullaippattu scrape now disagrees with, so running it after an allowed text change re-repairs the text and moves the citation again. |
 | The `*_urai.py` family | Writes `urai` prose back into `normalized/` without the merge, so a concurrent or earlier re-normalize can overwrite the draft it just produced. |
 | `ai/extract_etymology.py` | Fills word fields in place. Re-annotating a word that the source has since dropped does **not** clear its `etymologyStale` queue or the `annotationsNeedReview` flag; only a human or a return of the word does. |
+
+`scraper/scrape_projectmadurai.py` used to be the first row. It replaced a line
+without parking that line's annotations, and retargeted a section range without
+revoking the sign-off that named it. `fill_poem()` now merges every record it
+edits against the copy it read (#186), so a dropped word's annotation lands in
+`etymologyStale` with `annotationsNeedReview`, and `verified` is revoked with
+`needs_review` when `sangamTamil` / `lineStart` / `lineEnd` move.
+
+What it still does not do, and a full re-run will still exercise: it writes each
+record, the combined file and the datapackage with plain `write_text`, so a crash
+mid-poem leaves a half-updated corpus with no rollback; and running it after an
+allowed text change re-repairs the text and moves the citation again — it now
+revokes the sign-offs it moves instead of leaving them covering the old place.
 
 Known and accepted for now; each needs its own change, and none of them should
 be run to "fix" a diff the guard just refused.

@@ -5,3 +5,10 @@ data/pipeline/manifest.json text eol=lf
 # Local CI entry points must keep a working shebang on Linux CI as well as on
 # Windows Git Bash; CRLF in the first line breaks `#!/usr/bin/env bash`.
 scripts/*.sh text eol=lf
+
+# Markdown under content/ is parsed by a script and compared byte-for-byte by
+# frontend/src/data/avaiPrereads.test.js. A Windows checkout with
+# core.autocrlf=true would hand the parser CRLF, produce CRLF in the generated
+# JSON, and fail the "generated JSON matches the Markdown" test that passes on
+# Linux CI (#331).
+content/**/*.md text eol=lf

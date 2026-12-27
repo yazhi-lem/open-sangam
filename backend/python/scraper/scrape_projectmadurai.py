@@ -28,6 +28,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import time
@@ -37,6 +38,8 @@ from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+
+from normalizer.normalize_all import merge_generated_fields
 
 DATA_BASE = Path(__file__).parents[3] / "data" / "texts"
 KNOWN_GAPS_PATH = Path(__file__).parents[3] / "data" / "schema" / "known_line_gaps.json"
@@ -495,9 +498,13 @@ def fill_poem(poem: str, dry_run: bool, force: bool) -> FillReport:
 
     norm_dir = DATA_BASE / poem / "normalized"
     records = []
+    # The copy this repair is merged against, taken before `_retarget_sections`
+    # and `fill_section` mutate the records in place (#186).
+    stored: dict[Path, dict] = {}
     for path in sorted(norm_dir.glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
         records.append(record)
+        stored[path] = copy.deepcopy(record)
 
     pm_citation = f"Project Madurai {PM_SOURCES[poem][0]}"
     retargeted = _retarget_sections(records, pm_lines, total)
@@ -511,6 +518,19 @@ def fill_poem(poem: str, dry_run: bool, force: bool) -> FillReport:
         )
         after = len(record["lines"])
         if added or repairs or after != before or record["id"] in retargeted:
+            # This pass rewrites lines in place, and two things it can do are
+            # owned by the stored record, not by this scrape (#186):
+            #
+            # - a replaced line drops the word annotations attached to the old
+            #   one. The merge carries them by surface form onto the words that
+            #   survived and parks the rest in `etymologyStale` (with
+            #   `annotationsNeedReview`) instead of deleting a value nothing can
+            #   re-derive.
+            # - a replaced line or a retargeted range changes `sangamTamil` /
+            #   `lineStart` / `lineEnd`, i.e. the citation a scholar's `verified`
+            #   sign-off names. The merge revokes it and raises `needs_review`,
+            #   rather than leaving a sign-off covering a place that moved.
+            record = merge_generated_fields(record, stored[path])
             report.sections_touched += 1
             report.lines_added += added
             report.placeholder_repairs += repairs
