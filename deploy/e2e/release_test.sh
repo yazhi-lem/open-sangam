@@ -95,6 +95,10 @@ printf 'SANGAM_AGENT_BACKEND=\n' > "$dir/.env.production"
 code="$(FAKE_LOCAL="" FAKE_UNHEALTHY="" run "$C")"
 check "an empty model backend is refused (the app would fall back to a host outside India)" \
   test "$code" != 0 -a -n "$(grep SANGAM_AGENT_BACKEND "$dir/out")" -a ! -s "$dir/calls"
+printf 'SANGAM_AGENT_BACKEND=openrouter\n' > "$dir/.env.production"
+code="$(FAKE_LOCAL="" FAKE_UNHEALTHY="" run "$C")"
+check "a backend this server does not run is refused" \
+  test "$code" != 0 -a -n "$(grep 'openrouter is not one' "$dir/out")" -a ! -s "$dir/calls"
 printf 'SANGAM_AGENT_BACKEND=sarvam\n' > "$dir/.env.production"
 
 # The template the operator copies.
