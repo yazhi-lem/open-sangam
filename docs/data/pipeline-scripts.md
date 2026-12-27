@@ -225,9 +225,10 @@ manifest hash):
   re-attaches each parked annotation by form and clears both keys. Check where it landed, and
   regenerate the baseline if the count moved;
 - **the change was a real source rewrite** → re-run `python -m ai.extract_etymology` for that
-  verse, then **delete the parked entries** it supersedes. A re-annotation on its own does
-  *not* clear the queue: entries are only dropped when a word that is present in the verse is
-  annotated again, so anything parked for a word the source dropped stays, flag included;
+  verse. Since #186 the fill retires the parked entries itself: a word that is present and
+  annotated again absorbs the parked copy (only the fields the fresh run left empty) and
+  leaves the queue, so the queue empties once every word it listed is back. Entries parked
+  for a word the source dropped stay, flag included — those still need a human;
 - **you reviewed the leftovers yourself** → move each one onto the word that came back, then
   delete `etymologyStale` and clear `annotationsNeedReview` in both files;
 - either way, if the annotation count legitimately drops, **regenerate
@@ -429,6 +430,12 @@ Fills the word-level `root` / `urichol` / `etymology` / `gloss` fields. Per-word
 null-ness can't signal "not yet processed" (a bare particle has no root), so
 completeness is tracked per verse with an `etymologyMeta` block. Same
 `verified: false` rule as translation.
+
+A fill also retires the review queue for the words it lands (#186): a word that
+takes a fresh annotation absorbs the copy parked in `etymologyStale` (only the
+fields the model left empty) and leaves the queue, and the queue emptying clears
+`annotationsNeedReview` with it. Entries parked for words that are still missing
+from the verse stay, so the flag still means something.
 
 #### `cli.py` — One entry point
 
@@ -840,13 +847,12 @@ intentionally not counted: it is a written decision, not a field.
 ### Still unprotected — read before trusting a full re-run
 
 The verse-text refusal in §2 covers `scrape_poem`, `scrape_pathinen`,
-`scrape_wikisource` and `scrape_pathinen_minor`. Two paths still lose or move
-data without asking, and a full pipeline re-run will exercise both:
+`scrape_wikisource` and `scrape_pathinen_minor`. One path still loses or moves
+data without asking, and a full pipeline re-run will exercise it:
 
 | Path | What it still does |
 |---|---|
 | The `*_urai.py` family | Writes `urai` prose back into `normalized/` without the merge, so a concurrent or earlier re-normalize can overwrite the draft it just produced. |
-| `ai/extract_etymology.py` | Fills word fields in place. Re-annotating a word that the source has since dropped does **not** clear its `etymologyStale` queue or the `annotationsNeedReview` flag; only a human or a return of the word does. |
 
 `scraper/scrape_projectmadurai.py` used to be the first row. It replaced a line
 without parking that line's annotations, and retargeted a section range without
@@ -861,8 +867,15 @@ mid-poem leaves a half-updated corpus with no rollback; and running it after an
 allowed text change re-repairs the text and moves the citation again — it now
 revokes the sign-offs it moves instead of leaving them covering the old place.
 
-Known and accepted for now; each needs its own change, and none of them should
-be run to "fix" a diff the guard just refused.
+`ai/extract_etymology.py` used to be the third row: a fill wrote word fields in
+place but left the `etymologyStale` queue and `annotationsNeedReview` flag
+exactly as they were, so a record stayed flagged after its words were annotated
+again. `apply_annotations()` now calls `reconcile_review_queue()` (#186), which
+authorises the parked copy onto the word that came back and clears the pair when
+the queue empties.
+
+Known and accepted for now; that remaining row needs its own change, and it
+should not be run to "fix" a diff the guard just refused.
 
 ## 3. Environment — use a dedicated `backend/python/.venv`
 

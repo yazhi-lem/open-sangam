@@ -269,6 +269,72 @@ def test_apply_annotations_fills_words_and_records_provenance():
     assert result["etymologyMeta"]["wordsAnnotated"] == 2
 
 
+def _two_word_verse(**overrides):
+    verse = {
+        "id": "x_01",
+        "lines": [
+            {
+                "words": [
+                    {"form": "a", "root": None, "urichol": None, "etymology": None, "gloss": None},
+                    {"form": "b", "root": None, "urichol": None, "etymology": None, "gloss": None},
+                ]
+            }
+        ],
+    }
+    verse.update(overrides)
+    return verse
+
+
+def test_a_filled_word_leaves_the_review_queue():
+    # A text correction parked `a` (etymologyStale, #176); this run annotates it
+    # in place, so the queue has nothing left to ask a human about (#186).
+    verse = _two_word_verse(
+        etymologyStale=[{"form": "a", "root": "old", "urichol": None, "etymology": None, "gloss": None}],
+        annotationsNeedReview=True,
+    )
+    annotations = [
+        {"root": "a-root", "urichol": "class", "etymology": "note", "gloss": "g1"},
+        {"root": None, "urichol": None, "etymology": None, "gloss": None},
+    ]
+
+    result = pipeline.apply_annotations(verse, annotations, FakeBackend(), "run1")
+
+    assert "etymologyStale" not in result, "a fill that lands the word must empty the queue"
+    assert "annotationsNeedReview" not in result
+
+
+def test_a_parked_word_the_fill_left_bare_stays_queued():
+    # The model returned nothing for `b`, so that word still waits for a human:
+    # the queue must not be cleared just because a run touched the verse.
+    verse = _two_word_verse(
+        etymologyStale=[{"form": "b", "root": "old", "urichol": None, "etymology": None, "gloss": None}],
+        annotationsNeedReview=True,
+    )
+    annotations = [
+        {"root": "a-root", "urichol": None, "etymology": None, "gloss": "g1"},
+        {"root": None, "urichol": None, "etymology": None, "gloss": None},
+    ]
+
+    result = pipeline.apply_annotations(verse, annotations, FakeBackend(), "run1")
+
+    assert [entry["form"] for entry in result["etymologyStale"]] == ["b"]
+    assert result["annotationsNeedReview"] is True
+    assert result["lines"][0]["words"][1]["root"] is None, "a bare word is not given the parked root"
+
+
+def test_a_verse_with_no_queue_gains_no_review_flag():
+    verse = _two_word_verse()
+    annotations = [
+        {"root": "a-root", "urichol": None, "etymology": None, "gloss": None},
+        {"root": "b-root", "urichol": None, "etymology": None, "gloss": None},
+    ]
+
+    result = pipeline.apply_annotations(verse, annotations, FakeBackend(), "run1")
+
+    assert "etymologyStale" not in result
+    assert "annotationsNeedReview" not in result, "a clean fill must not flag the record for review"
+
+
 # --------------------------------------------------------------------------- #
 # Retry behaviour
 # --------------------------------------------------------------------------- #
