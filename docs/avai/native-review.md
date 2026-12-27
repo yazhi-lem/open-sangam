@@ -1,6 +1,6 @@
 # அவை — native review index
 
-**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184, #255) · **Verified: 2026-12-19 against `af0758f7`**
+**Status: unsigned** · **Owner: parottaaah** (index) · **Reviewer: Preethi** (named on #156, #183, #184, #255) · **Verified: 2026-12-27 against `5f1ce1e9`**
 **Scope:** the one entry point for every Tamil surface in அவை that is waiting for a native-speaker sign-off.
 
 Most of it is not signed yet; a row that is signed says so. One named reviewer
@@ -11,6 +11,7 @@ second worksheet to find. Code cannot sign any of them.
 |---|---|---|---|---|
 | App copy — 224 live rows from `avaiCouncil.js` (§ Strings 169 of 171, rows 8 and 9 removed, plus 55 in § அவை மண்டபம்) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md), walked through by [`tamil-review-packet.md`](tamil-review-packet.md) | `Reviewer:` / `Signed:` | #214 | valav-lem |
 | App surface — 46 rows (launcher, முப்பால் verdict, fallbacks, roster, page title) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings | same two fields | #214 | valav-lem |
+| அவை மண்டபம் floating stone slab + assistant shell — 2 rows reused (`COPY.tabs.ask` row 5, `COPY.mandapam.controls.close` row 236l), no literal of its own; shell body empty until PR 3B/4 | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § அவை மண்டபம் — the floating stone slab | same two fields | #214 (gate) · #334 (surface) | Tyson-444 |
 | Pure-Tamil lexicon — 63 loans, 6 allowed, **0 `reviewed`** | `data/knowledge/tani_tamil_lexicon.json` → `review`, per-entry `reviewed` | `reviewer`, `signed_off` | #156 (B4) | PREETHI2107 |
 | Gate reason strings — 23 (5 அறம் · 10 பொருள் · 3 இன்பம் templates, 5 status names) | `agents/avai/reasons_ta.py` | sign-off record in the PR that flips them | #156 | PREETHI2107 |
 | Canonical collection totals — 4 works (kurunthokai 401 · natrinai 400 · ainkurunooru 500 · purananooru 400) cited from documented editions, `reviewStatus: reviewed`, reviewed by PREETHI2107 on 2026-12-15 | `data/knowledge/collection_facts.json` | `countSource`, `reviewStatus`, `reviewer` / `reviewedOn` | #197 | parottaaah |
@@ -34,14 +35,18 @@ signs nothing; the two sign-off fields stay in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.
 
 ## What the gates do today
 
-- **Site:** `.github/workflows/deploy-cloudflare-pages.yml` holds
-  `VITE_ENABLE_AVAI: 'false'` while `TAMIL_REVIEW.md` has no `Reviewer`.
+- **Site:** `.github/workflows/deploy-cloudflare-pages.yml` sets
+  `VITE_ENABLE_AVAI: 'true'` on the 25 Dec owner order (`1a2b2818`), so the
+  public build ships `/avai` with this copy while the worksheet is unsigned.
+  The order is not a sign-off; with no order line in the workflow the gate test
+  requires `'false'`.
 - **Android:** `mobile/scripts/avaiReviewGate.mjs` reads those same two fields
   and builds the APK with அவை off. It cannot be forced on by an environment
   variable, and it does not read a second sign-off file.
 - **Tests that hold the line:**
   `frontend/src/data/avaiTamilReview.test.js` (every Tamil literal is listed;
-  the site stays gated while unsigned) and
+  the deploy flag is `'false'` while unsigned unless the workflow names the
+  owner order) and
   `mobile/scripts/avaiReviewGate.test.mjs` (the APK gate itself).
 
 ## Order that unblocks the most

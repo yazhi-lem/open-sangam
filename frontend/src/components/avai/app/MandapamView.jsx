@@ -28,6 +28,7 @@ import {
 import { COPY, COUNCIL } from '../../../data/avaiCouncil'
 import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import MandapamStage from './mandapam/MandapamStage'
+import StoneLogo from './StoneLogo'
 
 const M = COPY.mandapam
 const W = COPY.world
@@ -65,8 +66,15 @@ export default function MandapamView() {
   // Keyboard shortcuts for orbit toggle (Space), zoom (+/-), and reset (R)
   useEffect(() => {
     const onKey = (e) => {
-      const tag = e.target?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return
+      const target = e.target
+      const tag = target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return
+      // The shell owns every key while it is open. Outside it, only an activation
+      // key defers to the focused control: Space on the stone slab must open it,
+      // while +, - and R are scene shortcuts that never collide with a button or
+      // a link and must keep working when a chip has focus.
+      if (target?.closest?.('[role="dialog"]')) return
+      if ((e.key === ' ' || e.key === 'Enter') && target?.closest?.('button, a, [role="button"]')) return
       if (e.key === ' ') {
         e.preventDefault()
         setAutoRotate((v) => !v)
@@ -166,6 +174,11 @@ export default function MandapamView() {
             <RotateCcw size={15} aria-hidden="true" />
           </button>
         </div>
+
+        {/* The single AI entry point: a floating stone slab over the scene.
+            The shell it opens is an overlay, so the stage stays mounted and the
+            camera position survives opening and closing. */}
+        <StoneLogo />
 
         {/* Interactive 3D focus card when clicking a Pulavar seat, Bubble, Lamp, or Zone */}
         {selected && (

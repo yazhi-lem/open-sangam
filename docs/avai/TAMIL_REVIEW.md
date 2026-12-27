@@ -1,15 +1,17 @@
 # சங்க அவை — native Tamil copy review
 
-**Status: unsigned. The development is not published with this copy.**
+**Status: unsigned. The APK is not built with this copy; the public site is.**
 
 The அவை app (`/avai`) speaks Tamil only. Every string below was written by a
 developer and none of it has been signed off by a native speaker. Two builds
 read this one worksheet, so they cannot disagree about whether the copy is
 signed:
 
-- **The site.** `.github/workflows/deploy-cloudflare-pages.yml` keeps
-  `VITE_ENABLE_AVAI: 'false'` while `Reviewer` is empty, so Cloudflare Pages
-  does not publish `/avai`.
+- **The site.** `.github/workflows/deploy-cloudflare-pages.yml` sets
+  `VITE_ENABLE_AVAI: 'true'` on the 25 Dec owner order (`1a2b2818`), so
+  Cloudflare Pages **does** publish `/avai` with this copy while it is unsigned.
+  The order is not a sign-off and does not fill these fields: without the order
+  line in the workflow the same test requires `'false'`.
 - **The Android shell.** `mobile/scripts/avaiReviewGate.mjs` reads these same
   two fields and builds the APK with அவை switched off when they are unfilled.
   It used to hardcode the flag to `'true'` (#214) — which is how an APK could
@@ -346,6 +348,23 @@ Added with the அகம் / புறம் rooms and the 3D மண்டப�
 | 233 | `COPY.mandapam.dragHint` | இழுத்துச் சுற்றிப் பாருங்கள் · விசைகளால் நகரலாம் | — |
 | 234 | `TOPIC_GROUPS[1].topics[0].text` | நல்ல ஊர் எது? “எவ்வழி நல்லவர் ஆடவர்” — ஔவை சொல்லும் வாழ்க்கை நெறி | புறநானூறு 187; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 | 235 | `TOPIC_GROUPS[1].topics[1].text` | தன்மானம்: “எத்திசைச் செல்லினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி? | புறநானூறு 206; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
+
+### அவை மண்டபம் — the floating stone slab and its assistant shell
+
+Added with PR 2 of the mobile redesign (`StoneLogo.jsx`, #334). The slab draws
+no copy of its own: its accessible name and tooltip are `COPY.tabs.ask` (row 5,
+கேள்) and the scrim and close button of the assistant shell are
+`COPY.mandapam.controls.close` (row 236l, மூடு). Both rows are in this file and
+both are unsigned, so this surface adds a second delivery route for unreviewed
+copy — the site, already shipping it under the 25 Dec owner order — not new
+words.
+
+The shell body is empty by design until the conversation lands (PR 3B/4). Any
+string added to it — a suggestion chip, a voice prompt, an error line — needs
+its own row in this file before it ships. `StoneLogo.test.js` keeps the
+component free of Tamil literals so it cannot dodge the gate, and
+`avaiTamilReview.test.js` scans the file. The slab is off in the APK; on the
+site it ships under the 25 Dec owner order above. Neither is a sign-off.
 
 ### ஔவை உலகம் and the 30 pillars
 

@@ -7,13 +7,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, BookMarked, MessageCircle, Users } from 'lucide-react'
 import { COPY, COUNCIL, COUNCIL_IDS } from '../../../data/avaiCouncil'
+import { AVAI_MARK_BRONZE } from '../../../data/avaiBrand'
 import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import { useDialogFocus } from '../../../hooks/useDialogFocus'
 import { AvaiMark, Emblem } from './parts'
 
 const T = COPY.onboarding
 const AVAI_WORLD_PATH = '/avai/mandapam'
-const AVAI_LOGO_BRONZE = '/brand/avai/avai-mark-bronze.svg'
 
 const PATHS = [
   { id: 'ask', Icon: MessageCircle },
@@ -93,7 +93,7 @@ export default function Onboarding({ onDone }) {
               onClick={enterWorld}
             >
               <span className="av-granite-cta-seal" aria-hidden="true">
-                <img src={AVAI_LOGO_BRONZE} alt="" width="24" height="27" draggable="false" />
+                <img src={AVAI_MARK_BRONZE} alt="" width="24" height="27" draggable="false" />
               </span>
               <span className="av-granite-cta-text">
                 <span className="av-granite-cta-title">{COPY.appShort}</span>

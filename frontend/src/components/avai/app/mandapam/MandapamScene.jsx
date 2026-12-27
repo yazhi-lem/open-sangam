@@ -63,6 +63,7 @@ import {
   pillarPlacements,
   pillarProfile,
 } from './mandapamPlan'
+import { AVAI_MARK, AVAI_MARK_BRONZE } from '../../../../data/avaiBrand'
 
 const DECOR_URLS = {
   frieze: '/brand/avai/textures/decor-frieze.webp',
@@ -92,7 +93,7 @@ const LOOKS = {
     fillColor: '#4c5c7a',
     lamp: 1,
     tint: 0.56,
-    mark: '/brand/avai/avai-mark-bronze.svg',
+    mark: AVAI_MARK_BRONZE,
   },
   puram: {
     sky: '#f8f5ef',
@@ -106,7 +107,7 @@ const LOOKS = {
     fillColor: '#e8d8be',
     lamp: 0,
     tint: 1,
-    mark: '/brand/avai/avai-mark.svg',
+    mark: AVAI_MARK,
   },
 }
 
