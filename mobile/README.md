@@ -31,6 +31,36 @@ The size is measured on every build and checked against a budget in
   summary; the first real build should be recorded and `RELEASE_LIMITS`
   tightened to it.
 
+**The copied tree is trimmed first** (#329). `scripts/build-web.mjs` runs
+`scripts/trimWebAssets.mjs` on `frontend/dist` after Vite finishes and before
+`cap sync` copies it in. It removes the `.woff` font fallbacks: every
+`@fontsource` stylesheet lists `woff2` first and `woff` second as a fallback for
+browsers without woff2, and this shell is a WebView on `minSdkVersion = 26` where
+woff2 has been available since Chrome 36. On the 2026-12-25 APK that was 57 files
+and **958,636 bytes** of the 4,451,548-byte web-asset total — web assets go to
+**3,492,912** (22.4 % headroom instead of 1.1 %). The site build is untouched.
+
+The rule is not "delete every `.woff`", and it is not a file-name match either:
+Vite hashes each asset separately, so one face is `…-C38fXH4l.woff2` beside
+`…-CyCys3Eg.woff`. The trim reads each `@font-face` block and removes a `.woff`
+only when the same block lists a `.woff2` **earlier** in its `src`, i.e. only the
+file no engine on this target would ever request. A face that lists `.woff`
+first, lists it alone, or is not referenced by a stylesheet keeps every file it
+has, and the build log names how many were kept.
+
+The trim is verified on CI, not only estimated: run 51783769622 measured
+57 files / 958,636 bytes and `webAssetsBytes` **3,492,912** (was 4,451,548).
+`LIMITS.webAssetsBytes` stays at 4,500,000 — that is 1.29x the measured build and
+38 % above the 2026-12-16 reference, i.e. inside the ~25-40 % band this module
+was set in. The trim restored that band rather than buying room to raise it, so
+there is nothing to tighten and nothing to justify.
+
+It edits `frontend/dist` **in place**, so a local run leaves that tree without its
+`.woff` fallbacks. That is what CI wants — it builds, trims, `cap sync`s and stops
+— but if you run `npm run web` and then serve `frontend/dist` as a site, rebuild
+with `cd frontend && npm run build` to get the fallbacks back. The Cloudflare
+Pages build never runs this script.
+
 Both checks are enforced, not reported: `android-apk.yml` measures the APK with
 `scripts/measure_apk.py`, then runs `scripts/apkBudget.mjs … --budget debug|
 release`, which exits 1 on a breach **before** the artifact is uploaded. Raising
