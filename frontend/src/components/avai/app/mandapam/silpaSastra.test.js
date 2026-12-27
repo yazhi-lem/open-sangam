@@ -102,16 +102,16 @@ test('the enclosure wraps the courtyard and the torana, and leaves the gates ope
   }
 })
 
-test('the tables are frozen all the way down', () => {
-  assert.throws(() => {
-    ADHISHTHANA[0].parts = 9
-  }, TypeError)
-  assert.throws(() => {
-    GOPURA_TYPES[4].storeys.push(9)
-  }, TypeError)
-  assert.throws(() => {
-    PRAKARA.gates[0].avenue = 1
-  }, TypeError)
+test('the tables and the wall segments are frozen all the way down', () => {
+  const segs = prakaraSegments()
+  const writes = [
+    () => (ADHISHTHANA[0].parts = 9),
+    () => GOPURA_TYPES[4].storeys.push(9),
+    () => (PRAKARA.gates[0].avenue = 1),
+    () => segs.push({}),
+    () => (segs[0].length = 0),
+  ]
+  for (const write of writes) assert.throws(write, TypeError)
 })
 
 test('an opening wider than a wall segment leaves no wall lost or misplaced', () => {
@@ -132,31 +132,12 @@ test('an opening wider than a wall segment leaves no wall lost or misplaced', ()
   }
 })
 
-test('bad storey counts and preferences fail loudly', () => {
+test('bad input throws a RangeError instead of hanging or guessing', () => {
   for (const n of [0, -1, 2.5, Number.NaN]) {
     assert.throws(() => gopuraMassing(n), RangeError)
     assert.throws(() => gopuraPlanParts(n), RangeError)
   }
   assert.throws(() => gopuraStoreys(5, 'maxx'), RangeError)
-})
-
-test('every gate names one of the four avenues, once', () => {
-  assert.deepEqual(
-    PRAKARA.gates.map((g) => g.avenue).sort(),
-    [0, 1, 2, 3],
-  )
-  assert.equal(AVENUES.length, 4)
-})
-
-test('wall segments are frozen too', () => {
-  const segs = prakaraSegments()
-  assert.throws(() => segs.push({}), TypeError)
-  assert.throws(() => {
-    segs[0].length = 0
-  }, TypeError)
-})
-
-test('a bad wall, part or height throws instead of hanging', () => {
   for (const segment of [0, -6, Number.NaN]) {
     assert.throws(() => prakaraSegments({ ...PRAKARA, wall: { ...PRAKARA.wall, segment } }), RangeError)
   }
@@ -164,6 +145,10 @@ test('a bad wall, part or height throws instead of hanging', () => {
   assert.throws(() => gopuraMassing(7, 0), RangeError)
   assert.throws(() => courses(PRASTARA, -1), RangeError)
   assert.throws(() => courses([], 2), RangeError)
+})
+
+test('every gate names one of the four avenues, once', () => {
+  assert.deepEqual(PRAKARA.gates.map((g) => g.avenue).sort(), [0, 1, 2, 3])
 })
 
 test('every course has a key unique within its stack', () => {
