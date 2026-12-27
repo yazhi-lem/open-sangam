@@ -88,8 +88,16 @@ export function courses(order, height) {
   })
 }
 
+/** A gopura has a whole number of storeys, 1 or more. */
+function assertStoreys(storeys) {
+  if (!Number.isInteger(storeys) || storeys < 1) {
+    throw new RangeError(`a gopura needs a whole number of storeys, 1 or more: ${storeys}`)
+  }
+}
+
 /** Breadth along the wall and depth through it, in parts (Mayamata). */
 export function gopuraPlanParts(storeys) {
+  assertStoreys(storeys)
   const breadth = 2 * storeys + 4
   return { breadth, depth: breadth - 2 }
 }
@@ -104,7 +112,6 @@ export const kalasaCount = (storeys) => (storeys % 2 ? storeys : storeys + 1)
  * own cornice, then the barrel-vaulted śālā with its kalaśas.
  */
 export function gopuraMassing(storeys, part = 1.6) {
-  if (!Number.isInteger(storeys) || storeys < 1) throw new RangeError(`a gopura needs a whole number of storeys, 1 or more: ${storeys}`)
   const plan = gopuraPlanParts(storeys)
   const breadth = plan.breadth * part
   const depth = plan.depth * part
@@ -202,9 +209,11 @@ export function prakaraSegments(prakara = PRAKARA) {
       for (const [a, b] of pieces) {
         if (b - a < 1e-6) continue
         const mid = (a + b) / 2
-        out.push({ x: side.nx * half + tx * mid, z: side.nz * half + tz * mid, length: b - a, rotation: -side.axis })
+        out.push(
+          Object.freeze({ x: side.nx * half + tx * mid, z: side.nz * half + tz * mid, length: b - a, rotation: -side.axis }),
+        )
       }
     }
   }
-  return out
+  return Object.freeze(out)
 }

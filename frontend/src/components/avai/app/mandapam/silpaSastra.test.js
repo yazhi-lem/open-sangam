@@ -133,7 +133,10 @@ test('an opening wider than a wall segment leaves no wall lost or misplaced', ()
 })
 
 test('bad storey counts and preferences fail loudly', () => {
-  for (const n of [0, -1, 2.5, Number.NaN]) assert.throws(() => gopuraMassing(n), RangeError)
+  for (const n of [0, -1, 2.5, Number.NaN]) {
+    assert.throws(() => gopuraMassing(n), RangeError)
+    assert.throws(() => gopuraPlanParts(n), RangeError)
+  }
   assert.throws(() => gopuraStoreys(5, 'maxx'), RangeError)
 })
 
@@ -143,4 +146,12 @@ test('every gate names one of the four avenues, once', () => {
     [0, 1, 2, 3],
   )
   for (const g of PRAKARA.gates) assert.equal(g.axis, AVENUES[g.avenue])
+})
+
+test('wall segments are frozen too', () => {
+  const segs = prakaraSegments()
+  assert.throws(() => segs.push({}), TypeError)
+  assert.throws(() => {
+    segs[0].length = 0
+  }, TypeError)
 })
