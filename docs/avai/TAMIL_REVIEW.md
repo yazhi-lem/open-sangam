@@ -281,11 +281,11 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | Floating launcher; bilingual, falls back to English. |
 | 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. |
 | 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | Floating launcher; bilingual, falls back to English. |
-| 187 | `COPY.ta.offline` | சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. |
+| 187 | `COPY.ta.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. Batch A (#261): one name (`அவை`) and one answer verb (`விடையளிக்க`), now identical to row 49. |
 | 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | Floating launcher; bilingual, falls back to English. |
 | 189 | `COPY.ta.empty` | இந்த அவையில் உங்கள் வினாவைத் தொடங்குங்கள். | Floating launcher; bilingual, falls back to English. |
 | 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | Floating launcher; bilingual, falls back to English. |
-| 191 | `COPY.ta.abstained` | சான்று போதாததால் புலவர் விடை தவிர்த்தார் | Floating launcher; bilingual, falls back to English. |
+| 191 | `COPY.ta.abstained` | சான்று போதாமையால் புலவர் விலகி நின்றார் | Floating launcher; bilingual, falls back to English. Batch A (#261): replaces a third abstention variant with row 136's phrase (`போதாமையால் … விலகி நின்றார்`). |
 | 192 | `COPY.ta.locallyAnswered` | உள்ளூர் நூலகச் சான்று | Floating launcher; bilingual, falls back to English. |
 | 192a | `COPY.ta.nakkirarBadge` | நக்கீரரின் வரவேற்பு | Floating launcher; Nakkirar welcome badge in the Mandapam chamber. |
 | 192b | `COPY.ta.nakkirarName` | நக்கீரர் · அவைத் தலைவர் | Floating launcher; Nakkirar title in the welcome brief. |

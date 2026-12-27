@@ -1,11 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { buildPrereads } from '../../scripts/build-prereads.mjs'
 import { CADENCE_DAYS, PREREADS, localDay, nextQueuedDate, nextScheduledDate, prereadBySlug, publishedPrereads } from './avaiPrereads.js'
 import { POEM_BY_ID } from './poems.js'
 
-const SOURCE = new URL('../../../content/avai-prereads', import.meta.url).pathname
+// `fileURLToPath`, not `.pathname`: on Windows the latter returns `/C:/…`,
+// which `fs` cannot open, so every corpus read in this file failed there (#331).
+const SOURCE = fileURLToPath(new URL('../../../content/avai-prereads', import.meta.url))
 const days = (a, b) => (new Date(`${b}T00:00:00Z`) - new Date(`${a}T00:00:00Z`)) / 86400000
 
 test('the generated JSON matches the Markdown (run npm run prereads)', () => {
@@ -44,7 +47,9 @@ test('every pre-read is Tamil only, in a room, citing real verses', () => {
       const work = id.replace(/_\d+$/, '')
       assert.ok(POEM_BY_ID[work], `${p.slug}: unknown work ${work}`)
       const num = id.match(/_(\d+)$/)?.[1]
-      const file = new URL(`../../../data/texts/${work}/normalized/${work}_${num}.json`, import.meta.url)
+      const file = fileURLToPath(
+        new URL(`../../../data/texts/${work}/normalized/${work}_${num}.json`, import.meta.url),
+      )
       assert.ok(readFileSync(file, 'utf8').length > 0, `${p.slug}: ${id} is not in the corpus`)
     }
   }
@@ -56,7 +61,7 @@ test('quoted lines are the corpus text', () => {
     const corpus = p.verses
       .map((id) => {
         const work = id.replace(/_\d+$/, '')
-        return JSON.parse(readFileSync(new URL(`../../../data/texts/${work}/normalized/${id}.json`, import.meta.url), 'utf8')).sangamTamil
+        return JSON.parse(readFileSync(fileURLToPath(new URL(`../../../data/texts/${work}/normalized/${id}.json`, import.meta.url)), 'utf8')).sangamTamil
       })
       .join('\n')
     for (const line of quoted) assert.ok(corpus.includes(line), `${p.slug}: “${line}” is not in ${p.verses.join(', ')}`)
