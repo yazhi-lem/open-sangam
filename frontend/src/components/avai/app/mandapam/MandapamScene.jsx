@@ -32,6 +32,7 @@ import {
 } from '../../../../data/avaiWorld'
 import { ENTRY_ANGLE, FOV, NARROW, VIEWS, viewFraming } from './mandapamCamera'
 import { createMandapamTextures } from './mandapamMaterials'
+import SilpaPrakara from './SilpaPrakara'
 import { brickGeometry, buildApproaches, buildBricks, buildHall } from './mandapamStone'
 import {
   AGAMA_AXIS,
@@ -1398,6 +1399,7 @@ function World({ detail, mats, layout, kit, decor, lookRef }) {
       <mesh geometry={promenade} material={mats.paving} receiveShadow={shadow} />
       <mesh geometry={courtyard} material={mats.paving} receiveShadow={shadow} />
       <mesh geometry={courtyardBorder} material={mats.graniteTrim} receiveShadow={shadow} />
+      <SilpaPrakara mats={mats} layout={layout} entryAngle={ENTRY_ANGLE} shadow={shadow} />
       <Instanced geometry={fallbackGeos.path} material={mats.paving} items={paths} receive={shadow} />
       <mesh geometry={reflectingPools.rim} material={mats.graniteTrim} castShadow={shadow} receiveShadow={shadow} />
       {maruthamBridge && <mesh geometry={maruthamBridge} material={mats.granite} castShadow={shadow} />}
