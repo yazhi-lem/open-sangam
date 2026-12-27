@@ -502,3 +502,142 @@ def test_two_stored_ids_offer_no_exact_match():
     )
 
     assert not any(r["exact_match"] for r in results)
+
+
+# --------------------------------------------------------------------------- #
+# Issue #319: Unicode NFC normalization, ZWNJ/ZWJ-safe tokenization, and
+# trailing divider vs. poet colophon classification.
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    ("nfc_word", "nfd_word"),
+    [
+        ("\u0ba4\u0bca\u0b9f\u0bc1", "\u0ba4\u0bc6\u0bbe\u0b9f\u0bc1"),  # தொடு (ொ)
+        ("\u0ba4\u0bcb\u0b9f\u0bc1", "\u0ba4\u0bc7\u0bbe\u0b9f\u0bc1"),  # தோடு (ோ)
+        ("\u0b95\u0bcc\u0bb0\u0bb5\u0bae\u0bcd", "\u0b95\u0bc6\u0bd7\u0bb0\u0bb5\u0bae\u0bcd"),  # கௌரவம் (ௌ)
+        ("\u0b94\u0bb5\u0bc8", "\u0b92\u0bd7\u0bb5\u0bc8"),  # ஔவை (ஔ)
+        ("\u0ba4\u0bca\u0b9f\u0bc1", "\u0ba4\u0bc6\u200c\u0bbe\u0b9f\u0bc1"),  # ZWNJ-split தொடு
+        ("\u0ba4\u0bca\u0b9f\u0bc1", "\u0ba4\u0bc6\u200d\u0bbe\u0b9f\u0bc1"),  # ZWJ-split தொடு
+    ],
+)
+def test_tokenize_normalizes_tamil_nfc_and_joiners(nfc_word, nfd_word):
+    assert tokenize(nfd_word) == tokenize(nfc_word)
+
+
+@pytest.mark.parametrize(
+    ("raw_text", "expected_token"),
+    [
+        ("திருங்கா ழ\u200cகிலொடு வெள்ளயிர் புகைப்பக்", "ழகிலொடு"),   # nedunalvadai_06:12
+        ("தொகுவாய்க் கன்னற் ற\u200cண்ணீ ருண்ணார்", "றண்ணீ"),        # nedunalvadai_06:21
+        ("மலியோத\u200cத் தொலிகூடற்", "மலியோதத்"),                    # pattinappalai_06:21
+        ("ம\u200cலவ னாட்டியு முரவுத்திரை யுழக்கியும்", "மலவ"),        # pattinappalai_06:24
+        ("ம\u200cகலாக் காதலொடு பகல்விளை யாடிப்", "மகலாக்"),          # pattinappalai_06:26
+        ("ம\u200dலவ", "மலவ"),                                        # ZWJ variant
+    ],
+)
+def test_tokenize_joins_words_across_zwnj_and_zwj(raw_text, expected_token):
+    tokens = tokenize(raw_text)
+    assert expected_token in tokens
+    assert tokenize(raw_text.replace("\u200c", "").replace("\u200d", "")) == tokens
+
+
+@pytest.mark.parametrize(
+    ("nfc_query", "nfd_query", "poem", "expected_source_id"),
+    [
+        ("கொட்ப", "\u0b95\u0bc6\u0bbe\u0b9f\u0bcd\u0baa", "maduraikanchi", "maduraikanchi_001:5"),
+        ("தொடுப்பின்", "\u0ba4\u0bc6\u0bbe\u0b9f\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0ba9\u0bcd", "maduraikanchi", "maduraikanchi_001:11"),
+        ("அவிரொளி", "\u0b85\u0bb5\u0bbf\u0bb0\u0bc6\u0bbe\u0bb3\u0bbf", "thirumurugatrupadai", "thirumurugatrupadai_01:3"),
+        ("கொல்", "\u0b95\u0bc6\u0bbe\u0bb2\u0bcd", "sirupanatrupadai", "sirupanatrupadai_01:4"),
+    ],
+)
+def test_retrieve_passages_matches_nfc_and_nfd_identically(
+    nfc_query, nfd_query, poem, expected_source_id
+):
+    nfc_results = retrieve_passages(nfc_query, poem=poem, limit=10)
+    nfd_results = retrieve_passages(nfd_query, poem=poem, limit=10)
+    assert nfc_results == nfd_results
+    assert expected_source_id in {r["source_id"] for r in nfc_results}
+
+
+@pytest.mark.parametrize(
+    ("query", "poem", "expected_source_id"),
+    [
+        ("ழகிலொடு", "nedunalvadai", "nedunalvadai_06:12"),
+        ("றண்ணீ", "nedunalvadai", "nedunalvadai_06:21"),
+        ("மலியோதத்", "pattinappalai", "pattinappalai_06:21"),
+        ("மலவ", "pattinappalai", "pattinappalai_06:24"),
+        ("மகலாக்", "pattinappalai", "pattinappalai_06:26"),
+    ],
+)
+def test_retrieve_passages_finds_zwnj_words_with_plain_query(
+    query, poem, expected_source_id
+):
+    results = retrieve_passages(query, poem=poem, limit=10)
+    assert expected_source_id in {r["source_id"] for r in results}
+
+
+@pytest.mark.parametrize("source_id", ["kurunthokai_322:8", "kurunthokai_368:9"])
+def test_trailing_punctuation_dividers_are_not_labelled_colophon(source_id):
+    from avai.tools.retrieval import _default_index
+
+    matches = [p for p in _default_index().passages if p["source_id"] == source_id]
+    assert len(matches) == 1
+    assert matches[0]["field"] == "sangam"
+
+
+def test_passages_labels_colophon_before_trailing_blank_line_and_keeps_dividers():
+    from avai.tools.retrieval import _passages
+
+    fake_index = {
+        "fake_001": {
+            "poem": "kurunthokai",
+            "lines": [
+                {"lineNumber": 1, "text": "செங்களம் படக் கொன்ற"},
+                {"lineNumber": 2, "text": "- கபிலர்."},
+                {"lineNumber": 3, "text": "   "},
+            ],
+        },
+        "fake_002": {
+            "poem": "kurunthokai",
+            "lines": [
+                {"lineNumber": 1, "text": "செங்களம் படக் கொன்ற"},
+                {"lineNumber": 2, "text": "---------"},
+            ],
+        },
+        "fake_003": {
+            "poem": "kurunthokai",
+            "lines": [
+                {"lineNumber": 1, "text": "செங்களம் படக் கொன்ற"},
+                {"lineNumber": 2, "text": "- - - - - - -"},
+                {"lineNumber": 3, "text": ""},
+            ],
+        },
+    }
+    by_id = {p["source_id"]: p["field"] for p in _passages(fake_index)}
+    assert by_id["fake_001:1"] == "sangam"
+    assert by_id["fake_001:2"] == "colophon"
+    assert by_id["fake_002:2"] == "sangam"
+    assert by_id["fake_003:2"] == "sangam"
+
+
+@pytest.mark.parametrize("query", ["\u200c", "\u200d", "\u200c   \u200d"])
+def test_retrieve_passages_joiner_only_query_returns_empty(query):
+    assert retrieve_passages(query, limit=5) == []
+
+
+@pytest.mark.parametrize(
+    ("query", "expected_verse_id"),
+    [
+        ("கு\u200cறுந்தொகை 100", "kurunthokai_100"),
+        ("மது\u200dரைக்காஞ்சி 5", "maduraikanchi_005"),
+        ("kuru\u200cnthokai_100", "kurunthokai_100"),
+    ],
+)
+def test_retrieve_passages_resolves_exact_reference_across_zwnj_and_zwj(
+    query, expected_verse_id
+):
+    results = retrieve_passages(query, limit=2)
+    assert results
+    assert results[0]["verse_id"] == expected_verse_id
+    assert results[0]["exact_match"] is True
