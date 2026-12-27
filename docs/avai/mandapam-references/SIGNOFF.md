@@ -3,9 +3,12 @@
 **Geometry audited at**: `5af27699` · **Re-checked for drift at**: `5f1ce1e9`
 **Audit scope**: documentation only — nothing in this file changed source, assets,
 or scene behaviour. The re-check measured the kit inventory, the render history and
-the source line references below against `5f1ce1e9`; it did **not** re-audit the
-geometry claims, and where an assertion named here no longer exists in the suite it
-is marked as recorded-at-`5af27699` rather than presented as current.
+the source line references below against `5f1ce1e9`. It also re-read
+`mandapamPlan.js` for the counts a reviewer is asked to approve — pillars
+(`TOTAL_PILLARS = 30`, not 300), parapet shrines (`haraKutaPlacements()` → 24, not
+48) and the outline's offsets — because they had been carried over from the
+stellate plan. Geometry that could not be reproduced from the code on this head is
+marked recorded-at-`5af27699` rather than presented as current.
 
 This is the durable copy of the `ATOM-01`…`ATOM-08` sign-off requested from
 `@PREETHI2107` in the pull-request description, which is not kept by the
@@ -23,7 +26,7 @@ partly verified, and what no one has checked yet.
 | ATOM-01 | Sacred proportions, courtyard outline (*Pancharatha* inherited title), Kirtimukha decor | `PARTIAL` |
 | ATOM-02 | Straight-edged arithmetic plan (*ratha* classification unconfirmed) + ornamental Jali | `PARTIAL` |
 | ATOM-03 | Saduram–Kattu pillars + twin S-curved Torana brackets | `PARTIAL` |
-| ATOM-04 | Hollow concentric tiers + 48 Karṇāṭa Drāviḍa Kūṭas | `PARTIAL` |
+| ATOM-04 | Hollow concentric tiers + 24 Karṇāṭa Drāviḍa Kūṭas | `PARTIAL` |
 | ATOM-05 | Megalithic monolith inside the larger Floating Bubble | `PARTIAL` |
 | ATOM-06 | Āgama breathability, axial Sūtra, four Vāstu Koṇas | `VERIFIED` |
 | ATOM-07 | Mobile portrait full view | `UNVERIFIED` |
@@ -61,10 +64,10 @@ partly verified, and what no one has checked yet.
 - **Requirement**: strictly straight 90° orthogonal stepped plan across 5
   *Adhiṣṭhāna* courses (*Saptaratha* is the title inherited from the pull request;
   the classification is **unconfirmed** — see Audit A), 3 straight hollow roof
-  rings, 300 rectilinear pillars, perforated *Jali* lattice on every straight
+  rings, 30 rectilinear pillars (20 low, 10 tall — `TOTAL_PILLARS`), perforated *Jali* lattice on every straight
   parapet and gallery rail.
 - **Implementation evidence**: `mandapamPlan.js` `arithmeticOutline` (36 vertices),
-  `PODIUM` (5 courses, `PODIUM_TOP = 3.0`), `PILLAR_LAYERS` (140 + 100 + 60);
+  `PLINTH_BRICKS` (4 courses, `PODIUM_TOP = 3.6`), `PILLAR_LAYERS` (`TOTAL_PILLARS = 30`, i.e. 20 + 10);
   `MandapamScene.jsx` `arithmeticShape` / `buildPerimeterMeshRibbon`;
   `mandapamMaterials.js` `buildOrnamentalJaliMesh`.
 - **Verification**: the test *"every edge of the stepped outline is straight and
@@ -72,17 +75,24 @@ partly verified, and what no one has checked yet.
   fill every course end to end, in running bond"* covers the courses; and the
   pillar count is pinned by *"30 pillars: a 6 × 6 grid, less 4 for the court and 2
   for the doorway"*. The bay profile was derived independently — see *Audit A*.
-- **Status**: `PARTIAL` — the geometry holds, but **no committed test pins the
-  bay profile or the module sum**. The documented sequence was wrong until this
-  branch (`2-4-8-4-2`, a five-bay profile) and is now the measured nine-division one.
-- **Reviewer action**: approve the nine-division, five-depth-plane profile; recommend
-  pinning it as a
-  test so the docstring cannot drift again.
+- **Status**: `PARTIAL` — the geometry holds and the outline is test-backed: 36
+  vertices, and the committed test *"each side divides exactly `2 : 4 : 8 : 4 : 2`,
+  twenty units corner to corner"* measures the five x-runs per side. That is what
+  the `README.md` heading records, correctly. What is **not** pinned is the depth
+  profile: the nine-division table in Audit A was derived from the pre-`5af27699`
+  outline and does not reproduce from `arithmeticOutline` here. Measured at
+  `halfSize = 50` on `5f1ce1e9`: five depth planes — `19.05 / 38.10 / 47.62 /
+  48.81 / 50.00 m` — monotone from corner to mid-bay, with the corner notch taken
+  in two `1.19 m` steps.
+- **Reviewer action**: approve that five-depth-plane profile and the `2 : 4 : 8 : 4
+  : 2` x-runs; recommend pinning the two notch steps as a test so they cannot drift
+  again. The nine-division restatement is the stale text, not the heading.
 
 ## ATOM-03 — Saduram–Kattu pillars + twin S-curved Torana brackets → `PARTIAL`
 
 - **Requirement**: stacked square *Saduram* blocks, octagonal *Kattu* waists,
-  capital corbels, twin S-curved *Ilika-Valana* brackets on all 300 *thoons*.
+  capital corbels, twin S-curved *Ilika-Valana* brackets on all 30 *thoons*
+  (20 low, 10 tall).
 - **Implementation evidence**: `build_sangam_mandapam.py` defines
   `build_sangam_pillar`, `build_strong_peak_pillar`, `add_torana_s_bracket`; the
   committed stands at `frontend/public/brand/avai/models/sangam-mandapam-kit.glb`
@@ -97,20 +107,26 @@ partly verified, and what no one has checked yet.
 - **Reviewer action**: judge the bracket form against REF-05. Ask for
   `render-01` to be regenerated first — the current one predates the brackets.
 
-## ATOM-04 — Hollow concentric tiers + 48 Karṇāṭa Drāviḍa Kūṭas → `PARTIAL`
+## ATOM-04 — Hollow concentric tiers + 24 Karṇāṭa Drāviḍa Kūṭas → `PARTIAL`
 
 - **Requirement**: one hollow floor, open-sky *Pradakṣiṇa* corridors, wide
-  *Brahmasthāna* shaft, 48 *DravidaKuta* shrines (16 × 3 tiers).
-- **Implementation evidence**: `mandapamPlan.js` `haraKutaPlacements` (48
-  placements derived from `canopyOuter − 1.05`), `canopyInner` 49.5 / 32.0 / 16.5;
+  *Brahmasthāna* shaft, 24 *DravidaKuta* shrines (2 tiers × 4 corners × 3 parapet
+  positions). The 48-shrine figure (16 × 3 tiers) belongs to the pre-`5af27699`
+  plan and is not what the current helper returns.
+- **Implementation evidence**: `mandapamPlan.js` `haraKutaPlacements` — 24
+  placements from `canopyOuter − 0.7`, per-tier scale 1.2 / 0.9, taken at the four
+  corners and the eight middle-bay corners of each tier's parapet; `canopyInner`
+  13.6 / 11.4 (one value per tier);
   `build_sangam_mandapam.py` `build_dravida_kuta`; GLB contains `DravidaKuta`.
 - **Verification**: **recorded at `5af27699`, not re-verified.** No committed test
   on `5f1ce1e9` asserts a count of 48 or the placement-on-vertex property; the
   current suite asserts 24 roof shrines and 16 lattice ceilings instead. The 48
   *DravidaKuta* figure and the corridor-width audit therefore stand as an
   observation from the earlier audit, not as a guarded invariant.
-- **Status**: `PARTIAL` — the count and positions are right, but the test only
-  asserts `length === 48`; position correctness is not pinned.
+- **Status**: `PARTIAL` — on this head `haraKutaPlacements()` returns **24** and
+  the test *"24 miniature shrines stand on the roof corners"* asserts that count.
+  The **positions** are derived from `canopyOuter`; no assertion pins them, so a
+  change to the parapet offset would move the shrines with every test still green.
 - **Reviewer action**: approve the corner/step placement; recommend asserting the
   positions against the outline rather than a count.
 
@@ -136,19 +152,20 @@ partly verified, and what no one has checked yet.
 
 ## ATOM-06 — Āgama breathability, axial Sūtra, four Vāstu Koṇas → `VERIFIED`
 
-- **Requirement**: 300 full-height *thoons* with *Mānasāra* intercolumniation,
+- **Requirement**: 30 *thoons* (20 low, 10 tall) with *Mānasāra* intercolumniation,
   wide cardinal *Mahā-mārga* aisles, ordered axial *Sūtra*, four directional Koṇas.
-- **Implementation evidence**: `PILLAR_LAYERS`, `AGAMA_AXIS`, `AGAMA_KONAS`
-  (`radius: 96`), `pillarPlacements`.
+- **Implementation evidence**: `PILLAR_LAYERS` (`TOTAL_PILLARS = 30`), `AGAMA_AXIS`,
+  `AGAMA_KONAS` (`radius: 62`), `pillarPlacements`.
 - **Verification**: the tests *"the five council seats sit on the spacious hollow
   Brahmasthāna dais, clear of the lamp and inner thoons"* and *"Āgama sacred axial
   Sūtra and four directional Vāstu Koṇas stay ordered and clear of the plinth"*
   cover the hollow dais and the axis/Koṇa ordering. The specific numeric guards
-  (`canopyInner ≥ 16`, `aisleMetres ≥ 4.4`, nearest-neighbour `≥ 4.3 m`) are
-  recorded at `5af27699` and are not asserted on current `main`.
+  recorded at `5af27699` — a `canopyInner ≥ 16` floor, `aisleMetres ≥ 4.4`, a
+  nearest-neighbour `≥ 4.3 m` — are **not** asserted on this head, and the
+  `canopyInner ≥ 16` floor no longer holds: the current values are 13.6 / 11.4.
 - **Status**: `VERIFIED` for the invariants the tests assert. The prose figures
-  (Debate Circle `r = 14.2`, Koṇas `r = 96`, ≥ 4.3 m) were corrected in this
-  branch to match the code.
+  now match the code: Debate Circle `r = 12.2`, Koṇas `r = 62`. The ≥ 4.3 m
+  nearest-neighbour floor stays recorded at `5af27699`; no test asserts it here.
 - **Reviewer action**: none for the invariants. Note the tests assert **ranges**,
   not the exact numbers, so the plan can drift within them.
 
@@ -195,10 +212,8 @@ Derived by sampling the outward extent of the polygon returned by
 `arithmeticOutline(halfSize)` — a measurement of the code, not a reading of a
 comment. One module = `2 × halfSize / 20`.
 
-Module widths are **scale-invariant**. The two depth rows are **not**
-interchangeable: one is measured at the real plinth, the other is the same profile
-restated at a round number so the module steps are easier to read. Never quote a
-depth in metres without saying which scale it belongs to.
+Module widths are **scale-invariant**; depths are not, so every metre below names
+its `halfSize`. Nothing here is restated at a second scale.
 
 **The criterion, stated explicitly — a depth-plane count alone does not establish a
 *ratha* classification.** The count has to be read from the plan's own geometry:
@@ -209,22 +224,30 @@ as evidence, in either direction — not to confirm *Saptaratha*, and not to imp
 some other count. The same criterion is applied to the courtyard outline in
 `ATOM-01`.
 
-| Divisions (full face, edge → centre → edge) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | **Σ** |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Module width (scale-invariant) | 0.4 | 0.4 | 2.0 | 3.2 | 8.0 | 3.2 | 2.0 | 0.4 | 0.4 | **20.0** |
-| **Measured** depth plane (m at `halfSize = PODIUM[0].radius = 78.5`) | 31.40 | 56.52 | 72.22 | 75.36 | 78.50 | 75.36 | 72.22 | 56.52 | 31.40 | — |
-| Illustrative depth plane (m at `halfSize = 50`) — *same profile, scaled, not a measurement* | 20.0 | 36.0 | 46.0 | 48.0 | 50.0 | 48.0 | 46.0 | 36.0 | 20.0 | — |
+Measured on `5f1ce1e9` by sampling `arithmeticOutline(50)`, one module
+`u = cornerHalf(50) / 10 = 4.76 m`:
 
-**Nine divisions across five distinct depth planes, totalling 20 modules.** The
-profile is **monotone**: from centre to corner each step moves inward
-(`78.50 → 75.36 → 72.22 → 56.52 → 31.40 m`), with no recessed bay between
-projections. The corner notch is two steep steps — depth drops of `25.12 m` and
-`15.70 m` at the real scale (`16 m` and `10 m` at `halfSize = 50`) — inside
-`0.4 + 0.4` modules, and that is the part no *ratha* string in the old text
-captured.
+| Property | Measured value |
+|---|---|
+| Vertices | **36** — asserted by *"every edge of the stepped outline is straight and square to the axes"* |
+| X-runs along one side | **`2 : 4 : 8 : 4 : 2`** units, Σ = 20 — asserted by *"each side divides exactly 2 : 4 : 8 : 4 : 2, twenty units corner to corner"* |
+| Distinct offsets from the axis | **`19.05 / 38.10 / 47.62 / 48.81 / 50.00 m`** — five planes, monotone outward, no recessed bay between projections |
+| Corner notch | two steps of `u / 4 = 1.19 m` |
 
-- The documented `2 : 4 : 8 : 4 : 2` is a **five-bay** profile: it sums to 20, which
-  is how the mismatch survived, but it does not describe this outline.
+**Recorded at `5af27699`, not a measurement of this outline:** a nine-division
+module row (`0.4 : 0.4 : 2.0 : 3.2 : 8.0 : 3.2 : 2.0 : 0.4 : 0.4`) and depth planes
+`31.40 … 78.50 m` taken against `PODIUM[0].radius = 78.5` — a symbol that no longer
+exists on this head. They describe the pre-`5af27699` plan and do not reproduce
+from `arithmeticOutline`; do not quote them as current geometry.
+
+The profile is **monotone**: from mid-bay to corner each step moves inward
+(`50.00 → 48.81 → 47.62 → 38.10 → 19.05 m`), with no recessed bay between
+projections. The corner notch is two `1.19 m` steps (`u / 4` each), and that is
+the part no *ratha* string in the old text captured.
+
+- The `2 : 4 : 8 : 4 : 2` heading is **not** stale: it is the x-run sequence the
+  committed test measures. The nine-division restatement is the text that came
+  from the older outline.
 - **`Ratha` classification is unconfirmed, and is not reassigned here.** Neither
   *Saptaratha* (seven) nor *Pancharatha* (five) is claimed. The number of distinct
   depth planes is not the discriminator (a canonical *pancharatha* face presents
@@ -270,11 +293,13 @@ caption is the authoritative label.
 | REF-09, REF-10, REF-11 | Yes — the megalith the kit sculpts |
 | REF-13, REF-14, REF-15 | Partly — stepped terraces and Kūṭa multiplication transfer; "octagonal shaft" and star peaks do not |
 
-**Observation for the reviewer** (not a defect claim): with the shipped plan the
-nearest-neighbour pillar spacing inside tier 1 ranges ≈ 6.2 m – 8.8 m, i.e. 5.5× to
-7.8× the shaft diameter. The committed assertion only sets a floor (`≥ 4.3 m`), so
-uneven rhythm across a tier would not fail anything. If the colonnade should read
-as evenly spaced, that belongs in a test rather than in a screenshot.
+**Observation for the reviewer** (not a defect claim): measured on this head, the
+nearest-neighbour pillar spacing is **10.00 m** in both tiers — 20 low pillars and
+10 tall ones on the 10 m grid — i.e. **5.88×** the 1.7 m low shaft and **5.00×**
+the 2 m tall shaft. The rhythm is uniform, not uneven. The packet records a
+`≥ 4.3 m` floor from `5af27699`; no committed test asserts it on this head, so a
+future grid edit would still pass. If the column rhythm is to be protected, that
+belongs in a test rather than in a screenshot.
 
 ---
 
@@ -285,19 +310,22 @@ as evenly spaced, that belongs in a test rather than in a screenshot.
 | Mandapam plan suite | `cd frontend && node --test src/components/avai/app/mandapam/mandapamPlan.test.js` | **21 tests, 21 pass, 0 fail** at `5f1ce1e9` |
 | Full frontend suite | `cd frontend && node --test "src/**/*.test.js"` | **not re-run in this docs pass**; the 196/195/1 result here was recorded at `5af27699` |
 | The one failure then | `src/data/avaiPrereads.test.js` | **Fixed upstream**: #337 (`5f1ce1e9`) removed both causes — the Windows doubled-drive path and the stale generated JSON. Nothing here needs to carry that caveat. |
-| Bay profile | polygon sampling of `arithmeticOutline(50)` | 9 divisions, 5 depth planes, Σ = 20.00 modules |
-| Kūṭa placement | compare 48 placements to `arithmeticOutline(canopyOuter − 1.05)` vertices | 48/48 on-vertex, 0 off-outline |
+| Bay profile | polygon sampling of `arithmeticOutline(50)` at `5f1ce1e9` | 36 vertices, x-runs `2 : 4 : 8 : 4 : 2`, five offsets `19.05 / 38.10 / 47.62 / 48.81 / 50.00 m` |
+| Bay profile, older restatement | the same sampling at `5af27699` | 9 divisions, 5 depth planes, Σ = 20.00 modules — **superseded**, does not reproduce on `5f1ce1e9` |
+| Kūṭa placement | `haraKutaPlacements()` on this head | **24** placements from `canopyOuter − 0.7`; the count is asserted, the positions are not. The 48/48 on-vertex result was recorded at `5af27699` and is not reproduced here |
 | Kit inventory | GLB parse (JSON chunk) at `5f1ce1e9` | **23 meshes, 21,039 triangles, 828,620 bytes**; `AvaiMonolith`, `DravidaKuta`, `SangamPillar`, `StrongPeakPillar` all present |
 | Render provenance | `git log -1` per path at `5f1ce1e9` | All six renders (`render-01`…`06`) were last changed together in `88e59a7e`, not split between `c7afd135` and `5af27699`. Re-verify before using any render to sign off an ATOM |
 | Documentation links | relative-link check over this directory at `5f1ce1e9` | 29 links, 21 image references, 0 broken |
 
 > **Measurement caveat worth keeping.** An orthogonal outline is easy to mis-measure:
-> each corner notch here is *two* 0.4-module steps sitting at different depths, and
-> collapsing them into one bay yields a plausible-looking but wrong division count.
-> Derive the boundaries from the vertex list and ignore zero-width (vertical) edges.
-> Anyone re-deriving these numbers should reproduce **nine divisions across five
-> depth planes** — `0.4 : 0.4 : 2.0 : 3.2 : 8.0 : 3.2 : 2.0 : 0.4 : 0.4` — before
-> trusting their result.
+> each corner notch here is *two* `u / 4` steps sitting at different depths, and
+> collapsing them into one bay yields a plausible-looking but wrong count. Derive
+> the boundaries from the vertex list and ignore zero-width (vertical) edges.
+> Anyone re-deriving these numbers should reproduce **five offsets**
+> (`19.05 / 38.10 / 47.62 / 48.81 / 50.00 m` at `halfSize = 50`) and the five
+> x-runs `2 : 4 : 8 : 4 : 2` before trusting their result. A nine-division row was
+> recorded at `5af27699`; if your derivation reproduces that instead, you are
+> measuring the older outline.
 
 ## What must not be signed off yet
 
