@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { TORANA_DISTANCE, PANCHARATHA_OUTER_HALF, PANCHARATHA_PROJECTION } from './mandapamPlan.js'
 import {
   ADHISHTHANA,
+  AVENUES,
   GOPURA_TYPES,
   PADA,
   PRAKARA,
@@ -125,8 +126,21 @@ test('an opening wider than a wall segment leaves no wall lost or misplaced', ()
     assert.ok(w.length > 0)
     const onX = close(Math.abs(w.x), wide.half, 1e-6)
     const axis = onX ? (w.x > 0 ? 0 : Math.PI) : w.z > 0 ? Math.PI / 2 : (3 * Math.PI) / 2
-    const gate = wide.gates.find((g) => close(g.axis, axis, 1e-6))
+    const gate = wide.gates.find((g) => close(AVENUES[g.avenue], axis, 1e-6))
     const along = onX ? Math.abs(w.z) : Math.abs(w.x)
     assert.ok(along - w.length / 2 + 1e-6 >= gap(gate) / 2, 'no wall inside an opening')
   }
+})
+
+test('bad storey counts and preferences fail loudly', () => {
+  for (const n of [0, -1, 2.5, Number.NaN]) assert.throws(() => gopuraMassing(n), RangeError)
+  assert.throws(() => gopuraStoreys(5, 'maxx'), RangeError)
+})
+
+test('every gate names one of the four avenues, once', () => {
+  assert.deepEqual(
+    PRAKARA.gates.map((g) => g.avenue).sort(),
+    [0, 1, 2, 3],
+  )
+  for (const g of PRAKARA.gates) assert.equal(g.axis, AVENUES[g.avenue])
 })

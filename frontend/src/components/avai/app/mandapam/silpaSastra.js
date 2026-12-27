@@ -104,6 +104,7 @@ export const kalasaCount = (storeys) => (storeys % 2 ? storeys : storeys + 1)
  * own cornice, then the barrel-vaulted śālā with its kalaśas.
  */
 export function gopuraMassing(storeys, part = 1.6) {
+  if (!Number.isInteger(storeys) || storeys < 1) throw new RangeError(`a gopura needs a whole number of storeys, 1 or more: ${storeys}`)
   const plan = gopuraPlanParts(storeys)
   const breadth = plan.breadth * part
   const depth = plan.depth * part
@@ -142,10 +143,18 @@ export function gopuraMassing(storeys, part = 1.6) {
 
 /** Pick the storey count for an enclosure: the top of its type's range, or lower. */
 export function gopuraStoreys(prakara, prefer = 'max') {
+  if (prefer !== 'min' && prefer !== 'max') throw new RangeError(`prefer must be 'min' or 'max': ${prefer}`)
   const type = GOPURA_TYPES.find((g) => g.prakara === prakara)
   if (!type) throw new Error(`no gopura type for prakara ${prakara}`)
   return prefer === 'min' ? type.storeys[0] : type.storeys[1]
 }
+
+/**
+ * The four avenues, by index, as angles in the enclosure's frame: 0 is the
+ * entry axis (+x), then a quarter-turn each. Gates name an avenue by index,
+ * so matching a gate to its side of the wall never compares floats.
+ */
+export const AVENUES = deepFreeze([0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2])
 
 /**
  * Avai Island's outer enclosure: a square wall round the courtyard, centred on
@@ -158,10 +167,10 @@ export const PRAKARA = deepFreeze({
   wall: { height: 6.4, thickness: 1.8, segment: 6 },
   part: 1.6,
   gates: [
-    { axis: 0, prakara: 5 },
-    { axis: Math.PI / 2, prakara: 4 },
-    { axis: Math.PI, prakara: 4 },
-    { axis: (3 * Math.PI) / 2, prakara: 4 },
+    { avenue: 0, axis: AVENUES[0], prakara: 5 },
+    { avenue: 1, axis: AVENUES[1], prakara: 4 },
+    { avenue: 2, axis: AVENUES[2], prakara: 4 },
+    { avenue: 3, axis: AVENUES[3], prakara: 4 },
   ],
   shrine: { side: 7.2, inset: 12 },
 })
@@ -174,14 +183,14 @@ export const PRAKARA = deepFreeze({
 export function prakaraSegments(prakara = PRAKARA) {
   const { half, wall, gates, part } = prakara
   const out = []
-  const sides = [
-    { axis: 0, nx: 1, nz: 0 },
-    { axis: Math.PI / 2, nx: 0, nz: 1 },
-    { axis: Math.PI, nx: -1, nz: 0 },
-    { axis: (3 * Math.PI) / 2, nx: 0, nz: -1 },
-  ]
+  const sides = AVENUES.map((axis, avenue) => ({
+    avenue,
+    axis,
+    nx: Math.round(Math.cos(axis)),
+    nz: Math.round(Math.sin(axis)),
+  }))
   for (const side of sides) {
-    const gate = gates.find((g) => Math.abs(g.axis - side.axis) < 1e-6)
+    const gate = gates.find((g) => g.avenue === side.avenue)
     const gap = gate ? gopuraPlanParts(gopuraStoreys(gate.prakara)).breadth * part * 0.5 : 0
     const tx = -side.nz
     const tz = side.nx
