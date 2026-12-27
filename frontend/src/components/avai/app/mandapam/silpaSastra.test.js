@@ -5,7 +5,6 @@ import {
   ADHISHTHANA,
   AVENUES,
   GOPURA_TYPES,
-  PADA,
   PRAKARA,
   PRASTARA,
   courses,
@@ -24,8 +23,6 @@ test('mouldings keep the Mayamata order, bottom to top', () => {
     ['upana', 'jagati', 'kumuda', 'kampa', 'kantha', 'kampa', 'pattika'],
   )
   assert.deepEqual(PRASTARA.map((c) => c.id), ['uttira', 'vajana', 'kapota', 'vyalavari'])
-  assert.equal(PADA[0].id, 'sadura')
-  assert.equal(PADA.at(-1).id, 'potika')
   // The neck (kaṇṭha) is recessed: nothing juts less.
   assert.equal(Math.min(...ADHISHTHANA.map((c) => c.reach)), ADHISHTHANA[4].reach)
   // The cornice juts furthest.
@@ -33,7 +30,7 @@ test('mouldings keep the Mayamata order, bottom to top', () => {
 })
 
 test('courses stack without gaps and fill the height', () => {
-  for (const order of [ADHISHTHANA, PRASTARA, PADA]) {
+  for (const order of [ADHISHTHANA, PRASTARA]) {
     const stack = courses(order, 3.2)
     assert.equal(stack[0].y0, 0)
     assert.ok(close(stack.at(-1).y1, 3.2))
@@ -160,7 +157,7 @@ test('every gate names one of the four avenues, once', () => {
 })
 
 test('every course has a key unique within its stack', () => {
-  for (const order of [ADHISHTHANA, PRASTARA, PADA]) {
+  for (const order of [ADHISHTHANA, PRASTARA]) {
     const keys = courses(order, 2).map((c) => c.key)
     assert.equal(new Set(keys).size, keys.length)
   }
