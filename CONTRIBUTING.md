@@ -25,6 +25,20 @@ npm test
 npm run build
 ```
 
+## Mobile (Avai Android APK)
+
+The Capacitor Android app needs Node 24, JDK 21 and the Android SDK (`ANDROID_HOME`). From the repository root, install both sets of dependencies and build the debug APK:
+
+```bash
+npm ci --prefix frontend && npm ci --prefix mobile
+cd mobile
+VITE_AVAI_API_URL="https://<avai-api>" npm run apk:debug
+```
+
+Replace `<avai-api>` with your deployed Avai API host. The debug APK is written to `mobile/android/app/build/outputs/apk/debug/app-debug.apk` (relative to the repository root).
+
+See [`mobile/README.md`](./mobile/README.md) for signed releases and APK size budgets, [`mobile/DEVICE_CHECKLIST.md`](./mobile/DEVICE_CHECKLIST.md) for on-device verification before release, and [`docs/avai/native-review.md`](./docs/avai/native-review.md) for the native Tamil sign-off gate. Never commit a keystore.
+
 ## Data pipeline
 
 No API key is needed.
