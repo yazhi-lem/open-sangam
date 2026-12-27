@@ -145,6 +145,14 @@ test('bad input throws a RangeError instead of hanging or guessing', () => {
   assert.throws(() => gopuraMassing(7, 0), RangeError)
   assert.throws(() => courses(PRASTARA, -1), RangeError)
   assert.throws(() => courses([], 2), RangeError)
+  // A course with no parts, a gate off the wall, two gates on one avenue: each
+  // used to produce a quiet wrong drawing instead of a RangeError.
+  assert.throws(() => courses([{ id: 'kampa', parts: 0 }], 2), RangeError)
+  assert.throws(() => prakaraSegments({ ...PRAKARA, gates: [{ avenue: 9, prakara: 5 }] }), RangeError)
+  assert.throws(
+    () => prakaraSegments({ ...PRAKARA, gates: [{ avenue: 0, prakara: 5 }, { avenue: 0, prakara: 4 }] }),
+    RangeError,
+  )
 })
 
 test('every gate names one of the four avenues, once', () => {

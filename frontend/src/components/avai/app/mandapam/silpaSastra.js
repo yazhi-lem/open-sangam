@@ -87,6 +87,9 @@ function assertPositive(name, value) {
 export function courses(order, height) {
   assertPositive('height', height)
   if (!order.length) throw new RangeError('a moulding order needs at least one course')
+  // A course with no share of the parts divides by zero, and the stack turns
+  // into NaN heights that render as a moulding lying flat at y 0.
+  order.forEach((c) => assertPositive(`the parts of ${c.id}`, c.parts))
   const total = order.reduce((sum, c) => sum + c.parts, 0)
   let y = 0
   return order.map((c, index) => {
@@ -196,6 +199,20 @@ export const PRAKARA = deepFreeze({
   shrine: { side: 7.2, inset: 12 },
 })
 
+/** One gate per avenue, each on an avenue the wall has: a gate the loop never
+    matches leaves a solid wall where the drawing expects a doorway, and two on
+    one avenue would cut one opening for both. Both throw instead. */
+function assertAvenues(gates) {
+  const seen = new Set()
+  for (const { avenue } of gates) {
+    if (!Number.isInteger(avenue) || avenue < 0 || avenue >= AVENUES.length) {
+      throw new RangeError(`a gate names an avenue 0-${AVENUES.length - 1}: ${avenue}`)
+    }
+    if (seen.has(avenue)) throw new RangeError(`two gates name avenue ${avenue}`)
+    seen.add(avenue)
+  }
+}
+
 /**
  * The wall as segments [{ x, z, length, rotation }] in the enclosure's own
  * frame (entry axis +x), leaving a gap for each gateway's breadth. A segment
@@ -206,6 +223,7 @@ export function prakaraSegments(prakara = PRAKARA) {
   assertPositive('half', half)
   assertPositive('wall.segment', wall.segment)
   assertPositive('part', part)
+  assertAvenues(gates)
   const out = []
   const sides = AVENUES.map((axis, avenue) => ({
     avenue,
