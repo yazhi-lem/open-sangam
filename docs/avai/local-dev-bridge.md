@@ -55,12 +55,12 @@ rules — keep it bound to `127.0.0.1` (never `--host`) or `/avai/metrics` and
 | Field / Env | Default | Behavior |
 |---|---|---|
 | `AVAI_STRICT_MODE` (unset) | `scholar` | Regex routing, mandatory citations, blocking scope/mupporul/purity gates |
-| `AVAI_STRICT_MODE=0` | `personal` (opt-in) | Nakkirar is entry; citations optional; advisory `muppal`; open Agam/Puram wellness talks |
+| `AVAI_STRICT_MODE=0` | `personal` (opt-in) | Nakkirar is entry. Literature questions still need verified citations; in other talk citations are optional and `muppal` is advisory |
 | `session_focus` (`AskRequest`) | `"auto"` | `"agam"` (inner life, feelings, wellness) or `"puram"` (work, goals, society, decisions) |
-| `strict` (`AskRequest` / `DiscussRequest`) | `null` (follows env) | Per-request override: `false` opts an explicit personal turn, `true` tightens. `AVAI_STRICT_MODE=1` is a floor, so `false` cannot weaken a strict deployment. |
+| `strict` (`AskRequest` / `DiscussRequest`) | `null` (follows env) | `true` tightens a personal deployment. `false` never switches off a gate: not a strict deployment (the default), and not a literature question. |
 
 Personal mode is opt-in until #288's review conditions land: a visible non-professional
-disclaimer in personal-mode answers, a distress/crisis path that names a human or a helpline,
+disclaimer in personal-mode answers, sign-off on the helpline reply in `care.py` (built, unreviewed),
 and native-speaker sign-off on the personal-mode Tamil copy. Until then the learned default is
 scholar, which is what a reader with no `AVAI_STRICT_MODE` gets.
 

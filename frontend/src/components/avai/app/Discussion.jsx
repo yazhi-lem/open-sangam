@@ -151,7 +151,8 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
     setTopic(clean)
     setPhase('convening')
     const { data, status } = await discussAvai({ topic: clean, rounds, participants: members })
-    const entry = data?.discussion ? recordDiscussion(localStorage, { topic: clean, result: data }) : null
+    // A helpline reply is never kept as a record or drawn as a palm leaf.
+    const entry = data?.discussion && !data.care_notice ? recordDiscussion(localStorage, { topic: clean, result: data }) : null
     if (entry) onJournalChange()
     if (!mounted.current) return
     if (!data?.discussion) {
@@ -159,7 +160,7 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
       setPhase('error')
       return
     }
-    setResult(data.discussion)
+    setResult({ ...data.discussion, careNotice: Boolean(data.care_notice) })
     setEntry(entry)
     setPhase('done')
   }
@@ -187,6 +188,22 @@ export default function DiscussView({ onJournalChange, onPlayIntro }) {
             <h1 className="av-h1">{T.convening}</h1>
             <p className="av-lead">{topic}</p>
             <p className="av-small">{T.patience}</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (phase === 'done' && result?.careNotice) {
+    return (
+      <div className="av-discuss">
+        <div className="av-scroll">
+          <div className="av-column" lang="ta" role="status">
+            <Markdown text={turnText(result.summary)} />
+            <button type="button" className="av-btn" data-variant="ghost" onClick={reset}>
+              <RotateCcw size={18} aria-hidden="true" />
+              {T.again}
+            </button>
           </div>
         </div>
       </div>

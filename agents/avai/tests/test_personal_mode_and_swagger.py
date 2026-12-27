@@ -10,8 +10,9 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
-from avai import config, health
+from avai import config, health, scope
 from avai.api import app as app_module
+from avai.citation_validator import PulavarCitationValidator
 from avai.instructions import (
     AVVAIYAR_INSTRUCTION,
     SESSION_FOCUS_STATE_KEY,
@@ -85,9 +86,11 @@ def test_nakkirar_is_default_entry_for_all_messages(monkeypatch, message):
     assert body["pulavar"] == "nakkirar"
     assert body["poet"] == "nakkirar"
     assert body["routing_reason"] == "nakkirar_entry_default"
-    assert body["metadata"]["mode"] == "personal"
-    assert body["is_abstained"] is False
-    assert body["response_text"] == reply
+    # Literature questions keep the same entry, but an uncited reply is declined.
+    literature = scope.is_literature_question(message)
+    assert body["metadata"]["mode"] == ("scholar" if literature else "personal")
+    assert body["is_abstained"] is literature
+    assert (body["response_text"] == reply) is not literature
 
 
 def test_focus_hint_travels_as_instruction_context_not_user_content(monkeypatch):
@@ -168,6 +171,82 @@ def test_lenient_mode_keeps_real_citations_and_drops_fake_ones(monkeypatch):
     assert "[kurunthokai_100]" in body["response_text"]
     assert body["evidence_status"] == "partially_verified"
     assert body["pulavar_answer"]["confidence_score"] == pytest.approx(0.3)
+
+
+@pytest.mark.parametrize(
+    ("reply", "status", "citations", "delivered"),
+    [
+        # An invented fact with no source is delivered, never called verified.
+        (
+            "கபிலர் மதுரையில் பிறந்து ஐந்நூறு பாடல்கள் எழுதினார்.",
+            "conversational",
+            [],
+            "கபிலர் மதுரையில் பிறந்து ஐந்நூறு பாடல்கள் எழுதினார்.",
+        ),
+        # A verse that does not exist leaves no marker behind.
+        ("இது நல்ல பாடல் [kurunthokai_9999].", "partially_verified", [], "இது நல்ல பாடல்."),
+        (
+            "இது நல்ல பாடல் [kurunthokai_100, kurunthokai_9999].",
+            "partially_verified",
+            ["kurunthokai_100"],
+            "இது நல்ல பாடல் [kurunthokai_100].",
+        ),
+        (
+            "இது நல்ல பாடல் [not_a_poem_999].",
+            "partially_verified",
+            [],
+            "இது நல்ல பாடல்.",
+        ),
+        (
+            "இது நல்ல பாடல் [^1].\n\n[^1]: not_a_poem_999",
+            "partially_verified",
+            [],
+            "இது நல்ல பாடல்.",
+        ),
+        (
+            "இது நல்ல பாடல் [^kurunthokai_100].",
+            "partially_verified",
+            ["kurunthokai_100"],
+            "இது நல்ல பாடல் [^kurunthokai_100].",
+        ),
+        # A footnote whose definition is fake loses its inline marker too.
+        ("இது நல்ல பாடல் [^1].\n\n[^1]: kurunthokai_9999", "partially_verified", [], "இது நல்ல பாடல்."),
+        # A real verse exists, but what the reply says about it was not checked.
+        (
+            "இது நல்ல பாடல் [kurunthokai_100].",
+            "partially_verified",
+            ["kurunthokai_100"],
+            "இது நல்ல பாடல் [kurunthokai_100].",
+        ),
+    ],
+)
+def test_personal_mode_never_labels_a_reply_verified(
+    monkeypatch, reply, status, citations, delivered
+):
+    monkeypatch.setattr(app_module._RUNNERS["nakkirar"], "run_async", _fake_run(reply))
+
+    body = client.post("/avai/ask", json={"message": "எனக்கு ஆறுதலா எதாவது சொல்லுங்க"}).json()
+
+    assert body["is_abstained"] is False
+    assert body["evidence_status"] == status
+    assert [c["verse_id"] for c in body["citations"]] == citations
+    assert body["response_text"] == delivered
+
+
+def test_personal_mode_keeps_generated_image_links():
+    reply = "இதோ ஓவியம் ![Generated Image](https://x.test/scene_12.png)"
+    answer = PulavarCitationValidator().validate_answer(reply, strict=False)
+    assert answer.answer_text == reply
+    assert answer.evidence_status == "conversational"
+
+
+def test_a_caller_cannot_switch_off_the_operators_strict_mode(monkeypatch):
+    monkeypatch.setenv("AVAI_STRICT_MODE", "1")
+    assert config.resolve_strict_mode(False) is True
+    assert config.resolve_strict_mode(None) is True
+    monkeypatch.setenv("AVAI_STRICT_MODE", "0")
+    assert config.resolve_strict_mode(True) is True
+    assert config.resolve_strict_mode(None) is False
 
 
 def test_lenient_mode_does_not_block_on_loan_words_or_english_text(monkeypatch):

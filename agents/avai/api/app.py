@@ -18,10 +18,10 @@ from google.adk.runners import Runner
 from google.genai import types
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from .. import auth, config, health, persistence, rate_limit, safety, scope, telemetry
+from .. import auth, care, config, health, persistence, rate_limit, safety, scope, telemetry
 from ..citation_validator import PulavarCitationValidator
 from ..discussion import DiscussionError, run_discussion
-from ..instructions import SESSION_FOCUS_STATE_KEY
+from ..instructions import LITERATURE_RULE_STATE_KEY, SESSION_FOCUS_STATE_KEY
 from ..output_contract import finalize_text
 from ..poets.avvaiyar import avvaiyar_agent
 from ..poets.kapilar import kapilar_agent
@@ -35,6 +35,7 @@ from ..routing import (
 )
 from ..store import artifacts, interaction_graph, records
 from ..swarm import root_agent
+from ..schemas import AvaiDiscussion, DiscussionTurn, PulavarAnswer
 from ..tools.corpus import get_verse
 from ..utils.context import augment_with_context
 from ..utils.http import allowed_origins
@@ -203,6 +204,13 @@ def _extract_citations(text: str) -> list[Citation]:
         )
     return citations
 
+
+# DRAFT Tamil, model-facing: the personas' own rule calls citations optional, so
+# a turn that will be gated on them has to say so.
+_LITERATURE_HINT = (
+    "[இலக்கிய வினா: பாடல், புலவர், நூல் பற்றிய ஒவ்வொரு செய்திக்கும் கருவி தந்த பாடல் அடையாளத்தைச் "
+    "சுட்டுங்க. சான்று கிடைக்காத செய்தியைச் சொல்ல வேண்டாம்.]\n"
+)
 
 _SESSION_FOCUS_HINTS = {
     "agam": (
@@ -397,6 +405,66 @@ def _capture_artifact(
         )
 
 
+def _care_answer() -> PulavarAnswer:
+    return PulavarAnswer(
+        answer_text=care.CARE_MESSAGE_TA,
+        answer_text_ta=care.CARE_MESSAGE_TA,
+        evidence_status="unsupported",
+        confidence_score=0.0,
+    )
+
+
+def _care_response(request: AskRequest) -> AskResponse:
+    """The fixed helpline reply: no model call, no record, no message in the logs."""
+    telemetry.inc("avai_care_notices_total", door="ask")
+    return AskResponse(
+        session_id=request.session_id or str(uuid.uuid4()),
+        workflow="general",
+        pulavar="nakkirar",
+        poet="nakkirar",
+        routing_reason="care_notice",
+        response_text=care.CARE_MESSAGE_TA,
+        citations=[],
+        evidence_status="unsupported",
+        pulavar_answer=_care_answer(),
+        care_notice=True,
+        metadata=AskMetadata(
+            model="none",
+            elapsed_ms=0,
+            timestamp=datetime.now(timezone.utc).isoformat(),
+            workflow="general",
+            routed_pulavar="nakkirar",
+            routing_reason="care_notice",
+            session_focus=request.session_focus or "auto",
+        ),
+    )
+
+
+def _care_discussion(request: DiscussRequest) -> DiscussResponse:
+    """The same reply in the discussion shape: no turns, only the message."""
+    telemetry.inc("avai_care_notices_total", door="discuss")
+    return DiscussResponse(
+        discussion=AvaiDiscussion(
+            topic=request.topic,
+            participants=[],
+            rounds=request.rounds,
+            summary=DiscussionTurn(
+                round=request.rounds + 1,
+                stage="summary",
+                pulavar="nakkirar",
+                answer=_care_answer(),
+                accepted=True,
+            ),
+        ),
+        metadata=DiscussMetadata(
+            model="none",
+            elapsed_ms=0,
+            timestamp=datetime.now(timezone.utc).isoformat(),
+        ),
+        care_notice=True,
+    )
+
+
 @app.post(
     "/avai/ask",
     response_model=AskResponse,
@@ -408,19 +476,27 @@ def _capture_artifact(
         "in warm colloquial pure Tamil.\n\n"
         "- Omit `pulavar` and `workflow` so **Nakkirar** receives the message first and decides "
         "whether to answer himself or call `avvaiyar`, `kapilar`, `tholkappiyar`, or `paranar`.\n"
-        "- Strict scholarly gating is the default. Personal mode is an explicit opt-in "
-        "(`strict: false`, or a deployment-wide `AVAI_STRICT_MODE=0`) because its copy is not "
-        "native-reviewed and it has no non-professional disclaimer or distress routing yet.\n"
-        "- In personal mode, citations are optional references: real verse IDs are verified and "
-        "returned in `citations`, fake IDs are stripped from the reply without blocking it, and a "
-        "reply that cited nothing reports `evidence_status: \"conversational\"`.\n"
-        "- `strict: true` cannot be weakened by a caller: an operator's `AVAI_STRICT_MODE=1` is a floor."
+        "- A message that speaks of self-harm gets a fixed helpline reply (`care_notice: true`); no model "
+        "is called and nothing is recorded.\n"
+        "- Strict scholarly gating is the default. Personal mode is an operator opt-in "
+        "(`AVAI_STRICT_MODE=0`) because its copy is not native-reviewed and it has no "
+        "non-professional disclaimer yet.\n"
+        "- In a personal-mode deployment the question decides: one about a work, poet, verse, tiṇai or "
+        "literary term is still strict, and is declined when its citations cannot be verified.\n"
+        "- Anything else is personal conversation, where citations are optional references: real verse "
+        "IDs are verified and returned in `citations`, fake IDs are stripped from the reply without "
+        "blocking it, and a reply that cited nothing reports `evidence_status: \"conversational\"`.\n"
+        "- `strict: false` never weakens a gate: an operator's `AVAI_STRICT_MODE=1` is a floor."
     ),
 )
 async def ask(
     request: AskRequest, background_tasks: BackgroundTasks, http_request: Request
 ) -> AskResponse:
     auth.require_api_token(http_request)
+    # Before the rate limiter: this reply costs no model call, and a person in
+    # danger must not meet a 429.
+    if care.needs_care(request.message):
+        return _care_response(request)
     await _check_rate_limit(http_request)
 
     input_safety = safety.inspect_input(request.message)
@@ -432,10 +508,18 @@ async def ask(
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
 
-    # An operator's AVAI_STRICT_MODE=1 is a floor, not a default: a caller may
-    # tighten to strict, never weaken an operator's gate by sending
-    # "strict": false (#288 review, item 3).
-    effective_strict = config.is_strict_mode() or bool(request.strict)
+    # Literature questions always need a verse, even on a personal-mode
+    # deployment; everything else follows the operator and the caller.
+    literature = (
+        scope.is_literature_question(request.message)
+        or bool(request.context.poem or request.context.tinai)
+        or (
+            scope.continues_literature(request.message)
+            and sessions.is_literature(request.session_id, request.user_id or "anonymous")
+        )
+    )
+    strict_requested = config.resolve_strict_mode(request.strict)
+    effective_strict = literature or strict_requested
     effective_mode = "scholar" if effective_strict else "personal"
     session_focus = request.session_focus or "auto"
 
@@ -449,11 +533,11 @@ async def ask(
         effective_workflow = request.workflow
         target_pulavar = _WORKFLOW_TO_PULAVAR.get(request.workflow, "nakkirar")
         routing_reason = "explicit_workflow_selected"
-    elif effective_strict:
+    elif strict_requested:
         effective_workflow, routing_reason = classify_message(request.message)
         target_pulavar = _WORKFLOW_TO_PULAVAR.get(effective_workflow, "nakkirar")
     else:
-        # Personal Agam/Puram mode: Nakkirar is the single entry point and
+        # Nakkirar is the single entry point, for literature questions too, and
         # decides whether to reply directly or invite specialist pulavars.
         effective_workflow = "general"
         target_pulavar = "nakkirar"
@@ -502,6 +586,7 @@ async def ask(
                 app_name=sessions.APP_NAME, user_id=user_id, session_id=session_id
             )
     sessions.touch(session_id, user_id)
+    sessions.set_literature(session_id, user_id, literature)
     # A follow-up names nothing of its own, so scope needs the conversation: an
     # explicit corpus hint, or a turn earlier in this session that asked about
     # the corpus. Without it a continuation was refused as out of scope (#250).
@@ -512,11 +597,13 @@ async def ask(
         sessions.mark_in_scope(session_id, user_id)
 
     outgoing_message = augment_with_context(request.message, request.context)
-    # Session focus is application guidance, not something the user said, so it
-    # travels in the agent's instruction (see `poets/*.py` + `instructions.py`)
-    # rather than being glued onto the user turn (#288 review, item 5). It is
-    # written on every request so a stale focus cannot leak into the next turn.
+    # Session focus and the literature rule are application guidance, not
+    # something the user said, so they travel in the agent's instruction (see
+    # `poets/*.py` + `instructions.py`) rather than being glued onto the user
+    # turn (#288 review, item 5). Both are written on every request so a stale
+    # one cannot leak into the next turn.
     focus_hint = _SESSION_FOCUS_HINTS.get(session_focus, "")
+    literature_hint = _LITERATURE_HINT if literature else ""
     content = types.Content(role="user", parts=[types.Part(text=outgoing_message)])
 
     provider, model_name = _MODEL_LABEL.split(":", 1)
@@ -529,7 +616,10 @@ async def ask(
             user_id=user_id,
             session_id=session_id,
             new_message=content,
-            state_delta={SESSION_FOCUS_STATE_KEY: focus_hint},
+            state_delta={
+                SESSION_FOCUS_STATE_KEY: focus_hint,
+                LITERATURE_RULE_STATE_KEY: literature_hint,
+            },
         ):
             token_in, token_out = telemetry.extract_usage(event)
             token_in_total += token_in
@@ -708,6 +798,8 @@ _DISCUSSION_USER_ID = "avai-discussion"
 async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResponse:
     """அவை discussion mode: several pulavars discuss a topic together."""
     auth.require_api_token(http_request)
+    if care.needs_care(request.topic):
+        return _care_discussion(request)
     await _check_rate_limit(http_request)
 
     input_safety = safety.inspect_input(request.topic)
@@ -717,7 +809,9 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
 
-    effective_strict = config.is_strict_mode() or bool(request.strict)
+    effective_strict = scope.is_literature_question(
+        request.topic
+    ) or config.resolve_strict_mode(request.strict)
     effective_mode = "scholar" if effective_strict else "personal"
 
     provider, model_name = _MODEL_LABEL.split(":", 1)
