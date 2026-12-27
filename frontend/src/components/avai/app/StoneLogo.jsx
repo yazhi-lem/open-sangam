@@ -175,6 +175,13 @@ export default function StoneLogo({
     else setHolding(false)
   }, [gesture, endHold, clearHoldTimer])
 
+  // Leaving the slab abandons the press, and that is deliberate: on touch a
+  // finger that slides off the 56px target must not keep a hold — and, in PR 4,
+  // a microphone — alive after the reader has moved away from it. The cost is
+  // on mouse: with no pointer capture yet, a hold dies if the cursor drifts a
+  // pixel off the slab. `setPointerCapture` on pointerdown, which makes the hold
+  // follow the pointer until release instead of the hit test, was deferred from
+  // the 26 Dec review of #314 to the voice PR and is not in this one.
   const onPointerCancel = useCallback(() => {
     const outcome = gesture.cancel()
     clearHoldTimer()

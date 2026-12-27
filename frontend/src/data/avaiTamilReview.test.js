@@ -170,6 +170,54 @@ test('every Tamil literal on the /avai surface is listed for the native reviewer
   )
 })
 
+// The floating stone slab (PR 2 of the mobile redesign, #334) is a new
+// user-visible surface, and it renders two rows that already exist above — so
+// the listing tests cannot notice it. This one requires the surface itself to
+// be recorded, and the copy rule for the assistant shell it opens.
+const INDEX = readFileSync(new URL('../../../docs/avai/native-review.md', import.meta.url), 'utf8')
+
+test('the floating stone surface is recorded for the native reviewer', () => {
+  const doc = squash(DOC)
+  assert.ok(
+    doc.includes('StoneLogo.jsx'),
+    'the worksheet must name the stone slab, so a reviewer knows the surface exists',
+  )
+  for (const key of ['COPY.tabs.ask', 'COPY.mandapam.controls.close']) {
+    assert.ok(doc.includes(key), `the worksheet must record that the slab renders ${key}`)
+  }
+  assert.ok(
+    doc.includes('needs its own row in this file before it ships'),
+    'the worksheet must say that copy added to the assistant shell needs its own row first',
+  )
+  assert.ok(
+    squash(INDEX).includes('floating stone slab'),
+    'docs/avai/native-review.md must index the surface with its file and sign-off fields',
+  )
+})
+
+// 1a2b2818 shipped the public page on the owner order and left both worksheets
+// saying the deploy "keeps 'false'" — so a reviewer read "the site is off"
+// while production published the copy. The docs must describe the gate that
+// exists, not the one that existed before the order.
+test('the gate docs describe the deploy the workflow actually has', () => {
+  const flag = DEPLOY.match(/VITE_ENABLE_AVAI:\s*'(\w+)'/)?.[1]
+  if (readSignOff(DOC).signed || flag !== 'true') return
+  const docs = [
+    ['docs/avai/TAMIL_REVIEW.md', squash(DOC)],
+    ['docs/avai/native-review.md', squash(INDEX)],
+  ]
+  for (const [name, text] of docs) {
+    assert.ok(
+      !/keeps .VITE_ENABLE_AVAI: 'false'/.test(text),
+      `${name} says the site keeps the deploy flag at 'false', but the workflow sets 'true'`,
+    )
+    assert.ok(
+      text.includes('25 Dec owner order'),
+      `${name} must name the owner order that ships /avai while the worksheet is unsigned`,
+    )
+  }
+})
+
 test("the intro's decorative Tamil glyphs are named in the worksheet", () => {
   assert.ok(
     literals(INTRO).every((text) => text.length === 1),
