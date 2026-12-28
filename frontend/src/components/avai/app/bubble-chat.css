@@ -1,0 +1,371 @@
+/*
+ * The chat as a close-up of a bubble (BubbleRoom.jsx) and the dive between
+ * புறம் and அகம் (roomDive.js). Valav asked for a whimsical, cloudy chat
+ * (2026-12-28), so this scene is soft and shaded where the rest of the app keeps
+ * the brand kit's solid fills. Every surface that carries text stays solid.
+ */
+
+.avai-app {
+  --av-sky: #f3e9d6;
+  --av-sky-deep: #e6d3b1;
+  --av-cloud: #fbf6ec;
+  --av-cloud-lit: #ffffff;
+  --av-rim: rgb(255 255 255 / 0.95);
+  --av-film-a: rgb(222 160 140 / 0.42);
+  --av-film-b: rgb(140 178 190 / 0.42);
+}
+
+.dark .avai-app {
+  --av-sky: #14110d;
+  --av-sky-deep: #070605;
+  --av-cloud: #29231b;
+  --av-cloud-lit: #4d4130;
+  --av-rim: rgb(211 179 106 / 0.6);
+  --av-film-a: rgb(150 88 70 / 0.38);
+  --av-film-b: rgb(74 108 130 / 0.4);
+}
+
+.av-chat {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Text surfaces lift off the dark clouds. */
+.dark .av-chat {
+  --av-raised: #2a231a;
+  --av-accent-soft: #40331e;
+  --av-line: #51452f;
+}
+
+/* ---- the sky inside the bubble ---------------------------------------- */
+
+.av-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--av-sky-deep);
+}
+
+.av-sky-defs {
+  position: absolute;
+}
+
+/* Wider than the screen: only its upper curve and flanks show. */
+.av-sky-bubble {
+  position: absolute;
+  top: 3.6rem;
+  left: 50%;
+  width: max(118vw, 46rem);
+  aspect-ratio: 1;
+  margin-left: calc(max(118vw, 46rem) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, var(--av-cloud) 0%, var(--av-sky) 52%, var(--av-sky-deep) 100%);
+  box-shadow:
+    inset 0 0 0 2px var(--av-rim),
+    inset 0.9rem 1.1rem 2.2rem var(--av-film-a),
+    inset -0.9rem 1.1rem 2.2rem var(--av-film-b),
+    0 0 2.5rem var(--av-film-b);
+}
+
+/* The window-light every bubble carries. */
+.av-sky-bubble::after {
+  content: '';
+  position: absolute;
+  top: 5%;
+  left: 27%;
+  width: 15%;
+  height: 3.2%;
+  border-radius: 50%;
+  background: var(--av-rim);
+  filter: blur(5px);
+  transform: rotate(-24deg);
+}
+
+.av-cloud {
+  position: absolute;
+  width: var(--w);
+  will-change: transform;
+  animation: av-drift var(--t) ease-in-out infinite alternate;
+}
+
+.av-cloud[data-at='high'] { --w: 13rem; --t: 23s; top: 1.5rem; right: -4rem; }
+.av-cloud[data-at='far'] { --w: 9rem; --t: 31s; top: 27%; left: -3.5rem; opacity: 0.8; }
+.av-cloud[data-at='left'] { --w: 24rem; --t: 27s; bottom: -3.5rem; left: -9rem; }
+.av-cloud[data-at='right'] { --w: 26rem; --t: 34s; bottom: -4.5rem; right: -10rem; }
+.av-cloud[data-at='low'] { --w: 22rem; --t: 29s; bottom: -7rem; left: calc(50% - 11rem); }
+
+@media (min-width: 52rem) {
+  .av-cloud[data-at='high'] { right: 9%; }
+  .av-cloud[data-at='far'] { --w: 13rem; left: 9%; }
+  .av-cloud[data-at='left'] { --w: 34rem; left: -5rem; }
+  .av-cloud[data-at='right'] { --w: 36rem; right: -5rem; }
+  .av-cloud[data-at='low'] { --w: 40rem; left: calc(50% - 20rem); }
+}
+
+@keyframes av-drift {
+  from { transform: translateX(-0.9rem); }
+  to { transform: translate(0.9rem, -0.35rem); }
+}
+
+/* ---- the அகம் bubble --------------------------------------------------- */
+
+.avai-app .av-room-bubble {
+  --ball: #17120c;
+  --ball-lit: #57452b;
+  flex: none;
+  position: relative;
+  width: 6.4rem;
+  height: 6.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 26%, var(--ball-lit), var(--ball) 62%);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(211 179 106 / 0.75),
+    inset 0.3rem 0.4rem 0.9rem rgb(222 160 140 / 0.4),
+    inset -0.3rem -0.2rem 0.9rem rgb(140 178 190 / 0.45),
+    0 0.7rem 1.4rem rgb(61 44 30 / 0.28);
+  color: #f8f5ef;
+  font-family: var(--av-font-head);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  animation: av-bob 6s ease-in-out infinite alternate;
+}
+
+.avai-app .av-room-bubble[data-room='puram'] {
+  --ball: #ecdcbc;
+  --ball-lit: #ffffff;
+  color: #3d2c1e;
+}
+
+.av-room-bubble::after {
+  content: '';
+  position: absolute;
+  top: 13%;
+  left: 20%;
+  width: 26%;
+  height: 13%;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.75);
+  filter: blur(2px);
+  transform: rotate(-32deg);
+}
+
+.avai-app .av-room-bubble[data-size='sm'] {
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 0.62rem;
+  animation: none;
+}
+
+@keyframes av-bob {
+  from { transform: translateY(0.2rem); }
+  to { transform: translateY(-0.35rem); }
+}
+
+/* ---- the chat inside it ------------------------------------------------ */
+
+.av-chat .av-chat-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 0;
+  background: none;
+}
+
+.av-chat .av-chat-pills {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.av-chat .av-room-bubble[data-size='sm'] {
+  margin-left: auto;
+}
+
+@media (min-width: 52rem) {
+  .av-chat .av-chat-bar {
+    justify-content: center;
+  }
+
+  .av-chat .av-room-bubble[data-size='sm'] {
+    margin-left: 0;
+  }
+
+  .av-chat .av-chat-prompts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* On a phone the starters are one row to swipe, clear of the stone switch. */
+@media (max-width: 51.99rem) {
+  .av-chat .av-chat-prompts {
+    display: flex;
+    width: calc(100% + 1.6rem);
+    margin-inline: -0.8rem;
+    padding: 0.2rem 0.8rem 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 0.8rem;
+  }
+
+  .av-chat .av-prompt-chip {
+    flex: 0 0 15rem;
+    scroll-snap-align: start;
+  }
+
+  .avai-app:has(.av-chat-welcome) .av-stone-switch {
+    bottom: calc(var(--av-tabbar) + env(safe-area-inset-bottom) + 0.6rem);
+  }
+}
+
+.av-chat .av-chat-welcome {
+  padding-top: 0.4rem;
+}
+
+.av-chat .av-room-bubble[data-size='lg'] {
+  margin-bottom: 0.9rem;
+}
+
+.av-chat .av-chat-sub {
+  color: var(--av-text);
+}
+
+/* Four chips are wider than a small phone: scroll them, never the page. */
+.av-chat .av-chat-groups {
+  max-width: 100%;
+  justify-content: safe center;
+}
+
+.av-chat .av-composer textarea::placeholder {
+  color: var(--av-muted);
+  opacity: 1;
+}
+
+/* The text box is a cloud: a solid pill with puffs rising behind it. */
+.av-chat .av-composer {
+  width: 100%;
+  border-top: 0;
+  background: none;
+  padding: 1.5rem 0.8rem 0.7rem;
+}
+
+.av-chat .av-chat-welcome .av-composer {
+  padding: 1.1rem 0 1.1rem;
+}
+
+.av-chat .av-composer-inner {
+  position: relative;
+  border-color: transparent;
+  border-radius: 1.8rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.2rem;
+  filter: drop-shadow(0 0.4rem 0.7rem rgb(61 44 30 / 0.2));
+}
+
+.av-chat .av-composer-inner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1.5rem 0 50%;
+  background:
+    radial-gradient(circle at 2.6rem 1.95rem, var(--av-raised) 1rem, transparent 1.05rem),
+    radial-gradient(circle at 4.4rem 1.6rem, var(--av-raised) 1.5rem, transparent 1.55rem),
+    radial-gradient(circle at 6.5rem 1.85rem, var(--av-raised) 1.2rem, transparent 1.25rem),
+    radial-gradient(circle at right 4.6rem top 1.95rem, var(--av-raised) 1.05rem, transparent 1.1rem),
+    radial-gradient(circle at right 3rem top 2.1rem, var(--av-raised) 0.85rem, transparent 0.9rem);
+}
+
+.av-chat .av-composer-inner:focus-within {
+  border-color: transparent;
+  outline: 2px solid var(--av-focus);
+  outline-offset: 2px;
+}
+
+.av-chat .av-prompt-chip,
+.av-chat .av-msg .av-bubble {
+  border-color: transparent;
+  border-radius: 1.6rem;
+  box-shadow: 0 0.35rem 1rem rgb(61 44 30 / 0.12);
+}
+
+.av-chat .av-msg[data-from='poet'] .av-bubble {
+  border-top-left-radius: 0.5rem;
+}
+
+.av-chat .av-msg[data-from='user'] .av-bubble {
+  border-bottom-right-radius: 0.5rem;
+}
+
+.av-chat .av-msg .av-bubble[data-muted='true'] {
+  border-color: var(--av-line);
+}
+
+/* ---- the dive ---------------------------------------------------------- */
+
+@property --av-dive-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+[data-av-dive]::view-transition-group(root) {
+  animation-duration: 1.15s;
+}
+
+[data-av-dive]::view-transition-old(root),
+[data-av-dive]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  transform-origin: var(--av-dive-x) var(--av-dive-y);
+  animation: av-room-near 1.15s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+/* அகம், whichever side of the change it is on: a cloud-edged disc on top. */
+[data-av-dive='in']::view-transition-new(root),
+[data-av-dive='out']::view-transition-old(root) {
+  --x: var(--av-dive-x);
+  --y: var(--av-dive-y);
+  --r: var(--av-dive-r);
+  --a: calc(var(--r) * 0.72);
+  --b: calc(var(--r) * 0.32);
+  --puff: #000 calc(var(--r) * 0.4), transparent calc(var(--r) * 0.46);
+  --wisp: #000 calc(var(--r) * 0.28), transparent calc(var(--r) * 0.36);
+  z-index: 1;
+  mask-image:
+    radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) * 0.86), transparent calc(var(--r) * 0.94)),
+    radial-gradient(circle at calc(var(--x) + var(--a)) calc(var(--y) - var(--b)), var(--puff)),
+    radial-gradient(circle at calc(var(--x) + var(--b)) calc(var(--y) - var(--a)), var(--wisp)),
+    radial-gradient(circle at calc(var(--x) - var(--b)) calc(var(--y) - var(--a)), var(--puff)),
+    radial-gradient(circle at calc(var(--x) - var(--a)) calc(var(--y) - var(--b)), var(--wisp)),
+    radial-gradient(circle at calc(var(--x) - var(--a)) calc(var(--y) + var(--b)), var(--puff)),
+    radial-gradient(circle at calc(var(--x) - var(--b)) calc(var(--y) + var(--a)), var(--wisp)),
+    radial-gradient(circle at calc(var(--x) + var(--b)) calc(var(--y) + var(--a)), var(--puff)),
+    radial-gradient(circle at calc(var(--x) + var(--a)) calc(var(--y) + var(--b)), var(--wisp));
+  animation-name: av-dive;
+}
+
+[data-av-dive='out']::view-transition-old(root),
+[data-av-dive='out']::view-transition-new(root) {
+  animation-direction: reverse;
+}
+
+@keyframes av-dive {
+  from { --av-dive-r: var(--av-dive-from, 3rem); }
+  to { --av-dive-r: var(--av-dive-to, 150vmax); }
+}
+
+@keyframes av-room-near {
+  to { transform: scale(1.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-cloud,
+  .avai-app .av-room-bubble {
+    animation: none;
+  }
+}
