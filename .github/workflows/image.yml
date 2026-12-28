@@ -67,9 +67,11 @@ jobs:
       # The Firebase web config is public (it ships in the bundle), so it is a
       # build arg. Pull requests from forks get none of these and build an
       # unconfigured site, which is still a valid boot check.
-      # VITE_ENABLE_AVAI follows deploy-cloudflare-pages.yml (the 25 Dec 2026
-      # owner order); frontend/src/data/avaiTamilReview.test.js fails if the two
-      # differ. VITE_AVAI_API_URL stays empty on the VM: Caddy sends /avai/* on
+      # VITE_ENABLE_AVAI follows the native Tamil sign-off alone, as the APK
+      # does: the owner chose on 29 Dec 2026 that the E2E site waits for the
+      # sign-off (the Pages site keeps its 25 Dec order). It turns true only
+      # when docs/avai/TAMIL_REVIEW.md is signed;
+      # frontend/src/data/avaiTamilReview.test.js checks both. VITE_AVAI_API_URL stays empty on the VM: Caddy sends /avai/* on
       # sangam.yazhi.dev to the api twin, so the page asks its own origin.
       - name: Build web
         uses: docker/build-push-action@v6
@@ -88,7 +90,7 @@ jobs:
             VITE_FIREBASE_APP_ID=${{ secrets.VITE_FIREBASE_APP_ID }}
             VITE_FUNCTIONS_URL=${{ secrets.VITE_FUNCTIONS_URL }}
             VITE_AVAI_API_URL=${{ vars.E2E_AVAI_API_URL }}
-            VITE_ENABLE_AVAI=true
+            VITE_ENABLE_AVAI=false
 
       - name: Boot check
         run: |
