@@ -23,7 +23,7 @@
 | 78 | `COPY.ask.cited` | சான்றுகள் | ok | Same word as the launcher's `COPY.ta.cited` (`FloatingAvai.jsx`). |
 | 79 | `COPY.ask.newThread` | புதிய உரையாடல் | ok | Matches the records list wording (101 says புதிய தலைப்பு for a discussion). |
 | 80 | `COPY.ask.toRecord` | பதிவாகக் காண் | ok | Same `காண்` verb as 57/60. |
-| 81 | `COPY.ask.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | ok | The reference sentence for offline copy; row 187 and (after this batch) 213 match it. |
+| 81 | `COPY.ask.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | replace: `அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.` | Kaappiyan review (2026-12-29, #214): instrumental `அவையால்` with `இயலவில்லை`. Reference sentence for offline copy; rows 187 and 213 match it. |
 | 172 | `ROUTE_LABELS.explicit_pulavar_selected.ta` | நேரடித் தேர்வு | ok | Names the reason: the reader picked a poet. |
 | 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்த பணிப்பாதை | ok | Names the reason: a workflow was picked. |
 | 174 | `ROUTE_LABELS.greeting_or_meta.ta` | வாழ்த்து / தகவல் | ok | Greeting or meta message; the slash is a label separator, not prose. |
@@ -32,13 +32,14 @@
 | 177 | `ROUTE_LABELS.qa_commentary_intent.ta` | விளக்க உரை | ok | `உரை` is the project's word for commentary. |
 | 178 | `ROUTE_LABELS.default_convener.ta` | தலைமைப் புலவர் | ok | Names the convener's default route. |
 
-Totals: **18 ok · 1 replace · 0 remove.**
+Totals: **17 ok · 2 replace · 0 remove.**
 
 ## Replacements in code
 
 | Row | File | Symbol |
 |---:|---|---|
 | 77 | `frontend/src/data/avaiCouncil.js` | `COPY.ask.abstained` |
+| 81 | `frontend/src/data/avaiCouncil.js` | `COPY.ask.offline` |
 
 ## Acceptance criteria for #266
 

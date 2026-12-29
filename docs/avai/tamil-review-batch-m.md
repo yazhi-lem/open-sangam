@@ -30,7 +30,7 @@
 | 260 | `COPY.world.zones.mullai.name` | முல்லை | ok | Tiṇai name. |
 | 261 | `COPY.world.zones.mullai.theme` | காடும் மேய்ச்சலும், இருத்தல், பொறுமை | ok | Includes முல்லை's uripporul (`இருத்தல்`). |
 | 262 | `COPY.library.title` | சங்க அறிவு நூலகம் | ok | Library name. |
-| 263 | `COPY.library.lead` | மூன்று நாளுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | ok | States the cadence and the purpose. |
+| 263 | `COPY.library.lead` | மூன்று நாளுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | replace: `மூன்று நாள்களுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள்.` | States the cadence and the purpose. Kaappiyan review (2026-12-29, #214): plural agreement `நாள்களுக்கு` after `மூன்று`. |
 | 264 | `COPY.library.next` | அடுத்த முன்வாசிப்பு 1 அன்று | ok | Rendered with the date argument; `அன்று` after the date is correct. |
 | 265 | `COPY.library.minutes` | 1 மணித்துளி வாசிப்பு | ok | Rendered with the count; `மணித்துளி` is the native unit. |
 | 266 | `COPY.library.all` | எல்லா முன்வாசிப்புகளும் | ok | Link label. |
@@ -51,12 +51,13 @@
 | 281 | `COPY.suvadi.drawing` | சுவடி எழுதப்படுகிறது… | ok | Present progress while the image draws. |
 | 282 | `COPY.suvadi.failed` | சுவடியைப் படமாக்க இயலவில்லை. மீண்டும் முயலுங்கள். | ok | States the failure and the retry step. |
 
-Totals: **36 ok · 1 replace · 0 remove.**
+Totals: **35 ok · 2 replace · 0 remove.**
 
 ## Replacements in code
 
 | Row | File | Symbol |
 |---:|---|---|
+| 263 | `frontend/src/data/avaiCouncil.js` | `COPY.library.lead` |
 | 274 | `frontend/src/data/avaiCouncil.js` | `COPY.suvadi.lead` |
 
 ## Acceptance criteria for #273

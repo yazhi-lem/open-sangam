@@ -26,20 +26,21 @@
 | 208 | `AVAI_FALLBACK_STRINGS.backendUnreachable.howToTitle` | **சேவையகத்தை இயக்கும் முறை / How to start the backend:** | ok | Developer-only bilingual heading. |
 | 209 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1` | 1. `agents/` அடைவிலிருந்து சேவையகத்தை இயக்கவும்: | ok | Developer-only; the path stays in Latin script (code, not prose). |
 | 210 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1Alternative` | (அல்லது `./start_open_sangam.sh` கோப்பை இயக்கவும்) | ok | Developer-only shell path, as 209. |
-| 211 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step2` | 2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் வினவவும்**. | ok | Developer-only; the formal imperative matches the file's register. |
+| 211 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step2` | 2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் வினவவும்**. | replace: `2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் எழுப்புங்கள்**.` | Developer-only; Kaappiyan review (2026-12-29, #214): removes `வினாவை ... வினவவும்` redundancy and matches `-உங்கள்` imperative register. |
 | 212 | `AVAI_FALLBACK_STRINGS.poetsResting.title` | ⚠️ **புலவர்கள் இப்போது ஓய்வில் உள்ளனர் • The poets are resting** | ok | Deliberate bilingual notice. |
-| 213 | `AVAI_FALLBACK_STRINGS.poetsResting.body` | மன்னிக்கவும், சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவவும். | replace: `மன்னிக்கவும், அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.` | Two words for answering (`பதிலளிக்க` here, `விடையளிக்க` in row 81) and two imperatives (`வினவவும்` vs `வினவுங்கள்`); the replacement is row 81's sentence with `மன்னிக்கவும்,` in front. |
+| 213 | `AVAI_FALLBACK_STRINGS.poetsResting.body` | மன்னிக்கவும், சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவவும். | replace: `மன்னிக்கவும், அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.` | Two words for answering (`பதிலளிக்க` here, `விடையளிக்க` in row 81) and two imperatives (`வினவவும்` vs `வினவுங்கள்`); Kaappiyan review (2026-12-29, #214): instrumental `அவையால்` with `இயலவில்லை`. The replacement is row 81's sentence with `மன்னிக்கவும்,` in front. |
 | 214 | `ROSTER_STATE_COPY.loading.ta` | புலவர்களை ஏற்றுகிறது… | ok | Says what is loading. |
 | 215 | `ROSTER_STATE_COPY.offline.ta` | புலவர் விவரங்கள் காட்சிக்கு மட்டும் — அவைச் சேவையகம் இணைப்பில் இல்லை | ok | Says the roster is display-only, never that it is current. |
 | 216 | `ROSTER_STATE_COPY.empty.ta` | அவைச் சேவையகம் இணைப்பில் உள்ளது, ஆனால் புலவர் பட்டியல் காலியாக வந்தது | ok | Distinguishes "reachable but empty" from 215's "unreachable". |
 | 217 | `document.title` | ${COPY.appName} · திறந்த சங்கம் | ok | `${COPY.appName}` preserved; long name in the window title. |
 
-Totals: **19 ok · 1 replace.**
+Totals: **18 ok · 2 replace.**
 
 ## Replacements in code
 
 | Row | File | Symbol |
 |---:|---|---|
+| 211 | `frontend/src/i18n/avaiFallbackStrings.js` | `AVAI_FALLBACK_STRINGS.backendUnreachable.step2` |
 | 213 | `frontend/src/i18n/avaiFallbackStrings.js` | `AVAI_FALLBACK_STRINGS.poetsResting.body` |
 
 ## Acceptance criteria for #262

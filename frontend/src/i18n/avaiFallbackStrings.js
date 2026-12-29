@@ -51,13 +51,13 @@ export const AVAI_FALLBACK_STRINGS = {
     step1: '1. `agents/` அடைவிலிருந்து சேவையகத்தை இயக்கவும்:',
     command: '   `python -m uvicorn avai.api.app:app --host 127.0.0.1 --port 8080`',
     step1Alternative: '   (அல்லது `./start_open_sangam.sh` கோப்பை இயக்கவும்)',
-    step2: '2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் வினவவும்**.',
+    step2: '2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் எழுப்புங்கள்**.',
   },
 
   poetsResting: {
     title: '⚠️ **புலவர்கள் இப்போது ஓய்வில் உள்ளனர் • The poets are resting**',
     body:
-      'மன்னிக்கவும், அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.',
+      'மன்னிக்கவும், அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.',
     english:
       "Sangam Avai can't answer right now — it may be busy or briefly offline. Please try again in a minute. Meanwhile, every verse is still open in the [Library](/book).",
   },

@@ -166,7 +166,7 @@ rest of the worksheet on 2026-12-29.
 | 78 | `COPY.ask.cited` | சான்றுகள் | — |
 | 79 | `COPY.ask.newThread` | புதிய உரையாடல் | — |
 | 80 | `COPY.ask.toRecord` | பதிவாகக் காண் | — |
-| 81 | `COPY.ask.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | — |
+| 81 | `COPY.ask.offline` | அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Kaappiyan review (2026-12-29, #214): instrumental `அவையால்` with `இயலவில்லை`; matches rows 187 and 213. |
 | 82 | `COPY.discuss.title` | அவையைக் கூட்டு | — |
 | 83 | `COPY.discuss.lead` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம் பாடல்களைச் சான்றாகக் காட்டி உரையாடுவர். | — |
 | 84 | `COPY.discuss.placeholder` | அவை முன் வைக்கும் தலைப்பு… | — |
@@ -287,7 +287,7 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | Floating launcher; bilingual, falls back to English. |
 | 185 | `COPY.ta.assemblyHint` | உங்கள் வினாவுக்கு ஏற்ற புலவரை அவையே தேர்ந்தெடுக்கும் | Floating launcher; bilingual, falls back to English. Batch A (#261): `இயங்குதளம்` (machine vocabulary) became `அவையே`, and `உங்கள்` matches the register of the surrounding copy. |
 | 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | Floating launcher; bilingual, falls back to English. |
-| 187 | `COPY.ta.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. Batch A (#261): one name (`அவை`) and one answer verb (`விடையளிக்க`), now identical to row 49. |
+| 187 | `COPY.ta.offline` | அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Floating launcher; bilingual, falls back to English. Batch A (#261): one name (`அவை`) and one answer verb (`விடையளிக்க`); Kaappiyan review (2026-12-29, #214): instrumental `அவையால்` with `இயலவில்லை`, matching rows 81 and 213. |
 | 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | Floating launcher; bilingual, falls back to English. |
 | 189 | `COPY.ta.empty` | இந்த அவையில் உங்கள் வினாவைத் தொடங்குங்கள். | Floating launcher; bilingual, falls back to English. |
 | 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | Floating launcher; bilingual, falls back to English. |
@@ -320,9 +320,9 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 208 | `AVAI_FALLBACK_STRINGS.backendUnreachable.howToTitle` | **சேவையகத்தை இயக்கும் முறை / How to start the backend:** | Developer-only: renders under `import.meta.env.DEV`. |
 | 209 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1` | 1. `agents/` அடைவிலிருந்து சேவையகத்தை இயக்கவும்: | Developer-only: renders under `import.meta.env.DEV`. |
 | 210 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1Alternative` | (அல்லது `./start_open_sangam.sh` கோப்பை இயக்கவும்) | Developer-only: renders under `import.meta.env.DEV`. |
-| 211 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step2` | 2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் வினவவும்**. | Developer-only: renders under `import.meta.env.DEV`. |
+| 211 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step2` | 2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் எழுப்புங்கள்**. | Developer-only: renders under `import.meta.env.DEV`. Kaappiyan review (2026-12-29, #214): avoids `வினாவை ... வினவவும்` redundancy and matches `-உங்கள்` imperative register. |
 | 212 | `AVAI_FALLBACK_STRINGS.poetsResting.title` | ⚠️ **புலவர்கள் இப்போது ஓய்வில் உள்ளனர் • The poets are resting** | Production fallback prose for a deployed visitor. |
-| 213 | `AVAI_FALLBACK_STRINGS.poetsResting.body` | மன்னிக்கவும், அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Production fallback prose for a deployed visitor. Batch B (#262): one answer verb (`விடையளிக்க`) and the imperative `வினவுங்கள்`, now identical to row 81. |
+| 213 | `AVAI_FALLBACK_STRINGS.poetsResting.body` | மன்னிக்கவும், அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Production fallback prose for a deployed visitor. Batch B (#262): one answer verb (`விடையளிக்க`) and the imperative `வினவுங்கள்`; Kaappiyan review (2026-12-29, #214): instrumental `அவையால்` with `இயலவில்லை`, matching rows 81 and 187. |
 | 214 | `ROSTER_STATE_COPY.loading.ta` | புலவர்களை ஏற்றுகிறது… | Roster state; one file for three surfaces. |
 | 215 | `ROSTER_STATE_COPY.offline.ta` | புலவர் விவரங்கள் காட்சிக்கு மட்டும் — அவைச் சேவையகம் இணைப்பில் இல்லை | Roster state; one file for three surfaces. |
 | 216 | `ROSTER_STATE_COPY.empty.ta` | அவைச் சேவையகம் இணைப்பில் உள்ளது, ஆனால் புலவர் பட்டியல் காலியாக வந்தது | Roster state; one file for three surfaces. |
@@ -416,7 +416,7 @@ to `true`. Review them as files:
 | # | Key | Current text | Concern |
 |---:|---|---|---|
 | 262 | `COPY.library.title` | சங்க அறிவு நூலகம் | — |
-| 263 | `COPY.library.lead` | மூன்று நாளுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | — |
+| 263 | `COPY.library.lead` | மூன்று நாள்களுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | Kaappiyan review (2026-12-29, #214): plural agreement `நாள்களுக்கு` after `மூன்று`. |
 | 264 | `COPY.library.next` | அடுத்த முன்வாசிப்பு 1 அன்று | Rendered with a date (day.month.year). |
 | 265 | `COPY.library.minutes` | 1 மணித்துளி வாசிப்பு | மணித்துளி for minute, not the loan நிமிடம். |
 | 266 | `COPY.library.all` | எல்லா முன்வாசிப்புகளும் | — |
