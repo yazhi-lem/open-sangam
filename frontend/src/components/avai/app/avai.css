@@ -1984,7 +1984,10 @@ textarea.av-field {
 @media (max-width: 767px), (pointer: coarse) {
   .av-icon-btn,
   .av-space-btn,
-  .av-chip {
+  .av-chip,
+  /* (0,2,0) beats the plain .av-chip rule, so this selector has to be named
+     again here; it is a <Link> in parts.jsx and a tap target, not a label. */
+  .av-chip[data-kind='verse'] {
     min-width: 44px;
     min-height: 44px;
   }
