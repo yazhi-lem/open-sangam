@@ -110,6 +110,20 @@ const LOOKS = {
   },
 }
 
+/**
+ * Lighting is chosen by the day/night switch, not by the room: அகம் and புறம்
+ * own the camera, the hour owns the look. The two records keep their room names
+ * because that is what the brand kit calls them — its night Inks and day Creams.
+ */
+const lookFor = (lighting) => (lighting === 'day' ? LOOKS.puram : LOOKS.agam)
+
+/**
+ * Inside the hall the roof blocks the shadow-mapped sun, so the day look lifts
+ * the two lights that never fall out of the sky (ambient and unshadowed fill).
+ * Nothing else about daylight changes; the colours are the புறம் ones.
+ */
+const INTERIOR_DAY = { ambient: 0.9, fill: 1.1 }
+
 /** Surfaces, by day. Warm granite, terracotta, bronze, pale plaster (brief § 10). */
 const SURFACES = {
   granite: '#c3b59d',
@@ -471,12 +485,14 @@ function makeLook(target) {
 }
 
 /** The live look sits in a ref that only frame and effect callbacks write. */
-function useLook(mode, reducedMotion, lampOverride) {
+function useLook(lighting, view, reducedMotion, lampOverride) {
   const target = useMemo(() => {
-    const base = LOOKS[mode] || LOOKS.puram
+    // Inside by day, the roofed hall gets the bounce light it cannot get from the sun
+    const indoorsByDay = view === 'interior' && lighting === 'day'
+    const base = indoorsByDay ? { ...lookFor(lighting), ...INTERIOR_DAY } : lookFor(lighting)
     if (lampOverride === null || lampOverride === undefined) return base
     return { ...base, lamp: lampOverride ? 1 : 0 }
-  }, [mode, lampOverride])
+  }, [lighting, view, lampOverride])
   const lookRef = useRef(null)
   const { invalidate } = useThree()
   useEffect(() => {
@@ -1616,7 +1632,7 @@ function Mandapam({
   textures,
   decor,
   lookRef,
-  mode,
+  lighting,
   reducedMotion,
   kit,
   interactive,
@@ -1886,7 +1902,7 @@ function Mandapam({
     [interactive, onSelectElement],
   )
 
-  const mark = useMarkTexture((LOOKS[mode] || LOOKS.puram).mark)
+  const mark = useMarkTexture(lookFor(lighting).mark)
   const cast = detail.shadows
   const petalGeo = kit?.LotusCrownPetal || fallbackPetal
   const postGeo = kit?.DeepaSthambam || fallbackPost
@@ -1897,7 +1913,7 @@ function Mandapam({
       <mesh geometry={hall.plinth} material={mats.graniteDark} castShadow={cast} receiveShadow={cast} />
       {decor?.frieze && (
         <mesh geometry={hall.frieze} receiveShadow={cast}>
-          <meshStandardMaterial map={decor.frieze} roughness={0.9} color={mode === 'agam' ? '#8f8a84' : '#ffffff'} />
+          <meshStandardMaterial map={decor.frieze} roughness={0.9} color={lighting === 'night' ? '#8f8a84' : '#ffffff'} />
         </mesh>
       )}
       <mesh geometry={hall.floor} material={mats.paving} receiveShadow={cast} />
@@ -2122,7 +2138,7 @@ function Mandapam({
           <sphereGeometry args={[BUBBLE.radius, 56, 36]} />
           <meshPhysicalMaterial
             ref={bubbleMat}
-            color={(LOOKS[mode] || LOOKS.puram).bubble}
+            color={lookFor(lighting).bubble}
             transparent
             opacity={0.24}
             roughness={0.04}
@@ -2245,7 +2261,8 @@ function CameraRig({ view, focusGoal, spaceCommand, controls, reducedMotion, fog
       curPos.y = Math.max(8, curPos.y + dy)
       applyCameraGoal(curPos, curTarget, camera, controls, reducedMotion, goalPos, goalTarget, invalidate)
     } else if (type === 'zoomIn') {
-      const dist = Math.max(18, offset.length() * 0.76)
+      // Standing inside, zooming in must not be shoved back out of the hall first
+      const dist = Math.max(view === 'interior' ? 5 : 18, offset.length() * 0.76)
       offset.setLength(dist)
       applyCameraGoal(curTarget.clone().add(offset), curTarget, camera, controls, reducedMotion, goalPos, goalTarget, invalidate)
     } else if (type === 'zoomOut') {
@@ -2357,7 +2374,7 @@ function ZoneLabels({ layout, onSelectZone }) {
 }
 
 function Scene({
-  mode,
+  lighting,
   detail,
   reducedMotion,
   view,
@@ -2370,7 +2387,7 @@ function Scene({
   spaceCommand,
 }) {
   const get = useThree((state) => state.get)
-  const lookRef = useLook(mode, reducedMotion, lampOverride)
+  const lookRef = useLook(lighting, view, reducedMotion, lampOverride)
   const layout = useMemo(() => worldLayout(ENTRY_ANGLE), [])
   const kit = useSangamKit()
   const decor = useDecorTextures()
@@ -2587,7 +2604,7 @@ function Scene({
     }
   })
 
-  const initial = LOOKS[mode] || LOOKS.puram
+  const initial = lookFor(lighting)
   const [near, far] = FOG[view === 'world' ? 'world' : 'mandapam']
   return (
     <>
@@ -2618,7 +2635,7 @@ function Scene({
         textures={textures}
         decor={decor}
         lookRef={lookRef}
-        mode={mode}
+        lighting={lighting}
         reducedMotion={reducedMotion}
         kit={kit}
         interactive={interactive}
@@ -2647,7 +2664,8 @@ function Scene({
  *   reducedMotion?: boolean,
  *   still?: boolean,
  *   framing?: 'compact' | 'full' | 'closeup',
- *   view?: 'mandapam' | 'peak' | 'gopuram' | 'world' | 'closeup',
+ *   view?: 'mandapam' | 'interior' | 'peak' | 'gopuram' | 'world' | 'closeup',
+ *   lighting?: 'day' | 'night',
  *   autoRotate?: boolean,
  *   lampOverride?: boolean | null,
  *   selected?: object | null,
@@ -2658,6 +2676,7 @@ function Scene({
  */
 export default function MandapamScene({
   mode,
+  lighting = mode === 'agam' ? 'night' : 'day',
   tier = 'high',
   reducedMotion = false,
   still = false,
@@ -2686,7 +2705,7 @@ export default function MandapamScene({
       gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping }}
     >
       <Scene
-        mode={mode}
+        lighting={lighting}
         detail={detail}
         reducedMotion={frozen}
         view={activeView}
@@ -2705,7 +2724,7 @@ export default function MandapamScene({
         enablePan={interactive}
         screenSpacePanning={false}
         enableZoom={!compact && !still}
-        minDistance={activeView === 'closeup' || activeView === 'peak' ? 16 : 24}
+        minDistance={activeView === 'interior' ? 6 : activeView === 'closeup' || activeView === 'peak' ? 16 : 24}
         maxDistance={960}
         minPolarAngle={Math.PI * 0.08}
         maxPolarAngle={Math.PI * 0.49}

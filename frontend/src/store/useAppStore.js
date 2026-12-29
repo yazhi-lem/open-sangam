@@ -3,6 +3,7 @@ import { create } from 'zustand'
 const WORLD_RENDER_MODE_KEY = 'sangam:worldRenderMode'
 const THEME_KEY = 'sangam:theme'
 const LANGUAGE_KEY = 'sangam:language'
+const AVAI_MODE_KEY = 'sangam:avaiMode'
 
 function loadWorldRenderMode() {
   if (typeof localStorage === 'undefined') return 'auto'
@@ -17,6 +18,11 @@ function loadTheme() {
     return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
   }
   return 'light'
+}
+
+function loadAvaiMode() {
+  if (typeof localStorage === 'undefined') return 'agam'
+  return localStorage.getItem(AVAI_MODE_KEY) === 'puram' ? 'puram' : 'agam'
 }
 
 function loadLanguage() {
@@ -87,6 +93,22 @@ const useAppStore = create((set) => ({
     applyLanguage(next)
     return { language: next }
   }),
+
+  // The அவை's room — அகம் or புறம் — persisted. The room owns the mandapam's
+  // camera (inside or outside the hall) and which topics the chat opens on. It
+  // is not the site's light/dark theme: it used to be, and choosing புறம் spun
+  // the whole page white on the way out of the hall. The site keeps its own
+  // theme switch (the reader's ThemeToggle and the command palette).
+  avaiMode: loadAvaiMode(),
+  // Bumped on every press of a room button, including the room already chosen,
+  // so pressing புறம் always brings the mandapam back into view instead of doing
+  // nothing because the room had not changed.
+  avaiModeSeq: 0,
+  setAvaiMode: (mode) => {
+    const next = mode === 'puram' ? 'puram' : 'agam'
+    if (typeof localStorage !== 'undefined') localStorage.setItem(AVAI_MODE_KEY, next)
+    set((state) => ({ avaiMode: next, avaiModeSeq: state.avaiModeSeq + 1 }))
+  },
 
   // Light/Dark theme. Initialized from the class index.html already applied
   // pre-hydration (localStorage choice, or system preference on first visit)

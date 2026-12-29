@@ -35,6 +35,8 @@ class SceneBoundary extends Component {
 
 export default function MandapamStage({
   mode,
+  // The room's own hour until the visitor picks one; previews never pass it.
+  lighting = mode === 'agam' ? 'night' : 'day',
   framing = 'compact',
   view = 'mandapam',
   still = false,
@@ -62,6 +64,7 @@ export default function MandapamStage({
           <Suspense fallback={<Still />}>
             <MandapamScene
               mode={mode}
+              lighting={lighting}
               tier={tier}
               reducedMotion={prefersReducedMotion}
               still={still}

@@ -1,6 +1,9 @@
 /**
  * ModeSwitch — அகம் | புறம், the two rooms of the அவை. It replaces the old
- * sun/moon button: அகம் is the dark theme and புறம் the light one.
+ * sun/moon button, but not its job: the room picks the mandapam's camera (அகம்
+ * stands inside the hall, புறம் outside it) and the chat's opening topics. It
+ * deliberately leaves the site theme alone — it used to drive it, which made
+ * புறம் repaint the page light. The scene's light is the day/night chip.
  */
 import { COPY } from '../../../data/avaiCouncil'
 import { AVAI_MODES } from '../../../data/avaiMode'

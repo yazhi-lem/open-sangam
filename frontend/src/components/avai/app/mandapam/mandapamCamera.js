@@ -16,6 +16,11 @@ export const NARROW = 1.35
 export const VIEWS = {
   compact: { distance: 130, rise: 0.27, turn: 0.42, target: [0, 26, 0] },
   mandapam: { distance: 126, rise: 0.25, turn: 0.42, target: [0, 25, 0] },
+  // அகம்: the eye stands inside the hall on the entry axis, at 14 m — within the
+  // tall pillars (15 m) and clear of the debate circle, so both colonnades, the
+  // seats and the sky shaft are in frame. It is not fitted to a shape: standing
+  // inside, the hall must not shrink to fit, which is the point of the view.
+  interior: { distance: 14, rise: 0.1, turn: 0, target: [0, 9.5, 0] },
   closeup: { distance: 52, rise: 0.14, target: [0, 12, 0] },
   peak: { distance: 17.5, rise: 0.09, target: [0, PODIUM_TOP + 3.6, 0] },
   gopuram: { distance: 80, rise: 0.3, turn: 0.42, target: [0, GOPURAM_TOP + 12, 0] },
