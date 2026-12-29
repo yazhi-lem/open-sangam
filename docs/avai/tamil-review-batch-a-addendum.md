@@ -1,7 +1,7 @@
 # அவை — batch A addendum: lettered launcher rows (192a–192i)
 
 **Status: decisions recorded; the sign-off fields are in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md)** · **Parent: #261** · **Rows: 192a–192i (9)** · **Recorded: 2026-12-29**
-**Scope:** the lettered rows `192a`–`192j` of [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings — the Nakkirar welcome brief and the three palm-leaf suvadi prompts in `FloatingAvai.jsx`. They were added to the worksheet after [`tamil-review-batch-a.md`](tamil-review-batch-a.md) recorded rows 179–197 (which stay as recorded) and sit in batch A's range, so they are recorded here rather than in a new batch. Method and rubric: [`tamil-review-packet.md`](tamil-review-packet.md); batch A's four rules apply.
+**Scope:** the lettered rows `192a`–`192i` of [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings — the Nakkirar welcome brief and the three palm-leaf suvadi prompts in `FloatingAvai.jsx`. They were added to the worksheet after [`tamil-review-batch-a.md`](tamil-review-batch-a.md) recorded rows 179–197 (which stay as recorded) and sit in batch A's range, so they are recorded here rather than in a new batch. Method and rubric: [`tamil-review-packet.md`](tamil-review-packet.md); batch A's four rules apply.
 
 ## Decisions
 

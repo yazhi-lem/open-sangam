@@ -48,13 +48,16 @@ the முப்பால் verdict labels, the fallback prose, the roster stat
 title — was **unlisted until #214** and is listed by hand in § App surface
 strings.
 
-- **234 live rows** from `avaiCouncil.js`: § Strings has 171 numbered rows, of
-  which rows 8 and 9 are marked removed, plus 55 in § அவை மண்டபம் strings
-  and 10 in § ஓலைச் சுவடி. Counted from the tables below, not from the source
-  file.
-- **+45 strings** elsewhere on the `/avai` surface (§ App surface strings; row
-  192 is marked removed). **279 live rows in total** (282 numbered), all
-  reviewed and signed on 2026-12-29, plus the pre-reads.
+- **248 live rows** from `avaiCouncil.js`: § Strings has 171 numbered rows, of
+  which rows 8 and 9 are marked removed (169 live), plus 69 across § அவை மண்டபம்
+  strings, ஔவை உலகம் (including 18 lettered rows `236a–236r`), and சங்க அறிவு
+  நூலகம் (numbers `229`, `237`, `238`, `239` are skipped), plus 10 in § ஓலைச்
+  சுவடி (`273–282`). Counted from the tables below, not from the source file.
+- **+54 live rows** elsewhere on the `/avai` surface (§ App surface strings:
+  46 numbered rows `172–217`, of which row 192 is marked removed, plus 9
+  lettered rows `192a–192i`). **302 live rows in total** (305 table rows: 278
+  numbered with 3 removed and 4 skipped IDs, plus 27 lettered), all reviewed and
+  signed on 2026-12-29, plus the pre-reads.
 - 9 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
   `respondsTo`, `round`, `turns`, `verses`, `leaves`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs
@@ -388,15 +391,15 @@ Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 | 250 | `COPY.world.zones.puram.name` | புறக் கூடம் | The brief's Agam / Puram 'galleries'; is கூடம் right? |
 | 251 | `COPY.world.zones.puram.theme` | தலைமை, கொடை, போர், புகழ் | — |
 | 252 | `COPY.world.zones.palai.name` | பாலை | — |
-| 253 | `COPY.world.zones.palai.theme` | வறண்ட வழி, பிரிதல், தாங்குதல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 253 | `COPY.world.zones.palai.theme` | வறண்ட வழி, பிரிதல், தாங்குதல் | Includes the tiṇai உரிப்பொருள் (`பிரிதல்`); check the term. |
 | 254 | `COPY.world.zones.commons.name` | கற்றல் முற்றம் | — |
 | 255 | `COPY.world.zones.commons.theme` | நூலகம், கற்றல், படைப்பு | — |
 | 256 | `COPY.world.zones.kurinji.name` | குறிஞ்சி | — |
-| 257 | `COPY.world.zones.kurinji.theme` | மலை வழிகள், புணர்தல், மலைச் சூழல் | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 257 | `COPY.world.zones.kurinji.theme` | மலை வழிகள், புணர்தல், மலைச் சூழல் | Includes the tiṇai உரிப்பொருள் (`புணர்தல்`); check the term. |
 | 258 | `COPY.world.zones.agam.name` | அகக் கூடம் | The brief's Agam / Puram 'galleries'; is கூடம் right? |
 | 259 | `COPY.world.zones.agam.theme` | காதல், உணர்வு, உள்ளம் | — |
 | 260 | `COPY.world.zones.mullai.name` | முல்லை | — |
-| 261 | `COPY.world.zones.mullai.theme` | காடும் மேய்ச்சலும், இருத்தல், பொறுமை | Ends on the tiṇai உரிப்பொருள்; check the term. |
+| 261 | `COPY.world.zones.mullai.theme` | காடும் மேய்ச்சலும், இருத்தல், பொறுமை | Includes the tiṇai உரிப்பொருள் (`இருத்தல்`); check the term. |
 
 ### சங்க அறிவு நூலகம் (pre-reads)
 

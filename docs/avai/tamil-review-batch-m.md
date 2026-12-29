@@ -5,7 +5,7 @@
 
 ## What the batch settles
 
-1. **Tiṇai uripporul terms match the corpus.** Each zone's theme ends on its own tiṇai's uripporul: ஊடல் (மருதம் 247), இரங்கல் (நெய்தல் 249), பிரிதல் (பாலை 253), புணர்தல் (குறிஞ்சி 257), இருத்தல் (முல்லை 261).
+1. **Tiṇai uripporul terms match the corpus.** Each zone's theme carries its own tiṇai's uripporul: ஊடல் (மருதம் 247, final), இரங்கல் (நெய்தல் 249, final), பிரிதல் (பாலை 253, followed by தாங்குதல்), புணர்தல் (குறிஞ்சி 257, followed by மலைச் சூழல்), இருத்தல் (முல்லை 261, followed by பொறுமை).
 2. **The சுவடி lead is true for an ask session too.** Row 274 said `அவை நிறைவுற்றது`, but the same leaf renders on a record where only one poet answered. It now says `உரையாடல் நிறைவுற்றது` with `உரைகளும் தொகுப்புரையும்`, which is true for both sessions.
 3. **`மணித்துளி` for minute** (265) and `ஏடு` for one leaf (275), `படம்` for the saved image (279): native words, no loan.
 
@@ -20,15 +20,15 @@
 | 250 | `COPY.world.zones.puram.name` | புறக் கூடம் | ok | Gallery name; `கூடம்` = hall inside the world (batch L). |
 | 251 | `COPY.world.zones.puram.theme` | தலைமை, கொடை, போர், புகழ் | ok | Four puram themes. |
 | 252 | `COPY.world.zones.palai.name` | பாலை | ok | Tiṇai name. |
-| 253 | `COPY.world.zones.palai.theme` | வறண்ட வழி, பிரிதல், தாங்குதல் | ok | Ends on பாலை's uripporul. |
+| 253 | `COPY.world.zones.palai.theme` | வறண்ட வழி, பிரிதல், தாங்குதல் | ok | Includes பாலை's uripporul (`பிரிதல்`). |
 | 254 | `COPY.world.zones.commons.name` | கற்றல் முற்றம் | ok | Names the learning courtyard. |
 | 255 | `COPY.world.zones.commons.theme` | நூலகம், கற்றல், படைப்பு | ok | Three activities of the commons. |
 | 256 | `COPY.world.zones.kurinji.name` | குறிஞ்சி | ok | Tiṇai name. |
-| 257 | `COPY.world.zones.kurinji.theme` | மலை வழிகள், புணர்தல், மலைச் சூழல் | ok | Ends on குறிஞ்சி's uripporul. |
+| 257 | `COPY.world.zones.kurinji.theme` | மலை வழிகள், புணர்தல், மலைச் சூழல் | ok | Includes குறிஞ்சி's uripporul (`புணர்தல்`). |
 | 258 | `COPY.world.zones.agam.name` | அகக் கூடம் | ok | Gallery name; as 250. |
 | 259 | `COPY.world.zones.agam.theme` | காதல், உணர்வு, உள்ளம் | ok | Three akam themes. |
 | 260 | `COPY.world.zones.mullai.name` | முல்லை | ok | Tiṇai name. |
-| 261 | `COPY.world.zones.mullai.theme` | காடும் மேய்ச்சலும், இருத்தல், பொறுமை | ok | Ends on முல்லை's uripporul. |
+| 261 | `COPY.world.zones.mullai.theme` | காடும் மேய்ச்சலும், இருத்தல், பொறுமை | ok | Includes முல்லை's uripporul (`இருத்தல்`). |
 | 262 | `COPY.library.title` | சங்க அறிவு நூலகம் | ok | Library name. |
 | 263 | `COPY.library.lead` | மூன்று நாளுக்கு ஒரு முன்வாசிப்பு. அவைக்கு வருமுன் படித்து வாருங்கள். | ok | States the cadence and the purpose. |
 | 264 | `COPY.library.next` | அடுத்த முன்வாசிப்பு 1 அன்று | ok | Rendered with the date argument; `அன்று` after the date is correct. |

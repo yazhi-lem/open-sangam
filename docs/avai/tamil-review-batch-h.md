@@ -1,6 +1,6 @@
 # அவை — batch H Tamil copy decisions (rows 1–12 and 61–69)
 
-**Status: decisions recorded; the sign-off fields are in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md)** · **Issue: #268** · **Rows: 1–12, 61–69 (22 numbered, 20 live)** · **Recorded: 2026-12-29**
+**Status: decisions recorded; the sign-off fields are in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md)** · **Issue: #268** · **Rows: 1–12, 61–69 (21 numbered, 19 live)** · **Recorded: 2026-12-29**
 **Scope:** pass 3, "names and labels" part 1 — the app name, tabs, status line and the home screen (1–12, 61–69). Method and rubric: [`tamil-review-packet.md`](tamil-review-packet.md).
 
 ## What the batch settles
@@ -34,7 +34,7 @@
 | 68 | `COPY.homeView.allRecords` | எல்லாப் பதிவுகளும் | ok | Link label; `எல்லா` + doubling `ப்` correct before `பதிவுகளும்`. |
 | 69 | `COPY.homeView.guide` | வழிகாட்டியை மீண்டும் காண் | ok | Same `காண்` verb as 57/60. |
 
-Totals: **20 ok · 0 replace · 2 removed (already out of code).**
+Totals: **19 live ok · 0 replace · 2 removed (marked ok, already out of code).**
 
 ## Replacements in code
 

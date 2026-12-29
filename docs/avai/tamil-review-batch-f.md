@@ -20,7 +20,7 @@
 | 75 | `COPY.ask.empty` | 1 உங்கள் வினாவுக்குக் காத்திருக்கிறார். | ok | Rendered with the poet's name; verb-final. |
 | 76 | `COPY.ask.tryThese` | இவற்றில் ஒன்றைக் கேட்கலாம் | ok | Invites the suggested-topic list below it. |
 | 77 | `COPY.ask.abstained` | சான்று போதாமையால் விடை தவிர்க்கப்பட்டது | replace: `சான்று போதாமையால் புலவர் விலகி நின்றார்` | Blocker — a second abstention phrase where rows 168 and 191 already use this one (batch A rule 3). |
-| 78 | `COPY.ask.cited` | சான்றுகள் | ok | Same word as the launcher (row 100/`cited`). |
+| 78 | `COPY.ask.cited` | சான்றுகள் | ok | Same word as the launcher's `COPY.ta.cited` (`FloatingAvai.jsx`). |
 | 79 | `COPY.ask.newThread` | புதிய உரையாடல் | ok | Matches the records list wording (101 says புதிய தலைப்பு for a discussion). |
 | 80 | `COPY.ask.toRecord` | பதிவாகக் காண் | ok | Same `காண்` verb as 57/60. |
 | 81 | `COPY.ask.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | ok | The reference sentence for offline copy; row 187 and (after this batch) 213 match it. |
