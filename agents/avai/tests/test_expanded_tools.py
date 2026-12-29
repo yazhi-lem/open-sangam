@@ -20,6 +20,71 @@ def test_analyze_word_etymology():
         assert "matchedLines" in first
 
 
+@pytest.mark.parametrize("query", ["", "   ", "\u200c", "\u200d", "\u200c   \u200d"])
+def test_analyze_word_etymology_blank_or_joiner_query_returns_empty(query):
+    result = analyze_word_etymology(query)
+    assert result == {"queryWord": query, "totalOccurrences": 0, "verses": []}
+
+
+def test_analyze_word_etymology_normalizes_zwnj_and_nfd():
+    import unicodedata
+
+    baseline = analyze_word_etymology("காந்தள்")
+    assert baseline["totalOccurrences"] > 0
+    for variant in ("கா\u200cந்தள்", unicodedata.normalize("NFD", "காந்தள்")):
+        result = analyze_word_etymology(variant)
+        assert result["totalOccurrences"] == baseline["totalOccurrences"]
+        assert [v["verseId"] for v in result["verses"]] == [
+            v["verseId"] for v in baseline["verses"]
+        ]
+
+
+def test_analyze_word_etymology_excludes_colophon_and_preserves_dividers(monkeypatch):
+    from avai.tools import analysis
+
+    assert analyze_word_etymology("கபிலர்")["totalOccurrences"] == 0
+
+    fake_index = {
+        "synth_002": {
+            "poem": "kurunthokai",
+            "tinai": "kurinji",
+            "poet": "கபிலர்.",
+            "lines": [
+                {"lineNumber": 1, "text": "காந்தள் மலர்", "words": [{"form": "கா\u200cந்தள்", "root": "காந்தள்"}]},
+                {"lineNumber": 2, "text": "- கபிலர்."},
+                {"lineNumber": 3, "text": "   "},
+            ],
+        },
+        "synth_001": {
+            "poem": "kurunthokai",
+            "tinai": "kurinji",
+            "poet": "கபிலர்.",
+            "lines": [
+                {"lineNumber": 1, "text": "காந்தள் வேலி", "words": []},
+                {"lineNumber": 2, "text": "---------"},
+            ],
+        },
+    }
+    monkeypatch.setattr(analysis, "_VERSE_INDEX", fake_index)
+
+    assert analyze_word_etymology("கபிலர்")["totalOccurrences"] == 0
+    divider = analyze_word_etymology("---")
+    assert [v["verseId"] for v in divider["verses"]] == ["synth_001"]
+    assert divider["verses"][0]["matchedLines"][0]["text"] == "---------"
+
+    ordered = analyze_word_etymology("காந்தள்")
+    assert [v["verseId"] for v in ordered["verses"]] == ["synth_001", "synth_002"]
+    assert len(ordered["verses"][1]["matchedLines"][0]["matchedWords"]) == 1
+
+
+def test_analyze_word_etymology_is_deterministic():
+    first = analyze_word_etymology("காந்தள்")
+    second = analyze_word_etymology("காந்தள்")
+    assert first == second
+    ids = [v["verseId"] for v in first["verses"]]
+    assert ids == sorted(ids)
+
+
 def test_analyze_prosody_valid():
     result = analyze_prosody("kurunthokai_001")
     assert "error" not in result

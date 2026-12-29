@@ -4,7 +4,7 @@ import re
 import unicodedata
 from typing import Optional
 
-from .corpus import _VERSE_INDEX, get_verse
+from .corpus import _VERSE_INDEX, get_verse, normalize_tamil_text
 from .retrieval import graphemes
 
 # Assigned Tamil base letters (independent vowels, consonants, the aytham, and
@@ -69,17 +69,31 @@ def analyze_word_etymology(word: str) -> dict:
     Returns:
         dict containing total occurrences, matched forms, verse instances, and glosses.
     """
-    word_clean = word.strip().lower()
+    word_clean = normalize_tamil_text(word).strip().lower()
+    if not word_clean:
+        return {"queryWord": word, "totalOccurrences": 0, "verses": []}
+
     occurrences = []
-    
-    for verse_id, verse in _VERSE_INDEX.items():
+
+    for verse_id in sorted(_VERSE_INDEX):
+        verse = _VERSE_INDEX[verse_id]
         matched_lines = []
-        for line in verse.get("lines", []):
+        raw_lines = [
+            line for line in verse.get("lines", []) if (line.get("text") or "").strip()
+        ]
+        kept_count = len(
+            _strip_trailing_colophon([line.get("text", "").strip() for line in raw_lines])
+        )
+        for line in raw_lines[:kept_count]:
             line_text = line.get("text", "")
-            if word_clean in line_text.lower():
+            if word_clean in normalize_tamil_text(line_text).lower():
                 matched_words = [
                     w for w in line.get("words", [])
-                    if word_clean in w.get("form", "").lower() or (w.get("root") and word_clean in w.get("root").lower())
+                    if word_clean in normalize_tamil_text(w.get("form", "")).lower()
+                    or (
+                        w.get("root")
+                        and word_clean in normalize_tamil_text(w.get("root")).lower()
+                    )
                 ]
                 matched_lines.append({
                     "lineNumber": line.get("lineNumber"),
