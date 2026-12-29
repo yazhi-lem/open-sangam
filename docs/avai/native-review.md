@@ -10,7 +10,7 @@ second worksheet to find. Code cannot sign any of them.
 | Surface | File the reviewer edits | Sign-off field | Owning issue | Opened by |
 |---|---|---|---|---|
 | App copy — 224 live rows from `avaiCouncil.js` (§ Strings 169 of 171, rows 8 and 9 removed, plus 55 in § அவை மண்டபம்) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md), walked through by [`tamil-review-packet.md`](tamil-review-packet.md) | `Reviewer:` / `Signed:` | #214 | valav-lem |
-| App surface — 46 rows (launcher, முப்பால் verdict, fallbacks, roster, page title) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings | same two fields | #214 | valav-lem |
+| App surface — 45 rows (launcher, முப்பால் verdict, fallbacks, roster, page title; row 192 removed in batch A) | [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings | same two fields | #214 | valav-lem |
 | Pure-Tamil lexicon — 63 loans, 6 allowed, **0 `reviewed`** | `data/knowledge/tani_tamil_lexicon.json` → `review`, per-entry `reviewed` | `reviewer`, `signed_off` | #156 (B4) | PREETHI2107 |
 | Gate reason strings — 23 (5 அறம் · 10 பொருள் · 3 இன்பம் templates, 5 status names) | `agents/avai/reasons_ta.py` | sign-off record in the PR that flips them | #156 | PREETHI2107 |
 | Canonical collection totals — 4 works (kurunthokai 401 · natrinai 400 · ainkurunooru 500 · purananooru 400) cited from documented editions, `reviewStatus: reviewed`, reviewed by PREETHI2107 on 2026-12-15 | `data/knowledge/collection_facts.json` | `countSource`, `reviewStatus`, `reviewer` / `reviewedOn` | #197 | parottaaah |
