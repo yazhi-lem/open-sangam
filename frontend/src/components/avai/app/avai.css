@@ -1168,7 +1168,39 @@ textarea.av-field {
     left: 0.75rem;
     right: 0.75rem;
     max-width: none;
-    bottom: 3.7rem;
+    bottom: 4.6rem;
+  }
+}
+
+/* The stone switch sits in the bottom-left corner; on narrow phones the
+   44px-button dock stops clearing it — measured, the dock starts ~50px
+   inside the switch box at 360px and ~20px at 390px. Start the dock to the
+   right of the switch and let it scroll horizontally when it no longer
+   fits (the same pattern .av-space-views uses). The focus card keeps 8px
+   clear of the taller dock. */
+@media (max-width: 420px) {
+  .av-space-dock {
+    /* Clear of the switch box, not just its svg. The box is ~57.2px wide at
+       the 18px root: 0.2rem padding each side plus the ~50px "கேள்" tag under
+       the figure, which is wider than the 46px svg (its rotated bbox is 48px).
+       With the switch's 0.65rem left inset that ends at 68.9px, so 3.6rem
+       (64.8px) from the dock's left edge reserves 0.4rem padding + ~50px tag
+       + ~7.6px slack for the rotation and font fallback, then 8px of air:
+       0.65rem + 3.6rem + 8px = 84.5px, leaving 15.6px clear in the rendered
+       page. */
+    left: calc(0.65rem + 3.6rem + 8px);
+    right: 0.6rem;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .av-space-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .av-space-dock > .av-space-btn {
+    flex: 0 0 auto;
   }
 }
 
@@ -1199,7 +1231,7 @@ textarea.av-field {
 .av-focus-card {
   position: absolute;
   left: 5.4rem;
-  bottom: 4.1rem;
+  bottom: 4.6rem;
   z-index: 4;
   max-width: 19rem;
   padding: 0.7rem 2.2rem 0.75rem 0.85rem;
