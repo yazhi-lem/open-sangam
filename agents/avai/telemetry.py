@@ -304,6 +304,13 @@ def timer(name: str, **labels: Any) -> Iterator[dict[str, Any]]:
 # --- HTTP middleware -----------------------------------------------------
 
 
+def route_label(request: Request) -> str:
+    """Return the matched route template, or ``unmatched`` to avoid raw path leaks."""
+    route = request.scope.get("route")
+    path = getattr(route, "path", None)
+    return path if isinstance(path, str) and path else "unmatched"
+
+
 class TelemetryMiddleware(BaseHTTPMiddleware):
     """Bind request/trace ids, log one structured access record, add headers."""
 
@@ -312,7 +319,7 @@ class TelemetryMiddleware(BaseHTTPMiddleware):
         ctx = bind_request_context(
             request_id=request.headers.get(REQUEST_ID_HEADER) or new_request_id(),
             trace_id=trace_id,
-            route=request.url.path,
+            route="",
         )
         start = time.monotonic()
         logger = logging.getLogger("avai.access")
@@ -322,6 +329,7 @@ class TelemetryMiddleware(BaseHTTPMiddleware):
             status_code = response.status_code
             return response
         except Exception:
+            ctx.route = route_label(request)
             logger.exception(
                 "request failed",
                 extra={
@@ -334,6 +342,7 @@ class TelemetryMiddleware(BaseHTTPMiddleware):
             inc("avai_http_errors_total", route=ctx.route)
             raise
         finally:
+            ctx.route = route_label(request)
             elapsed_ms = round((time.monotonic() - start) * 1000, 3)
             inc("avai_http_requests_total", route=ctx.route, status=str(status_code))
             observe("avai_http_duration_ms", elapsed_ms, route=ctx.route)
@@ -378,6 +387,7 @@ __all__ = [
     "request_log_fields",
     "reset_metrics",
     "reset_request_context",
+    "route_label",
     "set_request_identity",
     "snapshot",
     "timer",
