@@ -1719,29 +1719,6 @@ textarea.av-field {
   bottom: calc(var(--av-tabbar) + env(safe-area-inset-bottom) + 4.65rem);
 }
 
-/* The 44px touch target widened the dock (now ~330px at the 18px phone root).
-   The dock is right-anchored and the stone is pinned bottom-left, so below
-   ~410px they cannot share the bottom strip: at 360px the dock starts at 19px
-   while the stone's box ends at ~69px (its tag under the figure is wider than
-   the 46px svg), so the stone - z-index 45 over the dock's 3 - covered the
-   dock's first button. That ~50px cannot be won back from gap or padding
-   without dropping a target under 44px, so separate them on the vertical axis
-   instead: the same lift the composer state above already does.
-
-   Known and not fixed here: at 320px the dock is wider than the viewport on its
-   own (7 x 44px cannot shrink), so its left edge clips ~21px off-screen. That
-   is a dock-layout question, not this overlap, and needs its own decision.
-
-   Scoped to `.av-mandapam` because only the mandapam mounts the dock:
-   `data-in-mandapam` is also true on /avai/home and /avai/read, which have no
-   dock to collide with. The lift is (0,3,0), so it outranks the composer rule
-   (0,2,0) and the bare `.av-stone-switch` (0,1,0) without needing !important. */
-@media (max-width: 700px) {
-  .avai-app:has(.av-mandapam) .av-stone-switch {
-    bottom: calc(var(--av-tabbar) + env(safe-area-inset-bottom) + 4.2rem);
-  }
-}
-
 @media (max-width: 51.99rem) {
   .av-stone-switch {
     left: 0.65rem;
