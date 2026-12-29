@@ -135,11 +135,13 @@ function geometryAt(vw, { coarse = false, buttonPx = 44 } = {}) {
   assert.ok(dock.gap && dock.padding, `dock geometry not parsed at ${vw}px`)
 
   const gap = toPx(dock.gap, root)
-  const pad = toPx(dock.padding, root)
+  const padX = toPx(dock['padding-inline'] ?? dock.padding, root)
+  const padY = toPx(dock['padding-block'] ?? dock.padding, root)
   const border = leadingPx(dock.border)
   const right = dock.right ? toPx(dock.right, root) : null
+  const spacer = declsFor(appRules, vw, '.av-space-dock::after', coarse)
 
-  const dockWidth = BUTTONS * buttonPx + (BUTTONS - 1) * gap + 2 * pad + 2 * border
+  const dockWidth = BUTTONS * buttonPx + (BUTTONS - 1) * gap + 2 * padX + 2 * border
   const leftInset = dock.left && dock.left !== 'auto' ? toPx(dock.left, root) : null
   const left =
     leftInset !== null
@@ -154,7 +156,7 @@ function geometryAt(vw, { coarse = false, buttonPx = 44 } = {}) {
   const available =
     leftInset !== null && right !== null ? vw - leftInset - right : vw - (right ?? 0)
   const dockBottom = toPx(dock.bottom, root)
-  const dockTop = dockBottom + 2 * border + 2 * pad + buttonPx
+  const dockTop = dockBottom + 2 * border + 2 * padY + buttonPx
 
   const switchLeft = toPx(sw.left, root)
   const swPad = toPx(sw.padding, root) ?? 0
@@ -172,6 +174,8 @@ function geometryAt(vw, { coarse = false, buttonPx = 44 } = {}) {
     dockWidth,
     dockLeft: left,
     dockTop,
+    padY,
+    spacerContent: spacer.content ?? null,
     leftInset,
     available,
     switchRight,
@@ -210,6 +214,15 @@ test('a dock too wide for the gap scrolls; it never clips or hides a control', (
     )
     assert.equal(g.overflowX, 'auto', `at ${vw}px the dock must scroll, not clip`)
     assert.equal(g.childFlex, '0 0 auto', 'dock buttons keep their width; none is squeezed below 44px')
+    // overflow-x: auto also clips vertically, so the padding has to leave room
+    // for the 2px focus outline + 2px offset (4px) with margin to spare.
+    assert.ok(
+      g.padY - 4 >= 2,
+      `at ${vw}px dock padding-block is ${g.padY.toFixed(1)}px — only ${(g.padY - 4).toFixed(1)}px left for the focus ring`,
+    )
+    // A spacer keeps the last button off the pill edge when the browser drops
+    // padding-right at the scroll end.
+    assert.equal(g.spacerContent, "''", 'the dock keeps a trailing scroll spacer')
   }
 })
 

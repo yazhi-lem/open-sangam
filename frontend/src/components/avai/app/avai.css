@@ -1168,7 +1168,9 @@ textarea.av-field {
     left: 0.75rem;
     right: 0.75rem;
     max-width: none;
-    bottom: 4.6rem;
+    /* bottom comes from the base rule below: same specificity, later in the
+       file, so that one is the one that wins. Keeping it only there stops the
+       two from drifting apart. */
   }
 }
 
@@ -1193,10 +1195,21 @@ textarea.av-field {
     justify-content: flex-start;
     overflow-x: auto;
     scrollbar-width: none;
+    /* overflow-x: auto promotes overflow-y to auto too. 0.26rem (4.68px) of
+       padding left only ~0.7px for the 2px outline + 2px offset of
+       :focus-visible; 0.4rem leaves 3.2px so the ring is not clipped. */
+    padding-block: 0.4rem;
   }
 
   .av-space-dock::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Flex containers with overflow-x: auto drop padding-right at the scroll
+     end in some browsers; a spacer keeps the last button off the pill edge. */
+  .av-space-dock::after {
+    content: '';
+    flex: 0 0 0.26rem;
   }
 
   .av-space-dock > .av-space-btn {
