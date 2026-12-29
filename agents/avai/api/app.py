@@ -944,7 +944,9 @@ def _require_records_admin(http_request: Request) -> None:
         raise HTTPException(status_code=404, detail="Not Found")
     provided = http_request.headers.get("x-avai-admin-token", "")
     if not hmac.compare_digest(provided, expected):
-        telemetry.inc("avai_auth_failures_total", route=http_request.url.path)
+        telemetry.inc(
+            "avai_auth_failures_total", route=telemetry.route_label(http_request)
+        )
         raise HTTPException(status_code=403, detail="Listing records needs the operator token.")
 
 
