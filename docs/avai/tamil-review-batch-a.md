@@ -1,6 +1,7 @@
 # அவை — batch A Tamil copy decisions (rows 179–197)
 
-**Status: decisions recorded, unsigned** · **Issue: #261** · **Rows: 179–197 (19)** · **Recorded: 2026-12-21**
+**Status: decisions recorded** · **Issue: #261** · **Rows: 179–197 (19)** · **Recorded: 2026-12-21**
+**Later note (2026-12-29):** the worksheet was signed in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) (`Reviewer: Preethi`, `Signed: 2026-12-29`) after batches B–M were recorded, so the "unsigned" sentences below describe the 2026-12-21 state. The decisions in this file stand.
 **Scope:** one decision per row of [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings, rows 179–197 — pass 1, "when nothing works": the floating launcher and the முப்பால் verdict labels. Method and rubric: [`tamil-review-packet.md`](tamil-review-packet.md).
 
 This file records what the reviewer decided for one batch. It signs nothing:

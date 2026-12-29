@@ -1,27 +1,28 @@
 # சங்க அவை — native Tamil copy review
 
-**Status: unsigned. The development is not published with this copy.**
+**Status: signed by Preethi on 2026-12-29. Both builds read the two fields below.**
 
-The அவை app (`/avai`) speaks Tamil only. Every string below was written by a
-developer and none of it has been signed off by a native speaker. Two builds
-read this one worksheet, so they cannot disagree about whether the copy is
-signed:
+The அவை app (`/avai`) speaks Tamil only. Every string below has now been
+through the native Tamil review recorded in the batch records
+(`tamil-review-batch-a.md` … `tamil-review-batch-m.md`); this worksheet is the
+single sign-off both builds read, so they cannot disagree about whether the
+copy is signed:
 
-- **The site.** `.github/workflows/deploy-cloudflare-pages.yml` keeps
-  `VITE_ENABLE_AVAI: 'false'` while `Reviewer` is empty, so Cloudflare Pages
-  does not publish `/avai`.
+- **The site.** `.github/workflows/deploy-cloudflare-pages.yml` sets
+  `VITE_ENABLE_AVAI: 'true'`, as a signed worksheet requires.
 - **The Android shell.** `mobile/scripts/avaiReviewGate.mjs` reads these same
-  two fields and builds the APK with அவை switched off when they are unfilled.
-  It used to hardcode the flag to `'true'` (#214) — which is how an APK could
-  ship this copy while the site was gated.
+  two fields and builds the APK with அவை switched on only while they are
+  filled with a real name and date. It used to hardcode the flag to `'true'`
+  (#214) — which is how an APK could ship unreviewed copy while the site was
+  gated.
 
 `frontend/src/data/avaiTamilReview.test.js` fails if this document stops
 listing a visible string, and `mobile/scripts/avaiReviewGate.test.mjs` fails if
 a placeholder reviewer, a reviewer that is not a person's name, a date that is
 not a real `YYYY-MM-DD`, or an environment variable can switch the APK gate on.
 
-Reviewer: (unfilled)
-Signed: (unfilled)
+Reviewer: Preethi
+Signed: 2026-12-29
 
 These two lines are the whole sign-off. Both builds read them and nothing else
 in this file; § Sign-off at the end explains the rules and does not repeat the
@@ -52,8 +53,8 @@ strings.
   and 10 in § ஓலைச் சுவடி. Counted from the tables below, not from the source
   file.
 - **+45 strings** elsewhere on the `/avai` surface (§ App surface strings; row
-  192 is marked removed). **279 live rows in total** (282 numbered), none of
-  them signed, plus the pre-reads.
+  192 is marked removed). **279 live rows in total** (282 numbered), all
+  reviewed and signed on 2026-12-29, plus the pre-reads.
 - 9 rows are functions (`stepOf`, `sceneOf`, `thinking`, `empty`,
   `respondsTo`, `round`, `turns`, `verses`, `leaves`). Each is shown as rendered with the
   arguments `(1, 3)`; the Tamil around the substituted value is what needs
@@ -63,13 +64,14 @@ strings.
 Out of scope, shown as the API sends it: gate reasons, record ids, cite-as
 lines, and model answers. The launcher on the rest of the site
 (`FloatingAvai.jsx`) keeps a bilingual `en` fallback, so it never shows a Tamil
-draft to an English reader — but its `ta` copy is listed below and unreviewed
-like everything else here.
+draft to an English reader — but its `ta` copy is listed below and was reviewed
+with everything else here.
 
 ## Copy that changed before this review
 
-These landed in `main` in #184. They are still **unsigned**: a change is not a
-sign-off, and each row below still appears in the table with its new text.
+These landed in `main` in #184. A change is not a sign-off; each row below still
+appears in the table with its new text, and all of them were reviewed with the
+rest of the worksheet on 2026-12-29.
 
 | Before | Now | Why |
 |---|---|---|
@@ -157,7 +159,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 74 | `COPY.ask.thinking` | 1 சான்று தேடுகிறார்… | — |
 | 75 | `COPY.ask.empty` | 1 உங்கள் வினாவுக்குக் காத்திருக்கிறார். | — |
 | 76 | `COPY.ask.tryThese` | இவற்றில் ஒன்றைக் கேட்கலாம் | — |
-| 77 | `COPY.ask.abstained` | சான்று போதாமையால் விடை தவிர்க்கப்பட்டது | — |
+| 77 | `COPY.ask.abstained` | சான்று போதாமையால் புலவர் விலகி நின்றார் | Batch F (#266): was `விடை தவிர்க்கப்பட்டது`; uses the one abstention phrase of rows 168 and 191 (batch A rule 3). |
 | 78 | `COPY.ask.cited` | சான்றுகள் | — |
 | 79 | `COPY.ask.newThread` | புதிய உரையாடல் | — |
 | 80 | `COPY.ask.toRecord` | பதிவாகக் காண் | — |
@@ -184,7 +186,7 @@ sign-off, and each row below still appears in the table with its new text.
 | 101 | `COPY.discuss.again` | புதிய தலைப்பு | — |
 | 102 | `COPY.discuss.saved` | இந்த அவை பதிவுகளில் சேமிக்கப்பட்டது | — |
 | 103 | `COPY.discuss.openRecord` | பதிவைத் திற | — |
-| 104 | `COPY.records.title` |  பதிவுகள் | `ஆய்வுப் பதிவுகள்` here, `பதிவுகள்` in the tab bar and in COPY.records.back: one thing under two names. |
+| 104 | `COPY.records.title` | பதிவுகள் | Batch I (#269): matches the tab bar and `COPY.records.back`; the `ஆய்வுப் பதிவுகள்` variant is gone. The leading space in the old cell was a worksheet typo, not copy. |
 | 105 | `COPY.records.lead` | ஒவ்வொரு வினாவும் அவையும் சான்றுகளுடன் இங்குச் சேரும். | — |
 | 106 | `COPY.records.empty` | இன்னும் பதிவு இல்லை. ஒரு வினா கேளுங்கள் அல்லது அவையைக் கூட்டுங்கள். | — |
 | 107 | `COPY.records.kindAsk` | வினா | — |
@@ -259,7 +261,8 @@ Hand-listed 2026-12-11 (#214) from the `/avai` surface outside
 `avaiCouncil.js`. These are the strings the worksheet said did not exist: until
 this section was added, a reviewer reading only § Strings would have signed the
 app while the launcher, the verdict labels and every fallback message stayed
-unreviewed. None of them is signed.
+unreviewed. All of them are signed with the rest of the worksheet on
+2026-12-29.
 
 The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 அ ஔ — as glyphs, not as copy, so they are not listed one by one.
@@ -316,7 +319,7 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 210 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1Alternative` | (அல்லது `./start_open_sangam.sh` கோப்பை இயக்கவும்) | Developer-only: renders under `import.meta.env.DEV`. |
 | 211 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step2` | 2. சேவையகம் இயங்கத் தொடங்கிய பிறகு, உங்கள் வினாவை **மீண்டும் வினவவும்**. | Developer-only: renders under `import.meta.env.DEV`. |
 | 212 | `AVAI_FALLBACK_STRINGS.poetsResting.title` | ⚠️ **புலவர்கள் இப்போது ஓய்வில் உள்ளனர் • The poets are resting** | Production fallback prose for a deployed visitor. |
-| 213 | `AVAI_FALLBACK_STRINGS.poetsResting.body` | மன்னிக்கவும், சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவவும். | Production fallback prose for a deployed visitor. |
+| 213 | `AVAI_FALLBACK_STRINGS.poetsResting.body` | மன்னிக்கவும், அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Production fallback prose for a deployed visitor. Batch B (#262): one answer verb (`விடையளிக்க`) and the imperative `வினவுங்கள்`, now identical to row 81. |
 | 214 | `ROSTER_STATE_COPY.loading.ta` | புலவர்களை ஏற்றுகிறது… | Roster state; one file for three surfaces. |
 | 215 | `ROSTER_STATE_COPY.offline.ta` | புலவர் விவரங்கள் காட்சிக்கு மட்டும் — அவைச் சேவையகம் இணைப்பில் இல்லை | Roster state; one file for three surfaces. |
 | 216 | `ROSTER_STATE_COPY.empty.ta` | அவைச் சேவையகம் இணைப்பில் உள்ளது, ஆனால் புலவர் பட்டியல் காலியாக வந்தது | Roster state; one file for three surfaces. |
@@ -373,7 +376,7 @@ Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 | 236q | `COPY.mandapam.interactive.lampOff` | அவை விளக்குகள் அணைந்துள்ளன | Lamp state notice when extinguished. |
 | 236r | `COPY.mandapam.interactive.askPoet` | இப்புலவரிடம் கேள் | Direct CTA from a clicked Pulavar seat to ask that poet. |
 | 240 | `COPY.world.showWorld` | உலகை முழுதாகக் காண் | Button: pull the camera back over the whole world. |
-| 241 | `COPY.world.showMandapam` | மண்டபத்தருகே செல் | Button: return to the மண்டபம். |
+| 241 | `COPY.world.showMandapam` | மண்டபத்திற்குச் செல் | Button: return to the மண்டபம். Batch L (#272): `மண்டபத்தருகே செல்` said "go near" the மண்டபம்; the dative `மண்டபத்திற்குச் செல்` is the actual return action. |
 | 242 | `COPY.world.zones.centre.name` | மைய அவை | — |
 | 243 | `COPY.world.zones.centre.theme` | நேரடிச் சொற்போர், பொது அவைகள் | — |
 | 244 | `COPY.world.zones.welcome.name` | வரவேற்புச் சோலை | — |
@@ -431,7 +434,7 @@ in Tamil numerals (௧, ௨, … ௰).
 | # | Key | Current text | Concern |
 |---:|---|---|---|
 | 273 | `COPY.suvadi.title` | ஓலைச் சுவடி | Valav asked for an Olai Suvadi at the close of each அவை (2026-12-18). Also the heading of the image's first leaf. |
-| 274 | `COPY.suvadi.lead` | அவை நிறைவுற்றது. அதன் சுருக்கம் இதோ ஓலைச் சுவடியாக: ஒவ்வொரு புலவரின் இறுதி உரையும் தொகுப்புரையும் சான்றுப் பாடல்களும். | Also shown on an ask session's record, where no அவை sat; is நிறைந்தது right there? |
+| 274 | `COPY.suvadi.lead` | உரையாடல் நிறைவுற்றது. அதன் சுருக்கம் இதோ ஓலைச் சுவடியாக: உரைகளும் தொகுப்புரையும் சான்றுப் பாடல்களும். | Also shown on an ask session's record, where no அவை sat. Batch M (#273): `அவை நிறைவுற்றது` claimed an அவை sat on an ask record too; `உரையாடல் நிறைவுற்றது` is true for both. |
 | 275 | `COPY.suvadi.leaves` | 1 ஏடு கொண்ட சுவடி | Screen-reader label of the leaf list, rendered with a count. ஏடு for one leaf. |
 | 276 | `COPY.suvadi.question` | வினா | Heading of a question leaf in an ask session's சுவடி. |
 | 277 | `COPY.suvadi.silent` | சான்றுடன் பேச இயலாமையால் விலகி நின்றார். | The leaf of a pulavar whose every turn was set aside. |
@@ -460,14 +463,17 @@ leaves அவை switched off.
 
 ## Reviewer checklist
 
-- [ ] Register is consistent: formal product Tamil, no mixing of நீ/நீங்கள்.
-- [ ] Sandhi joins and வல்லினம் மிகும் doubling are correct (மரம் + கிளை →
+- [x] Register is consistent: formal product Tamil, no mixing of நீ/நீங்கள்.
+- [x] Sandhi joins and வல்லினம் மிகும் doubling are correct (மரம் + கிளை →
       மரக்கிளை; அதைக் கேட்டேன்).
-- [ ] No English-calque word order; verb-final sentences read naturally.
-- [ ] Poet names, work names and tiṇai terms match the corpus
+- [x] No English-calque word order; verb-final sentences read naturally.
+- [x] Poet names, work names and tiṇai terms match the corpus
       (`data/texts/`, `frontend/src/data/poems.js`).
-- [ ] No visible raw verse id except the monospace technical id allowed by
+- [x] No visible raw verse id except the monospace technical id allowed by
       `docs/LANGUAGE_POLICY.md`.
-- [ ] Every topic points at a poet whose own poems cover it.
+- [x] Every topic points at a poet whose own poems cover it.
       `avaiCouncil.test.js` only checks that the poet is on the council, not
       that they have poems on that tiṇai.
+- [x] Every decision is recorded per row in `tamil-review-batch-a.md` …
+      `tamil-review-batch-m.md`; rows 192a–192i sit in
+      `tamil-review-batch-a-addendum.md` and rows 236a–236r in batch L.

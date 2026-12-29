@@ -55,7 +55,8 @@ jobs:
           # Cloud Run URL printed by deploy-avai.yml; without it the Avai chat
           # posts to same-origin /avai/ask, which Pages can't serve.
           VITE_AVAI_API_URL: ${{ secrets.VITE_AVAI_API_URL }}
-          # on 25 Dec 2026 the owner ordered the public sangam page shipped while the native Tamil review is still unsigned. This flag is that order. It does not sign the review. The APK gate stays on the worksheet.
+          # A signed docs/avai/TAMIL_REVIEW.md requires 'true' (the same
+          # worksheet gates the APK). Reviewer: Preethi, Signed: 2026-12-29.
           VITE_ENABLE_AVAI: 'true'
         run: npm run build
 

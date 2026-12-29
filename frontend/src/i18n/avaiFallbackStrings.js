@@ -57,7 +57,7 @@ export const AVAI_FALLBACK_STRINGS = {
   poetsResting: {
     title: '⚠️ **புலவர்கள் இப்போது ஓய்வில் உள்ளனர் • The poets are resting**',
     body:
-      'மன்னிக்கவும், சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவவும்.',
+      'மன்னிக்கவும், அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.',
     english:
       "Sangam Avai can't answer right now — it may be busy or briefly offline. Please try again in a minute. Meanwhile, every verse is still open in the [Library](/book).",
   },

@@ -1,6 +1,6 @@
 # அவை — the app-copy review packet (#214)
 
-**Status: ready to review, unsigned** · **Owner: #214** · **Reviewer: named native reader** · **Batch: 270 live rows**
+**Status: reviewed and signed 2026-12-29** · **Owner: #214** · **Reviewer: Preethi (2026-12-29)** · **Live rows: 279**
 **Scope:** how to review and sign the அவை app's Tamil copy in one sitting. The copy is in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md); the data rows, lexicon, gate reasons and model answers are other threads in [`native-review.md`](native-review.md).
 **Verified:** 2026-12-18 against `2b3f6a90`; every count below is counted from the worksheet's tables, not estimated.
 
@@ -19,10 +19,14 @@ Not row order. A sitting cut short has read what matters.
 | **3. Names and labels** | app name, tabs, home, records, roles, topics, stage and rejection labels | 1–12, 61–69, 104–131, 132–171 | 87 | 40 min |
 | **4. Lore** | modes, மண்டபம், ஔவை உலகம் zones, pre-reads | 218–272 | 55 | 45 min |
 
-272 numbered, **270 live** — rows 8 and 9 are `(removed)`. About **2.5 hours**;
-the estimate is elapsed reading time. Pass 1 is first because a reader who meets
-an error, an empty answer or a silence is the reader about to lose trust, and
-that copy is the least reviewed.
+282 numbered, **279 live** — rows 8 and 9 are `(removed)` and row 192 is
+`(removed)`, plus the 27 lettered rows (192a–192i, 236a–236r). The decisions are
+recorded in [`tamil-review-batch-a.md`](tamil-review-batch-a.md) …
+[`tamil-review-batch-m.md`](tamil-review-batch-m.md); the sign-off is in
+[`TAMIL_REVIEW.md`](TAMIL_REVIEW.md). About **2.5 hours**; the estimate is
+elapsed reading time. Pass 1 is first because a reader who meets an error, an
+empty answer or a silence is the reader about to lose trust, and that copy is
+the least reviewed.
 
 ## Four decisions the copy needs
 
