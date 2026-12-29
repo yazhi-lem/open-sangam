@@ -1,6 +1,6 @@
 # Contributing to Open Sangam
 
-Thank you for helping. This guide has the setup, test and CI commands for each part of the repository. Each block starts from the repository root and includes its own `cd` step.
+Thank you for helping. This guide has the setup, test and CI commands for each part of the repository. Each block starts from the repository root (and changes directory where needed).
 
 To add a work to the library catalog, read [`docs/CONTRIBUTING_LIBRARY.md`](./docs/CONTRIBUTING_LIBRARY.md) instead.
 
