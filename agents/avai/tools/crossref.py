@@ -3,6 +3,7 @@
 from functools import lru_cache
 import re
 import unicodedata
+from .analysis import _strip_trailing_colophon
 from .corpus import _VERSE_INDEX, get_verse
 
 
@@ -64,6 +65,16 @@ def _usable_poet(value) -> str | None:
     return cleaned
 
 
+def _body_text(verse: dict) -> str:
+    """Return ``sangamTamil`` with any trailing poet colophon removed."""
+    lines = [
+        line.strip()
+        for line in (verse.get("sangamTamil") or "").splitlines()
+        if line.strip()
+    ]
+    return "\n".join(_strip_trailing_colophon(lines))
+
+
 def find_parallel_verses(verse_id: str, limit: int = 5) -> list[dict]:
     """Find parallel verses sharing the same tiṇai, poet, or thematic keywords.
 
@@ -77,6 +88,10 @@ def find_parallel_verses(verse_id: str, limit: int = 5) -> list[dict]:
         explicit insufficient-evidence result instead of unsupported
         keyword-only matches.
     """
+    limit = int(limit)
+    if limit <= 0:
+        return []
+
     target = get_verse(verse_id)
     if "error" in target:
         return [target]
@@ -84,10 +99,17 @@ def find_parallel_verses(verse_id: str, limit: int = 5) -> list[dict]:
     target_tinai = _usable_tinai(target.get("tinai"))
     target_poet = _usable_poet(target.get("poet"))
     target_poet_key = _poet_match_key(target_poet) if target_poet else ""
-    target_text = (target.get("sangamTamil") or "").lower()
+    target_text = _body_text(target).lower()
 
-    # Extract candidate keywords (words longer than 3 chars)
-    words = [w.strip(",.-! ") for w in target_text.split() if len(w.strip(",.-! ")) > 3]
+    # Extract deduplicated candidate keywords (words longer than 3 chars),
+    # preserving original verse order.
+    words = list(
+        dict.fromkeys(
+            w.strip(",.-! ")
+            for w in target_text.split()
+            if len(w.strip(",.-! ")) > 3
+        )
+    )
 
     if target_tinai is None and not target_poet_key:
         return [{
@@ -124,7 +146,7 @@ def find_parallel_verses(verse_id: str, limit: int = 5) -> list[dict]:
         if score == 0:
             continue
 
-        v_text = (verse.get("sangamTamil") or "").lower()
+        v_text = _body_text(verse).lower()
         matched_words = [w for w in words if w in v_text]
         if matched_words:
             score += len(matched_words) * 2
@@ -141,6 +163,6 @@ def find_parallel_verses(verse_id: str, limit: int = 5) -> list[dict]:
             "sangamTamilSnippet": (verse.get("sangamTamil") or "")[:100]
         })
 
-    # Sort by relevance score descending
-    parallels.sort(key=lambda x: x["score"], reverse=True)
+    # Sort by relevance score descending, then verseId for deterministic ties.
+    parallels.sort(key=lambda x: (-x["score"], x["verseId"]))
     return parallels[:limit]
