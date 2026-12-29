@@ -677,3 +677,55 @@ def test_bm25_combines_poem_and_verse_ids_filters():
     index = BM25Index(passages)
     ranked = index.search("மலை", limit=5, poem="a", verse_ids={"v2", "v3"})
     assert [i for _, i in ranked] == [2]
+@pytest.mark.parametrize(
+    "alias",
+    [
+        "குறுந்தொகை",      # Tamil display alias
+        "Kurunthokai",      # capitalized canonical id
+        "kurunthogai",      # romanised alias
+        " kurunthokai ",    # whitespace-padded canonical id
+    ],
+)
+def test_retrieve_passages_poem_filter_resolves_work_aliases(alias):
+    expected = retrieve_passages("அருவி", poem="kurunthokai", limit=5)
+    assert expected
+    assert retrieve_passages("அருவி", poem=alias, limit=5) == expected
+
+
+@pytest.mark.parametrize("alias", ["inna narpathu", "Inna Narpathu", "inna-narpathu"])
+def test_retrieve_passages_poem_filter_resolves_spaced_and_hyphenated_ids(alias):
+    expected = retrieve_passages("அருவி", poem="inna-narpathu", limit=5)
+    assert expected
+    assert retrieve_passages("அருவி", poem=alias, limit=5) == expected
+    assert all(r["poem"] == "inna-narpathu" for r in expected)
+
+
+def test_retrieve_passages_exact_reference_with_poem_alias_filter():
+    expected = retrieve_passages("குறுந்தொகை 100", poem="kurunthokai", limit=2)
+    actual = retrieve_passages("குறுந்தொகை 100", poem="குறுந்தொகை", limit=2)
+    assert actual == expected
+    assert actual
+    assert actual[0]["verse_id"] == "kurunthokai_100"
+    assert actual[0]["exact_match"] is True
+
+
+@pytest.mark.parametrize("unknown", ["not-a-work", "unknown"])
+def test_retrieve_passages_unknown_poem_filter_stays_empty(unknown):
+    assert retrieve_passages("அருவி", poem=unknown, limit=5) == []
+
+
+def test_retrieve_passages_ambiguous_poem_filter_stays_unmatched(monkeypatch):
+    import avai.tools.retrieval as retrieval
+
+    # An alias the resolver refuses (unknown or ambiguous) must stay a filter
+    # that matches nothing, never become an unfiltered search.
+    monkeypatch.setattr(retrieval, "resolve_work", lambda value: None)
+    assert retrieval.retrieve_passages("அருவி", poem="ambiguous", limit=5) == []
+    assert retrieval.retrieve_passages("அருவி", poem="குறுந்தொகை", limit=5) == []
+
+
+@pytest.mark.parametrize("empty", [None, ""])
+def test_retrieve_passages_none_and_empty_poem_filter_mean_no_filter(empty):
+    assert retrieve_passages("அருவி", poem=empty, limit=5) == retrieve_passages(
+        "அருவி", limit=5
+    )

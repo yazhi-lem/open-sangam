@@ -32,7 +32,12 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from typing import Any, Optional
 
-from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference
+from ..poem_names import (
+    REFERENCE_REFUSED,
+    REFERENCE_RESOLVED,
+    resolve_reference,
+    resolve_work,
+)
 from .corpus import (
     _VERSE_INDEX,
     _stored_id_verses,
@@ -261,6 +266,8 @@ def retrieve_passages(
         return []
     limit = min(limit, 20)
     poem = poem or None
+    if poem:
+        poem = resolve_work(poem) or poem
     index = _default_index()
 
     exact_passages: list[dict[str, Any]] = []

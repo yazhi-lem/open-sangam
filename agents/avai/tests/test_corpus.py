@@ -771,3 +771,57 @@ def test_search_verses_cache_handles_in_place_mutation(monkeypatch):
     assert replaced_hits == ["kurunthokai_100"]
     inserted_hits = [r["id"] for r in corpus.search_verses("புதியசேர்க்கை", limit=5)]
     assert inserted_hits == ["synth_inplace_001"]
+
+
+@pytest.mark.parametrize(
+    "alias",
+    [
+        "குறுந்தொகை",      # Tamil display alias
+        "Kurunthokai",      # capitalized canonical id
+        "kurunthogai",      # romanised alias
+        " kurunthokai ",    # whitespace-padded canonical id
+    ],
+)
+def test_search_verses_poem_filter_resolves_work_aliases(alias):
+    expected = search_verses("அருவி", poem="kurunthokai", limit=5)
+    assert expected
+    assert search_verses("அருவி", poem=alias, limit=5) == expected
+
+
+@pytest.mark.parametrize("alias", ["inna narpathu", "Inna Narpathu", "inna-narpathu"])
+def test_search_verses_poem_filter_resolves_spaced_and_hyphenated_ids(alias):
+    expected = search_verses("", poem="inna-narpathu", limit=5)
+    assert expected
+    assert search_verses("", poem=alias, limit=5) == expected
+    assert all(r["poem"] == "inna-narpathu" for r in expected)
+
+
+def test_search_verses_exact_reference_with_poem_alias_filter():
+    expected = search_verses("குறுந்தொகை 100", poem="kurunthokai", limit=2)
+    actual = search_verses("குறுந்தொகை 100", poem="குறுந்தொகை", limit=2)
+    assert actual == expected
+    assert actual
+    assert actual[0]["id"] == "kurunthokai_100"
+    assert actual[0]["exact_match"] is True
+
+
+@pytest.mark.parametrize("unknown", ["not-a-work", "unknown"])
+def test_search_verses_unknown_poem_filter_stays_empty(unknown):
+    assert search_verses("அருவி", poem=unknown, limit=5) == []
+
+
+def test_search_verses_ambiguous_poem_filter_stays_unmatched(monkeypatch):
+    import avai.tools.corpus as corpus
+
+    # An alias the resolver refuses (unknown or ambiguous) must stay a filter
+    # that matches nothing, never become an unfiltered search.
+    monkeypatch.setattr(corpus, "resolve_work", lambda value: None)
+    assert corpus.search_verses("அருவி", poem="ambiguous", limit=5) == []
+    assert corpus.search_verses("அருவி", poem="குறுந்தொகை", limit=5) == []
+
+
+@pytest.mark.parametrize("empty", [None, ""])
+def test_search_verses_none_and_empty_poem_filter_mean_no_filter(empty):
+    assert search_verses("அருவி", poem=empty, limit=5) == search_verses(
+        "அருவி", limit=5
+    )

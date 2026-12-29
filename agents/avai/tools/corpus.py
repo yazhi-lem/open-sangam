@@ -7,7 +7,12 @@ import unicodedata
 from pathlib import Path
 from typing import Optional
 
-from ..poem_names import REFERENCE_REFUSED, REFERENCE_RESOLVED, resolve_reference
+from ..poem_names import (
+    REFERENCE_REFUSED,
+    REFERENCE_RESOLVED,
+    resolve_reference,
+    resolve_work,
+)
 from .tinai import normalize_tinai
 
 DATA_TEXTS = Path(__file__).resolve().parents[3] / "data" / "texts"
@@ -302,6 +307,8 @@ def search_verses(
     if limit <= 0:
         return []
     poem = poem or None
+    if poem:
+        poem = resolve_work(poem) or poem
     tinai = normalize_tinai(tinai) if tinai and tinai.strip() else None
     query_normalized = normalize_tamil_text(query)
     query_lower = query_normalized.lower()
