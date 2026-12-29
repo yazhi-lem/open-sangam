@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { ENTRY_ANGLE, FOV, NARROW, viewFraming } from './mandapamCamera.js'
-import { BUBBLE, LOW_LAYER, cornerHalf } from './mandapamPlan.js'
+import { BUBBLE, LOW_LAYER, PEAK_LAYER, PODIUM_TOP, cornerHalf } from './mandapamPlan.js'
 
 const sub = (a, b) => a.map((v, i) => v - b[i])
 const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0)
@@ -34,6 +34,38 @@ test('the whole roof and the Bubble fit on screen, from a tall phone to a wide d
       }
     }
   }
+})
+
+/**
+ * அகம் is the interior: the eye stands in the hall, not in front of it. The tall
+ * pillars (ring 3, 15 m out) are what makes the shot read as inside, so the
+ * camera must stay within them on every screen shape.
+ */
+test('the interior view stands inside the hall, under the high roof', () => {
+  for (const aspect of [0.46, 0.56, 0.75, 1, NARROW - 0.01, NARROW + 0.01, 16 / 9, 2.2]) {
+    const { position, target } = viewFraming('interior', aspect)
+    const [x, y, z] = position
+    assert.ok(
+      Math.abs(x) < PEAK_LAYER.line - 1 && Math.abs(z) < PEAK_LAYER.line - 1,
+      `inside the tall pillars at ${aspect.toFixed(2)}: ${x.toFixed(2)}, ${z.toFixed(2)}`,
+    )
+    assert.ok(
+      y > PODIUM_TOP + 1 && y < PEAK_LAYER.canopyY - 1,
+      `between the floor and the roof at ${aspect.toFixed(2)}: y ${y.toFixed(2)}`,
+    )
+    // Aimed at the debate circle under the sky shaft, never out at the horizon
+    assert.ok(Math.hypot(target[0], target[2]) < 1e-9, 'the interior camera looks at the centre')
+    assert.ok(Math.hypot(x, z) > 2, 'the interior camera is not standing on the lamp')
+  }
+})
+
+// Standing inside, the hall must not shrink to fit: that is what makes it a room
+// and not another exterior shot on a phone.
+test('the interior keeps its distance at every screen shape', () => {
+  const far = ({ position, target }) => Math.hypot(...sub(position, target))
+  const wide = far(viewFraming('interior', 16 / 9))
+  const phone = far(viewFraming('interior', 0.46))
+  assert.ok(Math.abs(phone - wide) < 1e-9, `interior stood back on a phone: ${phone} vs ${wide}`)
 })
 
 test('a narrow screen stands further back and lifts its aim', () => {

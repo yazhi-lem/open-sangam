@@ -17,9 +17,11 @@ import {
   Landmark,
   Map,
   MessageCircle,
+  Moon,
   Pause,
   Play,
   RotateCcw,
+  Sun,
   Users,
   X,
   ZoomIn,
@@ -27,6 +29,7 @@ import {
 } from 'lucide-react'
 import { COPY, COUNCIL } from '../../../data/avaiCouncil'
 import { useAvaiMode } from '../../../hooks/useAvaiMode'
+import { useTheme } from '../../../hooks/useTheme'
 import MandapamStage from './mandapam/MandapamStage'
 
 const M = COPY.mandapam
@@ -39,28 +42,84 @@ const VIEW_TABS = [
   { id: 'world', Icon: Map },
 ]
 
+/**
+ * The room picks the camera: அகம் stands inside the hall, புறம் outside it in the
+ * one wide shot that shows the whole Mandapam. The hour is separate — see
+ * `lighting` below — so changing the light never moves the eye.
+ */
+const ROOM_VIEW = { agam: 'interior', puram: 'mandapam' }
+
+/**
+ * Both rooms open at night, until the visitor chooses otherwise. புறம் used to
+ * open in daylight, which turned the whole page white on the way out of the hall;
+ * the day/night chip is now the only way in and out of daylight, so switching
+ * room changes the camera and nothing else.
+ */
+const roomLighting = () => 'night'
+
 export default function MandapamView() {
-  const { mode } = useAvaiMode()
-  const [view, setView] = useState('mandapam')
+  const { mode, modeSeq } = useAvaiMode()
+  const { setTheme } = useTheme()
+  // The room owns the camera and its opening hour (night, both rooms). A view
+  // chip, the day/night switch or a clicked seat overrides it, and that override
+  // lapses on the next press of a room button — `modeSeq` counts presses, not
+  // changes, so pressing புறம் while already in புறம் brings the mandapam back
+  // instead of doing nothing. Derived rather than copied into state, so a room
+  // press is one render and never a second one that writes stale state back.
+  const [viewPick, setViewPick] = useState(null) // { mode, seq, view }
+  const [hourPick, setHourPick] = useState(null) // { mode, seq, lighting }
+  const [seatPick, setSeatPick] = useState(null) // { mode, seq, item }
   const [autoRotate, setAutoRotate] = useState(true)
-  // The visitor's own lamp choice; it lasts until the room changes
+  // The visitor's own lamp choice; it lasts until the room or the hour changes
   const [lampChoice, setLampChoice] = useState(null)
-  const [selected, setSelected] = useState(null)
   const [spaceCommand, setSpaceCommand] = useState(null)
 
-  const lampOverride = lampChoice?.mode === mode ? lampChoice.lit : null
-  const lampsLit = lampOverride ?? mode === 'agam'
+  /** A pick only counts while it belongs to the room press it was made in. */
+  const holding = (pick) => pick?.mode === mode && pick?.seq === modeSeq
+
+  const view = holding(viewPick) ? viewPick.view : ROOM_VIEW[mode]
+  const lighting = holding(hourPick) ? hourPick.lighting : roomLighting(mode)
+  const selected = holding(seatPick) ? seatPick.item : null
+  const lampOverride = lampChoice?.lighting === lighting ? lampChoice.lit : null
+  const lampsLit = lampOverride ?? lighting === 'night'
+
+  /** A clicked seat, Bubble, lamp or zone: the focus card and its camera flight. */
+  const pickSeat = useCallback(
+    (item) => setSeatPick(item ? { mode, seq: modeSeq, item } : null),
+    [mode, modeSeq],
+  )
+  const closeSeat = useCallback(() => setSeatPick(null), [])
+
+  // The hour only — never the view — so the eye stays where the visitor left it
+  const toggleLighting = useCallback(
+    () => setHourPick({ mode, seq: modeSeq, lighting: lighting === 'day' ? 'night' : 'day' }),
+    [mode, modeSeq, lighting],
+  )
+
+  // The hour carries the page's light as well as the scene's: night is the dark
+  // room the mandapam opens in, and only the day chip turns the page white. The
+  // room used to do this, which whitened the page on the way out of the hall —
+  // and left anyone who had pressed புறம் stuck in the light theme.
+  useEffect(() => {
+    setTheme(lighting === 'day' ? 'light' : 'dark')
+  }, [lighting, setTheme])
 
   const triggerSpace = useCallback((type) => {
     setSpaceCommand((prev) => ({ type, seq: (prev?.seq || 0) + 1 }))
   }, [])
 
-  const handleToggleLamps = useCallback(() => setLampChoice({ mode, lit: !lampsLit }), [mode, lampsLit])
+  const handleToggleLamps = useCallback(
+    () => setLampChoice({ lighting, lit: !lampsLit }),
+    [lighting, lampsLit],
+  )
 
-  const handleSelectView = useCallback((id) => {
-    setView(id)
-    if (id === 'mandapam' || id === 'world') setSelected(null)
-  }, [])
+  const handleSelectView = useCallback(
+    (id) => {
+      setViewPick({ mode, seq: modeSeq, view: id })
+      if (id === 'mandapam' || id === 'world') setSeatPick(null)
+    },
+    [mode, modeSeq],
+  )
 
   // Keyboard shortcuts for orbit toggle (Space), zoom (+/-), and reset (R)
   useEffect(() => {
@@ -87,13 +146,14 @@ export default function MandapamView() {
       <div className="av-mandapam-viewport">
         <MandapamStage
           mode={mode}
+          lighting={lighting}
           framing="full"
           view={view}
           autoRotate={autoRotate}
           lampOverride={lampOverride}
           selected={selected}
           spaceCommand={spaceCommand}
-          onSelectElement={setSelected}
+          onSelectElement={pickSeat}
           onToggleLamps={handleToggleLamps}
           className="av-mandapam-scene"
         />
@@ -124,6 +184,18 @@ export default function MandapamView() {
               {M.views[id]}
             </button>
           ))}
+          {/* Day / night: lighting only, so the chosen view keeps its camera */}
+          <button
+            type="button"
+            className="av-chip av-space-tab"
+            data-active={lighting === 'day' ? 'true' : 'false'}
+            aria-pressed={lighting === 'day'}
+            aria-label={M.controls.lighting}
+            title={lighting === 'day' ? M.controls.toNight : M.controls.toDay}
+            onClick={toggleLighting}
+          >
+            {lighting === 'day' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+          </button>
         </div>
 
         {/* On-canvas space navigation & interactive lamp dock */}
@@ -173,7 +245,7 @@ export default function MandapamView() {
             <button
               type="button"
               className="av-focus-close"
-              onClick={() => setSelected(null)}
+              onClick={closeSeat}
               aria-label={M.controls.close}
             >
               <X size={15} aria-hidden="true" />

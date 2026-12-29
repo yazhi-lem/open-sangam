@@ -372,6 +372,9 @@ Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 | 236p | `COPY.mandapam.interactive.lampOn` | அவை விளக்குகள் எரிகின்றன | Lamp state notice when lit. |
 | 236q | `COPY.mandapam.interactive.lampOff` | அவை விளக்குகள் அணைந்துள்ளன | Lamp state notice when extinguished. |
 | 236r | `COPY.mandapam.interactive.askPoet` | இப்புலவரிடம் கேள் | Direct CTA from a clicked Pulavar seat to ask that poet. |
+| 236s | `COPY.mandapam.controls.lighting` | பகல் / இரவு | Screen-reader label of the day/night toggle in the views row. Day and night, in that order, matching the button's two states. |
+| 236t | `COPY.mandapam.controls.toDay` | பகலுக்கு மாற்று | Tooltip only: what the toggle does while the scene is at night. |
+| 236u | `COPY.mandapam.controls.toNight` | இரவுக்கு மாற்று | Tooltip only: what the toggle does while the scene is in daylight. |
 | 240 | `COPY.world.showWorld` | உலகை முழுதாகக் காண் | Button: pull the camera back over the whole world. |
 | 241 | `COPY.world.showMandapam` | மண்டபத்தருகே செல் | Button: return to the மண்டபம். |
 | 242 | `COPY.world.zones.centre.name` | மைய அவை | — |
