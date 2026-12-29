@@ -593,7 +593,7 @@ def test_rest_ask_finalizes_once_and_preserves_rejection_and_safety_telemetry(
             author="avvaiyar",
             content=types.Content(role="model", parts=[types.Part(text=leaked)]),
         )
-        session.events.append(evt)
+        await rest_app._session_service.append_event(session, evt)
         stored_holder["session_id"] = session_id
         stored_holder["user_id"] = user_id
         yield evt
