@@ -170,8 +170,14 @@ class BM25Index:
         }
 
     def search(
-        self, query: str, limit: int, poem: str | None = None
+        self,
+        query: str,
+        limit: int,
+        poem: str | None = None,
+        verse_ids: frozenset[str] | set[str] | None = None,
     ) -> list[tuple[float, int]]:
+        if verse_ids is not None and not verse_ids:
+            return []
         scores: dict[int, float] = defaultdict(float)
         for term in set(tokenize(query)):
             idf = self.idf.get(term)
@@ -179,6 +185,11 @@ class BM25Index:
                 continue
             for i, tf in self.postings[term]:
                 if poem and self.passages[i]["poem"] != poem:
+                    continue
+                if (
+                    verse_ids is not None
+                    and self.passages[i]["verse_id"] not in verse_ids
+                ):
                     continue
                 dl = self.doc_len[i]
                 denom = tf + K1 * (1 - B + B * dl / self.avgdl)

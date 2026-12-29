@@ -641,3 +641,39 @@ def test_retrieve_passages_resolves_exact_reference_across_zwnj_and_zwj(
     assert results
     assert results[0]["verse_id"] == expected_verse_id
     assert results[0]["exact_match"] is True
+
+
+def test_bm25_verse_ids_filters_before_ranking_and_preserves_scores():
+    passages = [
+        {"verse_id": "v1", "poem": "a", "text": "மலை அருவி அருவி அருவி"},
+        {"verse_id": "v2", "poem": "a", "text": "மலை அருவி அருவி"},
+        {"verse_id": "v3", "poem": "b", "text": "மலை அருவி"},
+    ]
+    index = BM25Index(passages)
+    unfiltered = index.search("மலை அருவி", limit=3)
+    assert index.search("மலை அருவி", limit=3, verse_ids=None) == unfiltered
+    # v3 ranks last globally (outside limit=1), yet filtering before ranking
+    # returns it with its exact global-IDF BM25 score.
+    filtered = index.search("மலை அருவி", limit=1, verse_ids={"v3"})
+    assert len(filtered) == 1
+    assert filtered[0][1] == 2
+    global_score_for_v3 = dict((i, s) for s, i in unfiltered)[2]
+    assert filtered[0][0] == global_score_for_v3
+
+
+@pytest.mark.parametrize("empty", [frozenset(), set()])
+def test_bm25_empty_verse_ids_returns_nothing(empty):
+    passages = [{"verse_id": "v1", "poem": "a", "text": "மலை அருவி"}]
+    index = BM25Index(passages)
+    assert index.search("மலை", limit=5, verse_ids=empty) == []
+
+
+def test_bm25_combines_poem_and_verse_ids_filters():
+    passages = [
+        {"verse_id": "v1", "poem": "a", "text": "மலை அருவி"},
+        {"verse_id": "v2", "poem": "b", "text": "மலை அருவி"},
+        {"verse_id": "v3", "poem": "a", "text": "மலை அருவி"},
+    ]
+    index = BM25Index(passages)
+    ranked = index.search("மலை", limit=5, poem="a", verse_ids={"v2", "v3"})
+    assert [i for _, i in ranked] == [2]
