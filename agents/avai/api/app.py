@@ -9,6 +9,7 @@ import re
 import time
 import uuid
 from datetime import datetime, timezone
+from typing import Any
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -414,6 +415,55 @@ def _care_answer() -> PulavarAnswer:
     )
 
 
+def _event_answer_text(event: Any) -> str:
+    """Extract non-thought answer text from a final (non-partial) event."""
+    if getattr(event, "partial", False):
+        return ""
+    return callbacks.content_text(getattr(event, "content", None))
+
+
+async def _rewrite_persisted_answer(
+    *,
+    user_id: str,
+    session_id: str,
+    event: Any,
+    text: str,
+) -> None:
+    """Align the stored in-memory ADK event when fallback finalization ran."""
+    if event is not None:
+        callbacks.rewrite_event(event, text)
+    try:
+        session = await _session_service.get_session(
+            app_name=sessions.APP_NAME,
+            user_id=user_id,
+            session_id=session_id,
+        )
+    except Exception:
+        logger.debug("session lookup for transcript rewrite failed", exc_info=True)
+        return
+    if session is None:
+        return
+    events = list(getattr(session, "events", None) or [])
+    target_id = getattr(event, "id", None)
+    stored = next(
+        (
+            item
+            for item in reversed(events)
+            if target_id and getattr(item, "id", None) == target_id
+        ),
+        None,
+    )
+    if stored is None:
+        for item in reversed(events):
+            if getattr(item, "author", "") == "user":
+                break
+            if callbacks.content_text(getattr(item, "content", None)).strip():
+                stored = item
+                break
+    if stored is not None and stored is not event:
+        callbacks.rewrite_event(stored, text)
+
+
 def _care_response(request: AskRequest) -> AskResponse:
     """The fixed helpline reply: no model call, no record, no message in the logs."""
     telemetry.inc("avai_care_notices_total", door="ask")
@@ -609,10 +659,16 @@ async def ask(
     provider, model_name = _MODEL_LABEL.split(":", 1)
     start = time.monotonic()
     final_text = ""
+    last_answer_event: Any = None
     token_in_total = 0
     token_out_total = 0
     try:
-        with callbacks.defer_callback_enforcement():
+        with callbacks.capture_final_answer(
+            user_query=request.message,
+            conversation_in_scope=conversation_in_scope,
+            strict=effective_strict,
+            validator=_citation_validator,
+        ) as captured:
             async for event in runner.run_async(
                 user_id=user_id,
                 session_id=session_id,
@@ -625,10 +681,10 @@ async def ask(
                 token_in, token_out = telemetry.extract_usage(event)
                 token_in_total += token_in
                 token_out_total += token_out
-                if event.content and event.content.parts:
-                    for part in event.content.parts:
-                        if part.text:
-                            final_text += part.text
+                chunk = _event_answer_text(event)
+                if chunk:
+                    final_text += chunk
+                    last_answer_event = event
     except Exception as exc:
         # Provider errors can carry request ids, quota details or key hints;
         # log them server-side and give the public a generic message.
@@ -658,15 +714,30 @@ async def ask(
         token_out=token_out_total,
         status="ok",
     )
-    # The model proposes; Python decides. The REST door and the ADK callback
-    # share this one validation + Track D harness path.
-    final = finalize_text(
-        final_text,
-        user_query=request.message,
-        validator=_citation_validator,
-        conversation_in_scope=conversation_in_scope,
-        strict=effective_strict,
-    )
+    # The model proposes; Python decides. Callbacks already ran finalize_text()
+    # once with these authoritative inputs before ADK persisted the event; fall
+    # back to finalizing here only when a path bypassed the callbacks.
+    if captured.result is not None:
+        final = captured.result
+    else:
+        final = finalize_text(
+            final_text,
+            user_query=request.message,
+            validator=_citation_validator,
+            conversation_in_scope=conversation_in_scope,
+            strict=effective_strict,
+        )
+        if (
+            final.blocked
+            or final.sanitized
+            or final_text.strip() != final.enforcement_text.strip()
+        ):
+            await _rewrite_persisted_answer(
+                user_id=user_id,
+                session_id=session_id,
+                event=last_answer_event,
+                text=final.enforcement_text,
+            )
     if not final.output_safety.allowed:
         telemetry.inc(
             "avai_safety_blocks_total",
@@ -839,10 +910,7 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
                     event_in, event_out = telemetry.extract_usage(event)
                     token_in += event_in
                     token_out += event_out
-                    if event.content and event.content.parts:
-                        for part in event.content.parts:
-                            if part.text:
-                                text += part.text
+                    text += _event_answer_text(event)
         except Exception as exc:
             status = "error"
             telemetry.inc(

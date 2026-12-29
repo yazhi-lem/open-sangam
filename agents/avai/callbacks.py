@@ -16,6 +16,7 @@ import contextvars
 import logging
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from typing import Any, Optional
 
 from google.adk.models.llm_response import LlmResponse
@@ -60,6 +61,70 @@ def defer_callback_enforcement() -> Iterator[None]:
         _DEFER_ENFORCEMENT.reset(token)
 
 
+@dataclass
+class _RestFinalization:
+    user_query: str
+    conversation_in_scope: bool
+    strict: bool
+    validator: Any = None
+    result: Optional[FinalAnswer] = None
+
+
+_REST_FINALIZATION_VAR: contextvars.ContextVar[Optional[_RestFinalization]] = (
+    contextvars.ContextVar("_avai_rest_finalization", default=None)
+)
+
+
+@contextmanager
+def capture_final_answer(
+    *,
+    user_query: str,
+    conversation_in_scope: bool,
+    strict: bool,
+    validator: Any = None,
+) -> Iterator[_RestFinalization]:
+    """Run callback finalization once with authoritative REST inputs and capture it.
+
+    Unlike ``defer_callback_enforcement()`` (used by ``/avai/discuss``, which
+    deletes its temporary session), ``/avai/ask`` persists ADK session history.
+    Running ``finalize_text()`` inside the callback ensures neither in-memory
+    nor database-backed session services ever persist unredacted secrets or
+    rejected model output, while letting the REST door reuse the captured
+    ``FinalAnswer`` without a second validation pass.
+    """
+    capture = _RestFinalization(
+        user_query=user_query,
+        conversation_in_scope=conversation_in_scope,
+        strict=strict,
+        validator=validator,
+    )
+    token = _REST_FINALIZATION_VAR.set(capture)
+    try:
+        yield capture
+    finally:
+        _REST_FINALIZATION_VAR.reset(token)
+
+
+def _finalize_for_context(context: Any, raw_text: str) -> FinalAnswer:
+    capture = _REST_FINALIZATION_VAR.get()
+    if capture is not None:
+        result = finalize_text(
+            raw_text,
+            user_query=capture.user_query,
+            validator=capture.validator,
+            conversation_in_scope=capture.conversation_in_scope,
+            strict=capture.strict,
+        )
+        capture.result = result
+        return result
+    return finalize_text(
+        raw_text,
+        user_query=_user_query(context),
+        conversation_in_scope=_conversation_in_scope(context),
+        strict=_strict(context),
+    )
+
+
 def _log_extra(context: Any, act: str) -> dict[str, Any]:
     """Structured fields for one callback warning: ids and the act, never text."""
     extra: dict[str, Any] = telemetry.request_log_fields()
@@ -70,13 +135,17 @@ def _log_extra(context: Any, act: str) -> dict[str, Any]:
     return extra
 
 
-def _content_text(content: Any) -> str:
+def content_text(content: Any) -> str:
+    """Return concatenated non-thought text parts from an ADK Content object."""
     parts = getattr(content, "parts", None) or []
     return "".join(
         part.text
         for part in parts
         if getattr(part, "text", None) and not getattr(part, "thought", False)
     )
+
+
+_content_text = content_text
 
 
 def _is_user_event(event: Any) -> bool:
@@ -260,7 +329,7 @@ def _take_stream_text(context: Any) -> str:
     return buffered
 
 
-def _rewrite_event(event: Any, text: str) -> None:
+def rewrite_event(event: Any, text: str) -> None:
     """Make the persisted final event carry the harness-approved text.
 
     The callback's returned content is appended as a new event, but the original
@@ -282,6 +351,9 @@ def _rewrite_event(event: Any, text: str) -> None:
         )
 
 
+_rewrite_event = rewrite_event
+
+
 def _replacement(text: str) -> types.Content:
     return types.Content(role="model", parts=[types.Part(text=text)])
 
@@ -294,22 +366,22 @@ def _enforce(
 ) -> Optional[types.Content]:
     _mark_seen(context, event)
 
-    if result.blocked:
-        _rewrite_event(event, result.enforcement_text)
+    if result.blocked or result.sanitized:
+        rewrite_event(event, result.enforcement_text)
         return _replacement(result.enforcement_text)
 
     # A legitimate abstention is the safe outcome. If the validator replaced the
     # raw text with its reviewed abstention message, make that the final answer.
     if result.is_abstained:
         if raw_text.strip() != result.enforcement_text.strip():
-            _rewrite_event(event, result.enforcement_text)
+            rewrite_event(event, result.enforcement_text)
             return _replacement(result.enforcement_text)
         return None
 
     # Successful answer. If validation cleaned the text, emit the cleaned form;
     # otherwise leave the already-good answer alone.
     if raw_text.strip() != result.enforcement_text.strip():
-        _rewrite_event(event, result.enforcement_text)
+        rewrite_event(event, result.enforcement_text)
         return _replacement(result.enforcement_text)
     return None
 
@@ -332,12 +404,7 @@ def _empty_stream_response(llm_response: Any) -> LlmResponse:
 
 
 def _final_model_response(context: Any, llm_response: Any, full_text: str) -> LlmResponse:
-    result = finalize_text(
-        full_text,
-        user_query=_user_query(context),
-        conversation_in_scope=_conversation_in_scope(context),
-        strict=_strict(context),
-    )
+    result = _finalize_for_context(context, full_text)
     _mark_invocation_enforced(context)
     return llm_response.model_copy(
         update={"content": _replacement(result.enforcement_text)}
@@ -403,18 +470,16 @@ async def harness_after_agent_callback(
     if _seen(callback_context, event):
         return None
 
-    result = finalize_text(
-        raw_text,
-        user_query=_user_query(callback_context),
-        conversation_in_scope=_conversation_in_scope(callback_context),
-        strict=_strict(callback_context),
-    )
+    result = _finalize_for_context(callback_context, raw_text)
     return _enforce(callback_context, event, raw_text, result)
 
 
 __all__ = [
+    "capture_final_answer",
+    "content_text",
     "defer_callback_enforcement",
     "harness_after_agent_callback",
     "harness_after_model_callback",
     "last_answer_event",
+    "rewrite_event",
 ]

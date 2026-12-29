@@ -524,19 +524,17 @@ def test_rest_ask_finalizes_once_and_preserves_rejection_and_safety_telemetry(
             *, user_id, session_id, new_message, state_delta=None
         ):
             ctx = _context(reply_text, query=_returned_text(new_message))
-            assert await harness_after_model_callback(
+            replaced = await harness_after_model_callback(
                 ctx, _llm_response(reply_text, partial=False)
-            ) is None
-            assert await harness_after_agent_callback(ctx) is None
-            yield SimpleNamespace(
-                content=types.Content(
-                    role="model", parts=[types.Part(text=reply_text)]
-                )
             )
+            assert replaced is not None
+            assert await harness_after_agent_callback(ctx) is None
+            yield SimpleNamespace(content=replaced.content)
 
         return _fake_run_async
 
-    # 1. Track D harness rejection: single pass preserves blocked / failed_gates.
+    # 1. Track D harness rejection: single pass inside callback captures
+    #    blocked / failed_gates and emits only enforced text for persistence.
     monkeypatch.setattr(
         rest_app._RUNNERS["avvaiyar"],
         "run_async",
@@ -548,11 +546,13 @@ def test_rest_ask_finalizes_once_and_preserves_rejection_and_safety_telemetry(
     assert resp.status_code == 200
     body = resp.json()
     assert len(calls) == 1
+    assert body["response_text"] == HARNESS_REJECTION_TEXT
     assert body["abstention_reason"] == "harness_rejected"
     assert body["muppal"]["failed_gates"] == ["inbam"]
     assert ("avai_harness_blocks_total", {"pulavar": "avvaiyar"}) in telemetry_events
 
-    # 2. Output safety redaction: single pass preserves safety telemetry.
+    # 2. Output safety redaction: single pass preserves safety telemetry and
+    #    never yields/persists the raw secret.
     calls.clear()
     telemetry_events.clear()
     leaked = "kurunthokai_100 குறிஞ்சி sk-1234567890abcdef1234"
@@ -575,6 +575,135 @@ def test_rest_ask_finalizes_once_and_preserves_rejection_and_safety_telemetry(
         "avai_safety_redactions_total",
         {"category": "secret_leak"},
     ) in telemetry_events
+
+    # 3. Fallback path (callbacks bypassed): stored session event is rewritten.
+    calls.clear()
+    telemetry_events.clear()
+    stored_holder = {}
+
+    async def _fake_runner_bypassing_callbacks(
+        *, user_id, session_id, new_message, state_delta=None
+    ):
+        session = await rest_app._session_service.get_session(
+            app_name=rest_app.sessions.APP_NAME,
+            user_id=user_id,
+            session_id=session_id,
+        )
+        evt = Event(
+            author="avvaiyar",
+            content=types.Content(role="model", parts=[types.Part(text=leaked)]),
+        )
+        session.events.append(evt)
+        stored_holder["session_id"] = session_id
+        stored_holder["user_id"] = user_id
+        yield evt
+
+    monkeypatch.setattr(
+        rest_app._RUNNERS["avvaiyar"],
+        "run_async",
+        _fake_runner_bypassing_callbacks,
+    )
+    resp = TestClient(rest_app.app).post(
+        "/avai/ask", json={"message": "What tiṇai is kurunthokai_100?"}
+    )
+    assert resp.status_code == 200
+    assert len(calls) == 1
+    import asyncio
+
+    stored_session = asyncio.run(
+        rest_app._session_service.get_session(
+            app_name=rest_app.sessions.APP_NAME,
+            user_id=stored_holder["user_id"],
+            session_id=stored_holder["session_id"],
+        )
+    )
+    stored_text = _returned_text(stored_session.events[-1].content)
+    assert "sk-1234567890abcdef1234" not in stored_text
+    assert stored_text == resp.json()["response_text"]
+
+
+def test_ask_and_discuss_filter_thought_parts_and_partial_events(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from avai.api import app as rest_app
+
+    monkeypatch.setenv("AVAI_STRICT_MODE", "0")
+    visible = "மன அழுத்தம் வந்தால் கொஞ்சம் மூச்சு விட்டு ஓய்வெடுத்துப் பாருங்க."
+    secret_thought = "Internal English chain-of-thought reasoning."
+
+    async def _streaming_with_thought(
+        *, user_id, session_id, new_message, state_delta=None
+    ):
+        yield SimpleNamespace(
+            partial=True,
+            content=types.Content(
+                role="model", parts=[types.Part(text="partial chunk ")]
+            ),
+        )
+        yield SimpleNamespace(
+            partial=False,
+            content=types.Content(
+                role="model",
+                parts=[
+                    types.Part(text=secret_thought, thought=True),
+                    types.Part(text=visible),
+                ],
+            ),
+        )
+
+    for name in ("nakkirar", "avvaiyar", "paranar"):
+        monkeypatch.setattr(
+            rest_app._RUNNERS[name], "run_async", _streaming_with_thought
+        )
+
+    rest_app.sessions._sessions.clear()
+    ask_resp = TestClient(rest_app.app).post(
+        "/avai/ask", json={"message": "மன அழுத்தம் அதிகமா இருக்கு"}
+    )
+    assert ask_resp.status_code == 200
+    assert ask_resp.json()["response_text"] == visible
+    assert secret_thought not in ask_resp.json()["response_text"]
+    assert "partial chunk" not in ask_resp.json()["response_text"]
+
+    discuss_resp = TestClient(rest_app.app).post(
+        "/avai/discuss",
+        json={
+            "topic": "மன அழுத்தம்",
+            "participants": ["avvaiyar", "paranar"],
+            "rounds": 1,
+            "strict": False,
+        },
+    )
+    assert discuss_resp.status_code == 200
+    for turn in discuss_resp.json()["discussion"]["turns"]:
+        assert turn["answer"]["answer_text"] == visible
+        assert secret_thought not in turn["answer"]["answer_text"]
+        assert "partial chunk" not in turn["answer"]["answer_text"]
+
+
+@pytest.mark.asyncio
+async def test_callback_deferral_isolated_across_concurrent_tasks():
+    import asyncio
+
+    gate = asyncio.Event()
+
+    async def _deferred_task():
+        with defer_callback_enforcement():
+            await gate.wait()
+            return await harness_after_agent_callback(_context(ENGLISH_ANSWER))
+
+    async def _standalone_task():
+        await asyncio.sleep(0)
+        result = await harness_after_agent_callback(_context(ENGLISH_ANSWER))
+        gate.set()
+        return result
+
+    deferred_result, standalone_result = await asyncio.gather(
+        _deferred_task(), _standalone_task()
+    )
+    assert deferred_result is None
+    assert standalone_result is not None
+    assert _returned_text(standalone_result) == HARNESS_REJECTION_TEXT
 
 
 def test_rest_discuss_personal_mode_is_not_forced_strict_by_callbacks(monkeypatch):
