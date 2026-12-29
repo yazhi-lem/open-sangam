@@ -194,6 +194,9 @@ def check_unicode_integrity(text: str) -> bool:
     """Checks for Unicode corruption such as replacement characters or isolated combining characters."""
     if not text:
         return True
+    # Canonically equivalent decomposed Tamil (NFD) is valid input; compare in
+    # NFC so only genuinely malformed sequences are rejected.
+    text = unicodedata.normalize("NFC", text)
     if "\ufffd" in text:
         return False
     # Check for isolated Tamil vowel signs without base consonant
