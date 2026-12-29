@@ -508,6 +508,16 @@ async def ask(
         )
         raise HTTPException(status_code=400, detail=input_safety.reason)
 
+    for expired_user_id, expired_session_id in sessions.pop_expired():
+        try:
+            await _session_service.delete_session(
+                app_name=sessions.APP_NAME,
+                user_id=expired_user_id,
+                session_id=expired_session_id,
+            )
+        except Exception:
+            logger.debug("expired session eviction failed", exc_info=True)
+
     # Literature questions always need a verse, even on a personal-mode
     # deployment; everything else follows the operator and the caller.
     literature = (
@@ -553,16 +563,6 @@ async def ask(
         pulavar=target_pulavar,
         reason=routing_reason,
     )
-
-    for expired_user_id, expired_session_id in sessions.pop_expired():
-        try:
-            await _session_service.delete_session(
-                app_name=sessions.APP_NAME,
-                user_id=expired_user_id,
-                session_id=expired_session_id,
-            )
-        except Exception:
-            logger.debug("expired session eviction failed", exc_info=True)
 
     session_id = request.session_id or str(uuid.uuid4())
     user_id = request.user_id or "anonymous"

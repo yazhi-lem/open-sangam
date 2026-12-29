@@ -153,6 +153,48 @@ def test_ask_evicts_expired_sessions_from_session_service(monkeypatch):
     assert not app_module.sessions.exists("stale-sid", "alice")
 
 
+def test_expired_session_does_not_leak_literature_flag_into_new_session(monkeypatch):
+    monkeypatch.setenv("AVAI_STRICT_MODE", "0")
+    warm_reply = "நல்ல கேள்விங்க, சேர்ந்து யோசிக்கலாம்."
+    for runner in app_module._RUNNERS.values():
+        monkeypatch.setattr(runner, "run_async", _fake_run_async_factory(_CITED_REPLY))
+
+    deleted: list[tuple[str, str]] = []
+    orig_delete = app_module._session_service.delete_session
+
+    async def spy_delete(*, app_name, user_id, session_id, **kwargs):
+        deleted.append((user_id, session_id))
+        return await orig_delete(
+            app_name=app_name, user_id=user_id, session_id=session_id, **kwargs
+        )
+
+    monkeypatch.setattr(app_module._session_service, "delete_session", spy_delete)
+
+    first = client.post(
+        "/avai/ask",
+        json={"message": "குறுந்தொகை 100 பற்றிச் சொல்?", "session_id": "sess-ttl-lit"},
+    )
+    assert first.status_code == 200
+    assert first.json()["metadata"]["mode"] == "scholar"
+    assert app_module.sessions.is_literature("sess-ttl-lit", "anonymous") is True
+
+    app_module.sessions._sessions[("anonymous", "sess-ttl-lit")].last_touched = 0.0
+    for runner in app_module._RUNNERS.values():
+        monkeypatch.setattr(runner, "run_async", _fake_run_async_factory(warm_reply))
+
+    second = client.post(
+        "/avai/ask",
+        json={"message": "ஏன்?", "session_id": "sess-ttl-lit"},
+    )
+    assert second.status_code == 200
+    body = second.json()
+    assert ("anonymous", "sess-ttl-lit") in deleted
+    assert body["metadata"]["mode"] == "personal"
+    assert body["is_abstained"] is False
+    assert body["response_text"] == warm_reply
+    assert app_module.sessions.is_literature("sess-ttl-lit", "anonymous") is False
+
+
 _CITED_REPLY = "kurunthokai_100 குறிஞ்சி திணையைச் சேர்ந்தது."
 
 
