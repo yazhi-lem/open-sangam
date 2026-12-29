@@ -58,6 +58,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
+from .poem_names import ROMANISED_WORK_ALIASES
 from .tani_tamil import is_inflection, noun_class
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -252,7 +253,7 @@ def _load_optional(path: Path) -> dict:
 
 
 def _work_names() -> Iterable[str]:
-    """Tamil titles from the texts, plus the catalog's and the romanised ids."""
+    """Tamil titles from the texts, plus curated aliases, English titles and romanised ids."""
     for datapackage in sorted(TEXTS_DIR.glob("*/datapackage.json")):
         try:
             title = (_load(datapackage).get("title") or "").strip()
@@ -265,9 +266,13 @@ def _work_names() -> Iterable[str]:
         if name and TAMIL.search(name):
             yield name
         yield datapackage.parent.name  # the romanised id, used in English questions
+    for alias, _work_id in ROMANISED_WORK_ALIASES:
+        yield alias
     for work in _load_optional(CATALOG_PATH).get("works", []):
         if work.get("ta"):
             yield work["ta"].strip()
+        if work.get("en"):
+            yield str(work["en"]).strip()
         if work.get("id"):
             yield work["id"]
 
