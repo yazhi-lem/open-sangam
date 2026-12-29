@@ -1,6 +1,6 @@
 # Contributing to Open Sangam
 
-Thank you for helping. This guide has the setup, test and CI commands for each part of the repository. Run every block from the repository root.
+Thank you for helping. This guide has the setup, test and CI commands for each part of the repository. Each block starts from the repository root and includes its own `cd`.
 
 To add a work to the library catalog, read [`docs/CONTRIBUTING_LIBRARY.md`](./docs/CONTRIBUTING_LIBRARY.md) instead.
 
@@ -12,7 +12,7 @@ The commands are for Linux and macOS. On Windows, use WSL or Git Bash, and write
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -82,7 +82,7 @@ The tests need no key:
 ```bash
 cd agents
 . avai/.venv/bin/activate
-pytest avai/tests
+python -m pytest avai/tests -q
 ```
 
 The full guide is in [`agents/avai/README.md`](./agents/avai/README.md).
