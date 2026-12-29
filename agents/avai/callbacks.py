@@ -12,7 +12,10 @@ question.
 
 from __future__ import annotations
 
+import contextvars
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
 from typing import Any, Optional
 
 from google.adk.models.llm_response import LlmResponse
@@ -33,6 +36,28 @@ _STREAM_BUFFER_KEY = "_avai_stream_buffer"
 # after_model has already emitted the enforced answer for this invocation;
 # after_agent must not validate it a second time.
 _ENFORCED_INVOCATION_KEY = "_avai_harness_enforced_invocation"
+# Active only while a REST door (POST /avai/ask or POST /avai/discuss) drives
+# runner.run_async(). Those doors run finalize_text() once with the
+# authoritative request inputs, so callbacks skip duplicate enforcement without
+# mutating session state.
+_DEFER_ENFORCEMENT: contextvars.ContextVar[bool] = contextvars.ContextVar(
+    "_avai_defer_callback_enforcement", default=False
+)
+
+
+@contextmanager
+def defer_callback_enforcement() -> Iterator[None]:
+    """Defer callback enforcement for the current task context.
+
+    Standalone ``adk web`` / ``adk run`` invocations never enter this context
+    and remain enforced by both callbacks. Resets automatically on exit,
+    exceptions, and task cancellation.
+    """
+    token = _DEFER_ENFORCEMENT.set(True)
+    try:
+        yield
+    finally:
+        _DEFER_ENFORCEMENT.reset(token)
 
 
 def _log_extra(context: Any, act: str) -> dict[str, Any]:
@@ -333,6 +358,8 @@ async def harness_after_model_callback(
     ``after_agent`` remains the final safety net for any path that bypasses this
     callback (for example a non-LLM agent or a future ADK change).
     """
+    if _DEFER_ENFORCEMENT.get():
+        return None
     if not _is_entry_agent(callback_context):
         return None
     if _has_function_call(llm_response):
@@ -361,6 +388,8 @@ async def harness_after_agent_callback(
     the validator abstained, or when validation changed the text. Returns
     ``None`` for an already-compliant answer.
     """
+    if _DEFER_ENFORCEMENT.get():
+        return None
     if not _is_entry_agent(callback_context):
         return None
     if _enforced_in_this_invocation(callback_context):
@@ -384,6 +413,7 @@ async def harness_after_agent_callback(
 
 
 __all__ = [
+    "defer_callback_enforcement",
     "harness_after_agent_callback",
     "harness_after_model_callback",
     "last_answer_event",

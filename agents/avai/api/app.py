@@ -18,7 +18,7 @@ from google.adk.runners import Runner
 from google.genai import types
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from .. import auth, care, config, health, persistence, rate_limit, safety, scope, telemetry
+from .. import auth, callbacks, care, config, health, persistence, rate_limit, safety, scope, telemetry
 from ..citation_validator import PulavarCitationValidator
 from ..discussion import DiscussionError, run_discussion
 from ..instructions import LITERATURE_RULE_STATE_KEY, SESSION_FOCUS_STATE_KEY
@@ -612,22 +612,23 @@ async def ask(
     token_in_total = 0
     token_out_total = 0
     try:
-        async for event in runner.run_async(
-            user_id=user_id,
-            session_id=session_id,
-            new_message=content,
-            state_delta={
-                SESSION_FOCUS_STATE_KEY: focus_hint,
-                LITERATURE_RULE_STATE_KEY: literature_hint,
-            },
-        ):
-            token_in, token_out = telemetry.extract_usage(event)
-            token_in_total += token_in
-            token_out_total += token_out
-            if event.content and event.content.parts:
-                for part in event.content.parts:
-                    if part.text:
-                        final_text += part.text
+        with callbacks.defer_callback_enforcement():
+            async for event in runner.run_async(
+                user_id=user_id,
+                session_id=session_id,
+                new_message=content,
+                state_delta={
+                    SESSION_FOCUS_STATE_KEY: focus_hint,
+                    LITERATURE_RULE_STATE_KEY: literature_hint,
+                },
+            ):
+                token_in, token_out = telemetry.extract_usage(event)
+                token_in_total += token_in
+                token_out_total += token_out
+                if event.content and event.content.parts:
+                    for part in event.content.parts:
+                        if part.text:
+                            final_text += part.text
     except Exception as exc:
         # Provider errors can carry request ids, quota details or key hints;
         # log them server-side and give the public a generic message.
@@ -831,16 +832,17 @@ async def discuss(request: DiscussRequest, http_request: Request) -> DiscussResp
         start = time.monotonic()
         status = "ok"
         try:
-            async for event in runner.run_async(
-                user_id=_DISCUSSION_USER_ID, session_id=session_id, new_message=content
-            ):
-                event_in, event_out = telemetry.extract_usage(event)
-                token_in += event_in
-                token_out += event_out
-                if event.content and event.content.parts:
-                    for part in event.content.parts:
-                        if part.text:
-                            text += part.text
+            with callbacks.defer_callback_enforcement():
+                async for event in runner.run_async(
+                    user_id=_DISCUSSION_USER_ID, session_id=session_id, new_message=content
+                ):
+                    event_in, event_out = telemetry.extract_usage(event)
+                    token_in += event_in
+                    token_out += event_out
+                    if event.content and event.content.parts:
+                        for part in event.content.parts:
+                            if part.text:
+                                text += part.text
         except Exception as exc:
             status = "error"
             telemetry.inc(

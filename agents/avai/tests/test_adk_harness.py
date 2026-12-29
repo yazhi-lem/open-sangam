@@ -27,6 +27,7 @@ from google.genai import types
 from avai import callbacks
 from avai.api import app as app_module
 from avai.callbacks import (
+    defer_callback_enforcement,
     harness_after_agent_callback,
     harness_after_model_callback,
 )
@@ -356,3 +357,287 @@ def test_rest_rejected_answer_is_not_returned_as_success(monkeypatch):
     assert body["pulavar_answer"]["is_abstained"] is True
     assert body["pulavar_answer"]["abstention_reason"] == "harness_rejected"
     assert body["pulavar_answer"]["citations"] == []
+
+
+@pytest.mark.asyncio
+async def test_callbacks_skip_enforcement_while_deferred(monkeypatch):
+    calls = []
+    real_finalize = callbacks.finalize_text
+
+    def _spy(raw_text, **kwargs):
+        calls.append(raw_text)
+        return real_finalize(raw_text, **kwargs)
+
+    monkeypatch.setattr(callbacks, "finalize_text", _spy)
+    context = _context(ENGLISH_ANSWER)
+
+    with defer_callback_enforcement():
+        assert (
+            await harness_after_model_callback(
+                context, _llm_response("partial ", partial=True)
+            )
+            is None
+        )
+        assert (
+            await harness_after_model_callback(
+                context, _llm_response(ENGLISH_ANSWER, partial=False)
+            )
+            is None
+        )
+        assert await harness_after_agent_callback(context) is None
+
+    assert calls == []
+    assert context.session.state == {}
+    assert context.session.events[-1].content.parts[0].text == ENGLISH_ANSWER
+
+
+@pytest.mark.asyncio
+async def test_defer_callback_enforcement_resets_on_exception_and_cancellation():
+    import asyncio
+
+    with pytest.raises(RuntimeError, match="boom"):
+        with defer_callback_enforcement():
+            with defer_callback_enforcement():
+                assert callbacks._DEFER_ENFORCEMENT.get() is True
+            assert callbacks._DEFER_ENFORCEMENT.get() is True
+            raise RuntimeError("boom")
+    assert callbacks._DEFER_ENFORCEMENT.get() is False
+
+    async def _cancelled():
+        with defer_callback_enforcement():
+            raise asyncio.CancelledError()
+
+    with pytest.raises(asyncio.CancelledError):
+        await _cancelled()
+    assert callbacks._DEFER_ENFORCEMENT.get() is False
+
+    # Standalone ADK invocation remains enforced after cleanup.
+    replacement = await harness_after_agent_callback(_context(ENGLISH_ANSWER))
+    assert replacement is not None
+    assert _returned_text(replacement) == HARNESS_REJECTION_TEXT
+
+
+@pytest.mark.asyncio
+async def test_adk_runner_propagates_callback_deferral():
+    """Verify ContextVar deferral propagates through ADK Runner.run_async()."""
+    from google.adk.agents import LlmAgent
+    from google.adk.models.base_llm import BaseLlm
+
+    observed: list[tuple[str, bool]] = []
+
+    async def _record_after_agent(callback_context):
+        observed.append(("after_agent", callbacks._DEFER_ENFORCEMENT.get()))
+        return await harness_after_agent_callback(callback_context)
+
+    async def _record_after_model(callback_context, llm_response):
+        observed.append(("after_model", callbacks._DEFER_ENFORCEMENT.get()))
+        return await harness_after_model_callback(callback_context, llm_response)
+
+    class _FixedLlm(BaseLlm):
+        model: str = "fixed-test"
+
+        async def generate_content_async(self, llm_request, stream: bool = False):
+            yield _llm_response("ok", partial=False)
+
+    service = InMemorySessionService()
+
+    # 1. after_agent_callback via BaseAgent / Runner.run_async()
+    agent = _FixedAnswerAgent(
+        name="fixed_answer",
+        description="fixed answer",
+        after_agent_callback=_record_after_agent,
+    )
+    runner = Runner(app_name="avai-test", agent=agent, session_service=service)
+    session = await service.create_session(app_name="avai-test", user_id="u")
+
+    yielded = []
+    with defer_callback_enforcement():
+        async for event in runner.run_async(
+            user_id="u",
+            session_id=session.id,
+            new_message=types.Content(
+                role="user", parts=[types.Part(text="hello")]
+            ),
+        ):
+            yielded.append(event)
+
+    assert yielded
+    assert _returned_text(yielded[-1].content) == "ok"
+    assert ("after_agent", True) in observed
+
+    # 2. after_model_callback (and after_agent_callback) via LlmAgent / Runner.run_async()
+    observed.clear()
+    llm_agent = LlmAgent(
+        name="fixed_llm",
+        model=_FixedLlm(),
+        instruction="Reply ok.",
+        after_model_callback=_record_after_model,
+        after_agent_callback=_record_after_agent,
+    )
+    llm_runner = Runner(
+        app_name="avai-test", agent=llm_agent, session_service=service
+    )
+    llm_session = await service.create_session(app_name="avai-test", user_id="u")
+
+    llm_yielded = []
+    with defer_callback_enforcement():
+        async for event in llm_runner.run_async(
+            user_id="u",
+            session_id=llm_session.id,
+            new_message=types.Content(
+                role="user", parts=[types.Part(text="hello")]
+            ),
+        ):
+            llm_yielded.append(event)
+
+    assert llm_yielded
+    assert _returned_text(llm_yielded[-1].content) == "ok"
+    assert ("after_model", True) in observed
+    assert ("after_agent", True) in observed
+
+
+def test_rest_ask_finalizes_once_and_preserves_rejection_and_safety_telemetry(
+    monkeypatch,
+):
+    from fastapi.testclient import TestClient
+
+    from avai.api import app as rest_app
+
+    calls = []
+    real_finalize = rest_app.finalize_text
+    telemetry_events = []
+
+    def _spy(raw_text, **kwargs):
+        calls.append((raw_text, kwargs))
+        return real_finalize(raw_text, **kwargs)
+
+    def _inc(name, **labels):
+        telemetry_events.append((name, labels))
+
+    monkeypatch.setattr(rest_app, "finalize_text", _spy)
+    monkeypatch.setattr(callbacks, "finalize_text", _spy)
+    monkeypatch.setattr(rest_app.telemetry, "inc", _inc)
+    rest_app.sessions._sessions.clear()
+
+    def _fake_runner_with_callbacks(reply_text: str):
+        async def _fake_run_async(
+            *, user_id, session_id, new_message, state_delta=None
+        ):
+            ctx = _context(reply_text, query=_returned_text(new_message))
+            assert await harness_after_model_callback(
+                ctx, _llm_response(reply_text, partial=False)
+            ) is None
+            assert await harness_after_agent_callback(ctx) is None
+            yield SimpleNamespace(
+                content=types.Content(
+                    role="model", parts=[types.Part(text=reply_text)]
+                )
+            )
+
+        return _fake_run_async
+
+    # 1. Track D harness rejection: single pass preserves blocked / failed_gates.
+    monkeypatch.setattr(
+        rest_app._RUNNERS["avvaiyar"],
+        "run_async",
+        _fake_runner_with_callbacks(ENGLISH_ANSWER),
+    )
+    resp = TestClient(rest_app.app).post(
+        "/avai/ask", json={"message": "What tiṇai is kurunthokai_100?"}
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert len(calls) == 1
+    assert body["abstention_reason"] == "harness_rejected"
+    assert body["muppal"]["failed_gates"] == ["inbam"]
+    assert ("avai_harness_blocks_total", {"pulavar": "avvaiyar"}) in telemetry_events
+
+    # 2. Output safety redaction: single pass preserves safety telemetry.
+    calls.clear()
+    telemetry_events.clear()
+    leaked = "kurunthokai_100 குறிஞ்சி sk-1234567890abcdef1234"
+    monkeypatch.setattr(
+        rest_app._RUNNERS["avvaiyar"],
+        "run_async",
+        _fake_runner_with_callbacks(leaked),
+    )
+    resp = TestClient(rest_app.app).post(
+        "/avai/ask", json={"message": "What tiṇai is kurunthokai_100?"}
+    )
+    assert resp.status_code == 200
+    assert len(calls) == 1
+    assert "sk-1234567890abcdef1234" not in resp.json()["response_text"]
+    assert (
+        "avai_safety_blocks_total",
+        {"stage": "output", "category": "secret_leak"},
+    ) in telemetry_events
+    assert (
+        "avai_safety_redactions_total",
+        {"category": "secret_leak"},
+    ) in telemetry_events
+
+
+def test_rest_discuss_personal_mode_is_not_forced_strict_by_callbacks(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from avai import discussion
+    from avai.api import app as rest_app
+
+    monkeypatch.setenv("AVAI_STRICT_MODE", "0")
+    warm_reply = "மன அழுத்தம் வந்தால் கொஞ்சம் மூச்சு விட்டு ஓய்வெடுத்துப் பாருங்க."
+    callback_calls = []
+    discussion_calls = []
+    real_finalize = discussion.finalize_text
+
+    def _cb_spy(raw_text, **kwargs):
+        callback_calls.append(raw_text)
+        return real_finalize(raw_text, **kwargs)
+
+    def _disc_spy(raw_text, **kwargs):
+        discussion_calls.append((raw_text, kwargs))
+        return real_finalize(raw_text, **kwargs)
+
+    monkeypatch.setattr(callbacks, "finalize_text", _cb_spy)
+    monkeypatch.setattr(discussion, "finalize_text", _disc_spy)
+
+    def _make_fake(pulavar: str):
+        async def _fake_run_async(
+            *, user_id, session_id, new_message, state_delta=None
+        ):
+            ctx = _context(
+                warm_reply,
+                author=pulavar,
+                query=_returned_text(new_message),
+            )
+            assert await harness_after_model_callback(
+                ctx, _llm_response(warm_reply, partial=False)
+            ) is None
+            assert await harness_after_agent_callback(ctx) is None
+            yield SimpleNamespace(
+                content=types.Content(
+                    role="model", parts=[types.Part(text=warm_reply)]
+                )
+            )
+
+        return _fake_run_async
+
+    for name in ("nakkirar", "avvaiyar", "paranar"):
+        monkeypatch.setattr(rest_app._RUNNERS[name], "run_async", _make_fake(name))
+
+    resp = TestClient(rest_app.app).post(
+        "/avai/discuss",
+        json={
+            "topic": "மன அழுத்தம்",
+            "participants": ["avvaiyar", "paranar"],
+            "rounds": 1,
+            "strict": False,
+        },
+    )
+    assert resp.status_code == 200, resp.text
+    assert callback_calls == []
+    assert len(discussion_calls) == 3  # 2 openings + 1 summary
+    assert all(kwargs["strict"] is False for _, kwargs in discussion_calls)
+    for turn in resp.json()["discussion"]["turns"]:
+        assert turn["accepted"] is True
+        assert turn["answer"]["answer_text"] == warm_reply
+        assert turn["answer"]["answer_text"] != HARNESS_REJECTION_TEXT
