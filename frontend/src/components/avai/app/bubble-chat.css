@@ -5,7 +5,20 @@
  * the brand kit's solid fills. Every surface that carries text stays solid.
  */
 
-.avai-app {
+/* Each room carries its whole palette, so அகம் is dark and புறம் light here
+   whatever the site theme is. */
+.av-chat {
+  --av-ground: #f8f5ef;
+  --av-raised: #ffffff;
+  --av-sunk: #efe8da;
+  --av-line: #e2d9c8;
+  --av-text: #0a0a0a;
+  --av-muted: #5b4e40;
+  --av-accent: #5c422d;
+  --av-on-accent: #f8f5ef;
+  --av-accent-soft: #eadfcb;
+  --av-focus: #5c422d;
+  --av-danger: #8f2a1d;
   --av-sky: #f3e9d6;
   --av-sky-deep: #e6d3b1;
   --av-cloud: #fbf6ec;
@@ -13,9 +26,24 @@
   --av-rim: rgb(255 255 255 / 0.95);
   --av-film-a: rgb(222 160 140 / 0.42);
   --av-film-b: rgb(140 178 190 / 0.42);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--av-text);
 }
 
-.dark .avai-app {
+.av-chat[data-room='agam'] {
+  --av-ground: #0a0a0a;
+  --av-raised: #2a231a;
+  --av-sunk: #14110d;
+  --av-line: #51452f;
+  --av-text: #f8f5ef;
+  --av-muted: #cbc9c4;
+  --av-accent: #c49a38;
+  --av-on-accent: #0a0a0a;
+  --av-accent-soft: #40331e;
+  --av-focus: #d3b36a;
+  --av-danger: #e58a7b;
   --av-sky: #14110d;
   --av-sky-deep: #070605;
   --av-cloud: #29231b;
@@ -23,19 +51,6 @@
   --av-rim: rgb(211 179 106 / 0.6);
   --av-film-a: rgb(150 88 70 / 0.38);
   --av-film-b: rgb(74 108 130 / 0.4);
-}
-
-.av-chat {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-/* Text surfaces lift off the dark clouds. */
-.dark .av-chat {
-  --av-raised: #2a231a;
-  --av-accent-soft: #40331e;
-  --av-line: #51452f;
 }
 
 /* ---- the sky inside the bubble ---------------------------------------- */
@@ -159,7 +174,7 @@
 .avai-app .av-room-bubble[data-size='sm'] {
   width: 2.6rem;
   height: 2.6rem;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   animation: none;
 }
 
@@ -244,6 +259,7 @@
 }
 
 .av-chat .av-composer textarea::placeholder {
+  white-space: nowrap; /* one line on a 320px phone */
   color: var(--av-muted);
   opacity: 1;
 }

@@ -21,6 +21,7 @@ import Markdown from '../../ui/Markdown'
 import { askAvaiAgent } from '../../../services/avaiService'
 import { COPY, COUNCIL, COUNCIL_IDS, TOPIC_GROUPS, councilMember } from '../../../data/avaiCouncil'
 import { topicGroupForMode } from '../../../data/avaiMode'
+import { loadThread, saveThread } from '../../../data/avaiThreads'
 import { recordAskTurn } from '../../../data/avaiJournal'
 import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import { muppalSummary } from '../muppalGates'
@@ -30,28 +31,6 @@ import { AvaiMark, Composer, Emblem, MuppalVerdict, Typing, VerseChips } from '.
 
 const T = COPY.ask
 const ASSEMBLY_TARGET = 'avai'
-const THREAD_KEY = 'open_sangam_avai_app_thread:'
-
-/** புறம் keeps the original key, so threads saved before the rooms parted stay there. */
-const threadKey = (target, room) => `${THREAD_KEY}${target}${room === 'agam' ? ':agam' : ''}`
-
-function loadThread(target, room) {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(threadKey(target, room)) || 'null')
-    if (parsed && Array.isArray(parsed.messages)) return parsed
-  } catch {
-    // fall through to an empty thread
-  }
-  return { sessionId: null, messages: [] }
-}
-
-function saveThread(target, room, thread) {
-  try {
-    localStorage.setItem(threadKey(target, room), JSON.stringify({ ...thread, messages: thread.messages.slice(-40) }))
-  } catch {
-    // storage full or blocked: the thread still works for this visit
-  }
-}
 
 let seq = 0
 const nextId = () => `m${Date.now().toString(36)}${(seq += 1)}`
@@ -91,7 +70,7 @@ function ChatThread({ target, onJournalChange }) {
   const navigate = useNavigate()
   const { mode } = useAvaiMode()
   const [params, setParams] = useSearchParams()
-  const [threads, setThreads] = useState(() => ({ puram: loadThread(target, 'puram'), agam: loadThread(target, 'agam') }))
+  const [threads, setThreads] = useState(() => ({ puram: loadThread(localStorage, target, 'puram'), agam: loadThread(localStorage, target, 'agam') }))
   const [draft, setDraft] = useState(() => params.get('q') || '')
   const [waiting, setWaiting] = useState({ puram: false, agam: false })
   const thread = threads[mode]
@@ -132,7 +111,7 @@ function ChatThread({ target, onJournalChange }) {
   const update = useCallback(
     (room, next) => {
       setThreads((all) => ({ ...all, [room]: next }))
-      saveThread(target, room, next)
+      saveThread(localStorage, target, room, next)
     },
     [target],
   )
@@ -167,7 +146,7 @@ function ChatThread({ target, onJournalChange }) {
     }
     const sessionId = response.isFallback ? withUser.sessionId : response.session_id || withUser.sessionId
     const nextThread = { sessionId, messages: [...withUser.messages, reply] }
-    saveThread(target, room, nextThread)
+    saveThread(localStorage, target, room, nextThread)
     // A helpline reply is never kept as a research record.
     if (!response.care_notice && recordAskTurn(localStorage, { sessionId, poet: answeredBy, question: clean, response })) {
       onJournalChange()
@@ -192,7 +171,7 @@ function ChatThread({ target, onJournalChange }) {
   )
 
   return (
-    <div className="av-chat">
+    <div className="av-chat" data-room={mode}>
       <BubbleSky />
       <ChatPicker target={target} withBubble={!isEmpty} />
 
