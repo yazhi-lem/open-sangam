@@ -1,8 +1,7 @@
 # அவை — batch D Tamil copy decisions (rows 29–44)
 
 **Status: decisions recorded; the sign-off fields are in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md)** · **Issue: #264** · **Rows: 29–44 (16)** · **Recorded: 2026-12-29**
-**Scope:** pass 2 — the first half of the 30-second அறிமுகம் (#211): the label, scenes 0–2 and their marks. Method and rubric: [`tamil-review-packet.md`](tamil-review-packet.md).
-
+**Scope:** pass 2 — the first half of the 30-second அறிமுகம் (#211): the label, scenes 0–3 and the marks. Method and rubric: [`tamil-review-packet.md`](tamil-review-packet.md).
 ## Decisions
 
 | # | Key | Current text | Decision | Reason |
