@@ -14,15 +14,15 @@
 | 49 | `COPY.intro.scenes[4].rules[3]` | தூய தமிழ்: பிறமொழிச் சொல் கலவாத உரை. | ok | States the pure-Tamil contract without a loan. |
 | 50 | `COPY.intro.scenes[5].title` | தொகுப்புரை | ok | Matches the stage label (166). |
 | 51 | `COPY.intro.scenes[5].body` | இறுதியில் நக்கீரர், அவையில் காட்டிய பாடல்களை மட்டுமே கொண்டு தொகுத்துரைப்பார். ஒவ்வொரு அவையும் சான்றுகளுடன் பதிவாகும். | ok | Says the summary is limited to the poems shown; matches the saved-record claim. |
-| 52 | `COPY.intro.skip` | தவிர் | ok | Button imperative; distinct from 53/54. |
-| 53 | `COPY.intro.pause` | நிறுத்து | ok | Pairs with 54. |
-| 54 | `COPY.intro.play` | தொடர் | ok | The continue verb that pairs with `நிறுத்து`. |
+| 52 | `COPY.intro.skip` | தவிருங்கள் | ok | Button imperative; distinct from 53/54. |
+| 53 | `COPY.intro.pause` | நிறுத்துங்கள் | ok | Pairs with 54. |
+| 54 | `COPY.intro.play` | தொடருங்கள் | ok | The continue verb that pairs with `நிறுத்து`. |
 | 55 | `COPY.intro.prev` | முந்தைய காட்சி | ok | Scene navigation; matches 56. |
 | 56 | `COPY.intro.next` | அடுத்த காட்சி | ok | Matches 55. |
-| 57 | `COPY.intro.replay` | மீண்டும் காண் | ok | Same `காண்` verb as 60 and 69. |
-| 58 | `COPY.intro.start` | அவையைத் தொடங்கு | ok | Names what starts (the அவை). |
+| 57 | `COPY.intro.replay` | மீண்டும் காணுங்கள் | ok | Same `காண்` verb as 60 and 69. |
+| 58 | `COPY.intro.start` | அவையைத் தொடங்குங்கள் | ok | Names what starts (the அவை). |
 | 59 | `COPY.intro.sceneOf` | காட்சி 1 / 3 | ok | Western digits, house rule (packet decision 3). |
-| 60 | `COPY.intro.open` | அவை அறிமுகத்தைக் காண் | ok | Names 29's introduction; same verb as 57. |
+| 60 | `COPY.intro.open` | அவை அறிமுகத்தைக் கேளுங்கள் | ok | Names 29's introduction; same verb as 57. |
 
 Totals: **16 ok · 0 replace · 0 remove.**
 
