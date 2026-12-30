@@ -44,7 +44,7 @@
 | 274 | `COPY.suvadi.lead` | அவை நிறைவுற்றது. அதன் சுருக்கம் இதோ ஓலைச் சுவடியாக: ஒவ்வொரு புலவரின் இறுதி உரையும் தொகுப்புரையும் சான்றுப் பாடல்களும். | replace: `உரையாடல் நிறைவுற்றது. அதன் சுருக்கம் இதோ ஓலைச் சுவடியாக: உரைகளும் தொகுப்புரையும் சான்றுப் பாடல்களும்.` | Blocker — the same lead renders on an ask record where no அவை sat; `உரையாடல்` and `உரைகள்` are true for both an அவை and a single-poet ask. |
 | 275 | `COPY.suvadi.leaves` | 1 ஏடு கொண்ட சுவடி | ok | Function handles `ஏடு` / `ஏடுகள்`; `ஏடு` is the leaf word. |
 | 276 | `COPY.suvadi.question` | வினா | ok | Leaf heading; one word with 107/129. |
-| 277 | `COPY.suvadi.silent` | சான்றுடன் பேச இயலாமையால் விலகி நின்றார். | ok | Same abstention stem as 168. |
+| 277 | `COPY.suvadi.silent` | சான்றுடன் பேச இயலாமையால் விலகி நின்றார். | ok | Row 168 `சான்று போதாமையால் விலகி நின்றார்` is the reference sentence; rows 77 and 191 follow it, rows 16 and 47 use the same verb `விலகி நில்`, and row 277 shares the ending `விலகி நின்றார்`.|
 | 278 | `COPY.suvadi.colophon` | சங்கப் பாடல்களைச் சான்றாகக் கொண்டு, செயற்கை நுண்ணறிவுப் புலவர்கள் உரைத்தவை இவை. ஆய்வுக்கு மூலப் பாடலைப் படித்து உறுதிசெய்க. | ok | States the text is machine-made and points to the source poem. |
 | 279 | `COPY.suvadi.download` | சுவடியைப் படமாகப் பதிவிறக்கு | ok | `படம்` is the plain word for the saved image. |
 | 280 | `COPY.suvadi.share` | சுவடியைப் பகிர் | ok | Button imperative. |
@@ -68,4 +68,4 @@ Totals: **35 ok · 2 replace · 0 remove.**
 
 ## What this file does not do
 
-It records the batch's row decisions. The sign-off itself is the `Reviewer:` / `Signed:` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+It records the batch's row decisions. The sign-off itself is the `Reviewer:Preethi` / `Signed:2026-12-30` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
