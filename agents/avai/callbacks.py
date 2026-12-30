@@ -12,7 +12,11 @@ question.
 
 from __future__ import annotations
 
+import contextvars
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
 from typing import Any, Optional
 
 from google.adk.models.llm_response import LlmResponse
@@ -33,6 +37,92 @@ _STREAM_BUFFER_KEY = "_avai_stream_buffer"
 # after_model has already emitted the enforced answer for this invocation;
 # after_agent must not validate it a second time.
 _ENFORCED_INVOCATION_KEY = "_avai_harness_enforced_invocation"
+# Active only while a REST door (POST /avai/ask or POST /avai/discuss) drives
+# runner.run_async(). Those doors run finalize_text() once with the
+# authoritative request inputs, so callbacks skip duplicate enforcement without
+# mutating session state.
+_DEFER_ENFORCEMENT: contextvars.ContextVar[bool] = contextvars.ContextVar(
+    "_avai_defer_callback_enforcement", default=False
+)
+
+
+@contextmanager
+def defer_callback_enforcement() -> Iterator[None]:
+    """Defer callback enforcement for the current task context.
+
+    Standalone ``adk web`` / ``adk run`` invocations never enter this context
+    and remain enforced by both callbacks. Resets automatically on exit,
+    exceptions, and task cancellation.
+    """
+    token = _DEFER_ENFORCEMENT.set(True)
+    try:
+        yield
+    finally:
+        _DEFER_ENFORCEMENT.reset(token)
+
+
+@dataclass
+class _RestFinalization:
+    user_query: str
+    conversation_in_scope: bool
+    strict: bool
+    validator: Any = None
+    result: Optional[FinalAnswer] = None
+
+
+_REST_FINALIZATION_VAR: contextvars.ContextVar[Optional[_RestFinalization]] = (
+    contextvars.ContextVar("_avai_rest_finalization", default=None)
+)
+
+
+@contextmanager
+def capture_final_answer(
+    *,
+    user_query: str,
+    conversation_in_scope: bool,
+    strict: bool,
+    validator: Any = None,
+) -> Iterator[_RestFinalization]:
+    """Run callback finalization once with authoritative REST inputs and capture it.
+
+    Unlike ``defer_callback_enforcement()`` (used by ``/avai/discuss``, which
+    deletes its temporary session), ``/avai/ask`` persists ADK session history.
+    Running ``finalize_text()`` inside the callback ensures neither in-memory
+    nor database-backed session services ever persist unredacted secrets or
+    rejected model output, while letting the REST door reuse the captured
+    ``FinalAnswer`` without a second validation pass.
+    """
+    capture = _RestFinalization(
+        user_query=user_query,
+        conversation_in_scope=conversation_in_scope,
+        strict=strict,
+        validator=validator,
+    )
+    token = _REST_FINALIZATION_VAR.set(capture)
+    try:
+        yield capture
+    finally:
+        _REST_FINALIZATION_VAR.reset(token)
+
+
+def _finalize_for_context(context: Any, raw_text: str) -> FinalAnswer:
+    capture = _REST_FINALIZATION_VAR.get()
+    if capture is not None:
+        result = finalize_text(
+            raw_text,
+            user_query=capture.user_query,
+            validator=capture.validator,
+            conversation_in_scope=capture.conversation_in_scope,
+            strict=capture.strict,
+        )
+        capture.result = result
+        return result
+    return finalize_text(
+        raw_text,
+        user_query=_user_query(context),
+        conversation_in_scope=_conversation_in_scope(context),
+        strict=_strict(context),
+    )
 
 
 def _log_extra(context: Any, act: str) -> dict[str, Any]:
@@ -45,13 +135,17 @@ def _log_extra(context: Any, act: str) -> dict[str, Any]:
     return extra
 
 
-def _content_text(content: Any) -> str:
+def content_text(content: Any) -> str:
+    """Return concatenated non-thought text parts from an ADK Content object."""
     parts = getattr(content, "parts", None) or []
     return "".join(
         part.text
         for part in parts
         if getattr(part, "text", None) and not getattr(part, "thought", False)
     )
+
+
+_content_text = content_text
 
 
 def _is_user_event(event: Any) -> bool:
@@ -235,7 +329,7 @@ def _take_stream_text(context: Any) -> str:
     return buffered
 
 
-def _rewrite_event(event: Any, text: str) -> None:
+def rewrite_event(event: Any, text: str) -> None:
     """Make the persisted final event carry the harness-approved text.
 
     The callback's returned content is appended as a new event, but the original
@@ -257,6 +351,9 @@ def _rewrite_event(event: Any, text: str) -> None:
         )
 
 
+_rewrite_event = rewrite_event
+
+
 def _replacement(text: str) -> types.Content:
     return types.Content(role="model", parts=[types.Part(text=text)])
 
@@ -269,22 +366,22 @@ def _enforce(
 ) -> Optional[types.Content]:
     _mark_seen(context, event)
 
-    if result.blocked:
-        _rewrite_event(event, result.enforcement_text)
+    if result.blocked or result.sanitized:
+        rewrite_event(event, result.enforcement_text)
         return _replacement(result.enforcement_text)
 
     # A legitimate abstention is the safe outcome. If the validator replaced the
     # raw text with its reviewed abstention message, make that the final answer.
     if result.is_abstained:
         if raw_text.strip() != result.enforcement_text.strip():
-            _rewrite_event(event, result.enforcement_text)
+            rewrite_event(event, result.enforcement_text)
             return _replacement(result.enforcement_text)
         return None
 
     # Successful answer. If validation cleaned the text, emit the cleaned form;
     # otherwise leave the already-good answer alone.
     if raw_text.strip() != result.enforcement_text.strip():
-        _rewrite_event(event, result.enforcement_text)
+        rewrite_event(event, result.enforcement_text)
         return _replacement(result.enforcement_text)
     return None
 
@@ -307,12 +404,7 @@ def _empty_stream_response(llm_response: Any) -> LlmResponse:
 
 
 def _final_model_response(context: Any, llm_response: Any, full_text: str) -> LlmResponse:
-    result = finalize_text(
-        full_text,
-        user_query=_user_query(context),
-        conversation_in_scope=_conversation_in_scope(context),
-        strict=_strict(context),
-    )
+    result = _finalize_for_context(context, full_text)
     _mark_invocation_enforced(context)
     return llm_response.model_copy(
         update={"content": _replacement(result.enforcement_text)}
@@ -333,6 +425,8 @@ async def harness_after_model_callback(
     ``after_agent`` remains the final safety net for any path that bypasses this
     callback (for example a non-LLM agent or a future ADK change).
     """
+    if _DEFER_ENFORCEMENT.get():
+        return None
     if not _is_entry_agent(callback_context):
         return None
     if _has_function_call(llm_response):
@@ -361,6 +455,8 @@ async def harness_after_agent_callback(
     the validator abstained, or when validation changed the text. Returns
     ``None`` for an already-compliant answer.
     """
+    if _DEFER_ENFORCEMENT.get():
+        return None
     if not _is_entry_agent(callback_context):
         return None
     if _enforced_in_this_invocation(callback_context):
@@ -374,17 +470,16 @@ async def harness_after_agent_callback(
     if _seen(callback_context, event):
         return None
 
-    result = finalize_text(
-        raw_text,
-        user_query=_user_query(callback_context),
-        conversation_in_scope=_conversation_in_scope(callback_context),
-        strict=_strict(callback_context),
-    )
+    result = _finalize_for_context(callback_context, raw_text)
     return _enforce(callback_context, event, raw_text, result)
 
 
 __all__ = [
+    "capture_final_answer",
+    "content_text",
+    "defer_callback_enforcement",
     "harness_after_agent_callback",
     "harness_after_model_callback",
     "last_answer_event",
+    "rewrite_event",
 ]
