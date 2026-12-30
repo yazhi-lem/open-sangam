@@ -308,8 +308,8 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 202 | `MUPPAL_LABELS_TA.fail` | தேரவில்லை | முப்பால் verdict; shown on every answer, including a failed gate. |
 | 203 | `AVAI_FALLBACK_STRINGS.backendError.title` | ⚠️ **சேவையகப் பிழை • Backend Error (HTTP {status})** | Production fallback prose for a deployed visitor. |
 | 204 | `AVAI_FALLBACK_STRINGS.backendError.body` | மன்னிக்கவும், சங்க அவை சேவையகம் கோரிக்கையைச் செயலாக்கும்போது பிழையைத் தந்துள்ளது (HTTP {status}). | Production fallback prose for a deployed visitor. |
-| 205 | `AVAI_FALLBACK_STRINGS.backendError.detail` | **பிழை விளக்கம் / Error Details:** `{detail}` | Production fallback prose for a deployed visitor. |
-| 206 | `AVAI_FALLBACK_STRINGS.backendUnreachable.title` | ⚠️ **அவை சேவையகம் இணைப்பிலில்லை • Avai Backend Unreachable** | Developer-only: renders under `import.meta.env.DEV`. |
+| 205 | `AVAI_FALLBACK_STRINGS.backendError.detail` | **பிழை விளக்கம்:** `{detail}` | Production fallback prose for a deployed visitor. |
+| 206 | `AVAI_FALLBACK_STRINGS.backendUnreachable.title` | ⚠️ **அவை சேவையகம் இணைப்பிலில்லை** | Developer-only: renders under `import.meta.env.DEV`. |
 | 207 | `AVAI_FALLBACK_STRINGS.backendUnreachable.body` | மன்னிக்கவும், சங்க அவை முகவர் சேவையகத்துடன் தொடர்புகொள்ள முடியவில்லை. நேரலைப் புலவர் உரையாடலைப் பெற, சேவையகம் இயங்குவதை உறுதிசெய்யவும். | Developer-only: renders under `import.meta.env.DEV`. |
 | 208 | `AVAI_FALLBACK_STRINGS.backendUnreachable.howToTitle` | **சேவையகத்தை இயக்கும் முறை / How to start the backend:** | Developer-only: renders under `import.meta.env.DEV`. |
 | 209 | `AVAI_FALLBACK_STRINGS.backendUnreachable.step1` | 1. `agents/` அடைவிலிருந்து சேவையகத்தை இயக்கவும்: | Developer-only: renders under `import.meta.env.DEV`. |
