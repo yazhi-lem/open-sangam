@@ -183,6 +183,19 @@ export const PODIUM_BASE = PODIUM_HALF + PLINTH_PROFILE[0][0]
 /** Radial entry axes (cardinal Mahā-mārga avenues). Stairs and ramps sit on them. */
 export const ENTRY_AXES = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2]
 
+/** Outer foot of the entry staircases, 4.4 m out from the plinth base. */
+export const STAIR_EDGE = PODIUM_BASE + 4.4
+
+/**
+ * The entry staircase, on all four axes: one wide central flight of twelve
+ * evenly spaced steps between its balustrade rails, and no other steps round
+ * the plinth. The flight keeps its 12 m width between the rails at 6.3 m.
+ */
+export const STAIRS = {
+  count: 12,
+  width: 12,
+}
+
 /**
  * The two tiers. `ring` counts half bays from the centre, so ring 5 stands 25 m
  * out and ring 3 stands 15 m out. The low roof runs in to the tall pillars, which
@@ -435,23 +448,22 @@ export const BUBBLE = {
 export const BUBBLE_TOP = Number((BUBBLE.y + BUBBLE.radius).toFixed(4))
 
 /**
- * The lotus: six rows of 24 petals, 144 in all. Each row stands 0.25 rad more
- * upright than the one outside it and is turned half a petal, so every gap is
- * covered by the row behind.
+ * The rooftop pedestal that stands in place of the old pink lotus bloom: a flat
+ * rectangular (square) base slab carrying two distinct tiers of sculpted lotus
+ * petals — a lower tier opening down and out, and an upper tier standing up and
+ * opening out. Heights are measured from the top of the roof (`ROOF_TOP`).
+ *
+ * Every petal is the kit's `LotusCrownPetal` (local box X ±0.499, Y 0..1,
+ * Z −0.103..0.323), scaled to `[width, length, length * 0.62]`; the numbers
+ * below keep the petals clear of the slab, of each other, of the roof course
+ * edge (12.2) and of the floating halo ring (GOPURAM_TOP + 1.6).
  */
-export const CROWN_ROWS = 6
-export const CROWN_COUNT = 24
-export const CROWN = Array.from({ length: CROWN_ROWS }, (_, i) => ({
-  count: CROWN_COUNT,
-  radius: Number((11.2 - i * 0.4).toFixed(2)),
-  tilt: Number((1.45 - i * 0.25).toFixed(2)),
-  length: [7.4, 7.7, 7.6, 7.2, 6.6, 5.8][i],
-  width: [4.4, 4.4, 4.2, 3.9, 3.5, 3.0][i],
-  offset: ((i % 2) * Math.PI) / CROWN_COUNT,
-}))
-
-/** Two rings of stamens standing inside the petals. */
-export const STAMENS = [
-  { count: 72, radius: 8.95, tilt: 0.3, length: 2.5, offset: 0 },
-  { count: 72, radius: 8.75, tilt: 0.12, length: 2.1, offset: Math.PI / 72 },
-]
+export const PEDESTAL = {
+  base: { half: 10.4, height: 0.55 },
+  tiers: [
+    // Lower tier (maha-padma): overhangs the base, tips hovering above the slab
+    { id: 'lower', count: 32, radius: 9.6, footY: 2.45, tilt: 2.05, length: 2.3, width: 2.2, offset: 0 },
+    // Upper tier (adhishthana): turned half a petal, standing up inside the lower ring
+    { id: 'upper', count: 32, radius: 7.5, footY: 1.05, tilt: 0.62, length: 2.5, width: 2.1, offset: Math.PI / 32 },
+  ],
+}

@@ -9,8 +9,8 @@ import {
   COUNCIL_SEAT_COUNT,
   COUNCIL_SEAT_RADIUS,
   COURT_WALL,
-  CROWN,
   CROWN_COURSES,
+  PEDESTAL,
   DEBATE_CIRCLE,
   GOPURAM,
   GOPURAM_TOP,
@@ -199,23 +199,72 @@ test('the courtyard wall leaves all four axes open and its runs never overlap', 
   }))
 })
 
-test('the lotus has 144 petals in six rows, each covering the gaps of the row outside it', () => {
-  assert.equal(CROWN.reduce((sum, r) => sum + r.count, 0), 144)
-  for (let i = 1; i < CROWN.length; i++) {
-    assert.ok(CROWN[i].tilt < CROWN[i - 1].tilt && CROWN[i].radius < CROWN[i - 1].radius)
-    near(Math.abs(CROWN[i].offset - CROWN[i - 1].offset), Math.PI / CROWN[i].count)
-  }
-})
+// The kit's LotusCrownPetal local box: X ±0.499 (width), Y 0..1 (foot to tip),
+// Z −0.103..0.323 (cupped depth). Every placement scales it to
+// [width, length, length * 0.62] and leans it by `tilt` off vertical.
+const PETAL_BOX = { x: [-0.499, 0.499], y: [0, 1], z: [-0.103, 0.323] }
 
-test('no petal touches the Bubble', () => {
-  for (const row of CROWN) {
-    for (let t = 0; t <= 1; t += 0.05) {
-      const r = row.radius + Math.sin(row.tilt) * row.length * t
-      const y = GOPURAM_TOP + Math.cos(row.tilt) * row.length * t
-      // The Bubble bobs by 0.65 m, and a petal bows up to 1 m off its own line
-      assert.ok(Math.hypot(r, y - BUBBLE.y) > BUBBLE.radius + 0.65 + 1, `row at ${row.radius}`)
+/** Every corner of one tier's petals in the roof's own frame (radius, height). */
+function petalExtent(tier) {
+  const sin = Math.sin(tier.tilt)
+  const cos = Math.cos(tier.tilt)
+  const points = []
+  for (const x of PETAL_BOX.x) {
+    for (const y of PETAL_BOX.y) {
+      for (const z of PETAL_BOX.z) {
+        void x
+        points.push({
+          r: tier.radius + y * tier.length * sin + z * 0.62 * tier.length * cos,
+          y: tier.footY + y * tier.length * cos - z * 0.62 * tier.length * sin,
+        })
+      }
     }
   }
+  return {
+    rMin: Math.min(...points.map((p) => p.r)),
+    rMax: Math.max(...points.map((p) => p.r)),
+    yMin: Math.min(...points.map((p) => p.y)),
+    yMax: Math.max(...points.map((p) => p.y)),
+  }
+}
+
+test('the rooftop pedestal is a flat rectangular base with two distinct tiers of lotus petals', () => {
+  assert.equal(PEDESTAL.tiers.length, 2, 'two distinct tiers')
+  const [lower, upper] = PEDESTAL.tiers
+  assert.ok(lower.tilt > Math.PI / 2, 'the lower tier opens down and out')
+  assert.ok(upper.tilt < Math.PI / 2, 'the upper tier stands up')
+  assert.ok(lower.radius > upper.radius, 'the lower tier is the wider outer ring')
+  near(Math.abs(upper.offset - lower.offset), Math.PI / upper.count, 'the tiers turn half a petal apart')
+  for (const tier of PEDESTAL.tiers) assert.ok(tier.count >= 24, `${tier.id} ring is dense enough to read as one band`)
+})
+
+test('the pedestal base is a square that bears on the roof course and closes the sky shaft', () => {
+  const top = CROWN_COURSES.at(-1)
+  assert.ok(PEDESTAL.base.half >= PEDESTAL.tiers[0].radius, 'the base slab bears the whole petal ring')
+  assert.ok(PEDESTAL.base.height > 0.3, 'a readable flat base, not a sheet')
+  assert.ok(PEDESTAL.base.half <= top.outer, `base half ${PEDESTAL.base.half} stays on the ${top.outer} roof course`)
+  assert.ok(PEDESTAL.base.half > top.inner, 'its inscribed circle covers the round sky shaft')
+})
+
+test('the pedestal petals clear the base, the roof edge, the halo ring and the Bubble', () => {
+  const [lower, upper] = PEDESTAL.tiers
+  const slabTop = PEDESTAL.base.height
+  const roofEdge = CROWN_COURSES.at(-1).outer
+  const haloRingY = GOPURAM_TOP + 1.6 - GOPURAM.y
+  for (const tier of PEDESTAL.tiers) {
+    const e = petalExtent(tier)
+    assert.ok(e.yMin > slabTop, `${tier.id} petals clear the base slab (${e.yMin.toFixed(2)} > ${slabTop})`)
+    assert.ok(e.yMax < haloRingY, `${tier.id} petals stay under the halo ring (${e.yMax.toFixed(2)} < ${haloRingY})`)
+    assert.ok(e.rMax <= roofEdge, `${tier.id} petals stay over the roof course (${e.rMax.toFixed(2)} <= ${roofEdge})`)
+    // The Bubble bobs by 0.65 m; a petal bows up to 1 m off its own line
+    for (let t = 0; t <= 1; t += 0.05) {
+      const r = tier.radius + Math.sin(tier.tilt) * tier.length * t
+      const y = GOPURAM_TOP + Math.cos(tier.tilt) * tier.length * t
+      assert.ok(Math.hypot(r, y - BUBBLE.y) > BUBBLE.radius + 0.65 + 1, `row at ${tier.radius}`)
+    }
+  }
+  // The two tiers do not cut through each other: the upper ring sits inside the lower one
+  assert.ok(petalExtent(upper).rMax < petalExtent(lower).rMin, 'the upper tier stays inside the lower ring')
 })
 
 test('the stepped courses close in under the lotus and leave the sky shaft open', () => {

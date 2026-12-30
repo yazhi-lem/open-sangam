@@ -10,7 +10,7 @@
  *
  * Interactive 3D elements:
  *   - Click the Floating Bubble above the Lotus Gopuram for a resonance pulse;
- *   - Click the Peak bronze குத்துவிளக்கு (or the lamp toggle) to ignite/dim all lamps;
+ *   - Click the glowing Bubble at the centre of the Debate Circle (or the lamp toggle) to ignite/dim all lamps;
  *   - Click any of the 5 carved Pulavar seats on the Peak dais to inspect & ask that poet;
  *   - Click any zone label or panel card to glide smoothly over that tiṇai landmark;
  *   - Navigate freely with orbit, pan, zoom, keyboard (WASD / Arrows / Q-E), or HUD controls.
@@ -37,7 +37,6 @@ import {
   AGAMA_AXIS,
   AGAMA_KONAS,
   BUBBLE,
-  CROWN,
   DEBATE_CIRCLE,
   ENTRY_AXES,
   GOPURAM,
@@ -50,7 +49,7 @@ import {
   PILLAR_LAYERS,
   PODIUM_BASE,
   PODIUM_TOP,
-  STAMENS,
+  PEDESTAL,
   TORANA_DISTANCE,
   archPlacements,
   cofferPlacements,
@@ -92,7 +91,6 @@ const LOOKS = {
     fillColor: '#4c5c7a',
     lamp: 1,
     tint: 0.56,
-    mark: '/brand/avai/avai-mark-bronze.svg',
   },
   puram: {
     sky: '#f8f5ef',
@@ -106,7 +104,6 @@ const LOOKS = {
     fillColor: '#e8d8be',
     lamp: 0,
     tint: 1,
-    mark: '/brand/avai/avai-mark.svg',
   },
 }
 
@@ -189,8 +186,11 @@ const BUD_HEIGHT = 4.4
 /** Open-sky bounce against plain ambient: it keeps form in the shade under the roofs. */
 const SKYLIGHT = 1.5
 
-/** How much of a petal's own colour shows through on its shaded side, by day. */
-const PETAL_GLOW = 0.24
+/** Warm gilded stone for the rooftop lotus pedestal (base slab and both petal tiers). */
+const PEDESTAL_GOLD = '#d9ae55'
+
+/** Dressed light-grey stone for the entry staircase and its tiered platform. */
+const STEP_STONE = '#d7d5cf'
 
 const FOG = { mandapam: [440, 1500], world: [950, 2900] }
 
@@ -405,21 +405,6 @@ function fallbackTreeGeometry(kind) {
   return mergeGeometries([paint(trunk, '#c4ae96'), paint(crown, '#ffffff')])
 }
 
-/** One stamen, a metre tall: a pale filament under a gold anther. */
-function stamenGeometry() {
-  const paint = (geo, hex) => {
-    const flat = geo.toNonIndexed()
-    const c = new THREE.Color(hex)
-    const colors = new Float32Array(flat.attributes.position.count * 3)
-    for (let i = 0; i < colors.length; i += 3) colors.set([c.r, c.g, c.b], i)
-    flat.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-    return flat
-  }
-  const filament = new THREE.CylinderGeometry(0.045, 0.06, 0.8, 5, 1, true).translate(0, 0.4, 0)
-  const anther = new THREE.SphereGeometry(0.1, 6, 5).scale(1, 1.3, 1).translate(0, 0.88, 0)
-  return mergeGeometries([paint(filament, '#f4e2a0'), paint(anther, '#e2a126')])
-}
-
 function fallbackPetalGeometry() {
   const shape = new THREE.Shape()
   shape.moveTo(0, 0)
@@ -507,36 +492,6 @@ function useLook(lighting, view, reducedMotion, lampOverride) {
     for (const key of LEVEL_KEYS) look[key] += (target[key] - look[key]) * k
   })
   return lookRef
-}
-
-/** The AVAI mark as a crisp texture: the SVG drawn at 440 px, not its 88 px size. */
-function useMarkTexture(src) {
-  const [texture, setTexture] = useState(null)
-  const { invalidate } = useThree()
-  useEffect(() => {
-    let live = true
-    const img = new Image()
-    img.onload = () => {
-      if (!live) return
-      const canvas = document.createElement('canvas')
-      canvas.width = 440
-      canvas.height = 500
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
-      const tex = new THREE.CanvasTexture(canvas)
-      tex.colorSpace = THREE.SRGBColorSpace
-      tex.anisotropy = 4
-      setTexture((old) => {
-        old?.dispose()
-        return tex
-      })
-      invalidate()
-    }
-    img.src = src
-    return () => {
-      live = false
-    }
-  }, [src, invalidate])
-  return texture
 }
 
 /** Fills an instanced mesh from { position, rotationY | quaternion, scale, color } items. */
@@ -1626,6 +1581,37 @@ function AgamMotes({ lookRef, reducedMotion, glowTex }) {
 
 /* ---- the 30-pillar அவை மண்டபம் ---------------------------------------- */
 
+/**
+ * The glowing Bubble: a thin golden glass sphere with a soft golden halo behind
+ * it. One component, used both above the lotus crown and at the centre of the
+ * Debate Circle in place of the குத்துவிளக்கு, so the two stay identical.
+ */
+function GlowBubble({ radius, glowSize, color, matRef, glowMat }) {
+  return (
+    <>
+      <mesh renderOrder={2}>
+        <sphereGeometry args={[radius, 56, 36]} />
+        <meshPhysicalMaterial
+          ref={matRef}
+          color={color}
+          transparent
+          opacity={0.24}
+          roughness={0.04}
+          metalness={0.12}
+          clearcoat={1}
+          clearcoatRoughness={0.03}
+          depthWrite={false}
+        />
+      </mesh>
+      <Billboard>
+        <mesh renderOrder={0} material={glowMat}>
+          <planeGeometry args={[glowSize, glowSize]} />
+        </mesh>
+      </Billboard>
+    </>
+  )
+}
+
 function Mandapam({
   detail,
   mats,
@@ -1731,42 +1717,28 @@ function Mandapam({
   useEffect(() => () => Object.values(fallbackPillars).forEach((g) => g.dispose()), [fallbackPillars])
   useEffect(() => () => fallbackPetal.dispose(), [fallbackPetal])
 
-  // The lotus: six rows of petals and two rings of stamens. A small, fixed
-  // variation in lean, length and tone keeps the rows from looking stamped out.
-  const { petalItems, stamenItems } = useMemo(() => {
+  // The rooftop pedestal's two petal tiers: the lower row opens down over the
+  // base slab, the upper row stands up inside it. A small, fixed jitter in lean,
+  // length and turn keeps the rows from looking stamped out.
+  const pedestalPetals = useMemo(() => {
     const rand = seeded(1008)
     const lean = new THREE.Vector3(1, 0, 0)
     const turn = new THREE.Vector3(0, 1, 0)
-    const place = (row, i, y, wander) => {
-      const theta = row.offset + (i / row.count) * Math.PI * 2
-      const tilt = new THREE.Quaternion().setFromAxisAngle(lean, row.tilt + (rand() - 0.5) * wander)
-      const yaw = new THREE.Quaternion().setFromAxisAngle(turn, Math.PI / 2 - theta + (rand() - 0.5) * wander)
-      return {
-        position: new THREE.Vector3(Math.cos(theta) * row.radius, y, Math.sin(theta) * row.radius),
-        quaternion: yaw.multiply(tilt),
-      }
-    }
-    const petals = CROWN.flatMap((row, r) =>
-      Array.from({ length: row.count }, (_, i) => {
-        const size = 0.96 + rand() * 0.08
+    return PEDESTAL.tiers.flatMap((tier, r) =>
+      Array.from({ length: tier.count }, (_, i) => {
+        const theta = tier.offset + (i / tier.count) * Math.PI * 2
+        const wander = r === 0 ? 0.05 : 0.03
+        const tilt = new THREE.Quaternion().setFromAxisAngle(lean, tier.tilt + (rand() - 0.5) * wander)
+        const yaw = new THREE.Quaternion().setFromAxisAngle(turn, Math.PI / 2 - theta + (rand() - 0.5) * wander)
+        const size = 0.97 + rand() * 0.06
         return {
-          ...place(row, i, GOPURAM_TOP - 0.1 + r * 0.05, 0.09),
-          scale: new THREE.Vector3(row.width, row.length * size, row.length * 0.62),
-          // Older outside petals are paler; the heart is deeper
-          color: new THREE.Color().setHSL(0.965, 0.5, 0.95 - r * 0.012 - rand() * 0.05),
+          position: new THREE.Vector3(Math.cos(theta) * tier.radius, GOPURAM.y + tier.footY, Math.sin(theta) * tier.radius),
+          quaternion: yaw.multiply(tilt),
+          scale: new THREE.Vector3(tier.width, tier.length * size, tier.length * 0.62),
         }
       }),
     )
-    const stamens = STAMENS.flatMap((row) =>
-      Array.from({ length: row.count }, (_, i) => ({
-        ...place(row, i, GOPURAM_TOP - 0.05, 0.16),
-        scale: new THREE.Vector3(1, row.length * (0.88 + rand() * 0.24), 1),
-      })),
-    )
-    return { petalItems: petals, stamenItems: stamens }
   }, [])
-  const stamenGeo = useMemo(() => stamenGeometry(), [])
-  useEffect(() => () => stamenGeo.dispose(), [stamenGeo])
 
   // Approach Deepa Sthambam oil-lamp pillars (8 at the plinth, 8 on the low roof)
   const postItems = useMemo(() => {
@@ -1799,24 +1771,22 @@ function Mandapam({
   useEffect(() => () => approachFlame.dispose(), [approachFlame])
 
   const lampBaseY = DEBATE_CIRCLE.y + DEBATE_CIRCLE.height
-  const lampScale = 1.45
-  const wickPositions = useMemo(
-    () =>
-      Array.from({ length: 5 }, (_, i) => {
-        const a = (i / 5) * Math.PI * 2
-        return [Math.cos(a) * 0.66 * lampScale, lampBaseY + 2.74 * lampScale, Math.sin(a) * 0.66 * lampScale]
-      }),
-    [lampBaseY],
-  )
+  // The glowing Bubble sits where the குத்துவிளக்கு stood, on the Debate Circle
+  // dais. It keeps the lotus Bubble's glass, glow and motion, but not its 15.5 m
+  // radius: the interior camera stands 14 m from the centre, inside that sphere,
+  // so the shell is culled around the eye and reads as glare, not a Bubble.
+  const lampBubbleRadius = 2.4
+  const lampBubbleY = lampBaseY + lampBubbleRadius + 0.8
 
   const bubbleMat = useRef(null)
   const bubbleGroup = useRef(null)
+  const lampBubbleMat = useRef(null)
+  const lampBubbleGroup = useRef(null)
   const floatRing = useRef(null)
   const pulseRing = useRef(null)
   const lampLight = useRef(null)
   const tier1Light = useRef(null)
   const gopuramLight = useRef(null)
-  const lampFlames = useRef(null)
   const approachFlames = useRef(null)
 
   useFrame(({ clock, camera }, delta) => {
@@ -1827,27 +1797,31 @@ function Mandapam({
     const adapt = 0.2 + 0.8 * smooth01(30, 105, camera.position.length())
     const flicker = reducedMotion ? 1 : 1 + 0.045 * Math.sin(t * 7.3) + 0.025 * Math.sin(t * 13.1)
 
-    if (bubbleMat.current) {
-      bubbleMat.current.color.copy(look.bubble)
-      const boost = hovered === 'bubble' ? 0.16 : 0
-      bubbleMat.current.emissive.copy(look.bubble).multiplyScalar(look.lamp * 0.18 + boost)
+    for (const [mat, hoveredKey] of [
+      [bubbleMat.current, 'bubble'],
+      [lampBubbleMat.current, 'lamp'],
+    ]) {
+      if (!mat) continue
+      mat.color.copy(look.bubble)
+      const boost = hovered === hoveredKey ? 0.16 : 0
+      mat.emissive.copy(look.bubble).multiplyScalar(look.lamp * 0.18 + boost)
     }
     if (lampLight.current) lampLight.current.intensity = look.lamp * 380 * adapt * flicker
     if (tier1Light.current) tier1Light.current.intensity = look.lamp * 260 * adapt * flicker
     if (gopuramLight.current) gopuramLight.current.intensity = look.lamp * 170 * adapt * flicker
     const lit = look.lamp > 0.35
-    if (lampFlames.current) {
-      lampFlames.current.visible = lit
-      if (lit && !reducedMotion) lampFlames.current.scale.y = 0.94 + 0.1 * Math.sin(t * 9.5)
-    }
     if (approachFlames.current) approachFlames.current.visible = lit
 
-    // Gentle levitation float & slow rotation of the Bubble above the Lotus Gopuram
-    if (bubbleGroup.current) {
+    // Gentle levitation float & slow rotation of the Bubbles above the Lotus Gopuram and the dais
+    for (const [group, baseY] of [
+      [bubbleGroup.current, BUBBLE.y],
+      [lampBubbleGroup.current, lampBubbleY],
+    ]) {
+      if (!group) continue
       const bob = reducedMotion ? 0 : Math.sin(t * 1.15) * 0.65
-      bubbleGroup.current.position.y = BUBBLE.y + bob
+      group.position.y = baseY + bob
       // Sway, never spin: turned edge-on the stone would vanish
-      bubbleGroup.current.rotation.y = -VIEWS.mandapam.turn + (reducedMotion ? 0 : Math.sin(t * 0.16) * 0.4)
+      group.rotation.y = -VIEWS.mandapam.turn + (reducedMotion ? 0 : Math.sin(t * 0.16) * 0.4)
     }
     if (floatRing.current) {
       const s = reducedMotion ? 1 : 1 + 0.04 * Math.sin(t * 2.1)
@@ -1902,7 +1876,6 @@ function Mandapam({
     [interactive, onSelectElement],
   )
 
-  const mark = useMarkTexture(lookFor(lighting).mark)
   const cast = detail.shadows
   const petalGeo = kit?.LotusCrownPetal || fallbackPetal
   const postGeo = kit?.DeepaSthambam || fallbackPost
@@ -1917,7 +1890,7 @@ function Mandapam({
         </mesh>
       )}
       <mesh geometry={hall.floor} material={mats.paving} receiveShadow={cast} />
-      <mesh geometry={approaches.steps} material={mats.masonry} castShadow={cast} receiveShadow={cast} />
+      <mesh geometry={approaches.steps} material={mats.stepStone} castShadow={cast} receiveShadow={cast} />
       {kit?.BalustradeRail && (
         <Instanced geometry={kit.BalustradeRail} material={mats.graniteTrim} items={approaches.rails} cast={cast} receive={cast} />
       )}
@@ -2000,25 +1973,16 @@ function Mandapam({
           )
         })}
 
-      {/* REF-04: Sculpted double-tier opposing lotus Padmapitha ring round the open sky shaft */}
-      {kit?.PadmapithaRing ? (
-        <mesh
-          geometry={kit.PadmapithaRing}
-          material={mats.graniteTrim}
-          position={[0, GOPURAM.y, 0]}
-          scale={[GOPURAM.baseRadius, GOPURAM.height, GOPURAM.baseRadius]}
-          castShadow={cast}
-          receiveShadow={cast}
-        />
-      ) : (
-        <mesh position={[0, GOPURAM.y + GOPURAM.height / 2, 0]} material={mats.graniteTrim}>
-          <cylinderGeometry args={[GOPURAM.topRadius, GOPURAM.baseRadius, GOPURAM.height, 32, 1, true]} />
-        </mesh>
-      )}
-
-      {/* The lotus: 144 petals round 144 stamens */}
-      <Instanced geometry={petalGeo} material={kit?.LotusCrownPetal ? mats.petal : mats.plaster} items={petalItems} cast={cast} receive={cast} />
-      <Instanced geometry={stamenGeo} material={mats.foliage} items={stamenItems} />
+      {/* The rooftop pedestal: a flat rectangular base slab carrying two sculpted tiers of lotus petals */}
+      <mesh
+        position={[0, GOPURAM.y + PEDESTAL.base.height / 2, 0]}
+        material={mats.lotusGold}
+        castShadow={cast}
+        receiveShadow={cast}
+      >
+        <boxGeometry args={[PEDESTAL.base.half * 2, PEDESTAL.base.height, PEDESTAL.base.half * 2]} />
+      </mesh>
+      <Instanced geometry={petalGeo} material={mats.lotusGold} items={pedestalPetals} cast={cast} receive={cast} />
 
       {/* Outer approach & top terrace Deepa Sthambam oil-lamp pillars */}
       <Instanced geometry={postGeo} material={mats.graniteDark} items={postItems} cast={cast} receive={cast} />
@@ -2059,6 +2023,7 @@ function Mandapam({
         decay={1.3}
       />
 
+      {/* The glowing Bubble that now stands in place of the குத்துவிளக்கு */}
       <group
         onClick={handleLampClick}
         onPointerOver={(e) => {
@@ -2068,30 +2033,14 @@ function Mandapam({
         }}
         onPointerOut={() => interactive && setHovered((h) => (h === 'lamp' ? null : h))}
       >
-        {kit?.KutthuVilakku ? (
-          <mesh
-            geometry={kit.KutthuVilakku}
-            material={mats.bronze}
-            position={[0, lampBaseY, 0]}
-            scale={[lampScale, lampScale, lampScale]}
-            castShadow={cast}
+        <group ref={lampBubbleGroup} position-y={lampBubbleY}>
+          <GlowBubble
+            radius={lampBubbleRadius}
+            glowSize={(BUBBLE.monolithHeight * 1.65 * lampBubbleRadius) / BUBBLE.radius}
+            color={lookFor(lighting).bubble}
+            matRef={lampBubbleMat}
+            glowMat={mats.glow}
           />
-        ) : (
-          <mesh position-y={lampBaseY + 1.6} material={mats.bronze}>
-            <cylinderGeometry args={[0.24, 0.78, 3.2, 10]} />
-          </mesh>
-        )}
-        <group ref={lampFlames}>
-          {wickPositions.map((pos, idx) => (
-            <mesh key={idx} position={pos} material={mats.flame}>
-              <coneGeometry args={[0.16, 0.44, 6]} />
-            </mesh>
-          ))}
-          <Billboard position={[0, lampBaseY + 3.7, 0]}>
-            <mesh material={mats.glow}>
-              <planeGeometry args={[6.8, 6.8]} />
-            </mesh>
-          </Billboard>
         </group>
       </group>
 
@@ -2122,7 +2071,7 @@ function Mandapam({
         />
       </mesh>
 
-      {/* The floating Bubble with the small AVAI standing stone inside; click for a pulse */}
+      {/* The floating glowing Bubble above the lotus crown, empty inside; click for a pulse */}
       <group
         ref={bubbleGroup}
         position-y={BUBBLE.y}
@@ -2134,45 +2083,13 @@ function Mandapam({
         }}
         onPointerOut={() => interactive && setHovered((h) => (h === 'bubble' ? null : h))}
       >
-        <mesh renderOrder={2}>
-          <sphereGeometry args={[BUBBLE.radius, 56, 36]} />
-          <meshPhysicalMaterial
-            ref={bubbleMat}
-            color={lookFor(lighting).bubble}
-            transparent
-            opacity={0.24}
-            roughness={0.04}
-            metalness={0.12}
-            clearcoat={1}
-            clearcoatRoughness={0.03}
-            depthWrite={false}
-          />
-        </mesh>
-        {/* Subtle inner golden rim halo framing the small centered Megalithic AVAI Monolith */}
-        <Billboard>
-          <mesh renderOrder={0} material={mats.glow}>
-            <planeGeometry args={[BUBBLE.monolithHeight * 1.65, BUBBLE.monolithHeight * 1.65]} />
-          </mesh>
-        </Billboard>
-        {kit?.AvaiMonolith ? (
-          <mesh
-            geometry={kit.AvaiMonolith}
-            material={mats.monolithHero}
-            position={[0, -BUBBLE.monolithHeight * 0.48, 0]}
-            rotation-y={Math.PI / 2}
-            scale={[BUBBLE.monolithHeight, BUBBLE.monolithHeight, BUBBLE.monolithHeight]}
-            castShadow={cast}
-          />
-        ) : (
-          mark && (
-            <Billboard>
-              <mesh renderOrder={1}>
-                <planeGeometry args={[BUBBLE.monolithHeight * 0.9, BUBBLE.monolithHeight]} />
-                <meshBasicMaterial map={mark} transparent depthWrite={false} toneMapped={false} />
-              </mesh>
-            </Billboard>
-          )
-        )}
+        <GlowBubble
+          radius={BUBBLE.radius}
+          glowSize={BUBBLE.monolithHeight * 1.65}
+          color={lookFor(lighting).bubble}
+          matRef={bubbleMat}
+          glowMat={mats.glow}
+        />
       </group>
     </group>
   )
@@ -2476,16 +2393,6 @@ function Scene({
       roughness: 0.84,
       metalness: 0.08,
     })
-    // Radiant sacred weathered-gold monolith material for the AVAI standing stone inside the Bubble
-    out.monolithHero = std('#b07a4e', {
-      map: textures.granite.map,
-      bumpMap: textures.granite.bumpMap,
-      bumpScale: 0.2,
-      roughness: 0.56,
-      metalness: 0.28,
-      emissive: new THREE.Color('#7a4d1a'),
-      emissiveIntensity: 0.22,
-    })
     out.plaster = std(SURFACES.plaster, {
       bumpMap: textures.granite.bumpMap,
       bumpScale: 0.04,
@@ -2530,15 +2437,21 @@ function Scene({
     })
     out.far = new THREE.MeshBasicMaterial({ color: LOOKS.puram.far })
     out.foliage = std('#ffffff', { vertexColors: true, roughness: 0.88, side: THREE.DoubleSide })
-    out.petal = std('#ffffff', {
-      map: textures.petal.map,
-      bumpMap: textures.petal.bumpMap,
-      bumpScale: 1.2,
-      // Light passes through a petal, so its shaded side still glows a little
-      emissive: new THREE.Color().setScalar(PETAL_GLOW),
-      emissiveMap: textures.petal.map,
-      roughness: 0.56,
-      side: THREE.DoubleSide,
+    // Dressed light-grey stone for the entry staircase and its tiered platform
+    out.stepStone = std(STEP_STONE, {
+      map: textures.granite.map,
+      bumpMap: textures.granite.bumpMap,
+      bumpScale: 0.05,
+      roughness: 0.8,
+    })
+    out.lotusGold = std(PEDESTAL_GOLD, {
+      map: textures.granite.map,
+      bumpMap: textures.granite.bumpMap,
+      bumpScale: 0.07,
+      // Gilded stone: warm metal picks up the lamp glow without reading as bare bronze
+      roughness: 0.42,
+      metalness: 0.4,
+      emissive: new THREE.Color('#4a3310'),
     })
     out.tinted = std('#ffffff', { roughness: 0.9 })
     out.bronze = std('#9a7342', {
@@ -2583,8 +2496,9 @@ function Scene({
     mats.surf.color.set('#f2ece0').multiplyScalar(look.tint)
     mats.debateMedallion.color.setScalar(look.tint)
     mats.foliage.color.setScalar(look.tint)
-    mats.petal.color.setScalar(look.tint)
-    mats.petal.emissive.setScalar(PETAL_GLOW * look.tint * look.tint)
+    mats.stepStone.color.set(STEP_STONE).multiplyScalar(look.tint)
+    mats.lotusGold.color.set(PEDESTAL_GOLD).multiplyScalar(look.tint)
+    mats.lotusGold.emissive.set('#4a3310').multiplyScalar(0.3 * look.tint * look.tint)
     mats.tinted.color.setScalar(look.tint)
     if (ambient.current) ambient.current.intensity = look.ambient
     if (hemi.current) hemi.current.intensity = look.ambient * SKYLIGHT

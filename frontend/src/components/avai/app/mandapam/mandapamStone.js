@@ -16,9 +16,10 @@ import {
   PILLAR_LAYERS,
   PLINTH_BRICKS,
   PLINTH_PROFILE,
-  PODIUM_BASE,
   PODIUM_HALF,
   PODIUM_TOP,
+  STAIRS,
+  STAIR_EDGE,
   arithmeticOutline,
   brickPlacements,
   courtWallRuns,
@@ -295,43 +296,41 @@ export function buildHall() {
   }
 }
 
-/** Stairs on the entry axis and its opposite; step-free ramps on the other two sides. */
+/**
+ * The same staircase on all four entry axes — the wide central flight and its
+ * rails on every side, and nothing else. No ramps and no steps beside the
+ * flights: the courtyard floor runs right up to the plinth base.
+ */
 export function buildApproaches() {
-  const parts = []
+  const steps = []
   const rails = []
   const inner = PODIUM_HALF - 0.4
-  const edge = PODIUM_BASE + 4.4
-  ENTRY_AXES.forEach((axis, i) => {
-    if (i % 2 === 0) {
-      const count = 18
-      const tread = (edge - inner) / count
-      for (let k = 0; k < count; k++) {
-        const h = (PODIUM_TOP * (count - k)) / count
-        const g = new THREE.BoxGeometry(tread, h, 12)
-        g.translate(inner + (k + 0.5) * tread, h / 2, 0)
-        g.rotateY(-axis)
-        parts.push(g)
-      }
-      const [cos, sin] = [Math.cos(axis), Math.sin(axis)]
-      for (const side of [-1, 1]) {
-        rails.push({
-          position: new THREE.Vector3(cos * inner - sin * side * 6.3, 0, sin * inner + cos * side * 6.3),
-          rotationY: -axis,
-          scale: new THREE.Vector3((edge - inner) / 10.5, PODIUM_TOP / 2.25, 1.15),
-        })
-      }
-    } else {
-      const run = 43
-      const slope = Math.atan2(PODIUM_TOP, run)
-      const length = Math.hypot(run, PODIUM_TOP)
-      for (const [w, h, lift, z] of [[5.2, 0.45, -0.22, 0], [0.4, 0.9, 0.2, 2.7], [0.4, 0.9, 0.2, -2.7]]) {
-        const g = new THREE.BoxGeometry(length, h, w)
-        g.rotateZ(-slope)
-        g.translate(inner + run / 2, PODIUM_TOP / 2 + lift, z)
-        g.rotateY(-axis)
-        parts.push(g)
-      }
+  const edge = STAIR_EDGE
+  const { count, width } = STAIRS
+  const rise = PODIUM_TOP / count
+  ENTRY_AXES.forEach((axis) => {
+    const flight = []
+    // Wide central flight on every side: twelve clean, evenly spaced steps from
+    // ground to podium top, with its balustrade rails
+    const tread = (edge - inner) / count
+    for (let k = 0; k < count; k++) {
+      const h = rise * (count - k)
+      const g = new THREE.BoxGeometry(tread, h, width)
+      g.translate(inner + (k + 0.5) * tread, h / 2, 0)
+      flight.push(g)
+    }
+    const [cos, sin] = [Math.cos(axis), Math.sin(axis)]
+    for (const side of [-1, 1]) {
+      rails.push({
+        position: new THREE.Vector3(cos * inner - sin * side * 6.3, 0, sin * inner + cos * side * 6.3),
+        rotationY: -axis,
+        scale: new THREE.Vector3((edge - inner) / 10.5, PODIUM_TOP / 2.25, 1.15),
+      })
+    }
+    for (const g of flight) {
+      g.rotateY(-axis)
+      steps.push(g)
     }
   })
-  return { steps: metreUV(merge(parts)), rails }
+  return { steps: metreUV(merge(steps)), rails }
 }
