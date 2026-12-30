@@ -16,7 +16,7 @@
 | 2 | `COPY.appShort` | அவை | ok | Short name inside the app. |
 | 3 | `COPY.home` | திறந்த சங்கம் | ok | Screen-reader label for the library link; the brand name of the reader. |
 | 4 | `COPY.tabs.home` | முகப்பு | ok | Tab label. |
-| 5 | `COPY.tabs.ask` | கேள் | ok | Single-word tab; answers to the ask screen title (70). |
+| 5 | `COPY.tabs.ask` | ககேளுங்கள் | ok | Single-word tab; answers to the ask screen title (70). |
 | 6 | `COPY.tabs.discuss` | அவை | ok | Short name as the tab; matches 2. |
 | 7 | `COPY.tabs.records` | பதிவுகள் | ok | Same word as the records screen title (104). |
 | 8 | `COPY.theme.dark` | (removed) | ok | Removed; replaced by the அகம் / புறம் switch. |
@@ -28,11 +28,11 @@
 | 62 | `COPY.homeView.lead` | ஒரு தலைப்பைத் தொடுங்கள், அல்லது உங்கள் சொற்களில் எழுதுங்கள். | ok | Names both ways in. |
 | 63 | `COPY.homeView.council` | அவையோர் | ok | The council as a group; reused on the discuss screen (89). |
 | 64 | `COPY.homeView.topics` | தலைப்புகள் | ok | Section label. |
-| 65 | `COPY.homeView.askOne` | புலவரிடம் கேள் | ok | Same as 70. |
+| 65 | `COPY.homeView.askOne` | புலவரிடம் கேளுங்கள் | ok | Same as 70. |
 | 66 | `COPY.homeView.convene` | அவையைக் கூட்டு | ok | Same as 82/91. |
 | 67 | `COPY.homeView.recent` | அண்மைப் பதிவுகள் | ok | Section label for recent records. |
 | 68 | `COPY.homeView.allRecords` | எல்லாப் பதிவுகளும் | ok | Link label; `எல்லா` + doubling `ப்` correct before `பதிவுகளும்`. |
-| 69 | `COPY.homeView.guide` | வழிகாட்டியை மீண்டும் காண் | ok | Same `காண்` verb as 57/60. |
+| 69 | `COPY.homeView.guide` | வழிகாட்டியை மீண்டும் காணுங்கள் | ok | Same `காண்` verb as 57/60. |
 
 Totals: **19 live ok · 0 replace · 2 removed (marked ok, already out of code).**
 
@@ -48,4 +48,4 @@ None. Rows 8 and 9 were removed from `avaiCouncil.js` before this review.
 
 ## What this file does not do
 
-It records the batch's row decisions. The sign-off itself is the `Reviewer:` / `Signed:` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+It records the batch's row decisions. The sign-off itself is the `Reviewer:Preethi` / `Signed:2026-12-30` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
