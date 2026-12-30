@@ -215,6 +215,55 @@ def test_a_literary_question_is_in_scope_even_though_it_names_no_work(query, lab
     assert _door(_CITED, query).abstention_reason != "out_of_scope"
 
 
+@pytest.mark.parametrize(
+    "query",
+    [
+        "முதல், கரு, உரி என்றால் என்ன?",
+        "முதல் கரு உரி விளக்கு",
+        "முதல், கரு மற்றும் உரி என்றால் என்ன?",
+    ],
+    ids=["all-three", "no-commas", "with-conjunction"],
+)
+def test_the_mupporul_short_triad_is_in_scope(query):
+    """முதல், கரு, உரி is Tolkappiyam's முப்பொருள்; all three together name it."""
+    assert scope.question_is_outside(query) is False
+    assert scope.is_literature_question(query) is True
+    assert _door(_CITED, query).abstention_reason != "out_of_scope"
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "காலை முதல் மதியம் வரை அலுவலகத்தில் இருக்கிறேன்",
+        "முதலில் என்ன செய்வது?",
+        "கருவம் எப்படி வளர்கிறது?",
+        "உரிக்கும் காய்கறி எது?",
+        "புதிய கரு ஒன்றை உருவாக்க முடியுமா?",
+        "முதல் மாதம் கரு வளர்ச்சி",
+        "கரு வளர்ச்சி முதல் 3 மாதம்",
+        "முதல் கரு சோதனை",
+        "முதல் மற்றும் கரு என்றால் என்ன?",
+        "கரு, உரி வேறுபாடு சொல்லுங்க",
+    ],
+    ids=[
+        "muthal-from",
+        "muthal-first",
+        "karuvam",
+        "uri-peel",
+        "one-everyday-word",
+        "two-everyday-fetal-growth",
+        "two-everyday-first-3-months",
+        "two-everyday-screening",
+        "two-of-three-pair",
+        "other-pair",
+    ],
+)
+def test_fewer_than_all_three_mupporul_short_terms_stay_out_of_scope(query):
+    """One or two of முதல்/கரு/உரி still collide with ordinary Tamil."""
+    assert scope.question_is_outside(query) is True
+    assert scope.is_literature_question(query) is False
+
+
 def test_a_bare_departament_word_is_not_a_literary_signal():
     """துறை stays refused on purpose: it is also the ordinary word for "department".
 
