@@ -2,55 +2,40 @@
  * AskView — the chat-first surface of சங்க அவை (`/avai`, `/avai/ask`,
  * `/avai/ask/:poetId`).
  *
- * Opens straight into a live chat thread with an inline poet / council picker
- * and an always-ready bottom composer:
+ * The chat is a close-up of one bubble (BubbleRoom.jsx). Empty, the text box sits
+ * in the middle of it; once talk begins, the box settles at the bottom. The அகம்
+ * bubble floats inside and leads to a second room with its own thread. Targets:
  *   - `avai` (default): sends `pulavar: null` so the backend routes the
  *     question to whichever Sangam poet best answers it, and displays the
  *     responding poet on each turn.
  *   - `<poetId>`: posts to POST /avai/ask with `pulavar=<id>` so that poet's
  *     runner answers directly.
  *
- * Each target keeps its own thread and session id on this device, and every
+ * Each target keeps one thread and session id per room on this device, and every
  * answered turn is added to the journal so it shows under பதிவுகள்.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { BookMarked, Landmark, RotateCcw, Users } from 'lucide-react'
+import { BookMarked, RotateCcw } from 'lucide-react'
 import Markdown from '../../ui/Markdown'
 import { askAvaiAgent } from '../../../services/avaiService'
 import { COPY, COUNCIL, COUNCIL_IDS, TOPIC_GROUPS, councilMember } from '../../../data/avaiCouncil'
 import { topicGroupForMode } from '../../../data/avaiMode'
+import { loadThread, saveThread } from '../../../data/avaiThreads'
 import { recordAskTurn } from '../../../data/avaiJournal'
 import { useAvaiMode } from '../../../hooks/useAvaiMode'
 import { muppalSummary } from '../muppalGates'
+import { AgamBubble, BubbleSky } from './BubbleRoom'
+import './bubble-chat.css'
 import { AvaiMark, Composer, Emblem, MuppalVerdict, Typing, VerseChips } from './parts'
 
 const T = COPY.ask
 const ASSEMBLY_TARGET = 'avai'
-const THREAD_KEY = 'open_sangam_avai_app_thread:'
-
-function loadThread(target) {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(THREAD_KEY + target) || 'null')
-    if (parsed && Array.isArray(parsed.messages)) return parsed
-  } catch {
-    // fall through to an empty thread
-  }
-  return { sessionId: null, messages: [] }
-}
-
-function saveThread(target, thread) {
-  try {
-    localStorage.setItem(THREAD_KEY + target, JSON.stringify({ ...thread, messages: thread.messages.slice(-40) }))
-  } catch {
-    // storage full or blocked: the thread still works for this visit
-  }
-}
 
 let seq = 0
 const nextId = () => `m${Date.now().toString(36)}${(seq += 1)}`
 
-function ChatPicker({ target }) {
+function ChatPicker({ target, withBubble }) {
   return (
     <div className="av-chat-bar" lang="ta">
       <div className="av-chat-pills" role="navigation" aria-label={COPY.homeView.council}>
@@ -76,6 +61,7 @@ function ChatPicker({ target }) {
           </Link>
         ))}
       </div>
+      {withBubble && <AgamBubble size="sm" />}
     </div>
   )
 }
@@ -84,9 +70,12 @@ function ChatThread({ target, onJournalChange }) {
   const navigate = useNavigate()
   const { mode } = useAvaiMode()
   const [params, setParams] = useSearchParams()
-  const [thread, setThread] = useState(() => loadThread(target))
+  const [threads, setThreads] = useState(() => ({ puram: loadThread(localStorage, target, 'puram'), agam: loadThread(localStorage, target, 'agam') }))
   const [draft, setDraft] = useState(() => params.get('q') || '')
-  const [busy, setBusy] = useState(false)
+  const [waiting, setWaiting] = useState({ puram: false, agam: false })
+  const thread = threads[mode]
+  const busy = waiting[mode]
+  const isEmpty = thread.messages.length === 0
   const [pickedGroup, setPickedGroup] = useState(null)
   const endRef = useRef(null)
   const mounted = useRef(true)
@@ -96,7 +85,7 @@ function ChatThread({ target, onJournalChange }) {
   const groupId = pickedGroup && pickedGroup.mode === mode ? pickedGroup.id : topicGroupForMode(mode, TOPIC_GROUPS)
   const activeGroup = TOPIC_GROUPS.find((g) => g.id === groupId) || TOPIC_GROUPS[0]
   const starters = isAssembly
-    ? activeGroup.topics.slice(0, 4)
+    ? activeGroup.topics.slice(0, 3)
     : TOPIC_GROUPS.flatMap((g) => g.topics)
         .filter((t) => t.poet === target)
         .slice(0, 3)
@@ -117,12 +106,12 @@ function ChatThread({ target, onJournalChange }) {
     if (thread.messages.length > 0 || busy) {
       endRef.current?.scrollIntoView({ block: 'end' })
     }
-  }, [thread.messages.length, busy])
+  }, [mode, thread.messages.length, busy])
 
   const update = useCallback(
-    (next) => {
-      setThread(next)
-      saveThread(target, next)
+    (room, next) => {
+      setThreads((all) => ({ ...all, [room]: next }))
+      saveThread(localStorage, target, room, next)
     },
     [target],
   )
@@ -130,15 +119,16 @@ function ChatThread({ target, onJournalChange }) {
   const send = async (text) => {
     const clean = text.trim()
     if (!clean || busy) return
+    const room = mode // the answer returns to this room even if the reader has left it
     const userMsg = { id: nextId(), from: 'user', text: clean }
     const withUser = { ...thread, messages: [...thread.messages, userMsg] }
-    update(withUser)
+    update(room, withUser)
     setDraft('')
-    setBusy(true)
+    setWaiting((w) => ({ ...w, [room]: true }))
     const response = await askAvaiAgent({
       pulavar: isAssembly ? null : target,
       message: clean,
-      sessionFocus: mode === 'agam' || mode === 'puram' ? mode : 'auto',
+      sessionFocus: room,
       sessionId: thread.sessionId,
     })
     const answeredBy = response.pulavar || (isAssembly ? ASSEMBLY_TARGET : target)
@@ -156,35 +146,47 @@ function ChatThread({ target, onJournalChange }) {
     }
     const sessionId = response.isFallback ? withUser.sessionId : response.session_id || withUser.sessionId
     const nextThread = { sessionId, messages: [...withUser.messages, reply] }
-    saveThread(target, nextThread)
+    saveThread(localStorage, target, room, nextThread)
     // A helpline reply is never kept as a research record.
     if (!response.care_notice && recordAskTurn(localStorage, { sessionId, poet: answeredBy, question: clean, response })) {
       onJournalChange()
     }
     if (!mounted.current) return
-    setBusy(false)
-    setThread(nextThread)
+    setWaiting((w) => ({ ...w, [room]: false }))
+    setThreads((all) => ({ ...all, [room]: nextThread }))
   }
 
   const hasRecord = thread.sessionId && thread.messages.some((m) => m.from === 'poet' && !m.fallback)
 
+  const composer = (
+    <Composer
+      value={draft}
+      onChange={setDraft}
+      onSubmit={send}
+      placeholder={T.placeholder}
+      sendLabel={T.send}
+      disabled={busy}
+      autoFocus={Boolean(draft) || busy}
+    />
+  )
+
   return (
-    <div className="av-chat">
-      <ChatPicker target={target} />
+    <div className="av-chat" data-room={mode}>
+      <BubbleSky />
+      <ChatPicker target={target} withBubble={!isEmpty} />
 
       <div className="av-scroll">
         <div className="av-column av-chat-column" lang="ta">
-          {thread.messages.length === 0 ? (
+          {isEmpty ? (
             <section className="av-chat-welcome" aria-labelledby="av-chat-heading">
-              <div className="av-chat-avatar" aria-hidden="true">
-                {isAssembly ? <AvaiMark width={42} /> : <Emblem id={target} size="lg" />}
-              </div>
+              <AgamBubble size="lg" />
               <h1 id="av-chat-heading" className="av-h1 av-chat-heading">
                 {isAssembly ? COPY.homeView.greeting : member.name}
               </h1>
               <p className="av-lead av-chat-sub">
                 {isAssembly ? COPY.homeView.lead : `${member.role} · ${T.empty(member.name)}`}
               </p>
+              {composer}
 
               {isAssembly && (
                 <div className="av-group-tabs av-chat-groups" role="group" aria-label={COPY.homeView.topics}>
@@ -218,17 +220,6 @@ function ChatThread({ target, onJournalChange }) {
                   ))}
                 </div>
               )}
-
-              <div className="av-chat-links">
-                <Link to="/avai/discuss" className="av-chip">
-                  <Users size={15} aria-hidden="true" />
-                  {COPY.homeView.convene}
-                </Link>
-                <Link to="/avai/mandapam" className="av-chip" data-kind="enter">
-                  <Landmark size={15} aria-hidden="true" />
-                  {COPY.mandapam.enter}
-                </Link>
-              </div>
             </section>
           ) : (
             <div className="av-thread" aria-live="polite">
@@ -263,7 +254,7 @@ function ChatThread({ target, onJournalChange }) {
             </div>
           )}
 
-          {thread.messages.length > 0 && !busy && (
+          {!isEmpty && !busy && (
             <div className="av-row av-chat-actions">
               {hasRecord && (
                 <Link to={`/avai/records/${encodeURIComponent(thread.sessionId)}`} className="av-chip">
@@ -275,7 +266,7 @@ function ChatThread({ target, onJournalChange }) {
                 type="button"
                 className="av-chip"
                 onClick={() => {
-                  update({ sessionId: null, messages: [] })
+                  update(mode, { sessionId: null, messages: [] })
                   navigate(isAssembly ? '/avai' : `/avai/ask/${target}`, { replace: true })
                 }}
               >
@@ -288,15 +279,7 @@ function ChatThread({ target, onJournalChange }) {
         </div>
       </div>
 
-      <Composer
-        value={draft}
-        onChange={setDraft}
-        onSubmit={send}
-        placeholder={T.placeholder}
-        sendLabel={T.send}
-        disabled={busy}
-        autoFocus={Boolean(draft)}
-      />
+      {!isEmpty && composer}
     </div>
   )
 }

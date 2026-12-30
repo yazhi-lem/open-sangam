@@ -1607,18 +1607,6 @@ textarea.av-field {
   padding: 1.4rem 0 0.6rem;
 }
 
-.av-chat-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.8rem;
-  height: 3.8rem;
-  border-radius: 999px;
-  background: var(--av-sunk);
-  border: 1px solid var(--av-line);
-  margin-bottom: 0.85rem;
-}
-
 .av-chat-heading {
   font-size: 1.35rem;
   margin-bottom: 0.25rem;
@@ -1681,13 +1669,6 @@ textarea.av-field {
 .av-prompt-text {
   min-width: 0;
   flex: 1;
-}
-
-.av-chat-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
 }
 
 .av-chat-actions {
