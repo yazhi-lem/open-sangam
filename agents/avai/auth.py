@@ -23,7 +23,7 @@ def require_api_token(request: Request) -> None:
     header = request.headers.get("authorization", "")
     scheme, _, provided = header.partition(" ")
     if scheme.lower() != "bearer" or not hmac.compare_digest(provided, expected):
-        telemetry.inc("avai_auth_failures_total", route=request.url.path)
+        telemetry.inc("avai_auth_failures_total", route=telemetry.route_label(request))
         raise HTTPException(
             status_code=401,
             detail="Missing or invalid Avai API token.",

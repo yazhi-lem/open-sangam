@@ -119,3 +119,64 @@ def test_hash_id_is_stable_and_not_raw():
     assert hashed == telemetry.hash_id("session-abc")
     assert hashed != "session-abc"
     assert len(hashed) == 16
+
+
+def test_metrics_and_logs_use_route_template_not_session_id(monkeypatch, caplog):
+    import logging
+
+    monkeypatch.setenv("AVAI_API_TOKEN", "test-secret-token")
+    caplog.set_level(logging.INFO, logger="avai.access")
+    raw_session_id = "secret-session-123"
+
+    resp = client.get(f"/avai/records/{raw_session_id}")
+    assert resp.status_code == 401
+
+    metrics = client.get("/avai/metrics")
+    assert metrics.status_code == 200
+    assert raw_session_id not in metrics.text
+    body = metrics.json()
+    counters = body["counters"]
+    histograms = body["histograms"]
+    assert (
+        'avai_auth_failures_total{route="/avai/records/{session_id}"}' in counters
+    )
+    assert (
+        'avai_http_requests_total{route="/avai/records/{session_id}",status="401"}'
+        in counters
+    )
+    assert (
+        'avai_http_duration_ms{route="/avai/records/{session_id}"}' in histograms
+    )
+    access_routes = [
+        getattr(rec, "route", None)
+        for rec in caplog.records
+        if rec.name == "avai.access"
+    ]
+    assert "/avai/records/{session_id}" in access_routes
+    assert all(raw_session_id not in (r or "") for r in access_routes)
+
+
+def test_unmatched_paths_collapse_to_unmatched_label(caplog):
+    import logging
+
+    caplog.set_level(logging.INFO, logger="avai.access")
+    for path in ("/does-not-exist-alpha", "/does-not-exist-beta"):
+        assert client.get(path).status_code == 404
+
+    metrics = client.get("/avai/metrics")
+    assert metrics.status_code == 200
+    assert "does-not-exist-alpha" not in metrics.text
+    assert "does-not-exist-beta" not in metrics.text
+    body = metrics.json()
+    assert (
+        body["counters"]['avai_http_requests_total{route="unmatched",status="404"}']
+        == 2
+    )
+    assert 'avai_http_duration_ms{route="unmatched"}' in body["histograms"]
+    access_routes = [
+        getattr(rec, "route", None)
+        for rec in caplog.records
+        if rec.name == "avai.access"
+    ]
+    assert access_routes.count("unmatched") >= 2
+    assert all("does-not-exist" not in (r or "") for r in access_routes)
