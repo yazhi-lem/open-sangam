@@ -90,7 +90,7 @@ rest of the worksheet on 2026-12-29.
 | 2 | `COPY.appShort` | அவை | — |
 | 3 | `COPY.home` | திறந்த சங்கம் | Screen-reader label only (aria-label on the library link); never drawn as text. |
 | 4 | `COPY.tabs.home` | முகப்பு | — |
-| 5 | `COPY.tabs.ask` | கேள் | — |
+| 5 | `COPY.tabs.ask` | கேளுங்கள் | — |
 | 6 | `COPY.tabs.discuss` | அவை | — |
 | 7 | `COPY.tabs.records` | பதிவுகள் | — |
 | 8 | `COPY.theme.dark` | (removed) | Replaced by the அகம் / புறம் switch, § அவை மண்டபம் strings. |
@@ -111,8 +111,8 @@ rest of the worksheet on 2026-12-29.
 | 23 | `COPY.onboarding.paths.records.title` | பதிவுகளைப் பாருங்கள் | — |
 | 24 | `COPY.onboarding.paths.records.body` | ஒவ்வொரு அவையும் சான்றுகளுடன் சேமிக்கப்படும்; குறிப்பு எழுதலாம், பதிவிறக்கலாம். | — |
 | 25 | `COPY.onboarding.next` | அடுத்து | — |
-| 26 | `COPY.onboarding.back` | பின்செல் | — |
-| 27 | `COPY.onboarding.skip` | நேராக அவைக்குச் செல் | — |
+| 26 | `COPY.onboarding.back` | பின்செல்லுங்கள் | — |
+| 27 | `COPY.onboarding.skip` | நேராக அவைக்குச் செல்லுங்கள் | — |
 | 28 | `COPY.onboarding.stepOf` | படி 1 / 3 | — |
 | 29 | `COPY.intro.label` | அவை அறிமுகம் | New in the 30-second introduction (#211). |
 | 30 | `COPY.intro.scenes[0].title` | தமிழ் | New in the 30-second introduction (#211). |
@@ -137,58 +137,58 @@ rest of the worksheet on 2026-12-29.
 | 49 | `COPY.intro.scenes[4].rules[3]` | தூய தமிழ்: பிறமொழிச் சொல் கலவாத உரை. | New in the 30-second introduction (#211). |
 | 50 | `COPY.intro.scenes[5].title` | தொகுப்புரை | New in the 30-second introduction (#211). |
 | 51 | `COPY.intro.scenes[5].body` | இறுதியில் நக்கீரர், அவையில் காட்டிய பாடல்களை மட்டுமே கொண்டு தொகுத்துரைப்பார். ஒவ்வொரு அவையும் சான்றுகளுடன் பதிவாகும். | New in the 30-second introduction (#211). |
-| 52 | `COPY.intro.skip` | தவிர் | New in the 30-second introduction (#211). |
-| 53 | `COPY.intro.pause` | நிறுத்து | New in the 30-second introduction (#211). |
-| 54 | `COPY.intro.play` | தொடர் | New in the 30-second introduction (#211). |
+| 52 | `COPY.intro.skip` | தவிருங்கள் | New in the 30-second introduction (#211). |
+| 53 | `COPY.intro.pause` | நிறுத்துங்கள் | New in the 30-second introduction (#211). |
+| 54 | `COPY.intro.play` | தொடருங்கள் | New in the 30-second introduction (#211). |
 | 55 | `COPY.intro.prev` | முந்தைய காட்சி | New in the 30-second introduction (#211). |
 | 56 | `COPY.intro.next` | அடுத்த காட்சி | New in the 30-second introduction (#211). |
-| 57 | `COPY.intro.replay` | மீண்டும் காண் | New in the 30-second introduction (#211). |
-| 58 | `COPY.intro.start` | அவையைத் தொடங்கு | New in the 30-second introduction (#211). |
+| 57 | `COPY.intro.replay` | மீண்டும் காணுங்கள் | New in the 30-second introduction (#211). |
+| 58 | `COPY.intro.start` | அவையைத் தொடங்குங்கள் | New in the 30-second introduction (#211). |
 | 59 | `COPY.intro.sceneOf` | காட்சி 1 / 3 | New in the 30-second introduction (#211). |
-| 60 | `COPY.intro.open` | அவை அறிமுகத்தைக் காண் | New in the 30-second introduction (#211). |
+| 60 | `COPY.intro.open` | அவை அறிமுகத்தைக் கேளுங்கள் | New in the 30-second introduction (#211). |
 | 61 | `COPY.homeView.greeting` | இன்று எதைப் பற்றிப் பேசலாம்? | — |
 | 62 | `COPY.homeView.lead` | ஒரு தலைப்பைத் தொடுங்கள், அல்லது உங்கள் சொற்களில் எழுதுங்கள். | — |
 | 63 | `COPY.homeView.council` | அவையோர் | — |
 | 64 | `COPY.homeView.topics` | தலைப்புகள் | — |
-| 65 | `COPY.homeView.askOne` | புலவரிடம் கேள் | — |
+| 65 | `COPY.homeView.askOne` | புலவரிடம் கேளுங்கள் | — |
 | 66 | `COPY.homeView.convene` | அவையைக் கூட்டு | — |
 | 67 | `COPY.homeView.recent` | அண்மைப் பதிவுகள் | — |
 | 68 | `COPY.homeView.allRecords` | எல்லாப் பதிவுகளும் | — |
-| 69 | `COPY.homeView.guide` | வழிகாட்டியை மீண்டும் காண் | — |
-| 70 | `COPY.ask.title` | புலவரிடம் கேள் | — |
+| 69 | `COPY.homeView.guide` | வழிகாட்டியை மீண்டும் காணுங்கள் | — |
+| 70 | `COPY.ask.title` | புலவரிடம் கேளுங்கள் | — |
 | 71 | `COPY.ask.choose` | யாரிடம் கேட்கலாம்? | — |
 | 72 | `COPY.ask.placeholder` | உங்கள் வினாவை எழுதுங்கள்… | — |
-| 73 | `COPY.ask.send` | வினவு | — |
+| 73 | `COPY.ask.send` | வினவுங்கள் | — |
 | 74 | `COPY.ask.thinking` | 1 சான்று தேடுகிறார்… | — |
 | 75 | `COPY.ask.empty` | 1 உங்கள் வினாவுக்குக் காத்திருக்கிறார். | — |
 | 76 | `COPY.ask.tryThese` | இவற்றில் ஒன்றைக் கேட்கலாம் | — |
 | 77 | `COPY.ask.abstained` | சான்று போதாமையால் புலவர் விலகி நின்றார் | Batch F (#266): was `விடை தவிர்க்கப்பட்டது`; uses the one abstention phrase of rows 168 and 191 (batch A rule 3). |
 | 78 | `COPY.ask.cited` | சான்றுகள் | — |
 | 79 | `COPY.ask.newThread` | புதிய உரையாடல் | — |
-| 80 | `COPY.ask.toRecord` | பதிவாகக் காண் | — |
+| 80 | `COPY.ask.toRecord` | பதிவாகக் காணுங்கள் | — |
 | 81 | `COPY.ask.offline` | அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | Kaappiyan review (2026-12-29, #214): instrumental `அவையால்` with `இயலவில்லை`; matches rows 187 and 213. |
-| 82 | `COPY.discuss.title` | அவையைக் கூட்டு | — |
+| 82 | `COPY.discuss.title` | அவையைக் கூட்டுங்கள் | — |
 | 83 | `COPY.discuss.lead` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம் பாடல்களைச் சான்றாகக் காட்டி உரையாடுவர். | — |
-| 84 | `COPY.discuss.placeholder` | அவை முன் வைக்கும் தலைப்பு… | — |
+| 84 | `COPY.discuss.placeholder` | அவையில் முன்வைக்கும் தலைப்பு… | — |
 | 85 | `COPY.discuss.rounds` | சுற்றுகள் | — |
 | 86 | `COPY.discuss.roundsHint[0]` | தொடக்க உரை மட்டும் | — |
 | 87 | `COPY.discuss.roundsHint[1]` | ஒரு மறுமொழிச் சுற்று | — |
 | 88 | `COPY.discuss.roundsHint[2]` | இரண்டு மறுமொழிச் சுற்றுகள் | — |
 | 89 | `COPY.discuss.members` | அவையோர் | — |
 | 90 | `COPY.discuss.membersHint` | குறைந்தது இருவர் வேண்டும் | — |
-| 91 | `COPY.discuss.start` | அவையைக் கூட்டு | — |
+| 91 | `COPY.discuss.start` | அவையைக் கூட்டுங்கள் | — |
 | 92 | `COPY.discuss.convening` | நக்கீரர் அவையைக் கூட்டுகிறார்… | — |
 | 93 | `COPY.discuss.patience` | ஒவ்வொரு புலவரும் தம் பாடல்களில் சான்று தேடுகிறார். இது ஓரிரு மணித்துளிகள் ஆகலாம். | — |
 | 94 | `COPY.discuss.notOpen` | அவை கூடும் முறை இன்னும் இங்குத் திறக்கப்படவில்லை. அதுவரை ஒரு புலவரிடம் கேட்கலாம். | — |
-| 95 | `COPY.discuss.failed` | அவை கூட இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள். | — |
-| 96 | `COPY.discuss.allSilent` | எந்தப் புலவரும் சான்றுடன் பேச இயலவில்லை. தலைப்பை வேறு சொற்களில் முன்வையுங்கள். | — |
+| 95 | `COPY.discuss.failed` | அவையைக் கூட்ட இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள். | — |
+| 96 | `COPY.discuss.allSilent` | எந்தப் புலவராலும் சான்றுடன் பேச இயலவில்லை. தலைப்பை வேறு சொற்களில் முன்வையுங்கள். | — |
 | 97 | `COPY.discuss.setAside` | ஒதுக்கப்பட்டது | — |
 | 98 | `COPY.discuss.respondsTo` | 1 உரைக்கு மறுமொழி | — |
 | 99 | `COPY.discuss.round` | சுற்று 1 | — |
 | 100 | `COPY.discuss.citedAll` | அவையில் காட்டிய பாடல்கள் | — |
 | 101 | `COPY.discuss.again` | புதிய தலைப்பு | — |
 | 102 | `COPY.discuss.saved` | இந்த அவை பதிவுகளில் சேமிக்கப்பட்டது | — |
-| 103 | `COPY.discuss.openRecord` | பதிவைத் திற | — |
+| 103 | `COPY.discuss.openRecord` | பதிவைத் திறவுங்கள் | — |
 | 104 | `COPY.records.title` | பதிவுகள் | Batch I (#269): matches the tab bar and `COPY.records.back`; the `ஆய்வுப் பதிவுகள்` variant is gone. The leading space in the old cell was a worksheet typo, not copy. |
 | 105 | `COPY.records.lead` | ஒவ்வொரு வினாவும் அவையும் சான்றுகளுடன் இங்குச் சேரும். | — |
 | 106 | `COPY.records.empty` | இன்னும் பதிவு இல்லை. ஒரு வினா கேளுங்கள் அல்லது அவையைக் கூட்டுங்கள். | — |
@@ -197,22 +197,22 @@ rest of the worksheet on 2026-12-29.
 | 109 | `COPY.records.local` | பதிவுகள் இந்தக் கருவியிலேயே சேமிக்கப்படுகின்றன. | — |
 | 110 | `COPY.records.turns` | 1 உரை | The sample for `(n)` renders "1 உரைகள்": the classifier stays plural with the numeral one. Same for COPY.records.verses. Number agreement is a native-reviewer decision. |
 | 111 | `COPY.records.verses` | 1 பாடல் | See COPY.records.turns: "1 பாடல்கள்" keeps the plural after ஒன்று. |
-| 112 | `COPY.records.download` | பதிவிறக்கு | — |
+| 112 | `COPY.records.download` | பதிவிறக்குங்கள் | — |
 | 113 | `COPY.records.formats.markdown` | எழுத்து (.md) | — |
 | 114 | `COPY.records.formats.json` | தரவு (.json) | — |
 | 115 | `COPY.records.formats.bibtex` | நூற்பட்டியல் (.bib) | — |
-| 116 | `COPY.records.citeAs` | இப்படிச் சுட்டுக | — |
-| 117 | `COPY.records.copy` | படியெடு | — |
+| 116 | `COPY.records.citeAs` | இப்படிச் சுட்டுங்கள் | — |
+| 117 | `COPY.records.copy` | படியெடுங்கள் | — |
 | 118 | `COPY.records.copied` | படியெடுத்தாயிற்று | — |
 | 119 | `COPY.records.notes` | குறிப்புகள் | — |
 | 120 | `COPY.records.noNotes` | இன்னும் குறிப்பு இல்லை. | — |
 | 121 | `COPY.records.notePlaceholder` | உங்கள் குறிப்பு… | — |
 | 122 | `COPY.records.noteAuthor` | உங்கள் பெயர் (விருப்பம்) | — |
 | 123 | `COPY.records.noteVerse` | எந்தப் பாடல் பற்றி? (விருப்பம்) | — |
-| 124 | `COPY.records.addNote` | குறிப்பைச் சேர் | — |
+| 124 | `COPY.records.addNote` | குறிப்பைச் சேருங்கள் | — |
 | 125 | `COPY.records.noteFailed` | குறிப்பைச் சேர்க்க இயலவில்லை. | — |
 | 126 | `COPY.records.noServerCopy` | அவையின் நிலையான பதிவு இன்னும் கிடைக்கவில்லை. இந்தக் கருவியில் சேமித்த படியைக் காட்டுகிறோம். | — |
-| 127 | `COPY.records.remove` | இந்தக் கருவியிலிருந்து நீக்கு | — |
+| 127 | `COPY.records.remove` | இந்தக் கருவியிலிருந்து நீக்குங்கள் | — |
 | 128 | `COPY.records.back` | பதிவுகள் | — |
 | 129 | `COPY.records.question` | வினா | — |
 | 130 | `COPY.records.answer` | விடை | — |
@@ -241,7 +241,7 @@ rest of the worksheet on 2026-12-29.
 | 153 | `TOPIC_GROUPS[1].topics[4].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | — |
 | 154 | `TOPIC_GROUPS[2].title` | இயற்கை | — |
 | 155 | `TOPIC_GROUPS[2].hint` | நிலமும் கருப்பொருளும் | — |
-| 156 | `TOPIC_GROUPS[2].topics[0].text` | மழையும் அருவியும்: குறிஞ்சி மலையில் கார் காலம் | — |
+| 156 | `TOPIC_GROUPS[2].topics[0].text` | மழையும் அருவியும்: குறிஞ்சி மலையில் கூதிர் காலம் | — |
 | 157 | `TOPIC_GROUPS[2].topics[1].text` | யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை | — |
 | 158 | `TOPIC_GROUPS[2].topics[2].text` | நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை | — |
 | 159 | `TOPIC_GROUPS[3].title` | இலக்கணம் | — |
@@ -273,10 +273,10 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | # | Key | Current text | Concern |
 |---:|---|---|---|
 | 172 | `ROUTE_LABELS.explicit_pulavar_selected.ta` | நேரடித் தேர்வு | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
-| 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்த பணிப்பாதை | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்தெடுத்த பணிப்பாதை | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 174 | `ROUTE_LABELS.greeting_or_meta.ta` | வாழ்த்து / தகவல் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 175 | `ROUTE_LABELS.verse_search_intent.ta` | பாடல் தேடல் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
-| 176 | `ROUTE_LABELS.imagery_intent.ta` | காட்சி உருவகம் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
+| 176 | `ROUTE_LABELS.imagery_intent.ta` | காட்சிப் படிமம் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 177 | `ROUTE_LABELS.qa_commentary_intent.ta` | விளக்க உரை | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 178 | `ROUTE_LABELS.default_convener.ta` | தலைமைப் புலவர் | Launcher chip: renders the backend `routing_reason` code as a Tamil label. |
 | 179 | `COPY.ta.label` | சங்க அவையுடன் உரையாடு | Floating launcher; bilingual, falls back to English. |
@@ -300,7 +300,7 @@ The intro animation (`app/AvaiIntro.jsx`) draws the twelve vowels in order —
 | 192e | `COPY.ta.welcomeWorld` | ஐந்திணை உலகிலிருந்து வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன். | Floating launcher; Nakkirar greeting when arriving from Sangam World. |
 | 192f | `COPY.ta.welcomeArticles` | ஆய்வுக் கட்டுரைகள் வழி வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன். | Floating launcher; Nakkirar greeting when arriving from research essays. |
 | 192g | `COPY.ta.briefAssembly` | ஐந்து புலவர்களும் ஓரணியில் கூடியுள்ளோம். தொடங்கிடக் கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொடுங்கள். | Floating launcher; Nakkirar assembly brief introducing the three suvadis. |
-| 192h | `COPY.ta.briefPoet` | இப்போது நீங்கள் தேர்ந்த புலவர் உங்களோடு உரையாடக் காத்திருக்கிறார். கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொட்டுத் தொடங்குங்கள். | Floating launcher; Nakkirar single-poet brief introducing the three suvadis. |
+| 192h | `COPY.ta.briefPoet` | இப்போது நீங்கள் தேர்ந்தெடுத்த புலவர் உங்களோடு உரையாடக் காத்திருக்கிறார். கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொட்டுத் தொடங்குங்கள். | Floating launcher; Nakkirar single-poet brief introducing the three suvadis. |
 | 192i | `COPY.ta.suvadisTitle` | தொடங்கிட மூன்று ஓலைச் சுவடிகள் | Floating launcher; heading above the three palm-leaf suvadi prompts. |
 | 193 | `MUPPAL_GATES[0].ta` | அறம் | முப்பால் verdict; shown on every answer, including a failed gate. |
 | 194 | `MUPPAL_GATES[0].questionTa` | உண்மையும் நேர்மையும் | முப்பால் verdict; shown on every answer, including a failed gate. |
@@ -339,19 +339,19 @@ Added with the அகம் / புறம் rooms and the 3D மண்டப�
 | 219 | `COPY.modes.agam.name` | அகம் | The dark room; also the theme. |
 | 220 | `COPY.modes.agam.traits` | இருள் · உள் · மறை · தன்னுள் | From Valav's sketch: dark, inner, secret, self. |
 | 221 | `COPY.modes.agam.lead` | அகம் உங்கள் உள்ளத்தைத் தாங்கும். தனிவாழ்விலும் காதலிலும் சங்க அகப்பாடல்கள் துணை நிற்கும். | — |
-| 222 | `COPY.modes.agam.switchTo` | அகத்துக்குச் செல் | Tooltip only. |
+| 222 | `COPY.modes.agam.switchTo` | அகத்துக்குச் செல்லுங்கள் | Tooltip only. |
 | 223 | `COPY.modes.puram.name` | புறம் | The light room; also the theme. |
 | 224 | `COPY.modes.puram.traits` | ஒளி · வெளி · பொது · ஊர் | From the sketch: light, outer, public, common. Is ஊர் right for 'common'? |
-| 225 | `COPY.modes.puram.lead` | புறம் வெளியுலகின் அவை. உறவு, மானம், புகழ், வாழ்க்கைத் திறன் எல்லாம் சங்கப் பாடல்களிலிருந்து எடுத்து, அன்றாட வாழ்வுக்கு வழி காட்டும். | — |
-| 226 | `COPY.modes.puram.switchTo` | புறத்துக்குச் செல் | Tooltip only. |
+| 225 | `COPY.modes.puram.lead` | புறம் வெளியுலகின் அவை. உறவு, மானம், புகழ், வாழ்க்கைத் திறன் ஆகியவற்றைச் சங்கப் பாடல்களிலிருந்து எடுத்து, அன்றாட வாழ்வுக்கு வழி காட்டும். | — |
+| 226 | `COPY.modes.puram.switchTo` | புறத்துக்குச் செல்லுங்கள் | Tooltip only. |
 | 227 | `COPY.mandapam.title` | அவை மண்டபம் | மண்டபம் is attested in முல்லைப்பாட்டு; மன்றம் is the alternative if the reviewer prefers it. |
-| 228 | `COPY.mandapam.motto` | உணர்ந்து வாழ் | The sketch's 'Experience & Live'. |
+| 228 | `COPY.mandapam.motto` | உணர்ந்து வாழுங்கள் | The sketch's 'Experience & Live'. |
 | 230 | `COPY.mandapam.sceneLabel` | முப்பது கல் தூண்கள் இரு நிலைக் கூரைகளைத் தாங்கும் அவை மண்டபம். உச்சித் தாமரையின் மேல் ஒளிபுகும் குமிழி மிதக்கிறது. சுற்றிலும் ஐந்திணை நிலங்கள். | Screen-reader label of the 3D scene (30 pillars carrying two roof levels + lotus + floating Bubble). |
-| 231 | `COPY.mandapam.enter` | மண்டபத்துள் நுழை | — |
-| 232 | `COPY.mandapam.back` | முகப்புக்குத் திரும்பு | Screen-reader label of the back button. |
+| 231 | `COPY.mandapam.enter` | மண்டபத்துள் நுழையுங்கள் | — |
+| 232 | `COPY.mandapam.back` | முகப்புக்குத் திரும்புங்கள் | Screen-reader label of the back button. |
 | 233 | `COPY.mandapam.dragHint` | இழுத்துச் சுற்றிப் பாருங்கள் · விசைகளால் நகரலாம் | — |
 | 234 | `TOPIC_GROUPS[1].topics[0].text` | நல்ல ஊர் எது? “எவ்வழி நல்லவர் ஆடவர்” — ஔவை சொல்லும் வாழ்க்கை நெறி | புறநானூறு 187; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
-| 235 | `TOPIC_GROUPS[1].topics[1].text` | தன்மானம்: “எத்திசைச் செல்லினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி? | புறநானூறு 206; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
+| 235 | `TOPIC_GROUPS[1].topics[1].text` | தன்மானம்: “எத்திசைச் செலினும் அத்திசைச் சோறே” — தலைநிமிர்ந்து வாழ்வது எப்படி? | புறநானூறு 206; the corpus `poet` field is empty for it, so ஔவையார் is the traditional attribution. |
 
 ### ஔவை உலகம் and the 30 pillars
 
@@ -364,22 +364,22 @@ Added with the 30-hectare world from the "World of Avvai" brief (2026-12-16).
 | 236b | `COPY.mandapam.views.peak` | அவை உச்சி | Space camera preset: the debate circle inside the hall. |
 | 236c | `COPY.mandapam.views.gopuram` | தாமரைக் கோபுரம் | Space camera preset: Lotus Gopuram and floating Bubble. |
 | 236d | `COPY.mandapam.views.world` | உலகம் | Space camera preset: 30-hectare world overview. |
-| 236e | `COPY.mandapam.controls.up` | மேலே செல் | Space navigation: ascend elevation. |
-| 236f | `COPY.mandapam.controls.down` | கீழே செல் | Space navigation: descend elevation. |
-| 236g | `COPY.mandapam.controls.zoomIn` | அருகே காண் | Space navigation: zoom in. |
-| 236h | `COPY.mandapam.controls.zoomOut` | தொலைவில் காண் | Space navigation: zoom out. |
+| 236e | `COPY.mandapam.controls.up` | மேலே செல்லுங்கள் | Space navigation: ascend elevation. |
+| 236f | `COPY.mandapam.controls.down` | கீழே செல்லுங்கள் | Space navigation: descend elevation. |
+| 236g | `COPY.mandapam.controls.zoomIn` | அருகே காணுங்கள் | Space navigation: zoom in. |
+| 236h | `COPY.mandapam.controls.zoomOut` | தொலைவில் காணுங்கள் | Space navigation: zoom out. |
 | 236i | `COPY.mandapam.controls.orbit` | சுழற்சி | Space navigation: toggle auto-orbit. |
 | 236j | `COPY.mandapam.controls.lamps` | விளக்கு | Interactive toggle: ignite or dim ceremonial oil lamps. |
 | 236k | `COPY.mandapam.controls.reset` | தொடக்கக் காட்சி | Space navigation: reset camera. |
-| 236l | `COPY.mandapam.controls.close` | மூடு | Dismiss interactive focus card. |
+| 236l | `COPY.mandapam.controls.close` | மூடுங்கள் | Dismiss interactive focus card. |
 | 236m | `COPY.mandapam.interactive.bubbleTitle` | அவைக் குமிழி | Interactive focus card title for the floating Bubble. |
 | 236n | `COPY.mandapam.interactive.bubbleNote` | தாமரைக் கோபுரத்தின் மேல் மிதக்கும் ஒளிபுகும் குமிழி. அவை கூடும் இடத்தின் அடையாளம். | Interactive note for the floating Bubble. |
 | 236o | `COPY.mandapam.interactive.lampTitle` | குத்துவிளக்கு | Interactive focus card title for the bronze Kutthu Vilakku. |
 | 236p | `COPY.mandapam.interactive.lampOn` | அவை விளக்குகள் எரிகின்றன | Lamp state notice when lit. |
 | 236q | `COPY.mandapam.interactive.lampOff` | அவை விளக்குகள் அணைந்துள்ளன | Lamp state notice when extinguished. |
-| 236r | `COPY.mandapam.interactive.askPoet` | இப்புலவரிடம் கேள் | Direct CTA from a clicked Pulavar seat to ask that poet. |
-| 240 | `COPY.world.showWorld` | உலகை முழுதாகக் காண் | Button: pull the camera back over the whole world. |
-| 241 | `COPY.world.showMandapam` | மண்டபத்திற்குச் செல் | Button: return to the மண்டபம். Batch L (#272): `மண்டபத்தருகே செல்` said "go near" the மண்டபம்; the dative `மண்டபத்திற்குச் செல்` is the actual return action. |
+| 236r | `COPY.mandapam.interactive.askPoet` | இப்புலவரிடம் கேளுங்கள் | Direct CTA from a clicked Pulavar seat to ask that poet. |
+| 240 | `COPY.world.showWorld` | உலகை முழுதாகக் காணுங்கள் | Button: pull the camera back over the whole world. |
+| 241 | `COPY.world.showMandapam` | மண்டபத்திற்குச் செல்லுங்கள் | Button: return to the மண்டபம். Batch L (#272): `மண்டபத்தருகே செல்` said "go near" the மண்டபம்; the dative `மண்டபத்திற்குச் செல்லுங்கள்` is the actual return action (polite plural matching batch L). |
 | 242 | `COPY.world.zones.centre.name` | மைய அவை | — |
 | 243 | `COPY.world.zones.centre.theme` | நேரடிச் சொற்போர், பொது அவைகள் | — |
 | 244 | `COPY.world.zones.welcome.name` | வரவேற்புச் சோலை | — |

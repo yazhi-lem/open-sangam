@@ -14,21 +14,28 @@
 | 49 | `COPY.intro.scenes[4].rules[3]` | தூய தமிழ்: பிறமொழிச் சொல் கலவாத உரை. | ok | States the pure-Tamil contract without a loan. |
 | 50 | `COPY.intro.scenes[5].title` | தொகுப்புரை | ok | Matches the stage label (166). |
 | 51 | `COPY.intro.scenes[5].body` | இறுதியில் நக்கீரர், அவையில் காட்டிய பாடல்களை மட்டுமே கொண்டு தொகுத்துரைப்பார். ஒவ்வொரு அவையும் சான்றுகளுடன் பதிவாகும். | ok | Says the summary is limited to the poems shown; matches the saved-record claim. |
-| 52 | `COPY.intro.skip` | தவிருங்கள் | ok | Button imperative; distinct from 53/54. |
-| 53 | `COPY.intro.pause` | நிறுத்துங்கள் | ok | Pairs with 54. |
-| 54 | `COPY.intro.play` | தொடருங்கள் | ok | The continue verb that pairs with `நிறுத்து`. |
+| 52 | `COPY.intro.skip` | தவிர் | replace: `தவிருங்கள்` | Button imperative; distinct from 53/54. |
+| 53 | `COPY.intro.pause` | நிறுத்து | replace: `நிறுத்துங்கள்` | Pairs with 54. |
+| 54 | `COPY.intro.play` | தொடர் | replace: `தொடருங்கள்` | The continue verb that pairs with `நிறுத்து`. |
 | 55 | `COPY.intro.prev` | முந்தைய காட்சி | ok | Scene navigation; matches 56. |
 | 56 | `COPY.intro.next` | அடுத்த காட்சி | ok | Matches 55. |
-| 57 | `COPY.intro.replay` | மீண்டும் காணுங்கள் | ok | Same `காண்` verb as 60 and 69. |
-| 58 | `COPY.intro.start` | அவையைத் தொடங்குங்கள் | ok | Names what starts (the அவை). |
+| 57 | `COPY.intro.replay` | மீண்டும் காண் | replace: `மீண்டும் காணுங்கள்` | Same `காண்` verb as 69 and 80. |
+| 58 | `COPY.intro.start` | அவையைத் தொடங்கு | replace: `அவையைத் தொடங்குங்கள்` | Names what starts (the அவை). |
 | 59 | `COPY.intro.sceneOf` | காட்சி 1 / 3 | ok | Western digits, house rule (packet decision 3). |
-| 60 | `COPY.intro.open` | அவை அறிமுகத்தைக் கேளுங்கள் | ok | Names 29's introduction; same verb as 57. |
+| 60 | `COPY.intro.open` | அவை அறிமுகத்தைக் காண் | replace: `அவை அறிமுகத்தைக் கேளுங்கள்` | Names 29's introduction. (Note: `AvaiIntro.jsx` is visual-only SVG/CSS with HTML captions and no audio.) |
 
-Totals: **16 ok · 0 replace · 0 remove.**
+Totals: **10 ok · 6 replace · 0 remove.**
 
 ## Replacements in code
 
-None.
+| Row | File | Symbol |
+|---:|---|---|
+| 52 | `frontend/src/data/avaiCouncil.js` | `COPY.intro.skip` |
+| 53 | `frontend/src/data/avaiCouncil.js` | `COPY.intro.pause` |
+| 54 | `frontend/src/data/avaiCouncil.js` | `COPY.intro.play` |
+| 57 | `frontend/src/data/avaiCouncil.js` | `COPY.intro.replay` |
+| 58 | `frontend/src/data/avaiCouncil.js` | `COPY.intro.start` |
+| 60 | `frontend/src/data/avaiCouncil.js` | `COPY.intro.open` |
 
 ## Acceptance criteria for #265
 
@@ -38,4 +45,4 @@ None.
 
 ## What this file does not do
 
-It records the batch's row decisions. The sign-off itself is the `Reviewer:Preethi` / `Signed:2026-12-30` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+It records the batch's row decisions. The sign-off itself is the `Reviewer: Preethi` / `Signed: 2026-12-29` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).

@@ -20,15 +20,18 @@
 | 23 | `COPY.onboarding.paths.records.title` | பதிவுகளைப் பாருங்கள் | ok | As 15. |
 | 24 | `COPY.onboarding.paths.records.body` | ஒவ்வொரு அவையும் சான்றுகளுடன் சேமிக்கப்படும்; குறிப்பு எழுதலாம், பதிவிறக்கலாம். | ok | The semicolon joins two clauses of one sentence; punctuation taste, not a blocker. |
 | 25 | `COPY.onboarding.next` | அடுத்து | ok | Button imperative. |
-| 26 | `COPY.onboarding.back` | பின்செல்லுங்கள் | ok | Settled before this review (#184 table); names the stepper action, not "previously". |
-| 27 | `COPY.onboarding.skip` | நேராக அவைக்குச் செல்லுங்கள் | ok | Says where skip goes. |
+| 26 | `COPY.onboarding.back` | பின்செல் | replace: `பின்செல்லுங்கள்` | Settled before this review (#184 table); names the stepper action, not "previously". |
+| 27 | `COPY.onboarding.skip` | நேராக அவைக்குச் செல் | replace: `நேராக அவைக்குச் செல்லுங்கள்` | Says where skip goes. |
 | 28 | `COPY.onboarding.stepOf` | படி 1 / 3 | ok | Western digits in running UI numerals, confirmed as the house rule (packet decision 3). |
 
-Totals: **16 ok · 0 replace · 0 remove.**
+Totals: **14 ok · 2 replace · 0 remove.**
 
 ## Replacements in code
 
-None.
+| Row | File | Symbol |
+|---:|---|---|
+| 26 | `frontend/src/data/avaiCouncil.js` | `COPY.onboarding.back` |
+| 27 | `frontend/src/data/avaiCouncil.js` | `COPY.onboarding.skip` |
 
 ## Acceptance criteria for #263
 
@@ -38,4 +41,4 @@ None.
 
 ## What this file does not do
 
-It records the batch's row decisions. The sign-off itself is the `Reviewer:Preethi` / `Signed:2026-12-30` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+It records the batch's row decisions. The sign-off itself is the `Reviewer: Preethi` / `Signed: 2026-12-29` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).

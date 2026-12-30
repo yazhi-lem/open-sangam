@@ -2,6 +2,7 @@
 
 **Status: decisions recorded; the sign-off fields are in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md)** · **Issue: #264** · **Rows: 29–44 (16)** · **Recorded: 2026-12-29**
 **Scope:** pass 2 — the first half of the 30-second அறிமுகம் (#211): the label, scenes 0–3 and the marks. Method and rubric: [`tamil-review-packet.md`](tamil-review-packet.md).
+
 ## Decisions
 
 | # | Key | Current text | Decision | Reason |
@@ -37,4 +38,4 @@ None.
 
 ## What this file does not do
 
-It records the batch's row decisions. The sign-off itself is the `Reviewer:Preethi` / `Signed:2026-12-30` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+It records the batch's row decisions. The sign-off itself is the `Reviewer: Preethi` / `Signed: 2026-12-29` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).

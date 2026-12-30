@@ -157,10 +157,10 @@ const DEFAULT_EMBLEM = Quote
 /** Backend `routing_reason` codes (agents/avai/api/app.py) → readable labels. */
 const ROUTE_LABELS = {
   explicit_pulavar_selected: { ta: 'நேரடித் தேர்வு', en: 'Direct selection' },
-  explicit_workflow_selected: { ta: 'தேர்ந்த பணிப்பாதை', en: 'Chosen workflow' },
+  explicit_workflow_selected: { ta: 'தேர்ந்தெடுத்த பணிப்பாதை', en: 'Chosen workflow' },
   greeting_or_meta: { ta: 'வாழ்த்து / தகவல்', en: 'Greeting or meta' },
   verse_search_intent: { ta: 'பாடல் தேடல்', en: 'Verse search' },
-  imagery_intent: { ta: 'காட்சி உருவகம்', en: 'Imagery' },
+  imagery_intent: { ta: 'காட்சிப் படிமம்', en: 'Imagery' },
   grammar_scenario_intent: { ta: 'இலக்கணம்', en: 'Grammar' },
   qa_commentary_intent: { ta: 'விளக்க உரை', en: 'Commentary' },
   default_convener: { ta: 'தலைமைப் புலவர்', en: 'Convener default' },
@@ -193,7 +193,7 @@ const COPY = {
     welcomeWorld: 'ஐந்திணை உலகிலிருந்து வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன்.',
     welcomeArticles: 'ஆய்வுக் கட்டுரைகள் வழி வந்த உங்களை அவை மண்டபத்திற்கு வரவேற்கிறேன்.',
     briefAssembly: 'ஐந்து புலவர்களும் ஓரணியில் கூடியுள்ளோம். தொடங்கிடக் கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொடுங்கள்.',
-    briefPoet: 'இப்போது நீங்கள் தேர்ந்த புலவர் உங்களோடு உரையாடக் காத்திருக்கிறார். கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொட்டுத் தொடங்குங்கள்.',
+    briefPoet: 'இப்போது நீங்கள் தேர்ந்தெடுத்த புலவர் உங்களோடு உரையாடக் காத்திருக்கிறார். கீழுள்ள மூன்று ஓலைச் சுவடிகளில் ஒன்றைத் தொட்டுத் தொடங்குங்கள்.',
     suvadisTitle: 'தொடங்கிட மூன்று ஓலைச் சுவடிகள்',
   },
   en: {

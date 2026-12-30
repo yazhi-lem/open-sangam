@@ -36,18 +36,20 @@
 | 153 | `TOPIC_GROUPS[1].topics[4].text` | போர்க்களமும் மறமும்: பரணர் பாடிய வெற்றியும் இழப்பும் | ok | Names the theme and the poet. |
 | 154 | `TOPIC_GROUPS[2].title` | இயற்கை | ok | Group name. |
 | 155 | `TOPIC_GROUPS[2].hint` | நிலமும் கருப்பொருளும் | ok | Land and its imagery. |
-| 156 | `TOPIC_GROUPS[2].topics[0].text` | மழையும் அருவியும்: குறிஞ்சி மலையில் கூதிர் காலம் | ok | Rainy season in குறிஞ்சி; matches the poems. |
+| 156 | `TOPIC_GROUPS[2].topics[0].text` | மழையும் அருவியும்: குறிஞ்சி மலையில் கார் காலம் | replace: `மழையும் அருவியும்: குறிஞ்சி மலையில் கூதிர் காலம்` | `கூதிர் காலம்` is குறிஞ்சி's classical பெரும்பொழுது, replacing `கார் காலம்`. |
 | 157 | `TOPIC_GROUPS[2].topics[1].text` | யானையும் வேங்கை மலரும்: குறிஞ்சிப் பாடல்களின் உள்ளுறை | ok | Names two classic images and the device (உள்ளுறை). |
 | 158 | `TOPIC_GROUPS[2].topics[2].text` | நெல்லும் நீர்த்துறையும்: மருத நில மக்களின் வாழ்க்கை | ok | Names மருதம்'s paddy and bathing-ghat imagery. |
 | 159 | `TOPIC_GROUPS[3].title` | இலக்கணம் | ok | Group name. |
 | 160 | `TOPIC_GROUPS[3].hint` | பொருளும் கூற்றும் | ok | Meaning (porul) and speaker (kūṟṟu); matches the grammar topics. |
 | 161 | `TOPIC_GROUPS[3].topics[0].text` | முதல், கரு, உரி: ஒரு பாடலை எப்படிப் பிரித்துப் பார்ப்பது? | ok | Names the three divisions of முப்பொருள் and a question. |
 
-Totals: **30 ok · 0 replace · 0 remove.**
+Totals: **29 ok · 1 replace · 0 remove.**
 
 ## Replacements in code
 
-None.
+| Row | File | Symbol |
+|---:|---|---|
+| 156 | `frontend/src/data/avaiCouncil.js` | `TOPIC_GROUPS[2].topics[0].text` |
 
 ## Acceptance criteria for #270
 
@@ -57,4 +59,4 @@ None.
 
 ## What this file does not do
 
-It records the batch's row decisions. The sign-off itself is the `Reviewer:Preethi` / `Signed:2026-12-30` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+It records the batch's row decisions. The sign-off itself is the `Reviewer: Preethi` / `Signed: 2026-12-29` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).

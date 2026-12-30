@@ -51,4 +51,4 @@ Totals: **18 ok · 2 replace.**
 
 ## What this file does not do
 
-It records the batch's row decisions. The sign-off itself is the `Reviewer:` / `Signed:` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+It records the batch's row decisions. The sign-off itself is the `Reviewer: Preethi` / `Signed: 2026-12-29` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
