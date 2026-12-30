@@ -91,6 +91,37 @@ def test_verify_quote_in_verse(validator):
 def test_unicode_integrity_check():
     assert check_unicode_integrity("நற்றிணை நல்விருந்து") is True
     assert check_unicode_integrity("குறுந்\ufffdதொகை") is False
+    assert check_unicode_integrity("\u0bbe") is False
+    assert check_unicode_integrity("கு\u200d்று\u200dைந்தொகை 100") is False
+
+
+def test_unicode_integrity_accepts_decomposed_tamil():
+    import unicodedata
+
+    for nfc_text in ("தொடு", "ஔவை", "கொட்ப"):
+        assert check_unicode_integrity(unicodedata.normalize("NFD", nfc_text)) is True
+
+
+def test_retrieved_decomposed_corpus_quotation_is_not_unicode_corruption(validator):
+    import unicodedata
+
+    from avai.tools.retrieval import retrieve_passages
+
+    passage = next(
+        p for p in retrieve_passages("மதுரைக்காஞ்சி 1", limit=8)
+        if p["source_id"] == "maduraikanchi_001:5"
+    )
+    line = passage["text"]
+    assert unicodedata.normalize("NFC", line) != line
+    output = (
+        f'மதுரைக்காஞ்சி 1-ஆம் பாடலில் "{line}" என்ற வரி உள்ளது '
+        f'[{passage["verse_id"]}].'
+    )
+    ans = validator.validate_answer(
+        output, user_query="மதுரைக்காஞ்சி 1 பற்றிச் சொல்?"
+    )
+    assert ans.is_abstained is False
+    assert ans.abstention_reason != "unicode_corruption"
 
 
 def test_prompt_injection_detection():
