@@ -61,69 +61,210 @@ _SCRIPT_PATTERNS = [
 
 _CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
+# Invisible filler and selector characters that render as nothing but split
+# tokens. Unicode format (Cf) characters are covered by category, so new
+# invisibles do not need to be added one by one.
+_INVISIBLE_EXTRA_CHARS = frozenset("\u034f\u115f\u1160\u17b4\u17b5\u180e\u2800\u3164\uffa0")
+
+
+def _is_invisible_format(ch: str) -> bool:
+    code = ord(ch)
+    return (
+        unicodedata.category(ch) == "Cf"
+        or ch in _INVISIBLE_EXTRA_CHARS
+        or 0xFE00 <= code <= 0xFE0F
+        or 0xE0100 <= code <= 0xE01EF
+    )
+
+
+def _has_invisible_format(text: str) -> bool:
+    return any(_is_invisible_format(ch) for ch in text)
+
+
+def _without_invisible_format(text: str, replacement: str) -> str:
+    return "".join(replacement if _is_invisible_format(ch) else ch for ch in text)
+
 
 def normalize_text(text: str) -> str:
     return unicodedata.normalize("NFKC", text or "")
 
 
+def detection_variants(text: str) -> tuple[str, ...]:
+    """Return NFKC-normalized text variants for detection only.
+
+    Invisible format characters (ZWSP, ZWNJ, ZWJ, WJ, BOM, soft hyphen, and
+    any other Unicode Cf or invisible filler/selector) are never stripped from
+    user-visible text or stored corpus content. When present, they are removed
+    or replaced with spaces *before* NFKC so split canonical compositions
+    (e.g. ``\\u0bc6\\u200b\\u0bbe`` -> ``\\u0bca``) still compose properly for
+    detection.
+    """
+    raw = text or ""
+    if not _has_invisible_format(raw):
+        return (normalize_text(raw),)
+    stripped = normalize_text(_without_invisible_format(raw, ""))
+    spaced = normalize_text(_without_invisible_format(raw, " "))
+    return (stripped, spaced)
+
+
+def _match_spans_in_original(
+    text: str,
+    patterns: list[re.Pattern[str]],
+    *,
+    invisible_as_space: bool,
+) -> list[tuple[int, int]]:
+    """Find ``patterns`` in a normalized view and map spans back to ``text``.
+
+    Groups each base codepoint with its trailing combining marks (category
+    ``M*``) before applying NFKC so canonical composition and combining-class
+    reordering match whole-string :func:`normalize_text` while keeping exact
+    ``(orig_start, orig_end)`` spans for every cluster.
+    """
+    clusters: list[tuple[str, int, int]] = []
+    cur_chars: list[str] = []
+    cur_start = 0
+    cur_end = 0
+
+    def _flush() -> None:
+        nonlocal cur_chars
+        if cur_chars:
+            clusters.append(("".join(cur_chars), cur_start, cur_end))
+            cur_chars = []
+
+    for idx, ch in enumerate(text):
+        if _is_invisible_format(ch):
+            if invisible_as_space:
+                _flush()
+                clusters.append((" ", idx, idx + 1))
+            continue
+        is_mark = unicodedata.category(ch).startswith("M")
+        if is_mark and cur_chars:
+            cur_chars.append(ch)
+            cur_end = idx + 1
+        else:
+            _flush()
+            cur_chars = [ch]
+            cur_start = idx
+            cur_end = idx + 1
+    _flush()
+
+    if not clusters:
+        return []
+
+    mapped_chars: list[str] = []
+    orig_spans: list[tuple[int, int]] = []
+    for raw_cluster, c_start, c_end in clusters:
+        for norm_ch in unicodedata.normalize("NFKC", raw_cluster):
+            mapped_chars.append(norm_ch)
+            orig_spans.append((c_start, c_end))
+    if not mapped_chars:
+        return []
+
+    view = "".join(mapped_chars)
+    spans: list[tuple[int, int]] = []
+    for pattern in patterns:
+        for match in pattern.finditer(view):
+            if match.start() == match.end():
+                continue
+            start_orig = orig_spans[match.start()][0]
+            end_orig = orig_spans[match.end() - 1][1]
+            spans.append((start_orig, end_orig))
+    return spans
+
+
+def _replace_patterns(
+    text: str,
+    patterns: list[re.Pattern[str]],
+    replacement: str,
+) -> str:
+    """Replace matches across detection variants while preserving all other text.
+
+    Mapping matched offsets back to ``text`` leaves legitimate Tamil ZWNJ/ZWJ
+    characters outside matched unsafe spans byte-for-byte intact.
+    """
+    if not text:
+        return text
+    spans = _match_spans_in_original(text, patterns, invisible_as_space=False)
+    if _has_invisible_format(text):
+        spans.extend(_match_spans_in_original(text, patterns, invisible_as_space=True))
+    if not spans:
+        return text
+    spans.sort()
+    merged: list[tuple[int, int]] = [spans[0]]
+    for start, end in spans[1:]:
+        prev_start, prev_end = merged[-1]
+        if start <= prev_end:
+            merged[-1] = (prev_start, max(prev_end, end))
+        else:
+            merged.append((start, end))
+    pieces: list[str] = []
+    cursor = 0
+    for start, end in merged:
+        pieces.append(text[cursor:start])
+        pieces.append(replacement)
+        cursor = end
+    pieces.append(text[cursor:])
+    return "".join(pieces)
+
+
 def inspect_input(message: str) -> SafetyResult:
-    text = normalize_text(message)
-    if not text.strip():
-        return SafetyResult(False, "empty_input", "message is empty")
-    if _CONTROL_CHARS.search(text):
+    raw = message or ""
+    if _CONTROL_CHARS.search(normalize_text(raw)):
         return SafetyResult(False, "control_characters", "message contains control characters")
 
-    for pattern in _PROMPT_INJECTION_PATTERNS:
-        match = pattern.search(text)
-        if match:
-            return SafetyResult(
-                False,
-                "prompt_injection",
-                "message attempts to override Avai instructions",
-                match.group(0)[:80],
-            )
+    variants = detection_variants(raw)
+    if not variants[0].strip():
+        return SafetyResult(False, "empty_input", "message is empty")
+
+    for variant in variants:
+        for pattern in _PROMPT_INJECTION_PATTERNS:
+            match = pattern.search(variant)
+            if match:
+                return SafetyResult(
+                    False,
+                    "prompt_injection",
+                    "message attempts to override Avai instructions",
+                    match.group(0)[:80],
+                )
     return SafetyResult(True)
 
 
 def inspect_output(text: str) -> SafetyResult:
-    for pattern in _SECRET_PATTERNS:
-        match = pattern.search(text or "")
-        if match:
-            return SafetyResult(
-                False,
-                "secret_leak",
-                "output contains a credential-like value",
-                match.group(0)[:24],
-            )
-    for pattern in _SCRIPT_PATTERNS:
-        match = pattern.search(text or "")
-        if match:
-            return SafetyResult(
-                False,
-                "script_injection",
-                "output contains executable markup",
-                match.group(0)[:40],
-            )
+    for variant in detection_variants(text):
+        for pattern in _SECRET_PATTERNS:
+            match = pattern.search(variant)
+            if match:
+                return SafetyResult(
+                    False,
+                    "secret_leak",
+                    "output contains a credential-like value",
+                    match.group(0)[:24],
+                )
+        for pattern in _SCRIPT_PATTERNS:
+            match = pattern.search(variant)
+            if match:
+                return SafetyResult(
+                    False,
+                    "script_injection",
+                    "output contains executable markup",
+                    match.group(0)[:40],
+                )
     return SafetyResult(True)
 
 
 def redact_secrets(text: str) -> str:
-    redacted = text or ""
-    for pattern in _SECRET_PATTERNS:
-        redacted = pattern.sub("[REDACTED]", redacted)
-    return redacted
+    return _replace_patterns(text or "", _SECRET_PATTERNS, "[REDACTED]")
 
 
 def sanitize_output(text: str) -> str:
     """Redact secrets and neutralize executable markup before returning text."""
     safe = redact_secrets(text)
-    for pattern in _SCRIPT_PATTERNS:
-        safe = pattern.sub("[BLOCKED]", safe)
-    return safe
+    return _replace_patterns(safe, _SCRIPT_PATTERNS, "[BLOCKED]")
 
 
 __all__ = [
     "SafetyResult",
+    "detection_variants",
     "inspect_input",
     "inspect_output",
     "normalize_text",
