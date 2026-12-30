@@ -46,6 +46,24 @@ export const PRASTARA = deepFreeze([
   { id: 'vyalavari', parts: 1, reach: 0.15 },
 ])
 
+/**
+ * Pillar (pāda) of the citrakhaṇḍa kind, bottom to top: square blocks and
+ * octagonal bands alternate up the shaft, then the capital (kalaśa, kumbha,
+ * padma, phalaka) and the corbel (potikā) that carries the beam.
+ */
+export const PADA = deepFreeze([
+  { id: 'sadura', parts: 3, plan: 'square', width: 1 },
+  { id: 'kattu', parts: 3, plan: 'octagon', width: 0.8 },
+  { id: 'sadura', parts: 3, plan: 'square', width: 1 },
+  { id: 'kattu', parts: 3, plan: 'octagon', width: 0.8 },
+  { id: 'sadura', parts: 2, plan: 'square', width: 1 },
+  { id: 'kalasa', parts: 1, plan: 'round', width: 0.85 },
+  { id: 'kumbha', parts: 1, plan: 'round', width: 1.05 },
+  { id: 'padma', parts: 0.6, plan: 'round', width: 1.2 },
+  { id: 'phalaka', parts: 0.4, plan: 'square', width: 1.35 },
+  { id: 'potika', parts: 1, plan: 'corbel', width: 2.4 },
+])
+
 /** Kāśyapa's five gateways, from the innermost enclosure out. */
 export const GOPURA_TYPES = deepFreeze([
   { id: 'dvarasobha', prakara: 1, storeys: [1, 3] },
@@ -63,7 +81,7 @@ function assertPositive(name, value) {
 /**
  * Stacks a moulding order into courses `height` metres tall: each course gets
  * its share of the parts, and `y0`/`y1` run from 0 at the bottom. Names repeat
- * in an order (the base has two kampa fillets), so each course also
+ * in an order (two kampa fillets, three sadura blocks), so each course also
  * gets a `key`, its name plus its place in the order, unique within the stack.
  */
 export function courses(order, height) {
