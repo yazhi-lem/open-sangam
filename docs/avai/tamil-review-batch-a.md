@@ -1,6 +1,8 @@
 # அவை — batch A Tamil copy decisions (rows 179–197)
 
-**Status: decisions recorded, unsigned** · **Issue: #261** · **Rows: 179–197 (19)** · **Recorded: 2026-12-21**
+**Status: decisions recorded** · **Issue: #261** · **Rows: 179–197 (19)** · **Recorded: 2026-12-21**
+**Later note (2026-12-29):** the worksheet was signed in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) (`Reviewer: Preethi`, `Signed: 2026-12-29`) after batches B–M were recorded, so the "unsigned" sentences below describe the 2026-12-21 state. The decisions in this file stand.
+**Follow-up note (2026-12-29, Kaappiyan review #214):** row 187 (`COPY.ta.offline`) was further refined from `அவை இப்போது விடையளிக்க இயலவில்லை…` to `அவையால் இப்போது விடையளிக்க இயலவில்லை…` for instrumental agreement with `இயலவில்லை`, matching rows 81 and 213. The 2026-12-21 batch A decision row below is kept verbatim as history.
 **Scope:** one decision per row of [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md) § App surface strings, rows 179–197 — pass 1, "when nothing works": the floating launcher and the முப்பால் verdict labels. Method and rubric: [`tamil-review-packet.md`](tamil-review-packet.md).
 
 This file records what the reviewer decided for one batch. It signs nothing:
@@ -40,7 +42,7 @@ Four rules, applied here and available to batches B–M:
 | 184 | `COPY.ta.council` | புலவரைத் தேர்ந்தெடுங்கள் | ok | Honorific plural `தேர்ந்தெடுங்கள்`, the form the sentence-level copy uses (`உங்கள்`, 189). |
 | 185 | `COPY.ta.assemblyHint` | அவை — வினாவுக்கு ஏற்ற புலவரை இயங்குதளம் தானே தேர்ந்தெடுக்கும் | replace: `உங்கள் வினாவுக்கு ஏற்ற புலவரை அவையே தேர்ந்தெடுக்கும்` | `இயங்குதளம்` is machine vocabulary for the thing the reader knows as the அவை; `அவையே` keeps the meaning ("the Avai itself") and `உங்கள்` matches the surrounding register. |
 | 186 | `COPY.ta.thinking` | புலவர் சிந்திக்கிறார்… | ok | Honorific third person for the poet, as row 60 (`நக்கீரர் அவையைக் கூட்டுகிறார்…`). |
-| 187 | `COPY.ta.offline` | சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | replace: `அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.` | Blocker — two names (`சங்க அவை` here, `அவை` in rows 1 and 49) and two answer verbs (`பதிலளிக்க` here, `விடையளிக்க` in 49). The replacement is identical to row 49. |
+| 187 | `COPY.ta.offline` | சங்க அவை இப்போது பதிலளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | replace: `அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.` | Blocker — two names (`சங்க அவை` here, `அவை` in rows 1 and 49) and two answer verbs (`பதிலளிக்க` here, `விடையளிக்க` in 49). The replacement is identical to row 49. _(Updated 2026-12-29, Kaappiyan review #214: `அவை` → `அவையால்` to match rows 81 and 213; see `TAMIL_REVIEW.md`.)_ |
 | 188 | `COPY.ta.answeredBy` | விடையளித்தவர் | ok | Uses the answer verb fixed by rule 2. |
 | 189 | `COPY.ta.empty` | இந்த அவையில் உங்கள் வினாவைத் தொடங்குங்கள். | ok | Short name inside the panel; honorific plural `தொடங்குங்கள்` as row 184. |
 | 190 | `COPY.ta.hint` | Enter — வினவு · Shift + Enter — புதிய வரி | ok | `Enter` / `Shift + Enter` are physical key caps (rule 4); the Tamil around them is correct. |
