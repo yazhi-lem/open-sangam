@@ -7,7 +7,7 @@
 
 | # | Key | Current text | Decision | Reason |
 |---:|---|---|---|---|
-| 82 | `COPY.discuss.title` | அவையைக் கூட்டு | ok | Same verb as the home button (66) and the start button (91). |
+| 82 | `COPY.discuss.title` | அவையைக் கூட்டுங்கள் | ok | Same verb as the home button (66) and the start button (91). |
 | 83 | `COPY.discuss.lead` | ஒரு தலைப்பை முன்வையுங்கள். புலவர்கள் தம் பாடல்களைச் சான்றாகக் காட்டி உரையாடுவர். | ok | Same shape as onboarding 22; verb-final. |
 | 84 | `COPY.discuss.placeholder` | அவையில் முன்வைக்கும் தலைப்பு… | ok | The space between `அவை` and `முன்` is back (#214 follow-up); reads as "a topic to put before the அவை". |
 | 85 | `COPY.discuss.rounds` | சுற்றுகள் | ok | Field label; matches 86–88 and 99. |
@@ -16,7 +16,7 @@
 | 88 | `COPY.discuss.roundsHint[2]` | இரண்டு மறுமொழிச் சுற்றுகள் | ok | Two challenge rounds. |
 | 89 | `COPY.discuss.members` | அவையோர் | ok | Same word as the home screen (63). |
 | 90 | `COPY.discuss.membersHint` | குறைந்தது இருவர் வேண்டும் | ok | States the real minimum. |
-| 91 | `COPY.discuss.start` | அவையைக் கூட்டு | ok | As 82. |
+| 91 | `COPY.discuss.start` | அவையைக் கூட்டுங்கள் | ok | As 82. |
 | 92 | `COPY.discuss.convening` | நக்கீரர் அவையைக் கூட்டுகிறார்… | ok | Third-person honorific for the convener; matches 44. |
 | 93 | `COPY.discuss.patience` | ஒவ்வொரு புலவரும் தம் பாடல்களில் சான்று தேடுகிறார். இது ஓரிரு மணித்துளிகள் ஆகலாம். | ok | Sets the wait expectation; `மணித்துளி` is the native unit (row 265). |
 | 94 | `COPY.discuss.notOpen` | அவை கூடும் முறை இன்னும் இங்குத் திறக்கப்படவில்லை. அதுவரை ஒரு புலவரிடம் கேட்கலாம். | ok | Says the state and offers the working next step. |
@@ -28,7 +28,7 @@
 | 100 | `COPY.discuss.citedAll` | அவையில் காட்டிய பாடல்கள் | ok | Names the union of cited poems. |
 | 101 | `COPY.discuss.again` | புதிய தலைப்பு | ok | Button for starting another topic. |
 | 102 | `COPY.discuss.saved` | இந்த அவை பதிவுகளில் சேமிக்கப்பட்டது | ok | States where the record went. |
-| 103 | `COPY.discuss.openRecord` | பதிவைத் திற | ok | Same `திற` as the records screen. |
+| 103 | `COPY.discuss.openRecord` | பதிவைத் திறவுங்கள் | ok | Same `திற` as the records screen. |
 
 Totals: **22 ok · 0 replace · 0 remove.**
 
