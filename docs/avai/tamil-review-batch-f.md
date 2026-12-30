@@ -12,7 +12,7 @@
 
 | # | Key | Current text | Decision | Reason |
 |---:|---|---|---|---|
-| 70 | `COPY.ask.title` | புலவரிடம் கேள் | ok | Screen title; same verb as the button (73). |
+| 70 | `COPY.ask.title` | புலவரிடம் கேளுங்கள் | ok | Screen title; same verb as the button (73). |
 | 71 | `COPY.ask.choose` | யாரிடம் கேட்கலாம்? | ok | Question inviting the poet picker. |
 | 72 | `COPY.ask.placeholder` | உங்கள் வினாவை எழுதுங்கள்… | ok | Honorific plural, as the rest of the app. |
 | 73 | `COPY.ask.send` | வினவு | ok | The house button imperative for asking (batch A rule 2). |
@@ -25,10 +25,10 @@
 | 80 | `COPY.ask.toRecord` | பதிவாகக் காண் | ok | Same `காண்` verb as 57/60. |
 | 81 | `COPY.ask.offline` | அவை இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள். | replace: `அவையால் இப்போது விடையளிக்க இயலவில்லை. சிறிது நேரம் கழித்து மீண்டும் வினவுங்கள்.` | Kaappiyan review (2026-12-29, #214): instrumental `அவையால்` with `இயலவில்லை`. Reference sentence for offline copy; rows 187 and 213 match it. |
 | 172 | `ROUTE_LABELS.explicit_pulavar_selected.ta` | நேரடித் தேர்வு | ok | Names the reason: the reader picked a poet. |
-| 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்த பணிப்பாதை | ok | Names the reason: a workflow was picked. |
+| 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்தெடுத்த பணிப்பாதை | ok | Names the reason: a workflow was picked. |
 | 174 | `ROUTE_LABELS.greeting_or_meta.ta` | வாழ்த்து / தகவல் | ok | Greeting or meta message; the slash is a label separator, not prose. |
 | 175 | `ROUTE_LABELS.verse_search_intent.ta` | பாடல் தேடல் | ok | Names the intent. |
-| 176 | `ROUTE_LABELS.imagery_intent.ta` | காட்சி உருவகம் | ok | `உருவகம்` is the corpus's word for imagery. |
+| 176 | `ROUTE_LABELS.imagery_intent.ta` | காட்சி படிமம் | ok | `உருவகம்` is the corpus's word for imagery. |
 | 177 | `ROUTE_LABELS.qa_commentary_intent.ta` | விளக்க உரை | ok | `உரை` is the project's word for commentary. |
 | 178 | `ROUTE_LABELS.default_convener.ta` | தலைமைப் புலவர் | ok | Names the convener's default route. |
 
@@ -49,4 +49,4 @@ Totals: **17 ok · 2 replace · 0 remove.**
 
 ## What this file does not do
 
-It records the batch's row decisions. The sign-off itself is the `Reviewer:` / `Signed:` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
+It records the batch's row decisions. The sign-off itself is the `Reviewer:Preethi` / `Signed:2026-12-30` pair in [`TAMIL_REVIEW.md`](TAMIL_REVIEW.md).
