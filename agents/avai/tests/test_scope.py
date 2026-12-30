@@ -215,6 +215,39 @@ def test_a_literary_question_is_in_scope_even_though_it_names_no_work(query, lab
     assert _door(_CITED, query).abstention_reason != "out_of_scope"
 
 
+@pytest.mark.parametrize(
+    "query",
+    [
+        "முதல், கரு, உரி என்றால் என்ன?",
+        "முதல் கரு உரி விளக்கு",
+        "முதல் மற்றும் கரு என்றால் என்ன?",
+        "கரு, உரி வேறுபாடு சொல்லுங்க",
+    ],
+    ids=["all-three", "no-commas", "two-of-three", "other-pair"],
+)
+def test_the_mupporul_short_triad_is_in_scope(query):
+    """முதல், கரு, உரி is Tolkappiyam's முப்பொருள்; two of the three name it."""
+    assert scope.question_is_outside(query) is False
+    assert scope.is_literature_question(query) is True
+    assert _door(_CITED, query).abstention_reason != "out_of_scope"
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "காலை முதல் மதியம் வரை அலுவலகத்தில் இருக்கிறேன்",
+        "முதலில் என்ன செய்வது?",
+        "கருவம் எப்படி வளர்கிறது?",
+        "உரிக்கும் காய்கறி எது?",
+        "புதிய கரு ஒன்றை உருவாக்க முடியுமா?",
+    ],
+    ids=["muthal-from", "muthal-first", "karuvam", "uri-peel", "one-everyday-word"],
+)
+def test_one_everyday_word_from_the_triad_does_not_make_a_question_in_scope(query):
+    """முதல்/கரு/உரி are ordinary words too; one alone is not Tolkappiyam."""
+    assert scope.question_is_outside(query) is True
+
+
 def test_a_bare_departament_word_is_not_a_literary_signal():
     """துறை stays refused on purpose: it is also the ordinary word for "department".
 
