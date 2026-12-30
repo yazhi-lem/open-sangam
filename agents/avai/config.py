@@ -12,6 +12,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google.adk.models.lite_llm import LiteLlm
+from google.genai import types
 
 # load_dotenv() with no path searches upward from the current working
 # directory, which misses agents/avai/.env whenever a command is run from
@@ -68,6 +69,48 @@ def resolve_strict_mode(requested: bool | None) -> bool:
     operator turned on.
     """
     return is_strict_mode() or bool(requested)
+
+
+def _flatten_text_only_user_contents(llm_request) -> None:
+    """Collapse a multi-part text user turn into one text part, in place.
+
+    Sarvam's OpenAI-compatible endpoint rejects a user message whose ``content``
+    is a list of parts (``body.messages.2.user.content : Input should be a valid
+    string``). ADK's SequentialAgent hands a specialist's answer to the next
+    agent as one user turn with two text parts ("For context:" + the answer),
+    and LiteLlm's ``openai/`` route forwards that as a list. Joining the parts
+    keeps the same words in the same order in a shape the provider accepts.
+
+    Only text-only user contents are touched: a turn carrying a function call,
+    function response, inline/file data or a thought part is left alone, so a
+    provider that does support multimodal content is not changed.
+    """
+    for content in getattr(llm_request, "contents", None) or ():
+        parts = getattr(content, "parts", None) or []
+        if getattr(content, "role", None) != "user" or len(parts) < 2:
+            continue
+        if not all(
+            getattr(part, "text", None)
+            and not getattr(part, "function_call", None)
+            and not getattr(part, "function_response", None)
+            and not getattr(part, "inline_data", None)
+            and not getattr(part, "file_data", None)
+            and not getattr(part, "thought", False)
+            for part in parts
+        ):
+            continue
+        content.parts = [types.Part(text="\n\n".join(part.text for part in parts))]
+
+
+class _StringContentLiteLlm(LiteLlm):
+    """LiteLlm for OpenAI-compatible providers that require string content."""
+
+    async def generate_content_async(self, llm_request, stream: bool = False):
+        _flatten_text_only_user_contents(llm_request)
+        async for response in super().generate_content_async(
+            llm_request, stream=stream
+        ):
+            yield response
 
 
 def get_model_config() -> dict:
@@ -143,7 +186,7 @@ def get_model(**kwargs):
         api_key = os.getenv("SARVAM_API_KEY")
         model_name = os.getenv("SANGAM_AGENT_MODEL", DEFAULT_SARVAM_MODEL)
         api_base = os.getenv("SARVAM_API_BASE", DEFAULT_SARVAM_API_BASE)
-        return LiteLlm(
+        return _StringContentLiteLlm(
             model=f"openai/{model_name}",
             api_base=api_base,
             api_key=api_key,
