@@ -28,7 +28,7 @@
 | 173 | `ROUTE_LABELS.explicit_workflow_selected.ta` | தேர்ந்த பணிப்பாதை | replace: `தேர்ந்தெடுத்த பணிப்பாதை` | Names the reason: a workflow was picked. |
 | 174 | `ROUTE_LABELS.greeting_or_meta.ta` | வாழ்த்து / தகவல் | ok | Greeting or meta message; the slash is a label separator, not prose. |
 | 175 | `ROUTE_LABELS.verse_search_intent.ta` | பாடல் தேடல் | ok | Names the intent. |
-| 176 | `ROUTE_LABELS.imagery_intent.ta` | காட்சி உருவகம் | replace: `காட்சிப் படிமம்` | `படிமம்` replaces `உருவகம்` for imagery; mandatory sandhi `காட்சிப்`. |
+| 176 | `ROUTE_LABELS.imagery_intent.ta` | காட்சிப் படிமம் | replace: `காட்சிப் படிமம்` | `படிமம்` replaces `உருவகம்` for imagery; mandatory sandhi `காட்சிப்`. |
 | 177 | `ROUTE_LABELS.qa_commentary_intent.ta` | விளக்க உரை | ok | `உரை` is the project's word for commentary. |
 | 178 | `ROUTE_LABELS.default_convener.ta` | தலைமைப் புலவர் | ok | Names the convener's default route. |
 
