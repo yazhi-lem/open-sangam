@@ -59,8 +59,8 @@ CONVENER = "nakkirar"
 DEFAULT_PARTICIPANTS: tuple[str, ...] = ("avvaiyar", "kapilar", "paranar", "tholkappiyar")
 MIN_ROUNDS, MAX_ROUNDS, DEFAULT_ROUNDS = 1, 3, 2
 EVIDENCE_PER_TURN = 6
-# How deep to read the BM25 ranking before filtering to one poet's verses. The
-# ranking is over every line in the corpus, so a narrow poet needs a deep read.
+# How deep to read the BM25 ranking for one participant (filtered inside
+# BM25Index.search when the pulavar has own verses).
 _RETRIEVAL_DEPTH = 4000
 
 PULAVAR_NAMES_TA = {
@@ -125,13 +125,11 @@ def gather_evidence(
     index = _default_index()
     evidence: list[DiscussionEvidence] = []
     seen_verses: set[str] = set()
-    for _score, i in index.search(topic, _RETRIEVAL_DEPTH):
+    for _score, i in index.search(topic, _RETRIEVAL_DEPTH, verse_ids=owned):
         passage = index.passages[i]
         if passage["field"] == "colophon":
             continue
         verse_id = passage["verse_id"]
-        if owned is not None and verse_id not in owned:
-            continue
         if verse_id in seen_verses:
             continue
         seen_verses.add(verse_id)

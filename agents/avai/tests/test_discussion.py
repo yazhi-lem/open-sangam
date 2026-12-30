@@ -107,6 +107,25 @@ def test_gather_evidence_empty_topic():
     assert gather_evidence("   ", "kapilar") == []
 
 
+@pytest.mark.parametrize(
+    ("topic", "expected_source_ids"),
+    [
+        ("கண்", {"kurunthokai_015:urai", "natrinai_295:urai", "natrinai_187:urai"}),
+        ("என்", {"akananooru_303:15"}),
+    ],
+)
+def test_gather_evidence_does_not_truncate_narrow_poet_on_common_terms(
+    topic, expected_source_ids
+):
+    evidence = gather_evidence(topic, "avvaiyar", limit=6)
+    owned = own_verse_ids("avvaiyar")
+    assert len(evidence) == 6
+    assert all(item.verse_id in owned for item in evidence)
+    assert all(not item.text.startswith("-") for item in evidence)
+    assert len({item.verse_id for item in evidence}) == 6
+    assert expected_source_ids <= {item.source_id for item in evidence}
+
+
 # --------------------------------------------------------------------------- #
 # The discussion
 # --------------------------------------------------------------------------- #
