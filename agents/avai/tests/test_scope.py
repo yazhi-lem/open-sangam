@@ -9,11 +9,14 @@ Run from ``agents/``:
     pytest avai/tests/test_scope.py
 """
 
+import json
+
 import pytest
 
 from avai import scope
-from avai.citation_validator import ABSTENTION_MESSAGES_TA
+from avai.citation_validator import ABSTENTION_MESSAGES_TA, PulavarCitationValidator
 from avai.output_contract import finalize_text
+from avai.poem_names import ROMANISED_WORK_ALIASES
 
 
 def _door(text: str, query: str, *, conversation_in_scope: bool = False):
@@ -149,6 +152,12 @@ _INSIDE_QUESTIONS = (
     ("What tiṇai is kurunthokai_100?", "romanised-id"),
 )
 
+_CATALOG_EN_TITLES = tuple(
+    work["en"].strip()
+    for work in json.loads(scope.CATALOG_PATH.read_text(encoding="utf-8")).get("works", [])
+    if isinstance(work.get("en"), str) and work["en"].strip()
+)
+
 
 @pytest.mark.parametrize("query,label", _PREFIX_ESCAPES, ids=[q[1] for q in _PREFIX_ESCAPES])
 def test_a_general_term_does_not_make_a_longer_word_in_scope(query, label):
@@ -205,6 +214,43 @@ def test_an_english_question_needs_a_name_not_a_common_noun(query, label):
     """`tamil`, `friend`, `day`, `honey` and `test_123` are not corpus names."""
     assert scope.question_is_outside(query) is True
     assert _door(_CITED, query).abstention_reason == "out_of_scope"
+
+
+@pytest.mark.parametrize(
+    "alias",
+    [alias for alias, _work_id in ROMANISED_WORK_ALIASES],
+)
+def test_a_curated_romanised_work_alias_is_in_scope(alias):
+    query = f"What does {alias} 1 say?"
+    assert scope.question_is_outside(query) is False
+    assert scope.is_literature_question(query) is True
+    assert _door(_CITED, query).abstention_reason != "out_of_scope"
+
+
+def test_the_exact_purananuru_alias_regression():
+    query = "What does Purananuru 1 say?"
+    assert scope.question_is_outside(query) is False
+    assert scope.is_literature_question(query) is True
+    assert _door(_CITED, query).abstention_reason != "out_of_scope"
+
+
+def test_citation_validator_accepts_the_purananuru_alias():
+    answer = (
+        "இப்பாடல் சிவபெருமானின் தவக்கோலத்தை விவரிக்கிறது; "
+        "கொன்றை மாலை, வெள்ளைக் காளை, பிறை ஆகியவை அவன் அடையாளங்கள் [purananooru_001]."
+    )
+    result = PulavarCitationValidator().validate_answer(
+        answer, user_query="What does Purananuru 1 say?"
+    )
+    assert result.abstention_reason != "out_of_scope"
+    assert result.is_abstained is False
+
+
+@pytest.mark.parametrize("title", _CATALOG_EN_TITLES)
+def test_a_catalog_english_work_title_is_in_scope(title):
+    query = f"What does {title} say?"
+    assert scope.question_is_outside(query) is False
+    assert scope.is_literature_question(query) is True
 
 
 @pytest.mark.parametrize("query,label", _LITERARY_QUESTIONS, ids=[q[1] for q in _LITERARY_QUESTIONS])
