@@ -531,33 +531,43 @@ def _without_courtesy(text: str) -> str:
 
 
 # A follow-up in an in-scope conversation names nothing of its own ("அதை விளக்கு",
-# "ஏன்?", "explain more"). These openers plus a short message are what the rule
-# treats as continuing rather than switching topic: a two-word message at any
-# shape, or an opener-led one of at most four words. "how do I buy a house" opens
-# with a marker but is too long, and "crypto wallet எப்படி?" opens with a noun, so
-# both are still judged.
-CONTINUATION_OPENERS = (
+# "ஏன்?", "explain more"). Discourse openers explicitly request continuation or
+# elaboration of the preceding turn, so up to four words starting with one are
+# accepted. Anaphoric interrogatives, demonstratives, and pronouns ("ஏன்",
+# "அதை", "this", "that", "it", "they", "why") are ambiguous when paired with an
+# arbitrary noun or verb ("that stock?", "ஏன் inflation?", "it crashed"), so
+# they count as continuations only when sent alone or paired with a discourse
+# marker ("அதை விளக்கு", "இதை விளக்கவும்"). Ambiguous English openers such as
+# "how" and "and" are deliberately absent, and short messages with no
+# continuation signal ("UPI என்ன?", "how to invest") are still judged.
+_DISCOURSE_MARKERS = frozenset((
+    "மேலும்", "இன்னும்", "தொடர்ந்து", "விளக்கு", "விளக்கவும்",
+    "உதாரணம்", "சுருக்கமாக", "புரியவில்லை",
+    "more", "explain", "continue", "example", "again",
+))
+_ANAPHORIC_OPENERS = frozenset((
     "அதை", "அதன்", "அதில்", "அந்த", "இதை", "இதன்", "இதில்", "இந்த",
     "அவர்", "அவர்கள்", "அது", "இது", "அவை",
-    "ஏன்", "எப்படி", "எப்போது", "எத்தனை", "எவை", "மேலும்", "இன்னும்",
-    "தொடர்ந்து", "விளக்கு", "விளக்கவும்", "உதாரணம்", "சுருக்கமாக", "புரியவில்லை",
-    "it", "that", "this", "they", "why", "how", "more", "explain", "continue",
-    "example", "again", "and",
-)
+    "ஏன்", "எப்படி", "எப்போது", "எத்தனை", "எவை",
+    "it", "that", "this", "they", "why",
+))
+CONTINUATION_OPENERS = tuple(dict.fromkeys((*_ANAPHORIC_OPENERS, *_DISCOURSE_MARKERS)))
 CONTINUATION_MAX_WORDS = 4
 FRAGMENT_MAX_WORDS = 2
 
 
 def looks_like_continuation(query: str) -> bool:
     """True when a message reads as a follow-up rather than a new subject."""
-    words = (query or "").split()
-    if not words:
+    words = [w.strip(",.;:?!").lower() for w in (query or "").split()]
+    words = [w for w in words if w]
+    if not words or len(words) > CONTINUATION_MAX_WORDS:
         return False
-    if len(words) <= FRAGMENT_MAX_WORDS:
+    opener = words[0]
+    if opener in _DISCOURSE_MARKERS:
         return True
-    if len(words) > CONTINUATION_MAX_WORDS:
-        return False
-    return words[0].strip(",.;:?!").lower() in CONTINUATION_OPENERS
+    if opener in _ANAPHORIC_OPENERS:
+        return len(words) == 1 or any(w in _DISCOURSE_MARKERS for w in words[1:])
+    return False
 
 
 def _names_mupporul_short(text: str) -> bool:
@@ -645,9 +655,11 @@ def is_literature_question(query: str) -> bool:
 def continues_literature(query: str) -> bool:
     """True when a short message asks more about the literature turn before it.
 
-    Tighter than :func:`looks_like_continuation`, which takes any two words as a
-    follow-up: "தனிமையா இருக்கு" after a question about a poem is a new, personal
-    subject.
+    Unlike :func:`looks_like_continuation`, this also accepts up-to-two-word
+    questions carrying ``_QUESTION_WORDS`` so literature strict mode stays on
+    for terse questions (it does not bypass the scope gate, which uses
+    :func:`looks_like_continuation`). Statements such as "தனிமையா இருக்கு"
+    after a question about a poem still return ``False``.
     """
     words = _without_courtesy((query or "").strip()).split()
     if not words or len(words) > CONTINUATION_MAX_WORDS:

@@ -229,6 +229,17 @@ def test_a_topic_switch_in_the_same_session_is_still_refused(monkeypatch):
     assert switched.json()["abstention_reason"] == "out_of_scope"
 
 
+def test_a_short_topic_switch_in_the_same_session_is_still_refused(monkeypatch):
+    """A two-word modern question is not a follow-up just because it is short."""
+    first = _ask(monkeypatch, "குறுந்தொகை 100 பற்றிச் சொல்?", session_id="sess-short-switch")
+    assert first.json()["is_abstained"] is False
+
+    switched = _ask(monkeypatch, "UPI என்ன?", session_id="sess-short-switch").json()
+
+    assert switched["abstention_reason"] == "out_of_scope"
+    assert switched["citations"] == []
+
+
 def test_a_follow_up_with_no_conversation_is_refused(monkeypatch):
     fresh = _ask(monkeypatch, "அதை விளக்கு")
 

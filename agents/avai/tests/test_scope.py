@@ -408,20 +408,41 @@ def test_the_keyword_filter_still_wins_when_the_question_names_a_work():
 # aside for what reads as a continuation.
 _CONTINUATIONS = (
     ("அதை விளக்கு", "தமிழ-follow-up"),
+    ("இதை விளக்கவும்", "tamil-explain-this-polite"),
+    ("அதை இன்னும் விளக்கு", "tamil-explain-more-anaphoric"),
     ("இன்னும் விளக்கு", "tamil-more"),
     ("ஏன்?", "tamil-why"),
+    ("எப்படி?", "tamil-how-standalone"),
     ("உதாரணம் தருக", "tamil-example"),
     ("மேலும் சொல்", "tamil-further"),
     ("explain more", "english-follow-up"),
+    ("explain this", "english-explain-this"),
     ("why?", "english-why"),
     ("continue", "english-continue"),
     ("example please", "english-example"),
+    ("that example", "english-that-example"),
 )
 
 _TOPIC_SWITCHES = (
     ("crypto wallet எப்படி?", "tamil-mixed-crypto"),
     ("how do I buy a house on loan?", "english-loan"),
     ("பங்குச் சந்தையில் முதலீடு", "tamil-market"),
+    ("UPI என்ன?", "tamil-upi-short"),
+    ("டிவி என்ன?", "tamil-tv-short"),
+    ("how to invest", "english-short-how"),
+    ("எப்படி invest?", "tamil-mixed-how-invest"),
+    ("எப்போது match?", "tamil-mixed-when-match"),
+    ("this stock?", "english-this-stock"),
+    ("that stock?", "english-that-stock"),
+    ("why crash?", "english-why-crash"),
+    ("ஏன் inflation?", "tamil-mixed-why-inflation"),
+    ("எத்தனை shares?", "tamil-mixed-how-many-shares"),
+    ("எவை best?", "tamil-mixed-which-best"),
+    ("it crashed", "english-it-crashed"),
+    ("they bought", "english-they-bought"),
+    ("அது price?", "tamil-mixed-that-price"),
+    ("இது match?", "tamil-mixed-this-match"),
+    ("அவை shares?", "tamil-mixed-those-shares"),
 )
 
 
@@ -434,6 +455,7 @@ def test_a_follow_up_in_an_in_scope_conversation_is_not_refused(query, label):
 @pytest.mark.parametrize("query,label", _TOPIC_SWITCHES, ids=[q[1] for q in _TOPIC_SWITCHES])
 def test_a_topic_switch_is_judged_even_mid_conversation(query, label):
     """The exemption is for a follow-up, not for every later message."""
+    assert scope.looks_like_continuation(query) is False
     assert _door(_CITED, query, conversation_in_scope=True).abstention_reason == "out_of_scope"
 
 
