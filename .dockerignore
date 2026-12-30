@@ -13,6 +13,7 @@
 !.github/workflows
 .github/workflows/*
 !.github/workflows/deploy-cloudflare-pages.yml
+!.github/workflows/image.yml
 .ci
 .playwright-mcp
 **/node_modules

@@ -1,0 +1,177 @@
+name: Deploy to E2E
+
+# Releases the image "E2E images" just published to the India VM on E2E
+# Networks (see yazhi-api docs/operations/E2E_PIPELINE.md):
+#
+#   main push -> "CI" (tests) + "E2E images" (sha-<7> in the forge registry), side by side
+#             -> this workflow (Forgejo Actions on the forge) waits until both
+#                are green on that commit, then asks Yazhi Two's deploy gate
+#                to release that commit's images.
+#
+# The SSH key can do one thing: yazhi-api's deploy gate is its forced command
+# (yazhi-api docs/operations/DEPLOY_GATE.md). It accepts only
+# `release open-sangam sha-<hex>` and takes release.sh and the compose file out
+# of the -web image itself.
+#
+# OFF BY DEFAULT. Nothing runs until an admin sets:
+#   secrets   E2E_HOST (deploy@<mesh name>), E2E_SSH_KEY (its authorized_keys line
+#             forces the deploy gate; never a key with a shell),
+#             E2E_KNOWN_HOSTS (`ssh-keyscan -t ed25519 <address>`, checked by hand),
+#             REGISTRY_PULL_USER / REGISTRY_PULL_TOKEN (pull-only token)
+#   variables REGISTRY_HOST / REGISTRY_NAMESPACE (the forge registry image.yml uses)
+#   variable  DEPLOY_ENABLED=true
+# and the VM has /opt/open-sangam/.env.production (from deploy/e2e/env.example).
+# Roll back: run this workflow by hand with an earlier commit's full sha, or on
+# the server `sudo yazhi-deploy-gate "rollback open-sangam"`.
+
+on:
+  push:
+    branches: [main]
+    # Exactly the pushes that build an image and run CI (image.yml, ci.yml),
+    # so the wait below always has statuses to wait for.
+    paths:
+      - 'frontend/**'
+      - 'mobile/**'
+      - 'docs/avai/TAMIL_REVIEW.md'
+      - 'data/**'
+      - 'backend/python/**'
+      - 'agents/**'
+      - '.github/workflows/**'
+      - 'deploy/e2e/**'
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Commit on main to deploy (its sha-<7> image must exist)"
+        required: true
+
+permissions:
+  contents: read
+  # The wait step reads this commit's statuses with the job token.
+  statuses: read
+
+concurrency:
+  group: deploy-e2e
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Release on the E2E VM
+    # Only main deploys, whether pushed or started by hand.
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    # Only the forge's deploy runner (label `deploy`) ever holds the SSH key
+    # and pull token. No fallback: with no such runner the job waits instead of
+    # running on a shared or hosted one.
+    runs-on: deploy
+    # Long enough to wait out a cold image build (its job may take 30
+    # minutes) and still release; the wait loop gives up at 45.
+    timeout-minutes: 60
+    env:
+      SHA: ${{ inputs.sha || github.sha }}
+    steps:
+      - name: Check the commit
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::sha must be a full 40-character commit hash"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+          fetch-depth: 0
+
+      - name: Check the commit is on main
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$SHA" origin/main \
+            || { echo "::error::$SHA is not on main; not deploying it"; exit 1; }
+
+      # Forgejo Actions has no workflow_run trigger, so this workflow starts on
+      # the push and waits here: every commit status the named workflows post
+      # for this commit must end green. Forgejo names a status
+      # "<workflow> / <job> (<event>)".
+      - name: Wait for green checks on this commit
+        env:
+          API: ${{ github.api_url }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAIT_FOR: "CI, E2E images"
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request
+          api, repo, sha = os.environ["API"], os.environ["REPO"], os.environ["SHA"]
+          wanted = [w.strip() for w in os.environ["WAIT_FOR"].split(",") if w.strip()]
+          done_ok = {"success"}  # a skipped job published nothing
+          done_bad = {"failure", "error", "cancelled"}
+          deadline = time.time() + 45 * 60
+          while True:
+              req = urllib.request.Request(
+                  f"{api}/repos/{repo}/commits/{sha}/statuses?limit=100",
+                  headers={"Authorization": f"token {os.environ['TOKEN']}", "Accept": "application/json"})
+              statuses = json.load(urllib.request.urlopen(req, timeout=15))
+              latest = {}
+              for s in statuses:  # newest first
+                  latest.setdefault(s["context"], s.get("status") or s.get("state"))
+              mine = {c: st for c, st in latest.items() if any(c.startswith(w + " /") for w in wanted)}
+              seen = {w for w in wanted if any(c.startswith(w + " /") for c in mine)}
+              bad = {c: st for c, st in mine.items() if st in done_bad}
+              if bad:
+                  sys.exit(f"not deploying {sha}: {bad}")
+              if seen == set(wanted) and all(st in done_ok for st in mine.values()):
+                  print(f"green on {sha}: {sorted(mine)}")
+                  break
+              if time.time() > deadline:
+                  sys.exit(f"timed out waiting for {wanted} on {sha}: {mine}")
+              time.sleep(30)
+          PY
+
+      - name: SSH config (in RUNNER_TEMP only)
+        env:
+          E2E_HOST: ${{ secrets.E2E_HOST }}
+          E2E_SSH_KEY: ${{ secrets.E2E_SSH_KEY }}
+          E2E_KNOWN_HOSTS: ${{ secrets.E2E_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for v in E2E_HOST E2E_SSH_KEY E2E_KNOWN_HOSTS; do
+            [ -n "${!v}" ] || { echo "::error::secret $v is not set"; exit 1; }
+          done
+          dir="$RUNNER_TEMP/ssh"
+          install -d -m 700 "$dir"
+          printf '%s\n' "$E2E_SSH_KEY" > "$dir/key"
+          printf '%s\n' "$E2E_KNOWN_HOSTS" > "$dir/known_hosts"
+          printf 'Host *\n  IdentityFile %s/key\n  IdentitiesOnly yes\n  UserKnownHostsFile %s/known_hosts\n  StrictHostKeyChecking yes\n  BatchMode yes\n' "$dir" "$dir" > "$dir/config"
+          chmod 600 "$dir/key" "$dir/known_hosts" "$dir/config"
+
+      - name: Release through the deploy gate
+        env:
+          E2E_HOST: ${{ secrets.E2E_HOST }}
+          # Pull-only: the server can fetch images but never replace one.
+          REGISTRY_USER: ${{ secrets.REGISTRY_PULL_USER }}
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_PULL_TOKEN }}
+          REG_HOST: ${{ vars.REGISTRY_HOST }}
+          REG_NS: ${{ vars.REGISTRY_NAMESPACE || 'yazhi-lem' }}
+        run: |
+          set -euo pipefail
+          [ -n "$REG_HOST" ] || { echo "::error::variable REGISTRY_HOST is not set"; exit 1; }
+          [ -n "$REGISTRY_TOKEN" ] || { echo "::error::secret REGISTRY_PULL_TOKEN is not set"; exit 1; }
+          tag="sha-${SHA::7}"
+          echo "IMAGE=${REG_HOST}/${REG_NS}/open-sangam-web:${tag}" >> "$GITHUB_ENV"
+          # The gate reads the pull user and token from stdin, one per line.
+          printf '%s\n%s\n' "$REGISTRY_USER" "$REGISTRY_TOKEN" \
+            | ssh -F "$RUNNER_TEMP/ssh/config" "$E2E_HOST" "release open-sangam ${tag}"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Deploy to E2E"
+            echo "- Commit: \`${SHA}\`"
+            echo "- Image: \`${IMAGE:-not resolved}\`"
+            echo "- Outcome: ${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/ssh"

@@ -10,7 +10,8 @@
  *     listed there too — that surface was unlisted until #214;
  *   - the Cloudflare Pages flag may be 'true' while this worksheet is still
  *     unsigned only when the workflow carries the 25 Dec 2026 owner order to
- *     ship the public page. That line is not a sign-off. A missing line keeps
+ *     ship the public page. The E2E image's flag follows the worksheet alone:
+ *     on 29 Dec 2026 the owner chose that the E2E site waits for the sign-off. That line is not a sign-off. A missing line keeps
  *     an unsigned review at 'false'. A signed worksheet requires 'true'.
  *     The APK gate still reads only the worksheet
  *     (`mobile/scripts/avaiReviewGate.mjs`).
@@ -28,6 +29,8 @@ import { REVIEW_DOC, readSignOff } from '../../../mobile/scripts/avaiReviewGate.
 
 const DOC = readFileSync(REVIEW_DOC, 'utf8')
 const DEPLOY = readFileSync(new URL('../../../.github/workflows/deploy-cloudflare-pages.yml', import.meta.url), 'utf8')
+// The E2E images (deploy/e2e) build the same site; their flag waits for the sign-off.
+const E2E_IMAGES = readFileSync(new URL('../../../.github/workflows/image.yml', import.meta.url), 'utf8')
 
 /** Every visible string, with the path a reviewer and a developer both need. */
 function inventory() {
@@ -70,6 +73,14 @@ test('the deploy flag follows the Tamil sign-off', () => {
   const signOff = readSignOff(DOC)
   const flag = DEPLOY.match(/VITE_ENABLE_AVAI:\s*'(\w+)'/)?.[1]
   assert.ok(flag, 'deploy-cloudflare-pages.yml no longer sets VITE_ENABLE_AVAI')
+  // The E2E image waits for the native sign-off (owner, 29 Dec 2026): the
+  // 25 Dec order covers only the Pages site.
+  const e2eFlag = E2E_IMAGES.match(/VITE_ENABLE_AVAI=(\w+)/)?.[1]
+  assert.equal(
+    e2eFlag,
+    signOff.signed ? 'true' : 'false',
+    'image.yml must publish /avai only once docs/avai/TAMIL_REVIEW.md is signed',
+  )
   const waiver = DEPLOY.includes(OWNER_ORDER)
   if (signOff.signed) {
     assert.equal(flag, 'true', 'the Tamil review is signed, so the deploy must publish /avai')

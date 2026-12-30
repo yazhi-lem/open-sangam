@@ -1,0 +1,18 @@
+# Static server inside the open-sangam-web image (frontend/Dockerfile, target
+# web). Plain HTTP on :8080: TLS ends at the VM's shared Caddy (yazhi-api's
+# front door), which forwards sangam.yazhi.dev here.
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+	header {
+		import /etc/caddy/headers.caddy
+	}
+	# Pages-style pretty URLs, then the SPA shell (firebase.json rewrites ** too).
+	try_files {path} {path}.html {path}/index.html /index.html
+	file_server
+}
