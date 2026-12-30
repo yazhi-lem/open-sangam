@@ -220,11 +220,12 @@ LITERARY_TERMS = (
 # The short names of Tolkappiyam's முப்பொருள்: முதல், கரு, உரி. Each one is also an
 # everyday Tamil word (முதல் = first / "from", கரு = core, foetus; உரி = peel),
 # so none of them is a scope signal on its own — "காலை முதல் மாலை வரை" must stay
-# out of scope. Two of the three in one question is the closed triad, which is
-# what a Tolkappiyam question names, so that is the rule. The full compounds
-# (முதற்பொருள், கருப்பொருள், உரிப்பொருள்) stay in LITERARY_TERMS as single terms.
+# out of scope. Two of the three can still collide in everyday Tamil ("முதல் மாதம்
+# கரு வளர்ச்சி" = first-month fetal growth), so the rule requires all three.
+# The full compounds (முதற்பொருள், கருப்பொருள், உரிப்பொருள்) stay in
+# LITERARY_TERMS as single terms.
 MUPPORUL_SHORT_TERMS = ("முதல்", "கரு", "உரி")
-MUPPORUL_SHORT_QUORUM = 2
+MUPPORUL_SHORT_QUORUM = 3
 
 # Every hand-maintained term, matched with the right boundary.
 HAND_TERMS = (*GENERAL_TERMS, *LITERARY_TERMS)
@@ -555,11 +556,11 @@ def looks_like_continuation(query: str) -> bool:
 
 
 def _names_mupporul_short(text: str) -> bool:
-    """True when ``text`` names at least two of the முப்பொருள் short terms.
+    """True when ``text`` names all three of the முப்பொருள் short terms.
 
-    The quorum keeps one everyday word (முதல், கரு, உரி) from carrying a modern
-    question into scope, the same way the hand list's right boundary keeps
-    தமிழ் out of தமிழ்நாட்டில்.
+    The quorum keeps everyday uses (including two-word collisions such as
+    "முதல் மாதம் கரு வளர்ச்சி") from carrying a modern question into scope, the
+    same way the hand list's right boundary keeps தமிழ் out of தமிழ்நாட்டில்.
     """
     hits = sum(
         1 for term in MUPPORUL_SHORT_TERMS if _names_general(text, term.lower())
@@ -671,6 +672,7 @@ __all__ = [
     "looks_like_continuation",
     "GENERAL_TERMS",
     "LITERARY_TERMS",
+    "MUPPORUL_SHORT_QUORUM",
     "MUPPORUL_SHORT_TERMS",
     "OUT_OF_SCOPE_KEYWORDS",
     "carries_out_of_scope_keyword",
