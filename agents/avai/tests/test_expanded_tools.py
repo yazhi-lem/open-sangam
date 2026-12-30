@@ -880,3 +880,103 @@ def test_corpus_poet_match_keys_match_poet_aliases():
         elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node not in docstring_nodes:
             assert "poet-aliases" not in node.value
             assert "data/library" not in node.value
+
+
+@pytest.mark.parametrize("limit", [0, -1, -5])
+def test_find_parallel_verses_non_positive_limit_returns_empty(limit):
+    assert find_parallel_verses("kurunthokai_001", limit=limit) == []
+
+
+def test_find_parallel_verses_excludes_colophon_and_preserves_body_and_divider(monkeypatch):
+    from avai.tools import crossref
+
+    fake_index = {
+        "target_001": {
+            "id": "target_001",
+            "poem": "kurunthokai",
+            "number": 1,
+            "tinai": "kurinji",
+            "poet": "ஆலங்குடி வங்கனார்.",
+            "sangamTamil": "காந்தள் மலர்\n---------\n- ஆலங்குடி வங்கனார்.\n   ",
+        },
+        "cand_001": {
+            "id": "cand_001",
+            "poem": "natrinai",
+            "number": 10,
+            "tinai": "kurinji",
+            "poet": "ஆலங்குடி வங்கனார்.",
+            "sangamTamil": "காந்தள் வேலி\n---------\n- ஆலங்குடி வங்கனார்.",
+        },
+    }
+    monkeypatch.setattr(crossref, "_VERSE_INDEX", fake_index)
+    monkeypatch.setattr(crossref, "get_verse", lambda vid: fake_index.get(vid, {"error": "missing"}))
+
+    # Divider lines are preserved by _body_text(), trailing colophon is stripped.
+    assert "---------" in crossref._body_text(fake_index["target_001"])
+    assert "---------" in crossref._body_text({"sangamTamil": "காந்தள் மலர்\n---------"})
+    assert "வங்கனார்" not in crossref._body_text(fake_index["target_001"])
+
+    results = crossref.find_parallel_verses("target_001", limit=5)
+    assert len(results) == 1
+    hit = results[0]
+    shared = next(r for r in hit["reasons"] if r.startswith("Shared words:"))
+    assert "ஆலங்குடி" not in shared
+    assert "வங்கனார்" not in shared
+    assert shared == "Shared words: காந்தள்"
+    # Same poet (+4) + matching tinai (+3) + 1 unique shared body word (+2) = 9.
+    assert hit["score"] == 9
+
+
+def test_find_parallel_verses_excludes_colophon_words_on_real_corpus():
+    cases = [
+        ("kurunthokai_008", ("ஆலங்குடி", "வங்கனார்")),
+        ("kurunthokai_015", ("ஔவையார்",)),
+        ("kurunthokai_024", ("பரணர்",)),
+        ("kurunthokai_027", ("வெள்ளிவீதியார்",)),
+    ]
+    for verse_id, poet_tokens in cases:
+        for hit in find_parallel_verses(verse_id, limit=5):
+            shared = [r for r in hit["reasons"] if r.startswith("Shared words:")]
+            for reason in shared:
+                for token in poet_tokens:
+                    assert token not in reason, (verse_id, hit["verseId"], reason)
+
+
+def test_find_parallel_verses_deduplicates_keywords_and_breaks_ties_by_verse_id(monkeypatch):
+    from avai.tools import crossref
+
+    fake_index = {
+        "target_001": {
+            "id": "target_001",
+            "poem": "kurunthokai",
+            "number": 1,
+            "tinai": "kurinji",
+            "poet": "கபிலர்.",
+            "sangamTamil": "காந்தள் காந்தள் காந்தள் மலர்",
+        },
+        "zeta_002": {
+            "id": "zeta_002",
+            "poem": "natrinai",
+            "number": 2,
+            "tinai": "kurinji",
+            "poet": "கபிலர்.",
+            "sangamTamil": "காந்தள்",
+        },
+        "alpha_001": {
+            "id": "alpha_001",
+            "poem": "akananooru",
+            "number": 1,
+            "tinai": "kurinji",
+            "poet": "கபிலர்.",
+            "sangamTamil": "காந்தள்",
+        },
+    }
+    monkeypatch.setattr(crossref, "_VERSE_INDEX", fake_index)
+    monkeypatch.setattr(crossref, "get_verse", lambda vid: fake_index.get(vid, {"error": "missing"}))
+
+    results = crossref.find_parallel_verses("target_001", limit=5)
+    assert [r["verseId"] for r in results] == ["alpha_001", "zeta_002"]
+    # Same poet (+4) + matching tinai (+3) + 1 unique shared word "காந்தள்" (+2) = 9.
+    assert [r["score"] for r in results] == [9, 9]
+    for hit in results:
+        assert "Shared words: காந்தள்" in hit["reasons"]
