@@ -110,9 +110,20 @@ git clone https://github.com/yazhi-lem/open-sangam.git /opt/avai/src
 cd /opt/avai/src
 install -m 600 deploy/avai-vm/env.example /opt/avai/.env.production
 # fill AVAI_DB_PASSWORD (openssl rand -hex 24) and SARVAM_API_KEY, then:
+# STOP: the two helpline sign-offs below must be recorded first.
 sudo deploy/avai-vm/release.sh --standalone   # its own Caddy, when the VM runs only Avai
 sudo deploy/avai-vm/release.sh                # when yazhi-api's shared Caddy owns 80/443
 ```
+
+**Before the first release.** The helpline reply (#299, `agents/avai/care.py`) is
+active from the moment the API runs, in strict mode too. It tells a person in
+distress whom to call, so two people must read it first. Record each name and
+date in the PR that reviews it, and link that PR here:
+
+- [ ] A named native Tamil reader: `CARE_MESSAGE_TA` and the phrases that trigger it.
+- [ ] A named person with crisis-support experience: the message and the numbers.
+
+The VM and the DNS record can be made before that.
 
 The script builds the checked-out commit, starts it with Postgres, and requires
 strict readiness, five pulavars, and records that answer from Postgres. If a
@@ -120,8 +131,9 @@ check fails it puts the last good release back. Last, it calls the public addres
 through Caddy, and fails if that does not answer. To update: `git pull`, then run
 it again. To go back: add `--rollback`.
 
-Then set the `VITE_AVAI_API_URL` repository secret to `https://avai-api.yazhi.dev`
-and follow steps 5–6 of §4A.
+Run the 100-answer citation gate ([`citation-gate.md`](citation-gate.md)) against
+this backend before connecting the public page to it. Then set the
+`VITE_AVAI_API_URL` repository secret to `https://avai-api.yazhi.dev` and follow steps 5–6 of §4A.
 
 Leave `AVAI_API_TOKEN` unset: the website sends no token, so setting it refuses
 every visitor's question. A record is readable by whoever holds its session id.
