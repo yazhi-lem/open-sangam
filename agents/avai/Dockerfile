@@ -30,6 +30,10 @@ COPY data/knowledge /app/data/knowledge
 # tools/collection.py. Without it they report "unavailable" in the image, so the
 # tools see a manifest the repository has and the deployment silently does not.
 COPY data/pipeline/manifest.json /app/data/pipeline/manifest.json
+# scope.py reads catalog.json and poet-aliases.json optionally; without them
+# the image silently drops catalog-only works and poet aliases from scope checks.
+COPY data/library/catalog.json /app/data/library/catalog.json
+COPY data/library/poet-aliases.json /app/data/library/poet-aliases.json
 COPY agents/avai /app/agents/avai
 
 # Runtime artifacts (agent_artifacts.jsonl, interaction_graph.json,
