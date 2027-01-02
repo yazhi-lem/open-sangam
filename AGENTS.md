@@ -6,12 +6,14 @@ Scope: the agent and developer harness for changing `open-sangam`. Read this bef
 
 ## Read order
 
-1. [`README.md`](./README.md) — product, stack and structure.
-2. [`docs/README.md`](./docs/README.md) — current docs index, rules, generated-data warning.
-3. [`docs/LANGUAGE_POLICY.md`](./docs/LANGUAGE_POLICY.md) — strict single-language interface policy.
-4. [`agents/avai/README.md`](./agents/avai/README.md) — Avai agent runbook and environment variables.
-5. [`docs/avai/native-review.md`](./docs/avai/native-review.md) — Tamil review status and packet.
-6. [`skills/README.md`](./skills/README.md) — repo-local skills pointer.
+1. [`YAZHI.md`](./YAZHI.md) — identity: vision, mission, ownership, contribution, final goals.
+2. [`.yazhi/README.md`](./.yazhi/README.md) — repo-specific agent map; `.yazhi/STRUCTURE.md` is the layout standard.
+3. [`README.md`](./README.md) — product, stack and structure.
+4. [`docs/README.md`](./docs/README.md) — current docs index, rules, generated-data warning.
+5. [`docs/LANGUAGE_POLICY.md`](./docs/LANGUAGE_POLICY.md) — strict single-language interface policy.
+6. [`agents/avai/README.md`](./agents/avai/README.md) — Avai agent runbook and environment variables.
+7. [`docs/avai/native-review.md`](./docs/avai/native-review.md) — Tamil review status and packet.
+8. [`skills/README.md`](./skills/README.md) — repo-local skills pointer.
 
 ## Hard rules
 
