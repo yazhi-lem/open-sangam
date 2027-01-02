@@ -13,6 +13,8 @@ Entry chain: `AGENTS.md` → [`YAZHI.md`](../YAZHI.md) → this file → `.yazhi
 | [`dev/rules.md`](./dev/rules.md) | Repo-specific hard rules |
 | [`dev/gate.md`](./dev/gate.md) | Repo-specific commands and proof |
 | [`dev/map.md`](./dev/map.md) | Repo map, read order and cross-repo contracts |
+| [`dev/languages.md`](./dev/languages.md) | Repeated pattern: C, Rust, Blood (optional) language policy |
+| [`dev/autonomy.md`](./dev/autonomy.md) | Repeated pattern: atomic autonomous growth rules |
 | [`skills/README.md`](./skills/README.md) | Repo-local procedures and their index |
 
 ## Rules for this directory

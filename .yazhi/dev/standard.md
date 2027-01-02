@@ -16,6 +16,8 @@ Scope: the chain every Yazhi repo follows: `AGENTS.md` → `YAZHI.md` → `.yazh
 | `.yazhi/dev/rules.md` | Repo-specific hard rules |
 | `.yazhi/dev/gate.md` | Repo-specific commands and proof |
 | `.yazhi/dev/map.md` | Repo map, read order, cross-repo contracts |
+| `.yazhi/dev/languages.md` | Repeated pattern: C, Rust, Blood (optional) language policy |
+| `.yazhi/dev/autonomy.md` | Repeated pattern: atomic autonomous growth rules |
 | `.yazhi/skills/README.md` | Repo-local procedures (only when specific to this repo) |
 
 ## Rules
