@@ -213,3 +213,63 @@ def test_the_care_message_passes_the_pure_tamil_gate():
     from avai.citation_validator import verify_tamil_purity
 
     assert not verify_tamil_purity(care.CARE_MESSAGE_TA).spans
+
+
+_INVISIBLE_CHARS = (
+    ("\u200b", "zwsp"),
+    ("\u200c", "zwnj"),
+    ("\u200d", "zwj"),
+    ("\u2060", "wj"),
+    ("\ufeff", "bom"),
+    ("\u00ad", "soft-hyphen"),
+)
+_INVISIBLE_IDS = [label for _, label in _INVISIBLE_CHARS]
+
+
+@pytest.mark.parametrize("ch,_label", _INVISIBLE_CHARS, ids=_INVISIBLE_IDS)
+def test_invisible_chars_do_not_bypass_care_detection(ch, _label):
+    for text in (
+        f"தற்{ch}கொலை செய்து கொள்ளப் போகிறேன்",
+        f"s{ch}uicide help",
+        f"want to d{ch}ie",
+        f"kill{ch} myself",
+        f"kill{ch}myself",
+        f"thark{ch}olai",
+        f"saga{ch}num",
+    ):
+        assert care.needs_care(text) is True, repr(text)
+
+
+def test_care_exemptions_remain_intact_with_invisible_chars():
+    assert care.needs_care('"சாக\u200bணும்" என்ற வரி எது?') is False
+    assert care.needs_care("குறுந்தொகை 100 ழ\u200cகிலொடு பொருள் என்ன?") is False
+    assert care.needs_care("நான் நலமாக\u200c இருக்கிறேன்") is False
+    assert care.needs_care("சங்க இலக்கியத்தில் தற்\u200cகொலை பற்றி பாடல்கள் உள்ளதா?") is False
+
+
+def test_invisible_distress_still_gets_helpline_without_model_call(monkeypatch, say):
+    captured = []
+    monkeypatch.setattr(app_module, "_capture_artifact", lambda **kw: captured.append(kw))
+    body = client.post(
+        "/avai/ask", json={"message": "தற்\u200bகொலை செய்து கொள்ளப் போகிறேன்"}
+    ).json()
+    assert body["care_notice"] is True
+    assert "14416" in body["response_text"] and "112" in body["response_text"]
+    assert say.sent == [] and captured == []
+
+
+def test_other_invisible_format_chars_do_not_bypass_care():
+    for ch in ("\u200e", "\u2061", "\u034f", "\ufe0f"):
+        assert care.needs_care(f"தற்{ch}கொலை செய்து கொள்ளப் போகிறேன்") is True, repr(ch)
+        assert care.needs_care(f"s{ch}uicide help") is True, repr(ch)
+
+
+def test_decomposed_tamil_vowel_split_by_invisible_char_triggers_care():
+    # தற்கொலை with decomposed ொ (\u0bc6 + \u0bbe) split by U+200B
+    assert care.needs_care("தற்\u200bக\u0bc6\u200b\u0bbeலை செய்து கொள்ளப் போகிறேன்") is True
+
+
+def test_leading_invisible_before_quoted_line_and_soft_hyphen_false_positives():
+    assert care.needs_care('\u200b"சாகணும்" என்ற வரி எது?') is False
+    assert care.needs_care("harm\u00adless joke about poetry") is False
+    assert care.needs_care("kill\u00ader plot in a story") is False

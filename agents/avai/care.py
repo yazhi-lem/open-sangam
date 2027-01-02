@@ -23,7 +23,7 @@ from __future__ import annotations
 import re
 
 from . import scope
-from .safety import normalize_text
+from .safety import detection_variants, normalize_text
 
 # 14416 is Tele-MANAS, the Government of India's free, round-the-clock mental
 # health line (https://pib.gov.in/PressReleasePage.aspx?PRID=1866498).
@@ -75,10 +75,16 @@ _QUOTED_LINE = re.compile(
 
 def needs_care(message: str) -> bool:
     """True when a message speaks of suicide or self-harm."""
-    text = normalize_text(message).replace("\u2019", "'")
-    if _FIRST_PERSON.search(_QUOTED_LINE.sub(" ", text)):
-        return True
-    return bool(_TOPIC.search(text)) and not scope.is_literature_question(text)
+    raw = (message or "").replace("\u2019", "'")
+    text = normalize_text(raw)
+    for variant in detection_variants(raw):
+        if _FIRST_PERSON.search(_QUOTED_LINE.sub(" ", variant)):
+            return True
+        # Keep the literature exemption on the unstripped text so invisible
+        # characters cannot spoof an exemption keyword.
+        if _TOPIC.search(variant) and not scope.is_literature_question(text):
+            return True
+    return False
 
 
 __all__ = ["CARE_MESSAGE_TA", "HELPLINES", "needs_care"]
