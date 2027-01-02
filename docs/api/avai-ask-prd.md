@@ -4,11 +4,11 @@
 and what is planned) · **Owner:** Avai agent workstream · **Consumers:**
 chat.yazhi.dev (primary), future first-party `/avai` frontend route
 
-Related docs: `archives/2026-10-27-docs-digest.md` §4 (the agent swarm's M1–M3
+Related docs: git history §4 (the agent swarm's M1–M3
 roadmap — this PRD's REST endpoint is additive to that plan, not a
 replacement for the A2A exposure it defines for M3), `docs/api/api-contracts.md`
 (endpoint contract, alongside the existing Cloud Functions),
-`archives/2026-10-27-docs-digest.md` §4 (integration notes),
+git history §4 (integration notes),
 `agents/avai/README.md` (setup and local run instructions).
 
 ---

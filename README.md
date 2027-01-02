@@ -2,7 +2,7 @@
 
 > An interactive educational platform bridging ancient Classical Tamil literature and modern readers.
 
-Current state and the docs map live in [`docs/README.md`](./docs/README.md). The library register is [`docs/library/ARTIFACT_LIBRARY.md`](./docs/library/ARTIFACT_LIBRARY.md). An Obsidian-ready **generated** vault is at `obsidian-vault/` (`backend/python/knowledge/export_obsidian.py`); essays remain canonical in [`content/articles/`](./content/articles). The interface follows a strict single-language policy ([`docs/LANGUAGE_POLICY.md`](./docs/LANGUAGE_POLICY.md)). Retired plans are summarised in [`archives/`](./archives).
+Current state and the docs map live in [`docs/README.md`](./docs/README.md). The library register is [`docs/library/ARTIFACT_LIBRARY.md`](./docs/library/ARTIFACT_LIBRARY.md). An Obsidian-ready **generated** vault is at `obsidian-vault/` (`backend/python/knowledge/export_obsidian.py`); essays remain canonical in [`content/articles/`](./content/articles). The interface follows a strict single-language policy ([`docs/LANGUAGE_POLICY.md`](./docs/LANGUAGE_POLICY.md)).
 
 Open Sangam turns static web archives of Sangam-era poetry into a layered learning experience with linguistic,
 cultural and historical context. Think "Duolingo for ancient literature".
@@ -43,7 +43,6 @@ open-sangam/
 ├── content/         articles
 ├── obsidian-vault/  generated Obsidian vault (export_obsidian.py)
 ├── docs/            architecture, contracts, governance, library, runbooks
-└── archives/        dated doc snapshots
 ```
 
 ## Getting started
@@ -70,7 +69,7 @@ cd agents/avai && python3 -m venv .venv && . .venv/bin/activate && pip install -
 cp .env.example .env && cd .. && adk run avai     # or: adk web; pytest avai/tests
 
 # Run the three .github/workflows/ci.yml jobs locally, before pushing
-scripts/ci_local.sh            # --only|--skip <gate>, --live, --skip-install, --help
+check.sh            # --only|--skip <gate>, --live, --skip-install, --help
 
 # Run the API + Vite dev console together as containers (e2e VM)
 cp .env.example .env           # fill a provider key if tests ask live questions

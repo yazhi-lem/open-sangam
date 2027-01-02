@@ -92,15 +92,15 @@ The full guide is in [`agents/avai/README.md`](./agents/avai/README.md).
 This runs the frontend, corpus and Avai checks:
 
 ```bash
-scripts/ci_local.sh
+check.sh
 ```
 
 To run only some of them:
 
 ```bash
-scripts/ci_local.sh --only frontend
-scripts/ci_local.sh --skip avai
-scripts/ci_local.sh --help
+check.sh --only frontend
+check.sh --skip avai
+check.sh --help
 ```
 
 `--only` and `--skip` take `frontend`, `corpus` and `avai`, separated by commas.

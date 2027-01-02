@@ -16,7 +16,7 @@ The two possible homes:
 
 This is the operational checklist for shipping the Sangam Avai agent swarm to
 production and running the public demo. It complements
-`archives/2026-10-27-docs-digest.md` §4 (agent plan, archived) and
+git history §4 (agent plan, archived) and
 `agents/avai/README.md` (local development).
 
 ## 1. What “launched” means

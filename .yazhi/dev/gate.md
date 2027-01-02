@@ -2,6 +2,8 @@
 
 Status: current · Verified: 2027-01-02 against `main`
 
+Run `./check.sh` from the repo root for the local gate (flags: `--only id,id`, `--skip id,id`, `--live`, `--skip-install`, `--list-gates`, `--help`; logs in `.ci/logs/`). Raw commands below.
+
 ```bash
 # Frontend (CI: lint-and-build)
 cd frontend && npm ci && npm run lint && npm test && npm run build

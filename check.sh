@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# ci_local.sh — run open-sangam's GitHub Actions checks on this machine.
+# check.sh — run open-sangam's GitHub Actions checks on this machine.
 #
 # Default gates mirror .github/workflows/ci.yml, in the same order and with the
 # same working directories and commands, so a green run here means the same
@@ -19,19 +19,20 @@
 # starts clean too); logs land in .ci/logs/ and only the failing tail is shown.
 #
 # Usage:
-#   scripts/ci_local.sh                        # frontend + corpus + avai
-#   scripts/ci_local.sh --only frontend,avai   # subset; the rest is a partial verdict
-#   scripts/ci_local.sh --skip corpus          # same, said the other way round
-#   scripts/ci_local.sh --live                 # add the key-gated live smoke
-#   scripts/ci_local.sh --skip-install         # reuse node_modules/ and .ci venvs
-#   scripts/ci_local.sh --help
+#   ./check.sh                        # frontend + corpus + avai
+#   ./check.sh --only frontend,avai   # subset; the rest is a partial verdict
+#   ./check.sh --skip corpus          # same, said the other way round
+#   ./check.sh --live                 # add the key-gated live smoke
+#   ./check.sh --skip-install         # reuse node_modules/ and .ci venvs
+#   ./check.sh --list-gates           # print id|mode lines
+#   ./check.sh --help
 #
-# Exit code: the number of failed checks; 0 only if every gate that ran passed.
-# Regression tests: scripts/tests/test_ci_local.sh
+# Exit code: 0 = every selected gate passed; 1 = one or more checks failed.
+# Regression tests: scripts/tests/test_check.sh
 
 set -uo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOGS="$REPO_ROOT/.ci/logs"
 
 RUN_FRONTEND=1
@@ -176,6 +177,10 @@ while [ $# -gt 0 ]; do
 	case "$1" in
 	-h | --help)
 		usage
+		exit 0
+		;;
+	--list-gates)
+		printf '%s\n' 'frontend|full' 'corpus|full' 'avai|full' 'live|full'
 		exit 0
 		;;
 	--only)
@@ -380,4 +385,4 @@ elif [ "$FAILED" -eq 0 ]; then
 else
 	echo "CI (local): failures above." >&2
 fi
-exit "$FAILED"
+if [ "$FAILED" -eq 0 ]; then exit 0; else exit 1; fi

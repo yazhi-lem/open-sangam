@@ -24,7 +24,6 @@ Status: current · Verified: 2027-01-02 against `main`
 | `docs/` | Architecture, API, governance, library, runbooks |
 | `obsidian-vault/` | Generated Obsidian export — do not hand-edit |
 | `skills/` | Repo-local skills pointer |
-| `archives/` | Retired plans |
 
 ## Cross-repo
 

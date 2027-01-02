@@ -52,4 +52,4 @@ A FOSS-native, offline-first alternative is specified but **not built** in
 - Model host for the public beta, under the Yazhi sovereign-by-default policy (see `README.md`).
 - Whether to retire the remaining Firestore reader path (the Functions are gone; see `README.md`).
 - Post-launch hardening: Postgres for sessions and artifacts, a model gateway, pgvector retrieval
-  (`archives/2026-10-27-docs-digest.md` §4).
+  (git history §4).
