@@ -31,6 +31,8 @@ Use the shared [`yazhi-skills`](https://github.com/yazhi-lem/yazhi-skills) workf
 
 Single-language policy (`docs/LANGUAGE_POLICY.md`); unreviewed text is a draft; `obsidian-vault/` is generated and never hand-edited; corpus changes refresh `data/pipeline/manifest.json` in the same PR; Avai answers cite or abstain; no API keys in the repo; Tamil review gates apply.
 
+## Final goals
+
 1. Provide a scholar-verified, layered classical Tamil reader and corpus across Sangam works, Pathinenkilkkanakku, epics and artifacts.
 2. Ship Avai answers that cite their sources and abstain when unsourced, with citation validation in CI.
 3. Pass the native/scholar sign-off and release gates for the public beta under the single-language policy.
