@@ -168,7 +168,7 @@ export const TINAI_WORLD = {
     ],
 
     crafts: [
-      { ta: 'வெண்ணெய் உருட்டல்', en: 'Butter Churning', desc: 'Curd churned in large clay pots with a wooden pole; the sound of churning at dawn is described in Sangam verses as the melody of the Mullai settlement.' },
+      { ta: 'தயிர் கடைதல்', en: 'Butter Churning', desc: 'Curd churned in large clay pots with a wooden pole; the sound of churning at dawn is described in Sangam verses as the melody of the Mullai settlement.' },
       { ta: 'பின்னல்', en: 'Flower Garland Weaving', desc: 'Women spent evenings threading jasmine, konrai and mullai into elaborate garlands — gifted to Mayon\'s shrine and to homecoming husbands.' },
     ],
 
@@ -212,7 +212,7 @@ export const TINAI_WORLD = {
 
     emotion: {
       akam: { ta: 'ஊடல் — பரத்தமை', en: 'Infidelity & lovers\' quarrels', desc: 'The marutam emotion is the quarrel between wife and husband over his infidelity — frank, spirited, and often resolved through wit and gifts.' },
-      puram: { ta: 'வெற்றி கொண்டாட்டம்', en: 'Celebration of victories', desc: 'Prosperous marutam towns hosted celebration feasts for returning warriors and generous kings.' },
+      puram: { ta: 'வெற்றிக் கொண்டாட்டம்', en: 'Celebration of victories', desc: 'Prosperous marutam towns hosted celebration feasts for returning warriors and generous kings.' },
     },
 
     landscape: [
@@ -281,7 +281,7 @@ export const TINAI_WORLD = {
     emoji: '🌊',
 
     atmosphere: {
-      season: { ta: 'அனைத்து காலமும் / இலையுதிர்', en: 'All seasons (esp. dry season)', desc: 'The coast belongs to every season but feels most raw in the dry months — the sea a harsh blue, the cry of gulls sharp in the salt air.' },
+      season: { ta: 'அனைத்துக் காலமும் / இலையுதிர்', en: 'All seasons (esp. dry season)', desc: 'The coast belongs to every season but feels most raw in the dry months — the sea a harsh blue, the cry of gulls sharp in the salt air.' },
       timeOfDay: { ta: 'அந்தி மாலை', en: 'Evening and Twilight', desc: 'The sea at sunset — blazing gold turning purple-blue; the hour when fishermen return and women scan the horizon for a sail.' },
       weather: 'Sea breezes, salt air; occasional storms; mist at dawn over the backwaters',
       sky: 'Vast open sky — crimson at sunset, milky with stars at night; clouds gathering on the horizon',
