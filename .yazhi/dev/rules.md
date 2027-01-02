@@ -9,4 +9,4 @@ Scope: hard rules specific to this tree. Shared PR and skill workflow live in [`
 - **Never-destroy data rule.** Corpus and pipeline changes preserve source data and refresh `data/pipeline/manifest.json` in the same PR when legitimate (`ci.yml` manifest guard, `docs/data/pipeline-scripts.md`).
 - **Citations or abstain.** Avai answers cite corpus/verse sources and abstain when no source exists; never invent a citation (`README.md`, `agents/avai/README.md`).
 - **No API keys in the repo.** Agents read keys from environment/`.env`; the deterministic fast eval runs without a key. Default path must not silently depend on a foreign cloud API.
-- **Retired plans stay in `archives/`.** Do not relink archived plans as current.
+- **Retired plans are deleted.** Do not relink removed plans as current; git history keeps them.

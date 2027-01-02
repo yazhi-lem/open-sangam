@@ -70,7 +70,7 @@ cd agents/avai && python3 -m venv .venv && . .venv/bin/activate && pip install -
 cp .env.example .env && cd .. && adk run avai     # or: adk web; pytest avai/tests
 
 # Run the three .github/workflows/ci.yml jobs locally, before pushing
-scripts/ci_local.sh            # --only|--skip <gate>, --live, --skip-install, --help
+check.sh            # --only|--skip <gate>, --live, --skip-install, --help
 
 # Run the API + Vite dev console together as containers (e2e VM)
 cp .env.example .env           # fill a provider key if tests ask live questions

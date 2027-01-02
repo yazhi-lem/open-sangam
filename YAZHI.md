@@ -32,6 +32,8 @@ Chain: `AGENTS.md` → `YAZHI.md` → [`.yazhi/README.md`](./.yazhi/README.md) �
 - [`.yazhi/dev/rules.md`](./.yazhi/dev/rules.md) — repo-specific hard rules
 - [`.yazhi/dev/gate.md`](./.yazhi/dev/gate.md) — exact commands and proof
 - [`.yazhi/dev/map.md`](./.yazhi/dev/map.md) — repo map, read order and cross-repo contracts
+- [`.yazhi/dev/languages.md`](./.yazhi/dev/languages.md) — language policy: C, Rust, Blood (optional) (shared pattern)
+- [`.yazhi/dev/autonomy.md`](./.yazhi/dev/autonomy.md) — atomic autonomous growth rules (shared pattern)
 
 Repo-specific rules and commands live in [`.yazhi/dev/rules.md`](./.yazhi/dev/rules.md) and [`.yazhi/dev/gate.md`](./.yazhi/dev/gate.md).
 
@@ -44,9 +46,3 @@ Repo-specific rules and commands live in [`.yazhi/dev/rules.md`](./.yazhi/dev/ru
 ## `.yazhi`
 
 Entry map: [`.yazhi/README.md`](./.yazhi/README.md) · layout standard: [`.yazhi/dev/standard.md`](./.yazhi/dev/standard.md).
-
-## Rules for this file
-
-- `Status` / `Verified` lines are the freshness contract; update them on every PR that changes an invariant, a store, or a gate.
-- Vision, ownership and final goals are owned by the federal lead; changes need their review.
-- No secrets, prompts, corpus text, or personal data.

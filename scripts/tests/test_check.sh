@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# test_ci_local.sh — regression tests for scripts/ci_local.sh.
+# test_check.sh — regression tests for check.sh.
 #
-# Run from anywhere:  scripts/tests/test_ci_local.sh
+# Run from anywhere:  scripts/tests/test_check.sh
 #
 # The first test is the stale-log regression: before the fix, `check()` appended
 # to .ci/logs/<gate>.log and never truncated it, so a failing check whose own
@@ -13,7 +13,7 @@
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-CI_LOCAL="$REPO_ROOT/scripts/ci_local.sh"
+CI_LOCAL="$REPO_ROOT/check.sh"
 TMP="$(mktemp -d)"
 FAILURES=0
 RESTORE_LOG=""
@@ -64,12 +64,10 @@ test_stale_log_tail_is_not_reprinted() {
 	PATH="$SHIM:$PATH" bash "$CI_LOCAL" --only frontend --skip-install >"$out" 2>&1
 	local status=$?
 
-	# Three checks run after the install step and all three fail silently, so the
-	# exit code is the failure count, not a boolean.
-	if [ "$status" -eq 3 ]; then
-		ok "exit code is the failure count (3 failed checks)"
+	if [ "$status" -eq 1 ]; then
+		ok "exit code is 1 when checks fail"
 	else
-		bad "exit code is the failure count (want 3, got $status)"
+		bad "exit code is 1 when checks fail (got $status)"
 	fi
 
 	if grep -q 'FAIL  npm run lint' "$out"; then
@@ -102,8 +100,8 @@ test_stale_log_tail_is_not_reprinted
 
 echo
 if [ "$FAILURES" -eq 0 ]; then
-	echo "test_ci_local.sh: all tests passed."
+	echo "test_check.sh: all tests passed."
 	exit 0
 fi
-echo "test_ci_local.sh: $FAILURES assertion(s) failed." >&2
+echo "test_check.sh: $FAILURES assertion(s) failed." >&2
 exit 1

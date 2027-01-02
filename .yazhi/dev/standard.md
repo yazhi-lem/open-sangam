@@ -1,27 +1,18 @@
 # Agent docs layout standard (repeated pattern)
 
 Status: current · Verified: 2027-01-02 against `main`
-Scope: the chain every Yazhi repo follows: `AGENTS.md` → `YAZHI.md` → `.yazhi/README.md` → `.yazhi/dev/*.md`.
-
-## Chain and fragments
+Chain: `AGENTS.md` (router) → `YAZHI.md` (identity) → `.yazhi/README.md` (index) → `.yazhi/dev/*.md`.
 
 | File | Owns |
 |---|---|
-| `AGENTS.md` | Thin router: point to `YAZHI.md`; no rules pasted here |
-| `YAZHI.md` | Identity: vision, mission, ownership, contribution, final goals; links to `.yazhi/` |
-| `.yazhi/README.md` | Index of the fragmented dev docs and repo-local skills |
-| `.yazhi/dev/pr-contract.md` | Repeated pattern: clean focused PR contract |
-| `.yazhi/dev/skills.md` | Repeated pattern: shared `yazhi-skills` workflow |
-| `.yazhi/dev/standard.md` | Repeated pattern: this layout standard |
-| `.yazhi/dev/rules.md` | Repo-specific hard rules |
-| `.yazhi/dev/gate.md` | Repo-specific commands and proof |
-| `.yazhi/dev/map.md` | Repo map, read order, cross-repo contracts |
-| `.yazhi/skills/README.md` | Repo-local procedures (only when specific to this repo) |
+| `dev/standard.md` | This layout standard |
+| `dev/pr-contract.md` | Shared clean focused PR contract |
+| `dev/skills.md` | Shared `yazhi-skills` workflow |
+| `dev/languages.md` | C, Rust, Blood (optional) policy |
+| `dev/autonomy.md` | Atomic autonomous growth |
+| `dev/rules.md` | Repo-specific hard rules |
+| `dev/gate.md` | Repo-specific commands and proof |
+| `dev/map.md` | Repo map, read order, cross-repo contracts |
+| `skills/README.md` | Repo-local procedures only |
 
-## Rules
-
-- Keep each doc small and single-purpose; if a doc grows two concerns, split it under `.yazhi/dev/`.
-- `YAZHI.md` links, never restates `.yazhi/` detail; `AGENTS.md` only routes.
-- Shared skill contract is owned by `yazhi-skills` `skill-authoring`; link, do not copy.
-- A new `.yazhi/` file must be linked from `.yazhi/README.md` in the same PR.
-- No secrets, prompts, corpus text or personal data in agent docs.
+Rules: keep each doc small and single-purpose; `YAZHI.md` links, never restates; new file needs an index row; shared skill contract lives in `yazhi-skills`; no secrets or personal data.
