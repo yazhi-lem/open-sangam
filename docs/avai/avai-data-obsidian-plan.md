@@ -48,12 +48,12 @@ That would wipe the `mudhalporul` / `karupporul` / `uripporul` data added in
 | `data/knowledge/graph.json` | build_graph | derived | graph tool |
 | `data/library/corpus-*.json` | extract scripts | derived | artifact/entity tools |
 | `data/library/story-anthology.json` | extract_stories | derived | story tool |
-| Obsidian vault (generated locally) | export_obsidian | generated, not committed | **Avai never reads it** |
+| `obsidian-vault/` | export_obsidian | generated | **Avai never reads it** |
 
 ## No-loss rules
 
 - Atomic writes: write `.tmp`, then `os.replace()`.
-- Backup `data/` before a refresh; regenerate any local Obsidian vault from it.
+- Backup `data/` and `obsidian-vault/` before a refresh.
 - Preview vault to `/tmp` and diff before official export.
 - Never use `--clean` by default; normal export + `prune_stale()` is enough.
 - Counts/schema gate before and after: verses, poems, poets, graph nodes/edges.
@@ -121,7 +121,7 @@ Proposed notes:
 - Council metadata should come from a generated `data/library/avai-council.json`
   with a drift test, not from a second hand-written table.
 - `Avai - Data - Mupporul` reads `mupporul.json`; it does not read
-  a local (uncommitted) Obsidian vault generated from it.
+  `obsidian-vault/`.
 
 ## Refresh script
 

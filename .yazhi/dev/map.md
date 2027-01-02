@@ -22,6 +22,7 @@ Status: current · Verified: 2027-01-02 against `main`
 | `content/` | Long-form articles (canonical source) |
 | `mobile/` | Android shell and pure-Node mobile guard tests |
 | `docs/` | Architecture, API, governance, library, runbooks |
+| `obsidian-vault/` | Generated Obsidian export — do not hand-edit |
 | `skills/` | Repo-local skills pointer |
 
 ## Cross-repo

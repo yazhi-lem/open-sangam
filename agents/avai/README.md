@@ -5,7 +5,7 @@ knowledge-graph, and tiṇai-context tools, running against **OpenRouter** by
 default via LiteLLM. The default topology is hub-and-spoke: நக்கீரர் is the
 convener and holds a handoff tool for each specialist; the full five-poet peer
 mesh is available as an opt-in (`wire_mesh()`). A2A exposure lands in a later
-milestone — the plan is summarised in git history §4.
+milestone — the plan is summarised in `archives/2026-10-27-docs-digest.md` §4.
 
 This file is the canonical runbook for the agents; the root `README.md` links
 here rather than duplicating it.
@@ -251,7 +251,7 @@ way — the agent Runner is monkeypatched, so it also needs no API key.
 
 A FastAPI wrapper around the ஔவையார் (Avvaiyar) Q&A agent, built for the
 chat.yazhi.dev integration. Full contract: `docs/api/avai-ask-prd.md` and
-`docs/api/api-contracts.md`; integration notes: git history §4.
+`docs/api/api-contracts.md`; integration notes: `archives/2026-10-27-docs-digest.md` §4.
 
 Run from `agents/` (same cwd convention as `adk run avai`):
 
