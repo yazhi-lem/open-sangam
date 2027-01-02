@@ -46,9 +46,3 @@ Repo-specific rules and commands live in [`.yazhi/dev/rules.md`](./.yazhi/dev/ru
 ## `.yazhi`
 
 Entry map: [`.yazhi/README.md`](./.yazhi/README.md) · layout standard: [`.yazhi/dev/standard.md`](./.yazhi/dev/standard.md).
-
-## Rules for this file
-
-- `Status` / `Verified` lines are the freshness contract; update them on every PR that changes an invariant, a store, or a gate.
-- Vision, ownership and final goals are owned by the federal lead; changes need their review.
-- No secrets, prompts, corpus text, or personal data.

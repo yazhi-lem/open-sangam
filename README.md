@@ -2,7 +2,7 @@
 
 > An interactive educational platform bridging ancient Classical Tamil literature and modern readers.
 
-Current state and the docs map live in [`docs/README.md`](./docs/README.md). The library register is [`docs/library/ARTIFACT_LIBRARY.md`](./docs/library/ARTIFACT_LIBRARY.md). An Obsidian-ready **generated** vault is at `obsidian-vault/` (`backend/python/knowledge/export_obsidian.py`); essays remain canonical in [`content/articles/`](./content/articles). The interface follows a strict single-language policy ([`docs/LANGUAGE_POLICY.md`](./docs/LANGUAGE_POLICY.md)).
+Current state and the docs map live in [`docs/README.md`](./docs/README.md). The library register is [`docs/library/ARTIFACT_LIBRARY.md`](./docs/library/ARTIFACT_LIBRARY.md). Essays remain canonical in [`content/articles/`](./content/articles); the Obsidian vault is generated on demand by `backend/python/knowledge/export_obsidian.py` and is not committed. The interface follows a strict single-language policy ([`docs/LANGUAGE_POLICY.md`](./docs/LANGUAGE_POLICY.md)).
 
 Open Sangam turns static web archives of Sangam-era poetry into a layered learning experience with linguistic,
 cultural and historical context. Think "Duolingo for ancient literature".
@@ -41,7 +41,6 @@ open-sangam/
 │   ├── python/      scraper, normalizer, validator, vectorizer
 ├── data/            schema, poem texts, library catalog, knowledge graph
 ├── content/         articles
-├── obsidian-vault/  generated Obsidian vault (export_obsidian.py)
 ├── docs/            architecture, contracts, governance, library, runbooks
 ```
 
@@ -109,7 +108,7 @@ Every AI-generated field stays `verified: false` until a scholar reviews it
 | Data | [`docs/data/pipeline-scripts.md`](./docs/data/pipeline-scripts.md) · [`docs/data/data-collection-plan.md`](./docs/data/data-collection-plan.md) · [`docs/data/data-governance.md`](./docs/data/data-governance.md) · [`docs/data/editorial-style-guide.md`](./docs/data/editorial-style-guide.md) |
 | Library | [`docs/library/ARTIFACT_LIBRARY.md`](./docs/library/ARTIFACT_LIBRARY.md) |
 | Research | [`docs/research/`](./docs/research) |
-| Outreach | [`docs/brochures/`](./docs/brochures) · [`content/articles/`](./content/articles) |
+| Outreach | [`content/articles/`](./content/articles) |
 
 ## License
 

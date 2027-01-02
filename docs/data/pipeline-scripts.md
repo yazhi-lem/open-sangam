@@ -559,7 +559,7 @@ python -m knowledge.export_obsidian --verses all --clean
 ```
 
 Exports the corpus, tiṇai, works, poets, artifacts, entities, curated stories,
-Avai briefs and articles as a linked Obsidian vault at `obsidian-vault/`.
+Avai briefs and articles as a linked Obsidian vault (generated on demand, not committed).
 `--verses index` writes one verse-index note per work; `--verses all` also writes
 one atomic note per verse.
 
