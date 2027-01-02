@@ -706,6 +706,66 @@ async def test_callback_deferral_isolated_across_concurrent_tasks():
     assert _returned_text(standalone_result) == HARNESS_REJECTION_TEXT
 
 
+def _scope_context(events, query):
+    return SimpleNamespace(
+        session=SimpleNamespace(events=events),
+        agent_name="nakkirar",
+        user_content=types.Content(role="user", parts=[types.Part(text=query)]),
+    )
+
+
+def test_out_of_scope_assistant_refusal_does_not_establish_conversation_scope():
+    events = [
+        _event("user", "How do I file my income tax return?", "evt-user-1"),
+        _event("nakkirar", ABSTENTION_MESSAGES_TA["out_of_scope"], "evt-model-1"),
+        _event("user", "ஏன்?", "evt-user-2"),
+    ]
+    context = _scope_context(events, "ஏன்?")
+
+    assert callbacks._conversation_in_scope(context) is False
+
+
+def test_tool_and_specialist_events_do_not_establish_conversation_scope():
+    events = [
+        _event("user", "How do I file my income tax return?", "evt-user-1"),
+        _event("retrieve_passages", "குறுந்தொகை 100 குறிஞ்சித் திணை", "evt-tool-1"),
+        _event("_paranar_researcher", "கபிலர் பாடிய குறுந்தொகை", "evt-specialist-1"),
+        _event("user", "ஏன்?", "evt-user-2"),
+    ]
+    context = _scope_context(events, "ஏன்?")
+
+    assert callbacks._conversation_in_scope(context) is False
+
+
+def test_in_scope_user_history_still_establishes_conversation_scope():
+    events = [
+        _event("user", "குறுந்தொகை 100 பற்றிச் சொல்?", "evt-user-1"),
+        _event("nakkirar", "குறுந்தொகை 100 குறிஞ்சித் திணையைச் சார்ந்தது.", "evt-model-1"),
+        _event("user", "ஏன்?", "evt-user-2"),
+    ]
+    context = _scope_context(events, "ஏன்?")
+
+    assert callbacks._conversation_in_scope(context) is True
+
+
+def test_out_of_scope_follow_up_keeps_abstention_despite_assistant_mention():
+    events = [
+        _event("user", "How do I file my income tax return?", "evt-user-1"),
+        _event("nakkirar", ABSTENTION_MESSAGES_TA["out_of_scope"], "evt-model-1"),
+        _event("user", "ஏன்?", "evt-user-2"),
+    ]
+    context = _scope_context(events, "ஏன்?")
+    cited = (
+        "குறுந்தொகை 100-ஆம் பாடல் குறிஞ்சித் திணையைச் சார்ந்தது; "
+        "கபிலர் பாடியது [kurunthokai_100]."
+    )
+
+    result = callbacks._finalize_for_context(context, cited).public_answer
+
+    assert result.is_abstained is True
+    assert result.abstention_reason == "out_of_scope"
+
+
 def test_rest_discuss_personal_mode_is_not_forced_strict_by_callbacks(monkeypatch):
     from fastapi.testclient import TestClient
 
