@@ -231,6 +231,8 @@ def _conversation_in_scope(context: Any) -> bool:
     if not events:
         return False
     for event in events[: _last_user_index(events) + 1]:
+        if not _is_user_event(event):
+            continue
         text = _content_text(getattr(event, "content", None)).strip()
         if text and not scope.question_is_outside(text):
             return True
